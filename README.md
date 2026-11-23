@@ -2,6 +2,16 @@
 
 Aprimore sua experiencia administrativa no WordPress com uma interface elegante e de alto desempenho. O Flexify Dashboard oferece um tema administrativo moderno e intuitivo que combina beleza e funcionalidade.
 
+### Índice
+
+- [Instalação](#instalação)
+  - [Instalação via painel administrativo](#instalação-via-painel-administrativo)
+  - [Instalação via FTP](#instalação-via-ftp)
+- [Desenvolvimento](#desenvolvimento)
+- [Compatibilidade](#compatibilidade)
+- [Build de distribuição](#build-de-distribuição)
+  - [Gerar o arquivo ZIP de distribuição](#gerar-o-arquivo-zip-de-distribuição)
+
 ### Instalação
 
 #### Instalação via painel administrativo
