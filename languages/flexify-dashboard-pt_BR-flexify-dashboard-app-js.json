@@ -194,6 +194,9 @@
       "%s out of 5": [
         "%s de 5"
       ],
+      "%s ratings": [
+        "%s avaliações"
+      ],
       "%s refunded": [
         "%s reembolsado"
       ],
@@ -343,6 +346,9 @@
       ],
       "Active": [
         "Ativo"
+      ],
+      "Active installations": [
+        "Instalações ativas"
       ],
       "Active sessions": [
         "Sessões ativas"
@@ -893,6 +899,9 @@
       "Buy product": [
         "Comprar produto"
       ],
+      "By %s": [
+        "Por %s"
+      ],
       "Calendar view": [
         "Visualização em calendário"
       ],
@@ -970,6 +979,9 @@
       ],
       "Change the login url from wp-login.php to a custom slug. Ensure you remember what you change this to.": [
         "Altere o URL de login de wp-login.php para um slug personalizado. Certifique-se de lembrar qual slug você definiu."
+      ],
+      "Changelog": [
+        "Registro de alterações"
       ],
       "Channel": [
         "Canal"
@@ -1547,6 +1559,9 @@
       "Direct": [
         "Direto"
       ],
+      "Disable auto-updates": [
+        "Desativar atualizações automáticas"
+      ],
       "Disable global search": [
         "Desativar pesquisa global"
       ],
@@ -1757,6 +1772,9 @@
       "Enable archives": [
         "Ativar arquivos"
       ],
+      "Enable auto-updates": [
+        "Ativar atualizações automáticas"
+      ],
       "Enable built-in analytics to track user behavior, page views, and performance metrics within your WordPress admin.": [
         "Ative as ferramentas de análise integradas para acompanhar o comportamento do usuário, as visualizações de página e as métricas de desempenho no painel de administração do WordPress."
       ],
@@ -1924,6 +1942,9 @@
       ],
       "External/Affiliate product": [
         "Produto externo/afiliado"
+      ],
+      "FAQ": [
+        "Perguntas frequentes"
       ],
       "Failed to authenticate with Google. Please check your service account key.": [
         "Falha na autenticação com o Google. Verifique a chave da sua conta de serviço."
@@ -2396,6 +2417,9 @@
       "Install": [
         "Instalar"
       ],
+      "Installation": [
+        "Instalação"
+      ],
       "Installed": [
         "Instalado"
       ],
@@ -2632,6 +2656,9 @@
       ],
       "Last name": [
         "Sobrenome"
+      ],
+      "Last updated": [
+        "Última atualização"
       ],
       "Last year": [
         "Último ano"
@@ -3611,6 +3638,9 @@
       "Other": [
         "Outro"
       ],
+      "Other notes": [
+        "Outras notas"
+      ],
       "Out of stock": [
         "Sem estoque"
       ],
@@ -3776,8 +3806,14 @@
       "Plugin deleted successfully": [
         "Plugin removido com sucesso"
       ],
+      "Plugin details": [
+        "Detalhes do plugin"
+      ],
       "Plugin folder": [
         "Pasta do plugin"
+      ],
+      "Plugin homepage": [
+        "Página do plugin"
       ],
       "Plugin installation failed": [
         "A instalação do plugin falhou."
@@ -4286,6 +4322,12 @@
       "Replace with": [
         "Substituir por"
       ],
+      "Requires PHP": [
+        "Requer PHP"
+      ],
+      "Requires WordPress": [
+        "Requer WordPress"
+      ],
       "Requires a free shipping method that accepts coupons.": [
         "Requer um método de frete grátis que aceite cupons."
       ],
@@ -4492,6 +4534,9 @@
       ],
       "Scheduled for %s from now": [
         "Agendado para daqui a %s"
+      ],
+      "Screenshots": [
+        "Capturas de tela"
       ],
       "Search": [
         "Procurar"
@@ -5063,6 +5108,9 @@
       "Test notification: %s": [
         "Notificação de teste: %s"
       ],
+      "Tested up to": [
+        "Testado até"
+      ],
       "Text Replacement": [
         "Substituição de texto"
       ],
@@ -5125,6 +5173,9 @@
       ],
       "The database explorer": [
         "O explorador do banco de dados"
+      ],
+      "The details of this plugin could not be loaded.": [
+        "Não foi possível carregar os detalhes deste plugin."
       ],
       "The download could not be prepared.": [
         "Não foi possível preparar o download."
@@ -5591,6 +5642,9 @@
       "Update status": [
         "Atualizar status"
       ],
+      "Update to %s": [
+        "Atualizar para %s"
+      ],
       "Updates": [
         "Atualizações"
       ],
@@ -5756,6 +5810,12 @@
       "Verifique seu e-mail para ativar a conta.": [
         "Verifique seu e-mail para ativar a conta."
       ],
+      "Version": [
+        "Versão"
+      ],
+      "Version %s available": [
+        "Versão %s disponível"
+      ],
       "Vibrance": [
         "Vibração"
       ],
@@ -5810,6 +5870,9 @@
       "View site": [
         "Ver site"
       ],
+      "View version %s details": [
+        "Ver detalhes da versão %s"
+      ],
       "Views": [
         "Visualizações"
       ],
@@ -5827,6 +5890,9 @@
       ],
       "Visible on the product page": [
         "Visível na página do produto"
+      ],
+      "Visit plugin site": [
+        "Visitar site do plugin"
       ],
       "Visit site": [
         "Visite o site"

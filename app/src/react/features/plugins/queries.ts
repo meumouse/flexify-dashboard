@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRest } from '@/react/app/WpDataProvider';
 import { useNotify } from '@/react/app/ToastProvider';
@@ -8,7 +9,7 @@ import { __ } from '@/react/lib/i18n';
  * either — all through the routes the plugin adds, since WordPress has no REST for this.
  */
 
-export type ActionLink = { label: string; url: string };
+export type PluginLink = { label: string; url: string; external?: boolean };
 
 export type Plugin = {
 	Name: string;
@@ -24,8 +25,35 @@ export type Plugin = {
 	slug: string;
 	splitSlug: string;
 	has_update: boolean;
+	new_version?: string;
 	auto_update_enabled: boolean;
-	action_links?: ActionLink[];
+	/** The sharpest icon the update check knows of; empty when the plugin has none */
+	icon?: string;
+	/** What "View details" opens; null when the plugin has no directory card */
+	details_slug?: string | null;
+	/** Links the plugin adds next to "Deactivate", such as Settings */
+	action_links?: PluginLink[];
+	/** Links the plugin adds under its description, such as Docs or Support */
+	row_meta?: PluginLink[];
+};
+
+export type PluginInformation = {
+	name: string;
+	slug: string;
+	version: string;
+	author: string;
+	homepage: string;
+	requires: string;
+	requires_php: string;
+	tested: string;
+	last_updated: string;
+	rating: number | null;
+	num_ratings: number;
+	active_installs: number;
+	banners: Record<string, string>;
+	icons: Record<string, string>;
+	/** Section name to HTML, already cut down to safe tags by the server */
+	sections: Record<string, string>;
 };
 
 export type RepoPlugin = {
@@ -49,16 +77,66 @@ export type RepoPlugin = {
  */
 export const pluginPath = (slug: string) => encodeURIComponent(slug);
 
+export const PLUGINS_SCRIPT_ID = 'fd-plugins-data';
+
+/** The plugins as the page printed them (`InstalledPlugins::print_script`), or none. */
+export const readPrintedPlugins = (root: Document = document): Plugin[] => {
+	const script = root.getElementById(PLUGINS_SCRIPT_ID);
+
+	if (!script?.textContent) {
+		return [];
+	}
+
+	try {
+		return Object.values(JSON.parse(script.textContent) as Record<string, Plugin>);
+	} catch {
+		return [];
+	}
+};
+
+/**
+ * The page is printed inside the admin, where plugins register the links for their row; the
+ * REST route is not, and many plugins register nothing there. So a refetch keeps the links
+ * the page saw, unless the plugin was switched on or off since: that is when they change.
+ */
+export const keepAdminLinks = (fresh: Plugin[], printed: Plugin[]): Plugin[] => {
+	const byFile = new Map(printed.map((plugin) => [plugin.slug, plugin]));
+
+	return fresh.map((plugin) => {
+		const seen = byFile.get(plugin.slug);
+
+		if (!seen || seen.active !== plugin.active) {
+			return plugin;
+		}
+
+		return { ...plugin, action_links: seen.action_links, row_meta: seen.row_meta, details_slug: plugin.details_slug ?? seen.details_slug };
+	});
+};
+
 export const usePlugins = () => {
 	const rest = useRest();
+	const [printed] = useState(() => readPrintedPlugins());
 
 	return useQuery({
 		queryKey: ['plugins'],
+		initialData: printed.length ? printed : undefined,
 		queryFn: async ({ signal }) => {
 			const result = await rest.get<{ plugins?: Record<string, Plugin> }>('flexify-dashboard/v1/plugins', {}, signal);
 
-			return Object.values(result.plugins ?? {});
+			return keepAdminLinks(Object.values(result.plugins ?? {}), printed);
 		},
+	});
+};
+
+export const usePluginInformation = (slug: string | null) => {
+	const rest = useRest();
+
+	return useQuery({
+		queryKey: ['plugin-information', slug],
+		enabled: Boolean(slug),
+		retry: false,
+		staleTime: 3_600_000,
+		queryFn: ({ signal }) => rest.get<PluginInformation>(`flexify-dashboard/v1/plugin/information/${slug}`, {}, signal),
 	});
 };
 

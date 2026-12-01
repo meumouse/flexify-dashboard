@@ -1,12 +1,14 @@
-import { useMemo } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useConfirm } from '@/react/app/ConfirmProvider';
 import { useQueryFilters } from '@/react/hooks/useQueryFilters';
 import { cn } from '@/react/lib/cn';
 import { decodeHtml, stripTags } from '@/react/lib/html';
 import { __, sprintf } from '@/react/lib/i18n';
 import { Badge, Button, DropdownMenu, Icon, PageHeader, SearchInput, Skeleton, Switch, TableCard, Tabs, useFilePicker, type TabItem } from '@/react/ui';
+import { PluginDetails } from '@/react/features/plugins/PluginDetails';
+import { PluginIcon } from '@/react/features/plugins/PluginIcon';
 import { PluginRepository } from '@/react/features/plugins/PluginRepository';
-import { usePluginActions, usePlugins, useUploadPlugin, type Plugin } from '@/react/features/plugins/queries';
+import { usePluginActions, usePlugins, useUploadPlugin, type Plugin, type PluginLink } from '@/react/features/plugins/queries';
 
 /**
  * The plugins screen: what is installed, what needs updating, and the directory to add more.
@@ -20,10 +22,28 @@ const matches = (plugin: Plugin, search: string) => {
 	return !text || plugin.Name.toLowerCase().includes(text) || stripTags(plugin.Description).toLowerCase().includes(text) || plugin.Author.toLowerCase().includes(text);
 };
 
-const PluginRow = ({ plugin }: { plugin: Plugin }) => {
+/** A row of links, as the legacy table prints them: words, not buttons. */
+const LinkRow = ({ children, className }: { children: ReactNode; className?: string }) => (
+	<div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 text-theme-xs text-gray-400', className)}>{children}</div>
+);
+
+const PluginLinkButton = ({ link }: { link: PluginLink }) => (
+	<Button variant="link" size="xs" href={link.url} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+		{decodeHtml(link.label)}
+	</Button>
+);
+
+type RowProps = {
+	plugin: Plugin;
+	onDetails: (plugin: Plugin, section?: string) => void;
+};
+
+const PluginRow = ({ plugin, onDetails }: RowProps) => {
 	const confirm = useConfirm();
 	const { activate, deactivate, update, remove, toggleAutoUpdate } = usePluginActions();
 	const busy = [activate, deactivate, update, remove].some((action) => action.isPending && action.variables === plugin.slug);
+	const author = decodeHtml(stripTags(plugin.Author));
+	const actionLinks = plugin.action_links ?? [];
 
 	const askThenDelete = async () => {
 		const confirmed = await confirm({
@@ -40,6 +60,8 @@ const PluginRow = ({ plugin }: { plugin: Plugin }) => {
 
 	return (
 		<li className="flex flex-wrap items-start gap-4 p-4">
+			<PluginIcon src={plugin.icon} className="hidden sm:flex" />
+
 			<div className="w-full min-w-0 sm:w-auto sm:flex-1">
 				<div className="mb-1 flex flex-wrap items-center gap-2">
 					<h3 className="truncate text-theme-sm font-semibold text-gray-900 dark:text-gray-100">{decodeHtml(plugin.Name)}</h3>
@@ -51,22 +73,52 @@ const PluginRow = ({ plugin }: { plugin: Plugin }) => {
 					) : null}
 					{plugin.has_update ? (
 						<Badge variant="light" color="warning">
-							{__('Update available')}
+							{plugin.new_version ? sprintf(__('Version %s available'), plugin.new_version) : __('Update available')}
 						</Badge>
 					) : null}
 				</div>
 
+				{actionLinks.length ? (
+					<LinkRow className="mb-1">
+						{actionLinks.map((link) => (
+							<PluginLinkButton key={`${link.url}-${link.label}`} link={link} />
+						))}
+					</LinkRow>
+				) : null}
+
 				<p className="line-clamp-2 text-theme-xs text-gray-500 dark:text-gray-400">{decodeHtml(stripTags(plugin.Description))}</p>
 
-				<p className="mt-1 text-theme-xs text-gray-400">
-					{plugin.AuthorURI ? (
-						<a href={plugin.AuthorURI} target="_blank" rel="noopener noreferrer" className="hover:underline">
-							{decodeHtml(stripTags(plugin.Author))}
-						</a>
-					) : (
-						decodeHtml(stripTags(plugin.Author))
-					)}
-				</p>
+				<LinkRow className="mt-1">
+					<span>
+						{plugin.AuthorURI ? (
+							<a href={plugin.AuthorURI} target="_blank" rel="noopener noreferrer" className="hover:underline">
+								{sprintf(__('By %s'), author)}
+							</a>
+						) : (
+							sprintf(__('By %s'), author)
+						)}
+					</span>
+
+					{plugin.details_slug ? (
+						<Button variant="link" size="xs" onClick={() => onDetails(plugin)}>
+							{__('View details')}
+						</Button>
+					) : plugin.PluginURI ? (
+						<Button variant="link" size="xs" href={plugin.PluginURI} target="_blank" rel="noopener noreferrer">
+							{__('Visit plugin site')}
+						</Button>
+					) : null}
+
+					{plugin.has_update && plugin.details_slug && plugin.new_version ? (
+						<Button variant="link" size="xs" onClick={() => onDetails(plugin, 'changelog')}>
+							{sprintf(__('View version %s details'), plugin.new_version)}
+						</Button>
+					) : null}
+
+					{(plugin.row_meta ?? []).map((link) => (
+						<PluginLinkButton key={`${link.url}-${link.label}`} link={link} />
+					))}
+				</LinkRow>
 			</div>
 
 			<div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -96,10 +148,9 @@ const PluginRow = ({ plugin }: { plugin: Plugin }) => {
 
 				<DropdownMenu
 					items={[
-						...(plugin.action_links ?? []).map((link) => ({ label: decodeHtml(stripTags(link.label)), href: link.url })),
-						...(plugin.action_links?.length ? [{ separator: true as const }] : []),
-						...(plugin.PluginURI ? [{ label: __('Visit the plugin site'), icon: 'open_in_new', href: plugin.PluginURI, target: '_blank' }] : []),
-						{ label: __('Auto-update'), icon: plugin.auto_update_enabled ? 'toggle_on' : 'toggle_off', onSelect: () => toggleAutoUpdate.mutate(plugin.slug) },
+						...(plugin.details_slug ? [{ label: __('View details'), icon: 'info', onSelect: () => onDetails(plugin) }] : []),
+						...(plugin.PluginURI ? [{ label: __('Visit plugin site'), icon: 'open_in_new', href: plugin.PluginURI, target: '_blank' }] : []),
+						{ label: plugin.auto_update_enabled ? __('Disable auto-updates') : __('Enable auto-updates'), icon: plugin.auto_update_enabled ? 'toggle_on' : 'toggle_off', onSelect: () => toggleAutoUpdate.mutate(plugin.slug) },
 						{ separator: true },
 						{ label: __('Delete'), icon: 'delete', danger: true, disabled: plugin.active, onSelect: askThenDelete },
 					]}
@@ -113,6 +164,8 @@ const PluginRow = ({ plugin }: { plugin: Plugin }) => {
 export const PluginsList = () => {
 	const { filters, setFilters } = useQueryFilters(DEFAULTS);
 	const plugins = usePlugins();
+	// Kept by file, so the sheet follows the list when an update changes the plugin under it.
+	const [details, setDetails] = useState<{ file: string; section?: string } | null>(null);
 	const upload = useUploadPlugin();
 	const zip = useFilePicker({ accept: '.zip,application/zip', onPick: (files) => upload.mutate(files[0]) });
 
@@ -182,12 +235,14 @@ export const PluginsList = () => {
 					) : (
 						<ul className={cn('divide-y divide-gray-100 dark:divide-gray-800')}>
 							{shown.map((plugin) => (
-								<PluginRow key={plugin.slug} plugin={plugin} />
+								<PluginRow key={plugin.slug} plugin={plugin} onDetails={(picked, section) => setDetails({ file: picked.slug, section })} />
 							))}
 						</ul>
 					)}
 				</TableCard>
 			)}
+
+			<PluginDetails plugin={all.find((plugin) => plugin.slug === details?.file) ?? null} section={details?.section} onClose={() => setDetails(null)} />
 		</>
 	);
 };

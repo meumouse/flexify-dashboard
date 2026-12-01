@@ -244,7 +244,7 @@ msgstr ""
 msgid "%s and everything in it will be gone."
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:31
+#: app/src/react/features/plugins/PluginsList.tsx:51
 msgid ""
 "%s and its files are removed from the site. Anything it stored in the "
 "database may stay behind."
@@ -279,11 +279,11 @@ msgstr ""
 msgid "%s in stock"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:147
+#: app/src/react/features/plugins/PluginsList.tsx:200
 msgid "%s installed"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:111
+#: app/src/react/features/plugins/PluginRepository.tsx:106
 msgid "%s installs"
 msgstr ""
 
@@ -301,8 +301,12 @@ msgstr ""
 msgid "%s orders"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:38
+#: app/src/react/features/plugins/PluginRepository.tsx:39
 msgid "%s out of 5"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:66
+msgid "%s ratings"
 msgstr ""
 
 #: app/src/react/features/orders/OrdersList.tsx:380
@@ -464,13 +468,13 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:106
+#: app/src/react/features/plugins/PluginsList.tsx:157
 #: app/src/react/features/roles/RolesList.tsx:129
 msgid "Actions for %s"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:122
-#: app/src/react/features/plugins/PluginsList.tsx:93
+#: app/src/react/features/plugins/PluginRepository.tsx:117
+#: app/src/react/features/plugins/PluginsList.tsx:145
 #: app/src/react/features/settings/custom/index.tsx:106
 msgid "Activate"
 msgstr ""
@@ -484,12 +488,16 @@ msgid "Activating Flexify Dashboard enables updates and features"
 msgstr ""
 
 #: app/src/react/features/notices/NoticesList.tsx:82
-#: app/src/react/features/plugins/PluginRepository.tsx:118
-#: app/src/react/features/plugins/PluginsList.tsx:49
-#: app/src/react/features/plugins/PluginsList.tsx:137
+#: app/src/react/features/plugins/PluginRepository.tsx:113
+#: app/src/react/features/plugins/PluginsList.tsx:71
+#: app/src/react/features/plugins/PluginsList.tsx:190
 #: app/src/react/features/products/CouponsView.tsx:100
 #: app/src/react/features/settings/custom/index.tsx:70
 msgid "Active"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:52
+msgid "Active installations"
 msgstr ""
 
 #: app/src/react/features/users/UserSecurity.tsx:100
@@ -608,7 +616,7 @@ msgstr ""
 msgid "Add menu"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:140
+#: app/src/react/features/plugins/PluginsList.tsx:193
 #: app/src/react/features/posts/PostsList.tsx:180
 #: app/src/react/features/posts/PostsList.tsx:263
 #: app/src/react/features/posts/PostsSidebar.tsx:77
@@ -1133,20 +1141,19 @@ msgstr ""
 msgid "Auto Cleanup"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:618
+#: admin/src/Rest/PluginManager.php:633
 msgid "Auto updates disabled"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:621
+#: admin/src/Rest/PluginManager.php:636
 msgid "Auto updates enabled"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:76
-#: app/src/react/features/plugins/PluginsList.tsx:102
+#: app/src/react/features/plugins/PluginsList.tsx:128
 msgid "Auto-update"
 msgstr ""
 
-#: app/src/react/features/plugins/queries.ts:154
+#: app/src/react/features/plugins/queries.ts:232
 msgid "Automatic updates changed"
 msgstr ""
 
@@ -1323,6 +1330,12 @@ msgstr ""
 msgid "Buy product"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:109
+#: app/src/react/features/plugins/PluginsList.tsx:95
+#: app/src/react/features/plugins/PluginsList.tsx:98
+msgid "By %s"
+msgstr ""
+
 #: app/src/react/features/posts/PostsList.tsx:259
 #: app/src/react/features/posts/PostsList.tsx:260
 msgid "Calendar view"
@@ -1472,6 +1485,10 @@ msgstr ""
 msgid ""
 "Change the login url from wp-login.php to a custom slug. Ensure you "
 "remember what you change this to."
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:20
+msgid "Changelog"
 msgstr ""
 
 #: app/src/react/features/orders/OrdersList.tsx:562
@@ -2051,7 +2068,7 @@ msgstr ""
 msgid "Custom ordering"
 msgstr ""
 
-#: admin/src/Pages/CustomPluginsPage.php:66
+#: admin/src/Pages/CustomPluginsPage.php:67
 msgid "Custom Plugins"
 msgstr ""
 
@@ -2165,7 +2182,7 @@ msgstr ""
 msgid "days"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:89
+#: app/src/react/features/plugins/PluginsList.tsx:141
 #: app/src/react/features/settings/custom/index.tsx:79
 msgid "Deactivate"
 msgstr ""
@@ -2197,8 +2214,8 @@ msgstr ""
 #: app/src/react/features/notices/NoticesList.tsx:34
 #: app/src/react/features/notices/NoticesList.tsx:101
 #: app/src/react/features/orders/OrderNotes.tsx:67
-#: app/src/react/features/plugins/PluginsList.tsx:32
-#: app/src/react/features/plugins/PluginsList.tsx:104
+#: app/src/react/features/plugins/PluginsList.tsx:52
+#: app/src/react/features/plugins/PluginsList.tsx:155
 #: app/src/react/features/posts/PostsList.tsx:164
 #: app/src/react/features/products/AttributesView.tsx:102
 #: app/src/react/features/products/AttributesView.tsx:170
@@ -2297,7 +2314,7 @@ msgstr ""
 msgid "Delete this notice?"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:30
+#: app/src/react/features/plugins/PluginsList.tsx:50
 msgid "Delete this plugin?"
 msgstr ""
 
@@ -2348,6 +2365,7 @@ msgstr ""
 #: app/src/react/features/design-system/Showcase.tsx:256
 #: app/src/react/features/media/MediaBulkEdit.tsx:60
 #: app/src/react/features/media/MediaDetails.tsx:176
+#: app/src/react/features/plugins/PluginDetails.tsx:16
 #: app/src/react/features/products/CategoriesView.tsx:240
 #: app/src/react/features/products/editor/ProductEditor.tsx:696
 #: app/src/react/features/products/editor/ProductVariationsEditor.tsx:461
@@ -2402,6 +2420,10 @@ msgstr ""
 #: admin/src/Rest/WooCommerceOrders.php:717
 #: app/src/react/features/orders/OrdersList.tsx:458
 msgid "Direct"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginsList.tsx:153
+msgid "Disable auto-updates"
 msgstr ""
 
 #: app/src/shared/settings/settings-config.js:173
@@ -2717,6 +2739,10 @@ msgstr ""
 msgid "Enable archives"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginsList.tsx:153
+msgid "Enable auto-updates"
+msgstr ""
+
 #: app/src/shared/settings/settings-config.js:884
 msgid ""
 "Enable built-in analytics to track user behavior, page views, and "
@@ -2982,7 +3008,7 @@ msgstr ""
 msgid "Failed to authenticate with Google. Please check your service account key."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:992
+#: admin/src/Rest/PluginManager.php:1105
 msgid "Failed to collect metrics"
 msgstr ""
 
@@ -2994,7 +3020,7 @@ msgstr ""
 msgid "Failed to create ZIP file."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:445
+#: admin/src/Rest/PluginManager.php:460
 msgid "Failed to deactivate plugin"
 msgstr ""
 
@@ -3006,7 +3032,7 @@ msgstr ""
 msgid "Failed to delete table."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:691
+#: admin/src/Rest/PluginManager.php:706
 msgid "Failed to extract plugin ZIP: %s"
 msgstr ""
 
@@ -3020,11 +3046,11 @@ msgstr ""
 msgid "Failed to move uploaded file."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:1022
+#: admin/src/Rest/PluginManager.php:1135
 msgid "Failed to parse metrics JSON"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:732
+#: admin/src/Rest/PluginManager.php:747
 msgid "Failed to remove existing plugin: %s"
 msgstr ""
 
@@ -3036,7 +3062,7 @@ msgstr ""
 msgid "Failed to track analytics event"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:629
+#: admin/src/Rest/PluginManager.php:644
 msgid "Failed to update auto update settings"
 msgstr ""
 
@@ -3046,6 +3072,10 @@ msgstr ""
 
 #: app/src/react/features/design-system/FoundationCheck.tsx:55
 msgid "fallback to English"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:18
+msgid "FAQ"
 msgstr ""
 
 #: app/src/shared/settings/settings-config.js:523
@@ -3527,7 +3557,7 @@ msgstr ""
 msgid "How WordPress stores it. It cannot be changed later."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:1006
+#: admin/src/Rest/PluginManager.php:1119
 msgid "HTTP Error"
 msgstr ""
 
@@ -3619,7 +3649,7 @@ msgstr ""
 msgid "In use"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:138
+#: app/src/react/features/plugins/PluginsList.tsx:191
 msgid "Inactive"
 msgstr ""
 
@@ -3647,11 +3677,15 @@ msgstr ""
 msgid "Insert image"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:132
+#: app/src/react/features/plugins/PluginRepository.tsx:127
 msgid "Install"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:136
+#: app/src/react/features/plugins/PluginDetails.tsx:17
+msgid "Installation"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginsList.tsx:189
 msgid "Installed"
 msgstr ""
 
@@ -3692,7 +3726,7 @@ msgstr ""
 msgid "Invalid file path."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:675
+#: admin/src/Rest/PluginManager.php:690
 msgid "Invalid file type. Please upload a ZIP file."
 msgstr ""
 
@@ -3739,7 +3773,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:708
+#: admin/src/Rest/PluginManager.php:723
 msgid "Invalid plugin structure - no main plugin file found"
 msgstr ""
 
@@ -3758,7 +3792,7 @@ msgid "Invalid product."
 msgstr ""
 
 #: admin/src/Rest/MediaReplace.php:117
-#: admin/src/Rest/PluginManager.php:362
+#: admin/src/Rest/PluginManager.php:377
 msgid "Invalid request."
 msgstr ""
 
@@ -4000,6 +4034,10 @@ msgstr ""
 #: app/src/react/features/users/ImportUsersModal.tsx:23
 #: app/src/react/features/users/panels.tsx:61
 msgid "Last name"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:48
+msgid "Last updated"
 msgstr ""
 
 #: app/src/react/features/media/MediaLibrary.tsx:155
@@ -4496,7 +4534,7 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:137
+#: app/src/react/features/plugins/PluginRepository.tsx:132
 msgid "More details"
 msgstr ""
 
@@ -4822,7 +4860,7 @@ msgstr ""
 msgid "No menus yet"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:1034
+#: admin/src/Rest/PluginManager.php:1147
 msgid "No metrics found"
 msgstr ""
 
@@ -4892,11 +4930,11 @@ msgstr ""
 msgid "No payment method"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:662
+#: admin/src/Rest/PluginManager.php:677
 msgid "No plugin file uploaded"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:180
+#: app/src/react/features/plugins/PluginsList.tsx:233
 msgid "No plugin here matches that."
 msgstr ""
 
@@ -4978,7 +5016,7 @@ msgstr ""
 msgid "No tags yet"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:530
+#: admin/src/Rest/PluginManager.php:545
 msgid "No update available for this plugin"
 msgstr ""
 
@@ -5079,7 +5117,7 @@ msgstr ""
 msgid "Nothing here"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:82
+#: app/src/react/features/plugins/PluginRepository.tsx:83
 msgid "Nothing in the directory matches that."
 msgstr ""
 
@@ -5440,6 +5478,10 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:21
+msgid "Other notes"
+msgstr ""
+
 #: app/src/react/features/orders/OrderEditor.tsx:535
 #: app/src/react/features/orders/OrderEditor.tsx:558
 #: app/src/react/features/products/editor/ProductEditor.tsx:604
@@ -5672,112 +5714,120 @@ msgstr ""
 msgid "Please review the highlighted fields"
 msgstr ""
 
-#: app/src/react/features/plugins/queries.ts:134
+#: app/src/react/features/plugins/queries.ts:212
 msgid "Plugin activated"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:413
+#: admin/src/Rest/PluginManager.php:428
 msgid "Plugin activated successfully"
 msgstr ""
 
-#: app/src/react/features/plugins/queries.ts:139
+#: app/src/react/features/plugins/queries.ts:217
 msgid "Plugin deactivated"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:452
+#: admin/src/Rest/PluginManager.php:467
 msgid "Plugin deactivated successfully"
 msgstr ""
 
-#: app/src/react/features/plugins/queries.ts:149
+#: app/src/react/features/plugins/queries.ts:227
 msgid "Plugin deleted"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:496
+#: admin/src/Rest/PluginManager.php:511
 msgid "Plugin deleted successfully"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:146
+msgid "Plugin details"
 msgstr ""
 
 #: app/src/react/features/design-system/FoundationCheck.tsx:51
 msgid "Plugin folder"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:771
-#: admin/src/Rest/PluginManager.php:871
+#: app/src/react/features/plugins/PluginDetails.tsx:114
+msgid "Plugin homepage"
+msgstr ""
+
+#: admin/src/Rest/PluginManager.php:786
+#: admin/src/Rest/PluginManager.php:886
 msgid "Plugin installation failed"
 msgstr ""
 
-#: app/src/react/features/plugins/queries.ts:159
-#: app/src/react/features/plugins/queries.ts:178
+#: app/src/react/features/plugins/queries.ts:237
+#: app/src/react/features/plugins/queries.ts:256
 msgid "Plugin installed"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:825
-#: admin/src/Rest/PluginManager.php:885
+#: admin/src/Rest/PluginManager.php:840
+#: admin/src/Rest/PluginManager.php:900
 msgid "Plugin installed successfully"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:825
+#: admin/src/Rest/PluginManager.php:840
 msgid "Plugin installed successfully and reactivated"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:785
+#: admin/src/Rest/PluginManager.php:800
 msgid "Plugin installed successfully but could not determine the plugin file"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:805
+#: admin/src/Rest/PluginManager.php:820
 msgid "Plugin installed successfully but reactivation failed: %s"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:387
-#: admin/src/Rest/PluginManager.php:435
-#: admin/src/Rest/PluginManager.php:477
-#: admin/src/Rest/PluginManager.php:516
-#: admin/src/Rest/PluginManager.php:608
+#: admin/src/Rest/PluginManager.php:402
+#: admin/src/Rest/PluginManager.php:450
+#: admin/src/Rest/PluginManager.php:492
+#: admin/src/Rest/PluginManager.php:531
+#: admin/src/Rest/PluginManager.php:623
 msgid "Plugin not found"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:1123
+#: admin/src/Rest/PluginManager.php:1187
 msgid "Plugin slug identifier"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:906
+#: admin/src/Rest/PluginManager.php:921
 msgid "Plugin slug is required"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:321
+#: admin/src/Rest/PluginManager.php:336
 msgid "Plugin slug to get metrics for (optional)"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:562
+#: admin/src/Rest/PluginManager.php:577
 msgid "Plugin update failed"
 msgstr ""
 
-#: app/src/react/features/plugins/queries.ts:144
+#: app/src/react/features/plugins/queries.ts:222
 msgid "Plugin updated"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:588
-#: admin/src/Rest/PluginManager.php:824
+#: admin/src/Rest/PluginManager.php:603
+#: admin/src/Rest/PluginManager.php:839
 msgid "Plugin updated successfully"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:587
-#: admin/src/Rest/PluginManager.php:824
+#: admin/src/Rest/PluginManager.php:602
+#: admin/src/Rest/PluginManager.php:839
 msgid "Plugin updated successfully and reactivated"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:784
+#: admin/src/Rest/PluginManager.php:799
 msgid "Plugin updated successfully but could not determine the plugin file"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:575
-#: admin/src/Rest/PluginManager.php:801
+#: admin/src/Rest/PluginManager.php:590
+#: admin/src/Rest/PluginManager.php:816
 msgid "Plugin updated successfully but reactivation failed: %s"
 msgstr ""
 
-#: admin/src/Pages/CustomPluginsPage.php:55
-#: app/src/react/features/plugins/PluginsList.tsx:146
-#: app/src/react/features/plugins/PluginsList.tsx:159
-#: app/src/react/features/plugins/PluginsList.tsx:164
+#: admin/src/Pages/CustomPluginsPage.php:56
+#: app/src/react/features/plugins/PluginsList.tsx:199
+#: app/src/react/features/plugins/PluginsList.tsx:212
+#: app/src/react/features/plugins/PluginsList.tsx:217
 #: app/src/react/features/roles/queries.ts:27
 #: app/src/react/features/settings/categories.ts:33
 msgid "Plugins"
@@ -6490,6 +6540,14 @@ msgstr ""
 msgid "Requires a free shipping method that accepts coupons."
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:51
+msgid "Requires PHP"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginDetails.tsx:49
+msgid "Requires WordPress"
+msgstr ""
+
 #: app/src/react/features/media/ImageEditor.tsx:357
 msgid "Reset"
 msgstr ""
@@ -6566,7 +6624,7 @@ msgstr ""
 msgid "Restored"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:61
+#: app/src/react/features/plugins/PluginRepository.tsx:62
 msgid "Results come from WordPress.org. Only what you type is sent there."
 msgstr ""
 
@@ -6805,6 +6863,10 @@ msgstr ""
 msgid "Scheduled Posts"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:19
+msgid "Screenshots"
+msgstr ""
+
 #: app/src/react/data/EntityPicker.tsx:96
 #: app/src/react/form/SearchInput.tsx:57
 #: app/src/react/shell/search/CommandPalette.tsx:167
@@ -6848,7 +6910,7 @@ msgstr ""
 msgid "Search customers by name or email"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:67
+#: app/src/react/features/plugins/PluginRepository.tsx:68
 msgid "Search for a plugin to add it to this site."
 msgstr ""
 
@@ -6856,7 +6918,7 @@ msgstr ""
 msgid "Search for products above to add them to the order."
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:166
+#: app/src/react/features/plugins/PluginsList.tsx:219
 msgid "Search installed plugins"
 msgstr ""
 
@@ -6928,8 +6990,8 @@ msgstr ""
 msgid "Search the log"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:57
 #: app/src/react/features/plugins/PluginRepository.tsx:58
+#: app/src/react/features/plugins/PluginRepository.tsx:59
 msgid "Search the plugin directory"
 msgstr ""
 
@@ -7676,6 +7738,10 @@ msgstr ""
 msgid "Test notification: %s"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:50
+msgid "Tested up to"
+msgstr ""
+
 #: app/src/react/ui/RichText.tsx:175
 msgid "Text color"
 msgstr ""
@@ -7748,6 +7814,10 @@ msgstr ""
 msgid "The database explorer"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:133
+msgid "The details of this plugin could not be loaded."
+msgstr ""
+
 #: app/src/react/features/media/MediaLibrary.tsx:133
 msgid "The download could not be prepared."
 msgstr ""
@@ -7809,8 +7879,8 @@ msgstr ""
 msgid "The people it applied to go back to the menu WordPress builds."
 msgstr ""
 
-#: app/src/react/features/plugins/PluginRepository.tsx:77
-#: app/src/react/features/plugins/queries.ts:106
+#: app/src/react/features/plugins/PluginRepository.tsx:78
+#: app/src/react/features/plugins/queries.ts:184
 msgid "The plugin directory could not be reached."
 msgstr ""
 
@@ -8077,7 +8147,7 @@ msgstr ""
 msgid "Time on page"
 msgstr ""
 
-#: admin/src/Rest/PluginManager.php:331
+#: admin/src/Rest/PluginManager.php:346
 msgid "Timeframe for metrics (hour, day, week, month)"
 msgstr ""
 
@@ -8424,12 +8494,12 @@ msgstr ""
 msgid "Up to %s"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:83
+#: app/src/react/features/plugins/PluginsList.tsx:135
 #: app/src/react/features/products/editor/ProductEditor.tsx:644
 msgid "Update"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:54
+#: app/src/react/features/plugins/PluginsList.tsx:76
 msgid "Update available"
 msgstr ""
 
@@ -8441,7 +8511,11 @@ msgstr ""
 msgid "Update Tag"
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:139
+#: app/src/react/features/plugins/PluginDetails.tsx:120
+msgid "Update to %s"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginsList.tsx:192
 msgid "Updates"
 msgstr ""
 
@@ -8454,7 +8528,7 @@ msgstr ""
 msgid "Upload a file or change the search."
 msgstr ""
 
-#: app/src/react/features/plugins/PluginsList.tsx:150
+#: app/src/react/features/plugins/PluginsList.tsx:203
 msgid "Upload a ZIP"
 msgstr ""
 
@@ -8696,6 +8770,14 @@ msgstr ""
 msgid "Verifique seu e-mail para ativar a conta."
 msgstr ""
 
+#: app/src/react/features/plugins/PluginDetails.tsx:47
+msgid "Version"
+msgstr ""
+
+#: app/src/react/features/plugins/PluginsList.tsx:76
+msgid "Version %s available"
+msgstr ""
+
 #: app/src/react/features/media/ImageEditor.tsx:26
 msgid "Vibrance"
 msgstr ""
@@ -8735,6 +8817,8 @@ msgstr ""
 #: app/src/react/features/design-system/Showcase.tsx:113
 #: app/src/react/features/orders/OrderPreview.tsx:84
 #: app/src/react/features/orders/OrdersList.tsx:284
+#: app/src/react/features/plugins/PluginsList.tsx:104
+#: app/src/react/features/plugins/PluginsList.tsx:151
 msgid "View details"
 msgstr ""
 
@@ -8782,6 +8866,10 @@ msgstr ""
 msgid "View Tag"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginsList.tsx:114
+msgid "View version %s details"
+msgstr ""
+
 #: app/src/react/features/dashboard/cards/analytics.tsx:169
 msgid "Views"
 msgstr ""
@@ -8807,13 +8895,14 @@ msgstr ""
 msgid "Visible on the product page"
 msgstr ""
 
+#: app/src/react/features/plugins/PluginsList.tsx:108
+#: app/src/react/features/plugins/PluginsList.tsx:152
+msgid "Visit plugin site"
+msgstr ""
+
 #: app/src/react/shell/AppSidebar.tsx:278
 #: app/src/react/shell/AppToolbar.tsx:38
 msgid "Visit site"
-msgstr ""
-
-#: app/src/react/features/plugins/PluginsList.tsx:101
-msgid "Visit the plugin site"
 msgstr ""
 
 #: app/src/react/features/dashboard/cards/register.ts:90
@@ -9116,7 +9205,7 @@ msgstr ""
 msgid "You do not have permission to perform this action. Required capability: %s"
 msgstr ""
 
-#: admin/src/Pages/CustomPluginsPage.php:278
+#: admin/src/Pages/CustomPluginsPage.php:172
 #: admin/src/Pages/DummyDataPage.php:172
 #: admin/src/Pages/RoleEditorPage.php:152
 #: admin/src/Rest/PostsTables.php:153

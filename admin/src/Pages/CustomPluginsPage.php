@@ -3,6 +3,7 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
+use MeuMouse\Flexify_Dashboard\Rest\InstalledPlugins;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 
 defined('ABSPATH') || exit;
@@ -131,123 +132,16 @@ class CustomPluginsPage {
         }
 
         $base_url = plugins_url( 'flexify-dashboard/' );
-        $formatted_plugins = $this->get_formatted_plugins();
+
+        // Printed here rather than fetched: the links plugins add to their row are only
+        // registered inside the admin, and a REST request is not the admin.
+        InstalledPlugins::print_script();
 
         wp_print_script_tag( array(
             'id'      => 'fd-plugins-script',
             'src'     => esc_url( $base_url . 'app/dist/' . $script_name ),
-            'plugins' => esc_attr( wp_json_encode( $formatted_plugins ) ),
             'type'    => 'module',
         ) );
-    }
-
-
-    /**
-     * Retrieves and formats installed plugins data.
-     *
-     * @since 2.0.0
-     * @return array
-     */
-    private function get_formatted_plugins() {
-        $installed_plugins = get_plugins();
-        $plugin_updates = get_plugin_updates();
-        $auto_updates = (array) get_site_option( 'auto_update_plugins', array() );
-        $formatted_plugins = array();
-
-        foreach ( $installed_plugins as $plugin_path => $plugin_data ) {
-            $formatted_plugins[ $plugin_path ] = $this->prepare_plugin_data(
-                $plugin_path,
-                $plugin_data,
-                $plugin_updates,
-                $auto_updates
-            );
-        }
-
-        return $formatted_plugins;
-    }
-
-
-    /**
-     * Prepares plugin data for frontend consumption.
-     *
-     * @since 2.0.0
-     * @param string $plugin_path Plugin file path.
-     * @param array  $plugin_data Plugin data.
-     * @param array  $plugin_updates Available plugin updates.
-     * @param array  $auto_updates Plugins with auto updates enabled.
-     * @return array
-     */
-    private function prepare_plugin_data( $plugin_path, $plugin_data, $plugin_updates, $auto_updates ) {
-        $is_active = is_plugin_active( $plugin_path );
-        $slug_parts = explode( '/', $plugin_path );
-        $base_slug = isset( $slug_parts[0] ) ? $slug_parts[0] : $plugin_path;
-
-        $plugin_data['active'] = $is_active;
-        $plugin_data['has_update'] = array_key_exists( $plugin_path, $plugin_updates );
-        $plugin_data['auto_update_enabled'] = in_array( $plugin_path, $auto_updates, true );
-        $plugin_data['splitSlug'] = sanitize_key( $base_slug );
-        $plugin_data['slug'] = $plugin_path;
-        $plugin_data['action_links'] = $this->get_plugin_action_links( $plugin_path, $plugin_data );
-
-        if ( $plugin_data['has_update'] && isset( $plugin_updates[ $plugin_path ]->update->new_version ) ) {
-            $plugin_data['new_version'] = sanitize_text_field( $plugin_updates[ $plugin_path ]->update->new_version );
-        }
-
-        return $plugin_data;
-    }
-
-
-    /**
-     * Retrieves cleaned action links for a plugin.
-     *
-     * @since 2.0.0
-     * @param string $plugin_path Plugin file path.
-     * @param array  $plugin_data Plugin data.
-     * @return array
-     */
-    private function get_plugin_action_links( $plugin_path, $plugin_data ) {
-        $action_links = apply_filters( 'plugin_action_links_' . $plugin_path, array(), $plugin_path, $plugin_data, '' );
-        $row_meta = apply_filters( 'plugin_row_meta', array(), $plugin_path, $plugin_data, '' );
-
-        return array_reduce(
-            array_merge( $action_links, $row_meta ),
-            function( $links, $link ) {
-                if ( ! is_string( $link ) ) {
-                    return $links;
-                }
-
-                if ( preg_match( '/<a.*?href=["\'](.*?)["\'].*?>(.*?)<\/a>/i', $link, $matches ) ) {
-                    $links[] = array(
-                        'url'  => esc_url_raw( $matches[1] ),
-                        'text' => wp_strip_all_tags( $matches[2] ),
-                        'type' => $this->detect_link_type( $link ),
-                    );
-                }
-
-                return $links;
-            },
-            array()
-        );
-    }
-
-
-    /**
-     * Detects the link type based on the anchor HTML.
-     *
-     * @since 2.0.0
-     * @param string $link Raw link HTML.
-     * @return string
-     */
-    private function detect_link_type( $link ) {
-        if ( false !== strpos( $link, 'settings' ) ) {
-            return 'settings';
-        }
-
-        if ( false !== strpos( $link, 'documentation' ) ) {
-            return 'documentation';
-        }
-
-        return 'other';
     }
 
 

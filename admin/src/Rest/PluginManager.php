@@ -304,6 +304,21 @@ class PluginManager {
 
 		register_rest_route(
 			self::REST_NAMESPACE,
+			'/plugin/information/(?P<slug>' . self::SLUG_PATTERN . ')',
+			array(
+				'methods' => 'GET',
+				'callback' => array( __CLASS__, 'get_plugin_information' ),
+				'permission_callback' => function( WP_REST_Request $request ) {
+					return RestPermissionChecker::check_permissions( $request, 'install_plugins' );
+				},
+				'args' => array(
+					'slug' => $slug_arg_schema,
+				),
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
 			'/plugins/performance/(?P<slug>' . self::SLUG_PATTERN . ')',
 			array(
 				'methods' => 'GET',
@@ -961,6 +976,104 @@ class PluginManager {
 
 
 	/**
+	 * What "View details" shows: the plugin's card in the directory, or in its own updater.
+	 *
+	 * `plugins_api()` asks the `plugins_api` filter first, which is how plugins hosted
+	 * elsewhere answer for themselves. The sections arrive as HTML from a third party and
+	 * are cut down to the tags core allows on its own details screen.
+	 *
+	 * @since 4.2.0
+	 * @param WP_REST_Request $request REST request object.
+	 * @return WP_REST_Response
+	 */
+	public static function get_plugin_information( WP_REST_Request $request ) {
+		$info = plugins_api(
+			'plugin_information',
+			array(
+				'slug' => $request->get_param( 'slug' ),
+				'fields' => array(
+					'banners' => true,
+					'icons' => true,
+					'reviews' => false,
+					'downloaded' => false,
+					'active_installs' => true,
+					'short_description' => false,
+				),
+			)
+		);
+
+		if ( is_wp_error( $info ) ) {
+			return self::response( false, $info->get_error_message(), 404 );
+		}
+
+		$info = (array) $info;
+		$allowed_tags = array(
+			'a' => array( 'href' => array(), 'title' => array(), 'target' => array() ),
+			'abbr' => array( 'title' => array() ),
+			'acronym' => array( 'title' => array() ),
+			'code' => array(),
+			'pre' => array(),
+			'em' => array(),
+			'strong' => array(),
+			'div' => array(),
+			'p' => array(),
+			'ul' => array(),
+			'ol' => array(),
+			'li' => array(),
+			'h1' => array(),
+			'h2' => array(),
+			'h3' => array(),
+			'h4' => array(),
+			'h5' => array(),
+			'h6' => array(),
+			'img' => array( 'src' => array(), 'alt' => array() ),
+			'blockquote' => array( 'cite' => true ),
+			'br' => array(),
+		);
+
+		$sections = array();
+
+		foreach ( (array) ( isset( $info['sections'] ) ? $info['sections'] : array() ) as $name => $html ) {
+			$html = trim( wp_kses( (string) $html, $allowed_tags ) );
+
+			if ( '' !== $html && 'reviews' !== $name ) {
+				$sections[ sanitize_key( $name ) ] = $html;
+			}
+		}
+
+		$text = function( $key ) use ( $info ) {
+			return isset( $info[ $key ] ) && is_scalar( $info[ $key ] ) ? sanitize_text_field( (string) $info[ $key ] ) : '';
+		};
+
+		$urls = function( $key ) use ( $info ) {
+			return array_map( 'esc_url_raw', array_filter( (array) ( isset( $info[ $key ] ) ? $info[ $key ] : array() ), 'is_string' ) );
+		};
+
+		return new WP_REST_Response(
+			array(
+				'success' => true,
+				'name' => $text( 'name' ),
+				'slug' => $text( 'slug' ),
+				'version' => $text( 'version' ),
+				'author' => wp_strip_all_tags( isset( $info['author'] ) ? (string) $info['author'] : '' ),
+				'homepage' => esc_url_raw( isset( $info['homepage'] ) ? (string) $info['homepage'] : '' ),
+				'requires' => $text( 'requires' ),
+				'requires_php' => $text( 'requires_php' ),
+				'tested' => $text( 'tested' ),
+				'last_updated' => $text( 'last_updated' ),
+				'rating' => isset( $info['rating'] ) ? (float) $info['rating'] : null,
+				'num_ratings' => isset( $info['num_ratings'] ) ? (int) $info['num_ratings'] : 0,
+				'active_installs' => isset( $info['active_installs'] ) ? (int) $info['active_installs'] : 0,
+				'banners' => $urls( 'banners' ),
+				'icons' => $urls( 'icons' ),
+				'sections' => $sections,
+			),
+			200
+		);
+	}
+
+
+	/**
 	 * Get plugin performance metrics.
 	 *
 	 * @since 2.0.0
@@ -1048,59 +1161,10 @@ class PluginManager {
 	public static function get_plugins_list( WP_REST_Request $request ) {
 		unset( $request );
 
-		if ( ! function_exists( 'get_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$all_plugins = get_plugins();
-		$active_plugins = get_option( 'active_plugins', array() );
-		$update_plugins = get_plugin_updates();
-		$auto_updates = (array) get_site_option( 'auto_update_plugins', array() );
-
-		$update_slugs = array();
-
-		if ( ! empty( $update_plugins ) ) {
-			foreach ( $update_plugins as $plugin_file => $plugin_data ) {
-				unset( $plugin_data );
-				$update_slugs[] = $plugin_file;
-			}
-		}
-
-		$formatted_plugins = array();
-
-		foreach ( $all_plugins as $plugin_file => $plugin_data ) {
-			$is_active = in_array( $plugin_file, $active_plugins, true );
-			$has_update = in_array( $plugin_file, $update_slugs, true );
-			$auto_update_enabled = in_array( $plugin_file, $auto_updates, true );
-
-			$formatted_plugins[ $plugin_file ] = array(
-				'Name' => $plugin_data['Name'],
-				'PluginURI' => $plugin_data['PluginURI'],
-				'Version' => $plugin_data['Version'],
-				'Description' => $plugin_data['Description'],
-				'Author' => $plugin_data['Author'],
-				'AuthorURI' => $plugin_data['AuthorURI'],
-				'TextDomain' => $plugin_data['TextDomain'],
-				'DomainPath' => $plugin_data['DomainPath'],
-				'Network' => $plugin_data['Network'],
-				'RequiresWP' => isset( $plugin_data['RequiresWP'] ) ? $plugin_data['RequiresWP'] : '',
-				'RequiresPHP' => isset( $plugin_data['RequiresPHP'] ) ? $plugin_data['RequiresPHP'] : '',
-				'active' => $is_active,
-				'slug' => $plugin_file,
-				'has_update' => $has_update,
-				'deleted' => false,
-				'auto_update_enabled' => $auto_update_enabled,
-				'splitSlug' => self::get_base_slug_from_plugin_file( $plugin_file ),
-				'action_links' => self::normalize_plugin_links(
-					apply_filters( 'plugin_action_links_' . $plugin_file, array(), $plugin_file, $plugin_data, '' )
-				),
-			);
-		}
-
 		return new WP_REST_Response(
 			array(
 				'success' => true,
-				'plugins' => $formatted_plugins,
+				'plugins' => InstalledPlugins::all(),
 			),
 			200
 		);

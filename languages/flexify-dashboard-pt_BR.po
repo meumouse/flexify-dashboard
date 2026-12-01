@@ -9396,3 +9396,69 @@ msgstr "Data inicial dos dados de analytics (AAAA-MM-DD ou ISO 8601)"
 #: admin/src/Rest/Analytics.php:226
 msgid "Start date for chart data (YYYY-MM-DD or ISO 8601)"
 msgstr "Data inicial dos dados do gráfico (AAAA-MM-DD ou ISO 8601)"
+
+msgid "Visit plugin site"
+msgstr "Visitar site do plugin"
+
+msgid "View version %s details"
+msgstr "Ver detalhes da versão %s"
+
+msgid "Version %s available"
+msgstr "Versão %s disponível"
+
+msgid "By %s"
+msgstr "Por %s"
+
+msgid "Disable auto-updates"
+msgstr "Desativar atualizações automáticas"
+
+msgid "Enable auto-updates"
+msgstr "Ativar atualizações automáticas"
+
+msgid "Plugin homepage"
+msgstr "Página do plugin"
+
+msgid "Update to %s"
+msgstr "Atualizar para %s"
+
+msgid "The details of this plugin could not be loaded."
+msgstr "Não foi possível carregar os detalhes deste plugin."
+
+msgid "Plugin details"
+msgstr "Detalhes do plugin"
+
+msgid "Installation"
+msgstr "Instalação"
+
+msgid "FAQ"
+msgstr "Perguntas frequentes"
+
+msgid "Screenshots"
+msgstr "Capturas de tela"
+
+msgid "Changelog"
+msgstr "Registro de alterações"
+
+msgid "Other notes"
+msgstr "Outras notas"
+
+msgid "Version"
+msgstr "Versão"
+
+msgid "Last updated"
+msgstr "Última atualização"
+
+msgid "Requires WordPress"
+msgstr "Requer WordPress"
+
+msgid "Tested up to"
+msgstr "Testado até"
+
+msgid "Requires PHP"
+msgstr "Requer PHP"
+
+msgid "Active installations"
+msgstr "Instalações ativas"
+
+msgid "%s ratings"
+msgstr "%s avaliações"

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { decodeHtml, stripTags } from '@/react/lib/html';
 import { __, sprintf } from '@/react/lib/i18n';
 import { Badge, Button, Card, Icon, SearchInput, Skeleton } from '@/react/ui';
+import { PluginIcon } from '@/react/features/plugins/PluginIcon';
 import { usePluginActions, useRepositorySearch, type Plugin, type RepoPlugin } from '@/react/features/plugins/queries';
 
 /**
@@ -30,7 +31,7 @@ export const formatInstalls = (count?: number): string => {
 	return `${count}+`;
 };
 
-const Stars = ({ rating }: { rating?: number }) => {
+export const Stars = ({ rating }: { rating?: number }) => {
 	// The directory rates out of 100; people read stars.
 	const stars = Math.round(((rating ?? 0) / 100) * 5);
 
@@ -90,13 +91,7 @@ export const PluginRepository = ({ installed }: { installed: Plugin[] }) => {
 							<li key={plugin.slug}>
 								<Card className="flex h-full flex-col">
 									<div className="mb-3 flex items-start gap-3">
-										{plugin.icons?.['1x'] || plugin.icons?.default ? (
-											<img src={plugin.icons['1x'] ?? plugin.icons.default} alt="" aria-hidden className="h-12 w-12 shrink-0 rounded-lg object-cover" />
-										) : (
-											<span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400 dark:bg-gray-800">
-												<Icon name="extension" className="text-theme-xl" />
-											</span>
-										)}
+										<PluginIcon src={plugin.icons?.['1x'] ?? plugin.icons?.default} />
 
 										<div className="min-w-0 flex-1">
 											<h3 className="truncate text-theme-sm font-semibold text-gray-900 dark:text-gray-100">{decodeHtml(plugin.name)}</h3>
