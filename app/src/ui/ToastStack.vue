@@ -1,59 +1,139 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import Icon from '@/ui/icons/Icon.vue';
-import IconButton from './IconButton.vue';
 import type { NoticeTone } from './Notice.vue';
-import { useToasts, type ToastPosition, type ToastStyle } from '@/composables/useToasts';
+import { useToasts, type ToastAction } from '@/composables/useToasts';
 import { __ } from '@/core/i18n';
 
 /**
- * Toasts of both panels (the MeuMouse toast of the settings screens: colored header with the icon,
- * the title and the close button, the message below and a bar counting down to the auto close).
- * Styled by the `toast` component tokens (`--fd-ui-toast-*`: the merchant's appearance on the customer
- * panel, `Appearance\Admin_Theme` on the admin) and, on the customer panel, placed by the layout
- * (`toast_position`, `toast_style`). Reads the shared queue (`useToasts()`).
+ * Toasts of the panel, laid out like Sonner: a pile in the bottom right corner where the newest
+ * toast is in front and up to two older ones peek from behind it, scaled down. Pointing at the pile
+ * (or moving the focus into it) fans it out into a list and stops the countdowns; on a touch screen a
+ * toast is dismissed by swiping it right or down. Styled by the `toast` component tokens
+ * (`--fd-ui-toast-*`): the icon takes the color of the tone, and a toast may bring actions under its
+ * message. Reads the shared queue (`useToasts()`); takes no props.
  */
-const props = withDefaults(
-  defineProps<{
-    position?: ToastPosition;
-    variant?: ToastStyle;
-    /** Bottom positions clear the phone bottom bar. */
-    raised?: boolean;
-    /** Header title of the toasts that bring none; the tone name when empty. */
-    title?: string;
-  }>(),
-  { position: 'top-right', variant: 'header', raised: false, title: '' },
-);
+const { toasts, dismiss, pause, resume } = useToasts();
 
-const { toasts, dismiss, hold } = useToasts();
+/** Toasts drawn at once; older ones wait, invisible, for a place. */
+const VISIBLE = 3;
+/** Pixels between two toasts of the open list, and how much of each older toast peeks out of the pile. */
+const GAP = 14;
+/** Pixels a toast has to be dragged before letting go dismisses it. */
+const SWIPE_THRESHOLD = 45;
 
 const stack = ref<HTMLElement | null>(null);
+const hovered = ref(false);
+const focused = ref(false);
+const hidden = ref(false);
 /** Where the focus was before it entered the stack: it goes back there when the last focused toast closes. */
 let returnTo: HTMLElement | null = null;
 
-function onStackFocusIn(event: FocusEvent): void {
+const expanded = computed(() => hovered.value || focused.value);
+
+watch(
+  () => expanded.value || hidden.value,
+  (reading) => (reading ? pause() : resume()),
+);
+
+// A toast that closes under the pointer sends no `mouseleave`: without this the pile would stay open.
+watch(
+  () => toasts.length,
+  (length) => {
+    if (length <= 1) {
+      hovered.value = false;
+    }
+  },
+);
+
+function onVisibilityChange(): void {
+  hidden.value = document.hidden;
+}
+
+/**
+ * Natural height of each toast, by id. The pile gives every toast the height of the front one, so the
+ * real heights can't be read back from the boxes: they are measured on the content inside them.
+ */
+const heights = reactive<Record<number, number>>({});
+
+const observer = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    const content = target as HTMLElement;
+    const box = content.parentElement;
+    const id = Number(box?.dataset.fdToastId);
+
+    if (!box || !content.isConnected) {
+      observer.unobserve(content);
+      delete heights[id];
+    } else {
+      heights[id] = content.offsetHeight + box.offsetHeight - box.clientHeight;
+    }
+  }
+});
+
+function observe(content: unknown): void {
+  if (content instanceof HTMLElement) {
+    observer.observe(content);
+  }
+}
+
+onMounted(() => document.addEventListener('visibilitychange', onVisibilityChange));
+
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+  observer.disconnect();
+  resume();
+});
+
+/** Place of each toast, in queue order (oldest first): the pile when closed, a list when open. */
+const layout = computed(() => {
+  const last = toasts.length - 1;
+  const frontHeight = heights[toasts[last]?.id];
+  const px = (value: number | undefined) => (value ? `${value}px` : undefined);
+  let offset = 0;
+
+  return toasts
+    .map((toast, index) => ({ toast, behind: last - index }))
+    .reverse()
+    .map(({ toast, behind }) => {
+      const own = heights[toast.id];
+      const style = expanded.value
+        ? { transform: `translateY(${-offset}px)`, height: px(own) }
+        : { transform: `translateY(${-behind * GAP}px) scale(${1 - behind * 0.05})`, height: px(frontHeight) };
+
+      offset += (own ?? 0) + GAP;
+
+      const waiting = behind >= VISIBLE;
+
+      // Hidden by inline style, not by an `opacity-0` class: the enter transition removes its own
+      // `opacity-0` from the element when it ends and would take this one with it.
+      return { front: behind === 0, waiting, style: { ...style, opacity: waiting ? 0 : undefined } };
+    })
+    .reverse();
+});
+
+function onFocusIn(event: FocusEvent): void {
   const from = event.relatedTarget as HTMLElement | null;
 
   if (from && !stack.value?.contains(from)) {
     returnTo = from;
   }
+
+  focused.value = true;
 }
 
-/** A toast keeps itself open while the focus is inside it (a customer reading or reaching its button). */
-function onToastFocusOut(event: FocusEvent, id: number): void {
-  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
-    hold(id, false);
-  }
+function onFocusOut(event: FocusEvent): void {
+  focused.value = !!stack.value?.contains(event.relatedTarget as Node | null);
 }
 
 /** Close a toast by hand; when it had the focus, the focus moves to the next toast or back to where it came from. */
 function close(id: number): void {
   const index = toasts.findIndex((toast) => toast.id === id);
-  const focused = !!stack.value?.contains(document.activeElement);
+  const hadFocus = !!stack.value?.contains(document.activeElement);
 
   dismiss(id);
 
-  if (!focused) {
+  if (!hadFocus) {
     return;
   }
 
@@ -62,107 +142,162 @@ function close(id: number): void {
   void nextTick(() => {
     const target = next ? stack.value?.querySelector<HTMLElement>(`[data-fd-toast-id="${next.id}"] [data-fd-action="toast-close"]`) : returnTo;
 
+    focused.value = !!next;
     target?.focus();
   });
 }
 
+let swipe: { box: HTMLElement; x: number; y: number; axis: 'x' | 'y' | null; amount: number } | null = null;
+
+/**
+ * Swiping is for touch and pen only: with a mouse the same drag selects the text, and an admin has
+ * to be able to copy an error message out of a toast.
+ */
+function onPointerDown(event: PointerEvent): void {
+  const box = event.currentTarget as HTMLElement;
+
+  if (event.pointerType === 'mouse' || (event.target as HTMLElement).closest('button')) {
+    return;
+  }
+
+  box.setPointerCapture(event.pointerId);
+  // The toast follows the finger: the transition would make it lag behind.
+  box.style.transition = 'none';
+  swipe = { box, x: event.clientX, y: event.clientY, axis: null, amount: 0 };
+}
+
+function onPointerMove(event: PointerEvent): void {
+  if (!swipe) {
+    return;
+  }
+
+  const x = event.clientX - swipe.x;
+  const y = event.clientY - swipe.y;
+
+  swipe.axis ??= Math.abs(x) > Math.abs(y) ? 'x' : 'y';
+  // Only towards the corner the toasts come from: right or down.
+  swipe.amount = Math.max(0, swipe.axis === 'x' ? x : y);
+  swipe.box.style.translate = swipe.axis === 'x' ? `${swipe.amount}px 0` : `0 ${swipe.amount}px`;
+}
+
+function onPointerUp(id: number): void {
+  if (!swipe) {
+    return;
+  }
+
+  const { box, amount } = swipe;
+
+  swipe = null;
+  box.style.transition = '';
+  box.style.translate = '';
+
+  if (amount >= SWIPE_THRESHOLD) {
+    dismiss(id);
+  }
+}
+
+/** An action answers the toast: it runs, and the toast has nothing left to say. */
+function run(id: number, action: Readonly<ToastAction>): void {
+  action.onClick();
+  close(id);
+}
+
 /** Static class names only: Tailwind scans the source and can't see classes built at runtime. */
-const top = 'top-[calc(var(--wp-admin--admin-bar--height,0px)_+_1rem)]';
-
-const placement = computed(() => {
-  const bottom = props.raised ? 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-4' : 'bottom-4';
-
-  return {
-    'top-right': `${top} right-4`,
-    'top-center': `${top} left-1/2 -translate-x-1/2`,
-    'top-left': `${top} left-4`,
-    'bottom-right': `${bottom} right-4`,
-    'bottom-center': `${bottom} left-1/2 -translate-x-1/2`,
-    'bottom-left': `${bottom} left-4`,
-  }[props.position] ?? `${top} right-4`;
-});
-
-const fromTop = computed(() => props.position.startsWith('top'));
-
-const tones: Record<NoticeTone, { icon: string; title: string; fill: string; header: string; text: string; border: string }> = {
-  success: { icon: 'check-circle', title: __('Success'), fill: 'bg-(--fd-ui-toast-success)', header: 'text-(--fd-ui-toast-header-text)', text: 'text-(--fd-ui-toast-success)', border: 'border-l-(--fd-ui-toast-success)' },
-  error: { icon: 'alert-circle', title: __('Error'), fill: 'bg-(--fd-ui-toast-error)', header: 'text-(--fd-ui-toast-header-text)', text: 'text-(--fd-ui-toast-error)', border: 'border-l-(--fd-ui-toast-error)' },
-  info: { icon: 'info-circle', title: __('Information'), fill: 'bg-(--fd-ui-toast-info)', header: 'text-(--fd-ui-toast-header-text)', text: 'text-(--fd-ui-toast-info)', border: 'border-l-(--fd-ui-toast-info)' },
-  warning: { icon: 'alert-triangle', title: __('Warning'), fill: 'bg-(--fd-ui-toast-warning)', header: 'text-(--fd-ui-toast-warning-header-text)', text: 'text-(--fd-ui-toast-warning)', border: 'border-l-(--fd-ui-toast-warning)' },
+const tones: Record<NoticeTone, { icon: string; color: string }> = {
+  success: { icon: 'check-circle', color: 'text-(--fd-ui-toast-success)' },
+  error: { icon: 'alert-circle', color: 'text-(--fd-ui-toast-error)' },
+  info: { icon: 'info-circle', color: 'text-(--fd-ui-toast-info)' },
+  warning: { icon: 'alert-triangle', color: 'text-(--fd-ui-toast-warning)' },
 };
 </script>
 
 <template>
-  <!-- Fixed, but rendered inside the mount point so tokens and the reset still apply. A named region, so it can be found from the landmarks. -->
+  <!--
+    Fixed, but rendered inside the mount point so tokens and the reset still apply. A named region, so
+    it can be found from the landmarks. It has no height of its own (the toasts are absolute), so it
+    never covers the page. On a phone it sits above the tab bar.
+  -->
   <div
     ref="stack"
-    :class="['pointer-events-none fixed z-[100000] w-[min(var(--fd-ui-toast-width),calc(100vw_-_2rem))]', placement]"
+    class="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-[100000] w-[min(var(--fd-ui-toast-width),calc(100vw_-_2rem))] sm:bottom-6 sm:right-6"
     role="region"
     :aria-label="__('Notifications')"
     aria-live="polite"
     aria-atomic="false"
     data-fd-component="toast-stack"
-    :data-fd-variant="variant"
-    @focusin="onStackFocusIn"
+    :data-fd-expanded="expanded"
+    @focusin="onFocusIn"
+    @focusout="onFocusOut"
+    @mouseenter="hovered = true"
+    @mousemove="hovered = true"
+    @mouseleave="hovered = false"
   >
-    <TransitionGroup
-      tag="div"
-      class="flex flex-col gap-3"
-      enter-active-class="transition duration-200 ease-out motion-reduce:transition-none"
-      :enter-from-class="fromTop ? '-translate-y-2 opacity-0' : 'translate-y-2 opacity-0'"
-      leave-active-class="transition duration-200 ease-in motion-reduce:transition-none"
-      leave-to-class="opacity-0"
-    >
+    <TransitionGroup enter-from-class="translate-y-full opacity-0" leave-to-class="translate-y-full opacity-0">
+      <!--
+        The place in the pile is the inline `transform`; entering, leaving and swiping use the separate
+        `translate` property, so the two never overwrite each other. The `after` strip fills the gap
+        above each toast of the open list, so the pointer crossing it doesn't close the list.
+      -->
       <article
-        v-for="toast in toasts"
+        v-for="(toast, index) in toasts"
         :key="toast.id"
         :class="[
-          'pointer-events-auto relative overflow-hidden rounded-xl bg-(--fd-ui-toast-bg) text-(--fd-ui-toast-text) shadow-(--fd-ui-toast-shadow)',
-          variant === 'minimal' ? ['border border-l-4 border-(--fd-ui-card-border)', tones[toast.tone].border] : '',
+          'absolute inset-x-0 bottom-0 touch-none rounded-xl border border-(--fd-ui-card-border) bg-(--fd-ui-toast-bg) text-(--fd-ui-toast-text) shadow-(--fd-ui-toast-shadow)',
+          'transition-[transform,translate,opacity,height] duration-400 ease-out motion-reduce:transition-none',
+          'after:absolute after:inset-x-0 after:bottom-full after:h-4',
+          layout[index].waiting && 'pointer-events-none',
         ]"
+        :style="layout[index].style"
         :role="toast.tone === 'error' ? 'alert' : 'status'"
         data-fd-component="toast"
         :data-fd-variant="toast.tone"
         :data-fd-toast-id="toast.id"
-        @focusin="hold(toast.id, true)"
-        @focusout="onToastFocusOut($event, toast.id)"
+        :data-fd-front="layout[index].front"
+        @pointerdown="onPointerDown"
+        @pointermove="onPointerMove"
+        @pointerup="onPointerUp(toast.id)"
+        @pointercancel="onPointerUp(toast.id)"
       >
-        <template v-if="variant === 'header'">
-          <header :class="['flex items-center gap-2 px-4 py-2 font-bold', tones[toast.tone].fill, tones[toast.tone].header]">
-            <Icon :icon="tones[toast.tone].icon" :size="20" />
-            <span class="mr-auto min-w-0 truncate text-theme-sm">{{ toast.title || title || tones[toast.tone].title }}</span>
-            <!-- Plain close button of the MeuMouse toast: the icon alone, brighter on hover and focus. -->
-            <button
-              type="button"
-              class="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-current opacity-60 transition-opacity hover:opacity-90 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-current"
-              :aria-label="__('Close')"
-              data-fd-action="toast-close"
-              @click="close(toast.id)"
-            >
-              <Icon icon="x" :size="18" />
-            </button>
-          </header>
-          <div class="px-4 py-4 text-theme-sm leading-6">{{ toast.message }}</div>
-        </template>
-
-        <div v-else class="flex items-start gap-3 py-3 pl-3 pr-2">
-          <Icon :icon="tones[toast.tone].icon" :size="20" :class="['mt-0.5 shrink-0', tones[toast.tone].text]" />
-          <div class="min-w-0 flex-1 text-theme-sm leading-6">
-            <p v-if="toast.title" class="font-semibold">{{ toast.title }}</p>
-            <p>{{ toast.message }}</p>
-          </div>
-          <IconButton icon="x" :label="__('Close')" size="sm" class="-mt-0.5" data-fd-action="toast-close" @click="close(toast.id)" />
-        </div>
-
+        <!-- In the pile only the front toast shows its content: the ones behind it are just edges. -->
         <div
-          v-if="toast.timeout > 0"
+          :ref="observe"
           :class="[
-            'h-[3px] w-full origin-left animate-fd-toast-progress motion-reduce:animate-none',
-            variant === 'minimal' && 'absolute inset-x-0 bottom-0',
-            tones[toast.tone].fill,
+            'flex items-start gap-3 p-4 transition-opacity duration-400 motion-reduce:transition-none',
+            !expanded && !layout[index].front && 'pointer-events-none opacity-0',
           ]"
-          :style="{ animationDuration: `${toast.timeout}ms` }"
-        />
+        >
+          <Icon :icon="tones[toast.tone].icon" :size="20" :class="['shrink-0', tones[toast.tone].color]" />
+          <div class="min-w-0 flex-1 text-theme-sm break-words">
+            <p class="font-semibold">{{ toast.title || toast.message }}</p>
+            <p v-if="toast.title && toast.message" class="mt-1 text-(--fd-ui-color-muted)">{{ toast.message }}</p>
+            <div v-if="toast.actions.length" class="mt-2 flex flex-wrap gap-x-4">
+              <button
+                v-for="action in toast.actions"
+                :key="action.label"
+                type="button"
+                :class="[
+                  'inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-0 py-1 text-theme-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-current',
+                  action.primary ? 'text-(--fd-ui-toast-text)' : 'text-(--fd-ui-color-muted)',
+                ]"
+                data-fd-action="toast-action"
+                @click="run(toast.id, action)"
+              >
+                {{ action.label }}
+                <Icon v-if="action.primary" icon="chevron-right" :size="16" />
+              </button>
+            </div>
+          </div>
+          <!-- The icon alone, on the right. The `before` box makes it a 44px touch target. -->
+          <button
+            type="button"
+            class="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-(--fd-ui-color-muted) before:absolute before:-inset-3 hover:text-(--fd-ui-toast-text) focus-visible:text-(--fd-ui-toast-text) focus-visible:outline-2 focus-visible:outline-current"
+            :aria-label="__('Close')"
+            data-fd-action="toast-close"
+            @click="close(toast.id)"
+          >
+            <Icon icon="x" :size="20" />
+          </button>
+        </div>
       </article>
     </TransitionGroup>
   </div>

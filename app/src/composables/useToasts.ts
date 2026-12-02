@@ -1,6 +1,15 @@
 import { reactive, readonly } from 'vue';
 import type { NoticeTone } from '@/ui/Notice.vue';
 
+/** A button under the message of a toast. */
+export interface ToastAction {
+  label: string;
+  /** Runs on the click; the toast closes right after it. */
+  onClick: () => void;
+  /** The action the toast is there for: drawn stronger, with an arrow. The others are muted. */
+  primary?: boolean;
+}
+
 export interface Toast {
   id: number;
   tone: NoticeTone;
@@ -8,26 +17,22 @@ export interface Toast {
   title?: string;
   /** Milliseconds before it closes on its own; 0 stays until dismissed. */
   timeout: number;
+  /** Buttons under the message; empty for a toast that only informs. */
+  actions: ToastAction[];
 }
-
-/** Corner (or edge center) of the viewport the toasts stack in. */
-export type ToastPosition = 'top-right' | 'top-center' | 'top-left' | 'bottom-right' | 'bottom-center' | 'bottom-left';
-
-/** Look of a toast: a colored header (MeuMouse) or a plain card with a colored accent. */
-export type ToastStyle = 'header' | 'minimal';
 
 export interface ToastOptions {
   title?: string;
   timeout?: number;
+  actions?: ToastAction[];
 }
 
 const state = reactive<{ toasts: Toast[] }>({ toasts: [] });
 const defaults = { timeout: 4000 };
 let next = 1;
-/** Toasts holding the focus: they don't close on their own while the customer is on them. */
-const held = new Set<number>();
-/** Held toasts whose time ran out: they close once the focus leaves. */
-const expired = new Set<number>();
+/** Countdown of each toast that closes on its own; `handle` is unset while the queue is paused. */
+const timers = new Map<number, { handle?: number; startedAt: number; remaining: number }>();
+let paused = false;
 
 /**
  * Default lifetime of the toasts shown from now on (the customer panel follows the appearance
@@ -40,42 +45,56 @@ export function setToastTimeout(timeout: number): void {
 }
 
 /**
- * App-wide toast queue (one per app instance on the page). Toasts disappear after `timeout` ms, but
- * not while they hold the focus (`hold()`); errors stay until dismissed.
+ * App-wide toast queue (one per app instance on the page). Toasts disappear after `timeout` ms, and
+ * the countdown stops while the queue is paused (`pause()`: someone is reading it); errors stay
+ * until dismissed.
  */
 export function useToasts() {
   function dismiss(id: number): void {
     const index = state.toasts.findIndex((toast) => toast.id === id);
 
-    held.delete(id);
-    expired.delete(id);
+    window.clearTimeout(timers.get(id)?.handle);
+    timers.delete(id);
 
     if (index !== -1) {
       state.toasts.splice(index, 1);
     }
   }
 
-  /** The time of a toast ran out: it closes now, or when the focus leaves it. */
-  function expire(id: number): void {
-    if (held.has(id)) {
-      expired.add(id);
-    } else {
-      dismiss(id);
+  function start(id: number): void {
+    const timer = timers.get(id);
+
+    if (timer) {
+      timer.startedAt = Date.now();
+      timer.handle = window.setTimeout(() => dismiss(id), timer.remaining);
     }
   }
 
-  /** The focus entered (`true`) or left a toast; leaving closes it when its time already ran out. */
-  function hold(id: number, value: boolean): void {
-    if (value) {
-      held.add(id);
-
+  /** Stop every countdown where it is (the pointer or the focus is on the toasts, or the tab is hidden). */
+  function pause(): void {
+    if (paused) {
       return;
     }
 
-    held.delete(id);
+    paused = true;
 
-    if (expired.has(id)) {
-      dismiss(id);
+    for (const timer of timers.values()) {
+      window.clearTimeout(timer.handle);
+      timer.handle = undefined;
+      timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.startedAt));
+    }
+  }
+
+  /** Pick the countdowns up from where `pause()` left them. */
+  function resume(): void {
+    if (!paused) {
+      return;
+    }
+
+    paused = false;
+
+    for (const id of timers.keys()) {
+      start(id);
     }
   }
 
@@ -83,10 +102,14 @@ export function useToasts() {
     const id = next++;
     const timeout = options.timeout ?? (tone === 'error' ? 0 : defaults.timeout);
 
-    state.toasts.push({ id, tone, message, title: options.title, timeout });
+    state.toasts.push({ id, tone, message, title: options.title, timeout, actions: options.actions ?? [] });
 
     if (timeout > 0) {
-      window.setTimeout(() => expire(id), timeout);
+      timers.set(id, { startedAt: 0, remaining: timeout });
+
+      if (!paused) {
+        start(id);
+      }
     }
 
     return id;
@@ -96,7 +119,8 @@ export function useToasts() {
     toasts: readonly(state).toasts,
     show,
     dismiss,
-    hold,
+    pause,
+    resume,
     success: (message: string, options?: ToastOptions) => show('success', message, options),
     error: (message: string, options?: ToastOptions) => show('error', message, options),
     info: (message: string, options?: ToastOptions) => show('info', message, options),

@@ -83,6 +83,16 @@ async function deleteOrder(): Promise<void> {
 	}
 }
 
+function showActionToast(): void {
+	toasts.success(__('The order and its notes are deleted for good.'), {
+		title: __('Order deleted.'),
+		actions: [
+			{ label: __('Undo'), onClick: () => toasts.info(__('Your changes are live.')) },
+			{ label: __('View order'), onClick: () => undefined, primary: true },
+		],
+	});
+}
+
 const name = ref('Camiseta Básica');
 const status = ref('processing');
 const notes = ref('');
@@ -205,6 +215,15 @@ const percent = computed(() => (value: number) => `${value}%`);
 							<Notice tone="success" :title="__('Saved')">{{ __('Your changes are live.') }}</Notice>
 							<Notice tone="warning" :title="__('Check the stock')" dismissible>{{ __('Two products are running low.') }}</Notice>
 							<Notice tone="error" :title="__('Payment failed')">{{ __('The card was declined.') }}</Notice>
+						</div>
+					</Card>
+					<Card :title="__('Toasts')" class="lg:col-span-2">
+						<div class="flex flex-wrap gap-3">
+							<Button variant="outline" @click="toasts.success(__('Your changes are live.'), { title: __('Saved') })">{{ __('Success') }}</Button>
+							<Button variant="outline" @click="toasts.error(__('The card was declined.'), { title: __('Payment failed') })">{{ __('Error') }}</Button>
+							<Button variant="outline" @click="toasts.warning(__('Two products are running low.'), { title: __('Check the stock') })">{{ __('Warning') }}</Button>
+							<Button variant="outline" @click="toasts.info(__('Pending payment'), { title: __('Processing') })">{{ __('Information') }}</Button>
+							<Button variant="outline" @click="showActionToast">{{ __('With actions') }}</Button>
 						</div>
 					</Card>
 				</div>

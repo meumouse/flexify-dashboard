@@ -85,6 +85,72 @@ test('the actions menu opens next to its trigger and closes on a click outside',
 	await expect(item).toBeHidden();
 });
 
+test('toasts pile up in the corner, fan out under the pointer and close by hand', async ({ page, isMobile }) => {
+	await open(page);
+
+	const trigger = page.getByRole('button', { name: 'Show a toast' });
+	const stack = page.locator('[data-fd-component="toast-stack"]');
+	const toasts = stack.locator('[data-fd-component="toast"]');
+	const front = stack.locator('[data-fd-front="true"]');
+
+	await trigger.click();
+	await trigger.click();
+
+	await expect(toasts).toHaveCount(2);
+	await expect(front).toContainText('Your changes are live.');
+	await expect(stack).toHaveAttribute('data-fd-expanded', 'false');
+	// In the pile the older toast is an edge behind the front one, not a second box above it.
+	await expect.poll(async () => (await toasts.first().boundingBox())!.y - (await front.boundingBox())!.y).toBeGreaterThan(-20);
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '[data-fd-component="toast-stack"]');
+
+	// A touch screen has no pointer to rest on the pile: the list opens with the focus instead.
+	if (isMobile) {
+		await front.getByRole('button', { name: 'Close' }).focus();
+	} else {
+		await front.hover();
+	}
+
+	await expect(stack).toHaveAttribute('data-fd-expanded', 'true');
+	await expect.poll(async () => (await front.boundingBox())!.y - (await toasts.first().boundingBox())!.y).toBeGreaterThan(40);
+
+	// While the list is open the countdown is stopped: both outlive their four seconds.
+	await page.waitForTimeout(4500);
+	await expect(toasts).toHaveCount(2);
+
+	await front.getByRole('button', { name: 'Close' }).click();
+	await expect(toasts).toHaveCount(1);
+	await toasts.getByRole('button', { name: 'Close' }).click();
+	await expect(toasts).toHaveCount(0);
+});
+
+test('a toast takes the tone it was shown with, and an action answers and closes it', async ({ page }) => {
+	await open(page);
+
+	const stack = page.locator('[data-fd-component="toast-stack"]');
+	const front = stack.locator('[data-fd-front="true"]');
+
+	for (const [button, tone] of [['Success', 'success'], ['Error', 'error'], ['Warning', 'warning'], ['Information', 'info']]) {
+		await page.getByRole('button', { name: button, exact: true }).click();
+		await expect(front).toHaveAttribute('data-fd-variant', tone);
+		// A toast that only informs brings no action.
+		await expect(front.locator('[data-fd-action="toast-action"]')).toHaveCount(0);
+		await front.getByRole('button', { name: 'Close' }).click();
+		await expect(stack.locator('[data-fd-component="toast"]')).toHaveCount(0);
+	}
+
+	await page.getByRole('button', { name: 'With actions' }).click();
+	await expect(front).toContainText('Order deleted.');
+	await expect(front.getByRole('button', { name: 'View order' })).toBeVisible();
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '[data-fd-component="toast-stack"]');
+
+	// The action runs (here it shows another toast) and the one it belonged to is gone.
+	await front.getByRole('button', { name: 'Undo' }).click();
+	await expect(stack.locator('[data-fd-component="toast"]')).toHaveCount(1);
+	await expect(front).toHaveAttribute('data-fd-variant', 'info');
+});
+
 test('the drawer closes on a click on the backdrop', async ({ page }) => {
 	await open(page);
 	await page.getByRole('button', { name: 'Open drawer' }).click();

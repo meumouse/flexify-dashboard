@@ -163,7 +163,6 @@ dialog.fd-dialog[data-fd-variant='bottom'][data-closing] {
 	--animate-fd-slide-up: fd-slide-up calc(var(--fd-ui-duration) * 1.4) ease-out;
 	--animate-fd-slide-right: fd-slide-right calc(var(--fd-ui-duration) * 1.5) ease-out;
 	--animate-fd-slide-left: fd-slide-left calc(var(--fd-ui-duration) * 1.5) ease-out;
-	--animate-fd-toast-progress: fd-toast-progress 4s linear forwards;
 }
 
 @keyframes fd-spin {
@@ -203,12 +202,3 @@ dialog.fd-dialog[data-fd-variant='bottom'][data-closing] {
 	}
 }
 
-@keyframes fd-toast-progress {
-	from {
-		transform: scaleX(1);
-	}
-
-	to {
-		transform: scaleX(0);
-	}
-}

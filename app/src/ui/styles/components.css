@@ -104,10 +104,8 @@
 	/* toast */
 	--fd-ui-toast-bg: var(--fd-ui-color-surface);
 	--fd-ui-toast-text: var(--fd-ui-color-text);
-	--fd-ui-toast-header-text: #ffffff;
-	--fd-ui-toast-warning-header-text: #212529;
-	--fd-ui-toast-shadow: lg;
-	--fd-ui-toast-width: 22rem;
+	--fd-ui-toast-shadow: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03);
+	--fd-ui-toast-width: 356px;
 	--fd-ui-toast-success: var(--fd-ui-color-success);
 	--fd-ui-toast-error: var(--fd-ui-color-danger);
 	--fd-ui-toast-info: var(--fd-ui-color-info);

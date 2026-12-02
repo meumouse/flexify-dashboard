@@ -83,7 +83,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Tooltip` | `text`, `placement`, `describe` | Envolve o elemento. Com `describe` falso não vira descrição acessível (quando repete o nome). |
 | `Notice` | `tone`, `title`, `dismissible` | Aviso dentro da tela. |
 | `Banner` | `text`, `tone`, `actionLabel`, `actionUrl`, `dismissible` | Faixa no topo. |
-| `ToastStack` | `position`, `variant` | Desenhado pela casca; telas usam `useToasts`. |
+| `ToastStack` | — | Pilha no canto inferior direito, no modelo do Sonner: o mais novo na frente, abre em lista sob o ponteiro ou o foco (e pausa a contagem), fecha deslizando no toque. Desenhado pela casca; telas usam `useToasts`. |
 
 ## Ícones
 
@@ -96,7 +96,7 @@ Comportamentos reaproveitáveis, em `app/src/composables`:
 | Composable | Para quê |
 |---|---|
 | `useConfirm()` | `await confirm({ title, message, confirmLabel, danger })` → `boolean`. Desenhado pela casca. |
-| `useToasts()` | `success`, `error`, `info`, `warning` (mensagem, `{ title, timeout }`). Erro fica até ser fechado. |
+| `useToasts()` | `success`, `error`, `info`, `warning` (mensagem, `{ title, timeout, actions }`). Erro fica até ser fechado. `actions` é opcional: `{ label, onClick, primary? }`; o clique roda a ação e fecha o toast. |
 | `useMediaPicker()` | Abre a biblioteca de mídia nossa (`wp/v2/media`); opções `title`, `button`, `multiple`, `type`; devolve `{ id, src, url, title, alt }[]`. |
 | `useRouteFilters(defaults)` | Filtros de uma lista no endereço (`#/?status=draft&page=2`): `{ filters, setFilters }`. Valor igual ao padrão sai do endereço. |
 | `useGoBack()` | Volta para a lista de onde se veio, ou para `fallback` quando a página abriu direto no detalhe. |
