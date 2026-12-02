@@ -18,6 +18,10 @@ const VIEWS: Record<string, RouteRecordRaw[]> = {
 	],
 	'tax-options': [{ path: '/', component: () => import('./tax/TaxOptionsView.vue') }],
 	'tax-rates': [{ path: '/', component: () => import('./tax/TaxRatesView.vue') }],
+	emails: [
+		{ path: '/', component: () => import('./emails/EmailsView.vue') },
+		{ path: '/email/:id', component: () => import('./emails/EmailView.vue') },
+	],
 };
 
 /**

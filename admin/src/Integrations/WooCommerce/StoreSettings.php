@@ -74,6 +74,7 @@ class StoreSettings {
 		'checkout' => 'payments',
 		'tax/' => 'tax-options',
 		'tax' => 'tax-rates',
+		'email' => 'emails',
 	);
 
 	/**
@@ -86,6 +87,27 @@ class StoreSettings {
 	const SCHEMA_VIEWS = array( 'schema', 'tax-options', 'emails' );
 
 	/**
+	 * Field types of e-mail and extension settings that are another drawn type under a name of their
+	 * own: the panel draws them as that type.
+	 *
+	 * @since 2.1.0
+	 * @var array
+	 */
+	const TYPE_ALIASES = array(
+		'email_image_url' => 'url',
+		'email_font_family' => 'select',
+	);
+
+	/**
+	 * Field types that are part of WooCommerce's own page (buttons, previews, palette pickers that
+	 * write other fields) and hold no setting: they are neither drawn nor saved.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const PAGE_ONLY_TYPES = array( 'email_color_palette', 'previewing_new_templates', 'email_improvements_button', 'slotfill_placeholder' );
+
+	/**
 	 * Tabs and sections that stay with WooCommerce even when they have fields: they are apps of
 	 * their own (Point of Sale, Blueprint), or lists the native screen manages (API keys, webhooks).
 	 *
@@ -94,7 +116,6 @@ class StoreSettings {
 	 */
 	const NATIVE = array(
 		'shipping' => array( 'pickup_location' ),
-		'email' => array( '*' ),
 		'point-of-sale' => array( '*' ),
 		'advanced' => array( 'keys', 'webhooks', 'woocommerce_com', 'blueprint' ),
 	);
@@ -255,7 +276,17 @@ class StoreSettings {
 			$fields = array();
 
 			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
-				$field['drawn'] = in_array( $field['type'] ?? '', $drawn, true );
+				$type = (string) ( $field['type'] ?? '' );
+
+				if ( in_array( $type, self::PAGE_ONLY_TYPES, true ) ) {
+					continue;
+				}
+
+				if ( isset( self::TYPE_ALIASES[ $type ] ) ) {
+					$field['type'] = self::TYPE_ALIASES[ $type ];
+				}
+
+				$field['drawn'] = in_array( $field['type'], $drawn, true );
 				$fields[] = $field;
 			}
 
@@ -346,6 +377,8 @@ class StoreSettings {
 			'zone' => isset( $_GET['zone_id'] ) ? sanitize_key( wp_unslash( $_GET['zone_id'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			// A payments section names a gateway (`section=bacs`, or its class name); the view opens it.
 			'gateway' => 'checkout' === $tab ? self::get_gateway_id( $section ) : '',
+			// An e-mail section names the e-mail by its class (`wc_email_new_order`); the view opens it.
+			'email' => 'email' === $tab ? self::get_email_id( $section ) : '',
 			'ajax_url' => admin_url( 'admin-ajax.php' ),
 			'nonce' => wp_create_nonce( self::NONCE ),
 		);
@@ -376,6 +409,60 @@ class StoreSettings {
 
 
 	/**
+	 * The e-mail an e-mails section names: WooCommerce links to it by its class name, lowercased.
+	 *
+	 * @since 2.1.0
+	 * @param string $section Section id.
+	 * @return string E-mail id, or ''.
+	 */
+	public static function get_email_id( $section ) {
+		if ( '' === $section ) {
+			return '';
+		}
+
+		foreach ( WC()->mailer()->get_emails() as $email ) {
+			if ( strtolower( get_class( $email ) ) === $section || $email->id === $section ) {
+				return (string) $email->id;
+			}
+		}
+
+		return '';
+	}
+
+
+	/**
+	 * The store's e-mails for the e-mails view, and what its preview needs.
+	 *
+	 * @since 2.1.0
+	 * @return array
+	 */
+	private static function get_emails() {
+		$emails = array();
+
+		foreach ( WC()->mailer()->get_emails() as $email ) {
+			$emails[] = array(
+				'id' => (string) $email->id,
+				'class' => get_class( $email ),
+				'title' => self::plain( $email->get_title() ),
+				'description' => self::plain( $email->get_description() ),
+				'enabled' => $email->is_enabled(),
+				'manual' => $email->is_manual(),
+				'customer' => $email->is_customer_email(),
+				'recipient' => $email->is_customer_email() ? '' : (string) $email->get_recipient(),
+			);
+		}
+
+		return array(
+			'emails' => $emails,
+			'preview_url' => wp_nonce_url( admin_url( '?preview_woocommerce_mail=true' ), 'preview-mail' ),
+			// The nonce WooCommerce's preview routes check (`EmailPreviewRestController::NONCE_KEY`).
+			'preview_nonce' => wp_create_nonce( 'email-preview-nonce' ),
+			'block_editor' => WooCommerce::get_enabled_features()['block_email_editor'] ?? false,
+		);
+	}
+
+
+	/**
 	 * Values of a custom view that are not settings fields.
 	 *
 	 * @since 2.1.0
@@ -383,6 +470,10 @@ class StoreSettings {
 	 * @return array|null
 	 */
 	private static function get_view_values( $view ) {
+		if ( 'emails' === $view ) {
+			return self::get_emails();
+		}
+
 		if ( 'site-visibility' !== $view ) {
 			return null;
 		}

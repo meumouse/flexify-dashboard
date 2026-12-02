@@ -56,6 +56,8 @@ export interface SettingsBoot {
 	zone?: string;
 	/** The payment gateway a payments section names, or ''. */
 	gateway?: string;
+	/** The e-mail an e-mails section names (`wc_email_new_order` → `new_order`), or ''. */
+	email?: string;
 }
 
 /** What a save answers: the section as stored now, and what WooCommerce said about it. */

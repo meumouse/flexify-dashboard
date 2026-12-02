@@ -761,7 +761,7 @@ function flexify_dashboard_e2e_woo_data( bool $on ): array {
 /**
  * WooCommerce options the store settings specs change, put back by `woo-settings off`.
  */
-const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order', 'woocommerce_calc_taxes' );
+const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order', 'woocommerce_calc_taxes', 'woocommerce_new_order_settings' );
 
 /**
  * The shipping zones and classes the specs created (every name starts with `E2E `), or, with
@@ -839,6 +839,12 @@ function flexify_dashboard_e2e_woo_settings( string $mode ): array {
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture.
 		return array( 'rates' => $wpdb->get_col( "SELECT CONCAT( tax_rate_country, ':', tax_rate_state, ':', tax_rate ) FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_name LIKE 'E2E%' ORDER BY tax_rate_order" ) );
+	}
+
+	if ( 'emails' === $mode ) {
+		$settings = (array) get_option( 'woocommerce_new_order_settings', array() );
+
+		return array( 'subject' => (string) ( $settings['subject'] ?? '' ) );
 	}
 
 	if ( 'payments' === $mode ) {

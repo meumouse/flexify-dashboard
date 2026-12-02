@@ -332,6 +332,9 @@
       "Add a Mapbox key to see where your visitors are.": [
         "Adicione uma chave do Mapbox para ver de onde vêm seus visitantes."
       ],
+      "Add a brand…": [
+        "Adicionar uma marca…"
+      ],
       "Add a link": [
         "Adicionar um link"
       ],
@@ -382,6 +385,9 @@
       ],
       "Add coupon": [
         "Adicionar cupom"
+      ],
+      "Add custom field": [
+        "Adicionar campo personalizado"
       ],
       "Add fee": [
         "Adicionar taxa"
@@ -535,6 +541,9 @@
       ],
       "All caught up": [
         "Tudo em dia"
+      ],
+      "All e-mails": [
+        "Todos os e-mails"
       ],
       "All payment methods": [
         "Todos os métodos de pagamento"
@@ -835,6 +844,9 @@
       ],
       "Bounce rate": [
         "Taxa de rejeição"
+      ],
+      "Brands": [
+        "Marcas"
       ],
       "Breadcrumb": [
         "Trilha de navegação"
@@ -1198,6 +1210,9 @@
       ],
       "Core plugin settings and the licence": [
         "Configurações principais do plugin e a licença"
+      ],
+      "Cost of goods": [
+        "Custo do produto"
       ],
       "Could not authenticate with Google Analytics. Please check your service account credentials.": [
         "Não foi possível autenticar com o Google Analytics. Verifique as credenciais da sua conta de serviço."
@@ -1624,6 +1639,15 @@
       ],
       "Duplicate": [
         "Duplicado"
+      ],
+      "E-mail": [
+        "E-mail"
+      ],
+      "E-mail preview": [
+        "Pré-visualização do e-mail"
+      ],
+      "E-mail saved": [
+        "E-mail salvo"
       ],
       "Edit": [
         "Editar"
@@ -2077,6 +2101,9 @@
       ],
       "Full (%1$s × %2$s)": [
         "Completo (%1$s × %2$s)"
+      ],
+      "GTIN, UPC, EAN or ISBN": [
+        "GTIN, UPC, EAN ou ISBN"
       ],
       "Gallery": [
         "Galeria"
@@ -2707,6 +2734,9 @@
       ],
       "Managing the people with an account": [
         "Gerenciar as pessoas com conta"
+      ],
+      "Manual": [
+        "Manual"
       ],
       "Manual refund": [
         "Reembolso manual"
@@ -3349,6 +3379,9 @@
       ],
       "Oldest first": [
         "Mais antigos primeiro"
+      ],
+      "On": [
+        "Ligado"
       ],
       "On backorder": [
         "Sob encomenda"
@@ -4088,6 +4121,9 @@
       "Remove shipping": [
         "Remover entrega"
       ],
+      "Remove the custom field %s": [
+        "Remover o campo personalizado %s"
+      ],
       "Remove them": [
         "Remover"
       ],
@@ -4511,8 +4547,14 @@
       "Select the plugins that should not display available update notices in the Plugins table.": [
         "Selecione os plugins que não devem exibir avisos de atualização disponíveis na tabela Plugins."
       ],
+      "Send a test to": [
+        "Enviar um teste para"
+      ],
       "Send note": [
         "Enviar nota"
+      ],
+      "Send test": [
+        "Enviar teste"
       ],
       "Send the link": [
         "Enviar o link"
@@ -4523,8 +4565,14 @@
       "Senha redefinida com sucesso. Faça login para continuar.": [
         "Senha redefinida com sucesso. Faça login para continuar."
       ],
+      "Sent to customers": [
+        "Enviados aos clientes"
+      ],
       "Sent to the customer after purchase.": [
         "Enviada ao cliente após a compra."
+      ],
+      "Sent to the store": [
+        "Enviados à loja"
       ],
       "Separate emails with commas. Use * as a wildcard, e.g. *@example.com.": [
         "Separe os e-mails com vírgulas. Use * como curinga, ex.: *@example.com."
@@ -4976,6 +5024,9 @@
       "Term ID": [
         "ID do termo"
       ],
+      "Test e-mail sent": [
+        "E-mail de teste enviado"
+      ],
       "Test mode": [
         "Modo de teste"
       ],
@@ -5021,6 +5072,9 @@
       "The changes made to these tax rates will be lost.": [
         "As alterações feitas nestas taxas serão perdidas."
       ],
+      "The changes made to this e-mail will be lost.": [
+        "As alterações feitas neste e-mail serão perdidas."
+      ],
       "The changes made to this payment method will be lost.": [
         "As alterações feitas neste método de pagamento serão perdidas."
       ],
@@ -5035,6 +5089,9 @@
       ],
       "The clipboard is not available here.": [
         "A área de transferência não está disponível aqui."
+      ],
+      "The content of this e-mail is edited in the block editor.": [
+        "O conteúdo deste e-mail é editado no editor de blocos."
       ],
       "The copy was saved as a draft.": [
         "A cópia foi salva como rascunho."
@@ -5107,6 +5164,9 @@
       ],
       "The products and orders screens": [
         "As telas de produtos e pedidos"
+      ],
+      "The product’s global barcode number.": [
+        "O número de código de barras global do produto."
       ],
       "The quick brown fox jumps over the lazy dog": [
         "Um pequeno jabuti xereta viu dez cegonhas felizes"
@@ -5633,6 +5693,9 @@
       "Users updated": [
         "Usuários atualizados"
       ],
+      "Value": [
+        "Valor"
+      ],
       "Value name": [
         "Nome do valor"
       ],
@@ -5816,6 +5879,9 @@
       "What is measured and how": [
         "O que é medido e como"
       ],
+      "What one unit costs the store; analytics use it for the margin.": [
+        "Quanto uma unidade custa para a loja; os relatórios usam para a margem."
+      ],
       "What people see, for example \"Shop manager\".": [
         "O que as pessoas veem, por exemplo \"Gerente da loja\"."
       ],
@@ -5872,6 +5938,9 @@
       ],
       "With nothing chosen, everyone sees it.": [
         "Sem nada marcado, todos veem."
+      ],
+      "With sample order data. Save first to see your changes.": [
+        "Com dados de um pedido de exemplo. Salve antes para ver suas alterações."
       ],
       "WooCommerce": [
         "WooCommerce"

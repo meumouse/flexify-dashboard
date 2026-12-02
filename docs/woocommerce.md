@@ -64,8 +64,9 @@ Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=�
 | Pagamentos (`#/`, `#/gateway/:id`) | provedores e métodos offline em ordem, cada gateway com as configurações dele, contas do BACS | `wc-admin/settings/payments/providers*`, `wc/v3/payment_gateways`, `flexify-dashboard/v1/woocommerce/payments/bacs-accounts` |
 | Impostos → Opções | esquema + classes de imposto | `wc/v3/taxes/classes` |
 | Impostos → taxas de uma classe | lista editável, CSV | `wc/v3/taxes`, `taxes/batch` |
+| E-mails (`#/`, `#/email/:id`) | e-mails por destinatário + opções de remetente e modelo; cada e-mail com configurações, pré-visualização e envio de teste | `wc/v3/settings/email_{id}`, `wc-admin-email/settings/email/send-preview` |
 
-Os links nativos que apontam para dentro dessas telas continuam valendo: `tab=shipping&zone_id=3` abre a zona, `tab=checkout&section=bacs` abre o gateway.
+Os links nativos que apontam para dentro dessas telas continuam valendo: `tab=shipping&zone_id=3` abre a zona, `tab=checkout&section=bacs` abre o gateway, `tab=email&section=wc_email_new_order` abre o e-mail.
 
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 

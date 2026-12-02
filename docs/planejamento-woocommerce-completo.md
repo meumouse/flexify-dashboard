@@ -323,3 +323,10 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - **CSV** no formato do WooCommerce (mesmas colunas, `*` para "qualquer"), importado e exportado (`shared/woo/taxRates.ts`, testado; `core/download.ts` para entregar o arquivo).
 - **Achado:** a aba Impostos só existe com os impostos ligados; o fixture liga e devolve como estava.
 - **Verificado:** `woocommerce-taxes.e2e.ts` — opções e classes juntas, com axe e sem rolagem; classe criada; taxa adicionada à mão e outra importada de CSV, gravadas juntas (conferidas na tabela do WooCommerce).
+
+### Fase 5 — E-mails ✅
+
+- A aba E-mails é a view `emails`: os e-mails separados entre os que vão para a loja e os que vão para os clientes (com destinatário e ligado/desligado, impressos na página pelo `StoreSettings`), e abaixo as opções de remetente e de modelo pelo esquema — `SCHEMA_VIEWS` passa a valer para ela também.
+- Tipos próprios das opções de e-mail: `email_image_url` e `email_font_family` são desenhados como URL e seleção (`TYPE_ALIASES`); botões e prévias que são parte da página do WooCommerce e não guardam nada (`email_color_palette`, `previewing_new_templates`, `email_improvements_button`, `slotfill_placeholder`) saem do esquema (`PAGE_ONLY_TYPES`).
+- **E-mail** (`#/email/:id`; o link nativo `section=wc_email_new_order` abre aqui): as configurações dele pela `wc/v3/settings/email_{id}` (o mesmo `apiSettingsSchema()`), gravadas por `batch`; pré-visualização com dados de exemplo no iframe do próprio WooCommerce; envio de teste pela rota `wc-admin-email/settings/email/send-preview`, com o nonce que ela confere. Com o editor de e-mail em blocos ligado, o conteúdo continua no editor do WooCommerce.
+- **Verificado:** `woocommerce-emails.e2e.ts` — lista e opções de remetente com axe e sem rolagem; o link nativo abre o e-mail de novo pedido, o assunto é salvo (conferido no WooCommerce), a pré-visualização aponta para o tipo certo e o teste é enviado.
