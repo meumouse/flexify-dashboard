@@ -16,7 +16,7 @@ const props = withDefaults(
   { height: 220, color: 'var(--fd-ui-chart-1)' },
 );
 
-const id = `ag-area-${useId()}`;
+const id = `fd-area-${useId()}`;
 const root = ref<HTMLElement | null>(null);
 const width = useElementWidth(root);
 const active = ref<number | null>(null);

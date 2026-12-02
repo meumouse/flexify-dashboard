@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { __ } from '@/core/i18n';
 import { useConfirm } from '@/composables/useConfirm';
 import { useRoles } from '@/modules/users/api';
-import { useUnsavedChanges } from '@/modules/users/useRouteFilters';
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -52,7 +52,7 @@ const original = computed(() => (notice.data.value && !isNew.value ? draftOf(not
 const dirty = computed(() => JSON.stringify(draft.value) !== JSON.stringify(original.value));
 const ready = computed(() => isNew.value || Boolean(notice.data.value));
 
-useUnsavedChanges(dirty);
+useUnsavedChanges(dirty, { confirmRouteLeave: false });
 
 const typeOptions = noticeTypes().map((type) => ({ value: type.value, label: type.label }));
 const title = computed(() => (isNew.value ? __('New notice') : draft.value.title || __('(No title)')));

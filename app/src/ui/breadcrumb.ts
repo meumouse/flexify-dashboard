@@ -6,4 +6,4 @@ import type { BreadcrumbItem } from './Breadcrumb.vue';
  * shows it and adds its own title as the last step when the page is deeper than the item (an order
  * inside "Orders").
  */
-export const breadcrumbKey: InjectionKey<ComputedRef<BreadcrumbItem[]>> = Symbol('ag-breadcrumb');
+export const breadcrumbKey: InjectionKey<ComputedRef<BreadcrumbItem[]>> = Symbol('fd-breadcrumb');

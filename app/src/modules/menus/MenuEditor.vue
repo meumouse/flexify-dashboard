@@ -19,9 +19,9 @@ import PageHeader from '@/ui/PageHeader.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Switch from '@/ui/Switch.vue';
 import Icon from '@/ui/icons/Icon.vue';
-import UserPicker from '@/modules/settings/fields/UserPicker.vue';
+import UserPicker from '@/modules/users/UserPicker.vue';
 import { useRoles } from '@/modules/users/api';
-import { useUnsavedChanges } from '@/modules/users/useRouteFilters';
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import IconPicker from './IconPicker.vue';
 import { useMenu, useMenuMutations, type CustomMenu } from './api';
 import { audienceFromSettings, settingsFromAudience, type Audience } from './audience';
@@ -76,7 +76,7 @@ watch(
 
 const dirty = computed(() => loaded.value && snapshot() !== baseline.value);
 
-useUnsavedChanges(dirty);
+useUnsavedChanges(dirty, { confirmRouteLeave: false });
 
 const where = computed<Where | null>(() => (selected.value ? findItem(items.value, selected.value) : null));
 const current = computed<(MenuItem & SubMenuItem) | null>(() => {

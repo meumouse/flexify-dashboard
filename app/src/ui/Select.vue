@@ -33,7 +33,7 @@ const props = withDefaults(
 const emit = defineEmits<{ change: [value: string] }>();
 
 const field = useFieldContext();
-const uid = `ag-select-${useId()}`;
+const uid = `fd-select-${useId()}`;
 const triggerId = computed(() => props.id ?? field?.id ?? `${uid}-trigger`);
 const listId = `${uid}-list`;
 

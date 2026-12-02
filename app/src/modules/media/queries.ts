@@ -5,7 +5,7 @@ import { query } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
 import { __ } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
-import { runInSequence } from '@/modules/posts/listing';
+import { runInSequence } from '@/core/tasks';
 import { libraryParams, type LibraryFilters, type MediaAnalytics, type MediaItem, type MediaTag, type MediaUsage } from './media';
 import { refreshQueries } from '@/core/queries';
 

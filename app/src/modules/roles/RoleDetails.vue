@@ -2,8 +2,8 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { __, sprintf } from '@/core/i18n';
-import SearchBox from '@/modules/users/SearchBox.vue';
-import { useUnsavedChanges } from '@/modules/users/useRouteFilters';
+import SearchBox from '@/ui/SearchBox.vue';
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -47,7 +47,7 @@ watch(
 const capabilitiesChanged = computed(() => Boolean(role.data.value && chosen.value.join() !== role.data.value.capabilities.join()));
 const dirty = computed(() => Boolean(role.data.value && (capabilitiesChanged.value || name.value !== role.data.value.name)));
 
-useUnsavedChanges(dirty);
+useUnsavedChanges(dirty, { confirmRouteLeave: false });
 
 const groups = computed(() => filterGroups(capabilities.data.value?.grouped ?? {}, search.value));
 const saving = computed(() => saveCapabilities.isLoading.value || rename.isLoading.value);

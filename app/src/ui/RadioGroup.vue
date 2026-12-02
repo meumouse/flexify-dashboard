@@ -14,7 +14,7 @@ const model = defineModel<string>({ default: '' });
 
 withDefaults(defineProps<{ options: RadioOption[]; inline?: boolean; disabled?: boolean }>(), { inline: false, disabled: false });
 
-const name = `ag-radio-${useId()}`;
+const name = `fd-radio-${useId()}`;
 </script>
 
 <template>

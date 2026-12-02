@@ -11,7 +11,7 @@ import Textarea from '@/ui/Textarea.vue';
 import { useInstalledPlugins } from './api';
 import { CUSTOM_RENDERS } from './custom';
 import ImageField from './fields/ImageField.vue';
-import UserPicker from './fields/UserPicker.vue';
+import UserPicker from '@/modules/users/UserPicker.vue';
 import type { SettingDefinition, Settings } from './schema';
 
 /**

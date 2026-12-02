@@ -1,10 +1,5 @@
-import { PiniaColada } from '@pinia/colada';
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
-import { createPinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createMemoryHistory, createRouter } from 'vue-router';
-import { resetApiClients } from '@/core/api';
-import { resetBoot } from '@/core/boot';
+import { cleanScreen, mountScreen, printBoot } from '../../../tests/screen';
 import MediaPage from './MediaPage.vue';
 import { createFilterRunner } from './filterRunner';
 import { NO_EDITS, NO_FILTERS, cropFromCanvas, filtersOf, fitWithin, hasEdits, keepRatio, needsPixelWork, rectBetween } from './imageEdits';
@@ -62,31 +57,15 @@ function stubFetch(requests: Request[] = []) {
 	});
 }
 
-const wrappers: VueWrapper[] = [];
-
-async function mountScreen(path = '/') {
-	const router = createRouter({ history: createMemoryHistory(), routes });
-
-	await router.push(path);
-
-	const wrapper = mount(MediaPage, { attachTo: document.body, global: { plugins: [createPinia(), PiniaColada, router] } });
-
-	wrappers.push(wrapper);
-	await flushPromises();
-
-	return wrapper;
-}
+const openMedia = async (path = '/') => (await mountScreen(MediaPage, routes, { path })).wrapper;
 
 beforeEach(() => {
-	resetBoot();
-	resetApiClients();
-	document.body.innerHTML = '<script id="fd-script" rest-base="https://site.test/wp-json/" rest-nonce="n" admin-url="https://site.test/wp-admin/" user-id="1"></script>';
+	printBoot();
 });
 
 afterEach(() => {
-	wrappers.splice(0).forEach((wrapper) => wrapper.unmount());
 	vi.restoreAllMocks();
-	document.body.innerHTML = '';
+	cleanScreen();
 });
 
 describe('media helpers', () => {
@@ -176,7 +155,7 @@ describe('image edits', () => {
 describe('media library', () => {
 	it('shows what is in the library', async () => {
 		stubFetch();
-		const wrapper = await mountScreen();
+		const wrapper = await openMedia();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('praia.jpg'));
 		expect(wrapper.text()).toContain('catalogo.pdf');
@@ -186,7 +165,7 @@ describe('media library', () => {
 		const requests: Request[] = [];
 
 		stubFetch(requests);
-		const wrapper = await mountScreen();
+		const wrapper = await openMedia();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('praia.jpg'));
 		await wrapper.findAll('[role="tab"]').find((tab) => tab.text() === 'Images')!.trigger('click');
@@ -197,7 +176,7 @@ describe('media library', () => {
 		const requests: Request[] = [];
 
 		stubFetch(requests);
-		const wrapper = await mountScreen();
+		const wrapper = await openMedia();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('praia.jpg'));
 		await wrapper.findAll('button').find((button) => button.text().startsWith('Filters'))!.trigger('click');
@@ -210,7 +189,7 @@ describe('media library', () => {
 		const requests: Request[] = [];
 
 		stubFetch(requests);
-		const wrapper = await mountScreen();
+		const wrapper = await openMedia();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('praia.jpg'));
 
@@ -233,7 +212,7 @@ describe('file details', () => {
 		const requests: Request[] = [];
 
 		stubFetch(requests);
-		const wrapper = await mountScreen('/file/700');
+		const wrapper = await openMedia('/file/700');
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('Alternative text'));
 

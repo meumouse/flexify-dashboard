@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
-import SearchBox from '@/modules/users/SearchBox.vue';
+import SearchBox from '@/ui/SearchBox.vue';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import EmptyState from '@/ui/EmptyState.vue';

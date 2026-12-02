@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
 import Input from '@/ui/Input.vue';
-import { debounce } from './useRouteFilters';
+import { debounce } from '@/core/tasks';
 
 /**
  * The search box of a list: it shows what is typed at once and tells the list after a pause, so a

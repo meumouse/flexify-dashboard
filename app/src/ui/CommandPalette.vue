@@ -35,7 +35,7 @@ const query = defineModel<string>('query', { default: '' });
 
 const props = withDefaults(defineProps<{ groups: CommandGroup[]; loading?: boolean; placeholder?: string }>(), { loading: false, placeholder: '' });
 
-const id = `ag-command-${useId()}`;
+const id = `fd-command-${useId()}`;
 // Optional: the admin shell has no router, and its items are full-page links or actions.
 const router = inject(routerKey, null);
 const panel = ref<HTMLDialogElement | null>(null);

@@ -10,7 +10,7 @@ export interface FieldContext {
   required: ComputedRef<boolean>;
 }
 
-export const fieldKey: InjectionKey<FieldContext> = Symbol('ag-field');
+export const fieldKey: InjectionKey<FieldContext> = Symbol('fd-field');
 
 export function useFieldContext(): FieldContext | null {
   return inject(fieldKey, null);

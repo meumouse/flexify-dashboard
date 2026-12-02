@@ -6,7 +6,8 @@ import UsersApp from './UsersApp.vue';
 import type { User } from './api';
 import { routes } from './routes';
 import { button, mountForTest, printBootPage, settle, stubFetch } from './testing';
-import { readFilters, writeFilters } from './useRouteFilters';
+import { readFilters, filtersToQuery } from '@/composables/useRouteFilters';
+;
 import { exportRow, generatePassword, guessMapping, rowToUser } from './users';
 
 const user = (id: number, name: string, roles: string[]): User => ({
@@ -100,7 +101,7 @@ describe('filters in the address', () => {
 	});
 
 	it('leaves the defaults out of the address', () => {
-		expect(writeFilters(defaults, { role: 'all', page: 2 })).toEqual({ page: '2' });
+		expect(filtersToQuery(defaults, { role: 'all', page: 2 })).toEqual({ page: '2' });
 	});
 });
 

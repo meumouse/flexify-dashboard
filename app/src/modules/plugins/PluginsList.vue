@@ -2,8 +2,8 @@
 import { computed, ref } from 'vue';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
-import SearchBox from '@/modules/users/SearchBox.vue';
-import { useRouteFilters } from '@/modules/users/useRouteFilters';
+import SearchBox from '@/ui/SearchBox.vue';
+import { useRouteFilters } from '@/composables/useRouteFilters';
 import Button from '@/ui/Button.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';

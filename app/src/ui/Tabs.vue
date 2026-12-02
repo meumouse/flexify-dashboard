@@ -24,7 +24,7 @@ const props = withDefaults(
   { variant: 'underline', stretch: false, label: undefined },
 );
 
-const id = `ag-tabs-${useId()}`;
+const id = `fd-tabs-${useId()}`;
 
 function onKeydown(event: KeyboardEvent, index: number): void {
   const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;

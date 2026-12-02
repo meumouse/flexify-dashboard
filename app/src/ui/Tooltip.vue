@@ -73,7 +73,7 @@ export default defineComponent({
     disabled: { type: Boolean, default: false },
   },
   setup(props, { slots, attrs }) {
-    const id = `ag-tooltip-${useId()}`;
+    const id = `fd-tooltip-${useId()}`;
     const visible = ref(false);
     const style = ref<Record<string, string>>({});
     const bubble = ref<HTMLElement | null>(null);

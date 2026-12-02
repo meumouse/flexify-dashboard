@@ -7,7 +7,7 @@ import { __, sprintf } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
 import { useSessionStore } from '@/stores/session';
 import type { CalendarPost } from './calendar';
-import { runInSequence } from './listing';
+import { runInSequence } from '@/core/tasks';
 import { buildPostsUrl, readPostsPayload } from './postsData';
 import type { PostRow, PostsQuery } from './types';
 import { refreshQueries } from '@/core/queries';

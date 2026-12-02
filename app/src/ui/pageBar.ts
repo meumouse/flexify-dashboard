@@ -22,7 +22,7 @@ export interface PageBar {
  * Top bar of a phone app: the Canvas dashboard provides it on phones, and `PageHeader` hands it its
  * title and "Back" (and drops its own back button and breadcrumb), like a native navigation bar.
  */
-export const pageBarKey: InjectionKey<PageBar> = Symbol('ag-page-bar');
+export const pageBarKey: InjectionKey<PageBar> = Symbol('fd-page-bar');
 
 export function createPageBar(active: Ref<boolean>): PageBar {
   return { state: reactive<PageBarState>({ title: '', back: null, scrolled: false, owner: null }), active };

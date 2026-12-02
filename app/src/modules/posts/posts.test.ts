@@ -1,14 +1,11 @@
-import { PiniaColada } from '@pinia/colada';
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
-import { createPinia } from 'pinia';
+import type { VueWrapper } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createMemoryHistory, createRouter } from 'vue-router';
-import { resetApiClients } from '@/core/api';
-import { resetBoot } from '@/core/boot';
+import { cleanScreen, mountScreen, printBoot } from '../../../tests/screen';
 import PostsCalendar from './PostsCalendar.vue';
 import PostsPage from './PostsPage.vue';
 import { canMoveTo, groupByDay, isoDate, monthGrid, rescheduledDate, type CalendarPost } from './calendar';
-import { filtersToQuery, readFilters, runInSequence } from './listing';
+import { filtersToQuery, readFilters } from '@/composables/useRouteFilters';
+import { runInSequence } from '@/core/tasks';
 import { applyStoredColumns, buildPostsUrl, countChildren, flattenPosts, readPostsPayload, viewParams } from './postsData';
 import { routes } from './routes';
 import type { PostRow, PostsPayload, PostsQuery } from './types';
@@ -81,27 +78,13 @@ function stubFetch(writes: Write[] = [], calendar: CalendarPost[] = []) {
 }
 
 function printPage(): void {
-	document.body.innerHTML = `
-		<script id="fd-script" rest-base="https://site.test/wp-json/" rest-nonce="nonce-1" admin-url="https://site.test/wp-admin/" user-id="7"
-			post_types='{"post":{"name":"post","rest_base":"posts","labels":{"name":"Posts","new_item":"Novo post"}}}'></script>
-		<script id="fd-posts-script" post_statuses='[{"value":"publish","label":"Published"},{"value":"draft","label":"Draft"}]' supports_categories="true" supports_tags="true"></script>
-	`;
+	printBoot(
+		`<script id="fd-posts-script" post_statuses='[{"value":"publish","label":"Published"},{"value":"draft","label":"Draft"}]' supports_categories="true" supports_tags="true"></script>`,
+		`rest-base="https://site.test/wp-json/" rest-nonce="nonce-1" admin-url="https://site.test/wp-admin/" user-id="7" post_types='{"post":{"name":"post","rest_base":"posts","labels":{"name":"Posts","new_item":"Novo post"}}}'`,
+	);
 }
 
-const wrappers: VueWrapper[] = [];
-
-async function mountWith(component: object, props: Record<string, unknown> = {}) {
-	const router = createRouter({ history: createMemoryHistory(), routes });
-
-	await router.push('/');
-
-	const wrapper = mount(component, { props, attachTo: document.body, global: { plugins: [createPinia(), PiniaColada, router] } });
-
-	wrappers.push(wrapper);
-	await flushPromises();
-
-	return wrapper;
-}
+const mountWith = async (component: object, props: Record<string, unknown> = {}) => (await mountScreen(component, routes, { props })).wrapper;
 
 /** The first element matching a selector whose text is `text` (rows are drawn twice: table and card). */
 function byText(wrapper: VueWrapper, selector: string, text: string | RegExp) {
@@ -115,17 +98,14 @@ function byText(wrapper: VueWrapper, selector: string, text: string | RegExp) {
 }
 
 beforeEach(() => {
-	resetBoot();
-	resetApiClients();
 	window.localStorage.clear();
 	printPage();
 });
 
 afterEach(() => {
-	wrappers.splice(0).forEach((wrapper) => wrapper.unmount());
 	vi.restoreAllMocks();
 	vi.useRealTimers();
-	document.body.innerHTML = '';
+	cleanScreen();
 });
 
 describe('posts request', () => {

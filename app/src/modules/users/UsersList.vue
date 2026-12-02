@@ -19,11 +19,11 @@ import Table, { type TableColumn } from '@/ui/Table.vue';
 import BulkEditUsersModal from './BulkEditUsersModal.vue';
 import CreateUserModal from './CreateUserModal.vue';
 import DeleteUsersModal from './DeleteUsersModal.vue';
-import FilterChips from './FilterChips.vue';
+import FilterChips from '@/ui/FilterChips.vue';
 import ImportUsersModal from './ImportUsersModal.vue';
-import SearchBox from './SearchBox.vue';
+import SearchBox from '@/ui/SearchBox.vue';
 import { useRoles, useUserList, useUserMutations, type User } from './api';
-import { useRouteFilters } from './useRouteFilters';
+import { useRouteFilters } from '@/composables/useRouteFilters';
 import { exportRow, formatDate } from './users';
 
 /**

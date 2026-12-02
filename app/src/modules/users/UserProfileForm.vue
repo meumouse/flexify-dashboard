@@ -9,7 +9,7 @@ import Input from '@/ui/Input.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Textarea from '@/ui/Textarea.vue';
 import { useRoles, useUserMutations, type User } from './api';
-import { useUnsavedChanges } from './useRouteFilters';
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 
 /** The profile of a user and their roles, saved together. */
 
@@ -39,7 +39,7 @@ watch(
 
 const dirty = computed(() => JSON.stringify(form) !== JSON.stringify(fromUser(props.user)));
 
-useUnsavedChanges(dirty);
+useUnsavedChanges(dirty, { confirmRouteLeave: false });
 
 function toggleRole(slug: string, checked: boolean): void {
 	form.roles = checked ? [...form.roles, slug] : form.roles.filter((role) => role !== slug);

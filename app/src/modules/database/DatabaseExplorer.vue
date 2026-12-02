@@ -2,8 +2,8 @@
 import { computed, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { __, sprintf } from '@/core/i18n';
-import SearchBox from '@/modules/users/SearchBox.vue';
-import { useRouteFilters } from '@/modules/users/useRouteFilters';
+import SearchBox from '@/ui/SearchBox.vue';
+import { useRouteFilters } from '@/composables/useRouteFilters';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';

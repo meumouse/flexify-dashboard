@@ -23,7 +23,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{ select: [file: File]; error: [message: string] }>();
 
-const id = `ag-upload-${useId()}`;
+const id = `fd-upload-${useId()}`;
 const dragging = ref(false);
 
 function take(files: FileList | null | undefined): void {

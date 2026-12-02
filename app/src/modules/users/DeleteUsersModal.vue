@@ -6,7 +6,7 @@ import Button from '@/ui/Button.vue';
 import FormField from '@/ui/FormField.vue';
 import Modal from '@/ui/Modal.vue';
 import RadioGroup from '@/ui/RadioGroup.vue';
-import UserPicker from './UserPicker.vue';
+import UserSelect from './UserSelect.vue';
 import { useUserMutations } from './api';
 
 /**
@@ -61,7 +61,7 @@ async function confirm(): Promise<void> {
 				<RadioGroup :model-value="mode" :options="options" @update:model-value="(value: string) => (mode = value as 'reassign' | 'delete')" />
 			</FormField>
 			<FormField v-if="mode === 'reassign'" :label="__('New owner')">
-				<UserPicker v-model="heir" :placeholder="__('Choose a user')" />
+				<UserSelect v-model="heir" :placeholder="__('Choose a user')" />
 			</FormField>
 		</div>
 

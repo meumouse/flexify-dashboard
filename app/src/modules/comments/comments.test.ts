@@ -1,10 +1,5 @@
-import { PiniaColada } from '@pinia/colada';
-import { flushPromises, mount } from '@vue/test-utils';
-import { createPinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createMemoryHistory, createRouter } from 'vue-router';
-import { resetApiClients } from '@/core/api';
-import { resetBoot } from '@/core/boot';
+import { cleanScreen, mountScreen, printBoot } from '../../../tests/screen';
 import CommentsPage from './CommentsPage.vue';
 import { changedFields, draftOf, postOf, queryStatus, type Comment } from './comments';
 import { routes } from './routes';
@@ -57,28 +52,21 @@ function stubFetch(writes: Write[] = []) {
 	});
 }
 
-async function mountScreen(path = '/') {
-	const router = createRouter({ history: createMemoryHistory(), routes });
+async function openComments(path = '/') {
+	const screen = await mountScreen(CommentsPage, routes, { path });
 
-	await router.push(path);
+	await vi.waitFor(() => expect(screen.wrapper.text()).not.toBe(''));
 
-	const wrapper = mount(CommentsPage, { attachTo: document.body, global: { plugins: [createPinia(), PiniaColada, router] } });
-
-	await flushPromises();
-	await vi.waitFor(() => expect(wrapper.text()).not.toBe(''));
-
-	return { wrapper, router };
+	return screen;
 }
 
 beforeEach(() => {
-	resetBoot();
-	resetApiClients();
-	document.body.innerHTML = '<script id="fd-script" rest-base="https://site.test/wp-json/" rest-nonce="n" admin-url="https://site.test/wp-admin/" user-id="1"></script>';
+	printBoot();
 });
 
 afterEach(() => {
 	vi.restoreAllMocks();
-	document.body.innerHTML = '';
+	cleanScreen();
 });
 
 describe('comment helpers', () => {
@@ -104,7 +92,7 @@ describe('comment helpers', () => {
 describe('comments screen', () => {
 	it('shows the comment and what it was left on', async () => {
 		stubFetch();
-		const { wrapper } = await mountScreen();
+		const { wrapper } = await openComments();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('Ana'));
 
@@ -115,7 +103,7 @@ describe('comments screen', () => {
 
 	it('counts each status from the pagination headers', async () => {
 		stubFetch();
-		const { wrapper } = await mountScreen();
+		const { wrapper } = await openComments();
 
 		await vi.waitFor(() => {
 			const tabs = wrapper.findAll('[role="tab"]').map((tab) => tab.text());
@@ -128,7 +116,7 @@ describe('comments screen', () => {
 		const writes: Write[] = [];
 
 		stubFetch(writes);
-		const { wrapper } = await mountScreen();
+		const { wrapper } = await openComments();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('Bruno'));
 
@@ -151,7 +139,7 @@ describe('comments screen', () => {
 		const writes: Write[] = [];
 
 		stubFetch(writes);
-		const { wrapper } = await mountScreen('/comment/501');
+		const { wrapper } = await openComments('/comment/501');
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('Send reply'));
 

@@ -16,7 +16,7 @@ const props = withDefaults(
   { label: '', hint: '', error: '', required: false, group: false, inline: false },
 );
 
-const id = `ag-field-${useId()}`;
+const id = `fd-field-${useId()}`;
 const hintId = `${id}-hint`;
 const errorId = `${id}-error`;
 

@@ -6,7 +6,7 @@ const open = defineModel<boolean>('open', { default: false });
 
 defineProps<{ title: string; description?: string }>();
 
-const id = `ag-accordion-${useId()}`;
+const id = `fd-accordion-${useId()}`;
 </script>
 
 <template>

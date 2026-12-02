@@ -7,7 +7,7 @@ const model = defineModel<boolean>({ default: false });
 
 withDefaults(defineProps<{ label?: string; description?: string; disabled?: boolean }>(), { label: '', description: '', disabled: false });
 
-const id = `ag-checkbox-${useId()}`;
+const id = `fd-checkbox-${useId()}`;
 /** Inside an FormField (a consent the form requires): its error describes the box and marks it invalid. */
 const field = useFieldContext();
 </script>

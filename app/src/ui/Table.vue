@@ -36,7 +36,7 @@ defineSlots<{
 }>();
 
 const align = { left: 'text-left', right: 'text-right', center: 'text-center' } as const;
-const captionId = `ag-table-${useId()}-caption`;
+const captionId = `fd-table-${useId()}-caption`;
 </script>
 
 <template>

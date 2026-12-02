@@ -10,8 +10,9 @@ import PageHeader from '@/ui/PageHeader.vue';
 import Select from '@/ui/Select.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import { toIconRef } from '@/ui/icons/registry';
-import SearchBox from '@/modules/users/SearchBox.vue';
-import { useRouteFilters, useUnsavedChanges } from '@/modules/users/useRouteFilters';
+import SearchBox from '@/ui/SearchBox.vue';
+import { useRouteFilters } from '@/composables/useRouteFilters';
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import SettingField from './SettingField.vue';
 import { useLicence, useSaveSettings, useStoredSettings } from './api';
 import { groupCategories, settingsCategories } from './categories';
@@ -44,7 +45,7 @@ watch(
 
 const dirty = computed(() => hasChanges(draft.value, stored.data.value));
 
-useUnsavedChanges(dirty);
+useUnsavedChanges(dirty, { confirmRouteLeave: false });
 
 const definitions = settingDefinitions();
 const counts = countByCategory(definitions);

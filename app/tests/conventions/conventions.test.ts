@@ -91,10 +91,11 @@ describe('type scale', () => {
 });
 
 describe('Account Genius leftovers', () => {
-	it('are caught: the ag: prefix and --ag-* variables', () => {
-		expect(accountGeniusLeftovers([screen('<div class="ag:flex ag:bg-(--ag-card-bg)" />')])).toEqual({
+	it('are caught: the ag: prefix, --ag-* variables and ag- ids', () => {
+		expect(accountGeniusLeftovers([screen('<div class="ag:flex ag:bg-(--ag-card-bg)" />'), screen("const id = `ag-tabs-${useId()}`; const key = Symbol('ag-field');")])).toEqual({
 			'ag: prefix': ['modules/example/Example.vue'],
 			'--ag-* variable': ['modules/example/Example.vue'],
+			'ag- id (use fd-)': ['modules/example/Example.vue'],
 		});
 	});
 

@@ -25,7 +25,7 @@ const props = withDefaults(
   { totalLabel: '', size: 168 },
 );
 
-const id = `ag-donut-${useId()}`;
+const id = `fd-donut-${useId()}`;
 const active = ref<number | null>(null);
 
 const RADIUS = 15.915; // circumference 100: dash lengths are percentages.

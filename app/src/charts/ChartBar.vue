@@ -19,7 +19,7 @@ const props = withDefaults(
   { height: 220, color: 'var(--fd-ui-chart-1)' },
 );
 
-const id = `ag-chart-${useId()}`;
+const id = `fd-chart-${useId()}`;
 const root = ref<HTMLElement | null>(null);
 const width = useElementWidth(root);
 const active = ref<number | null>(null);

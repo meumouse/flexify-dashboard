@@ -13,8 +13,8 @@ import Link from '@/ui/Link.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Pagination from '@/ui/Pagination.vue';
 import Table from '@/ui/Table.vue';
-import SearchBox from '@/modules/users/SearchBox.vue';
-import { useRouteFilters } from '@/modules/users/useRouteFilters';
+import SearchBox from '@/ui/SearchBox.vue';
+import { useRouteFilters } from '@/composables/useRouteFilters';
 import { useMenuList, useMenuMutations, type CustomMenu } from './api';
 import { describeAudience } from './audience';
 
