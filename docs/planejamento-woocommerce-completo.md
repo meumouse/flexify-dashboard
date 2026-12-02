@@ -300,3 +300,12 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - Kit: `EntityPicker` (escolher vários: chips + `Select` com busca), `Input` aceita `time` e `datetime-local`; `core/api/ajax.ts` para as ações de admin-ajax, com o mesmo `ApiError` do cliente REST.
 - **Visibilidade do site** tem view própria (o WooCommerce desenha essa aba com um slot React, sem campos): ao vivo / em breve, só páginas da loja, link privado.
 - **Verificado:** `woocommerce-settings.e2e.ts` — aba Geral pelo esquema, sem o formulário nativo, axe e sem rolagem; campo some quando o checkbox que o controla desliga; salvar estoque grava no WooCommerce e a tela clássica mostra o mesmo valor; aba de uma extensão (mu-plugin do fixture) é desenhada, o campo de tipo desconhecido leva à tela clássica e o hook de gravação da extensão lê o `$_POST`; visibilidade do site salva; chaves de API ficam no WooCommerce; sem WooCommerce, nada.
+
+### Fase 2 — Entrega ✅
+
+- Seções da aba Entrega: zonas (`shipping-zones`) e classes (`shipping-classes`) têm views próprias; "Configurações de entrega" sai do motor de esquema; "Retirada local" fica no WooCommerce (é um app de blocos). `CUSTOM_VIEWS` passou a aceitar `aba/seção`.
+- **Zonas** em ordem de correspondência, com regiões e métodos resumidos por zona (lidos por zona: a lista da `wc/v3` só traz nomes), mover para cima e para baixo, apagar; "Em qualquer outro lugar" (zona 0) sempre por último. O link nativo `zone_id=…` abre a zona aqui.
+- **Zona**: nome, regiões (`EntityPicker` com continentes, países e estados), CEPs com curingas e faixas, e métodos ligados/desligados, configurados num painel lateral com o mesmo formulário das configurações, adicionados e apagados. Os campos de cada método vêm de `settings` da `wc/v3` e passam por `apiSettingsSchema()` / `apiValuesToSave()` (em `shared/woo/settings.ts`, testados), que os pagamentos também usam.
+- **Achado:** `data/continents` mescla os dados de localidade sobre cada país e o `name` da localidade (a moeda, "Brazilian real") sobrescreve o do país. Os nomes vêm de `data/countries` (`regionOptions()`).
+- **Classes de entrega**: lista, criar, editar e apagar.
+- **Verificado:** `woocommerce-shipping.e2e.ts` — lista com axe e sem rolagem; `zone_id=new` abre a zona nova; zona com estado e faixa de CEP recebe uma taxa fixa com custo (conferido no WooCommerce); método desligado pela zona; classe criada e apagada; opções pelo esquema.

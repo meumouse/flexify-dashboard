@@ -3,10 +3,15 @@ import SchemaView from './SchemaView.vue';
 
 /**
  * The routes of each kind of section; the PHP chooses the view (`StoreSettings::get_view()`). Most
- * views are one page.
+ * views are one page; the shipping zones have a zone under them.
  */
 const VIEWS: Record<string, RouteRecordRaw[]> = {
 	'site-visibility': [{ path: '/', component: () => import('./SiteVisibilityView.vue') }],
+	'shipping-zones': [
+		{ path: '/', component: () => import('./shipping/ShippingZonesView.vue') },
+		{ path: '/zone/:id(\\d+|new)', component: () => import('./shipping/ShippingZoneView.vue') },
+	],
+	'shipping-classes': [{ path: '/', component: () => import('./shipping/ShippingClassesView.vue') }],
 };
 
 /**

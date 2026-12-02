@@ -69,6 +69,8 @@ class StoreSettings {
 	 */
 	const CUSTOM_VIEWS = array(
 		'site-visibility' => 'site-visibility',
+		'shipping/' => 'shipping-zones',
+		'shipping/classes' => 'shipping-classes',
 	);
 
 	/**
@@ -79,7 +81,7 @@ class StoreSettings {
 	 * @var array Tab => sections ('*' for the whole tab).
 	 */
 	const NATIVE = array(
-		'shipping' => array( '*' ),
+		'shipping' => array( 'pickup_location' ),
 		'checkout' => array( '*' ),
 		'tax' => array( '*' ),
 		'email' => array( '*' ),
@@ -330,6 +332,8 @@ class StoreSettings {
 			'schema' => 'schema' === $view ? self::get_schema( $tab, $section ) : null,
 			'values' => self::get_view_values( $view ),
 			'classic_url' => self::get_url( $tab, $section, true ),
+			// WooCommerce links to a zone with `zone_id` (a number, or `new`); the view opens it.
+			'zone' => isset( $_GET['zone_id'] ) ? sanitize_key( wp_unslash( $_GET['zone_id'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			'ajax_url' => admin_url( 'admin-ajax.php' ),
 			'nonce' => wp_create_nonce( self::NONCE ),
 		);

@@ -54,8 +54,6 @@ export interface SettingsBoot {
 	nonce: string;
 	/** The shipping zone WooCommerce's link asked for (`zone_id`: a number or `new`), or ''. */
 	zone?: string;
-	/** The payment gateway a payments section names, or ''. */
-	gateway?: string;
 }
 
 /** What a save answers: the section as stored now, and what WooCommerce said about it. */

@@ -761,7 +761,7 @@ function flexify_dashboard_e2e_woo_data( bool $on ): array {
 /**
  * WooCommerce options the store settings specs change, put back by `woo-settings off`.
  */
-const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order' );
+const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order', 'woocommerce_calc_taxes' );
 
 /**
  * The shipping zones and classes the specs created (every name starts with `E2E `), or, with
@@ -803,8 +803,14 @@ function flexify_dashboard_e2e_shipping( bool $delete = false ): array {
 	$classes = array();
 
 	foreach ( get_terms( array( 'taxonomy' => 'product_shipping_class', 'hide_empty' => false ) ) as $term ) {
-		if ( 0 === strpos( $term->name, 'E2E ' ) ) {
-			$delete ? wp_delete_term( $term->term_id, 'product_shipping_class' ) : $classes[] = $term->name;
+		if ( 0 !== strpos( $term->name, 'E2E ' ) ) {
+			continue;
+		}
+
+		if ( $delete ) {
+			wp_delete_term( $term->term_id, 'product_shipping_class' );
+		} else {
+			$classes[] = $term->name;
 		}
 	}
 
@@ -899,6 +905,9 @@ function flexify_dashboard_e2e_woo_settings( string $mode ): array {
 
 		update_option( $backup, $saved, false );
 	}
+
+	// The tax tab only exists while taxes are on.
+	update_option( 'woocommerce_calc_taxes', 'yes' );
 
 	wp_mkdir_p( WPMU_PLUGIN_DIR );
 
