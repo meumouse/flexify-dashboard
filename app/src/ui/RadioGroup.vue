@@ -8,6 +8,8 @@ export interface RadioOption {
   description?: string;
   /** Short tag next to the label, e.g. "Recommended". */
   badge?: string;
+  /** A small picture of the choice (an avatar style), shown before the label. */
+  image?: string;
 }
 
 const model = defineModel<string>({ default: '' });
@@ -32,6 +34,7 @@ const name = `fd-radio-${useId()}`;
         :disabled="disabled"
         class="mt-0.5 size-5 shrink-0 cursor-pointer rounded-full border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) transition-colors checked:border-[6px] checked:border-ui-primary appearance-none shadow-none before:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary"
       />
+      <img v-if="option.image" :src="option.image" alt="" width="32" height="32" loading="lazy" class="size-8 shrink-0 rounded-lg bg-ui-surface-muted" />
       <span class="flex flex-col">
         <span class="flex flex-wrap items-center gap-2">
           <span class="text-theme-sm text-ui-text">{{ option.label }}</span>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Textarea from '@/ui/Textarea.vue';
-import type { SettingsField } from '@/shared/woo/settings';
+import type { SettingsField } from '@/shared/settings/schema';
 
 /** Long text settings (privacy texts, footers). */
 

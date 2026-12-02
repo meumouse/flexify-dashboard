@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ColorPicker from '@/ui/ColorPicker.vue';
-import type { SettingsField } from '@/shared/woo/settings';
+import type { SettingsField } from '@/shared/settings/schema';
 
 /** A colour (e-mail template colours, extension accents). */
 

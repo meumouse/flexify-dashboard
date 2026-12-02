@@ -13,11 +13,11 @@ import type { PostRow } from './types';
  */
 const props = defineProps<{ post: PostRow }>();
 
-export type RowAction = 'quick-edit' | 'duplicate' | 'restore' | 'remove';
+export type RowAction = 'quick-edit' | 'revisions' | 'duplicate' | 'restore' | 'remove';
 
 const emit = defineEmits<{ select: [action: RowAction] }>();
 
-const ACTIONS: string[] = ['quick-edit', 'duplicate', 'restore', 'remove'];
+const ACTIONS: string[] = ['quick-edit', 'revisions', 'duplicate', 'restore', 'remove'];
 
 /** Links navigate by themselves; the rest is the screen's to run. */
 function onSelect(id: string): void {
@@ -37,6 +37,7 @@ const items = computed<DropdownItem[]>(() => {
 		...(editable ? [{ id: 'edit', label: __('Edit'), icon: 'edit', href: post.edit_url }] : []),
 		...(editable && !inTrash.value ? [{ id: 'quick-edit', label: __('Quick edit'), icon: 'bolt' }] : []),
 		{ id: 'view', label: __('View'), icon: 'eye', href: post.view_url, newTab: true },
+		...(editable && !inTrash.value ? [{ id: 'revisions', label: __('Revisions'), icon: 'history' }] : []),
 		...(editable ? [{ id: 'duplicate', label: __('Duplicate'), icon: 'copy' }] : []),
 		...(extra.length ? [{ id: 'separator-plugins', label: '', separator: true }, ...extra] : []),
 		...(inTrash.value && editable ? [{ id: 'separator-restore', label: '', separator: true }, { id: 'restore', label: __('Restore'), icon: 'refresh-cw' }] : []),

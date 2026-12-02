@@ -115,7 +115,6 @@ class RoleEditorPage {
 			return;
 		}
 
-		$options = Settings::get();
 		$current_user = wp_get_current_user();
 
 		if ( ! $current_user || ! $current_user->exists() ) {
@@ -134,7 +133,6 @@ class RoleEditorPage {
 				'user-id'                    => absint( $current_user->ID ),
 				'user-name'                  => $current_user->display_name,
 				'user-email'                 => $current_user->user_email,
-				'flexify-dashboard-settings' => wp_json_encode( $options ),
 				'type'                       => 'module',
 			)
 		);

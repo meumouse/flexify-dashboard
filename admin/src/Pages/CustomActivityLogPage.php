@@ -122,7 +122,6 @@ class CustomActivityLogPage {
 
         $base_url = plugins_url( 'flexify-dashboard/' );
         $current_user = wp_get_current_user();
-        $options = Settings::get();
 
         wp_print_script_tag( array(
             'id'                           => 'fd-activity-log-script',
@@ -136,7 +135,6 @@ class CustomActivityLogPage {
             'user-name'                    => $current_user->display_name,
             'user-email'                   => $current_user->user_email,
             'front-page'                   => is_front_page() ? 'true' : 'false',
-            'flexify-dashboard-settings'   => wp_json_encode( $options ),
             'type'                         => 'module',
         ) );
     }

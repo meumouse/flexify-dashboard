@@ -1,0 +1,212 @@
+# Gestão do WordPress
+
+O Flexify Dashboard substitui telas do wp-admin por páginas Vue construídas com o kit do design system, conforme o [plano de gestão completa](planejamento-wordpress-completo.md) avança. As telas nativas continuam a um parâmetro de distância: `fd_classic=1` na URL sempre desativa a substituição.
+
+## Como uma tela é substituída
+
+Toda tela substituída estende `Pages\ModernScreen` (`admin/src/Pages/ModernScreen.php`). A classe:
+
+- descarta a saída da tela nativa (buffer entre `in_admin_header` e `admin_footer`) e imprime o ponto de montagem;
+- carrega a entrada do Vite e a folha de estilo dela, pelo manifesto;
+- imprime, quando a tela precisa, os dados que só existem numa requisição do admin (`get_boot_json()`, em `#{id de montagem}-data`);
+- imprime em `#fd-screen` o que a casca mostra para **qualquer** tela substituída: o endereço da tela nativa e as abas de ajuda.
+
+Uma tela nova declara três coisas — `get_entry()`, `get_stylesheet()`, `get_mount_id()` — e chama `take_over()` no `load-{página}.php`, depois de conferir `is_classic_requested()`, a opção e a capacidade. As telas da loja estendem `Pages\WooCommerce\ModernScreen`, que acrescenta o que é só do WooCommerce.
+
+**Classe nova exige `composer dump-autoload --classmap-authoritative` no mesmo passo.** Sem isso o site inteiro cai com erro fatal (AGENTS.md, seção 8).
+
+### Tela clássica e ajuda
+
+Ficam no menu do usuário, na barra superior, e aparecem sozinhas em toda tela substituída:
+
+- **Abrir a tela clássica** — o endereço atual com `fd_classic=1`.
+- **Ajuda desta tela** — as abas que o WordPress e os plugins registraram com `WP_Screen::add_help_tab()`, lidas no PHP e desenhadas num painel lateral (`shell/ScreenHelp.vue`). O HTML passa por `wp_kses_post` no servidor e por `safeHtml` no navegador.
+
+A tela de plugins fica ao lado da nativa, não por cima dela (`admin.php?page=plugin-manager`); por isso imprime `#fd-screen` por conta própria, apontando para `plugins.php`.
+
+## Formulário de configurações por esquema
+
+O formulário que desenha uma seção de configurações a partir de dados mora em lugar neutro, porque o WooCommerce é opcional e as configurações do WordPress não são:
+
+| Peça | Lugar |
+|---|---|
+| Tipos e regras puras (valores iniciais, o que mudou, o que é enviado, visibilidade) | `app/src/shared/settings/schema.ts` |
+| Um campo: controle do registro dentro de um `FormField` | `app/src/modules/settings-schema/SettingsField.vue` |
+| Registro `tipo → controle` e os controles | `app/src/modules/settings-schema/fields/` |
+
+`shared/woo/settings.ts` reexporta as regras e soma o que é só da loja (visibilidade dos campos do núcleo do WooCommerce, esquema das configurações de `wc/v3`, ícones das abas). Um tipo novo entra por `registerSettingsControl()`, não por `if`.
+
+## Configurações do site
+
+`Pages\SiteSettingsPage` toma as sete telas de *Configurações* — Geral, Escrita, Leitura, Discussão, Mídia, Links permanentes e Privacidade — e o guia da política (`privacy-policy-guide.php`), que aqui é uma parte da tela de Privacidade (entrada `entries/site-settings.ts`, montada em `#fd-site-settings-page`). Cada arquivo continua sendo uma carga de página, como no WordPress: as abas no topo são links, e o que um plugin ou aviso aponta para `options-reading.php` continua chegando no lugar certo. Uma página de plugin dentro de *Configurações* (`?page=`) nunca é tomada.
+
+- **Esquema:** o WordPress não descreve essas telas como dado, então elas são declaradas em `Options\SiteSettingsSchema`, com os rótulos do próprio núcleo (domínio de texto padrão, já traduzidos). O PHP imprime o esquema em `#fd-site-settings-page-data`; a rota `flexify-dashboard/v1/site-settings/{tela}` responde o mesmo (GET) e grava (POST).
+- **Gravação:** `update_option()`, que passa por `sanitize_option()` como o `options.php` nativo, e só para os campos do esquema daquela tela. Um valor recusado não derruba a requisição: o resto é gravado e o campo recusado volta em `errors`, mostrado embaixo dele.
+- **Casos com efeito colateral**, tratados um a um em `SiteSettingsSchema::save()`:
+
+| Campo | O que acontece |
+|---|---|
+| Endereços (`siteurl`, `home`) | Travados, com o motivo, quando `WP_SITEURL` / `WP_HOME` estão definidas. Fora isso, pedem confirmação antes de gravar (`confirm` no campo). |
+| E-mail de administração | Não troca na hora: grava o pedido e o WordPress manda o link de confirmação. Digitar o e-mail atual cancela o pedido. |
+| Idioma | Instala o pacote antes, se faltar; depois de gravar, a página recarrega. |
+| Fuso | Cidade vai para `timezone_string`; deslocamento manual (`UTC-3`) vai para `gmt_offset`. |
+| Visibilidade para buscadores | O campo pergunta o contrário do que `blog_public` guarda. |
+
+- **Telas com classe própria** (`Options\SiteScreens\*`): Discussão, Mídia, Links permanentes e Privacidade. Uma classe dessas declara `groups()` e, quando gravar a tela é mais do que gravar opções, `save()`.
+- **Links permanentes** não passam pelo `options.php` nem no núcleo: a gravação chama `WP_Rewrite::set_permalink_structure()` e as bases, e regrava as regras (`flush_rewrite_rules()`, com as funções de `wp-admin/includes/misc.php` carregadas — sem elas o `.htaccess` não é escrito numa requisição REST). Mudar a estrutura pede confirmação. No Apache, quando o WordPress não consegue escrever o `.htaccess`, as regras aparecem num campo só de leitura para copiar.
+- **Privacidade:** o campo escolhe a página; o painel ao lado leva a editar e ver a página e cria uma a partir do modelo do WordPress (`POST site-settings/privacy/page`, rascunho). O guia lista os textos que o WordPress e os plugins sugerem — os plugins registram os deles em `admin_init`, então a lista vem impressa na página.
+- **Campos de plugins:** o que um plugin acrescenta com `add_settings_field()` é desenhado por um callback que ecoa HTML. A tela lista os títulos (lidos de `$wp_settings_fields` na própria requisição do admin) e leva à tela clássica.
+- **Tipos novos no registro:** `image` (um anexo da biblioteca), `preset` (escolher um valor pronto ou digitar o próprio — formatos de data e hora, estrutura de link permanente, esta com as etiquetas em botões) e `image_choice` (uma escolha com figura — o avatar padrão). Uma caixa de seleção sobre opção de duas palavras (`open` / `closed`) declara `states`.
+- **Opção:** `use_modern_site_settings`, ligada por padrão. Ainda não aparece em *Flexify Dashboard → Configurações*: os três arquivos que declaram as opções estavam em edição por outra sessão quando esta fase foi escrita.
+
+## Taxonomias
+
+`Pages\TaxonomiesPage` toma `edit-tags.php` de toda taxonomia com interface (`show_ui`) — categorias, tags, as de tipos próprios e as de anexos — e manda `term.php?tag_ID=12` para `#/term/12` dentro dela (entrada `entries/taxonomies.ts`, montada em `#fd-taxonomies-page`). As taxonomias só de produtos ficam com a tela nativa: o WooCommerce desenha campos próprios nela, e a loja tem as suas telas.
+
+| Rota | Tela |
+|---|---|
+| `#/` | Lista com busca, ordenação, contagem com link para os posts filtrados, seleção e exclusão em massa. |
+| `#/new` | A lista, com o diálogo de novo termo aberto. |
+| `#/term/:id` | A lista, com o diálogo de edição do termo aberto. |
+
+- **De onde vêm os termos:** `wp/v2/{rest_base}` quando a taxonomia tem `show_in_rest`; `flexify-dashboard/v1/terms/{taxonomia}` (`Rest\Terms`) quando não tem. As duas respondem um termo do mesmo jeito, e a tela não sabe com qual está falando — o PHP diz qual é em `#fd-taxonomies-page-data`.
+- **Árvore:** uma taxonomia com níveis é lida inteira (100 por requisição, até 3.000 termos) e paginada no navegador, porque uma árvore não se desenha a partir de uma página dela. Uma sem níveis é paginada pelo servidor: tags chegam aos milhares. As regras da árvore (ordem, descendentes, quem pode ser pai de quem) estão em `shared/wp/termTree.ts`.
+- **Termo padrão:** a categoria padrão (e o `default_term_{taxonomia}` das outras) aparece marcada, sem caixa de seleção e com "Excluir" desligado, e a tela diz onde trocar o padrão.
+- **O que os plugins acrescentam:** campos ecoados no formulário (`{taxonomia}_edit_form_fields`) e colunas (`manage_edit-{taxonomia}_columns`) não são desenhados; a tela diz que existem, nomeia as colunas e leva à tela clássica.
+- **Opção:** `use_modern_taxonomies`, ligada por padrão (sem interruptor ainda, pelo mesmo motivo de `use_modern_site_settings`).
+
+## Conteúdo: revisões, lixeira e links nativos
+
+- **Revisões** (`#/revisions/:id` na lista de posts, `modules/posts/PostRevisions.vue`): as versões que o WordPress guardou, quem salvou e quando, o que cada uma mudou em relação à anterior (título, conteúdo e resumo, linha a linha — `shared/wp/textDiff.ts`) e **restaurar**. A lista vem de `wp/v2/{tipo}/{id}/revisions`; restaurar é `POST flexify-dashboard/v1/posts/{id}/revisions/{revisão}/restore` (`Rest\Revisions`), que chama `wp_restore_post_revision()` — copiar título e conteúdo pela rota de posts deixaria de fora o que a função também restaura.
+- **Edição rápida:** fixar no topo (posts), página-mãe e ordem (tipos com níveis). Os campos só aparecem quando a REST do tipo os tem.
+- **Esvaziar a lixeira:** botão na visão *Lixeira*. A REST não tem essa operação: a lixeira é lida de cem em cem e cada item excluído, até uma leitura voltar vazia.
+- **Links nativos** (`Pages\ContentRedirects`): `revision.php?revision=N` vai para as revisões do post, e `comment.php?action=editcomment&c=N` para o comentário na tela de comentários (quando ela está ligada). Só visitas simples são redirecionadas — um link de restaurar ou um envio de formulário continua na tela nativa.
+
+## Usuários: perfil próprio, senhas de aplicativo e "Adicionar"
+
+- **`profile.php`** é tomada pela mesma tela de usuário, para qualquer função: quem não pode listar usuários ainda tem um perfil. A página diz em `#fd-users-page-data` que é o perfil (`profile`), e a entrada monta rotas que só levam ao próprio usuário — sem lista por trás. No próprio perfil somem os papéis e a zona de perigo, e o salvamento não envia `roles` (a REST recusa o campo de quem não pode promover, mesmo sem mudança). Atividade e comércio são abas de quem gerencia usuários.
+- **Idioma do usuário** no formulário do perfil (`locale` de `wp/v2/users`), com os idiomas instalados no site.
+- **Senhas de aplicativo** (`UserAppPasswords.vue`, sobre `wp/v2/users/{id}/application-passwords`): criar com um nome, ver a senha **uma vez**, revogar uma ou todas. O cartão só aparece onde o WordPress as permite (HTTPS). `authorize-application.php` continua nativa: é um fluxo de consentimento.
+- **Link de redefinição de senha**: `POST flexify-dashboard/v1/users/{id}/password-reset` (`Rest\UserAccount`), com a capacidade `edit_user` — a tela nativa faz o mesmo por um admin-ajax preso a um nonce dela.
+- **`user-new.php`** vai para `users.php#/new`, que é a lista com o diálogo "Adicionar usuário" aberto (o diálogo virou rota).
+- **Campos de plugins** no perfil (`show_user_profile`, `edit_user_profile`, `personal_options`): a tela avisa que existem e leva à tela clássica.
+- O esquema de cores do admin, da tela nativa, não se aplica dentro do painel e não é oferecido.
+
+## Temas
+
+`Pages\ThemesPage` toma `themes.php` e manda `theme-install.php` para `#/add` (entrada `entries/themes.ts`, montada em `#fd-themes-page`). Um link de ativar ou excluir da tela nativa (com `action` e nonce) continua nela.
+
+- **Rotas** (`Rest\ThemeManager`, `flexify-dashboard/v1/themes…`): listar, ativar, excluir, atualizar, atualização automática, buscar no WordPress.org, instalar de lá e instalar de um .zip. `wp/v2/themes` só lê, e não diz quais temas têm atualização ou estão quebrados. Cada rota pede a capacidade da tela nativa (`switch_themes`, `install_themes`, `update_themes`, `delete_themes`), e toda escrita responde **a lista como ficou**, que vai direto para o cache — a tela não pergunta de novo.
+- **Sistema de arquivos:** instalar, atualizar e excluir são recusados de saída (409) quando o WordPress pediria credenciais de FTP: uma requisição REST não tem como pedi-las, e é melhor mandar para a tela clássica do que falhar no meio.
+- **Instalar do WordPress.org** usa o endereço do pacote que o WordPress.org responde para o slug, nunca um endereço vindo da requisição.
+- **Tela:** os temas em cartões, o ativo primeiro e destacado; tema-pai em uso marcado (não pode ser excluído); tema quebrado com o motivo e sem "Ativar". "Personalizar" / "Editar site" levam aos editores nativos, que continuam nativos.
+- **Opção:** `use_modern_themes`, ligada por padrão.
+
+## Saúde do site
+
+`Pages\SiteHealthPage` toma `site-health.php` (Status) e `site-health.php?tab=debug` (Informações) — duas cargas de página, como no WordPress, com as abas como links (entrada `entries/site-health.ts`, montada em `#fd-site-health-page`). Uma aba que um plugin acrescenta à tela nativa (`site_health_navigation_tabs`) fica com a tela nativa.
+
+- **Por que não há rota nossa:** os plugins acrescentam testes (`site_status_tests`) e informações (`debug_information`), e muitos só o fazem dentro do wp-admin. Uma rota REST responderia a lista sem eles, e um relatório de saúde que deixa de fora, calado, um teste que falha é pior que nenhum. Tudo vem impresso em `#fd-site-health-page-data`.
+- **Status:** os testes rápidos já vêm executados com a página; os demorados (falar com o WordPress.org, chamar a si mesmo) são rodados pelo navegador, **um de cada vez**, pelas rotas que o núcleo tem para eles (`wp-site-health/v1/tests/…`), e entram na lista conforme respondem. Um teste que não responde conta como algo a olhar, nunca como aprovado. Teste demorado de plugin sem rota REST não é executável aqui: a tela diz quantos são e leva à tela clássica.
+- **Veredito e contador:** a nota usa a mesma aritmética da tela nativa (`shared/wp/siteHealth.ts`: crítico pesa 1,5, recomendação 0,5; "Bom" de 80 para cima e sem crítico). Ao terminar, os totais são gravados pela mesma ação do núcleo (`health-check-site-status-result`), então o número no menu é o da tela.
+- **Informações:** as seções de `WP_Debug_Data`, com busca por rótulo e valor, e **copiar o relatório** — o texto que o suporte pede, já sem o que é privado. Os tamanhos das pastas demoram a somar e chegam depois, por `wp-site-health/v1/directory-sizes`.
+- **Opção:** `use_modern_site_health`, ligada por padrão.
+
+## Ferramentas: disponíveis, importar e exportar
+
+`Pages\ToolsPage` toma `tools.php`, `import.php` e `export.php` — três cargas de página com as abas como links (entrada `entries/tools.ts`, montada em `#fd-tools-page`). Uma página de plugin dentro de *Ferramentas* (`?page=`) nunca é tomada.
+
+- **Exportar:** a tela escolhe o conteúdo e os filtros que o núcleo tem para cada tipo (categoria, autor, período, estado) e **monta o endereço** de `export.php?download=true&…`; o arquivo (WXR) é o do próprio WordPress. As regras do endereço — cada tipo tem os seus nomes de parâmetro, e o núcleo lê todos sem conferir se existem — estão em `shared/wp/exportUrl.ts`.
+- **Importar:** os importadores que os plugins registraram (só existem dentro do wp-admin, por isso vêm impressos na página) e os populares ainda não instalados. Instalar e ativar usam as rotas de plugins que já existem; **executar** um importador é a tela dele (`admin.php?import=…`), que é do plugin e continua nativa.
+- **Disponíveis:** atalhos para as ferramentas que o usuário pode abrir. As caixas que plugins imprimem em `tool_box` não são desenhadas: a tela avisa e leva à clássica.
+- **Opção:** `use_modern_tools`, ligada por padrão.
+
+## Pedidos de dados pessoais
+
+`Pages\PrivacyRequestsPage` toma `export-personal-data.php` e `erase-personal-data.php` — duas cargas de página (entrada `entries/privacy.ts`, montada em `#fd-privacy-page`).
+
+- **Os pedidos** são posts de um tipo sem rota REST; `Rest\PrivacyRequests` (`flexify-dashboard/v1/privacy/requests/{export|erase}`) lista, cria (por e-mail ou nome de usuário, com ou sem e-mail de confirmação), reenvia a confirmação, marca como concluído e exclui, com as funções do núcleo (`wp_create_user_request()`, `wp_send_user_request()`, `_wp_privacy_completed_request()`).
+- **O trabalho** — montar o arquivo, apagar os dados — continua nas ações de admin-ajax que o núcleo já tem (`wp-privacy-export-personal-data`, `wp-privacy-erase-personal-data`), que respondem JSON. O site tem uma lista de exportadores (ou apagadores), cada um percorrido página a página; a tela faz **uma requisição por vez, em ordem** (`modules/privacy/jobs.ts`), e a última de uma exportação é a que grava o arquivo. Cada pedido listado traz o nonce da ação dele.
+- **Quantos passos** um trabalho tem vem impresso na página: os exportadores e apagadores são registrados por plugins, e a contagem tem de ser a de uma requisição do admin.
+- Apagar pede uma confirmação e a capacidade `delete_users`, como no núcleo; sem ela a tela lista os pedidos e não oferece o botão.
+- **Opção:** `use_modern_privacy_requests`, ligada por padrão.
+
+## Atualizações
+
+`Pages\UpdatesPage` toma `update-core.php` (entrada `entries/updates.ts`, montada em `#fd-updates-page`); um link da tela nativa que executa uma atualização (com `action` e nonce) continua nela. Em multisite a tela não é tomada.
+
+- **Rotas** (`Rest\Updates`): `updates` (o que espera: WordPress, plugins, temas, quantas traduções; quando foi a última checagem; se o WordPress escreve arquivos direto), `updates/check`, `updates/translations`, `updates/core` e `updates/core/auto`. Plugin e tema são atualizados pelas rotas que já tinham (`plugin/update/{slug}`, `themes/{tema}/update`).
+- **Em sequência:** plugins, temas e traduções escolhidos rodam **um de cada vez** — cada um troca arquivos no site — e cada linha diz como foi: atualizado, ou o motivo da falha. Uma falha não para as outras.
+- **Sem pacote:** extensão vendida em outro lugar anuncia atualização que o WordPress não consegue baixar sem licença. Ela aparece na lista, com o motivo, e não pode ser escolhida.
+- **WordPress:** atualizado só depois de uma confirmação que pede backup, e só quando o WordPress escreve os próprios arquivos sem pedir credenciais de FTP. Onde ele pede, nenhuma atualização é oferecida aqui: a tela explica e leva à clássica. Depois de atualizar, a página recarrega — o que está aberto é da versão antiga.
+- **Atualização automática do núcleo:** o interruptor de versões maiores (`auto_update_core_major`), travado, com o motivo, quando uma constante do `wp-config.php` decide.
+- **Opção:** `use_modern_updates`, ligada por padrão.
+
+## Menus de navegação
+
+`Pages\NavMenusPage` toma `nav-menus.php` (entrada `entries/nav-menus.ts`, montada em `#fd-nav-menus-page`) — só onde o WordPress tem essa tela: tema que registra menus ou widgets. Num tema de blocos a navegação é do editor do site, e a tela não existe nem aqui nem lá.
+
+- **Nenhuma rota nossa:** menus, itens e localizações são `wp/v2/menus`, `wp/v2/menu-items` e `wp/v2/menu-locations`; o que se acrescenta ao menu é buscado em `wp/v2/search`.
+- **A árvore** é uma lista na ordem em que aparece, cada linha com a sua profundidade; o pai de uma linha é a mais próxima acima que está um nível antes. Mover para cima e para baixo (levando o que está embaixo junto), entrar um nível e sair um nível são contas sobre essa lista, em `shared/wp/navMenu.ts`.
+- **Mover é por botão**, não por arrasto: os quatro botões de cada linha funcionam igual com mouse, teclado e dedo, e dizem em voz alta o que fazem.
+- **Salvar** grava as configurações do menu e depois **cada linha, de cima para baixo, uma requisição por vez** — um pai precisa existir antes que o filho possa apontar para ele — e por fim exclui o que saiu. Nada é gravado antes de "Salvar menu".
+- **Opção:** `use_modern_nav_menus`, ligada por padrão.
+
+## Editores de arquivos
+
+`Pages\FileEditorPage` toma `theme-editor.php` e `plugin-editor.php` (entrada `entries/file-editor.ts`, montada em `#fd-file-editor-page`): escolher o tema ou plugin, escolher o arquivo, alterar, gravar.
+
+- **Rotas** (`Rest\FileEditor`, `flexify-dashboard/v1/files/{theme|plugin}`): GET lista os arquivos editáveis e, com `file`, devolve o conteúdo de um; POST grava.
+- **Gravação** é `wp_edit_theme_plugin_file()`, a função dos editores nativos: para um arquivo PHP ela carrega o site uma vez com o conteúdo novo e **devolve o antigo** se isso terminar em erro fatal. O que ela diz — com a linha — aparece ao lado do editor, e o que foi digitado continua lá.
+- **`DISALLOW_FILE_EDIT`:** as capacidades são as do núcleo (`edit_themes`, `edit_plugins`), que ninguém tem com a constante definida. As rotas respondem 403 e a tela nunca é alcançada.
+- **Só o que os editores nativos listariam** pode ser lido ou gravado. O caminho pedido é **comparado com a lista**, nunca juntado a uma pasta como veio; e o tema é procurado entre os instalados, nunca montado a partir do nome — ver o achado da Fase 12 no plano.
+- A tela avisa sempre que editar arquivos pode derrubar o site e que uma atualização sobrescreve a mudança, e diz quando o tema ou plugin está em uso.
+- **Opção:** `use_modern_file_editor`, ligada por padrão.
+
+## Matriz de cobertura
+
+`tests/integration/wordpress-coverage.php` classifica cada arquivo da raiz de `wp-admin`: substituído, nativo por decisão, pendente (com a fase do plano) ou "não é tela". Um arquivo sem classificação faz o teste falhar — é assim que uma tela nova de uma versão futura do WordPress aparece.
+
+```
+wp eval-file wp-content/plugins/flexify-dashboard/tests/integration/wordpress-coverage.php
+```
+
+Ao substituir uma tela, mova o arquivo dela de `$pending` para `$taken`.
+
+## Auditoria de paridade (dezembro de 2026)
+
+O que a tela nativa faz e a nossa ainda não. Levantado por busca nos módulos; cada item é confirmado na fase que o resolve.
+
+| Tela | Falta | Fase |
+|---|---|---|
+| Posts | ~~fixar post; esvaziar a lixeira; ordem e página-mãe; revisões~~ — feito na Fase 4 | 4 |
+| Mídia | ~~filtro "não anexados"~~ — a biblioteca já tem "não usados", que é mais amplo; nada a fazer | — |
+| Comentários | ~~tela de edição (`comment.php`)~~ — a tela do comentário já editava; faltava o link nativo chegar nela, feito na Fase 4 | 4 |
+| Usuários | ~~perfil próprio; idioma do usuário; senhas de aplicativo; link de redefinição de senha~~ — feito na Fase 5 | 5 |
+| Plugins | atualização em massa — feita na Fase 11, na tela de Atualizações. **Continuam faltando:** ativar, desativar e excluir em massa; visões "obrigatórios" e "drop-ins"; abas Populares, Recomendados e Favoritos do WordPress.org | pendente |
+
+## Opções
+
+| Opção | Padrão | O que faz |
+|---|---|---|
+| `use_custom_dashboard` | ativada | Substitui `index.php`. |
+| `use_classic_post_tables` | desativada | Ligada, **devolve** a lista nativa de posts; desligada, vale a moderna. |
+| `use_modern_media_page` | desativada | Substitui `upload.php`. |
+| `use_modern_comments_page` | desativada | Substitui `edit-comments.php`. |
+| `use_modern_users_page` | desativada | Substitui `users.php` e `user-edit.php`. |
+| `use_modern_plugin_page` | desativada | Troca o item de menu Plugins por `admin.php?page=plugin-manager`. |
+| `use_modern_site_settings` | ativada | Substitui as sete telas de *Configurações* do WordPress. |
+| `use_modern_site_health` | ativada | Substitui *Ferramentas → Saúde do site* (Status e Informações). |
+| `use_modern_tools` | ativada | Substitui *Ferramentas → Disponíveis, Importar, Exportar*. |
+| `use_modern_privacy_requests` | ativada | Substitui *Ferramentas → Exportar / Apagar dados pessoais*. |
+| `use_modern_updates` | ativada | Substitui *Painel → Atualizações*. |
+| `use_modern_nav_menus` | ativada | Substitui *Aparência → Menus*, em temas que têm essa tela. |
+| `use_modern_file_editor` | ativada | Substitui os editores de arquivos de tema e de plugin. |
+| `use_modern_themes` | ativada | Substitui `themes.php` e `theme-install.php`. |
+| `use_modern_taxonomies` | ativada | Substitui `edit-tags.php` e `term.php`, menos nas taxonomias só de produtos. |
+
+## Testes
+
+- **Unidade:** `shared/wp/screen.test.ts` (o bloco `#fd-screen`), `shared/settings/schema.test.ts` e `shared/woo/settings.test.ts` (regras do esquema), `modules/site-settings/site-settings.test.ts`, `shared/wp/termTree.test.ts`, `modules/taxonomies/taxonomies.test.ts`, `shared/wp/textDiff.test.ts`, `modules/users/profile.test.ts`, `modules/themes/themes.test.ts`, `shared/wp/siteHealth.test.ts`, `modules/site-health/site-health.test.ts`, `shared/wp/exportUrl.test.ts`, `modules/tools/tools.test.ts`, `modules/privacy/jobs.test.ts`, `modules/privacy/privacy.test.ts`, `modules/updates/updates.test.ts`, `modules/updates/updates-screen.test.ts`, `shared/wp/navMenu.test.ts`, `modules/nav-menus/nav-menus.test.ts`, `modules/file-editor/file-editor.test.ts`.
+- **E2E:** `screen.e2e.ts` — o link da tela clássica, `fd_classic=1` no painel, nos posts e nos comentários, e a ajuda da tela, nas três larguras, com axe; `site-settings.e2e.ts` e `site-settings-more.e2e.ts` — as sete telas, gravação conferida por WP-CLI, campo recusado, aviso de campos de plugins, estrutura de link permanente montada pelas etiquetas (e o post aberto no endereço novo), página de privacidade criada; `taxonomies.e2e.ts` — a árvore de categorias, criar sob um pai, editar pelo link do `term.php`, excluir, nome repetido, e uma taxonomia sem REST; `content.e2e.ts` — comparar e restaurar uma revisão, fixar um post, esvaziar a lixeira de um tipo de teste, e os links de `revision.php` e `comment.php`; `profile.e2e.ts` — o próprio perfil, uma senha de aplicativo do começo ao fim, e `user-new.php`; `themes.e2e.ts` — a lista, ativar um tema (e devolver o original), atualização automática, e a busca do WordPress.org respondida por stub; `site-health.e2e.ts` — os testes de status até o último demorado, os totais gravados para o menu, e as informações com busca; `tools.e2e.ts` — os atalhos, o arquivo de exportação baixado e conferido (é um WXR), e a lista de importadores; `privacy-requests.e2e.ts` — um pedido de exportação até o arquivo baixado, e um de apagar até concluído, para um endereço que ninguém no site tem; `updates.e2e.ts` — a tela com o que o site tem e, com as rotas simuladas, a fila de atualizações (uma dá certo, uma falha) e a confirmação antes de atualizar o WordPress; `nav-menus.e2e.ts` — num tema clássico escrito pela fixture: reordenar em níveis, acrescentar um link, dar a localização (e conferir no site), renomear e remover; `file-editor.e2e.ts` — um comentário posto e tirado da folha de estilo de um tema que não está em uso, conferido no disco.
+- **Integração:** a matriz de cobertura acima; `tests/integration/site-settings.php` compara o esquema com a lista de opções que o `wp-admin/options.php` grava em cada tela (o núcleo ganhar ou perder uma opção faz o teste falhar) e exercita a gravação e a rota; `tests/integration/terms.php` exercita a rota de termos numa taxonomia sem REST (criar, renomear, paginar, excluir, permissões); `tests/integration/revisions.php` restaura uma revisão e recusa a de outro post; `tests/integration/user-account.php` envia o link de redefinição (sem e-mail sair do site) e confere quem pode; `tests/integration/themes.php` lista, ativa outro tema, liga e desliga a atualização automática e confere as recusas, sem instalar nem excluir nada; `tests/integration/privacy-requests.php` abre, lista, reenvia, conclui e exclui pedidos, sem e-mail sair do site; `tests/integration/updates.php` planta atualizações nos transients, confere a lista e as recusas, sem atualizar nada; `tests/integration/file-editor.php` lista, lê, tenta sair da pasta de quatro jeitos (todos recusados) e regrava um arquivo com o conteúdo que já tinha.

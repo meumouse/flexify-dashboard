@@ -8,12 +8,20 @@ import FormField from '@/ui/FormField.vue';
 import Input from '@/ui/Input.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Textarea from '@/ui/Textarea.vue';
+import Select from '@/ui/Select.vue';
 import { useRoles, useUserMutations, type User } from './api';
+import { usersScreen } from './screen';
 import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 
 /** The profile of a user and their roles, saved together. */
 
-const props = defineProps<{ user: User }>();
+const props = defineProps<{
+	user: User;
+	/** The user is editing themself: their roles are not theirs to change. */
+	self?: boolean;
+}>();
+
+const screen = usersScreen();
 
 const { save } = useUserMutations();
 const roles = useRoles();
@@ -27,6 +35,7 @@ const fromUser = (user: User) => ({
 	first_name: user.first_name ?? '',
 	last_name: user.last_name ?? '',
 	roles: [...user.roles],
+	locale: user.locale ?? '',
 });
 
 const form = reactive(fromUser(props.user));
@@ -46,13 +55,16 @@ function toggleRole(slug: string, checked: boolean): void {
 }
 
 function submit(): void {
-	save.mutate({ id: props.user.id, data: { ...form } });
+	// The REST API refuses `roles` from someone who may not promote users, even unchanged.
+	const { roles: chosen, ...profile } = form;
+
+	save.mutate({ id: props.user.id, data: props.self ? profile : { ...profile, roles: chosen } });
 }
 </script>
 
 <template>
 	<div class="grid gap-6 lg:grid-cols-3">
-		<Card :title="__('Profile')" class="lg:col-span-2">
+		<Card :title="__('Profile')" :class="self ? 'lg:col-span-3' : 'lg:col-span-2'">
 			<form id="fd-user-profile" class="grid gap-4 sm:grid-cols-2" @submit.prevent="dirty && submit()">
 				<FormField :label="__('First name')">
 					<Input v-model="form.first_name" autocomplete="off" />
@@ -69,6 +81,9 @@ function submit(): void {
 				<FormField :label="__('Website')">
 					<Input v-model="form.url" type="url" />
 				</FormField>
+				<FormField v-if="screen.locales.length > 2" :label="__('Language')" :hint="__('The language this user reads the admin in.')">
+					<Select v-model="form.locale" :options="screen.locales" />
+				</FormField>
 				<FormField :label="__('Biography')" class="sm:col-span-2">
 					<Textarea v-model="form.description" :rows="4" />
 				</FormField>
@@ -79,7 +94,7 @@ function submit(): void {
 			</template>
 		</Card>
 
-		<Card :title="__('Roles')">
+		<Card v-if="!self" :title="__('Roles')">
 			<Skeleton v-if="roles.isPending.value" :lines="4" />
 			<div v-else class="flex flex-col gap-3" role="group" :aria-label="__('Roles')">
 				<Checkbox

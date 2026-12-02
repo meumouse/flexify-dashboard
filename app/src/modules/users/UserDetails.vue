@@ -1,24 +1,30 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { bootJson } from '@/core/boot';
 import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
+import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import Link from '@/ui/Link.vue';
+import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import ProfileHeader from '@/ui/ProfileHeader.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Tabs from '@/ui/Tabs.vue';
 import DeleteUsersModal from './DeleteUsersModal.vue';
 import UserActivityPanel from './UserActivityPanel.vue';
+import UserAppPasswords from './UserAppPasswords.vue';
 import UserCommercePanel from './UserCommercePanel.vue';
 import UserProfileForm from './UserProfileForm.vue';
 import UserSecurity from './UserSecurity.vue';
 import { useRoles, useUser } from './api';
+import { usersScreen } from './screen';
 import { formatDate } from './users';
 
 /**
@@ -36,10 +42,18 @@ const roles = useRoles();
 const tab = ref('details');
 const deleteOpen = ref(false);
 
+const screen = usersScreen();
+const classicUrl = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null)).classicUrl;
+
+/** Their own page: no one deletes or re-roles themself from it. */
+const isSelf = computed(() => id.value === (screen.me || session.user.id));
+/** What someone else did and bought is for who manages users, not for the user looking at themself. */
+const canManage = computed(() => session.can('list_users'));
+
 const tabs = computed(() => [
 	{ value: 'details', label: __('Details') },
-	{ value: 'activity', label: __('Activity') },
-	...(session.isPluginActive('woocommerce/woocommerce.php') ? [{ value: 'commerce', label: __('Commerce') }] : []),
+	...(canManage.value ? [{ value: 'activity', label: __('Activity') }] : []),
+	...(canManage.value && session.isPluginActive('woocommerce/woocommerce.php') ? [{ value: 'commerce', label: __('Commerce') }] : []),
 ]);
 
 const name = computed(() => htmlToText(user.data.value?.name ?? ''));
@@ -71,7 +85,7 @@ function back(): void {
 </script>
 
 <template>
-	<PageHeader :title="__('User profile')" back @back="back">
+	<PageHeader :title="screen.profile ? __('Your profile') : __('User profile')" :back="!screen.profile" @back="back">
 		<template v-if="user.data.value" #actions>
 			<Button variant="outline" icon="eye" :href="user.data.value.link" target="_blank" class="max-sm:h-11">{{ __('View profile') }}</Button>
 		</template>
@@ -92,10 +106,14 @@ function back(): void {
 		<Tabs v-model="tab" :tabs="tabs" :label="__('User sections')">
 			<template #default="{ active }">
 				<div v-if="active === 'details'" class="flex flex-col gap-6">
-					<UserProfileForm :user="user.data.value" />
+					<Notice v-if="screen.plugin_fields" tone="info" :title="__('Added by plugins')" data-testid="plugin-fields">
+						{{ __('Plugins add fields to this profile that are edited on the classic screen.') }}
+						<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
+					</Notice>
+					<UserProfileForm :user="user.data.value" :self="isSelf" />
 					<div class="grid gap-6 lg:grid-cols-3">
-						<UserSecurity :user="user.data.value" class="lg:col-span-2" />
-						<Card :title="__('Danger zone')" class="border-ui-danger/40">
+						<UserSecurity :user="user.data.value" :class="isSelf ? 'lg:col-span-3' : 'lg:col-span-2'" />
+						<Card v-if="!isSelf" :title="__('Danger zone')" class="border-ui-danger/40">
 							<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
 								<div class="min-w-0 flex-1 basis-56">
 									<p class="text-theme-sm font-medium text-ui-text">{{ __('Delete this user') }}</p>
@@ -105,6 +123,7 @@ function back(): void {
 							</div>
 						</Card>
 					</div>
+					<UserAppPasswords v-if="screen.app_passwords" :user="user.data.value" />
 				</div>
 				<UserActivityPanel v-else-if="active === 'activity'" :user-id="user.data.value.id" />
 				<UserCommercePanel v-else-if="active === 'commerce'" :user-id="user.data.value.id" />
@@ -115,7 +134,7 @@ function back(): void {
 	</div>
 	<Card v-else-if="user.error.value || !id" class="mt-6">
 		<EmptyState icon="user" :title="__('This user could not be loaded.')">
-			<Button variant="outline" @click="router.push('/')">{{ __('Back to users') }}</Button>
+			<Button v-if="!screen.profile" variant="outline" @click="router.push('/')">{{ __('Back to users') }}</Button>
 		</EmptyState>
 	</Card>
 

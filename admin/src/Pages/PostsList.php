@@ -3,7 +3,6 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
-use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 
 use WP_Query;
 use WP_Screen;
@@ -19,7 +18,7 @@ defined('ABSPATH') || exit;
  * @package MeuMouse\Flexify_Dashboard\Pages
  * @author MeuMouse.com
  */
-class PostsList {
+class PostsList extends ModernScreen {
 
 	/**
 	 * Constructor.
@@ -42,7 +41,7 @@ class PostsList {
 	 * @return void
 	 */
 	public function init_posts_page() {
-		if ( Settings::is_enabled( 'use_classic_post_tables' ) ) {
+		if ( self::is_classic_requested() || Settings::is_enabled( 'use_classic_post_tables' ) ) {
 			return;
 		}
 
@@ -65,9 +64,7 @@ class PostsList {
 			! empty( $wp_post_types[ $screen->post_type ]->rest_base )
 		) {
 			$this->prevent_default_loading();
-			$this->setup_output_capture();
-
-			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'load_styles_and_scripts' ) );
+			$this->take_over();
 		}
 	}
 
@@ -87,51 +84,8 @@ class PostsList {
 
 		if ( 'edit-comments' === $screen->base ) {
 			$this->prevent_default_loading();
-			$this->setup_output_capture();
-
-			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'load_styles_and_scripts' ) );
+			$this->take_over();
 		}
-	}
-
-
-	/**
-	 * Load styles and scripts for the custom posts page.
-	 *
-	 * @since 2.0.0
-	 * @return void
-	 */
-	public static function load_styles_and_scripts() {
-		$base_url   = plugins_url( 'flexify-dashboard/' );
-		$stylesheet = Scripts::get_stylesheet_path( self::get_entry() );
-		$style_path = $base_url . 'app/dist/' . ( $stylesheet ? $stylesheet : 'assets/styles/posts.css' );
-
-		wp_enqueue_style( 'flexify-dashboard-posts', $style_path, array(), FLEXIFY_DASHBOARD_VERSION );
-
-		add_filter(
-			'flexify-dashboard/style-layering/exclude',
-			function( $excluded_patterns ) use ( $style_path ) {
-				$excluded_patterns[] = $style_path;
-
-				return $excluded_patterns;
-			}
-		);
-
-		$script_name = Scripts::get_base_script_path( self::get_entry() );
-		$post_type   = self::get_current_post_type();
-
-		$supports_categories = is_object_in_taxonomy( $post_type, 'category' );
-		$supports_tags       = is_object_in_taxonomy( $post_type, 'post_tag' );
-
-		wp_print_script_tag(
-			array(
-				'id'                  => 'fd-posts-script',
-				'src'                 => $base_url . "app/dist/{$script_name}",
-				'type'                => 'module',
-				'supports_categories' => $supports_categories ? 'true' : 'false',
-				'supports_tags'       => $supports_tags ? 'true' : 'false',
-				'post_statuses'       => wp_json_encode( self::get_post_type_statuses( $post_type ) ),
-			)
-		);
 	}
 
 
@@ -141,8 +95,58 @@ class PostsList {
 	 * @since 4.0.0
 	 * @return string
 	 */
-	private static function get_entry() {
+	protected function get_entry() {
 		return 'entries/posts.ts';
+	}
+
+
+	/**
+	 * Stylesheet used when the manifest names none.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	protected function get_stylesheet() {
+		return 'posts.css';
+	}
+
+
+	/**
+	 * Mount element ID.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	protected function get_mount_id() {
+		return 'fd-posts-page';
+	}
+
+
+	/**
+	 * Id of the script tag, which the entry looks for by name.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	protected function get_script_id() {
+		return 'fd-posts-script';
+	}
+
+
+	/**
+	 * What the list needs to know about the post type, on the script tag.
+	 *
+	 * @since 2.1.0
+	 * @return array
+	 */
+	protected function get_script_attributes() {
+		$post_type = self::get_current_post_type();
+
+		return array(
+			'supports_categories' => is_object_in_taxonomy( $post_type, 'category' ) ? 'true' : 'false',
+			'supports_tags'       => is_object_in_taxonomy( $post_type, 'post_tag' ) ? 'true' : 'false',
+			'post_statuses'       => wp_json_encode( self::get_post_type_statuses( $post_type ) ),
+		);
 	}
 
 
@@ -231,43 +235,5 @@ class PostsList {
 		}
 
 		return $query;
-	}
-
-
-	/**
-	 * Set up output buffering and custom content display.
-	 *
-	 * @since 2.0.0
-	 * @return void
-	 */
-	private function setup_output_capture() {
-		add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
-		add_action( 'admin_footer', array( $this, 'render_custom_content' ), 0 );
-	}
-
-
-	/**
-	 * Start the output buffer.
-	 *
-	 * @since 2.0.0
-	 * @return void
-	 */
-	public function start_output_buffer() {
-		ob_start();
-	}
-
-
-	/**
-	 * Render the custom content for the posts page.
-	 *
-	 * @since 2.0.0
-	 * @return void
-	 */
-	public function render_custom_content() {
-		if ( ob_get_level() > 0 ) {
-			ob_end_clean();
-		}
-
-		echo '<div id="fd-posts-page"></div>';
 	}
 }

@@ -44,7 +44,7 @@ async function submit(): Promise<void> {
 		</FormField>
 
 		<FormField :label="__('Secret key')" :hint="configured ? __('Leave empty to keep the one already stored.') : ''" class="w-full sm:max-w-md">
-			<PasswordInput v-model="secret" autocomplete="off" />
+			<PasswordInput v-model="secret" autocomplete="new-password" />
 		</FormField>
 
 		<Button size="sm" :loading="save.isLoading.value" :disabled="!siteKey.trim()" @click="submit">{{ __('Save the keys') }}</Button>

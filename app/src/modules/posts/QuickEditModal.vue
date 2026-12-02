@@ -7,7 +7,9 @@ import Input from '@/ui/Input.vue';
 import Modal from '@/ui/Modal.vue';
 import Select from '@/ui/Select.vue';
 import Skeleton from '@/ui/Skeleton.vue';
-import { useAuthors, usePost, usePostMutations } from './queries';
+import { parentChoices } from '@/shared/wp/termTree';
+import Switch from '@/ui/Switch.vue';
+import { useAuthors, useParentCandidates, usePost, usePostMutations } from './queries';
 import type { PostRow, PostStatus } from './types';
 
 /**
@@ -16,9 +18,17 @@ import type { PostRow, PostStatus } from './types';
  */
 const open = defineModel<boolean>('open', { default: false });
 
-const props = defineProps<{ post: PostRow | null; statuses: PostStatus[] }>();
+const props = defineProps<{
+	post: PostRow | null;
+	statuses: PostStatus[];
+	/** The post type has levels (pages): the parent and the order can be changed here. */
+	hierarchical?: boolean;
+}>();
 
-type Draft = { title: string; slug: string; status: string; author: string };
+/** Every field as text, so one comparison finds what changed; `null` is a field this post type lacks. */
+type Draft = { title: string; slug: string; status: string; author: string; sticky: string | null; parent: string | null; menu_order: string | null };
+
+const NUMBERS: (keyof Draft)[] = ['author', 'parent', 'menu_order'];
 
 const source = usePost(
 	() => props.post?.rest_base ?? '',
@@ -30,7 +40,19 @@ const { update } = usePostMutations();
 const original = computed<Draft | null>(() => {
 	const data = source.data.value;
 
-	return data && data.id === props.post?.id ? { title: data.title.raw ?? data.title.rendered, slug: data.slug, status: data.status, author: String(data.author) } : null;
+	if (!data || data.id !== props.post?.id) {
+		return null;
+	}
+
+	return {
+		title: data.title.raw ?? data.title.rendered,
+		slug: data.slug,
+		status: data.status,
+		author: String(data.author),
+		sticky: data.sticky === undefined ? null : data.sticky ? '1' : '',
+		parent: props.hierarchical && data.parent !== undefined ? String(data.parent) : null,
+		menu_order: props.hierarchical && data.menu_order !== undefined ? String(data.menu_order) : null,
+	};
 });
 
 const draft = ref<Draft | null>(null);
@@ -45,9 +67,13 @@ const changes = computed(() => {
 	const changed: Record<string, unknown> = {};
 
 	(Object.keys(draft.value) as (keyof Draft)[]).forEach((key) => {
-		if (draft.value![key].trim() !== original.value![key]) {
-			changed[key] = key === 'author' ? Number(draft.value![key]) : draft.value![key].trim();
+		const value = draft.value![key];
+
+		if (value === null || value.trim() === original.value![key]) {
+			return;
 		}
+
+		changed[key] = key === 'sticky' ? value === '1' : NUMBERS.includes(key) ? Number(value) || 0 : value.trim();
 	});
 
 	return changed;
@@ -55,6 +81,20 @@ const changes = computed(() => {
 
 const hasChanges = computed(() => Object.keys(changes.value).length > 0);
 const statusOptions = computed(() => props.statuses.map((status) => ({ value: status.value, label: status.label })));
+
+const candidates = useParentCandidates(
+	() => props.post?.rest_base ?? '',
+	() => open.value && props.hierarchical === true,
+);
+
+/** Every other item, in tree order, but this one and what sits under it. */
+const parents = computed(() => [
+	{ value: '0', label: __('None (top level)') },
+	...parentChoices(
+		(candidates.data.value ?? []).map((item) => ({ id: item.id, name: item.title.rendered || `#${item.id}`, slug: '', description: '', parent: item.parent, count: 0, link: '' })),
+		props.post?.id ?? 0,
+	),
+]);
 
 async function save(): Promise<void> {
 	if (!props.post || !hasChanges.value) {
@@ -78,6 +118,15 @@ async function save(): Promise<void> {
 				<FormField v-if="statusOptions.length" :label="__('Status')"><Select v-model="draft.status" :options="statusOptions" /></FormField>
 				<FormField :label="__('Author')">
 					<Select v-model="draft.author" :options="authors.data.value ?? []" :placeholder="authors.isPending.value ? __('Loading…') : __('Unknown author')" />
+				</FormField>
+				<FormField v-if="draft.parent !== null" :label="__('Parent')">
+					<Select v-model="draft.parent" :options="parents" />
+				</FormField>
+				<FormField v-if="draft.menu_order !== null" :label="__('Order')" :hint="__('Items with the same parent are listed from the lowest number to the highest.')">
+					<Input v-model="draft.menu_order" type="number" step="1" inputmode="numeric" />
+				</FormField>
+				<FormField v-if="draft.sticky !== null" :label="__('Stick to the top of the blog')" inline>
+					<Switch :model-value="draft.sticky === '1'" @update:model-value="(value: boolean) => (draft!.sticky = value ? '1' : '')" />
 				</FormField>
 			</template>
 			<template v-else-if="source.error.value">

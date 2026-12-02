@@ -48,5 +48,6 @@ function onInput(value: string | number): void {
 </script>
 
 <template>
-	<Input :id="id" :model-value="text" type="search" icon="search" :placeholder="label" :aria-label="label" enterkeyhint="search" @update:model-value="onInput" />
+	<!-- Never autofilled: a password manager takes the field before a secret for a user name and writes one in it. -->
+	<Input :id="id" :model-value="text" type="search" icon="search" :placeholder="label" :aria-label="label" autocomplete="off" enterkeyhint="search" @update:model-value="onInput" />
 </template>

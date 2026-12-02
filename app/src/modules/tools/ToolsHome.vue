@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { bootJson } from '@/core/boot';
+import { __ } from '@/core/i18n';
+import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
+import Button from '@/ui/Button.vue';
+import Card from '@/ui/Card.vue';
+import Link from '@/ui/Link.vue';
+import Notice from '@/ui/Notice.vue';
+import { toolsScreen } from './screen';
+
+/** Tools → Available Tools: where each tool of WordPress is, for who may use it. */
+
+const screen = toolsScreen();
+const classicUrl = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null)).classicUrl;
+
+const NAMES: Record<string, { title: string; description: string }> = {
+	import: { title: __('Import'), description: __('Bring posts and comments from another system, or from another WordPress site.') },
+	export: { title: __('Export'), description: __('Download the content of this site as a file another WordPress site can import.') },
+	'site-health': { title: __('Site Health'), description: __('What WordPress checked about the site and the server, and what deserves attention.') },
+	'export-data': { title: __('Export personal data'), description: __('Answer a request for a copy of the data the site holds about someone.') },
+	'erase-data': { title: __('Erase personal data'), description: __('Answer a request to erase the data the site holds about someone.') },
+};
+
+const tools = computed(() =>
+	[...screen.tabs.filter((tab) => tab.id !== 'tools').map((tab) => ({ id: tab.id, url: tab.url })), ...(screen.links ?? [])].filter((tool) => NAMES[tool.id]).map((tool) => ({ ...tool, ...NAMES[tool.id]! })),
+);
+</script>
+
+<template>
+	<div class="flex flex-col gap-6" data-testid="tools-home">
+		<Notice v-if="screen.plugin_tools" tone="info" :title="__('Added by plugins')">
+			{{ __('Plugins add tools of their own to the classic screen.') }}
+			<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
+		</Notice>
+
+		<div class="grid gap-6 @2xl:grid-cols-2">
+			<Card v-for="tool in tools" :key="tool.id" :title="tool.title" :description="tool.description" :data-tool="tool.id">
+				<Button variant="outline" icon="arrow-right" class="max-sm:min-h-11" :href="tool.url">{{ __('Open') }}</Button>
+			</Card>
+		</div>
+	</div>
+</template>

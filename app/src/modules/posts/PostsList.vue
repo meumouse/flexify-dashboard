@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
 import { errorMessage } from '@/core/errors';
 import { htmlToText } from '@/core/html';
@@ -57,7 +58,9 @@ const payload = computed(() => list.data.value);
 
 const { columns, toggleColumn, moveColumn, expandAll, setExpandAll } = usePostColumns(screen.postType.name, () => Object.values(payload.value?.columns ?? {}));
 const { mode, setMode, wide } = useViewMode();
-const { update, bulk, duplicate, publish, remove, restore } = usePostMutations();
+const { update, bulk, duplicate, publish, remove, restore, emptyTrash } = usePostMutations();
+const route = useRoute();
+const router = useRouter();
 
 const expanded = ref<number[]>([]);
 const rows = computed(() => flattenPosts(payload.value?.items ?? [], expanded.value, expandAll.value));
@@ -151,12 +154,28 @@ function onRowAction(post: PostRow, action: RowAction): void {
 	if (action === 'quick-edit') {
 		quickPost.value = post;
 		quickOpen.value = true;
+	} else if (action === 'revisions') {
+		void router.push({ path: `/revisions/${post.id}`, query: route.query });
 	} else if (action === 'duplicate') {
 		runBulk([post], duplicate, __('Item duplicated'));
 	} else if (action === 'restore') {
 		runBulk([post], restore, __('Item restored'));
 	} else {
 		void askThenRemove([post]);
+	}
+}
+
+async function askThenEmptyTrash(): Promise<void> {
+	const confirmed = await confirm({
+		title: __('Empty the trash?'),
+		message: __('Everything in the trash of this list is deleted for good. There is no undo.'),
+		confirmLabel: __('Empty trash'),
+		danger: true,
+	});
+
+	if (confirmed) {
+		clear();
+		emptyTrash.mutate(screen.postType.rest_base);
 	}
 }
 
@@ -238,6 +257,7 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 							<Input v-model="search" type="search" icon="search" class="w-full sm:w-72" :placeholder="searchLabel" :aria-label="searchLabel" />
 							<Spinner v-if="list.isLoading.value && !list.isPending.value" :size="18" :label="__('Loading…')" />
 							<Checkbox v-if="rows.length" v-model="all" :label="__('Select all')" class="sm:ms-auto" />
+							<Button v-if="view === 'trash' && rows.length" variant="outline" icon="trash" class="w-full sm:w-auto max-sm:min-h-11" :loading="emptyTrash.isLoading.value" @click="askThenEmptyTrash">{{ __('Empty trash') }}</Button>
 						</div>
 
 						<BulkBar v-if="selected.length" :count="selected.length" @clear="clear">
@@ -297,5 +317,5 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 	</div>
 
 	<BatchEditModal v-model:open="batchOpen" :posts="selectedPosts" :statuses="screen.statuses" :supports-categories="screen.supportsCategories" :supports-tags="screen.supportsTags" @done="clear" />
-	<QuickEditModal v-model:open="quickOpen" :post="quickPost" :statuses="screen.statuses" />
+	<QuickEditModal v-model:open="quickOpen" :post="quickPost" :statuses="screen.statuses" :hierarchical="screen.hierarchical" />
 </template>

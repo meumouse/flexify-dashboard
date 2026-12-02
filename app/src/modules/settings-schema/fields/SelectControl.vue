@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { htmlToText } from '@/core/html';
 import Select from '@/ui/Select.vue';
-import type { SettingsField } from '@/shared/woo/settings';
+import type { SettingsField } from '@/shared/settings/schema';
 
 /** One of many choices: pages, countries, units. */
 

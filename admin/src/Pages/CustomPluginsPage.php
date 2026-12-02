@@ -173,5 +173,8 @@ class CustomPluginsPage {
         }
 
         echo '<div id="fd-plugins-page"></div>';
+
+        // This page sits beside the native one instead of over it, so the way back is its address.
+        ModernScreen::print_screen_data( admin_url( 'plugins.php' ) );
     }
 }

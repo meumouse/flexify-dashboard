@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { safeHtml } from '../../orders/orderFormat';
-import type { SettingsField } from '@/shared/woo/settings';
+import { safeHtml } from '@/core/html';
+import type { SettingsField } from '@/shared/settings/schema';
 
 /** A note between settings, with the formatting WooCommerce gave it (links, code). */
 

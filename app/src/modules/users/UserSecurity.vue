@@ -60,6 +60,13 @@ const signOut = useMutation({
 	onError: (error) => toasts.error(errorMessage(error)),
 });
 
+/** E-mail the link to choose a new password; the current one keeps working until they use it. */
+const sendReset = useMutation({
+	mutation: () => panel.request('POST', `users/${props.user.id}/password-reset`),
+	onSuccess: () => toasts.success(sprintf(__('Reset link sent to %s'), props.user.email)),
+	onError: (error) => toasts.error(errorMessage(error)),
+});
+
 const count = computed(() => sessions.data.value?.count ?? 0);
 
 const sessionText = computed(() => {
@@ -117,6 +124,13 @@ async function savePassword(): Promise<void> {
 					<p class="text-theme-xs text-ui-muted">{{ __('Set a new one. The current password stops working at once.') }}</p>
 				</div>
 				<Button variant="outline" size="sm" icon="key" class="max-sm:h-11" @click="openPassword">{{ __('Change password') }}</Button>
+			</div>
+			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4">
+				<div class="min-w-0 flex-1 basis-56">
+					<p class="text-theme-sm font-medium text-ui-text">{{ __('Password reset link') }}</p>
+					<p class="text-theme-xs text-ui-muted">{{ __('E-mail a link to choose a new password. The current one keeps working until it is used.') }}</p>
+				</div>
+				<Button variant="outline" size="sm" icon="envelope" class="max-sm:h-11" :loading="sendReset.isLoading.value" @click="sendReset.mutate()">{{ __('Send reset link') }}</Button>
 			</div>
 			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
 				<div class="min-w-0 flex-1 basis-56">

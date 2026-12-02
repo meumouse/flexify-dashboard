@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { bootJson } from '@/core/boot';
 import { __, sprintf } from '@/core/i18n';
+import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Tooltip from '@/ui/Tooltip.vue';
 import Icon from '@/ui/icons/Icon.vue';
+import ScreenHelp from './ScreenHelp.vue';
 import { useColorScheme } from './useColorScheme';
 import WpToolbar from './WpToolbar.vue';
 
@@ -37,10 +40,20 @@ const { isDark, forced, setColorScheme } = useColorScheme();
 /** Macs show the command key, everything else shows Ctrl. */
 const shortcut = /mac/i.test(navigator.platform) ? '⌘K' : 'Ctrl K';
 
+/** The wp-admin screen this page replaced, when it replaced one: its help and the way back to it. */
+const screen = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null));
+const helpOpen = ref(false);
+
+const screenLinks: DropdownItem[] = [
+	...(screen.help.tabs.length ? [{ id: 'help', label: __('Help for this screen'), icon: 'help-circle' }] : []),
+	...(screen.classicUrl ? [{ id: 'classic', label: __('Open the classic screen'), icon: 'history', href: screen.classicUrl }] : []),
+];
+
 const userLinks = computed<DropdownItem[]>(() => [
 	{ id: 'profile', label: __('Edit profile'), icon: 'user', href: `${session.urls.admin}profile.php` },
 	{ id: 'site', label: __('Visit site'), icon: 'globe', href: session.urls.site },
 	...(session.can('manage_options') ? [{ id: 'settings', label: __('Site settings'), icon: 'cog', href: `${session.urls.admin}options-general.php` }] : []),
+	...(screenLinks.length ? [{ id: 'screen-separator', label: '', separator: true }, ...screenLinks] : []),
 	{ id: 'separator', label: '', separator: true },
 	{ id: 'logout', label: __('Log out'), icon: 'arrow-out-right-square-half', href: session.urls.login || `${session.urls.admin}../wp-login.php?action=logout` },
 ]);
@@ -104,7 +117,7 @@ const userLinks = computed<DropdownItem[]>(() => [
 			</button>
 		</Tooltip>
 
-		<Dropdown :items="userLinks" :label="__('User menu')" width="16rem" sheet>
+		<Dropdown :items="userLinks" :label="__('User menu')" width="16rem" sheet @select="(id) => id === 'help' && (helpOpen = true)">
 			<template #trigger="{ toggle, attrs }">
 				<button type="button" class="flex shrink-0 items-center gap-3 rounded-full text-gray-700 dark:text-gray-400" v-bind="attrs" :aria-label="sprintf(__('%s, user menu'), session.user.name)" @click="toggle">
 					<Avatar :src="session.user.avatar" :name="session.user.name" :size="44" />
@@ -112,5 +125,7 @@ const userLinks = computed<DropdownItem[]>(() => [
 				</button>
 			</template>
 		</Dropdown>
+
+		<ScreenHelp v-if="screen.help.tabs.length" v-model:open="helpOpen" :help="screen.help" />
 	</header>
 </template>

@@ -3,7 +3,6 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
-use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use WP_Query;
 
 defined('ABSPATH') || exit;
@@ -17,7 +16,7 @@ defined('ABSPATH') || exit;
  * @package MeuMouse\Flexify_Dashboard\Pages
  * @author MeuMouse.com
  */
-class CustomMediaPage {
+class CustomMediaPage extends ModernScreen {
 
     /**
      * Class constructor.
@@ -59,7 +58,7 @@ class CustomMediaPage {
      * @return void
      */
     public function init_media_page() {
-        if ( ! current_user_can( 'upload_files' ) ) {
+        if ( self::is_classic_requested() || ! current_user_can( 'upload_files' ) ) {
             return;
         }
 
@@ -73,10 +72,10 @@ class CustomMediaPage {
             return;
         }
 
-        $this->prevent_default_loading();
-        $this->setup_output_capture();
+        remove_action( 'admin_enqueue_scripts', 'wp_enqueue_media' );
+        add_filter( 'pre_get_posts', array( $this, 'modify_media_query' ) );
 
-        add_action( 'admin_enqueue_scripts', array( $this, 'load_styles_and_scripts' ) );
+        $this->take_over();
     }
 
 
@@ -86,63 +85,46 @@ class CustomMediaPage {
      * @since 4.0.0
      * @return string
      */
-    private function get_entry() {
-    	return 'entries/media.ts';
+    protected function get_entry() {
+        return 'entries/media.ts';
     }
 
 
     /**
-     * Loads media library styles and scripts.
+     * Stylesheet used when the manifest names none.
      *
-     * @since 2.0.0
-     * @return void
+     * @since 2.1.0
+     * @return string
      */
-    public function load_styles_and_scripts() {
-        $base_url = plugins_url( 'flexify-dashboard/' );
-        $entry = $this->get_entry();
-        $stylesheet = Scripts::get_stylesheet_path( $entry );
-        $style_src = $base_url . 'app/dist/' . ( $stylesheet ? $stylesheet : 'assets/styles/media.css' );
-        $script_name = Scripts::get_base_script_path( $entry );
-
-        wp_enqueue_style(
-            'flexify-dashboard-media',
-            esc_url( $style_src ),
-            array(),
-            defined( 'FLEXIFY_DASHBOARD_VERSION' ) ? FLEXIFY_DASHBOARD_VERSION : null
-        );
-
-        add_filter( 'flexify-dashboard/style-layering/exclude', function( $excluded_patterns ) use ( $style_src ) {
-            $excluded_patterns[] = $style_src;
-            return $excluded_patterns;
-        } );
-
-        if ( empty( $script_name ) ) {
-            return;
-        }
-
-        wp_print_script_tag( array(
-            'id'   => 'fd-media-script',
-            'src'  => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
-            'type' => 'module',
-        ) );
+    protected function get_stylesheet() {
+        return 'media.css';
     }
 
 
     /**
-     * Prevents WordPress from loading default media library components.
+     * Mount element ID.
      *
-     * @since 2.0.0
-     * @return void
+     * @since 2.1.0
+     * @return string
      */
-    private function prevent_default_loading() {
-        remove_action( 'admin_enqueue_scripts', 'wp_enqueue_media' );
-
-        add_filter( 'pre_get_posts', array( $this, 'modify_media_query' ) );
+    protected function get_mount_id() {
+        return 'fd-media-page';
     }
 
 
     /**
-     * Modifies the media query to prevent default loading.
+     * Id of the script tag, which the entry looks for by name.
+     *
+     * @since 2.1.0
+     * @return string
+     */
+    protected function get_script_id() {
+        return 'fd-media-script';
+    }
+
+
+    /**
+     * Modifies the main query to prevent media loading.
      *
      * @since 2.0.0
      * @param WP_Query $query The WordPress query object.
@@ -167,43 +149,5 @@ class CustomMediaPage {
         $query->set( 'no_found_rows', true );
 
         return $query;
-    }
-
-
-    /**
-     * Sets up output buffering and custom content display.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    private function setup_output_capture() {
-        add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
-        add_action( 'admin_footer', array( $this, 'render_custom_content' ), 0 );
-    }
-
-
-    /**
-     * Starts the output buffer.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function start_output_buffer() {
-        ob_start();
-    }
-
-
-    /**
-     * Renders the custom content for the media library page.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function render_custom_content() {
-        if ( ob_get_level() > 0 ) {
-            ob_end_clean();
-        }
-
-        echo '<div id="fd-media-page"></div>';
     }
 }

@@ -133,59 +133,8 @@ export function classicOrderUrl(id: number, store: Pick<StoreData, 'hpos'>, admi
 	return store.hpos ? `${adminUrl}admin.php?page=wc-orders&action=edit&id=${id}&fd_classic=1` : `${adminUrl}post.php?post=${id}&action=edit&fd_classic=1`;
 }
 
-const ALLOWED_TAGS = ['A', 'B', 'BR', 'CODE', 'EM', 'I', 'LI', 'OL', 'P', 'SPAN', 'STRONG', 'UL'];
-const DROPPED_TAGS = ['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'TEMPLATE'];
-
-/**
- * Note HTML from WooCommerce and extensions, kept to simple formatting and safe links.
- *
- * Parsed inside a `<template>`, whose content is inert: nothing runs and nothing loads while it is
- * cleaned. This cleans HTML our API returned before rendering it; it reads nothing from the page.
- *
- * @param html The note.
- */
-export function safeHtml(html?: string | null): string {
-	const template = document.createElement('template');
-
-	template.innerHTML = html ?? '';
-
-	const clean = (node: Element | DocumentFragment) => {
-		[...node.children].forEach((child) => {
-			clean(child);
-
-			if (DROPPED_TAGS.includes(child.tagName)) {
-				child.remove();
-				return;
-			}
-
-			if (!ALLOWED_TAGS.includes(child.tagName)) {
-				child.replaceWith(...child.childNodes);
-				return;
-			}
-
-			[...child.attributes].forEach((attribute) => {
-				const keepHref = child.tagName === 'A' && attribute.name === 'href' && /^(https?:|mailto:|\/)/i.test(attribute.value.trim());
-
-				if (!keepHref) {
-					child.removeAttribute(attribute.name);
-				}
-			});
-
-			if (child.tagName === 'A') {
-				child.setAttribute('target', '_blank');
-				child.setAttribute('rel', 'noopener noreferrer');
-			}
-		});
-	};
-
-	clean(template.content);
-
-	const wrapper = document.createElement('div');
-
-	wrapper.append(template.content.cloneNode(true));
-
-	return wrapper.innerHTML;
-}
+// Cleaning HTML is not about orders: the function lives in the core, and stays importable from here.
+export { safeHtml } from '@/core/html';
 
 const RELATIVE_PERIODS: Record<string, number> = { 7: 7, 30: 30, 90: 90 };
 

@@ -62,14 +62,31 @@ export function usePost(restBase: MaybeRefOrGetter<string>, id: MaybeRefOrGetter
 		key: () => postKeys.one(toValue(restBase), toValue(id)),
 		enabled: () => toValue(id) > 0,
 		query: () =>
-			wp.request<{ id: number; title: { raw?: string; rendered: string }; slug: string; status: string; author: number }>(
+			wp.request<{ id: number; title: { raw?: string; rendered: string }; slug: string; status: string; author: number; sticky?: boolean; parent?: number; menu_order?: number }>(
 				'GET',
-				`${toValue(restBase)}/${toValue(id)}${query({ context: 'edit', _fields: 'id,title,slug,status,author' })}`,
+				// `sticky` only exists on posts, `parent` and `menu_order` on types with levels: a type without them simply leaves them out.
+				`${toValue(restBase)}/${toValue(id)}${query({ context: 'edit', _fields: 'id,title,slug,status,author,sticky,parent,menu_order' })}`,
 			),
 	});
 }
 
 export type Choice = { value: string; label: string };
+
+/** Every item of a post type with levels, for the choice of a parent. */
+export function useParentCandidates(restBase: MaybeRefOrGetter<string>, enabled: MaybeRefOrGetter<boolean> = true) {
+	const { wp } = useApi();
+
+	return useQuery({
+		key: () => ['posts', 'parents', toValue(restBase)],
+		enabled: () => toValue(enabled),
+		query: async () =>
+			(
+				await wp.requestPage<{ id: number; title: { rendered: string }; parent: number }>(
+					`${toValue(restBase)}${query({ per_page: 100, orderby: 'title', order: 'asc', status: 'publish,draft,pending,private,future', context: 'edit', _fields: 'id,title,parent' })}`,
+				)
+			).items,
+	});
+}
 
 /** The people who can write, as choices. */
 export function useAuthors(enabled: MaybeRefOrGetter<boolean> = true) {
@@ -145,6 +162,44 @@ export function usePostMutations() {
 		remove: (post: PostRow) => wp.request('DELETE', `${route(post)}${query({ force: post.single_status === 'trash' ? 'true' : '' })}`),
 		publish: (post: PostRow) => wp.request('POST', route(post), { status: 'publish' }),
 		restore: (post: PostRow) => wp.request('POST', route(post), { status: 'draft' }),
+		/**
+		 * Delete everything in the trash of a post type, for good. The REST API has no "empty trash":
+		 * the trash is read a hundred at a time and each item deleted, until a read comes back empty.
+		 */
+		emptyTrash: useMutation({
+			mutation: async (restBase: string) => {
+				let failed = 0;
+
+				for (let round = 0; round < 50; round++) {
+					const { items } = await wp.requestPage<{ id: number }>(`${restBase}${query({ status: 'trash', per_page: 100, context: 'edit', _fields: 'id' })}`);
+
+					if (!items.length) {
+						break;
+					}
+
+					const failures = await runInSequence(items, (item) => wp.request('DELETE', `${restBase}/${item.id}${query({ force: 'true' })}`));
+
+					failed += failures;
+
+					// What could not be deleted would be read again forever.
+					if (failures === items.length) {
+						break;
+					}
+				}
+
+				return failed;
+			},
+			onSuccess: (failed) => {
+				if (failed) {
+					toasts.error(__('Some items could not be deleted.'));
+				} else {
+					toasts.success(__('Trash emptied'));
+				}
+
+				void refresh();
+			},
+			onError: (error) => toasts.error(errorMessage(error)),
+		}),
 		/** A draft copy of everything the edit context returns, but what belongs to the original. */
 		duplicate: async (post: PostRow) => {
 			const source = await wp.request<Record<string, unknown>>('GET', `${route(post)}${query({ context: 'edit' })}`);

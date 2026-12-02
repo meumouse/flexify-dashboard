@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import Input from '@/ui/Input.vue';
-import type { SettingsField } from '@/shared/woo/settings';
+import type { SettingsField } from '@/shared/settings/schema';
 
 /** Text-like settings: text, e-mail, URL, phone, password, numbers, dates and times. */
 
@@ -28,6 +28,7 @@ const attribute = (name: string) => {
 		:max="attribute('max')"
 		:step="attribute('step')"
 		:inputmode="field.type === 'integer' ? 'numeric' : undefined"
+		:autocomplete="type === 'password' ? 'new-password' : undefined"
 		@update:model-value="emit('update:modelValue', String($event))"
 	/>
 </template>

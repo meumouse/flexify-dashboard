@@ -33,7 +33,7 @@ import {
 import SidePanel from '../../components/SidePanel.vue';
 import { useWooApi } from '../../api';
 import { useUnsavedChanges } from '../../shared/useUnsavedChanges';
-import SettingsField from '../SettingsField.vue';
+import SettingsField from '@/modules/settings-schema/SettingsField.vue';
 import { useStoreSettings } from '../store';
 import { shippingKeys, useMethodTypes, useRegionOptions, useZone, useZoneLocations, useZoneMethods } from './queries';
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { RouterLink, useRouter } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { __, sprintf } from '@/core/i18n';
 import { htmlToText } from '@/core/html';
 import { useToasts } from '@/composables/useToasts';
@@ -42,7 +42,13 @@ const roles = useRoles();
 const { refresh } = useUserMutations();
 
 const selected = ref<number[]>([]);
-const createOpen = ref(false);
+const route = useRoute();
+
+/** The dialog is a route (`#/new`), so WordPress's own "Add user" link can open it. */
+const createOpen = computed({
+	get: () => route.name === 'new',
+	set: (value: boolean) => void router.push({ name: value ? 'new' : 'list', query: route.query }),
+});
 const bulkOpen = ref(false);
 const deleteOpen = ref(false);
 const importOpen = ref(false);

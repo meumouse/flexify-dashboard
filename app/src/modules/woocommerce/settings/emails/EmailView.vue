@@ -20,7 +20,7 @@ import Skeleton from '@/ui/Skeleton.vue';
 import { apiSettingsSchema, apiValuesToSave, initialValues, type ApiSetting, type SettingsValues } from '@/shared/woo/settings';
 import { useWooApi } from '../../api';
 import { useUnsavedChanges } from '../../shared/useUnsavedChanges';
-import SettingsField from '../SettingsField.vue';
+import SettingsField from '@/modules/settings-schema/SettingsField.vue';
 import { useStoreSettings } from '../store';
 import { previewUrl, useEmailsBoot } from './emails';
 

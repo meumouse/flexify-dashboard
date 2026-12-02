@@ -9,7 +9,7 @@ import Card from '@/ui/Card.vue';
 import Notice from '@/ui/Notice.vue';
 import { isFieldVisible, valuesToSave } from '@/shared/woo/settings';
 import { useUnsavedChanges } from '../shared/useUnsavedChanges';
-import SettingsField from './SettingsField.vue';
+import SettingsField from '@/modules/settings-schema/SettingsField.vue';
 import { useStoreSettings } from './store';
 
 /**

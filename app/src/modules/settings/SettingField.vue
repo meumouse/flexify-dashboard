@@ -79,7 +79,7 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		type="password"
 		:placeholder="options.placeholder"
 		:aria-label="setting.label"
-		autocomplete="off"
+		autocomplete="new-password"
 		class="w-full sm:max-w-md"
 		@update:model-value="(next) => set(String(next))"
 	/>
@@ -127,7 +127,7 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		:type="inputType"
 		:placeholder="options.placeholder"
 		:aria-label="setting.label"
-		:autocomplete="inputType === 'password' ? 'off' : undefined"
+		:autocomplete="inputType === 'password' ? 'new-password' : undefined"
 		class="w-full sm:max-w-md"
 		@update:model-value="(next) => set(String(next))"
 	/>

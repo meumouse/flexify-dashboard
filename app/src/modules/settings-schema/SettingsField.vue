@@ -4,7 +4,7 @@ import { htmlToText } from '@/core/html';
 import { __ } from '@/core/i18n';
 import FormField from '@/ui/FormField.vue';
 import Link from '@/ui/Link.vue';
-import type { SettingsField } from '@/shared/woo/settings';
+import type { SettingsField } from '@/shared/settings/schema';
 import { settingsControl } from './fields/registry';
 
 /**
@@ -12,7 +12,13 @@ import { settingsControl } from './fields/registry';
  * control for, its name and a way to the classic screen — the setting is never silently lost.
  */
 
-const props = defineProps<{ field: SettingsField; modelValue: unknown; classicUrl: string }>();
+const props = defineProps<{
+	field: SettingsField;
+	modelValue: unknown;
+	classicUrl: string;
+	/** What the server said about the value sent, shown under the control. */
+	error?: string;
+}>();
 const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>();
 
 const control = computed(() => (props.field.drawn ? settingsControl(props.field.type) : undefined));
@@ -31,7 +37,7 @@ const hint = computed(() => htmlToText(props.field.description ?? ''));
 	<div v-else-if="control.ownsLabel" :data-setting="field.id">
 		<component :is="control.component" :field="field" :model-value="modelValue" @update:model-value="emit('update:modelValue', $event)" />
 	</div>
-	<FormField v-else :label="label" :hint="hint" :group="control.group" :data-setting="field.id">
+	<FormField v-else :label="label" :hint="hint" :error="error" :group="control.group" :data-setting="field.id">
 		<component :is="control.component" :field="field" :model-value="modelValue" @update:model-value="emit('update:modelValue', $event)" />
 	</FormField>
 </template>

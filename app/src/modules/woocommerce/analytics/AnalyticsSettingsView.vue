@@ -14,7 +14,7 @@ import Progress from '@/ui/Progress.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import { apiSettingsSchema, apiValuesToSave, initialValues, type ApiSetting, type SettingsValues } from '@/shared/woo/settings';
 import { useWooApi } from '../api';
-import SettingsField from '../settings/SettingsField.vue';
+import SettingsField from '@/modules/settings-schema/SettingsField.vue';
 import { useWooStore } from '../store';
 
 /**

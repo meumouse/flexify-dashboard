@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { __ } from '@/core/i18n';
 import Input from '@/ui/Input.vue';
 import Select from '@/ui/Select.vue';
-import { relativeDate, type SettingsField } from '@/shared/woo/settings';
+import { relativeDate, type SettingsField } from '@/shared/settings/schema';
 
 /**
  * A period ("after 6 months"): how long WooCommerce waits before trashing or anonymising data. An

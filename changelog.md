@@ -19,6 +19,14 @@ Versão 2.1.0 (02/12/2026)
 * Recurso adicionado: Registro de alterações de status e reembolsos de pedidos no Activity Log (incluídos no nível "importante")
 * Recurso adicionado: Declaração de compatibilidade com HPOS do WooCommerce
 * Telas de posts, mídia, comentários, usuários, funções, plugins, banco de dados, registro de atividade, avisos, configurações, construtor de menu e login reescritas
+* Recurso adicionado: Configurações do WordPress (Geral, Escrita, Leitura, Discussão, Mídia, Links permanentes e Privacidade) em telas do painel, gravadas pelo próprio WordPress
+* Recurso adicionado: Categorias, tags e demais taxonomias em árvore, com criação e edição num diálogo
+* Recurso adicionado: Revisões de posts com comparação linha a linha e restauração; fixar post, página-mãe e ordem na edição rápida; esvaziar a lixeira
+* Recurso adicionado: Perfil do próprio usuário, idioma por usuário, senhas de aplicativo e envio do link de redefinição de senha
+* Recurso adicionado: Temas (ativar, atualizar, excluir, instalar do WordPress.org ou de um .zip) e menus de navegação
+* Recurso adicionado: Ferramentas (exportar, importar), Saúde do site, pedidos de exportação e de exclusão de dados pessoais
+* Recurso adicionado: Atualizações do WordPress, plugins, temas e traduções numa tela só, e editores de arquivos de tema e de plugin
+* Toda tela substituída mantém a nativa a um parâmetro de distância (`fd_classic=1`), com o atalho e a ajuda da tela no menu do usuário
 * Tela de plugins em cartões, com uma aba das extensões exclusivas da MeuMouse.com e a busca no WordPress.org abrindo nos plugins em destaque
 * Licença e atualizações pelo MDS (Modular Distribution Service), no lugar do cliente de licença e do atualizador antigos
 * O modal de mídia do WordPress (`wp.media`) foi substituído por uma biblioteca nossa, que lê a mesma rota da tela de mídia

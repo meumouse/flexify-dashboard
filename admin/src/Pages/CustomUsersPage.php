@@ -3,7 +3,6 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
-use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 
 defined('ABSPATH') || exit;
 
@@ -16,7 +15,15 @@ defined('ABSPATH') || exit;
  * @package MeuMouse\Flexify_Dashboard\Pages
  * @author MeuMouse.com
  */
-class CustomUsersPage {
+class CustomUsersPage extends ModernScreen {
+
+    /**
+     * Whether this request is the current user's own profile (`profile.php`).
+     *
+     * @since 2.1.0
+     * @var bool
+     */
+    private $profile = false;
 
     /**
      * Class constructor.
@@ -29,7 +36,8 @@ class CustomUsersPage {
     public function __construct() {
         add_action( 'load-users.php', array( $this, 'init_users_page' ) );
         add_action( 'load-user-edit.php', array( $this, 'init_users_page' ) );
-        // add_action( 'load-profile.php', array( $this, 'init_users_page' ) );
+        add_action( 'load-profile.php', array( $this, 'init_profile_page' ) );
+        add_action( 'load-user-new.php', array( $this, 'maybe_redirect_new_user' ) );
     }
 
 
@@ -40,7 +48,7 @@ class CustomUsersPage {
      * @return void
      */
     public function init_users_page() {
-        if ( ! current_user_can( 'list_users' ) ) {
+        if ( self::is_classic_requested() || ! current_user_can( 'list_users' ) ) {
             return;
         }
 
@@ -54,10 +62,82 @@ class CustomUsersPage {
             return;
         }
 
-        $this->prevent_default_loading();
-        $this->setup_output_capture();
+        $this->take_over();
+    }
 
-        add_action( 'admin_enqueue_scripts', array( $this, 'load_styles_and_scripts' ) );
+
+    /**
+     * Take over the profile screen: everyone has one, whether or not they may list users.
+     *
+     * @since 2.1.0
+     * @return void
+     */
+    public function init_profile_page() {
+        if ( self::is_classic_requested() || ! Settings::is_enabled( 'use_modern_users_page' ) ) {
+            return;
+        }
+
+        // The native form posts to this same file; let WordPress handle it.
+        if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' !== $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            return;
+        }
+
+        $this->profile = true;
+        $this->take_over();
+    }
+
+
+    /**
+     * Send "Add user" to the dialog that adds one, inside the users list.
+     *
+     * @since 2.1.0
+     * @return void
+     */
+    public function maybe_redirect_new_user() {
+        if ( self::is_classic_requested() || is_multisite() || ! Settings::is_enabled( 'use_modern_users_page' ) || ! current_user_can( 'create_users' ) || ! current_user_can( 'list_users' ) ) {
+            return;
+        }
+
+        if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' !== $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            return;
+        }
+
+        wp_safe_redirect( admin_url( 'users.php' ) . '#/new' );
+        exit;
+    }
+
+
+    /**
+     * What the screen cannot ask a REST route: whose profile this page is, the languages on the
+     * site, and what plugins echo into the native profile form.
+     *
+     * @since 2.1.0
+     * @return array
+     */
+    protected function get_boot_json() {
+        require_once ABSPATH . 'wp-admin/includes/translation-install.php';
+
+        $available = wp_get_available_translations();
+        $locales = array(
+            array( 'value' => '', 'label' => __( 'Site default', 'flexify-dashboard' ) ),
+            array( 'value' => 'en_US', 'label' => 'English (United States)' ),
+        );
+
+        foreach ( get_available_languages() as $locale ) {
+            $locales[] = array(
+                'value' => $locale,
+                'label' => isset( $available[ $locale ] ) ? $available[ $locale ]['native_name'] : $locale,
+            );
+        }
+
+        return array(
+            'profile'       => $this->profile,
+            'me'            => get_current_user_id(),
+            'locales'       => $locales,
+            'app_passwords' => wp_is_application_passwords_available(),
+            // Fields a plugin echoes into the profile form (WooCommerce's addresses, for one).
+            'plugin_fields' => has_action( 'show_user_profile' ) || has_action( 'edit_user_profile' ) || has_action( 'personal_options' ),
+        );
     }
 
 
@@ -67,93 +147,40 @@ class CustomUsersPage {
      * @since 4.0.0
      * @return string
      */
-    private function get_entry() {
-    	return 'entries/users.ts';
+    protected function get_entry() {
+        return 'entries/users.ts';
     }
 
 
     /**
-     * Loads users page styles and scripts.
+     * Stylesheet used when the manifest names none.
      *
-     * @since 2.0.0
-     * @return void
+     * @since 2.1.0
+     * @return string
      */
-    public function load_styles_and_scripts() {
-        $base_url = plugins_url( 'flexify-dashboard/' );
-        $entry = $this->get_entry();
-        $stylesheet = Scripts::get_stylesheet_path( $entry );
-        $style_src = $base_url . 'app/dist/' . ( $stylesheet ? $stylesheet : 'assets/styles/users.css' );
-        $script_name = Scripts::get_base_script_path( $entry );
-
-        wp_enqueue_style(
-            'flexify-dashboard-users',
-            esc_url( $style_src ),
-            array(),
-            defined( 'FLEXIFY_DASHBOARD_VERSION' ) ? FLEXIFY_DASHBOARD_VERSION : null
-        );
-
-        add_filter( 'flexify-dashboard/style-layering/exclude', function( $excluded_patterns ) use ( $style_src ) {
-            $excluded_patterns[] = $style_src;
-            return $excluded_patterns;
-        } );
-
-        if ( empty( $script_name ) ) {
-            return;
-        }
-
-        wp_print_script_tag( array(
-            'id'   => 'fd-users-script',
-            'src'  => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
-            'type' => 'module',
-        ) );
+    protected function get_stylesheet() {
+        return 'users.css';
     }
 
 
     /**
-     * Prevents WordPress from loading default users page components.
+     * Mount element ID.
      *
-     * @since 2.0.0
-     * @return void
+     * @since 2.1.0
+     * @return string
      */
-    private function prevent_default_loading() {
-        // Intentionally left blank.
+    protected function get_mount_id() {
+        return 'fd-users-page';
     }
 
 
     /**
-     * Sets up output buffering and custom content display.
+     * Id of the script tag, which the entry looks for by name.
      *
-     * @since 2.0.0
-     * @return void
+     * @since 2.1.0
+     * @return string
      */
-    private function setup_output_capture() {
-        add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
-        add_action( 'admin_footer', array( $this, 'render_custom_content' ), 0 );
-    }
-
-
-    /**
-     * Starts the output buffer.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function start_output_buffer() {
-        ob_start();
-    }
-
-
-    /**
-     * Renders the custom content for the users page.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function render_custom_content() {
-        if ( ob_get_level() > 0 ) {
-            ob_end_clean();
-        }
-
-        echo '<div id="fd-users-page"></div>';
+    protected function get_script_id() {
+        return 'fd-users-script';
     }
 }

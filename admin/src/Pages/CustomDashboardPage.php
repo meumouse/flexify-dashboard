@@ -3,7 +3,6 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
-use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use MeuMouse\Flexify_Dashboard\Widgets\Registry as Widgets;
 use WP_Query;
 
@@ -18,7 +17,7 @@ defined('ABSPATH') || exit;
  * @package MeuMouse\Flexify_Dashboard\Pages
  * @author MeuMouse.com
  */
-class CustomDashboardPage {
+class CustomDashboardPage extends ModernScreen {
 
     /**
      * Class constructor.
@@ -40,7 +39,7 @@ class CustomDashboardPage {
      * @return void
      */
     public function init_dashboard_page() {
-        if ( ! Settings::is_enabled( 'use_custom_dashboard' ) ) {
+        if ( self::is_classic_requested() || ! Settings::is_enabled( 'use_custom_dashboard' ) ) {
             return;
         }
 
@@ -51,9 +50,7 @@ class CustomDashboardPage {
         }
 
         $this->prevent_default_loading();
-        $this->setup_output_capture();
-
-        add_action( 'admin_enqueue_scripts', array( $this, 'load_styles_and_scripts' ) );
+        $this->take_over();
     }
 
 
@@ -63,51 +60,65 @@ class CustomDashboardPage {
      * @since 4.0.0
      * @return string
      */
-    private function get_entry() {
-    	return 'entries/dashboard.ts';
+    protected function get_entry() {
+        return 'entries/dashboard.ts';
     }
 
 
     /**
-     * Loads dashboard styles and scripts.
+     * Stylesheet used when the manifest names none.
      *
-     * @since 2.0.0
+     * @since 2.1.0
+     * @return string
+     */
+    protected function get_stylesheet() {
+        return 'dashboard.css';
+    }
+
+
+    /**
+     * Mount element ID.
+     *
+     * @since 2.1.0
+     * @return string
+     */
+    protected function get_mount_id() {
+        return 'fd-dashboard-page';
+    }
+
+
+    /**
+     * Id of the script tag, which the entry looks for by name.
+     *
+     * @since 2.1.0
+     * @return string
+     */
+    protected function get_script_id() {
+        return 'fd-dashboard-script';
+    }
+
+
+    /**
+     * The dashboard data, on the script tag.
+     *
+     * @since 2.1.0
+     * @return array
+     */
+    protected function get_script_attributes() {
+        return array(
+            'dashboard-data' => wp_json_encode( self::get_dashboard_data() ),
+        );
+    }
+
+
+    /**
+     * Print the widgets other plugins described as data, read by the dashboard on its first paint.
+     *
+     * @since 2.1.0
      * @return void
      */
-    public function load_styles_and_scripts() {
-        $base_url = plugins_url( 'flexify-dashboard/' );
-        $entry = $this->get_entry();
-        $script_name = Scripts::get_base_script_path( $entry );
-        $style_path = Scripts::get_stylesheet_path( $entry );
-        $style_src = $style_path ? $base_url . 'app/dist/' . $style_path : $base_url . 'app/dist/assets/styles/dashboard.css';
-
-        wp_enqueue_style(
-            'flexify-dashboard-dashboard',
-            esc_url( $style_src ),
-            array(),
-            defined( 'FLEXIFY_DASHBOARD_VERSION' ) ? FLEXIFY_DASHBOARD_VERSION : null
-        );
-
-        add_filter( 'flexify-dashboard/style-layering/exclude', function( $excluded_patterns ) use ( $style_src ) {
-            $excluded_patterns[] = $style_src;
-            return $excluded_patterns;
-        } );
-
-        if ( empty( $script_name ) ) {
-            return;
-        }
-
-        $dashboard_data = self::get_dashboard_data();
-
-        // The widgets other plugins described as data, read by the dashboard on its first paint.
+    protected function before_script() {
         Widgets::print_json();
-
-        wp_print_script_tag( array(
-            'id'             => 'fd-dashboard-script',
-            'src'            => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
-            'type'           => 'module',
-            'dashboard-data' => wp_json_encode( $dashboard_data ),
-        ) );
     }
 
 
@@ -176,43 +187,5 @@ class CustomDashboardPage {
         }
 
         return $query;
-    }
-
-
-    /**
-     * Sets up output buffering and custom content display.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    private function setup_output_capture() {
-        add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
-        add_action( 'admin_footer', array( $this, 'render_custom_content' ), 0 );
-    }
-
-
-    /**
-     * Starts the output buffer.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function start_output_buffer() {
-        ob_start();
-    }
-
-
-    /**
-     * Renders the custom content for the dashboard page.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function render_custom_content() {
-        if ( ob_get_level() > 0 ) {
-            ob_end_clean();
-        }
-
-        echo '<div id="fd-dashboard-page"></div>';
     }
 }

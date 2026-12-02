@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { htmlToText } from '@/core/html';
 import Checkbox from '@/ui/Checkbox.vue';
-import type { SettingsField } from '@/shared/woo/settings';
+import type { SettingsField } from '@/shared/settings/schema';
 
 /** An on/off setting, with its own label and description beside the box, as WooCommerce lays them out. */
 

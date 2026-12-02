@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { __, sprintf } from '@/core/i18n';
+import { useSessionStore } from '@/stores/session';
+import Link from '@/ui/Link.vue';
 import LabelledBar from './LabelledBar.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import CardState from './CardState.vue';
@@ -17,6 +19,7 @@ type ServerHealth = {
 
 const health = useCardQuery<ServerHealth>(['server-health'], 'flexify-dashboard/v1/server-health');
 
+const session = useSessionStore();
 const data = computed(() => health.data.value ?? {});
 const updates = computed(() => (data.value.plugins?.updates_available ?? 0) + (data.value.themes?.updates_available ?? 0) + (data.value.wordpress?.core_updates ?? 0));
 
@@ -73,5 +76,10 @@ const disk = computed(() => (data.value.server?.disk_space ? usage(data.value.se
 				<dd class="font-medium text-gray-800 dark:text-white/90">{{ data.wordpress?.timezone ?? '—' }}</dd>
 			</div>
 		</dl>
+		<!-- The card is the glance; the checks and what to do about them are in Site Health and Updates. -->
+		<p class="flex flex-wrap gap-x-4 gap-y-1 text-theme-sm">
+			<Link v-if="session.can('view_site_health_checks')" :href="`${session.urls.admin}site-health.php`">{{ __('Site Health') }}</Link>
+			<Link v-if="updates && session.can('update_core')" :href="`${session.urls.admin}update-core.php`">{{ __('Updates') }}</Link>
+		</p>
 	</div>
 </template>

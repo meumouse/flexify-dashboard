@@ -1,8 +1,10 @@
 import type { Component } from 'vue';
 import CheckboxControl from './CheckboxControl.vue';
 import ColorControl from './ColorControl.vue';
+import ImageControl from './ImageControl.vue';
 import InfoControl from './InfoControl.vue';
 import ListControl from './ListControl.vue';
+import PresetControl from './PresetControl.vue';
 import RadioControl from './RadioControl.vue';
 import RelativeDateControl from './RelativeDateControl.vue';
 import SelectControl from './SelectControl.vue';
@@ -35,16 +37,19 @@ const controls = new Map<string, SettingsControl>([
 	['textarea', { component: TextareaControl }],
 	['checkbox', { component: CheckboxControl, ownsLabel: true }],
 	['radio', { component: RadioControl, group: true }],
+	['image_choice', { component: RadioControl, group: true }],
 	['select', { component: SelectControl }],
 	['array', { component: ListControl }],
 	['color', { component: ColorControl }],
 	['relative_date_selector', { component: RelativeDateControl, group: true }],
+	['image', { component: ImageControl, group: true }],
+	['preset', { component: PresetControl, group: true }],
 	['info', { component: InfoControl, ownsLabel: true }],
 ]);
 
 /**
  * The control of a field type, or undefined when the panel has none (the field then links to the
- * classic screen). The PHP side lists the same types in `StoreSettings::DRAWN_TYPES`.
+ * classic screen). The PHP side lists the same types in `StoreSettings::DRAWN_TYPES` for the store's settings.
  */
 export function settingsControl(type: string): SettingsControl | undefined {
 	return controls.get(type);

@@ -287,5 +287,6 @@ Cada regra é uma função pura que roda duas vezes: sobre violações escritas 
 | Ambiente, build, traduções | [docs/desenvolvimento.md](docs/desenvolvimento.md) |
 | API de cartões do painel | [docs/dashboard-card-api.md](docs/dashboard-card-api.md) |
 | WooCommerce | [docs/woocommerce.md](docs/woocommerce.md) |
+| WordPress (telas do núcleo) | [docs/wordpress.md](docs/wordpress.md) |
 | Plano de padronização | [docs/planejamento-padronizacao-ui-api.md](docs/planejamento-padronizacao-ui-api.md) |
 | Plano da 2.1.0 em Vue (concluído) | [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md) |

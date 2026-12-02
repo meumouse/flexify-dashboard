@@ -88,7 +88,7 @@ async function removeAt(index: number): Promise<void> {
 					<Input v-model="siteUser" autocomplete="off" />
 				</FormField>
 				<FormField :label="__('Application password')" :hint="__('An application password, made on the other site. Not the password you sign in with.')">
-					<PasswordInput v-model="sitePassword" autocomplete="off" />
+					<PasswordInput v-model="sitePassword" autocomplete="new-password" />
 				</FormField>
 			</div>
 

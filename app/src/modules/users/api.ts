@@ -28,6 +28,8 @@ export interface User {
 	registered_date: string;
 	avatar_urls?: Record<string, string>;
 	meta?: Record<string, unknown>;
+	/** The language the user reads the admin in (`context=edit`); '' follows the site. */
+	locale?: string;
 }
 
 /** A role, by the slug WordPress stores and the name people read. */

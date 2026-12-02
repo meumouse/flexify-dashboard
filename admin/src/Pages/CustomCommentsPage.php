@@ -3,7 +3,6 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
-use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 
 defined('ABSPATH') || exit;
 
@@ -16,7 +15,7 @@ defined('ABSPATH') || exit;
  * @package MeuMouse\Flexify_Dashboard\Pages
  * @author MeuMouse.com
  */
-class CustomCommentsPage {
+class CustomCommentsPage extends ModernScreen {
 
     /**
      * Class constructor.
@@ -38,7 +37,7 @@ class CustomCommentsPage {
      * @return void
      */
     public function init_comments_page() {
-        if ( ! current_user_can( 'moderate_comments' ) ) {
+        if ( self::is_classic_requested() || ! current_user_can( 'moderate_comments' ) ) {
             return;
         }
 
@@ -52,10 +51,7 @@ class CustomCommentsPage {
             return;
         }
 
-        $this->prevent_default_loading();
-        $this->setup_output_capture();
-
-        add_action( 'admin_enqueue_scripts', array( $this, 'load_styles_and_scripts' ) );
+        $this->take_over();
     }
 
 
@@ -65,47 +61,55 @@ class CustomCommentsPage {
      * @since 4.0.0
      * @return string
      */
-    private function get_entry() {
-    	return 'entries/comments.ts';
+    protected function get_entry() {
+        return 'entries/comments.ts';
     }
 
 
     /**
-     * Loads comments page styles and scripts.
+     * Stylesheet used when the manifest names none.
      *
-     * @since 2.0.0
-     * @return void
+     * @since 2.1.0
+     * @return string
      */
-    public function load_styles_and_scripts() {
-        $base_url = plugins_url( 'flexify-dashboard/' );
-        $entry = $this->get_entry();
-        $stylesheet = Scripts::get_stylesheet_path( $entry );
-        $style_src = $base_url . 'app/dist/' . ( $stylesheet ? $stylesheet : 'assets/styles/comments.css' );
-        $script_name = Scripts::get_base_script_path( $entry );
+    protected function get_stylesheet() {
+        return 'comments.css';
+    }
 
-        wp_enqueue_style(
-            'flexify-dashboard-comments',
-            esc_url( $style_src ),
-            array(),
-            defined( 'FLEXIFY_DASHBOARD_VERSION' ) ? FLEXIFY_DASHBOARD_VERSION : null
-        );
 
-        add_filter( 'flexify-dashboard/style-layering/exclude', function( $excluded_patterns ) use ( $style_src ) {
-            $excluded_patterns[] = $style_src;
-            return $excluded_patterns;
-        } );
+    /**
+     * Mount element ID.
+     *
+     * @since 2.1.0
+     * @return string
+     */
+    protected function get_mount_id() {
+        return 'fd-comments-page';
+    }
 
-        if ( empty( $script_name ) ) {
-            return;
-        }
 
+    /**
+     * Id of the script tag, which the entry looks for by name.
+     *
+     * @since 2.1.0
+     * @return string
+     */
+    protected function get_script_id() {
+        return 'fd-comments-script';
+    }
+
+
+    /**
+     * Site and user data the comments screen reads from its own tag.
+     *
+     * @since 2.1.0
+     * @return array
+     */
+    protected function get_script_attributes() {
         $current_user = wp_get_current_user();
-        $options = Settings::get();
 
-        wp_print_script_tag( array(
-            'id'                         => 'fd-comments-script',
-            'src'                        => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
-            'plugin-base'                => esc_url_raw( $base_url ),
+        return array(
+            'plugin-base'                => esc_url_raw( plugins_url( 'flexify-dashboard/' ) ),
             'rest-base'                  => esc_url_raw( rest_url() ),
             'rest-nonce'                 => wp_create_nonce( 'wp_rest' ),
             'admin-url'                  => esc_url_raw( admin_url() ),
@@ -114,57 +118,6 @@ class CustomCommentsPage {
             'user-name'                  => $current_user->display_name,
             'user-email'                 => $current_user->user_email,
             'front-page'                 => is_front_page() ? 'true' : 'false',
-            'flexify-dashboard-settings' => wp_json_encode( $options ),
-            'type'                       => 'module',
-        ) );
-    }
-
-
-    /**
-     * Prevents WordPress from loading default comments page components.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    private function prevent_default_loading() {
-        // Intentionally left blank.
-    }
-
-
-    /**
-     * Sets up output buffering and custom content display.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    private function setup_output_capture() {
-        add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
-        add_action( 'admin_footer', array( $this, 'render_custom_content' ), 0 );
-    }
-
-
-    /**
-     * Starts the output buffer.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function start_output_buffer() {
-        ob_start();
-    }
-
-
-    /**
-     * Renders the custom content for the comments page.
-     *
-     * @since 2.0.0
-     * @return void
-     */
-    public function render_custom_content() {
-        if ( ob_get_level() > 0 ) {
-            ob_end_clean();
-        }
-
-        echo '<div id="fd-comments-page"></div>';
+        );
     }
 }

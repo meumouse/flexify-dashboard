@@ -40,13 +40,26 @@ export async function loadPluginEnv(): Promise<void> {
  * @param args Command and arguments: `setup`, `woo on|off`, `teardown`.
  */
 export function wp<T = Record<string, unknown>>(...args: string[]): T {
+	return run<T>(fixtures, args);
+}
+
+/**
+ * Run a command of the WordPress screens' fixtures (`site.php`): `settings on|off`, `option <name>`.
+ *
+ * @param args Command and arguments.
+ */
+export function wpSite<T = Record<string, unknown>>(...args: string[]): T {
+	return run<T>(fixtures.replace(/fixtures\.php$/, 'site.php'), args);
+}
+
+function run<T>(file: string, args: string[]): T {
 	const cli = process.env.FLEXIFY_DASHBOARD_WP_CLI;
 
 	if (!cli) {
 		throw new Error('Set FLEXIFY_DASHBOARD_WP_CLI in the plugin .env (see .env.example) to run the end-to-end tests.');
 	}
 
-	const result = spawnSync(`${cli} eval-file "${fixtures}" ${args.map((arg) => `"${arg}"`).join(' ')}`, { shell: true, encoding: 'utf8' });
+	const result = spawnSync(`${cli} eval-file "${file}" ${args.map((arg) => `"${arg}"`).join(' ')}`, { shell: true, encoding: 'utf8' });
 	const line = (result.stdout ?? '')
 		.trim()
 		.split(/\r?\n/)
