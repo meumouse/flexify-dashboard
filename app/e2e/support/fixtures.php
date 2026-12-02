@@ -187,6 +187,91 @@ PHP;
 }
 
 /**
+ * Install or remove a must-use plugin that stands in for the MeuMouse sibling plugins, so every built-in
+ * integration widget (`Widgets\Integrations`) can be tried without installing nine plugins:
+ *
+ * - the plugin each widget names is reported active (`option_active_plugins`; WordPress skips loading
+ *   a file that is not there);
+ * - an administrator is given the capability each widget asks for;
+ * - each widget's route answers with no data, so the widget draws its empty state, not an error.
+ *
+ * The list is read on `init`, after the translations may load (the definitions are translated).
+ *
+ * @param bool $on Whether the stand-ins should be in place.
+ * @return bool Whether the must-use plugin is in place afterwards.
+ */
+function flexify_dashboard_e2e_integrations( bool $on ): bool {
+	$file = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-integrations.php';
+
+	if ( ! $on ) {
+		if ( file_exists( $file ) ) {
+			wp_delete_file( $file );
+		}
+
+		return false;
+	}
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+
+	$code = <<<'PHP'
+<?php
+// Written by the Flexify Dashboard end-to-end tests and removed by their teardown.
+add_action( 'init', function () {
+	if ( ! class_exists( '\MeuMouse\Flexify_Dashboard\Widgets\Integrations' ) ) {
+		return;
+	}
+
+	$widgets      = \MeuMouse\Flexify_Dashboard\Widgets\Integrations::widgets();
+	$plugins      = array_values( array_unique( array_filter( array_column( $widgets, 'plugin' ) ) ) );
+	$capabilities = array_values( array_unique( array_filter( array_column( $widgets, 'capability' ) ) ) );
+
+	add_filter( 'option_active_plugins', function ( $active ) use ( $plugins ) {
+		return array_values( array_unique( array_merge( (array) $active, $plugins ) ) );
+	} );
+
+	add_filter( 'user_has_cap', function ( $allcaps ) use ( $capabilities ) {
+		return empty( $allcaps['manage_options'] ) ? $allcaps : array_merge( $allcaps, array_fill_keys( $capabilities, true ) );
+	} );
+
+	add_action( 'rest_api_init', function () use ( $widgets ) {
+		foreach ( $widgets as $widget ) {
+			register_rest_route( $widget['source']['namespace'], '/' . $widget['source']['route'], array(
+				'methods'             => 'GET',
+				'callback'            => '__return_empty_array',
+				'permission_callback' => 'is_user_logged_in',
+			) );
+		}
+	} );
+}, 0 );
+PHP;
+
+	file_put_contents( $file, $code ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
+
+	return file_exists( $file );
+}
+
+/**
+ * Which built-in integration widgets the registry lets through for the test administrator.
+ *
+ * @return array `defined`: ids of every built-in definition; `shown`: ids the registry accepted.
+ */
+function flexify_dashboard_e2e_integrations_check(): array {
+	$user = get_user_by( 'login', FLEXIFY_DASHBOARD_E2E_LOGIN );
+
+	if ( $user ) {
+		wp_set_current_user( $user->ID );
+	}
+
+	$defined = array_column( \MeuMouse\Flexify_Dashboard\Widgets\Integrations::widgets(), 'id' );
+	$shown   = array_column( \MeuMouse\Flexify_Dashboard\Widgets\Registry::get_widgets(), 'id' );
+
+	return array(
+		'defined' => $defined,
+		'shown'   => array_values( array_intersect( $shown, $defined ) ),
+	);
+}
+
+/**
  * Delete what the content specs (posts, media, comments) created: every post, page or attachment whose
  * title starts with "E2E " or whose file name starts with "e2e-", and every comment written as E2E.
  * Copies and renames made by the tests keep the prefix, so they go too.
@@ -708,6 +793,14 @@ switch ( $flexify_dashboard_e2e_command ) {
 		flexify_dashboard_e2e_out( array( 'widgets' => flexify_dashboard_e2e_widgets( 'on' === ( $args[1] ?? '' ) ) ) );
 		break;
 
+	case 'integrations':
+		if ( 'check' === ( $args[1] ?? '' ) ) {
+			flexify_dashboard_e2e_out( flexify_dashboard_e2e_integrations_check() );
+		} else {
+			flexify_dashboard_e2e_out( array( 'integrations' => flexify_dashboard_e2e_integrations( 'on' === ( $args[1] ?? '' ) ) ) );
+		}
+		break;
+
 	case 'content':
 		if ( 'on' === ( $args[1] ?? '' ) ) {
 			flexify_dashboard_e2e_content_screens( true );
@@ -734,6 +827,7 @@ switch ( $flexify_dashboard_e2e_command ) {
 
 	case 'teardown':
 		flexify_dashboard_e2e_widgets( false );
+		flexify_dashboard_e2e_integrations( false );
 
 		$backup = get_option( FLEXIFY_DASHBOARD_E2E_BACKUP );
 

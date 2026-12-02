@@ -7,7 +7,11 @@
  */
 
 /** How a value is written out. */
-export type WidgetFormat = 'number' | 'money' | 'percent' | 'text' | 'date';
+/**
+ * How a value is written out. `money-cents` is an amount in minor units (4990 → R$ 49,90);
+ * `ratio` is a fraction written as a percentage (0.1234 → 12.3%).
+ */
+export type WidgetFormat = 'number' | 'money' | 'money-cents' | 'percent' | 'ratio' | 'text' | 'date';
 
 /** One figure: where it is in the answer and how to write it. */
 export type WidgetValue = {

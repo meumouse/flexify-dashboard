@@ -129,6 +129,12 @@ Os valores são lidos da resposta por caminho com ponto (`totals.revenue`, `item
 | `donut` | `items`, `label`, `value`, `format?` |
 | `checklist` | `items`, `label`, `ok` (booleano), `hint?` |
 
-Formatos: `number`, `money`, `percent`, `text` (padrão) e `date`.
+Formatos: `number`, `money`, `money-cents` (valor em centavos: 4990 → R$ 49,90), `percent` (já em 0–100), `ratio` (fração 0–1 escrita como porcentagem), `text` (padrão) e `date`.
+
+No caminho, `*` percorre uma lista: `days.*.date` é a data de cada dia, o que os rótulos e as séries de um gráfico pedem. Em `checklist`, `ok` aceita booleano ou palavra de status (`ok`, `success`, `active`, `connected`, `enabled`, `done` passam; qualquer outra é marcada como atenção).
+
+## Widgets dos plugins MeuMouse
+
+`Widgets\Integrations` já registra widgets para Flexify Checkout 6 e Pro, Sellback, Joinotify, Bling ERP, Headpress, HubGo e Account Genius, sobre rotas que esses plugins já têm. Eles entram como valor inicial do filtro, então cada plugin pode remover ou substituir o seu pelo `id` quando passar a registrar o próprio. Sem o plugin ativo, ou sem a capacidade da rota, o widget não aparece.
 
 O PHP (`Widgets\Registry`) valida cada definição: id, renderizador conhecido, rota, capacidade e plugin ativo. Só imprime no `#fd-dashboard-widgets` o que o usuário atual pode ver.

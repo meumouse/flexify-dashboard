@@ -63,7 +63,7 @@ class Registry {
 		 * @since 2.1.0
 		 * @param array[] $widgets Widget definitions (see the class description).
 		 */
-		$widgets = apply_filters( 'flexify_dashboard/widgets', array() );
+		$widgets = apply_filters( 'flexify_dashboard/widgets', Integrations::widgets() );
 
 		if ( ! is_array( $widgets ) ) {
 			return array();

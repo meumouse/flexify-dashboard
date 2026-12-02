@@ -480,3 +480,12 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
   - os gráficos ApexCharts tinham `role="img"` em volta, e o próprio ApexCharts põe a legenda e os pontos como controles de teclado: controles aninhados numa imagem. O rótulo agora vai para `chart.accessibility.description` e o invólucro não tem papel.
 - **Barra do frontend:** construída e testada, mas `App\Frontend`, a classe que a carrega, nunca foi instanciada (nem na 2.0.0). Ligar troca a barra do WordPress para todo visitante logado; fica como decisão de produto, e `frontend.e2e.ts` fica pulado até lá.
 - **Testes:** e2e em `users`, `roles`, `plugins`, `database`, `activity`, `notices`, `settings`, `menus` e `login`, nas três larguras, cada um com axe e sem rolagem horizontal.
+
+### Fase 8 — Widgets dos plugins irmãos ✅
+
+- **21 widgets declarativos** em `Widgets\Integrations`, entregues pelo filtro `flexify_dashboard/widgets`: Flexify Checkout (saúde, funil, erros) e Pro (licença), Sellback (resumo, série, carrinhos, canais), Joinotify (mensagens, falhas, fila), Bling ERP (sincronização, fila, NF-e, erros), Headpress (revalidação, saúde, busca), HubGo (integrações) e Account Genius (módulos, configuração). Cada um exige o plugin ativo e a capacidade dele; só usam rotas que já existem.
+- **Renderizadores:** caminhos com curinga (`items.*.total`), formatos `money-cents` e `ratio`, e `isOk` para as listas de verificação.
+- **Testes:**
+  - unidade em `widgets/widgets.test.ts`;
+  - e2e em `integrations.e2e.ts` com um mu-plugin de teste (`fixtures.php integrations`) que dá os plugins como ativos, concede as capacidades e responde às rotas sem dados: as 21 definições passam pelo registro e são desenhadas sem erro, com axe e sem rolagem horizontal, nas abas Visão geral e e-Commerce; sem o mu-plugin, nenhuma aparece.
+- **Rotas que faltam** (a pedir no repositório de cada plugin): estatísticas do Inter, do HubGo, do Joinotify e do Account Genius, e ofertas do Checkout Pro.

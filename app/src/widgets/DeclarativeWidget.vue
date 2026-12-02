@@ -13,7 +13,7 @@ import StatRow from '@/modules/dashboard/cards/StatRow.vue';
 import { isoDate } from '@/modules/dashboard/cards/shared';
 import Notice from '@/ui/Notice.vue';
 import Icon from '@/ui/icons/Icon.vue';
-import { currencyOf, formatValue, listAt, valueAt } from './paths';
+import { currencyOf, formatValue, isOk, listAt, valueAt } from './paths';
 import type { WidgetDefinition, WidgetValue } from './types';
 
 /**
@@ -101,7 +101,7 @@ const checks = computed(() => {
 
 	const { items, label, ok, hint } = props.widget.fields;
 
-	return listAt(data.value, items).map((entry) => ({ label: String(valueAt(entry, label) ?? ''), ok: Boolean(valueAt(entry, ok)), hint: hint ? String(valueAt(entry, hint) ?? '') : '' }));
+	return listAt(data.value, items).map((entry) => ({ label: String(valueAt(entry, label) ?? ''), ok: isOk(valueAt(entry, ok)), hint: hint ? String(valueAt(entry, hint) ?? '') : '' }));
 });
 
 const empty = computed(() => ['list', 'donut', 'checklist'].includes(props.widget.renderer) && !rows.value.length && !segments.value.length && !checks.value.length);
