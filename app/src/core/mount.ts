@@ -16,17 +16,20 @@ import { createApp, type App, type Component } from 'vue';
  *
  * @param mountId Id of the element the PHP page prints.
  * @param root The screen's root component.
- * @param setup Extra installation for this screen (a router, a plugin), run before mounting.
+ * @param options.setup Extra installation for this screen (a router, a plugin), run before mounting.
+ * @param options.isolate Scope the plugin CSS to the mount point (default). The admin shell turns it off:
+ *                        it hosts WordPress's own page, which the scoped preflight must not reach, and
+ *                        isolates its own parts one by one instead.
  * @returns The app, or `null` when the mount point is not on the page.
  */
-export function mountScreen(mountId: string, root: Component, setup?: (app: App) => void): App | null {
+export function mountScreen(mountId: string, root: Component, options: { setup?: (app: App) => void; isolate?: boolean } = {}): App | null {
 	const container = document.getElementById(mountId);
 
 	if (!container) {
 		return null;
 	}
 
-	if (!container.closest('.flexify-dashboard-isolation')) {
+	if (options.isolate !== false && !container.closest('.flexify-dashboard-isolation')) {
 		container.classList.add('flexify-dashboard-isolation');
 	}
 
@@ -42,7 +45,7 @@ export function mountScreen(mountId: string, root: Component, setup?: (app: App)
 			gcTime: 300_000,
 		},
 	});
-	setup?.(app);
+	options.setup?.(app);
 	app.mount(container);
 
 	return app;

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRest } from '@/react/app/WpDataProvider';
 import { useNotify } from '@/react/app/ToastProvider';
 import { __ } from '@/react/lib/i18n';
-import type { MenuItem } from '@/react/shell/menu/types';
+import type { MenuItem } from '@/shared/menu/types';
 import type { RestListResult } from '@/shared/wp/types';
 
 /**

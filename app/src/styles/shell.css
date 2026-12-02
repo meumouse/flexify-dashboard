@@ -1,0 +1,30 @@
+/*
+ * Stylesheet of the admin shell (`app` entry): what every Vue entry gets (app.css) plus the layout
+ * of the frame around wp-admin (`.flexify-dashboard-layout`, the sticky sidebar, `#fd-body-holder`).
+ */
+@import './app.css';
+@import '../apps/css/theme/admin-shell.css';
+
+/*
+ * wp-admin moves between screens with full page loads. A cross-document view transition keeps the
+ * sidebar and the top bar still while only the content changes, which is most of what makes a set
+ * of pages feel like one app (modern-web-guidance, cross-document-transitions). Only for people who
+ * have not asked for less motion; browsers without it simply load the page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	#fd-menu {
+		view-transition-name: fd-sidebar;
+	}
+
+	.fd-topbar {
+		view-transition-name: fd-topbar;
+	}
+
+	[data-fd-component='tab-bar'] {
+		view-transition-name: fd-tab-bar;
+	}
+}

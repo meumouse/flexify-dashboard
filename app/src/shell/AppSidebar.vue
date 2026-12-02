@@ -1,0 +1,174 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { htmlToText } from '@/core/html';
+import { __ } from '@/core/i18n';
+import { filterMenu } from '@/shared/menu/filterMenu';
+import { formatUrl } from '@/shared/menu/location';
+import { COLLAPSED_WIDTH, DEFAULT_WIDTH, MAX_WIDTH, MIN_WIDTH } from '@/shared/menu/sidebarWidth';
+import type { MenuItem } from '@/shared/menu/types';
+import { useSessionStore } from '@/stores/session';
+import IconButton from '@/ui/IconButton.vue';
+import Input from '@/ui/Input.vue';
+import Icon from '@/ui/icons/Icon.vue';
+import AssetIcon from '@/ui/icons/AssetIcon.vue';
+import SidebarMenu from './SidebarMenu.vue';
+import { useFavorites } from './useFavorites';
+
+/**
+ * The admin sidebar (TailAdmin): logo, favourites, an optional menu filter, the menu and "Visit site".
+ *
+ * Collapsed it is an icon rail that widens over the content while the pointer rests on it — the
+ * narrow layout without hiding where the links go. With `sidebar_resizable`, its edge can be dragged
+ * or moved with the arrow keys. In the drawer (`mobile`) it always shows in full.
+ */
+const props = withDefaults(
+	defineProps<{
+		menu: MenuItem[];
+		loading?: boolean;
+		collapsed?: boolean;
+		mobile?: boolean;
+		/** Drawn dark: picks the dark logo when the site has one. */
+		dark?: boolean;
+		/** Expanded width, when the edge can be dragged. */
+		width?: number;
+		resizable?: boolean;
+	}>(),
+	{ loading: false, collapsed: false, mobile: false, dark: false, width: DEFAULT_WIDTH, resizable: false },
+);
+
+const emit = defineEmits<{ toggle: [id: string]; resize: [width: number]; resizeEnd: [width: number] }>();
+
+const session = useSessionStore();
+const { favorites, remove } = useFavorites();
+const settings = session.settings as { submenu_style?: string; enable_admin_menu_search?: boolean; logo?: string; dark_logo?: string };
+
+const query = ref('');
+const hoverExpanded = ref(false);
+const dragging = ref(false);
+let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+let dragStart: { x: number; width: number; rtl: boolean } | null = null;
+
+const minified = computed(() => props.collapsed && !hoverExpanded.value && !props.mobile);
+const shown = computed(() => filterMenu(props.menu, query.value));
+const logo = computed(() => (props.dark && settings.dark_logo) || settings.logo);
+const width = computed(() => (props.mobile ? '100%' : `${minified.value ? COLLAPSED_WIDTH : props.width}px`));
+
+onBeforeUnmount(() => clearTimeout(hoverTimer));
+
+function onEnter(): void {
+	// Touch screens have no hover: a tap on the rail must follow the link, not widen the rail.
+	if (!props.collapsed || props.mobile || !window.matchMedia?.('(hover: hover)').matches) {
+		return;
+	}
+
+	clearTimeout(hoverTimer);
+	hoverTimer = setTimeout(() => (hoverExpanded.value = true), 120);
+}
+
+function onLeave(): void {
+	clearTimeout(hoverTimer);
+
+	if (hoverExpanded.value) {
+		hoverTimer = setTimeout(() => (hoverExpanded.value = false), 200);
+	}
+}
+
+const widthAt = (clientX: number) => (dragStart ? dragStart.width + (clientX - dragStart.x) * (dragStart.rtl ? -1 : 1) : props.width);
+
+function startDrag(event: PointerEvent): void {
+	const handle = event.currentTarget as HTMLElement;
+
+	event.preventDefault();
+	handle.setPointerCapture(event.pointerId);
+	dragStart = { x: event.clientX, width: props.width, rtl: getComputedStyle(handle).direction === 'rtl' };
+	dragging.value = true;
+}
+
+function endDrag(event: PointerEvent): void {
+	if (dragStart) {
+		emit('resizeEnd', widthAt(event.clientX));
+	}
+
+	dragStart = null;
+	dragging.value = false;
+}
+
+function resizeByKey(event: KeyboardEvent): void {
+	const rtl = getComputedStyle(event.currentTarget as HTMLElement).direction === 'rtl';
+	const step = event.key === 'ArrowRight' ? 16 : event.key === 'ArrowLeft' ? -16 : 0;
+
+	if (step) {
+		event.preventDefault();
+		emit('resizeEnd', props.width + (rtl ? -step : step));
+	}
+}
+</script>
+
+<template>
+	<aside
+		id="fd-menu"
+		:class="[
+			'relative flex h-full max-h-full flex-col overflow-hidden border-e border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900',
+			// The edge follows the pointer while it is dragged; easing it would make it lag behind.
+			!mobile && !dragging ? 'motion-safe:transition-[width] motion-safe:duration-300' : '',
+		]"
+		:style="{ width }"
+		@mouseenter="onEnter"
+		@mouseleave="onLeave"
+	>
+		<a :href="session.urls.admin" :class="['flex h-16 shrink-0 items-center gap-2 px-5', minified ? 'justify-center px-0' : '']" :aria-label="__('Dashboard')">
+			<img v-if="logo && !minified" :src="logo" alt="" class="h-6" />
+			<AssetIcon v-else name="flexify-dashboard" size="1.75rem" class="text-brand-500" />
+		</a>
+
+		<div v-if="favorites.length && !minified" class="mt-2 px-3">
+			<p class="px-3 pb-1 text-theme-xs uppercase leading-5 text-gray-400">{{ __('Favourites') }}</p>
+			<div class="flex flex-col gap-1">
+				<div v-for="favorite in favorites" :key="favorite.url" class="group flex min-h-9 items-center gap-2 rounded-lg ps-3 pe-1 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5">
+					<a :href="formatUrl(favorite.url)" class="flex min-w-0 flex-1 items-center gap-2 py-1.5">
+						<AssetIcon :name="favorite.settings?.icon || 'link'" size="1rem" class="text-gray-400" />
+						<span class="min-w-0 flex-1 truncate">{{ htmlToText(favorite.settings?.name || favorite.name || '') }}</span>
+					</a>
+					<IconButton icon="x" :label="__('Remove from favourites')" variant="ghost" size="sm" class="opacity-0 focus-visible:opacity-100 group-hover:opacity-100" @click="remove(favorite.url as string)" />
+				</div>
+			</div>
+		</div>
+
+		<div v-if="settings.enable_admin_menu_search && !minified" class="mt-2 px-3" @keydown.escape="query = ''">
+			<Input v-model="query" type="search" size="sm" icon="search" :placeholder="__('Filter the menu')" :aria-label="__('Filter the menu')" />
+		</div>
+
+		<nav :class="['custom-scrollbar flex min-h-0 grow flex-col overflow-y-auto px-3 pb-16', favorites.length || settings.enable_admin_menu_search ? 'mt-3' : 'mt-6']" :aria-label="__('Admin menu')">
+			<p v-if="query && !shown.length" class="px-3 py-6 text-center text-theme-sm text-gray-500 dark:text-gray-400">{{ __('Nothing in the menu matches that.') }}</p>
+			<SidebarMenu :menu="shown" :loading="loading" :minified="minified" :submenu-on-hover="settings.submenu_style === 'hover'" @toggle="(id) => emit('toggle', id)" />
+		</nav>
+
+		<!-- A separator with a value is the ARIA pattern for a splitter: arrows move it, the value is the width. -->
+		<div
+			v-if="resizable && !minified && !mobile"
+			role="separator"
+			tabindex="0"
+			aria-orientation="vertical"
+			:aria-valuemin="MIN_WIDTH"
+			:aria-valuemax="MAX_WIDTH"
+			:aria-valuenow="$props.width"
+			:aria-label="__('Resize the menu')"
+			:class="[
+				'absolute inset-y-0 end-0 z-10 w-1.5 cursor-col-resize transition-colors hover:bg-brand-500/30 focus-visible:bg-brand-500/40 focus-visible:outline-hidden',
+				dragging ? 'bg-brand-500/40' : '',
+			]"
+			@pointerdown="startDrag"
+			@pointermove="(event) => dragStart && emit('resize', widthAt(event.clientX))"
+			@pointerup="endDrag"
+			@dblclick="emit('resizeEnd', DEFAULT_WIDTH)"
+			@keydown="resizeByKey"
+		/>
+
+		<div v-if="!minified" class="shrink-0 border-t border-gray-100 px-3 py-3 dark:border-gray-800">
+			<a :href="session.urls.site" class="flex items-center gap-2 rounded-lg px-3 py-2 text-theme-sm text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5">
+				<Icon icon="globe" :size="18" />
+				{{ __('Visit site') }}
+			</a>
+		</div>
+	</aside>
+</template>

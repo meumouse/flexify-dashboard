@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRest, useWpData } from '@/react/app/WpDataProvider';
-import { applyDirectMatches } from '@/react/shell/menu/active';
-import { readAdminMenu } from '@/react/shell/menu/read';
-import type { MenuItem } from '@/react/shell/menu/types';
+import { NO_MENUS, matchMenuForUser, readCache, reconcileMenu, writeCache, type RemoteMenu } from '@/shared/menu/customMenu';
+import { readAdminMenu } from '@/shared/menu/read';
+import type { MenuItem } from '@/shared/menu/types';
 
 /**
  * Loads the admin menu: the native one the plugin printed into the page, then the custom menu
@@ -10,115 +10,7 @@ import type { MenuItem } from '@/react/shell/menu/types';
  * render at once.
  */
 
-const CACHE_MAX_AGE = 60 * 60 * 1000;
-const NO_MENUS = 'no_menus';
-
-type RemoteMenu = {
-	meta?: {
-		menu_items?: MenuItem[];
-		menu_settings?: {
-			applies_to_everyone?: boolean;
-			includes?: { type: string; id?: number; value?: string }[];
-			excludes?: { type: string; id?: number; value?: string }[];
-		};
-	};
-};
-
-const readCache = (key: string): MenuItem[] | typeof NO_MENUS | null => {
-	try {
-		const raw = window.localStorage.getItem(key);
-
-		if (!raw) {
-			return null;
-		}
-
-		const parsed = JSON.parse(raw) as { value: MenuItem[] | typeof NO_MENUS; timestamp: number };
-
-		if (Date.now() - parsed.timestamp > CACHE_MAX_AGE) {
-			window.localStorage.removeItem(key);
-
-			return null;
-		}
-
-		return parsed.value;
-	} catch {
-		window.localStorage.removeItem(key);
-
-		return null;
-	}
-};
-
-const writeCache = (key: string, value: MenuItem[] | typeof NO_MENUS) => {
-	try {
-		window.localStorage.setItem(key, JSON.stringify({ value, timestamp: Date.now() }));
-	} catch {
-		// Storage can be unavailable; the menu simply gets parsed again next time.
-	}
-};
-
-/**
- * Pick the published menu that targets this user, by role or by user id.
- */
-const matchMenuForUser = (menus: RemoteMenu[], userId: number, roles: string[]): MenuItem[] | null => {
-	for (const remote of menus) {
-		const items = remote.meta?.menu_items;
-		const settings = remote.meta?.menu_settings;
-
-		if (!Array.isArray(items) || !items.length) {
-			continue;
-		}
-
-		if (settings?.applies_to_everyone) {
-			return items;
-		}
-
-		const includes = settings?.includes ?? [];
-		const excludes = settings?.excludes ?? [];
-
-		const matchedUser = includes.some((entry) => entry.type === 'user' && entry.id === userId);
-		const matchedRole = includes.some((entry) => entry.type === 'role' && roles.includes(String(entry.value)));
-		const excludedUser = excludes.some((entry) => entry.type === 'user' && entry.id === userId);
-		const excludedRole = excludes.some((entry) => entry.type === 'role' && roles.includes(String(entry.value)));
-
-		if ((matchedUser || matchedRole) && !excludedUser && !excludedRole) {
-			return items;
-		}
-	}
-
-	return null;
-};
-
-/**
- * Drop items the site no longer has and append the ones it gained, so a cached custom menu
- * never hides a plugin that was installed since.
- */
-export const reconcileMenu = (custom: MenuItem[], native: MenuItem[]): MenuItem[] => {
-	const nativeById = new Map(native.map((item) => [item.id, item]));
-	const kept = custom.filter((item) => item.custom || nativeById.has(item.id));
-
-	const merged = kept.map((item) => {
-		const source = nativeById.get(item.id);
-
-		if (!source) {
-			return item;
-		}
-
-		const customSub = item.submenu ?? [];
-		const nativeSub = source.submenu ?? [];
-		const customSubIds = new Set(customSub.map((entry) => entry.id));
-
-		return {
-			...source,
-			...item,
-			notifications: source.notifications,
-			submenu: [...customSub.filter((entry) => entry.custom || nativeSub.some((native) => native.id === entry.id)), ...nativeSub.filter((entry) => !customSubIds.has(entry.id))],
-		};
-	});
-
-	const keptIds = new Set(merged.map((item) => item.id));
-
-	return applyDirectMatches([...merged, ...native.filter((item) => !keptIds.has(item.id) && item.type !== 'separator')]);
-};
+export { reconcileMenu } from '@/shared/menu/customMenu';
 
 export const useAdminMenu = () => {
 	const { userId, userRoles, settings } = useWpData();

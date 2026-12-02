@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import ConfirmHost from './ConfirmHost.vue';
+import { MENU_SCRIPT_ID } from '@/shared/menu/read';
 import ToastStack from '@/ui/ToastStack.vue';
+import ConfirmHost from './ConfirmHost.vue';
 
 /**
  * The frame of a screen that replaces a wp-admin page: the page background, the content width, and
- * what every screen shares — the toasts (`useToasts()`), the confirmation (`useConfirm()`) and the
- * portal some kit components render into (`[data-fd-portal]`).
+ * the portal some kit components render into (`[data-fd-portal]`).
+ *
+ * The toasts (`useToasts()`, one queue per page) are drawn once: by the admin shell when the screen
+ * sits inside it — two stacks would show every message twice — and here otherwise. The confirmation
+ * belongs to the screen's own Pinia, so the screen always hosts its own.
  *
  * WordPress pads `#wpcontent` and `#wpbody-content`; the screen draws its own spacing, so the frame
  * zeroes them while it is on the page.
@@ -17,6 +21,9 @@ withDefaults(
 	}>(),
 	{ width: 'default' },
 );
+
+// The shell mounts wherever the plugin printed the admin menu.
+const insideShell = typeof document !== 'undefined' && document.getElementById(MENU_SCRIPT_ID) !== null;
 </script>
 
 <template>
@@ -28,7 +35,7 @@ withDefaults(
 			</main>
 		</div>
 		<ConfirmHost />
-		<ToastStack />
+		<ToastStack v-if="!insideShell" />
 		<div data-fd-portal />
 	</div>
 </template>

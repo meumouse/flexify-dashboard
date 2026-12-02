@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useWpData } from '@/react/app/WpDataProvider';
 import { __ } from '@/react/lib/i18n';
-import { inSearch } from '@/react/shell/search/commands';
+import { inSearch } from '@/shared/menu/commands';
 import { useColorScheme } from '@/react/shell/useColorScheme';
 
 /**

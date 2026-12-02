@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRest, useWpData } from '@/react/app/WpDataProvider';
 import { __ } from '@/react/lib/i18n';
-import { inSearch, parseCommandSyntax } from '@/react/shell/search/commands';
-import type { MenuItem } from '@/react/shell/menu/types';
+import { inSearch, parseCommandSyntax } from '@/shared/menu/commands';
+import type { MenuItem } from '@/shared/menu/types';
 
 /**
  * Searches the site content and the admin menu at once.

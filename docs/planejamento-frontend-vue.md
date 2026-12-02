@@ -376,3 +376,28 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
   - O e2e `the JSON attributes of the boot script tag parse` prende isso: ele falha com o código antigo (seis atributos quebrados) e passa com o novo.
 - **O `CurrentUser` estava errado.** O tipo compartilhado descrevia `name`/`email`/`id`, que nunca chegam; o PHP imprime `display_name`/`user_email`/`ID`. O tipo agora tem os campos reais (os antigos ficam marcados como obsoletos para o React).
 - **Testes:** `core/core.test.ts` (boot, sessão, clientes, confirmação, erros, HTML). E2E `data-layer.e2e.ts`: sessão vinda da página, posts buscados só quando pedidos (um request), confirmação destrutiva com foco no Cancelar, Escape responde "não", confirmar mostra o toast.
+
+### Fase 3 — Casca ✅
+
+- **A entrada `app` agora é Vue** (`entries/app.ts` → `shell/AppShell.vue`), montada como antes num nó próprio no topo do `<body>`, sem isolar o contêiner (`mountScreen(..., { isolate: false })`). Ela recebe o `#wpcontent` das telas nativas, que o preflight escopado não pode atingir; cada parte da casca é isolada por conta própria. `react/main/app.tsx` saiu.
+- **Desktop (≥ 1024 px):**
+  - sidebar TailAdmin (`AppSidebar`), recolhível para o rail de 90 px que se expande no hover (só com mouse), com favoritos, filtro opcional do menu e borda redimensionável (`role="separator"` com setas);
+  - barra superior (`AppTopbar`): busca, barra do WordPress desenhada do JSON do `AdminBar`, notificações, esquema de cor e menu do usuário.
+- **Tablet (640–1023 px):** a sidebar abre como gaveta (`Drawer`, `<dialog>` modal).
+- **Celular (< 640 px):**
+  - barra inferior (`AppTabBar`) com até 4 destinos escolhidos do menu do usuário pela tela que abrem, não pelo rótulo (`shared/menu/tabs.ts`): com WooCommerce, Painel, Pedidos, Produtos e Posts; sem ele, Painel, Posts e Mídia;
+  - "Mais" abre o menu inteiro numa folha modal;
+  - alvos de 44 px ou mais, safe areas, a barra some com o teclado aberto, e `theme-color` acompanha a barra superior.
+- **Transições entre páginas:** `@view-transition { navigation: auto }` com sidebar, barra superior e barra inferior nomeadas, então só o conteúdo troca. Só com `prefers-reduced-motion: no-preference`.
+- **Compartilhado com o React** (que continua usando na barra do frontend e no construtor de menu): os módulos puros de menu foram para `shared/menu/`:
+  - `types`, `read`, `active`, `location`, `filterMenu`, `iconStyles` e `commands`;
+  - novos: `customMenu` (escolha, cache e reconciliação do menu personalizado), `sidebarWidth`, `bar` e `tabs`.
+- **Ícones gravados pelo usuário** (menu personalizado, favoritos) continuam no conjunto do plugin (`assets/icons`), via `ui/icons/AssetIcon.vue`; a interface usa Boxicons.
+- **Achados no caminho:**
+  - o WordPress 7 tem a própria paleta de comandos no Ctrl+K; ela abria por cima da nossa e a deixava inerte. A casca captura o atalho em `capture` e para a propagação;
+  - com dois apps Vue na página (casca e tela), os toasts saíam em dobro; o `PageShell` deixa os toasts para a casca quando está dentro dela;
+  - um botão dentro de link nas linhas do menu (interação aninhada) virou link e botões lado a lado;
+  - nomes acessíveis que não continham o texto visível foram corrigidos.
+- **Testes:**
+  - unidade em `shell/shell.test.ts`: destinos da barra inferior, barra do WP, avisos, esquema de cor, favoritos, linhas do menu;
+  - e2e em `shell.e2e.ts`, nas três larguras: renderiza sem erro com axe e sem rolagem horizontal; sidebar navega e o rail é lembrado; ⌘K leva a um item do menu; notificações em painel modal; esquema de cor lembrado entre páginas; gaveta no tablet; barra inferior com destinos que mudam com e sem WooCommerce e "Mais" modal.

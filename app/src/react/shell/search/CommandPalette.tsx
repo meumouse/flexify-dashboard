@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/react/lib/cn';
 import { __, sprintf } from '@/react/lib/i18n';
-import { COMMAND_PATTERNS, STATUS_BADGE_CLASSES, exampleSearches, statusLabel } from '@/react/shell/search/commands';
+import { COMMAND_PATTERNS, STATUS_BADGE_CLASSES, exampleSearches, statusLabel } from '@/shared/menu/commands';
 import { useGlobalSearch, type SearchResult } from '@/react/shell/search/useGlobalSearch';
 import { useQuickActions, type QuickAction } from '@/react/shell/search/useQuickActions';
 import { useSearchHistory } from '@/react/shell/search/useSearchHistory';
 import { Icon, Modal, Spinner } from '@/react/ui';
-import type { MenuItem } from '@/react/shell/menu/types';
+import type { MenuItem } from '@/shared/menu/types';
 
 /**
  * Search anything in the admin: content, menu entries and the actions the palette can run.

@@ -96,6 +96,9 @@ import {
   Monitor,
   ArrowRight,
   Bolt,
+  Dollar,
+  File,
+  Pin,
 } from '@boxicons/vue';
 import type { IconData, IconPack, IconRef } from './types';
 
@@ -108,6 +111,9 @@ const components: Record<string, Component> = {
   'arrow-in-down-square-half': ArrowInDownSquareHalf,
   'arrow-out-right-square-half': ArrowOutRightSquareHalf,
   bell: Bell,
+  'dollar': Dollar,
+  'file': File,
+  'pin': Pin,
   calendar: Calendar,
   cart: Cart,
   check: Check,

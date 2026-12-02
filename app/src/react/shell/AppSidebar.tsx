@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerE
 import { useWpData } from '@/react/app/WpDataProvider';
 import { cn } from '@/react/lib/cn';
 import { __ } from '@/react/lib/i18n';
-import { filterMenu } from '@/react/shell/menu/filterMenu';
-import { formatUrl } from '@/react/shell/menu/location';
-import { isItemActive } from '@/react/shell/menu/active';
+import { filterMenu } from '@/shared/menu/filterMenu';
+import { formatUrl } from '@/shared/menu/location';
+import { isItemActive } from '@/shared/menu/active';
 import { useFavorites } from '@/react/shell/menu/useFavorites';
 import { MenuIcon, NotificationBadge, SidebarItem, SidebarSubItem } from '@/react/shell/SidebarItem';
 import { Icon, SearchInput, Skeleton, Tooltip } from '@/react/ui';
-import type { MenuItem } from '@/react/shell/menu/types';
+import type { MenuItem } from '@/shared/menu/types';
 import { MAX_WIDTH, MIN_WIDTH } from '@/react/shell/menu/useSidebarWidth';
 
 /**

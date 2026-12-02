@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { filterMenu, normaliseLabel } from '@/react/shell/menu/filterMenu';
-import { DEFAULT_WIDTH, MAX_WIDTH, MIN_WIDTH, clampSidebarWidth } from '@/react/shell/menu/useSidebarWidth';
-import type { MenuItem } from '@/react/shell/menu/types';
+import { filterMenu, normaliseLabel } from '@/shared/menu/filterMenu';
+import { DEFAULT_WIDTH, MAX_WIDTH, MIN_WIDTH, clampSidebarWidth } from '@/shared/menu/sidebarWidth';
+import type { MenuItem } from '@/shared/menu/types';
 
 const MENU: MenuItem[] = [
 	{ id: 'dashboard', name: 'Painel', url: 'index.php' },

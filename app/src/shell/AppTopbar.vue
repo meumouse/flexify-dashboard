@@ -1,0 +1,107 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { __, sprintf } from '@/core/i18n';
+import { useSessionStore } from '@/stores/session';
+import Avatar from '@/ui/Avatar.vue';
+import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
+import IconButton from '@/ui/IconButton.vue';
+import Tooltip from '@/ui/Tooltip.vue';
+import Icon from '@/ui/icons/Icon.vue';
+import { useColorScheme } from './useColorScheme';
+import WpToolbar from './WpToolbar.vue';
+
+/**
+ * The top bar (TailAdmin): collapse the sidebar or open it as a drawer, search (⌘K), the WordPress
+ * toolbar, notifications, the colour scheme and the user menu.
+ *
+ * On a phone it keeps only what fits a thumb's reach — search, notifications, the avatar — and the
+ * WordPress toolbar scrolls sideways inside its own strip instead of widening the page.
+ */
+defineProps<{
+	collapsed: boolean;
+	searchEnabled: boolean;
+	notificationsCount: number;
+}>();
+
+const emit = defineEmits<{ toggleSidebar: []; openDrawer: []; openSearch: []; openNotifications: [] }>();
+
+const session = useSessionStore();
+const { isDark, forced, setColorScheme } = useColorScheme();
+
+/** Macs show the command key, everything else shows Ctrl. */
+const shortcut = /mac/i.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+
+const userLinks = computed<DropdownItem[]>(() => [
+	{ id: 'profile', label: __('Edit profile'), icon: 'user', href: `${session.urls.admin}profile.php` },
+	{ id: 'site', label: __('Visit site'), icon: 'globe', href: session.urls.site },
+	...(session.can('manage_options') ? [{ id: 'settings', label: __('Site settings'), icon: 'cog', href: `${session.urls.admin}options-general.php` }] : []),
+	{ id: 'separator', label: '', separator: true },
+	{ id: 'logout', label: __('Log out'), icon: 'arrow-out-right-square-half', href: session.urls.login || `${session.urls.admin}../wp-login.php?action=logout` },
+]);
+</script>
+
+<template>
+	<header
+		id="fd-toolbar"
+		class="flex max-w-full flex-row items-center gap-2 border-b border-gray-200 bg-white px-3 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] dark:border-gray-800 dark:bg-gray-900 sm:gap-3 lg:gap-4 lg:py-4 xl:px-6"
+	>
+		<Tooltip :text="collapsed ? __('Expand sidebar') : __('Collapse sidebar')" placement="bottom" :describe="false">
+			<IconButton icon="sidebar" :label="__('Toggle sidebar')" variant="outline" class="max-lg:hidden" @click="emit('toggleSidebar')" />
+		</Tooltip>
+		<IconButton icon="menu" :label="__('Open the menu')" variant="outline" class="max-sm:hidden lg:hidden" @click="emit('openDrawer')" />
+
+		<button
+			v-if="searchEnabled"
+			type="button"
+			class="flex h-11 min-w-11 items-center justify-center gap-2.5 rounded-lg border border-gray-200 px-3 text-theme-sm text-gray-500 transition-colors hover:border-gray-300 hover:text-gray-600 dark:border-gray-800 dark:text-gray-400 dark:hover:border-gray-700 lg:w-[26rem] lg:justify-start"
+			:aria-keyshortcuts="shortcut === '⌘K' ? 'Meta+K' : 'Control+K'"
+			@click="emit('openSearch')"
+		>
+			<Icon icon="search" :size="18" class="shrink-0" />
+			<!-- Visible from lg up; below, the same words name the icon-only button for assistive technology. -->
+			<span class="sr-only lg:not-sr-only lg:flex-1 lg:text-start">{{ __('Search…') }}</span>
+			<kbd class="hidden shrink-0 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-theme-xs text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 lg:block">{{ shortcut }}</kbd>
+		</button>
+
+		<div class="relative flex min-w-0 grow flex-row items-center max-sm:invisible max-lg:overflow-hidden">
+			<div class="no-scrollbar flex w-full flex-row items-center gap-4 max-lg:overflow-x-auto">
+				<WpToolbar />
+			</div>
+		</div>
+
+		<button
+			type="button"
+			class="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+			:aria-label="notificationsCount ? sprintf(__('Notifications (%d)'), notificationsCount) : __('Notifications')"
+			data-testid="notifications-button"
+			@click="emit('openNotifications')"
+		>
+			<Icon icon="bell" :size="20" />
+			<span v-if="notificationsCount" class="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error-500 px-1 text-theme-2xs font-medium leading-none text-white" aria-hidden="true">
+				{{ notificationsCount > 9 ? '9+' : notificationsCount }}
+			</span>
+		</button>
+
+		<Tooltip v-if="!forced" :text="isDark ? __('Light mode') : __('Dark mode')" placement="bottom" :describe="false">
+			<button
+				type="button"
+				class="flex size-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white max-sm:hidden"
+				:aria-label="__('Dark mode')"
+				:aria-pressed="isDark"
+				data-testid="color-scheme-toggle"
+				@click="setColorScheme(isDark ? 'light' : 'dark')"
+			>
+				<Icon :icon="isDark ? 'sun' : 'moon'" :size="20" />
+			</button>
+		</Tooltip>
+
+		<Dropdown :items="userLinks" :label="__('User menu')" width="16rem" sheet>
+			<template #trigger="{ toggle, attrs }">
+				<button type="button" class="flex shrink-0 items-center gap-3 rounded-full text-gray-700 dark:text-gray-400" v-bind="attrs" :aria-label="sprintf(__('%s, user menu'), session.user.name)" @click="toggle">
+					<Avatar :src="session.user.avatar" :name="session.user.name" :size="44" />
+					<span class="hidden max-w-32 truncate text-theme-sm font-medium xl:block">{{ session.user.name }}</span>
+				</button>
+			</template>
+		</Dropdown>
+	</header>
+</template>

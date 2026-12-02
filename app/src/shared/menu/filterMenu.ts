@@ -1,4 +1,4 @@
-import type { MenuItem, SubMenuItem } from '@/react/shell/menu/types';
+import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * Narrowing the sidebar to what matches a few typed letters.

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useId, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, inject, nextTick, ref, useId, watch } from 'vue';
+import { routerKey } from 'vue-router';
 import Icon from '@/ui/icons/Icon.vue';
 import Spinner from './Spinner.vue';
 import { useModalDialog } from '@/composables/useModalDialog';
@@ -17,6 +17,8 @@ export interface CommandItem {
   to?: string;
   /** Full URL. */
   href?: string;
+  /** Run instead of navigating (a quick action such as switching the colour scheme). */
+  action?: () => void;
 }
 
 export interface CommandGroup {
@@ -34,7 +36,8 @@ const query = defineModel<string>('query', { default: '' });
 const props = withDefaults(defineProps<{ groups: CommandGroup[]; loading?: boolean; placeholder?: string }>(), { loading: false, placeholder: '' });
 
 const id = `ag-command-${useId()}`;
-const router = useRouter();
+// Optional: the admin shell has no router, and its items are full-page links or actions.
+const router = inject(routerKey, null);
 const panel = ref<HTMLDialogElement | null>(null);
 const input = ref<HTMLInputElement | null>(null);
 const active = ref(0);
@@ -59,7 +62,9 @@ function choose(item: CommandItem | undefined): void {
 
   open.value = false;
 
-  if (item.to) {
+  if (item.action) {
+    item.action();
+  } else if (item.to && router) {
     void router.push(item.to);
   } else if (item.href) {
     window.location.href = item.href;

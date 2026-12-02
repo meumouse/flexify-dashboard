@@ -1,0 +1,153 @@
+import { expect, test } from '@playwright/test';
+import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
+import { wooActive } from './support/wp';
+
+/**
+ * The frame around every wp-admin screen, at the three widths it changes shape at: a TailAdmin
+ * sidebar on the desktop, a drawer on the tablet, an app with a bottom tab bar on the phone.
+ */
+
+const SIDEBAR = '#fd-menu';
+const TOPBAR = '#fd-toolbar';
+
+test.beforeEach(async ({ page }) => {
+	await page.addInitScript(() => {
+		// Each test starts from the default layout: expanded sidebar, the scheme of the system.
+		if (!sessionStorage.getItem('fd-e2e-kept')) {
+			localStorage.removeItem('fd-menu-minimised');
+			localStorage.removeItem('uipc_theme');
+		}
+	});
+});
+
+test('the shell renders without errors, accessible and within the width', async ({ page }, info) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page);
+	await expect(page.locator(TOPBAR)).toBeVisible();
+
+	if (info.project.name === 'desktop') {
+		await expect(page.locator(SIDEBAR)).toBeVisible();
+		await expectAccessible(page, SIDEBAR);
+	} else {
+		await expect(page.locator(SIDEBAR).first()).toBeHidden();
+	}
+
+	await expectAccessible(page, TOPBAR);
+	await expectNoHorizontalScroll(page);
+	expect(errors).toEqual([]);
+});
+
+test('desktop: the sidebar navigates and collapses to a rail that is remembered', async ({ page }, info) => {
+	test.skip(info.project.name !== 'desktop', 'The sidebar is a drawer below 1024px.');
+
+	await openAdmin(page);
+
+	const sidebar = page.locator(SIDEBAR);
+
+	await sidebar.getByRole('link', { name: 'Media', exact: true }).click();
+	await expect(page).toHaveURL(/upload\.php/);
+	await expect(sidebar.getByRole('link', { name: 'Media', exact: true })).toHaveAttribute('aria-current', 'page');
+
+	await page.getByRole('button', { name: 'Toggle sidebar' }).click();
+	await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(90);
+
+	await page.evaluate(() => sessionStorage.setItem('fd-e2e-kept', '1'));
+	await page.reload();
+	await expect.poll(async () => (await page.locator(SIDEBAR).boundingBox())?.width).toBe(90);
+	await expect(page.locator(SIDEBAR).getByRole('link', { name: 'Media', exact: true })).toBeVisible();
+});
+
+test('the search palette opens with the keyboard and goes to a menu entry', async ({ page, isMobile }) => {
+	await openAdmin(page);
+
+	if (isMobile) {
+		await page.getByRole('button', { name: 'Search…' }).click();
+	} else {
+		await page.keyboard.press('Control+k');
+	}
+
+	const palette = page.getByRole('dialog', { name: 'Search' });
+
+	await expect(palette).toBeVisible();
+	await palette.getByRole('combobox').fill('Media');
+	await expect(palette.getByRole('option', { name: /Media/ }).first()).toBeVisible();
+	await page.keyboard.press('Enter');
+
+	await expect(page).toHaveURL(/upload\.php/);
+});
+
+test('notifications open in a side panel', async ({ page }) => {
+	await openAdmin(page);
+	await page.getByTestId('notifications-button').click();
+
+	const panel = page.getByRole('dialog', { name: 'Notifications' });
+
+	await expect(panel).toBeVisible();
+	expect(await panel.evaluate((element) => element.matches(':modal'))).toBe(true);
+	await expectAccessible(page, '[data-fd-component="notifications"]');
+	await page.keyboard.press('Escape');
+	await expect(panel).toBeHidden();
+});
+
+test('the colour scheme switches and is remembered across pages', async ({ page }, info) => {
+	test.skip(info.project.name === 'phone', 'On a phone the switch lives in the quick actions.');
+
+	await openAdmin(page);
+
+	const wasDark = await page.evaluate(() => document.body.classList.contains('dark'));
+
+	await page.getByTestId('color-scheme-toggle').click();
+	await expect.poll(() => page.evaluate(() => document.body.classList.contains('dark'))).toBe(!wasDark);
+
+	await page.evaluate(() => sessionStorage.setItem('fd-e2e-kept', '1'));
+	await openAdmin(page, 'upload.php');
+	expect(await page.evaluate(() => document.body.classList.contains('dark'))).toBe(!wasDark);
+	await expectAccessible(page, TOPBAR);
+});
+
+test('tablet: the menu opens as a drawer', async ({ page }, info) => {
+	test.skip(info.project.name !== 'tablet', 'Only the tablet opens the sidebar as a drawer.');
+
+	await openAdmin(page);
+	await page.getByRole('button', { name: 'Open the menu' }).click();
+
+	const drawer = page.getByRole('dialog', { name: 'Menu' });
+
+	await expect(drawer).toBeVisible();
+	expect(await drawer.evaluate((element) => element.matches(':modal'))).toBe(true);
+	await drawer.getByRole('link', { name: 'Media', exact: true }).click();
+	await expect(page).toHaveURL(/upload\.php/);
+});
+
+test('phone: a tab bar holds the main destinations and "More" opens the whole menu', async ({ page }, info) => {
+	test.skip(info.project.name !== 'phone', 'The tab bar is for phones.');
+
+	await openAdmin(page);
+
+	const tabs = page.getByRole('navigation', { name: 'Main sections' });
+
+	await expect(tabs).toBeVisible();
+	await expect(tabs.getByRole('link', { name: 'Dashboard' })).toBeVisible();
+	await expect(tabs.getByRole('link', { name: 'Orders' })).toHaveCount(wooActive() ? 1 : 0);
+	await expect(tabs.getByRole('link', { name: 'Products' })).toHaveCount(wooActive() ? 1 : 0);
+	await expect(tabs.getByRole('link', { name: 'Posts' })).toBeVisible();
+
+	// Every target is at least 44px tall: thumbs, not pointers.
+	for (const box of await tabs.getByRole('link').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height))) {
+		expect(box).toBeGreaterThanOrEqual(44);
+	}
+
+	await tabs.getByRole('button', { name: 'More' }).click();
+
+	const sheet = page.getByRole('dialog', { name: 'Menu' });
+
+	await expect(sheet).toBeVisible();
+	expect(await sheet.evaluate((element) => element.matches(':modal'))).toBe(true);
+	await expect(sheet.getByRole('link', { name: 'Users', exact: true })).toBeVisible();
+	await expectAccessible(page, '[data-fd-component="tab-bar"]');
+
+	await sheet.getByRole('link', { name: 'Media', exact: true }).click();
+	await expect(page).toHaveURL(/upload\.php/);
+	await expectNoHorizontalScroll(page);
+});

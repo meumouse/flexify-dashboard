@@ -10,8 +10,8 @@ import { EntityPicker, userItem } from '@/react/data/EntityPicker';
 import { useRoles } from '@/react/features/users/queries';
 import { findItem, idAt, moveItem, newCustomChild, newCustomItem, removeItem, restoreMissing, updateItem, type Where } from '@/react/features/menus/menuEdits';
 import { useMenu, useMenuMutations, type MenuAudience } from '@/react/features/menus/queries';
-import { readAdminMenu } from '@/react/shell/menu/read';
-import type { MenuItem, SubMenuItem } from '@/react/shell/menu/types';
+import { readAdminMenu } from '@/shared/menu/read';
+import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * Building one menu: the items on the left, what the chosen one says on the right, and who

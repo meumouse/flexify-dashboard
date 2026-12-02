@@ -1,4 +1,4 @@
-import { __ } from '@/react/lib/i18n';
+import { __ } from '@/core/i18n';
 
 /**
  * The command syntax of the palette: a prefix narrows the search to one kind of result.

@@ -3,9 +3,9 @@ import { render, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppProviders } from '@/react/app/AppProviders';
 import { AppSidebar } from '@/react/shell/AppSidebar';
-import { MENU_SCRIPT_ID, readAdminMenu } from '@/react/shell/menu/read';
+import { MENU_SCRIPT_ID, readAdminMenu } from '@/shared/menu/read';
 import { reconcileMenu } from '@/react/shell/menu/useAdminMenu';
-import type { MenuItem } from '@/react/shell/menu/types';
+import type { MenuItem } from '@/shared/menu/types';
 import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {

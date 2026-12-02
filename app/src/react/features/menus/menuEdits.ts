@@ -1,4 +1,4 @@
-import type { MenuItem, SubMenuItem } from '@/react/shell/menu/types';
+import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * Rearranging a menu, apart from how it is drawn.

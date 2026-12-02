@@ -495,7 +495,7 @@ class Plugin {
      * @return string
      */
     public static function get_shell_entry() {
-        return 'react/main/app.tsx';
+        return 'entries/app.ts';
     }
 
 

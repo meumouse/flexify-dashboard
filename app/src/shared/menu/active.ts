@@ -1,5 +1,5 @@
-import { isCurrentLocationMatch } from '@/react/shell/menu/location';
-import type { MenuItem, SubMenuItem } from '@/react/shell/menu/types';
+import { isCurrentLocationMatch } from '@/shared/menu/location';
+import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * Which menu item the current address is on.

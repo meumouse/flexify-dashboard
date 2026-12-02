@@ -1,8 +1,8 @@
 import { cn } from '@/react/lib/cn';
 import { __ } from '@/react/lib/i18n';
-import { formatUrl } from '@/react/shell/menu/location';
+import { formatUrl } from '@/shared/menu/location';
 import { Icon } from '@/react/ui';
-import type { MenuItem, SubMenuItem } from '@/react/shell/menu/types';
+import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * One row of the sidebar, shared by top level items and their children.

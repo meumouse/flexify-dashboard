@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { MenuItem, SubMenuItem } from '@/react/shell/menu/types';
+import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * Menu favourites, pinned above the menu. They are a per-browser preference, so they live in

@@ -11,7 +11,7 @@
 export const entries: Record<string, string> = {
 	theme: 'apps/js/Theme.js',
 	analytics: 'apps/js/Analytics.js',
-	app: 'react/main/app.tsx',
+	app: 'entries/app.ts',
 	'activity-log': 'react/main/activity-log.tsx',
 	'admin-notices': 'react/main/admin-notices.tsx',
 	comments: 'react/main/comments.tsx',

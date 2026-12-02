@@ -1,11 +1,11 @@
-import { applyDirectMatches } from '@/react/shell/menu/active';
-import type { MenuItem, MenuPayloadItem, SubMenuItem } from '@/react/shell/menu/types';
+import { applyDirectMatches } from '@/shared/menu/active';
+import type { MenuItem, MenuPayloadItem, SubMenuItem } from '@/shared/menu/types';
 
 /**
  * Read the WordPress admin menu, as data.
  *
  * The plugin prints it into the page as JSON (`AdminMenu::print_menu`), built from the
- * `$menu` and `$submenu` globals. It used to be walked out of `#adminmenu`: the links, the
+ * `$menu` and `$submenu` globals. It used to be walked out of the menu markup: the links, the
  * names, the notification bubbles and the glyph of every icon, read from a `:before`
  * pseudo-element. None of that survived a plugin changing its markup.
  *

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useWpData } from '@/react/app/WpDataProvider';
 import { cn } from '@/react/lib/cn';
 import { __ } from '@/react/lib/i18n';
-import { iconOverrideStyles } from '@/react/shell/menu/iconStyles';
+import { iconOverrideStyles } from '@/shared/menu/iconStyles';
 import { useAdminMenu } from '@/react/shell/menu/useAdminMenu';
 import { useSidebarWidth } from '@/react/shell/menu/useSidebarWidth';
 import { AppSidebar, SIDEBAR_COLLAPSED_WIDTH } from '@/react/shell/AppSidebar';

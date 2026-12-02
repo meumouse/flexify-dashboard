@@ -76,7 +76,7 @@ test('the actions menu opens next to its trigger and closes on a click outside',
 
 	if (isMobile) {
 		// On a phone the menu is a bottom sheet: a modal dialog.
-		expect(await page.locator('dialog[data-fd-variant="sheet"]').evaluate((element) => element.matches(':modal'))).toBe(true);
+		expect(await page.locator(`${ROOT} dialog[data-fd-variant="sheet"]`).evaluate((element) => element.matches(':modal'))).toBe(true);
 		await page.keyboard.press('Escape');
 	} else {
 		await page.mouse.click(5, 5);

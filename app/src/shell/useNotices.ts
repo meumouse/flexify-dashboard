@@ -1,0 +1,91 @@
+import { useMutation, useQuery, useQueryCache } from '@pinia/colada';
+import { computed, ref } from 'vue';
+import { bootJson } from '@/core/boot';
+import { useApi } from '@/core/api';
+import { useSessionStore } from '@/stores/session';
+
+/**
+ * What waits for the user's attention: the notices WordPress and the site's plugins printed on this
+ * screen, and the announcements the site published through the plugin.
+ */
+
+/** A notice WordPress printed on this screen. `WpNotices` (PHP) captures the `admin_notices` actions. */
+export type WpNotice = {
+	id: string;
+	type: 'success' | 'error' | 'warning' | 'info';
+	dismissible: boolean;
+	/** The notice's own markup, minus the wrapper. */
+	html: string;
+};
+
+/** An announcement published as a `flexify-dashboard-notices` post. */
+export type AdminNotice = {
+	id: number;
+	date?: string;
+	title?: { rendered?: string };
+	content?: { rendered?: string };
+	meta?: {
+		notice_type?: 'info' | 'success' | 'warning' | 'error';
+		/** `bar` also shows it across the top of every screen. */
+		display?: 'panel' | 'bar';
+		dismissible?: boolean;
+		roles?: { type: string; id?: number; value?: string }[];
+		seen_by?: number[];
+	};
+};
+
+export const NOTICES_SCRIPT_ID = 'fd-admin-notices';
+
+/** The WordPress notices, minus the empty ones some plugins print. Dismissals last for this page view. */
+export function useWpNotices() {
+	const all = bootJson<WpNotice[]>(NOTICES_SCRIPT_ID, []).filter((notice) => notice.html.replace(/<[^>]*>/g, '').trim() !== '');
+	const dismissed = ref<string[]>([]);
+	const notices = computed(() => all.filter((notice) => !dismissed.value.includes(notice.id)));
+
+	return { notices, dismiss: (id: string) => (dismissed.value = [...dismissed.value, id]) };
+}
+
+const KEY = ['admin-notices'];
+
+/**
+ * The announcements that apply to this user: published, aimed at one of their roles (or at
+ * everyone), and not yet dismissed by them. The panel and the announcement bar share the query, so a
+ * dismissal in either disappears from both.
+ */
+export function useAdminNotices() {
+	const session = useSessionStore();
+	const { wp, panel } = useApi();
+	const cache = useQueryCache();
+
+	const query = useQuery({
+		key: KEY,
+		staleTime: 60_000,
+		query: () => wp.request<AdminNotice[]>('GET', 'flexify-dashboard-notices?status=publish&per_page=100', undefined, { priority: 'low' }),
+	});
+
+	const appliesToUser = (notice: AdminNotice): boolean => {
+		if ((notice.meta?.seen_by ?? []).includes(session.user.id)) {
+			return false;
+		}
+
+		const roles = notice.meta?.roles ?? [];
+
+		return !roles.length || roles.some((rule) => (rule.type === 'user' && Number(rule.id) === session.user.id) || (rule.type === 'role' && session.user.roles.includes(String(rule.value))));
+	};
+
+	const dismissal = useMutation({
+		mutation: (notice: AdminNotice) => panel.request<{ seen_by?: number[] }>('POST', 'notices/seen', { notice_id: notice.id }),
+		onSuccess: (response, notice) => {
+			const seenBy = response?.seen_by ?? [...(notice.meta?.seen_by ?? []), session.user.id];
+
+			cache.setQueryData<AdminNotice[]>(KEY, (cache.getQueryData<AdminNotice[]>(KEY) ?? []).map((entry) => (entry.id === notice.id ? { ...entry, meta: { ...entry.meta, seen_by: seenBy } } : entry)));
+		},
+	});
+
+	return {
+		notices: computed(() => (query.data.value ?? []).filter(appliesToUser)),
+		loading: query.isLoading,
+		dismiss: (notice: AdminNotice) => dismissal.mutateAsync(notice),
+		dismissing: computed(() => (dismissal.isLoading.value ? (dismissal.variables.value?.id ?? null) : null)),
+	};
+}

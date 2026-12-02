@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { findItem, idAt, moveItem, removeItem, restoreMissing, updateItem } from '@/react/features/menus/menuEdits';
-import type { MenuItem } from '@/react/shell/menu/types';
+import type { MenuItem } from '@/shared/menu/types';
 
 /** Rearranging a menu, checked apart from how it is drawn. */
 
