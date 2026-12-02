@@ -4,6 +4,17 @@
  */
 @import './app.css';
 @import '../apps/css/theme/admin-shell.css';
+@import './wp-toolbar.css';
+
+/*
+ * The top bar's wrapper is an isolation root itself, and the kit's utilities only match below one, so
+ * its `z-[9]` never applied. It matters once the bar holds something that hangs below it — a toolbar
+ * submenu a plugin draws (wp-toolbar.css): the view-transition name makes the wrapper a stacking
+ * context, and without a z-index the page, which comes later, painted over the open list.
+ */
+.fd-topbar {
+	z-index: 9;
+}
 
 /*
  * wp-admin moves between screens with full page loads. A cross-document view transition keeps the

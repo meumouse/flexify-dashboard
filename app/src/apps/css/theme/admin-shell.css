@@ -68,11 +68,22 @@ html.fd-rounded #fd-body-holder table.fixed {
   position: static;
 }
 
+html.fd-rounded #adminmenumain,
 html.fd-rounded #adminmenu,
-html.fd-rounded #adminmenuback,
-html.fd-rounded #wpwrap {
+html.fd-rounded #adminmenuback {
   z-index: -1;
   display: none !important;
+}
+
+/*
+ * `#wpcontent` has been moved into the shell, but `#wpwrap` still holds everything WordPress prints on
+ * `admin_footer` and after — Query Monitor's panel, and any plugin's modal or panel printed there.
+ * Hiding the whole wrapper hid all of that: QM's toolbar menu opened a panel no one could see. Only
+ * the native menu goes; `contents` drops the wrapper's own box (min-height 100%) so nothing below the
+ * shell takes room, while what is inside still renders.
+ */
+html.fd-rounded #wpwrap {
+  display: contents;
 }
 
 html.fd-rounded #adminmenuwrap {
