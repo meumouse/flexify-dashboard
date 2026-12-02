@@ -36,6 +36,12 @@
 	--fd-ui-color-warning-soft: #fffaeb;
 	--fd-ui-color-danger-soft: #fef3f2;
 	--fd-ui-color-info-soft: #f0f9ff;
+	/*
+	 * Rating stars: yellow on white is 1.8:1, under the 3:1 a shape needs, so a filled star gets
+	 * an amber edge (5.4:1) that carries the contrast and leaves the yellow inside.
+	 */
+	--fd-ui-color-rating: #fdb022;
+	--fd-ui-color-rating-edge: #b54708;
 
 	/* TailAdmin cards: a 1px border and no shadow. */
 	--fd-ui-shadow-card: none;
@@ -64,6 +70,9 @@
 	--fd-ui-color-warning-soft: rgb(247 144 9 / 0.15);
 	--fd-ui-color-danger-soft: rgb(240 68 56 / 0.15);
 	--fd-ui-color-info-soft: rgb(11 165 236 / 0.15);
+	/* The yellow alone is 9.6:1 on the dark surface; an amber edge would only muddy it. */
+	--fd-ui-color-rating: #fdb022;
+	--fd-ui-color-rating-edge: #fdb022;
 }
 
 /*
@@ -112,6 +121,8 @@ dialog.fd-dialog::backdrop {
 	--color-ui-warning-soft: var(--fd-ui-color-warning-soft);
 	--color-ui-danger-soft: var(--fd-ui-color-danger-soft);
 	--color-ui-info-soft: var(--fd-ui-color-info-soft);
+	--color-ui-rating: var(--fd-ui-color-rating);
+	--color-ui-rating-edge: var(--fd-ui-color-rating-edge);
 
 	--animate-fd-spin: fd-spin 0.8s linear infinite;
 	--animate-fd-pulse: fd-pulse 1.6s ease-in-out infinite;

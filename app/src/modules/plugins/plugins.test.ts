@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { button, mountForTest, printBootPage, settle, stubFetch } from '@/modules/users/testing';
 import PluginsApp from './PluginsApp.vue';
-import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, siteHost, type Extension, type Plugin } from './plugins';
+import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, siteHost, starFill, starsOf, type Extension, type Plugin } from './plugins';
 import { routes } from './routes';
 
 const plugin = (name: string, file: string, folder: string, active: boolean, update = false): Plugin => ({
@@ -311,5 +311,19 @@ describe('MeuMouse.com extensions', () => {
 		expect(siteHost('not a url')).toBe('');
 		expect(initialsOf('Bling ERP para WooCommerce')).toBe('BE');
 		expect(initialsOf('Joinotify')).toBe('J');
+	});
+});
+
+describe('star ratings', () => {
+	it('turns a rating out of a hundred into stars to one decimal', () => {
+		expect(starsOf(92)).toBe(4.6);
+		expect(starsOf(100)).toBe(5);
+		expect(starsOf(null)).toBe(0);
+		expect(starsOf(140)).toBe(5);
+	});
+
+	it('fills each star up to the rating', () => {
+		expect([1, 2, 3, 4, 5].map((index) => starFill(4.6, index))).toEqual([1, 1, 1, 1, expect.closeTo(0.6)]);
+		expect([1, 2, 3].map((index) => starFill(1.5, index))).toEqual([1, 0.5, 0]);
 	});
 });

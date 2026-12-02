@@ -144,12 +144,24 @@ export function formatInstalls(count?: number): string {
 }
 
 /**
- * Stars out of five for a rating out of a hundred, which is how the directory rates.
+ * Stars out of five, to one decimal, for a rating out of a hundred, which is how the directory rates.
  *
  * @param rating 0–100.
  */
 export function starsOf(rating?: number | null): number {
-	return Math.round(((rating ?? 0) / 100) * 5);
+	const stars = Math.round(((rating ?? 0) / 100) * 50) / 10;
+
+	return Math.min(5, Math.max(0, stars));
+}
+
+/**
+ * How much of one star is filled, from 0 to 1: 4.6 stars fill the first four and 60% of the fifth.
+ *
+ * @param stars Stars out of five.
+ * @param index Position of the star, from 1.
+ */
+export function starFill(stars: number, index: number): number {
+	return Math.min(1, Math.max(0, stars - (index - 1)));
 }
 
 /** The views of the installed list. */
