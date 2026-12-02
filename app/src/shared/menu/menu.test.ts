@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { filterMenu, normaliseLabel } from '@/shared/menu/filterMenu';
+import { isCurrentLocationMatch } from '@/shared/menu/location';
 import { DEFAULT_WIDTH, MAX_WIDTH, MIN_WIDTH, clampSidebarWidth } from '@/shared/menu/sidebarWidth';
 import type { MenuItem } from '@/shared/menu/types';
 
@@ -51,5 +52,20 @@ describe('sidebar width', () => {
 		expect(clampSidebarWidth(1000)).toBe(MAX_WIDTH);
 		expect(clampSidebarWidth(301.6)).toBe(302);
 		expect(clampSidebarWidth(Number.NaN)).toBe(DEFAULT_WIDTH);
+	});
+});
+
+describe('current location', () => {
+	it('matches a menu link while the screen routes inside the hash', () => {
+		window.history.replaceState(null, '', '/wp-admin/upload.php#/');
+
+		expect(isCurrentLocationMatch(`${window.location.origin}/wp-admin/upload.php`)).toBe(true);
+		expect(isCurrentLocationMatch('upload.php')).toBe(true);
+		expect(isCurrentLocationMatch(`${window.location.origin}/wp-admin/edit.php`)).toBe(false);
+
+		window.history.replaceState(null, '', '/wp-admin/admin.php?page=wc-orders#/order/12');
+
+		expect(isCurrentLocationMatch(`${window.location.origin}/wp-admin/admin.php?page=wc-orders`)).toBe(true);
+		expect(isCurrentLocationMatch(`${window.location.origin}/wp-admin/admin.php?page=wc-settings`)).toBe(false);
 	});
 });

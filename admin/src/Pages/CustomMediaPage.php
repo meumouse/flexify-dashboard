@@ -87,7 +87,7 @@ class CustomMediaPage {
      * @return string
      */
     private function get_entry() {
-    	return 'react/main/media.tsx';
+    	return 'entries/media.ts';
     }
 
 

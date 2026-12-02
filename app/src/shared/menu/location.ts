@@ -32,9 +32,14 @@ const getCurrentLocationVariations = (): string[] => {
 
 	const path = window.location.pathname + window.location.search;
 	const pathWithHash = path + window.location.hash;
+	// The screens route inside the hash (`upload.php#/`, `admin.php?page=wc-orders#/order/12`); the menu
+	// links never carry one, so the address without it has to match as well.
+	const href = window.location.origin + path;
 
 	cachedLocationKey = key;
-	cachedCurrentLocations = [...new Set([window.location.href, formatUrl(window.location.href), path, formatUrl(path), pathWithHash, formatUrl(pathWithHash)])];
+	cachedCurrentLocations = [
+		...new Set([window.location.href, formatUrl(window.location.href), href, formatUrl(href), path, formatUrl(path), pathWithHash, formatUrl(pathWithHash)]),
+	];
 
 	return cachedCurrentLocations;
 };

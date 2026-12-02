@@ -78,7 +78,7 @@ class PostsTables {
 	 * @return void
 	 */
 	public function register_hidden_page() {
-		add_submenu_page(
+		$hook = add_submenu_page(
 			'',
 			__( 'Posts Data', 'flexify-dashboard' ),
 			__( 'Posts Data', 'flexify-dashboard' ),
@@ -86,6 +86,29 @@ class PostsTables {
 			self::PAGE_SLUG,
 			array( $this, 'render_page' )
 		);
+
+		/*
+		 * The page callback runs after admin-header.php has printed the head, the menu and the
+		 * toolbar, so the JSON would arrive at the end of an HTML page. `load-{$hook}` fires
+		 * before any of that, with the screen already set: answering there sends JSON alone.
+		 */
+		if ( $hook ) {
+			add_action( "load-{$hook}", array( $this, 'send_page_data' ) );
+		}
+	}
+
+
+	/**
+	 * Answer the data page before WordPress prints the admin header.
+	 *
+	 * `admin_enqueue_scripts` has not fired yet at this point, so `custom_styles` comes back empty;
+	 * firing it here would run every plugin's asset callbacks, some of which print. No screen reads it.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function send_page_data() {
+		$this->render_page();
 	}
 
 
@@ -846,8 +869,11 @@ class PostsTables {
 					'class' => 'author-avatar',
 				)
 			),
-			'url'    => get_author_posts_url( $author_id ),
-			'id'     => $author_id,
+			// The address as data: the screens draw the avatar themselves rather than reading it out of the
+			// markup above, which stays for anything still printing it.
+			'avatar_url' => get_avatar_url( $author_id, array( 'size' => 64 ) ),
+			'url'        => get_author_posts_url( $author_id ),
+			'id'         => $author_id,
 		);
 	}
 

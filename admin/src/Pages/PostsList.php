@@ -142,7 +142,7 @@ class PostsList {
 	 * @return string
 	 */
 	private static function get_entry() {
-		return 'react/main/posts.tsx';
+		return 'entries/posts.ts';
 	}
 
 

@@ -15,8 +15,10 @@ const props = withDefaults(
     variant?: 'dropzone' | 'bare';
     /** Accessible name of a bare trigger. */
     label?: string;
+    /** Accept several files at once; `select` is emitted once per file. */
+    multiple?: boolean;
   }>(),
-  { accept: undefined, maxBytes: 0, disabled: false, hint: '', variant: 'dropzone', label: undefined },
+  { accept: undefined, maxBytes: 0, disabled: false, hint: '', variant: 'dropzone', label: undefined, multiple: false },
 );
 
 const emit = defineEmits<{ select: [file: File]; error: [message: string] }>();
@@ -25,19 +27,15 @@ const id = `ag-upload-${useId()}`;
 const dragging = ref(false);
 
 function take(files: FileList | null | undefined): void {
-  const file = files?.[0];
+  const chosen = [...(files ?? [])].slice(0, props.multiple ? undefined : 1);
 
-  if (!file) {
-    return;
+  for (const file of chosen) {
+    if (props.maxBytes > 0 && file.size > props.maxBytes) {
+      emit('error', sprintf(__('The file is larger than %s KB.'), Math.round(props.maxBytes / 1024)));
+    } else {
+      emit('select', file);
+    }
   }
-
-  if (props.maxBytes > 0 && file.size > props.maxBytes) {
-    emit('error', sprintf(__('The file is larger than %s KB.'), Math.round(props.maxBytes / 1024)));
-
-    return;
-  }
-
-  emit('select', file);
 }
 
 function onDrop(event: DragEvent): void {
@@ -59,7 +57,7 @@ function onDrop(event: DragEvent): void {
     >
       <slot />
       <span v-if="label" class="sr-only">{{ label }}</span>
-      <input :id="id" type="file" class="sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+      <input :id="id" type="file" class="sr-only" :accept="accept" :multiple="multiple" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
     </label>
   </Tooltip>
   <label
@@ -78,6 +76,6 @@ function onDrop(event: DragEvent): void {
     <Icon icon="arrow-out-up-square-half" :size="28" class="text-ui-muted" />
     <span class="text-theme-sm font-medium text-ui-text"><slot>{{ __('Choose a file or drag it here') }}</slot></span>
     <span v-if="hint" class="text-theme-xs text-ui-muted">{{ hint }}</span>
-    <input :id="id" type="file" class="sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+    <input :id="id" type="file" class="sr-only" :accept="accept" :multiple="multiple" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
   </label>
 </template>

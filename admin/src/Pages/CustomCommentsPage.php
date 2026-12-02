@@ -66,7 +66,7 @@ class CustomCommentsPage {
      * @return string
      */
     private function get_entry() {
-    	return 'react/main/comments.tsx';
+    	return 'entries/comments.ts';
     }
 
 

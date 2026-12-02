@@ -452,3 +452,14 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
 - **Testes:**
   - unidade em `shared/woo/*.test.ts`, `modules/woocommerce/*.test.ts`;
   - e2e em `woocommerce-products.e2e.ts` e `woocommerce-orders.e2e.ts`, com dados próprios (`fixtures.php woo-data`): catálogo e lista com axe e sem rolagem horizontal; abas no endereço; edição rápida de preço; variações; editor abre pelo endereço e salva; quadro move pedido; pedido muda de status, recebe nota e volta para a lista; prévia rápida. Na passada sem WooCommerce, as duas telas não existem.
+
+### Fase 6 — Conteúdo ✅
+
+- **Posts** (`modules/posts/`): lista com abas de visão, busca e filtros no endereço, edição rápida e em massa, prévia, menu de status e calendário dos agendados.
+- **Mídia** (`modules/media/`): biblioteca com busca, detalhes do arquivo (texto alternativo), upload múltiplo (`FileUpload` ganhou `multiple`) e editor de imagem.
+- **Comentários** (`modules/comments/`): lista, aprovar/desaprovar na linha, responder no detalhe.
+- **Achados:**
+  - a página de dados dos posts (`PostsTables`) respondia o JSON dentro do callback da página, depois de o WordPress já ter impresso o cabeçalho do admin: a resposta chegava como HTML e a lista nunca carregava (o React tinha o mesmo defeito). Agora responde no `load-{$hook}`, antes do cabeçalho;
+  - o autor da linha vem com `avatar_url`, para a tela desenhar o avatar sem ler HTML;
+  - as telas roteiam no hash (`upload.php#/`), e a sidebar comparava o endereço inteiro com os links do menu, que não têm hash: na mídia, nenhum item ficava marcado como atual. `shared/menu/location.ts` compara também o endereço sem o hash.
+- **Testes:** e2e em `posts.e2e.ts`, `media.e2e.ts`, `comments.e2e.ts`, com conteúdo próprio (`fixtures.php content`), que liga as telas opcionais só durante a execução e devolve os ajustes do site depois.
