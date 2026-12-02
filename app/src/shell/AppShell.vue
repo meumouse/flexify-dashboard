@@ -64,6 +64,8 @@ const drawerOpen = ref(false);
 const moreOpen = ref(false);
 const searchOpen = ref(false);
 const noticesOpen = ref(false);
+const topbar = ref<InstanceType<typeof AppTopbar> | null>(null);
+const noticesPanel = ref<InstanceType<typeof NotificationsDrawer> | null>(null);
 
 const bodyHolder = ref<HTMLElement | null>(null);
 
@@ -157,13 +159,15 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 			<div class="fd-right-column">
 				<div class="flexify-dashboard-isolation fd-topbar sticky top-0 z-[9]">
 					<AppTopbar
+						ref="topbar"
 						:collapsed="collapsed"
 						:search-enabled="searchEnabled"
 						:notifications-count="wpNotices.notices.value.length"
+						:notifications-open="noticesOpen"
 						@toggle-sidebar="toggleSidebar"
 						@open-drawer="drawerOpen = true"
 						@open-search="searchOpen = true"
-						@open-notifications="noticesOpen = true"
+						@open-notifications="noticesPanel?.toggle()"
 					/>
 				</div>
 
@@ -204,7 +208,13 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 				:placeholder="__('Search the admin, posts, pages and users…')"
 			/>
 
-			<NotificationsDrawer v-model:open="noticesOpen" :wp-notices="wpNotices.notices.value" @dismiss-wp-notice="wpNotices.dismiss" />
+			<NotificationsDrawer
+				ref="noticesPanel"
+				v-model:open="noticesOpen"
+				:anchor="topbar?.bell"
+				:wp-notices="wpNotices.notices.value"
+				@dismiss-wp-notice="wpNotices.dismiss"
+			/>
 
 			<ConfirmHost />
 			<ToastStack />

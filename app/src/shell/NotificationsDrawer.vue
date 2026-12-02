@@ -1,79 +1,92 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { htmlToText } from '@/core/html';
-import { __, sprintf } from '@/core/i18n';
-import Button from '@/ui/Button.vue';
+import { computed, nextTick, ref, useId, watch } from 'vue';
+import { __ } from '@/core/i18n';
+import { useAnchoredPopover } from '@/composables/useAnchoredPopover';
+import { useMediaQuery } from '@/composables/useMediaQuery';
 import Drawer from '@/ui/Drawer.vue';
-import EmptyState from '@/ui/EmptyState.vue';
-import Notice from '@/ui/Notice.vue';
-import Skeleton from '@/ui/Skeleton.vue';
-import { useAdminNotices, type AdminNotice, type WpNotice } from './useNotices';
+import IconButton from '@/ui/IconButton.vue';
+import NotificationsList from './NotificationsList.vue';
+import type { WpNotice } from './useNotices';
 
 /**
- * Everything waiting for attention on this screen: the announcements the site published and the
- * notices WordPress printed, both drawn from what the server said.
- *
- * Announcement bodies are authored in the WordPress editor and WordPress notices are the markup their
- * plugin printed in this same request, so both keep their HTML — the same trust WordPress gives them
- * when it prints them into the page.
+ * Where the notifications open. On wider screens, a panel right under the bell in the top bar: a
+ * `popover="auto"` in the top layer, over the same backdrop as the modals, that closes on a click
+ * outside and on Escape. On a phone (the shell's own breakpoint), a panel that slides in from the side.
  */
 const open = defineModel<boolean>('open', { default: false });
 
-const props = defineProps<{ wpNotices: WpNotice[] }>();
+const props = defineProps<{
+	wpNotices: WpNotice[];
+	/** The control the panel hangs from (the bell); without it the panel opens in the corner. */
+	anchor?: HTMLElement | null;
+}>();
 const emit = defineEmits<{ dismissWpNotice: [id: string] }>();
 
-const { notices, loading, dismiss, dismissing } = useAdminNotices();
+const id = `fd-notifications-${useId()}`;
+const phone = useMediaQuery('(max-width: 639px)');
+const panel = ref<HTMLElement | null>(null);
 
-const total = computed(() => notices.value.length + props.wpNotices.length);
-const expanded = ref<number[]>([]);
+const floatingOpen = computed({
+	get: () => open.value && !phone.value,
+	set: (value: boolean) => (open.value = value),
+});
+const drawerOpen = computed({
+	get: () => open.value && phone.value,
+	set: (value: boolean) => (open.value = value),
+});
 
-const PREVIEW = 180;
-const isLong = (notice: AdminNotice) => htmlToText(notice.content?.rendered ?? '').length > PREVIEW;
-const preview = (notice: AdminNotice) => `${htmlToText(notice.content?.rendered ?? '').slice(0, PREVIEW).replace(/\s+\S*$/, '')}…`;
-const toggle = (id: number) => (expanded.value = expanded.value.includes(id) ? expanded.value.filter((entry) => entry !== id) : [...expanded.value, id]);
-const tone = (notice: AdminNotice) => (notice.meta?.notice_type === 'error' ? 'error' : (notice.meta?.notice_type ?? 'info'));
-const date = (value: string) => new Intl.DateTimeFormat(document.documentElement.lang || undefined, { dateStyle: 'medium' }).format(new Date(value));
+const { justDismissed } = useAnchoredPopover(
+	computed(() => props.anchor ?? null),
+	panel,
+	floatingOpen,
+	{ placement: 'bottom', align: 'end' },
+);
+
+/* Keyboard users land in the panel when it opens, and back on the bell when it closes. */
+watch(panel, async (element) => {
+	if (element) {
+		await nextTick();
+		element.focus({ preventScroll: true });
+	}
+});
+
+watch(floatingOpen, (value, previous) => {
+	if (!value && previous && (!document.activeElement || document.activeElement === document.body)) {
+		props.anchor?.focus();
+	}
+});
+
+/** For the bell: the press that light-dismissed an open panel must not reopen it. */
+function toggle(): void {
+	open.value = open.value || justDismissed() ? false : true;
+}
+
+defineExpose({ toggle });
 </script>
 
 <template>
-	<Drawer v-model:open="open" :title="__('Notifications')" side="right" width="min(28rem, 92vw)">
-		<div class="grid gap-4 p-4" data-fd-component="notifications">
-			<p class="text-theme-sm text-ui-muted">{{ total ? sprintf(__('%d waiting for you'), total) : __('Nothing waiting') }}</p>
-
-			<template v-if="loading">
-				<Skeleton height="5rem" rounded="card" />
-				<Skeleton height="5rem" rounded="card" />
-			</template>
-
-			<Notice v-for="notice in notices" :key="notice.id" :tone="tone(notice)" :title="htmlToText(notice.title?.rendered ?? '')">
-				<p v-if="notice.date" class="mb-1 text-theme-xs text-ui-muted"><time :datetime="notice.date">{{ date(notice.date) }}</time></p>
-				<div v-if="expanded.includes(notice.id) || !isLong(notice)" class="fd-notice-content" v-html="notice.content?.rendered ?? ''" />
-				<p v-else>{{ preview(notice) }}</p>
-				<div class="mt-3 flex items-center gap-2">
-					<Button v-if="isLong(notice)" variant="ghost" size="sm" @click="toggle(notice.id)">
-						{{ expanded.includes(notice.id) ? __('Show less') : __('Read more') }}
-					</Button>
-					<Button v-if="notice.meta?.dismissible !== false" variant="outline" size="sm" :loading="dismissing === notice.id" @click="dismiss(notice)">
-						{{ __('Dismiss') }}
-					</Button>
-				</div>
-			</Notice>
-
-			<section v-if="wpNotices.length" class="grid gap-3">
-				<h2 class="text-theme-xs uppercase tracking-wide text-ui-muted">{{ __('From WordPress') }}</h2>
-				<Notice
-					v-for="notice in wpNotices"
-					:key="notice.id"
-					:tone="notice.type"
-					:dismissible="notice.dismissible"
-					class="wp-notifications-container"
-					@dismiss="emit('dismissWpNotice', notice.id)"
-				>
-					<div class="fd-wp-notice" v-html="notice.html" />
-				</Notice>
-			</section>
-
-			<EmptyState v-if="!loading && !total" icon="check-circle" :title="__('All caught up')" :description="__('No notifications on this screen.')" />
-		</div>
+	<Drawer v-if="phone" v-model:open="drawerOpen" :title="__('Notifications')" side="right" width="min(28rem, 92vw)">
+		<NotificationsList class="p-4" :wp-notices="wpNotices" @dismiss-wp-notice="emit('dismissWpNotice', $event)" />
 	</Drawer>
+
+	<div
+		v-else-if="floatingOpen"
+		:id="id"
+		ref="panel"
+		popover="auto"
+		role="dialog"
+		:aria-labelledby="`${id}-title`"
+		tabindex="-1"
+		class="flex max-h-[min(36rem,calc(100dvh-6rem))] w-[min(26rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-(--fd-ui-dropdown-border) bg-(--fd-ui-dropdown-bg) p-0 text-ui-text shadow-(--fd-ui-dropdown-shadow) outline-none animate-fd-fade-in backdrop:bg-(--fd-ui-modal-overlay)"
+		:class="anchor ? '' : 'fixed inset-auto end-4 top-20 m-0'"
+		data-fd-component="notifications-panel"
+	>
+		<header class="flex items-center justify-between gap-3 border-b border-ui-border px-4 py-3">
+			<h2 :id="`${id}-title`" class="text-theme-md font-(--fd-ui-heading-weight) text-ui-text">{{ __('Notifications') }}</h2>
+			<IconButton icon="x" :label="__('Close')" size="sm" @click="open = false" />
+		</header>
+		<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
+			<NotificationsList :wp-notices="wpNotices" @dismiss-wp-notice="emit('dismissWpNotice', $event)" />
+		</div>
+	</div>
 </template>

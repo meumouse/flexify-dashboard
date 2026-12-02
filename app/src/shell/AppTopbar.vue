@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { __, sprintf } from '@/core/i18n';
 import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
@@ -21,9 +21,15 @@ defineProps<{
 	collapsed: boolean;
 	searchEnabled: boolean;
 	notificationsCount: number;
+	notificationsOpen?: boolean;
 }>();
 
 const emit = defineEmits<{ toggleSidebar: []; openDrawer: []; openSearch: []; openNotifications: [] }>();
+
+/** The bell, which the notifications panel hangs from on wider screens. */
+const bell = ref<HTMLButtonElement | null>(null);
+
+defineExpose({ bell });
 
 const session = useSessionStore();
 const { isDark, forced, setColorScheme } = useColorScheme();
@@ -70,7 +76,10 @@ const userLinks = computed<DropdownItem[]>(() => [
 		</div>
 
 		<button
+			ref="bell"
 			type="button"
+			:aria-expanded="notificationsOpen"
+			aria-haspopup="dialog"
 			class="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
 			:aria-label="notificationsCount ? sprintf(__('Notifications (%d)'), notificationsCount) : __('Notifications')"
 			data-testid="notifications-button"
