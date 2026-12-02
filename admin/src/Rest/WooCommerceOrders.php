@@ -588,6 +588,8 @@ class WooCommerceOrders {
 				)
 			),
 			'custom_fields' => $this->get_custom_fields( $order ),
+			'checkout_fields' => $this->get_checkout_fields( $order ),
+			'cogs' => $this->get_cogs( $order ),
 		);
 
 		/**
@@ -602,6 +604,75 @@ class WooCommerceOrders {
 		$context = apply_filters( 'flexify-dashboard/woocommerce/order-context', $context, $order );
 
 		return new WP_REST_Response( $context, 200 );
+	}
+
+
+	/**
+	 * The additional fields of the block checkout the customer filled in (contact, address and order
+	 * fields registered with `woocommerce_register_additional_checkout_field`), formatted for reading.
+	 *
+	 * @since 2.1.0
+	 * @param \WC_Order $order Order.
+	 * @return array List of `label`, `value`, `group` (contact, order, billing or shipping).
+	 */
+	private function get_checkout_fields( $order ) {
+		// The container knows the class by its name without the leading backslash: `::class`, not a string.
+		$service = \Automattic\WooCommerce\Blocks\Domain\Services\CheckoutFields::class;
+
+		if ( ! class_exists( $service ) || ! class_exists( \Automattic\WooCommerce\Blocks\Package::class ) ) {
+			return array();
+		}
+
+		try {
+			$checkout_fields = \Automattic\WooCommerce\Blocks\Package::container()->get( $service );
+		} catch ( \Throwable $error ) {
+			return array();
+		}
+
+		$fields = array();
+		$places = array(
+			array( 'contact', 'other', 'contact' ),
+			array( 'order', 'other', 'order' ),
+			array( 'address', 'billing', 'billing' ),
+			array( 'address', 'shipping', 'shipping' ),
+		);
+
+		foreach ( $places as list( $location, $group, $name ) ) {
+			foreach ( $checkout_fields->get_order_additional_fields_with_values( $order, $location, $group, 'view' ) as $field ) {
+				$fields[] = array(
+					'label' => wp_strip_all_tags( (string) ( $field['label'] ?? '' ) ),
+					'value' => wp_strip_all_tags( is_scalar( $field['value'] ?? null ) ? (string) $field['value'] : wp_json_encode( $field['value'] ?? '' ) ),
+					'group' => $name,
+				);
+			}
+		}
+
+		return $fields;
+	}
+
+
+	/**
+	 * Cost of the goods sold in the order and the margin over the items, when the feature is on.
+	 *
+	 * The margin is the items' sales after discounts minus their cost: taxes and shipping are not the
+	 * store's revenue from the products.
+	 *
+	 * @since 2.1.0
+	 * @param \WC_Order $order Order.
+	 * @return array|null `cost`, `margin`, or null with the feature off.
+	 */
+	private function get_cogs( $order ) {
+		if ( empty( WooCommerce::get_enabled_features()['cost_of_goods_sold'] ) || ! method_exists( $order, 'get_cogs_total_value' ) ) {
+			return null;
+		}
+
+		$cost = (float) $order->get_cogs_total_value();
+		$sales = (float) $order->get_subtotal() - (float) $order->get_discount_total();
+
+		return array(
+			'cost' => $cost,
+			'margin' => $sales - $cost,
+		);
 	}
 
 

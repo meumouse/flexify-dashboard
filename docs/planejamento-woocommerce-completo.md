@@ -342,3 +342,12 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - `core/api/ajax.ts` ganhou `postAdminAjaxForm()` (campos como formulário, `nome[]` e `nome[chave]`) e `uploadAdminAjax()`.
 - **Fica para depois:** a lista de alertas "voltou ao estoque" — o recurso está atrás de uma flag experimental do WooCommerce e não tem rota REST; a rota própria entra quando ele sair do experimental.
 - **Verificado:** `woocommerce-catalog.e2e.ts` — marca criada; editor grava GTIN, marca e campo personalizado (conferidos no produto); o link clássico de avaliações chega aqui, a avaliação pendente do fixture é aprovada e respondida; quantidade alterada no relatório de estoque; exportação baixa um CSV e um arquivo com cinco colunas é importado.
+
+### Fase 7 — Pedidos: o que faltava ✅
+
+- O contexto do pedido (`orders/{id}/context`) ganhou `checkout_fields` — os campos adicionais do checkout em blocos que o cliente preencheu (contato, pedido, cobrança e entrega), formatados pelo próprio `CheckoutFields` — e `cogs` — custo dos produtos e margem sobre as vendas dos itens depois dos descontos, só com o recurso ligado.
+- **Achado:** o container do WooCommerce Blocks só reconhece a classe pelo nome sem a barra inicial; a string `'\Automattic\…\CheckoutFields'` falhava em silêncio. Usar `::class`.
+- Detalhe do pedido: cartão "Campos do checkout", e custo e margem abaixo dos totais.
+- **Envios parciais** (`FulfillmentsCard`): só com os recursos `fulfillments` e `rest-api-v4` ligados (os dois beta, desligados por padrão); lista os envios do pedido pela `wc/v4/fulfillments`, com situação e rastreio. Criar e editar envios continua na tela do WooCommerce enquanto o recurso é beta.
+- **Fica para depois:** o pedido de arrependimento (UE, `order_withdrawal`) — experimental, sem rota.
+- **Verificado:** `woocommerce-order-extras.e2e.ts` — com um campo de checkout registrado por um mu-plugin (como uma extensão faria) e o custo ligado, o pedido mostra o campo preenchido, o custo (R$ 40,00) e a margem (R$ 79,80), com axe e sem rolagem.

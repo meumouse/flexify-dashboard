@@ -27,6 +27,7 @@ import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 import AddressModal from './AddressModal.vue';
 import ExtensionCard from './ExtensionCard.vue';
+import FulfillmentsCard from './FulfillmentsCard.vue';
 import OrderNotes from './OrderNotes.vue';
 import RefundModal from './RefundModal.vue';
 import { customerName, formatDate, hasShippingAddress, itemsCount, itemsSubtotal, orderTitle, totalRefunded } from './orderFormat';
@@ -283,6 +284,13 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 									<div class="flex justify-between gap-4 text-ui-danger"><dt>{{ __('Refunded') }}</dt><dd><bdi>-{{ price(refunded, order) }}</bdi></dd></div>
 									<div class="flex justify-between gap-4 font-semibold text-ui-text"><dt>{{ __('Net payment') }}</dt><dd>{{ price(netTotal, order) }}</dd></div>
 								</template>
+								<template v-if="context?.cogs">
+									<div class="flex justify-between gap-4 border-t border-ui-border pt-2.5 text-ui-muted"><dt>{{ __('Cost of goods') }}</dt><dd class="text-ui-text">{{ price(context.cogs.cost, order) }}</dd></div>
+									<div class="flex justify-between gap-4 text-ui-muted">
+										<dt>{{ __('Margin') }}</dt>
+										<dd :class="context.cogs.margin < 0 ? 'text-ui-danger' : 'text-ui-success'">{{ price(context.cogs.margin, order) }}</dd>
+									</div>
+								</template>
 							</dl>
 						</div>
 						<div v-if="order.refunds?.length" class="border-t border-ui-border px-5 py-4">
@@ -395,6 +403,17 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 							</div>
 						</dl>
 					</Card>
+
+					<Card v-if="context?.checkout_fields?.length" :title="__('Checkout fields')">
+						<dl class="flex flex-col gap-3 text-theme-sm">
+							<div v-for="(field, index) in context.checkout_fields" :key="`${field.group}-${index}`">
+								<dt class="text-theme-xs text-ui-muted">{{ field.label }}</dt>
+								<dd class="break-words text-ui-text">{{ field.value || '—' }}</dd>
+							</div>
+						</dl>
+					</Card>
+
+					<FulfillmentsCard v-if="woo.has('fulfillments') && woo.has('rest-api-v4')" :order-id="order.id" :native-url="context?.native_edit_url ?? ''" />
 
 					<Card v-if="context?.custom_fields?.length" :title="__('Custom fields')">
 						<dl class="flex flex-col gap-3 text-theme-sm">
