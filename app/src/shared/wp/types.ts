@@ -23,6 +23,9 @@ export type CurrentUser = {
 	allcaps?: Record<string, boolean>;
 };
 
+/** An active plugin, from the `active-plugins` attribute of #fd-script. */
+export type ActivePlugin = { path: string; slug: string; name: string };
+
 export type WpData = {
 	/** Plugin folder URL, used to build icon and asset paths */
 	pluginBase: string;
@@ -39,6 +42,8 @@ export type WpData = {
 	canManageOptions: boolean;
 	currentUser: CurrentUser | null;
 	settings: PluginSettings;
+	/** Every active plugin, by main file path (`woocommerce/woocommerce.php`) and folder slug. */
+	activePlugins?: ActivePlugin[];
 	/** Extra payload printed by page specific script tags */
 	page: Record<string, unknown>;
 };

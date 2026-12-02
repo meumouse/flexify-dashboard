@@ -1,4 +1,4 @@
-import type { CurrentUser, PluginSettings, WpData } from '@/shared/wp/types';
+import type { ActivePlugin, CurrentUser, PluginSettings, WpData } from '@/shared/wp/types';
 
 /**
  * Read the data attributes the plugin prints on the admin script tags.
@@ -97,6 +97,7 @@ export const readWpData = (mainSelector = '#fd-script', pageSelector?: string): 
 		canManageOptions: bool(main, 'can-manage-options'),
 		currentUser: currentUser && allcaps ? { ...currentUser, allcaps } : currentUser,
 		settings: json<PluginSettings>(main, 'flexify-dashboard-settings', {}),
+		activePlugins: json<ActivePlugin[]>(main, 'active-plugins', []),
 		page: pageData,
 	};
 };

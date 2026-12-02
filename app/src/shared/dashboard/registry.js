@@ -166,7 +166,8 @@ const normalizeCardLikeDefinition = (
   }
 
   if (expectedType === 'card') {
-    if (!['vue', 'react', 'html'].includes(rawFramework)) {
+    // 'declarative' is a widget a plugin described as data in PHP (flexify_dashboard/widgets).
+    if (!['vue', 'react', 'html', 'declarative'].includes(rawFramework)) {
       warn(`Ignored invalid card definition from ${source}.`, definition);
       return null;
     }

@@ -401,3 +401,31 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
 - **Testes:**
   - unidade em `shell/shell.test.ts`: destinos da barra inferior, barra do WP, avisos, esquema de cor, favoritos, linhas do menu;
   - e2e em `shell.e2e.ts`, nas três larguras: renderiza sem erro com axe e sem rolagem horizontal; sidebar navega e o rail é lembrado; ⌘K leva a um item do menu; notificações em painel modal; esquema de cor lembrado entre páginas; gaveta no tablet; barra inferior com destinos que mudam com e sem WooCommerce e "Mais" modal.
+
+### Fase 4 — Dashboard e widgets ✅
+
+- **Dashboard em Vue** (`entries/dashboard.ts`, `modules/dashboard/`). O React dele saiu.
+  - Os 22 cartões nativos foram portados (conteúdo, site, analytics, loja, mapa, Rank Math), registrados pela mesma API pública que as extensões usam (`window.flexifyDashboard.dashboard`).
+  - Cada cartão é um `@container`, então o conteúdo se adapta ao tamanho do cartão (`@lg:`, `@5xl:`), não ao da janela.
+  - Os cartões depois da sexta posição usam `content-visibility: auto` com tamanho reservado.
+- **Layout:**
+  - Ordem, largura e cartões ocultos ficam no navegador, nas chaves da 2.0.0, e as regras estão em `shared/dashboard/layout.ts`.
+  - Reordenar arrastando ou com setas na alça; largura arrastando a borda ou com setas (`role="separator"`).
+  - Período (7/30/90 dias ou personalizado) e seção ficam no endereço.
+  - Só aparecem as abas de seções com algum cartão visível: sem WooCommerce, a aba "e-Commerce" vazia some.
+- **Gráficos (D2):**
+  - SVG do kit nos pequenos (barras de usuários, donut de canais, sparklines);
+  - `charts/ApexChart.vue`, que carrega o ApexCharts sob demanda e se redesenha quando o esquema de cor muda, nos grandes com várias séries (receita, visualizações).
+- **Widgets declarativos:**
+  - Filtro PHP `flexify_dashboard/widgets` (`Widgets\Registry`), que valida, checa capacidade e plugin ativo e imprime `#fd-dashboard-widgets`.
+  - `widgets/DeclarativeWidget.vue` desenha com seis renderizadores: `kpis`, `facts`, `list`, `series`, `donut` e `checklist`.
+  - Valores são lidos por caminho (`widgets/paths.ts`).
+  - O registro JS passou a aceitar `framework: 'declarative'`.
+  - Documentado em [dashboard-card-api.md](dashboard-card-api.md).
+- **Compatibilidade 2.0.0:** `vue` e `html` continuam; o `window.__` que o registro usa ao carregar é instalado por `core/globals.ts`.
+- **Achados:**
+  - A lista de plugins ativos que o dashboard React usava (`page.plugins`) não era impressa na página, então a checagem de plugin exigido nunca rodava. Agora vem de `active-plugins` do `#fd-script`, por `session.isPluginActive()`.
+  - `aria-label` num `div` sem papel no estado de carregamento virou `role="status"` com texto para leitor de tela.
+- **Testes:**
+  - unidade em `widgets/widgets.test.ts`: caminhos, formatos, moeda, layout salvo, largura na grade;
+  - e2e em `dashboard.e2e.ts`: renderiza com axe e sem rolagem horizontal; aba da loja só com WooCommerce; período no endereço; cartão oculto continua oculto após recarregar; cartão move com o teclado; widget declarativo de um mu-plugin aparece e o de plugin inativo não; cartão HTML registrado em tempo de execução pela API 2.0.0 aparece.

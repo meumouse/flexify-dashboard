@@ -4,6 +4,7 @@ namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
+use MeuMouse\Flexify_Dashboard\Widgets\Registry as Widgets;
 use WP_Query;
 
 defined('ABSPATH') || exit;
@@ -63,7 +64,7 @@ class CustomDashboardPage {
      * @return string
      */
     private function get_entry() {
-    	return 'react/main/dashboard.tsx';
+    	return 'entries/dashboard.ts';
     }
 
 
@@ -97,6 +98,9 @@ class CustomDashboardPage {
         }
 
         $dashboard_data = self::get_dashboard_data();
+
+        // The widgets other plugins described as data, read by the dashboard on its first paint.
+        Widgets::print_json();
 
         wp_print_script_tag( array(
             'id'             => 'fd-dashboard-script',

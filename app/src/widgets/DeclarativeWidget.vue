@@ -1,0 +1,160 @@
+<script setup lang="ts">
+import { useQuery } from '@pinia/colada';
+import { computed } from 'vue';
+import ApexChart from '@/charts/ApexChart.vue';
+import ChartDonut from '@/charts/ChartDonut.vue';
+import { useNamespace } from '@/core/api';
+import { query } from '@/core/api/client';
+import { errorMessage } from '@/core/errors';
+import { htmlToText } from '@/core/html';
+import { __ } from '@/core/i18n';
+import CardState from '@/modules/dashboard/cards/CardState.vue';
+import StatRow from '@/modules/dashboard/cards/StatRow.vue';
+import { isoDate } from '@/modules/dashboard/cards/shared';
+import Notice from '@/ui/Notice.vue';
+import Icon from '@/ui/icons/Icon.vue';
+import { currencyOf, formatValue, listAt, valueAt } from './paths';
+import type { WidgetDefinition, WidgetValue } from './types';
+
+/**
+ * Draw a widget a plugin described as data: fetch its route (with the dashboard period, when the
+ * route takes one) and lay the answer out with the renderer it named.
+ */
+const props = defineProps<{ widget: WidgetDefinition; dateRange: [Date, Date] }>();
+
+const client = useNamespace(props.widget.source.namespace);
+const locale = document.documentElement.lang || undefined;
+
+const params = computed(() => {
+	const period = props.widget.source.period;
+
+	return {
+		...(props.widget.source.params ?? {}),
+		...(period ? { [period.from]: isoDate(props.dateRange[0]), [period.to]: isoDate(props.dateRange[1]) } : {}),
+	};
+});
+
+const answer = useQuery({
+	key: () => ['widget', props.widget.id, params.value] as never,
+	query: () => client.request<unknown>('GET', `${props.widget.source.route}${query(params.value)}`, undefined, { priority: 'low' }),
+});
+
+const data = computed(() => answer.data.value);
+const currency = computed(() => currencyOf(props.widget.currency, data.value));
+const text = (value: unknown, format?: WidgetValue['format']) => formatValue(value, format, currency.value, locale);
+
+const kpis = computed(() =>
+	props.widget.renderer === 'kpis'
+		? props.widget.fields.items.map((item) => ({
+				label: item.label,
+				value: text(valueAt(data.value, item.path), item.format),
+				trend: item.trend_path ? Number(valueAt(data.value, item.trend_path)) : null,
+			}))
+		: [],
+);
+
+const facts = computed(() => (props.widget.renderer === 'facts' ? props.widget.fields.items.map((item) => ({ label: item.label, value: text(valueAt(data.value, item.path), item.format) })) : []));
+
+const rows = computed(() => {
+	if (props.widget.renderer !== 'list') {
+		return [];
+	}
+
+	const { items, title, meta, value, value_format, url, limit } = props.widget.fields;
+
+	return listAt(data.value, items)
+		.slice(0, limit ?? 5)
+		.map((entry, index) => ({
+			key: index,
+			title: htmlToText(String(valueAt(entry, title) ?? '')),
+			meta: meta ? String(valueAt(entry, meta) ?? '') : '',
+			value: value ? text(valueAt(entry, value), value_format) : '',
+			url: url ? String(valueAt(entry, url) ?? '') : '',
+		}));
+});
+
+const series = computed(() =>
+	props.widget.renderer === 'series'
+		? {
+				labels: listAt(data.value, props.widget.fields.labels).map(String),
+				series: props.widget.fields.series.map((entry) => ({ name: entry.name, data: listAt(data.value, entry.path).map(Number) })),
+				chart: props.widget.fields.chart ?? 'area',
+				format: props.widget.fields.format,
+			}
+		: null,
+);
+
+const segments = computed(() => {
+	if (props.widget.renderer !== 'donut') {
+		return [];
+	}
+
+	const { items, label, value } = props.widget.fields;
+
+	return listAt(data.value, items).map((entry) => ({ label: String(valueAt(entry, label) ?? ''), value: Number(valueAt(entry, value) ?? 0) }));
+});
+
+const checks = computed(() => {
+	if (props.widget.renderer !== 'checklist') {
+		return [];
+	}
+
+	const { items, label, ok, hint } = props.widget.fields;
+
+	return listAt(data.value, items).map((entry) => ({ label: String(valueAt(entry, label) ?? ''), ok: Boolean(valueAt(entry, ok)), hint: hint ? String(valueAt(entry, hint) ?? '') : '' }));
+});
+
+const empty = computed(() => ['list', 'donut', 'checklist'].includes(props.widget.renderer) && !rows.value.length && !segments.value.length && !checks.value.length);
+</script>
+
+<template>
+	<div data-fd-component="declarative-widget" :data-fd-variant="widget.renderer">
+		<CardState v-if="answer.isLoading.value" state="loading" />
+		<Notice v-else-if="answer.error.value" tone="warning">{{ errorMessage(answer.error.value) }}</Notice>
+		<CardState v-else-if="empty" state="empty" :message="__('Nothing to show yet.')" />
+
+		<StatRow v-else-if="widget.renderer === 'kpis'" :stats="kpis" />
+
+		<dl v-else-if="widget.renderer === 'facts'" class="grid gap-2 text-theme-sm">
+			<div v-for="fact in facts" :key="fact.label" class="flex justify-between gap-4">
+				<dt class="text-gray-500 dark:text-gray-400">{{ fact.label }}</dt>
+				<dd class="font-medium text-gray-800 dark:text-white/90">{{ fact.value }}</dd>
+			</div>
+		</dl>
+
+		<ul v-else-if="widget.renderer === 'list'" class="grid gap-1">
+			<li v-for="row in rows" :key="row.key" class="flex items-center gap-3 rounded-xl p-3 hover:bg-gray-50 dark:hover:bg-white/5">
+				<span class="min-w-0 flex-1">
+					<component :is="row.url ? 'a' : 'span'" :href="row.url || undefined" class="block truncate text-theme-sm font-medium text-gray-800 hover:text-ui-primary dark:text-white/90">{{ row.title }}</component>
+					<span v-if="row.meta" class="block truncate text-theme-xs text-gray-500 dark:text-gray-400">{{ row.meta }}</span>
+				</span>
+				<span v-if="row.value" class="shrink-0 text-theme-sm font-medium text-gray-800 dark:text-white/90">{{ row.value }}</span>
+			</li>
+		</ul>
+
+		<ApexChart
+			v-else-if="series"
+			:type="series.chart"
+			:series="series.series"
+			:categories="series.labels"
+			:format="series.format ? (value: number) => text(value, series!.format) : undefined"
+			:label="widget.title"
+		/>
+
+		<ChartDonut v-else-if="widget.renderer === 'donut'" :segments="segments" :label="widget.title" />
+
+		<ul v-else-if="widget.renderer === 'checklist'" class="grid gap-2">
+			<li v-for="check in checks" :key="check.label" class="flex items-start gap-2 text-theme-sm">
+				<Icon :icon="check.ok ? 'check-circle' : 'alert-triangle'" :size="18" :class="['mt-0.5 shrink-0', check.ok ? 'text-ui-success' : 'text-ui-warning']" />
+				<span class="min-w-0">
+					<span class="text-gray-800 dark:text-white/90">{{ check.label }}</span>
+					<span v-if="check.hint" class="block text-theme-xs text-gray-500 dark:text-gray-400">{{ check.hint }}</span>
+				</span>
+			</li>
+		</ul>
+
+		<a v-if="widget.link && !answer.isLoading.value" :href="widget.link.url" class="mt-4 inline-flex items-center gap-1 text-theme-sm font-medium text-ui-primary hover:underline">
+			{{ widget.link.label }}<Icon icon="chevron-right" :size="16" />
+		</a>
+	</div>
+</template>

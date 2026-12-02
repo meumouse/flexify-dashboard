@@ -112,6 +112,60 @@ function flexify_dashboard_e2e_cookies( int $user_id ): array {
 	);
 }
 
+/**
+ * Install or remove a must-use plugin that registers declarative dashboard widgets, the way a sibling
+ * plugin would: one that reads the plugin's own server-health route, and one tied to a plugin that is
+ * not active, which the registry must leave out.
+ *
+ * @param bool $on Whether the widgets should be registered.
+ * @return bool Whether the must-use plugin is in place afterwards.
+ */
+function flexify_dashboard_e2e_widgets( bool $on ): bool {
+	$file = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-widgets.php';
+
+	if ( ! $on ) {
+		if ( file_exists( $file ) ) {
+			wp_delete_file( $file );
+		}
+
+		return false;
+	}
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+
+	$code = <<<'PHP'
+<?php
+// Written by the Flexify Dashboard end-to-end tests and removed by their teardown.
+add_filter( 'flexify_dashboard/widgets', function ( array $widgets ) {
+	$widgets[] = array(
+		'id'         => 'e2e-server-facts',
+		'title'      => 'E2E server facts',
+		'category'   => 'overview',
+		'width'      => 4,
+		'capability' => 'manage_options',
+		'source'     => array( 'namespace' => 'flexify-dashboard/v1', 'route' => 'server-health' ),
+		'renderer'   => 'facts',
+		'fields'     => array( 'items' => array( array( 'label' => 'PHP version', 'path' => 'php.version' ), array( 'label' => 'Plugin updates', 'path' => 'plugins.updates_available', 'format' => 'number' ) ) ),
+		'link'       => array( 'label' => 'Site Health', 'url' => admin_url( 'site-health.php' ) ),
+	);
+	$widgets[] = array(
+		'id'       => 'e2e-inactive-plugin',
+		'title'    => 'E2E inactive plugin',
+		'plugin'   => 'not-installed/not-installed.php',
+		'source'   => array( 'namespace' => 'wp/v2', 'route' => 'posts' ),
+		'renderer' => 'list',
+		'fields'   => array( 'items' => '', 'title' => 'title.rendered' ),
+	);
+
+	return $widgets;
+} );
+PHP;
+
+	file_put_contents( $file, $code ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
+
+	return file_exists( $file );
+}
+
 $flexify_dashboard_e2e_command = $args[0] ?? '';
 
 switch ( $flexify_dashboard_e2e_command ) {
@@ -163,7 +217,13 @@ switch ( $flexify_dashboard_e2e_command ) {
 		flexify_dashboard_e2e_out( array( 'woo' => flexify_dashboard_e2e_woo( 'on' === ( $args[1] ?? '' ) ) ) );
 		break;
 
+	case 'widgets':
+		flexify_dashboard_e2e_out( array( 'widgets' => flexify_dashboard_e2e_widgets( 'on' === ( $args[1] ?? '' ) ) ) );
+		break;
+
 	case 'teardown':
+		flexify_dashboard_e2e_widgets( false );
+
 		$backup = get_option( FLEXIFY_DASHBOARD_E2E_BACKUP );
 
 		if ( is_array( $backup ) ) {

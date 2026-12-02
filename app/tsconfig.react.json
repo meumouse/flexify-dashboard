@@ -36,6 +36,7 @@
 		"src/react/**/*.ts",
 		"src/react/**/*.tsx",
 		"src/react/**/*.d.ts",
-		"src/env.d.ts"
+		"src/env.d.ts",
+		"src/types/**/*.d.ts"
 	]
 }

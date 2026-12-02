@@ -46,5 +46,16 @@ export const useSessionStore = defineStore('session', () => {
 		return capability === 'manage_options' && data.canManageOptions;
 	}
 
-	return { user, urls, rest, settings: data.settings, can };
+	const activePlugins = new Set((data.activePlugins ?? []).flatMap((plugin) => [plugin.path, plugin.slug]));
+
+	/**
+	 * Whether a plugin is active, by main file (`woocommerce/woocommerce.php`) or folder slug.
+	 *
+	 * @param plugin Main file path or slug.
+	 */
+	function isPluginActive(plugin: string): boolean {
+		return activePlugins.has(plugin);
+	}
+
+	return { user, urls, rest, settings: data.settings, can, isPluginActive };
 });
