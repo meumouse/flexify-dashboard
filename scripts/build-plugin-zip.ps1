@@ -124,7 +124,7 @@ New-Item -ItemType Directory -Path $stagingRoot -Force | Out-Null
 $topLevelFiles = @(
 	'flexify-dashboard.php',
 	'README.md',
-	'licence.md',
+	'LICENSE',
 	'changelog.txt'
 )
 
