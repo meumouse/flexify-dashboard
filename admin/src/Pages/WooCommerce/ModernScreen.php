@@ -22,6 +22,14 @@ defined('ABSPATH') || exit;
 abstract class ModernScreen {
 
 	/**
+	 * Whether a screen of the panel replaced this request's page.
+	 *
+	 * @since 2.1.0
+	 * @var bool
+	 */
+	public static $taken_over = false;
+
+	/**
 	 * Vite entry file relative to app/src (e.g. entries/products.ts).
 	 *
 	 * @since 3.0.0
@@ -65,6 +73,8 @@ abstract class ModernScreen {
 	 * @return void
 	 */
 	protected function take_over( $disable_main_query = true ) {
+		self::$taken_over = true;
+
 		if ( $disable_main_query ) {
 			add_filter( 'pre_get_posts', array( $this, 'modify_main_query' ) );
 		}

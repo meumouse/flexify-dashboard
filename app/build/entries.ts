@@ -31,6 +31,7 @@ export const entries: Record<string, string> = {
 	settings: 'entries/settings.ts',
 	'store-analytics': 'entries/store-analytics.ts',
 	'store-home': 'entries/store-home.ts',
+	'store-nav': 'entries/store-nav.ts',
 	'store-settings': 'entries/store-settings.ts',
 	'store-status': 'entries/store-status.ts',
 	users: 'entries/users.ts',

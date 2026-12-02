@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { __ } from '@/core/i18n';
 import PageShell from '@/shell/PageShell.vue';
+import StoreNav from '../components/StoreNav.vue';
 import Button from '@/ui/Button.vue';
 import NavMenu, { type NavMenuItem } from '@/ui/NavMenu.vue';
 import PageHeader from '@/ui/PageHeader.vue';
@@ -27,6 +28,7 @@ const title = computed(() => items.find((item) => item.id === active.value)?.lab
 <template>
 	<PageShell width="full">
 		<div class="flex flex-col gap-6 @container">
+			<StoreNav />
 			<PageHeader :title="title" :description="__('Status')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="boot.classic_url">{{ __('Classic screen') }}</Button>
