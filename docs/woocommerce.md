@@ -15,6 +15,7 @@ Em **Flexify Dashboard → Configurações → WooCommerce**:
 | `use_modern_store_settings` | ativada | Substitui *WooCommerce → Configurações* (`admin.php?page=wc-settings`). |
 | `use_modern_analytics_page` | ativada | Substitui *Analytics* (`admin.php?page=wc-admin&path=/analytics/…`) e os relatórios legados. |
 | `use_modern_status_page` | ativada | Substitui *WooCommerce → Status* (`admin.php?page=wc-status`). |
+| `use_modern_store_home` | ativada | Substitui o Início (`page=wc-admin`), *Marketing* e *Extensões* (`path=/marketing`, `path=/extensions`, `page=wc-addons`). |
 
 ### Telas que o WooCommerce desenha em React
 
@@ -58,11 +59,11 @@ Sem Analytics, a lista mostra as contas da `wc/v3/customers`, sem pedidos e gast
 
 ### Configurações (`entries/store-settings.ts`, montado em `#fd-store-settings-page`)
 
-Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=…&section=…`). O PHP imprime em `#fd-store-settings-page-data` as abas, as seções da aba e o esquema da seção que o próprio WooCommerce monta (`LegacySettingsPageAdapter`, público desde a 10.9). O formulário desenha cada campo pelo tipo (`modules/woocommerce/settings/fields/registry.ts`) e salva por admin-ajax, pelo mesmo caminho do formulário nativo — as extensões que escutam `woocommerce_update_options_{aba}` continuam ouvindo.
+Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=…&section=…`). O PHP imprime em `#fd-store-settings-page-data` as abas, as seções da aba e o esquema da seção que o próprio WooCommerce monta (`LegacySettingsPageAdapter`, público desde a 10.9). As abas ficam numa linha no topo, cada uma com um ícone (`settingsTabIcon()` em `shared/woo/settings.ts`; abas de extensões recebem um ícone genérico), e rolam para o lado em telas estreitas; as seções da aba ficam logo abaixo. O formulário desenha cada campo pelo tipo (`modules/woocommerce/settings/fields/registry.ts`) e salva por admin-ajax, pelo mesmo caminho do formulário nativo — as extensões que escutam `woocommerce_update_options_{aba}` continuam ouvindo.
 
 - Seção sem nenhum campo que o painel saiba desenhar fica na tela do WooCommerce.
 - Campo de tipo desconhecido aparece com o nome e um link para a tela clássica; para desenhá-lo, a extensão libera o tipo com o filtro `flexify-dashboard/woocommerce/settings-drawn-types` e registra o controle com `registerSettingsControl()`.
-- Telas próprias, além do esquema:
+- Ponto de Venda é desenhado pelo esquema. Telas próprias, além do esquema:
 
 | Aba / seção | Tela | Dados |
 |---|---|---|
@@ -72,6 +73,7 @@ Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=�
 | Pagamentos (`#/`, `#/gateway/:id`) | provedores e métodos offline em ordem, cada gateway com as configurações dele, contas do BACS | `wc-admin/settings/payments/providers*`, `wc/v3/payment_gateways`, `flexify-dashboard/v1/woocommerce/payments/bacs-accounts` |
 | Impostos → Opções | esquema + classes de imposto | `wc/v3/taxes/classes` |
 | Impostos → taxas de uma classe | lista editável, CSV | `wc/v3/taxes`, `taxes/batch` |
+| Entrega → Retirada local | ligar, título, custo, imposto e os locais | `wp/v2/settings` (`pickup_location_settings`, `pickup_locations`) |
 | E-mails (`#/`, `#/email/:id`) | e-mails por destinatário + opções de remetente e modelo; cada e-mail com configurações, pré-visualização e envio de teste | `wc/v3/settings/email_{id}`, `wc-admin-email/settings/email/send-preview` |
 
 Os links nativos que apontam para dentro dessas telas continuam valendo: `tab=shipping&zone_id=3` abre a zona, `tab=checkout&section=bacs` abre o gateway, `tab=email&section=wc_email_new_order` abre o e-mail.
@@ -97,6 +99,18 @@ Período e comparação ficam no endereço (`?period=last_month&compare=previous
 
 Chaves da API REST e webhooks estão em *Configurações → Avançado*.
 
+### Início, Marketing e Extensões (`entries/store-home.ts`, montado em `#fd-store-home-page`)
+
+| Rota | Tela |
+|---|---|
+| `#/` | O que precisa de atenção, números de hoje, caixa de entrada e tarefas de configuração. |
+| `#/marketing` | Canais, campanhas, recomendações e atalho para os cupons. |
+| `#/extensions` | Catálogo do WooCommerce.com (rota `woocommerce/marketplace/*`, com cache de uma hora). |
+
+### Navegação da loja
+
+As telas da loja mostram no topo as páginas do grupo de menu em que estão (as do WooCommerce e as que extensões penduram ali), lidas do menu impresso na página. Páginas de extensões e páginas que continuam clássicas recebem a mesma navegação pela entrada `entries/store-nav.ts`.
+
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 
 ## Dados e endpoints
@@ -115,6 +129,7 @@ As páginas usam a API `wc/v3` para CRUD e endpoints próprios em `flexify-dashb
 | `GET logs`, `GET logs/sources`, `GET`/`DELETE logs/{arquivo}` | Logs em arquivo do WooCommerce. |
 | `GET scheduled-actions`, `GET scheduled-actions/counts`, `POST scheduled-actions/{id}/run\|cancel` | Ações agendadas (Action Scheduler). |
 | `GET`/`POST api-keys`, `PUT`/`DELETE api-keys/{id}` | Chaves da API REST (o segredo só na criação). |
+| `GET marketplace/categories`, `GET marketplace/search` | Catálogo do WooCommerce.com, lido no servidor e guardado por uma hora. |
 | `GET`/`PUT payments/bacs-accounts` | Contas bancárias da transferência bancária (opção `woocommerce_bacs_accounts`, que a `wc/v3` não expõe). |
 
 As configurações da loja (moeda, unidades, status, gateways, métodos de entrega, classes de imposto, permissões, recursos ligados, telas substituídas e URLs) chegam ao Vue pelo atributo `woocommerce-data` do script `#fd-woocommerce-script`. A store `useWooStore()` lê esse dado (`can()` para permissões, `has()` para recursos do WooCommerce como `cost_of_goods_sold` ou `fulfillments`) e `useWooApi()` dá os clientes `wc` (`wc/v3`), `analytics` (`wc-analytics`), `admin` (`wc-admin`) e `fd` (rotas do plugin).

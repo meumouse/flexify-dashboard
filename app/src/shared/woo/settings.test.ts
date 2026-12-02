@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedFields, initialValues, isFieldVisible, relativeDate, valuesToSave, type SettingsField, type SettingsSchema } from './settings';
+import { changedFields, initialValues, isFieldVisible, relativeDate, settingsTabIcon, valuesToSave, type SettingsField, type SettingsSchema } from './settings';
 
 const field = (id: string, patch: Partial<SettingsField> = {}): SettingsField => ({
 	id,
@@ -63,5 +63,13 @@ describe('settings values', () => {
 	it('reads a relative date in any form', () => {
 		expect(relativeDate({ number: 3, unit: 'months' })).toEqual({ number: '3', unit: 'months' });
 		expect(relativeDate('')).toEqual({ number: '', unit: 'days' });
+	});
+});
+
+describe('settings tab icons', () => {
+	it("gives WooCommerce's tabs their own icon and extensions' tabs a common one", () => {
+		expect(settingsTabIcon('shipping')).toBe('truck');
+		expect(settingsTabIcon('checkout')).toBe('credit-card');
+		expect(settingsTabIcon('bling')).toBe('extension');
 	});
 });

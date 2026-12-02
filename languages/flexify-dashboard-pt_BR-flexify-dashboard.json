@@ -10,6 +10,9 @@
       "%1$d of %2$d columns were recognised.": [
         "%1$d de %2$d colunas foram reconhecidas."
       ],
+      "%1$d of %2$d tasks done": [
+        "%1$d de %2$d tarefas concluídas"
+      ],
       "%1$d user(s) have the role %2$s. They keep their account but lose what the role allowed.": [
         "%1$d usuário(s) têm a função %2$s. Eles mantêm a conta, mas perdem o que a função permitia."
       ],
@@ -27,6 +30,9 @@
       ],
       "%1$s rows · %2$s": [
         "%1$s linhas · %2$s"
+      ],
+      "%1$s ★ (%2$d)": [
+        "%1$s ★ (%2$d)"
       ],
       "%d available": [
         "%d disponível(is)"
@@ -99,9 +105,6 @@
       "%d waiting for you": [
         "%d esperando por você"
       ],
-      "%s / page": [
-        "%s / página"
-      ],
       "%s ago": [
         "%s atrás"
       ],
@@ -150,11 +153,20 @@
       "%s notice(s)": [
         "%s aviso(s)"
       ],
+      "%s on WooCommerce.com": [
+        "%s no WooCommerce.com"
+      ],
       "%s orders": [
         "%s pedidos"
       ],
       "%s out of 5": [
         "%s de 5"
+      ],
+      "%s over time": [
+        "%s ao longo do tempo"
+      ],
+      "%s ran": [
+        "%s foi executada"
       ],
       "%s ratings": [
         "%s avaliações"
@@ -180,8 +192,17 @@
       "%s user(s)": [
         "%s usuário(s)"
       ],
+      "%s was canceled": [
+        "%s foi cancelada"
+      ],
       "%s will be moved to the trash.": [
         "%s será movido para a lixeira."
+      ],
+      "%s, high to low": [
+        "%s, do maior para o menor"
+      ],
+      "%s, low to high": [
+        "%s, do menor para o maior"
       ],
       "(No label)": [
         "(Sem rótulo)"
@@ -270,6 +291,9 @@
       "Accent theme colors": [
         "Cores temáticas de destaque"
       ],
+      "Account": [
+        "Conta"
+      ],
       "Account %d": [
         "Conta %d"
       ],
@@ -284,6 +308,12 @@
       ],
       "Action": [
         "Ação"
+      ],
+      "Action Scheduler is not loaded.": [
+        "O Action Scheduler não está carregado."
+      ],
+      "Action status": [
+        "Situação da ação"
       ],
       "Action: %s": [
         "Ação: %s"
@@ -308,6 +338,9 @@
       ],
       "Active installations": [
         "Instalações ativas"
+      ],
+      "Active plugins": [
+        "Plugins ativos"
       ],
       "Active sessions": [
         "Sessões ativas"
@@ -411,6 +444,9 @@
       "Add custom field": [
         "Adicionar campo personalizado"
       ],
+      "Add customer": [
+        "Adicionar cliente"
+      ],
       "Add fee": [
         "Adicionar taxa"
       ],
@@ -419,6 +455,12 @@
       ],
       "Add gallery images": [
         "Adicionar imagens à galeria"
+      ],
+      "Add key": [
+        "Adicionar chave"
+      ],
+      "Add location": [
+        "Adicionar local"
       ],
       "Add manually": [
         "Adicionar manualmente"
@@ -480,6 +522,9 @@
       "Add value": [
         "Adicionar valor"
       ],
+      "Add webhook": [
+        "Adicionar webhook"
+      ],
       "Add zone": [
         "Adicionar zona"
       ],
@@ -494,6 +539,9 @@
       ],
       "Address line 2": [
         "Complemento"
+      ],
+      "Addresses": [
+        "Endereços"
       ],
       "Add…": [
         "Adicionar…"
@@ -570,11 +618,17 @@
       "All e-mails": [
         "Todos os e-mails"
       ],
+      "All orders": [
+        "Todos os pedidos"
+      ],
       "All payment methods": [
         "Todos os métodos de pagamento"
       ],
       "All roles": [
         "Todas as funções"
+      ],
+      "All sources": [
+        "Todas as origens"
       ],
       "All tags": [
         "Todas as tags"
@@ -714,6 +768,9 @@
       "Approved": [
         "Aprovado"
       ],
+      "Apps using this key lose access right away.": [
+        "Os aplicativos que usam esta chave perdem o acesso na hora."
+      ],
       "Archives": [
         "Arquivos"
       ],
@@ -779,6 +836,9 @@
       ],
       "Automatically delete logs older than the retention period. Disable to keep logs indefinitely.": [
         "Exclui automaticamente os registros mais antigos que o período de retenção. Desative para manter os registros indefinidamente."
+      ],
+      "Available at checkout": [
+        "Disponível no checkout"
       ],
       "Available to refund: %s": [
         "Disponível para reembolso: %s"
@@ -855,6 +915,9 @@
       "Block checkout": [
         "Checkout em blocos"
       ],
+      "Block theme": [
+        "Tema de blocos"
+      ],
       "Blog": [
         "Blog"
       ],
@@ -897,9 +960,6 @@
       "Bring one back to see it on the dashboard again.": [
         "Traga um de volta para vê-lo no painel outra vez."
       ],
-      "Browse files": [
-        "Procurar arquivos"
-      ],
       "Browser time in ISO format": [
         "Hora do navegador em formato ISO"
       ],
@@ -938,6 +998,12 @@
       ],
       "Cancel": [
         "Cancelar"
+      ],
+      "Cancel %s": [
+        "Cancelar %s"
+      ],
+      "Canceled": [
+        "Canceladas"
       ],
       "Cancelled": [
         "Cancelado"
@@ -1005,6 +1071,12 @@
       "Channel: %s": [
         "Canal: %s"
       ],
+      "Channels": [
+        "Canais"
+      ],
+      "Channels WooCommerce suggests for the store.": [
+        "Canais que o WooCommerce sugere para a loja."
+      ],
       "Check the stock": [
         "Conferir o estoque"
       ],
@@ -1014,8 +1086,14 @@
       "Check your email to continue the password recovery process.": [
         "Verifique seu e-mail para continuar o processo de recuperação de senha."
       ],
+      "Checkout fields": [
+        "Campos do checkout"
+      ],
       "Checkout offers the methods that are on, in this order.": [
         "O checkout oferece os métodos ligados, nesta ordem."
+      ],
+      "Child theme": [
+        "Tema filho"
       ],
       "Choose": [
         "Escolher"
@@ -1040,6 +1118,9 @@
       ],
       "Choose a user": [
         "Escolha um usuário"
+      ],
+      "Choose an existing user for the key.": [
+        "Escolha um usuário existente para a chave."
       ],
       "Choose an image": [
         "Escolha uma imagem"
@@ -1109,12 +1190,6 @@
       ],
       "Cleaned up %d old log entries.": [
         "Limpeza de %d entradas de log antigas."
-      ],
-      "Clear": [
-        "Claro"
-      ],
-      "Clear all": [
-        "Limpar tudo"
       ],
       "Clear filters": [
         "Limpar filtros"
@@ -1200,6 +1275,15 @@
       "Compare": [
         "Comparar"
       ],
+      "Compare with": [
+        "Comparar com"
+      ],
+      "Compared period": [
+        "Período comparado"
+      ],
+      "Complete": [
+        "Concluídas"
+      ],
       "Compound": [
         "Composto"
       ],
@@ -1230,6 +1314,15 @@
       "Connected to Google Analytics": [
         "Conectado ao Google Analytics"
       ],
+      "Consumer key": [
+        "Chave do consumidor"
+      ],
+      "Consumer key ending in": [
+        "Chave do consumidor terminada em"
+      ],
+      "Consumer secret": [
+        "Segredo do consumidor"
+      ],
       "Content": [
         "Conteúdo"
       ],
@@ -1251,8 +1344,14 @@
       "Copy code": [
         "Copiar código"
       ],
+      "Copy for support": [
+        "Copiar para o suporte"
+      ],
       "Copy it now: it is not shown again after saving.": [
         "Copie agora: ela não aparece de novo depois de salvar."
+      ],
+      "Copy the secret now: it is not shown again.": [
+        "Copie o segredo agora: ele não é mostrado de novo."
       ],
       "Core plugin settings and the licence": [
         "Configurações principais do plugin e a licença"
@@ -1266,11 +1365,11 @@
       "Could not copy the code": [
         "Não foi possível copiar o código"
       ],
+      "Could not copy. Your browser did not allow it.": [
+        "Não foi possível copiar. O navegador não permitiu."
+      ],
       "Could not delete the product.": [
         "Não foi possível excluir o produto."
-      ],
-      "Could not load the data": [
-        "Não foi possível carregar os dados"
       ],
       "Could not load this card.": [
         "Não foi possível carregar este cartão."
@@ -1278,17 +1377,11 @@
       "Could not move the product to the trash.": [
         "Não foi possível mover o produto para a lixeira."
       ],
-      "Could not reach the site. Check your connection and try again.": [
-        "Não foi possível acessar o site. Verifique sua conexão e tente novamente."
-      ],
       "Could not restore the order.": [
         "Não foi possível restaurar o pedido."
       ],
       "Could not restore the product.": [
         "Não foi possível restaurar o produto."
-      ],
-      "Could not save the changes": [
-        "Não foi possível salvar as alterações"
       ],
       "Countries, states or continents. An address in any of them falls in this zone.": [
         "Países, estados ou continentes. Um endereço em qualquer um deles cai nesta zona."
@@ -1308,8 +1401,14 @@
       "Coupon created": [
         "Cupom criado"
       ],
+      "Coupon deleted": [
+        "Cupom excluído"
+      ],
       "Coupon moved to the trash": [
         "Cupom movido para a lixeira"
+      ],
+      "Coupon restored": [
+        "Cupom restaurado"
       ],
       "Coupon updated": [
         "Cupom atualizado"
@@ -1338,6 +1437,9 @@
       "Create attributes to describe and vary your products.": [
         "Crie atributos para descrever e variar seus produtos."
       ],
+      "Create customer": [
+        "Criar cliente"
+      ],
       "Create discount codes for your customers.": [
         "Crie códigos de desconto para seus clientes."
       ],
@@ -1364,6 +1466,9 @@
       ],
       "Credentials are valid": [
         "As credenciais são válidas."
+      ],
+      "Cron": [
+        "Cron"
       ],
       "Crop": [
         "Cortar"
@@ -1401,11 +1506,23 @@
       "Customer": [
         "Cliente"
       ],
+      "Customer created": [
+        "Cliente criado"
+      ],
+      "Customer deleted": [
+        "Cliente excluído"
+      ],
       "Customer note": [
         "Nota do cliente"
       ],
+      "Customer saved": [
+        "Cliente salvo"
+      ],
       "Customer type": [
         "Tipo de cliente"
+      ],
+      "Customer updated": [
+        "Cliente atualizado"
       ],
       "Customer: %s": [
         "Cliente: %s"
@@ -1418,6 +1535,9 @@
       ],
       "Customers in this zone stop seeing this shipping option.": [
         "Os clientes desta zona deixam de ver esta opção de entrega."
+      ],
+      "Customers of the block checkout choose a place to pick the order up.": [
+        "Os clientes do checkout em blocos escolhem um local para retirar o pedido."
       ],
       "Customers show up here after their first order.": [
         "Os clientes aparecem aqui depois do primeiro pedido."
@@ -1464,6 +1584,9 @@
       "Database Explorer": [
         "Explorador de banco de dados"
       ],
+      "Database prefix": [
+        "Prefixo do banco de dados"
+      ],
       "Date": [
         "Data"
       ],
@@ -1473,6 +1596,9 @@
       "Deactivate": [
         "Desativar"
       ],
+      "Debug mode": [
+        "Modo de depuração"
+      ],
       "Decrease": [
         "Diminuir"
       ],
@@ -1481,6 +1607,9 @@
       ],
       "Default sort order": [
         "Ordenação padrão"
+      ],
+      "Default timezone": [
+        "Fuso horário padrão"
       ],
       "Delete": [
         "Excluir"
@@ -1511,6 +1640,9 @@
       ],
       "Delete tags?": [
         "Excluir tags?"
+      ],
+      "Delete the log %s?": [
+        "Excluir o log %s?"
       ],
       "Delete the table": [
         "Excluir a tabela"
@@ -1566,11 +1698,17 @@
       "Delete “%s”?": [
         "Excluir “%s”?"
       ],
+      "Delivery URL": [
+        "URL de entrega"
+      ],
       "Descending": [
         "Descendente"
       ],
       "Describe the product in detail…": [
         "Descreva o produto em detalhes…"
+      ],
+      "Describe what the key is for.": [
+        "Descreva para que serve a chave."
       ],
       "Description": [
         "Descrição"
@@ -1644,6 +1782,9 @@
       "Dismiss": [
         "Dispensar"
       ],
+      "Dismiss %s": [
+        "Dispensar %s"
+      ],
       "Display name": [
         "Nome de exibição"
       ],
@@ -1653,8 +1794,14 @@
       "Documents": [
         "Documentos"
       ],
+      "Done": [
+        "Concluído"
+      ],
       "Download": [
         "Download"
+      ],
+      "Download CSV": [
+        "Baixar CSV"
       ],
       "Download expiry (days)": [
         "Expiração do download (dias)"
@@ -1680,6 +1827,12 @@
       "Downloadable files of variable products are managed in the classic editor.": [
         "Os arquivos para download de produtos variáveis são gerenciados no editor clássico."
       ],
+      "Downloads": [
+        "Downloads"
+      ],
+      "Downloads left: %s": [
+        "Downloads restantes: %s"
+      ],
       "Draft": [
         "Rascunho"
       ],
@@ -1688,9 +1841,6 @@
       ],
       "Drop the files to upload them": [
         "Solte os arquivos para enviá-los"
-      ],
-      "Drop to add": [
-        "Solte para adicionar"
       ],
       "Dummy analytics data generated successfully for %d month(s).": [
         "Dados analíticos fictícios gerados com sucesso para %d mês(es)."
@@ -1706,6 +1856,9 @@
       ],
       "E-mail saved": [
         "E-mail salvo"
+      ],
+      "Earlier lines": [
+        "Linhas anteriores"
       ],
       "Edit": [
         "Editar"
@@ -1749,6 +1902,9 @@
       "Edit items of %s": [
         "Editar itens do %s"
       ],
+      "Edit key": [
+        "Editar chave"
+      ],
       "Edit my profile": [
         "Editar meu perfil"
       ],
@@ -1766,6 +1922,9 @@
       ],
       "Edit users": [
         "Editar usuários"
+      ],
+      "Edit webhook": [
+        "Editar webhook"
       ],
       "Email": [
         "E-mail"
@@ -1851,11 +2010,17 @@
       "Engagement": [
         "Noivado"
       ],
+      "Enter a URL starting with http:// or https://.": [
+        "Informe uma URL começando com http:// ou https://."
+      ],
       "Enter a refund amount greater than zero.": [
         "Informe um valor de reembolso maior que zero."
       ],
       "Enter a valid URL starting with http:// or https://.": [
         "Informe uma URL válida começando com http:// ou https://."
+      ],
+      "Enter a valid e-mail address.": [
+        "Informe um e-mail válido."
       ],
       "Enter a valid quantity.": [
         "Informe uma quantidade válida."
@@ -1935,9 +2100,6 @@
       "Exclude sale items": [
         "Excluir itens em promoção"
       ],
-      "Expand": [
-        "Expandir"
-      ],
       "Expand sidebar": [
         "Expandir barra lateral"
       ],
@@ -1970,6 +2132,9 @@
       ],
       "Exposure": [
         "Exposição"
+      ],
+      "Extensions": [
+        "Extensões"
       ],
       "External stylesheets": [
         "Folhas de estilo externas"
@@ -2169,6 +2334,12 @@
       "From WordPress": [
         "Do WordPress"
       ],
+      "Fulfilled": [
+        "Enviado"
+      ],
+      "Fulfillments": [
+        "Envios"
+      ],
       "Full (%1$s × %2$s)": [
         "Completo (%1$s × %2$s)"
       ],
@@ -2202,6 +2373,9 @@
       "Generate code": [
         "Gerar código"
       ],
+      "Generate key": [
+        "Gerar chave"
+      ],
       "Generate variations": [
         "Gerar variações"
       ],
@@ -2216,6 +2390,9 @@
       ],
       "Give every fee a name.": [
         "Dê um nome a cada taxa."
+      ],
+      "Give the webhook a name.": [
+        "Dê um nome ao webhook."
       ],
       "Give their content to someone else": [
         "Transferir o conteúdo para outra pessoa"
@@ -2331,11 +2508,14 @@
       "Highest spend": [
         "Maior gasto"
       ],
-      "Highlight color": [
-        "Cor de destaque"
-      ],
       "Highlights": [
         "Destaques"
+      ],
+      "Historical data": [
+        "Dados históricos"
+      ],
+      "Hook": [
+        "Hook"
       ],
       "Hover": [
         "Passar o cursor"
@@ -2400,6 +2580,9 @@
       "Import finished": [
         "Importação concluída"
       ],
+      "Import historical data": [
+        "Importar dados históricos"
+      ],
       "Import products": [
         "Importar produtos"
       ],
@@ -2417,6 +2600,9 @@
       ],
       "In period": [
         "No período"
+      ],
+      "In progress": [
+        "Em andamento"
       ],
       "In reply to": [
         "Em resposta a"
@@ -2634,8 +2820,20 @@
       "Key": [
         "Chave"
       ],
+      "Key created": [
+        "Chave criada"
+      ],
+      "Key revoked": [
+        "Chave revogada"
+      ],
+      "Key saved": [
+        "Chave salva"
+      ],
       "Keys are set": [
         "Chaves configuradas"
+      ],
+      "Keys let other apps use the store through the WooCommerce REST API.": [
+        "As chaves permitem que outros aplicativos usem a loja pela API REST do WooCommerce."
       ],
       "Kind": [
         "Tipo"
@@ -2645,6 +2843,9 @@
       ],
       "Label": [
         "Rótulo"
+      ],
+      "Language": [
+        "Idioma"
       ],
       "Large files": [
         "Arquivos grandes"
@@ -2664,6 +2865,9 @@
       "Last 90 days": [
         "Últimos 90 dias"
       ],
+      "Last access": [
+        "Último acesso"
+      ],
       "Last active": [
         "Última atividade"
       ],
@@ -2673,20 +2877,41 @@
       "Last name": [
         "Sobrenome"
       ],
+      "Last order": [
+        "Último pedido"
+      ],
+      "Last quarter": [
+        "Trimestre passado"
+      ],
       "Last updated": [
         "Última atualização"
+      ],
+      "Last week": [
+        "Semana passada"
+      ],
+      "Last written": [
+        "Última gravação"
       ],
       "Last year": [
         "Último ano"
       ],
+      "Later lines": [
+        "Linhas seguintes"
+      ],
       "Latest Blog Posts from Rank Math": [
         "Últimas postagens do blog Rank Math"
+      ],
+      "Learn more": [
+        "Saiba mais"
       ],
       "Leave a field empty to match any value. Separate several postcodes or cities with a semicolon.": [
         "Deixe um campo vazio para valer qualquer valor. Separe vários CEPs ou cidades com ponto e vírgula."
       ],
       "Leave empty for \"We will be back soon\".": [
         "Deixe vazio para \"Voltamos em breve\"."
+      ],
+      "Leave empty for free pickup.": [
+        "Deixe vazio para retirada grátis."
       ],
       "Leave empty to create a guest order.": [
         "Deixe em branco para criar um pedido de visitante."
@@ -2703,8 +2928,8 @@
       "Leave empty to keep the one already stored.": [
         "Deixe em branco para manter a que já está guardada."
       ],
-      "Leave empty to remove the link.": [
-        "Deixe em branco para remover o link."
+      "Leave empty to make one from the e-mail.": [
+        "Deixe vazio para criar um a partir do e-mail."
       ],
       "Leave unchanged": [
         "Manter como está"
@@ -2757,8 +2982,20 @@
       "Loading…": [
         "Carregando…"
       ],
+      "Local pickup": [
+        "Retirada local"
+      ],
+      "Local pickup saved": [
+        "Retirada local salva"
+      ],
       "Location": [
         "Localização"
+      ],
+      "Location %d": [
+        "Local %d"
+      ],
+      "Location name": [
+        "Nome do local"
       ],
       "Lock aspect ratio": [
         "Proporção de aspecto de bloqueio"
@@ -2768,6 +3005,9 @@
       ],
       "Log Level": [
         "Nível de registro"
+      ],
+      "Log deleted": [
+        "Log excluído"
       ],
       "Log entry not found.": [
         "Registro de log não encontrado."
@@ -2796,6 +3036,9 @@
       "Logo url": [
         "URL do logotipo"
       ],
+      "Logs": [
+        "Logs"
+      ],
       "Low stock": [
         "Estoque baixo"
       ],
@@ -2813,6 +3056,9 @@
       ],
       "Maintenance mode is on": [
         "Modo manutenção ativo"
+      ],
+      "Manage shipments on the classic screen": [
+        "Gerenciar envios na tela clássica"
       ],
       "Manage values": [
         "Gerenciar valores"
@@ -2838,6 +3084,9 @@
       "Mapbox API key": [
         "Chave da API do Mapbox"
       ],
+      "Margin": [
+        "Margem"
+      ],
       "Mark as featured": [
         "Marcar como destaque"
       ],
@@ -2846,6 +3095,15 @@
       ],
       "Marked as featured": [
         "Marcado como destaque"
+      ],
+      "Marketing": [
+        "Marketing"
+      ],
+      "Marketing extensions you install show up here.": [
+        "As extensões de marketing que você instalar aparecem aqui."
+      ],
+      "Max upload size": [
+        "Tamanho máximo de upload"
       ],
       "Maximum 100 items can be downloaded at once.": [
         "É possível baixar no máximo 100 itens por vez."
@@ -2870,6 +3128,9 @@
       ],
       "Member since %s": [
         "Membro desde %s"
+      ],
+      "Memory limit": [
+        "Limite de memória"
       ],
       "Memory: %sMB of %sMB": [
         "Memória: %sMB de %sMB"
@@ -2952,6 +3213,9 @@
       "Modern Status Page": [
         "Página moderna de status"
       ],
+      "Modern Store Home": [
+        "Início moderno da loja"
+      ],
       "Modern Store Settings": [
         "Configurações modernas da loja"
       ],
@@ -2963,6 +3227,9 @@
       ],
       "Modernise login page": [
         "Modernizar a página de login"
+      ],
+      "Month to date": [
+        "Mês até hoje"
       ],
       "Monthly revenue target": [
         "Meta de receita mensal"
@@ -3015,6 +3282,12 @@
       "Multiple statements are not allowed.": [
         "Não são permitidas múltiplas declarações."
       ],
+      "Multisite": [
+        "Multisite"
+      ],
+      "MySQL version": [
+        "Versão do MySQL"
+      ],
       "N/A": [
         "N/D"
       ],
@@ -3044,6 +3317,9 @@
       ],
       "Needs a licence": [
         "Precisa de licença"
+      ],
+      "Needs attention": [
+        "Precisa de atenção"
       ],
       "Needs setup": [
         "Precisa de configuração"
@@ -3080,6 +3356,9 @@
       ],
       "New category": [
         "Nova categoria"
+      ],
+      "New customer": [
+        "Novo cliente"
       ],
       "New menu": [
         "Novo menu"
@@ -3135,6 +3414,9 @@
       "No Rank Math sections are enabled.": [
         "Nenhuma seção do Rank Math está ativada."
       ],
+      "No actions here": [
+        "Nenhuma ação aqui"
+      ],
       "No attributes used for variations": [
         "Nenhum atributo usado para variações"
       ],
@@ -3153,6 +3435,9 @@
       "No brands found": [
         "Nenhuma marca encontrada"
       ],
+      "No campaigns running.": [
+        "Nenhuma campanha em andamento."
+      ],
       "No capability matches that.": [
         "Nenhuma permissão corresponde a isso."
       ],
@@ -3167,6 +3452,9 @@
       ],
       "No categories found.": [
         "Nenhuma categoria encontrada."
+      ],
+      "No channels yet": [
+        "Nenhum canal ainda"
       ],
       "No columns": [
         "Nenhuma coluna"
@@ -3192,14 +3480,23 @@
       "No customers yet": [
         "Nenhum cliente ainda"
       ],
+      "No downloads.": [
+        "Nenhum download."
+      ],
+      "No extensions found": [
+        "Nenhuma extensão encontrada"
+      ],
       "No file was uploaded.": [
         "Nenhum arquivo foi carregado."
       ],
-      "No items found": [
-        "Nenhum item encontrado"
-      ],
       "No items yet": [
         "Nenhum item ainda"
+      ],
+      "No keys yet": [
+        "Nenhuma chave ainda"
+      ],
+      "No logs": [
+        "Nenhum log"
       ],
       "No menus yet": [
         "Ainda não há menus."
@@ -3257,6 +3554,9 @@
       ],
       "No payment methods": [
         "Nenhum método de pagamento"
+      ],
+      "No pickup location yet.": [
+        "Nenhum local de retirada ainda."
       ],
       "No plugin file uploaded": [
         "Nenhum arquivo de plugin foi carregado."
@@ -3360,6 +3660,9 @@
       "No visits in this period.": [
         "Nenhuma visita neste período."
       ],
+      "No webhooks yet": [
+        "Nenhum webhook ainda"
+      ],
       "Nobody excluded": [
         "Ninguém excluído"
       ],
@@ -3414,6 +3717,9 @@
       "Nothing here": [
         "Nada por aqui"
       ],
+      "Nothing here.": [
+        "Nada aqui."
+      ],
       "Nothing in the directory matches that.": [
         "Nada no diretório corresponde a isso."
       ],
@@ -3423,8 +3729,14 @@
       "Nothing in the menu matches that.": [
         "Nada no menu corresponde a isso."
       ],
+      "Nothing in this period": [
+        "Nada neste período"
+      ],
       "Nothing logged yet": [
         "Nada registrado ainda"
+      ],
+      "Nothing new from WooCommerce.": [
+        "Nada novo do WooCommerce."
       ],
       "Nothing on the site uses this file.": [
         "Nada no site usa este arquivo."
@@ -3434,6 +3746,9 @@
       ],
       "Nothing scheduled for this period.": [
         "Nada agendado para este período."
+      ],
+      "Nothing shipped yet.": [
+        "Nada enviado ainda."
       ],
       "Nothing sold in this period.": [
         "Nada vendido neste período."
@@ -3462,9 +3777,6 @@
       "Notifications (%d)": [
         "Notificações (%d)"
       ],
-      "Now pick the last day": [
-        "Agora escolha o último dia"
-      ],
       "Number of Months": [
         "Número de meses"
       ],
@@ -3476,6 +3788,9 @@
       ],
       "Off": [
         "Desligado"
+      ],
+      "Offer local pickup at checkout": [
+        "Oferecer retirada local no checkout"
       ],
       "Offer this payment method at checkout": [
         "Oferecer este método de pagamento no checkout"
@@ -3546,6 +3861,9 @@
       "Open the classic screen": [
         "Abrir a tela clássica"
       ],
+      "Opening hours, where to go, what to bring.": [
+        "Horário de funcionamento, onde ir, o que levar."
+      ],
       "Operation": [
         "Operação"
       ],
@@ -3585,6 +3903,12 @@
       "Order by": [
         "Ordenar por"
       ],
+      "Order created": [
+        "Pedido criado"
+      ],
+      "Order deleted": [
+        "Pedido excluído"
+      ],
       "Order items updated": [
         "Itens do pedido atualizados"
       ],
@@ -3600,6 +3924,9 @@
       "Order notes": [
         "Notas do pedido"
       ],
+      "Order restored": [
+        "Pedido restaurado"
+      ],
       "Order status": [
         "Status do pedido"
       ],
@@ -3609,6 +3936,9 @@
       "Order total": [
         "Total do pedido"
       ],
+      "Order updated": [
+        "Pedido atualizado"
+      ],
       "Order without items": [
         "Pedido sem itens"
       ],
@@ -3617,6 +3947,12 @@
       ],
       "Orders from this customer": [
         "Pedidos deste cliente"
+      ],
+      "Orders placed before Analytics was on are not in the reports until they are imported.": [
+        "Pedidos feitos antes de o Analytics ser ligado só entram nos relatórios depois de importados."
+      ],
+      "Orders to fulfil": [
+        "Pedidos a atender"
       ],
       "Organic": [
         "Orgânico"
@@ -3650,6 +3986,15 @@
       ],
       "Overlays": [
         "Sobreposições"
+      ],
+      "PHP post max size": [
+        "Tamanho máximo de POST do PHP"
+      ],
+      "PHP time limit": [
+        "Limite de tempo do PHP"
+      ],
+      "PHP version": [
+        "Versão do PHP"
       ],
       "Page %1$s of %2$s": [
         "Página %1$s de %2$s"
@@ -3708,6 +4053,12 @@
       "Password is required.": [
         "É necessário usar uma senha."
       ],
+      "Past due": [
+        "Atrasadas"
+      ],
+      "Paste this report when you ask for support: it says where and how the store runs.": [
+        "Cole este relatório ao pedir suporte: ele diz onde e como a loja roda."
+      ],
       "Paused": [
         "Pausado"
       ],
@@ -3759,11 +4110,17 @@
       "Percentage discount": [
         "Desconto percentual"
       ],
+      "Performance": [
+        "Desempenho"
+      ],
       "Period": [
         "Período"
       ],
       "Permission denied: The service account does not have access to this Google Analytics property. Please add the service account email to your GA4 property with Viewer access. Go to Google Analytics → Admin → Property Access Management and add the service account email.": [
         "Permissão negada: a conta de serviço não tem acesso a esta propriedade do Google Analytics. Adicione o e-mail da conta de serviço à sua propriedade do GA4 com acesso de visualizador. Acesse Google Analytics → Administrador → Gerenciamento de acesso à propriedade e adicione o e-mail da conta de serviço."
+      ],
+      "Permissions": [
+        "Permissões"
       ],
       "Persistent admin notices for Flexify Dashboard.": [
         "Avisos administrativos persistentes para o painel Flexify."
@@ -3777,14 +4134,17 @@
       "Phone": [
         "Telefone"
       ],
-      "Pick a date": [
-        "Escolha uma data"
-      ],
-      "Pick the first day": [
-        "Escolha o primeiro dia"
-      ],
       "Pick what this section shows.": [
         "Escolha o que esta seção mostra."
+      ],
+      "Pickup": [
+        "Retirada"
+      ],
+      "Pickup details": [
+        "Detalhes da retirada"
+      ],
+      "Pickup locations": [
+        "Locais de retirada"
       ],
       "Please complete the Turnstile challenge.": [
         "Por favor, complete o desafio da catraca."
@@ -3900,6 +4260,12 @@
       "Previous page": [
         "Página anterior"
       ],
+      "Previous period": [
+        "Período anterior"
+      ],
+      "Previous year": [
+        "Ano anterior"
+      ],
       "Price": [
         "Preço"
       ],
@@ -3939,6 +4305,12 @@
       "Product categories": [
         "Categorias de produtos"
       ],
+      "Product created": [
+        "Produto criado"
+      ],
+      "Product deleted": [
+        "Produto excluído"
+      ],
       "Product duplicated": [
         "Produto duplicado"
       ],
@@ -3959,6 +4331,9 @@
       ],
       "Product not found": [
         "Produto não encontrado"
+      ],
+      "Product restored": [
+        "Produto restaurado"
       ],
       "Product saved": [
         "Produto salvo"
@@ -3995,6 +4370,9 @@
       ],
       "Products in this class go back to no class. Flat rate costs set for it are lost.": [
         "Os produtos desta classe ficam sem classe. Os custos de taxa fixa definidos para ela são perdidos."
+      ],
+      "Products low in stock": [
+        "Produtos com estoque baixo"
       ],
       "Products of this brand will not be deleted.": [
         "Os produtos desta marca não serão excluídos."
@@ -4041,6 +4419,9 @@
       "Quantity of %s": [
         "Quantidade de %s"
       ],
+      "Quarter to date": [
+        "Trimestre até hoje"
+      ],
       "Query": [
         "Consulta"
       ],
@@ -4068,6 +4449,9 @@
       "REST API": [
         "API REST"
       ],
+      "REST API keys": [
+        "Chaves da API REST"
+      ],
       "Rank Math": [
         "Rank Math"
       ],
@@ -4091,6 +4475,9 @@
       ],
       "Read more": [
         "Ler mais"
+      ],
+      "Read/Write": [
+        "Leitura/escrita"
       ],
       "Real-time Collaboration": [
         "Colaboração em tempo real"
@@ -4124,6 +4511,9 @@
       ],
       "Recent orders": [
         "Pedidos recentes"
+      ],
+      "Recommended": [
+        "Recomendados"
       ],
       "Record the refund without sending it to the payment gateway.": [
         "Registra o reembolso sem enviá-lo ao gateway de pagamento."
@@ -4197,12 +4587,6 @@
       "Reload": [
         "Recarregar"
       ],
-      "Reload page": [
-        "Recarregar página"
-      ],
-      "Reload the page to try again. If it keeps happening, share the details below with support.": [
-        "Recarregue a página para tentar de novo. Se continuar acontecendo, envie os detalhes abaixo para o suporte."
-      ],
       "Remote Site Switcher Capability": [
         "Capacidade de troca remota de sites"
       ],
@@ -4229,9 +4613,6 @@
       ],
       "Remove file": [
         "Remover arquivo"
-      ],
-      "Remove filter": [
-        "Remover filtro"
       ],
       "Remove from favourites": [
         "Remover dos favoritos"
@@ -4287,6 +4668,9 @@
       "Replace file": [
         "Substituir arquivo"
       ],
+      "Replace the WooCommerce home, Marketing and Extensions screens with the panel: setup tasks, what needs attention, marketing channels and campaigns, and the WooCommerce.com catalog.": [
+        "Substitui as telas de Início, Marketing e Extensões do WooCommerce pelo painel: tarefas de configuração, o que precisa de atenção, canais e campanhas de marketing e o catálogo do WooCommerce.com."
+      ],
       "Replace the WooCommerce orders list and order details with a modern page featuring filters, previews, status changes, notes and refunds. Works with HPOS and legacy order storage.": [
         "Substitui a lista e os detalhes de pedidos do WooCommerce por uma página moderna com filtros, pré-visualizações, alteração de status, notas e reembolsos. Funciona com HPOS e com o armazenamento legado de pedidos."
       ],
@@ -4319,6 +4703,9 @@
       ],
       "Reply to %s": [
         "Responder a %s"
+      ],
+      "Reports": [
+        "Relatórios"
       ],
       "Requires PHP": [
         "Requer PHP"
@@ -4413,6 +4800,18 @@
       "Reviews": [
         "Avaliações"
       ],
+      "Reviews to moderate": [
+        "Avaliações a moderar"
+      ],
+      "Revoke": [
+        "Revogar"
+      ],
+      "Revoke %s": [
+        "Revogar %s"
+      ],
+      "Revoke “%s”?": [
+        "Revogar “%s”?"
+      ],
       "Role": [
         "Função"
       ],
@@ -4475,6 +4874,9 @@
       ],
       "Run": [
         "Executar"
+      ],
+      "Run %s now": [
+        "Executar %s agora"
       ],
       "Run the import": [
         "Importar"
@@ -4566,6 +4968,12 @@
       "Scheduled Posts": [
         "Postagens agendadas"
       ],
+      "Scheduled actions": [
+        "Ações agendadas"
+      ],
+      "Scheduled for": [
+        "Agendada para"
+      ],
       "Scheduled for %s from now": [
         "Agendado para daqui a %s"
       ],
@@ -4586,6 +4994,9 @@
       ],
       "Search Traffic": [
         "Tráfego de pesquisa"
+      ],
+      "Search actions": [
+        "Buscar ações"
       ],
       "Search brands": [
         "Buscar marcas"
@@ -4613,6 +5024,9 @@
       ],
       "Search customers by name or email": [
         "Buscar clientes por nome ou e-mail"
+      ],
+      "Search extensions": [
+        "Buscar extensões"
       ],
       "Search for products above to add them to the order.": [
         "Busque produtos acima para adicioná-los ao pedido."
@@ -4668,20 +5082,26 @@
       "Search the plugin directory": [
         "Pesquisar no diretório de plugins"
       ],
+      "Search this log": [
+        "Buscar neste log"
+      ],
       "Search users": [
         "Pesquisar usuários"
       ],
-      "Search...": [
-        "Buscar..."
-      ],
       "Search…": [
         "Buscar…"
+      ],
+      "Secret": [
+        "Segredo"
       ],
       "Secret key": [
         "Chave secreta"
       ],
       "Sections": [
         "Seções"
+      ],
+      "Secure connection (HTTPS)": [
+        "Conexão segura (HTTPS)"
       ],
       "Security": [
         "Segurança"
@@ -4719,11 +5139,11 @@
       "Select image": [
         "Selecionar imagem"
       ],
-      "Select row": [
-        "Selecionar linha"
-      ],
       "Select the plugins that should not display available update notices in the Plugins table.": [
         "Selecione os plugins que não devem exibir avisos de atualização disponíveis na tabela Plugins."
+      ],
+      "Selected period": [
+        "Período selecionado"
       ],
       "Send a test to": [
         "Enviar um teste para"
@@ -4764,8 +5184,14 @@
       "Separator": [
         "Separador"
       ],
+      "Server environment": [
+        "Ambiente do servidor"
+      ],
       "Server health": [
         "Saúde do servidor"
+      ],
+      "Server info": [
+        "Servidor"
       ],
       "Service account credentials saved successfully": [
         "As credenciais da conta de serviço foram salvas com sucesso."
@@ -4802,6 +5228,9 @@
       ],
       "Set to": [
         "Definir como"
+      ],
+      "Set up": [
+        "Configurado"
       ],
       "Set what the store aims to earn each month and this card measures the month against it.": [
         "Defina quanto a loja pretende faturar por mês e este cartão compara o mês com a meta."
@@ -4844,6 +5273,9 @@
       ],
       "Sharpness": [
         "Nitidez"
+      ],
+      "Shipment #%d": [
+        "Envio nº %d"
       ],
       "Shipping": [
         "Entrega"
@@ -4929,9 +5361,6 @@
       "Show this notice": [
         "Mostrar este aviso"
       ],
-      "Showing %1$s to %2$s of %3$s": [
-        "Mostrando %1$s a %2$s de %3$s"
-      ],
       "Showing the newest %d": [
         "Mostrando os %d mais recentes"
       ],
@@ -4962,6 +5391,9 @@
       "Signed out of every device": [
         "Sessões encerradas em todos os dispositivos"
       ],
+      "Signs each call so the receiver can trust it. Leave empty to keep the current one.": [
+        "Assina cada chamada para quem recebe poder confiar nela. Deixe vazio para manter o atual."
+      ],
       "Simple product": [
         "Produto simples"
       ],
@@ -4982,6 +5414,9 @@
       ],
       "Skeletons": [
         "Esqueletos"
+      ],
+      "Skip orders already imported": [
+        "Pular pedidos já importados"
       ],
       "Skipped": [
         "Ignorados"
@@ -5010,9 +5445,6 @@
       "Some variations could not be saved": [
         "Algumas variações não puderam ser salvas"
       ],
-      "Something went wrong on this screen": [
-        "Algo deu errado nesta tela"
-      ],
       "Sorry, you are not allowed to manage this user.": [
         "Você não tem permissão para gerenciar este usuário."
       ],
@@ -5024,6 +5456,9 @@
       ],
       "Sort customers": [
         "Ordenar clientes"
+      ],
+      "Source": [
+        "Origem"
       ],
       "Spam": [
         "Spam"
@@ -5058,6 +5493,9 @@
       "Status and feedback": [
         "Status e retorno"
       ],
+      "Status sections": [
+        "Seções de status"
+      ],
       "Status: %s": [
         "Status: %s"
       ],
@@ -5085,11 +5523,23 @@
       "Store": [
         "Loja"
       ],
+      "Store home": [
+        "Início da loja"
+      ],
+      "Store inbox": [
+        "Caixa de entrada da loja"
+      ],
       "Store overview": [
         "Visão geral da loja"
       ],
+      "Store pages": [
+        "Páginas da loja"
+      ],
       "Store settings, saved by WooCommerce itself.": [
         "Configurações da loja, salvas pelo próprio WooCommerce."
+      ],
+      "Store setup": [
+        "Configuração da loja"
       ],
       "Strikethrough": [
         "Tachado"
@@ -5114,6 +5564,9 @@
       ],
       "System": [
         "Sistema"
+      ],
+      "System status": [
+        "Status do sistema"
       ],
       "System tables cannot be deleted.": [
         "As tabelas do sistema não podem ser excluídas."
@@ -5169,6 +5622,9 @@
       "Target": [
         "Meta"
       ],
+      "Tasks left": [
+        "Tarefas restantes"
+      ],
       "Tax class": [
         "Classe de imposto"
       ],
@@ -5220,9 +5676,6 @@
       "Text Replacement": [
         "Substituição de texto"
       ],
-      "Text color": [
-        "Cor do texto"
-      ],
       "That does not look like a site address.": [
         "Isso não parece um endereço de site."
       ],
@@ -5232,17 +5685,20 @@
       "That site is already on the list.": [
         "Esse site já está na lista."
       ],
-      "That type of file is not accepted here.": [
-        "Esse tipo de arquivo não é aceito aqui."
-      ],
       "The SVG file could not be read for sanitization.": [
         "O arquivo SVG não pôde ser lido para sanitização."
       ],
       "The SVG file could not be sanitized. The file may be corrupted or contain invalid content.": [
         "O arquivo SVG não pôde ser higienizado. O arquivo pode estar corrompido ou conter conteúdo inválido."
       ],
+      "The WooCommerce.com catalog could not be reached. Try again in a moment.": [
+        "Não foi possível acessar o catálogo do WooCommerce.com. Tente de novo em instantes."
+      ],
       "The activity log is turned off, so there is nothing to show here.": [
         "O registro de atividades está desativado, então não há nada para mostrar aqui."
+      ],
+      "The address stops being called.": [
+        "O endereço deixa de ser chamado."
       ],
       "The attribute name is required.": [
         "O nome do atributo é obrigatório."
@@ -5253,11 +5709,17 @@
       "The category name is required.": [
         "O nome da categoria é obrigatório."
       ],
+      "The changes made to local pickup will be lost.": [
+        "As alterações feitas na retirada local serão perdidas."
+      ],
       "The changes made to these settings will be lost.": [
         "As alterações feitas nestas configurações serão perdidas."
       ],
       "The changes made to these tax rates will be lost.": [
         "As alterações feitas nestas taxas serão perdidas."
+      ],
+      "The changes made to this customer will be lost.": [
+        "As alterações feitas neste cliente serão perdidas."
       ],
       "The changes made to this e-mail will be lost.": [
         "As alterações feitas neste e-mail serão perdidas."
@@ -5304,6 +5766,9 @@
       "The end date must be after the start date.": [
         "A data final deve ser posterior à data inicial."
       ],
+      "The file is deleted for good.": [
+        "O arquivo é excluído de vez."
+      ],
       "The file is empty or is not in UTF-8.": [
         "O arquivo está vazio ou não está em UTF-8."
       ],
@@ -5315,6 +5780,12 @@
       ],
       "The first row has to be the column headings.": [
         "A primeira linha precisa ser o cabeçalho das colunas."
+      ],
+      "The import started": [
+        "A importação começou"
+      ],
+      "The key acts as this user, with what they may do.": [
+        "A chave age como este usuário, com o que ele pode fazer."
       ],
       "The media library and uploads": [
         "A biblioteca de mídia e os envios"
@@ -5370,17 +5841,20 @@
       "The refund amount cannot exceed %s.": [
         "O valor do reembolso não pode ultrapassar %s."
       ],
+      "The report was copied": [
+        "O relatório foi copiado"
+      ],
       "The request could not be completed.": [
         "A solicitação não pôde ser concluída."
-      ],
-      "The request failed. Please try again.": [
-        "A requisição falhou. Tente novamente."
       ],
       "The sale price must be lower than the regular price.": [
         "O preço promocional deve ser menor que o preço normal."
       ],
       "The sanitized SVG file could not be saved.": [
         "O arquivo SVG higienizado não pôde ser salvo."
+      ],
+      "The selected period against the compared one.": [
+        "O período selecionado em relação ao comparado."
       ],
       "The settings could not be loaded.": [
         "Não foi possível carregar as configurações."
@@ -5400,11 +5874,23 @@
       "The specified Google Analytics property was not found. Please check that the Property ID is correct.": [
         "A propriedade do Google Analytics especificada não foi encontrada. Verifique se o ID da propriedade está correto."
       ],
+      "The store calls these addresses when something happens.": [
+        "A loja chama estes endereços quando algo acontece."
+      ],
+      "The store is set up.": [
+        "A loja está configurada."
+      ],
+      "The store keeps its logs in the database; they are on the classic screen.": [
+        "A loja guarda os logs no banco de dados; eles estão na tela clássica."
+      ],
       "The stored credentials are removed from this site. The data stays with Google.": [
         "As credenciais guardadas são removidas deste site. Os dados continuam no Google."
       ],
       "The tag name is required.": [
         "O nome da tag é obrigatório."
+      ],
+      "The tool could not run.": [
+        "A ferramenta não pôde ser executada."
       ],
       "The user can change it after signing in.": [
         "O usuário poderá alterá-la depois de entrar."
@@ -5435,9 +5921,6 @@
       ],
       "This attribute has no values yet.": [
         "Este atributo ainda não tem valores."
-      ],
-      "This card was built for the old Vue dashboard. It needs to be rebuilt as a React component or as markup.": [
-        "Este cartão foi feito para o painel Vue antigo. Ele precisa ser refeito como componente React ou como HTML."
       ],
       "This comment could not be loaded.": [
         "Não foi possível carregar este comentário."
@@ -5471,6 +5954,9 @@
       ],
       "This item will be deleted for good. There is no undo.": [
         "Este item será excluído definitivamente. Não há como desfazer."
+      ],
+      "This log file does not exist.": [
+        "Este arquivo de log não existe."
       ],
       "This menu could not be loaded.": [
         "Não foi possível carregar este menu."
@@ -5517,6 +6003,9 @@
       "This user is not a customer of the store.": [
         "Este usuário não é cliente da loja."
       ],
+      "This version of WooCommerce keeps logs in a way the panel cannot read.": [
+        "Esta versão do WooCommerce guarda os logs de um jeito que o painel não consegue ler."
+      ],
       "This will delete all existing analytics data and replace it with dummy data for testing purposes.": [
         "Isso excluirá todos os dados analíticos existentes e os substituirá por dados fictícios para fins de teste."
       ],
@@ -5550,14 +6039,14 @@
       "Today": [
         "Hoje"
       ],
-      "Toggle details": [
-        "Mostrar ou ocultar detalhes"
-      ],
       "Toggle sidebar": [
         "Mostrar ou ocultar barra lateral"
       ],
       "Too many requests": [
         "Muitos pedidos"
+      ],
+      "Tools": [
+        "Ferramentas"
       ],
       "Top countries": [
         "Principais países"
@@ -5570,6 +6059,9 @@
       ],
       "Top referrers": [
         "Principais origens"
+      ],
+      "Topic": [
+        "Tópico"
       ],
       "Total": [
         "Total"
@@ -5606,6 +6098,9 @@
       ],
       "Total spent": [
         "Total gasto"
+      ],
+      "Totals": [
+        "Totais"
       ],
       "Track and log all admin actions including post changes, user updates, plugin activations, and more.": [
         "Acompanhe e registre todas as ações administrativas, incluindo alterações em posts, atualizações de usuários, ativações de plugins e muito mais."
@@ -5696,6 +6191,9 @@
       ],
       "Undo my changes to it": [
         "Desfazer minhas alterações nele"
+      ],
+      "Unfulfilled": [
+        "Não enviado"
       ],
       "Unidentified customer": [
         "Cliente não identificado"
@@ -5961,6 +6459,9 @@
       "View details": [
         "Ver detalhes"
       ],
+      "View details of %s": [
+        "Ver detalhes de %s"
+      ],
       "View in store": [
         "Ver na loja"
       ],
@@ -6039,8 +6540,23 @@
       "Web admin": [
         "Painel administrativo"
       ],
+      "Webhook created": [
+        "Webhook criado"
+      ],
+      "Webhook deleted": [
+        "Webhook excluído"
+      ],
+      "Webhook saved": [
+        "Webhook salvo"
+      ],
+      "Webhooks": [
+        "Webhooks"
+      ],
       "Website": [
         "Site"
+      ],
+      "Week to date": [
+        "Semana até hoje"
       ],
       "Weeks": [
         "Semanas"
@@ -6132,6 +6648,12 @@
       "Where the font comes from": [
         "De onde vem a fonte"
       ],
+      "Where the store sells and advertises besides its own site.": [
+        "Onde a loja vende e anuncia além do próprio site."
+      ],
+      "Which orders count in the reports and which need action.": [
+        "Quais pedidos contam nos relatórios e quais precisam de ação."
+      ],
       "White label": [
         "Marca branca"
       ],
@@ -6156,6 +6678,9 @@
       "WooCommerce": [
         "WooCommerce"
       ],
+      "WooCommerce database version": [
+        "Versão do banco de dados do WooCommerce"
+      ],
       "WooCommerce is not active.": [
         "O WooCommerce não está ativo."
       ],
@@ -6164,6 +6689,9 @@
       ],
       "WooCommerce settings": [
         "Configurações do WooCommerce"
+      ],
+      "WooCommerce version": [
+        "Versão do WooCommerce"
       ],
       "WordPress calls it %s.": [
         "O WordPress o chama de %s."
@@ -6174,20 +6702,38 @@
       "WordPress core tables cannot be deleted.": [
         "As tabelas principais do WordPress não podem ser excluídas."
       ],
+      "WordPress environment": [
+        "Ambiente do WordPress"
+      ],
+      "WordPress profile": [
+        "Perfil no WordPress"
+      ],
       "WordPress table": [
         "Tabela do WordPress"
       ],
       "WordPress toolbar": [
         "Barra do WordPress"
       ],
+      "WordPress version": [
+        "Versão do WordPress"
+      ],
+      "Write": [
+        "Escrita"
+      ],
       "Write something…": [
         "Escreva alguma coisa…"
+      ],
+      "Year to date": [
+        "Ano até hoje"
       ],
       "Years": [
         "Anos"
       ],
       "Yes": [
         "Sim"
+      ],
+      "Yesterday": [
+        "Ontem"
       ],
       "You are not allowed to change the store settings.": [
         "Você não tem permissão para alterar as configurações da loja."

@@ -239,6 +239,26 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - Marketing: cupons já existem; canais e campanhas ficam no Woo, com link.
 - Desempenho (cada entrada sob demanda), documentação em `docs/woocommerce.md`, teste da matriz completa.
 
+### Fase 12 — Subpáginas nativas restantes
+
+Pedido em 02/12/2026, revendo a decisão W6: trazer para o painel o que tinha ficado no WooCommerce.
+
+- **Início** (`page=wc-admin`, sem `path`): tarefas de configuração, caixa de entrada, números do dia e o que precisa de ação (pedidos a processar, estoque baixo, avaliações pendentes).
+- **Marketing** (`path=/marketing`): canais instalados e o estado deles, campanhas, recomendações e cupons (`wc-admin/marketing/*`).
+- **Extensões** (`path=/extensions` e `page=wc-addons`): o catálogo do WooCommerce.com (busca e categorias, pela mesma API pública que a tela do WooCommerce usa no navegador), com o que já está instalado marcado; compra e assinatura continuam no WooCommerce.com.
+- **Ponto de Venda**: a aba de configuração sai da lista nativa — é uma seção comum de campos.
+- **Retirada local**: view própria sobre as opções que o WooCommerce registra na REST (`woocommerce_pickup_location_settings` e `pickup_location_pickup_locations`): ligar, título, imposto, custo e os locais.
+- Continuam nativos: Blueprint (exporta e importa a configuração do site) e a conexão com o WooCommerce.com.
+- **Verifica:** e2e de cada tela, com o link nativo abrindo a tela do painel.
+
+### Fase 13 — Páginas de extensões
+
+As páginas que outros plugins penduram nos menus do WooCommerce não têm dados para o painel redesenhar; elas continuam sendo delas, mas passam a fazer parte da navegação da loja.
+
+- **Navegação da loja** em todas as telas do WooCommerce: os itens dos menus do WooCommerce (os nossos e os das extensões), lidos do menu que o PHP já imprime na página — no celular, a mesma lista num seletor.
+- As páginas de extensões abrem dentro da casca com essa navegação por cima, como as nossas.
+- **Verifica:** um mu-plugin no fixture registra uma página sob o WooCommerce; ela aparece na navegação da loja e abre dentro da casca, sem rolagem horizontal.
+
 ---
 
 ## 5. Ordem sugerida e tamanho
@@ -378,3 +398,32 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - **Webhooks** e **chaves da API** ganharam views nas seções de *Configurações → Avançado* (`api-keys`, `webhooks`), que deixaram de ser nativas.
 - **Achado no teste:** o primeiro "Cancelar" clicado antes de a busca filtrar a lista cancelou outra ação pendente do site. Os botões agora levam o hook no nome acessível ("Cancelar flexify_e2e_action") e o teste mira só a ação dele; a ação cancelada por engano (`woocommerce_delete_legacy_report_transients`) foi reagendada.
 - **Verificado:** `woocommerce-status.e2e.ts` — relatório com axe e sem rolagem; ferramenta executada; log do fixture lido; ação agendada do fixture cancelada; chave gerada (segredo mostrado uma vez) e revogada; webhook criado e apagado.
+
+### Fase 11 — Início e encerramento ✅
+
+- Dois cartões do dashboard na seção e-Commerce, para quem gerencia a loja: **Configuração da loja** (a lista de tarefas do WooCommerce, `wc-admin/onboarding/tasks`, com o progresso e as tarefas abertas) e **Caixa de entrada da loja** (as notas do WooCommerce e das extensões, `wc-analytics/admin/notes`, com as ações delas e dispensar).
+- Marketing (canais e campanhas) fica no WooCommerce (W6).
+- **Verificado:** `woocommerce-dashboard.e2e.ts` — os dois cartões aparecem na seção da loja, sem erro e com axe.
+
+### Fase 12 — Subpáginas nativas restantes ✅
+
+- `Pages/WooCommerce/HomePage.php` toma o **Início** (`page=wc-admin` sem `path`, menos os links de tarefa `&task=…`, que abrem dentro do app do WooCommerce), **Marketing** (`path=/marketing*`) e **Extensões** (`path=/extensions*`; `page=wc-addons` redireciona para lá). Opção `use_modern_store_home`.
+- **Início**: o que precisa de atenção (`wc-analytics/activity-panel/counts`: pedidos a atender, avaliações a moderar, estoque baixo, cada um levando à tela filtrada), os números de hoje, a caixa de entrada e as tarefas de configuração (os mesmos cartões do dashboard; tarefa sem link próprio leva à tarefa no WooCommerce).
+- **Marketing**: canais (`wc-admin/marketing/channels`) com o estado da configuração, campanhas, recomendações e atalho para os cupons.
+- **Extensões**: o catálogo do WooCommerce.com por busca e categoria, pela rota `woocommerce/marketplace/*` (`Rest/WooCommerceMarketplace.php`), que lê no servidor a mesma API pública que a tela do WooCommerce chama do navegador e guarda por uma hora — a tela fala só com `core/api`. O que já está instalado aparece marcado; comprar e assinar continuam no WooCommerce.com.
+- **Ponto de Venda**: saiu da lista nativa; a seção é desenhada pelo esquema.
+- **Retirada local**: view própria sobre as opções que o WooCommerce registra na REST (`wp/v2/settings`: `pickup_location_settings`, `pickup_locations`).
+- Continuam no WooCommerce: Blueprint e a conexão com o WooCommerce.com.
+
+### Fase 13 — Páginas de extensões ✅
+
+- **Navegação da loja** (`StoreNav`, sobre `shared/woo/storeNav.ts`, testado): as páginas do grupo do menu em que a página está — WooCommerce, Produtos… —, com as das extensões, lidas do menu que o PHP já imprime. A página atual é a que casa mais argumentos do endereço. Pílulas na largura cheia, seletor no celular. Fica no topo de produtos, pedidos, clientes, configurações, status e início (o Analytics já tem a navegação dele).
+- **Páginas de extensões** e páginas nativas que continuam clássicas: `Pages/WooCommerce/StoreNavigation.php` põe a mesma navegação no topo, por uma entrada mínima (`entries/store-nav.ts`), em toda página sob um menu do WooCommerce que nenhuma tela do painel tomou (`ModernScreen::$taken_over`).
+
+### Pendências conhecidas
+
+- Alertas "voltou ao estoque" e pedido de arrependimento (UE): recursos experimentais do WooCommerce, sem rota REST; entram quando saírem do experimental.
+- Blueprint e a conexão com o WooCommerce.com continuam nas telas do WooCommerce.
+- Envios parciais: só leitura enquanto o recurso é beta.
+- O teste antigo do editor de produto (`woocommerce-products`, "abre um produto pelo endereço e salva") oscila no celular e no tablet: passa na nova tentativa.
+- Duas sessões rodando o Playwright ao mesmo tempo se atropelam (estado de login e pasta de resultados compartilhados): rodar uma por vez.

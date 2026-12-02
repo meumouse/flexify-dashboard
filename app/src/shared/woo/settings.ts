@@ -216,3 +216,23 @@ export function apiValuesToSave(schema: SettingsSchema, values: SettingsValues):
 
 	return result;
 }
+
+/** The icon of each WooCommerce settings tab; a tab an extension adds gets the extension icon. */
+export const SETTINGS_TAB_ICONS: Record<string, string> = {
+	general: 'cog',
+	products: 'package',
+	tax: 'receipt',
+	shipping: 'truck',
+	checkout: 'credit-card',
+	account: 'shield',
+	email: 'envelope',
+	integration: 'link',
+	'site-visibility': 'eye',
+	'point-of-sale': 'store',
+	advanced: 'layers',
+};
+
+/** The icon name of a settings tab. */
+export function settingsTabIcon(tab: string): string {
+	return SETTINGS_TAB_ICONS[tab] ?? 'extension';
+}

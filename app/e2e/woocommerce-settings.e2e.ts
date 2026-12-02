@@ -39,6 +39,15 @@ test.describe('with WooCommerce', () => {
 		// WooCommerce's own form is not on the page.
 		await expect(page.locator('#mainform')).toHaveCount(0);
 
+		// The tabs run in a row across the top, each with its icon.
+		const tabs = page.getByRole('navigation', { name: 'Settings tabs' });
+		const shipping = tabs.getByRole('link', { name: 'Shipping' });
+
+		await expect(shipping.locator('svg')).toHaveCount(1);
+		const [general, second] = await Promise.all([tabs.getByRole('link', { name: 'General' }).boundingBox(), tabs.getByRole('link', { name: 'Products' }).boundingBox()]);
+
+		expect(Math.abs((general?.y ?? 0) - (second?.y ?? 1))).toBeLessThan(2);
+
 		await expectNoHorizontalScroll(page);
 		await expectAccessible(page, ROOT);
 		expect(errors).toEqual([]);
@@ -102,7 +111,7 @@ test.describe('with WooCommerce', () => {
 	});
 
 	test('a section the panel does not draw stays on WooCommerce', async ({ page }) => {
-		await openAdmin(page, `${SETTINGS}&tab=shipping&section=pickup_location`);
+		await openAdmin(page, `${SETTINGS}&tab=advanced&section=blueprint`);
 		await expect(page.locator(ROOT)).toHaveCount(0);
 	});
 });
