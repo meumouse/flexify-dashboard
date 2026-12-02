@@ -14,6 +14,7 @@ import AppTabBar from './AppTabBar.vue';
 import AppTopbar from './AppTopbar.vue';
 import ConfirmHost from './ConfirmHost.vue';
 import NotificationsDrawer from './NotificationsDrawer.vue';
+import { fitQueryMonitorPanel } from './queryMonitorPanel';
 import SidebarMenu from './SidebarMenu.vue';
 import { useAdminMenu } from './useAdminMenu';
 import { applyColorScheme, useColorScheme } from './useColorScheme';
@@ -101,6 +102,7 @@ onMounted(() => {
 	document.body.classList.add('fd-body');
 	document.documentElement.classList.add('fd-rounded', 'uixp');
 	window.addEventListener('keydown', onKeydown, { capture: true });
+	fitQueryMonitorPanel();
 });
 
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, { capture: true }));
@@ -122,6 +124,10 @@ watchEffect(() => {
 });
 
 const sidebarStyle = computed(() => ({ width: `${collapsed.value ? COLLAPSED_WIDTH : sidebarWidth.value}px` }));
+
+// What the sidebar takes from the page, for what sits outside the layout and has to leave room for it
+// (Query Monitor's panel, see queryMonitorPanel.ts).
+watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar-width', sidebarStyle.value.width));
 </script>
 
 <template>
