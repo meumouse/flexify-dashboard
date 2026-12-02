@@ -65,7 +65,7 @@ test('a select inside a modal lists its options above the dialog', async ({ page
 test('the actions menu opens next to its trigger and closes on a click outside', async ({ page, isMobile }) => {
 	await open(page);
 
-	const trigger = page.getByRole('button', { name: 'Actions' });
+	const trigger = page.getByRole('button', { name: 'Actions', exact: true });
 
 	await trigger.scrollIntoViewIfNeeded();
 	await trigger.click();
@@ -142,6 +142,8 @@ test('a toast takes the tone it was shown with, and an action answers and closes
 	await page.getByRole('button', { name: 'With actions' }).click();
 	await expect(front).toContainText('Order deleted.');
 	await expect(front.getByRole('button', { name: 'View order' })).toBeVisible();
+	// The toast fades in: measured halfway, its muted text fails the contrast it passes once opaque.
+	await expect(front).toHaveCSS('opacity', '1');
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, '[data-fd-component="toast-stack"]');
 
