@@ -941,6 +941,15 @@ class Plugin {
             }
         </style>
         <?php
+
+        /*
+         * The shell's classes on <html> drop the top padding WordPress keeps for its toolbar. Set
+         * at mount, they moved the whole page up once the app ran (a layout shift on every screen);
+         * set here, they apply before the first paint.
+         */
+        if ( self::is_shell_active() ) {
+            echo "<script id=\"fd-shell-classes\">document.documentElement.classList.add('fd-rounded', 'uixp');</script>\n";
+        }
     }
 
 

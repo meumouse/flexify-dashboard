@@ -1,84 +1,116 @@
 # Kit de componentes
 
-Componentes React com as receitas do design system (TailAdmin). Ficam em `app/src/react/ui` e `app/src/react/form`, e são importados de um ponto só:
+Componentes Vue 3 com as receitas do design system (TailAdmin). Ficam em `app/src/ui`, um arquivo por componente, e são importados um a um:
 
-```tsx
-import { Button, Card, DataTable } from '@/react/ui';
+```ts
+import Button from '@/ui/Button.vue';
+import Table, { type TableColumn } from '@/ui/Table.vue';
 ```
 
-Uma vitrine com todos eles fica em **Flexify Dashboard → Design System** (`admin.php?page=flexify-dashboard-design-system`), disponível quando `WP_DEBUG` está ativo ou pelo filtro `flexify-dashboard/design-system/enabled`.
+Cada prop, evento e slot tem TSDoc no próprio arquivo: é a referência que o editor mostra. Esta página é o mapa.
+
+Uma vitrine com todos eles fica em **Flexify Dashboard → Design System** (`admin.php?page=flexify-dashboard-design-system`), disponível quando `WP_DEBUG` está ativo ou pelo filtro `flexify-dashboard/design-system/enabled`. O e2e `design-system.e2e.ts` roda o axe nela nas três larguras.
 
 > Código de tela usa estes componentes, nunca controle HTML cru. A regra e a lista do que é proibido estão em [AGENTS.md](../AGENTS.md).
 
-## Referência rápida
+## Campos
+
+Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigatoriedade e passa ao controle o `id` e o `aria-describedby` (`provide`). Fora de um `FormField`, o controle precisa de `ariaLabel`.
+
+| Componente | Valor (`v-model`) | Principais props | Observações |
+|---|---|---|---|
+| `FormField` | — | `label`, `hint`, `error`, `required`, `group`, `inline` | `group` vira `fieldset` com `legend`, para `RadioGroup` ou vários `Checkbox`. |
+| `Input` | `string \| number` | `type`, `icon`, `size`, `placeholder`, `min`/`max`/`step`, `inputmode`, `enterkeyhint`, `autocomplete` | Slot `end` para um botão dentro do campo. |
+| `PasswordInput` | `string` | `showStrength`, `autocomplete`, `minlength` | Mostrar/ocultar e medidor de força. |
+| `Textarea` | `string` | `rows`, `maxlength`, `monospace` | |
+| `Select` | `string` | `options` (`{ value, label, meta? }`), `placeholder`, `searchable`, `size` | Lista própria em `popover`, não `<select>`. |
+| `EntityPicker` | `string[]` | `options`, `placeholder` | Escolher vários de uma lista conhecida. Para buscar no servidor, veja `UserPicker` em `modules/users`. |
+| `Checkbox` | `boolean` | `label`, `description`, `disabled` | |
+| `RadioGroup` | `string` | `options`, `inline` | |
+| `Switch` | `boolean` | `label`, `disabled` | |
+| `Segmented` | `string` | `options`, `label`, `size` | Poucas opções lado a lado (período de um relatório). |
+| `Slider` | `number` | `min`, `max`, `step`, `format` | |
+| `ColorPicker` | `string` | | Seletor do sistema. |
+| `FileUpload` | — | `accept`, `maxBytes`, `multiple`, `variant`, `label`, `hint` | Arrastar ou clicar; arquivo fora do `accept` ou do tamanho é recusado com aviso. |
+| `RichText` | `string` (HTML) | `placeholder`, `minHeight`, `ariaLabel` | Tiptap, carregado só pelas telas que o usam (o orçamento de bundle confere). |
+| `SearchBox` | `string` | `label`, `delay` | Mostra o que se digita na hora e avisa a lista depois da pausa (`delay` 0 para lista filtrada em memória). |
+
+## Ações e navegação
 
 | Componente | Principais props | Observações |
 |---|---|---|
-| `Button` | `variant` (primary, outline, secondary, danger, danger-outline, warning, success, ghost, link), `size` (xs, sm, md, lg), `icon`, `iconRight`, `iconOnly`, `loading`, `block`, `href` | Renderiza `<a>` quando `href` é informado. Com `iconOnly`, passe `aria-label`. |
-| `Input` | `value`, `onChange`, `label`, `hint`, `error`, `success`, `icon`, `prefix`, `suffix`, `size`, `clearable`, `onClear` | O resto das props vai para o `<input>`. Use `label` — é ele que associa o rótulo ao campo. |
-| `Textarea` | `value`, `onChange`, `label`, `hint`, `error`, `rows` | |
-| `Select` | `value`, `onChange` (recebe o valor, não o evento), `options` (`{ value, label }` ou grupos `{ label, options }`), `placeholder`, `label`, `size` | Radix, não `<select>` nativo. Num teste, use `openSelect`/`chooseOption` de `app/tests/select.ts` — `userEvent.selectOptions` não alcança. |
-| `SearchInput` | `value`, `onChange` (reporta depois da pausa), `debounce`, `placeholder`, `size` | Passe `aria-label`. |
-| `Checkbox` | `checked`, `onCheckedChange`, `label`, `description`, `indeterminate`, `size` (sm, md) | |
-| `Radio` | `checked`, `onSelect`, `label`, `description`, `name`, `value` | |
-| `Switch` | `checked`, `onCheckedChange`, `label`, `description`, `size`, `labelPosition` | |
-| `Slider` | `value`, `onChange`, `min`, `max`, `step`, `label`, `valueLabel`, `hint` | Radix. `valueLabel` aparece no fim da linha do rótulo. |
-| `ColorPicker` | `value`, `onChange`, `label`, `hint`, `error` | Abre o seletor do sistema, com o eyedropper e as cores recentes. |
-| `DatePicker` | `value` e `onChange` (`YYYY-MM-DD`, vazio para nenhum), `label`, `hint`, `error`, `required`, `placeholder`, `size`, `min`, `max` | Calendário nosso no lugar de `<Input type="date">`. Setas, PageUp/PageDown (Shift muda o ano), Home/End. "Limpar" some com `required`. |
-| `DateRangePicker` | `value` e `onChange` (`{ from, to }`), `presets`, `label`, `required`, `size`, `max`, `align` | Primeiro clique é uma ponta, o segundo a outra; `onChange` só dispara com as duas. `recentPresets()` traz 7/30/90 dias, este mês e o mês passado. |
-| `Dropzone` | `onFile`, `accept`, `title`, `hint` | Arrastar ou clicar. Arquivo solto fora do `accept` é recusado com aviso — o diálogo filtra sozinho, o arrastar não. |
-| `useFilePicker` | `{ accept, multiple, onPick }` → `{ open, picker }` | Hook. Chame `open()` no clique do botão e renderize `{picker}` em qualquer lugar da árvore. |
-| `Field` | `label`, `htmlFor`, `hint`, `labelSuffix`, `error`, `success`, `required` | Só para o que **não** é campo do kit. O controle interno precisa de `aria-label`. |
-| `EntityPicker` | `endpoint`, `toItem`, `value`, `onChange`, `multiple`, `placeholder`, `params`, `chosen`, `trigger` | Em `@/react/data`. Busca no servidor. |
-| `Badge` | `color` (primary, success, error, warning, info, orange, purple, light, dark), `variant` (light, solid), `size`, `icon`, `dot`, `pulse` | |
-| `Alert` | `variant` (success, error, warning, info), `title`, `message`, `dismissible`, `actions` | |
-| `Avatar` | `src`, `alt`, `name` (iniciais), `size`, `status`, `rounded` | |
-| `Card` | `title`, `description`, `padding` (none, sm, md), `divided`, `actions`, `header`, `footer` | |
-| `PageHeader` | `title`, `description`, `breadcrumbs`, `actions` | |
-| `MetricCard` | `label`, `value`, `icon`, `tone`, `trend`, `trendLabel`, `loading` | Ícone em quadrado, rótulo, número, badge de variação. |
-| `StatStrip` | `items` (`{ key, label, value, hint, tone, clickable, active }`), `loading`, `onSelect` | |
-| `Tabs` | `value`, `items` (`{ value, label, count, icon, disabled }`), `onChange`, `variant` (underline, segmented), `ariaLabel` | Navegação por setas. |
-| `DataTable` | `columns`, `rows`, `rowKey`, `loading`, `emptyIcon`/`emptyTitle`/`emptyDescription`/`emptyAction`, `selectable` + `selected`/`onSelectedChange`, `sort`/`onSortChange`, `expandable` + `expanded`/`onExpandedChange`, `clickableRows`/`onRowClick`, `bulkActions` | `columns[].cell` desenha a célula; `renderExpanded` desenha a linha aberta. **Abaixo de 640px a tabela vira lista de cartões**: `columns[].card` escolhe o lugar de cada coluna no cartão (`title`, `meta`, `actions`, `hidden`). Coluna sem `label` já vai para as ações, então na maioria das telas não é preciso declarar nada. |
-| `ProgressBar` | `value`, `max`, `tone` (brand, success, warning, error), `size` (sm, md), `showValue`, `label` | `role="progressbar"`. Passe `label` quando não houver rótulo visível ao lado. |
-| `TableCard` | `tabs`, `search`, `filters`, `activeFilters` (`{ key, label, onRemove }`), `onClearFilters`, `tools`, `busy`, `notice`, `footer` | Em `@/react/data`. A moldura de toda lista: abas, barra (busca, botão "Filtros", ferramentas), chips dos filtros ativos, aviso, linhas e rodapé. O botão "Filtros" só aparece com `filters`; abre um popover e, abaixo de 640px, um painel lateral. Os filtros valem na hora, sem botão de aplicar. Num teste, abra o painel com `openFilters` de `app/tests/filters.ts`. |
-| `Pagination` | `page`, `perPage`, `total`, `onPageChange`, `onPerPageChange`, `perPageOptions`, `showPerPage` | |
-| `DropdownMenu` | `items` (`{ label, icon, onSelect, danger, href }`, `{ separator }`, `{ heading }`), `trigger`, `align`, `side`, `width` | `trigger` deve ser um botão. |
-| `Popover` | `trigger`, `align`, `side`, `className`, `open`, `onOpenChange` | Para conteúdo que não é menu. Controlado quando o painel precisa se fechar sozinho depois de uma escolha. |
-| `Modal` | `open`, `onOpenChange`, `title`, `description`, `size` (sm, md, lg, xl), `persistent`, `hideClose`, `tone`, `footer` | Com `tone` (success, error, warning, info) vira modal de alerta: ícone em círculo, título e texto centralizados, botões no centro. O `useConfirm` usa. |
-| `Sheet` | `open`, `onOpenChange`, `title`, `description`, `side`, `size`, `persistent`, `bare`, `header`, `footer` | Painel lateral. |
-| `Tooltip` | `text`, `side`, `delay` | Envolve o elemento. |
-| `RichText` | `value`, `onChange`, `placeholder`, `minHeight` | Tiptap. |
-| `EmptyState` | `icon`, `title`, `description`, `compact` | |
-| `Skeleton`, `Spinner` | `className` | |
-| `PageSkeleton` | — | O formato de uma tela antes de ela chegar: use como `fallback` do `Suspense` das rotas. |
-| `Icon` | `name`, `className`, `title` | `name` é o arquivo em `assets/icons` sem a extensão — um nome sem arquivo desenha um quadrado vazio, e há teste para isso. |
-| `CardRender` | `card`, `props` | Desenha cartão de terceiro (HTML ou React). |
+| `Button` | `variant`, `size`, `icon`, `iconEnd`, `loading`, `block`, `to` / `href` | `to` vira `RouterLink`, `href` vira `<a>`. |
+| `IconButton` | `icon`, `label`, `variant`, `size`, `round`, `tooltip` | `label` é o nome acessível e o tooltip. |
+| `Link` | `to` / `href`, `target`, `muted` | |
+| `Dropdown` | `items` (`DropdownItem`), `label`, `icon`, `align`, `width`, `sheet` | Menu em `popover` com setas, Home/End. Slot `trigger` para o próprio botão; `sheet` vira painel de baixo no celular. |
+| `Popover` | `v-model:open`, `align`, `placement`, `width`, `role`, `label`, `sheet` | Para conteúdo que não é menu. |
+| `Tabs` | `v-model`, `tabs`, `variant`, `stretch`, `label` | Navegação por setas. |
+| `NavMenu`, `NavItem` | `items`, `activeId`, `orientation`, `variant`, `groups` | Usados pela casca. |
+| `Breadcrumb` | `items` | Normalmente vem da casca, pelo `PageHeader`. |
+| `Pagination` | `v-model` (página), `totalPages` | |
+| `LoadMore` | `shown`, `total`, `loading`, `label`; evento `more` | |
+| `CommandPalette` | `v-model:open`, `v-model:query`, `groups`, `loading` | A busca ⌘K da casca. |
+| `ActionBar` | | Ações no fim de um formulário (Cancelar, Salvar). No celular gruda no rodapé enquanto o formulário rola, acima da barra inferior. |
 
-## Confirmação e avisos
+## Estrutura e dados
 
-Não são componentes, são hooks de contexto:
+| Componente | Principais props | Observações |
+|---|---|---|
+| `PageHeader` | `title`, `description`, `back`; slot `actions` | O `h1` da tela. No celular entrega título e "Voltar" à barra do topo. |
+| `Section` | `title`, `description`; slot `actions` | `h2`. |
+| `Card` | `title`, `description`, `flush`, `tag`; slots `actions`, `footer` | `h3`. |
+| `Table` | `columns` (`TableColumn`), `rows`, `rowKey`, `loading`, `caption`, `error`; slots `cell-<key>`, `empty` | Tabela de verdade a partir de `@3xl` do contêiner; abaixo disso, lista de cartões (`hideOnMobile` tira uma coluna do cartão). `error` diz por que as linhas não vieram, e sem linhas toma o lugar do estado vazio. |
+| `List` | `items`, `divided`; slot `item` | |
+| `DescriptionList` | `items`, `columns` | Pares rótulo/valor de um detalhe. |
+| `Timeline` | `items`; slot `item` | |
+| `FilterChips` | `chips` (`{ key, label, remove }`); evento `clear` | Os filtros em uso, cada um removível. |
+| `MetricCard` | `label`, `value`, `icon`, `trend`, `trendLabel`, `hint`, `sparkline`, `to` | |
+| `StatTile`, `TrendBadge` | | Número com rótulo; variação com seta e cor. |
+| `Progress` | `value`, `label`, `tone`, `size`, `display` | `role="progressbar"`. |
+| `Badge` | `tone`, `icon` | |
+| `Avatar`, `UserCard`, `ProfileHeader` | `name`, `src` / `avatar`, `email`, `size` | Iniciais quando não há imagem. |
+| `Accordion` | `title`, `description`, `v-model:open` | |
+| `CopyValue` | `value`, `label` | Valor com botão de copiar. |
+| `Divider`, `Skeleton`, `Spinner`, `EmptyState` | | `Skeleton` aceita `width`/`height` em qualquer unidade CSS; use as alturas de linha da escala (`var(--fd-text-xl-leading)`) para o esqueleto ocupar o mesmo lugar do texto. |
 
-```tsx
-const confirm = useConfirm();            // @/react/app/ConfirmProvider
-const { notify } = useNotify();          // @/react/app/ToastProvider
-const pickMedia = useMediaPicker();      // @/react/app/MediaPickerProvider
+## Sobreposições e avisos
 
-if (await confirm({ title, message, confirmLabel, variant: 'danger' })) { … }
-notify({ tone: 'success', title: __('Pronto') });
-notify({ title: __('Movido para a lixeira'), action: { label: __('Desfazer'), onClick: restore } });
+| Componente | Principais props | Observações |
+|---|---|---|
+| `Modal` | `v-model:open`, `title`, `description`, `size`, `persistent`; slot `footer` | `<dialog>` com `showModal()`. |
+| `Drawer` | `v-model:open`, `title`, `side`, `width`; slot `footer` | Painel lateral, também `<dialog>`. |
+| `ConfirmDialog` | `v-model:open`, `title`, `message`, `confirmLabel`, `danger`, `loading`; evento `confirm` | Para confirmação no meio de um formulário; no resto, `useConfirm`. |
+| `Tooltip` | `text`, `placement`, `describe` | Envolve o elemento. Com `describe` falso não vira descrição acessível (quando repete o nome). |
+| `Notice` | `tone`, `title`, `dismissible` | Aviso dentro da tela. |
+| `Banner` | `text`, `tone`, `actionLabel`, `actionUrl`, `dismissible` | Faixa no topo. |
+| `ToastStack` | `position`, `variant` | Desenhado pela casca; telas usam `useToasts`. |
 
-const [image] = await pickMedia({ title: __('Escolher imagem'), type: 'image' });
-```
+## Ícones
 
-`notify` aceita uma `action`: um botão no aviso, que o fecha ao ser usado. Ofereça só quando a ação tem um contrário exato — mover para a lixeira tem; excluir de vez, não.
+`Icon` recebe `icon` (nome do Boxicons, como `cart`, ou uma referência completa), `size` e `label` (sem `label` o ícone é decorativo). Os ícones vêm de um registro estático em `ui/icons/registry.ts`, que só embute os que são usados: ícone novo entra no registro.
 
-`useConfirm` desenha o modal de alerta: ícone de erro com `variant: 'danger'`, de informação nos outros casos.
+## Composables
 
-`useMediaPicker` abre a biblioteca de mídia **nossa**, lendo o mesmo `wp/v2/media` que a tela de mídia usa. Substituiu `wp.media`, o modal do WordPress. Opções: `title`, `button`, `multiple`, `type` (`image`, `video`, `audio`, `document`, `font`, ou `''` para tudo). Devolve `{ id, src, url, title, alt }[]`, vazio se a pessoa fechar.
+Comportamentos reaproveitáveis, em `app/src/composables`:
+
+| Composable | Para quê |
+|---|---|
+| `useConfirm()` | `await confirm({ title, message, confirmLabel, danger })` → `boolean`. Desenhado pela casca. |
+| `useToasts()` | `success`, `error`, `info`, `warning` (mensagem, `{ title, timeout }`). Erro fica até ser fechado. |
+| `useMediaPicker()` | Abre a biblioteca de mídia nossa (`wp/v2/media`); opções `title`, `button`, `multiple`, `type`; devolve `{ id, src, url, title, alt }[]`. |
+| `useRouteFilters(defaults)` | Filtros de uma lista no endereço (`#/?status=draft&page=2`): `{ filters, setFilters }`. Valor igual ao padrão sai do endereço. |
+| `useGoBack()` | Volta para a lista de onde se veio, ou para `fallback` quando a página abriu direto no detalhe. |
+| `useUnsavedChanges(dirty, { message, confirmRouteLeave })` | Pergunta antes de perder uma edição: ao sair da página e, por padrão, ao trocar de rota. |
+| `useSelection(visible)` | Linhas marcadas para ação em massa, entre as visíveis. |
+| `useSearchDraft(read, write)` | Caixa de busca que escreve no filtro depois da pausa e segue o filtro quando ele muda por fora. |
+| `useMediaQuery`, `useModalDialog`, `useAnchoredPopover`, `useTypingFocus` | Peças dos componentes do kit. |
+
+Sem Vue, em `app/src/core/tasks.ts`: `debounce`, `runInSequence` (uma requisição por item, em sequência, contando as falhas) e `dateTimeText`.
 
 ## Regras
 
-- **Sobreposições** (modal, dropdown, tooltip, popover, sheet) são renderizadas em `#fd-kit-portal`, um contêiner dentro de `.flexify-dashboard-isolation`, para receberem os utilitários do Tailwind fora da raiz do app.
-- **Classes compartilhadas** ficam em `app/src/react/ui/recipes.ts`, que reexporta `app/src/shared/recipes.js`.
-- Use `cn()` de `@/react/lib/cn` para combinar classes — ele conhece os tokens do design system (`text-theme-sm`, `shadow-theme-xs`).
-- Strings visíveis usam `__('Texto')` de `@/react/lib/i18n` (o domínio já é o do plugin).
+- **Strings visíveis** usam `__`, `_n` e `sprintf` de `@/core/i18n` (o domínio já é o do plugin).
+- **Ids e chaves de injeção** usam o prefixo `fd-` e `useId()`. O teste de padrão recusa sobras do kit do Account Genius (`ag:`, `--ag-*`, `ag-`).
+- **Variáveis de cor** do kit são `--fd-ui-*`, declaradas em `ui/styles/components.css`. Variável lida e não declarada é pega por teste: sem valor, ela some em silêncio (foi assim que o hover do botão primário ficou branco).
+- **Listas longas** usam a classe `defer-offscreen` com `[--fd-defer-size:<altura do item>]`: do 13º item em diante o navegador só desenha perto da tela.
+- **Teste de tela** monta com `mountScreen` de `app/tests/screen.ts` (rotas em memória, Pinia, Pinia Colada) depois de `printBoot()`, e limpa com `cleanScreen()`.

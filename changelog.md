@@ -1,3 +1,20 @@
+Versão 2.1.0 (02/12/2026)
+* Frontend reescrito em Vue 3 com TypeScript, Pinia e Pinia Colada, sobre o design system TailAdmin. O React saiu do plugin, e com ele Radix, React Query e React Router
+* No celular o painel funciona como aplicativo: barra inferior com os destinos principais, lista e detalhe em pilha com voltar, áreas seguras e alvos de toque de 44 px
+* Painel com widgets declarativos: outros plugins descrevem um widget como dados pelo filtro `flexify_dashboard/widgets`. Cartões no formato da 2.0.0 (`vue` e `html`) continuam funcionando
+* Widgets prontos para Flexify Checkout, Sellback, Bling, Headpress, Joinotify e Account Genius, cada um só quando o plugin está ativo
+* Produtos, pedidos, clientes e configurações da loja do WooCommerce em telas do painel. Sem o WooCommerce nada disso é carregado
+* Telas de posts, mídia, comentários, usuários, funções, plugins, banco de dados, registro de atividade, avisos, configurações, construtor de menu e login reescritas
+* Tela de plugins em cartões, com uma aba das extensões exclusivas da MeuMouse.com e a busca no WordPress.org abrindo nos plugins em destaque
+* Licença e atualizações pelo MDS (Modular Distribution Service), no lugar do cliente de licença e do atualizador antigos
+* Filtros de toda lista ficam no endereço: recarregar, compartilhar e voltar de um detalhe devolvem a lista como estava
+* Orçamento de tamanho por tela (140 kB de JavaScript e 32 kB de CSS em gzip na primeira carga), com gráficos, mapa e editor de texto carregados só quando usados
+* Correção: a página inteira subia depois de carregar, quando o painel tirava o espaço da barra do WordPress; agora o espaço sai antes da primeira pintura
+* Correção: os contadores e a lista de pedidos não empurram mais a tela para baixo quando os números chegam
+* Correção: o botão principal ficava branco, sem texto visível, ao passar o mouse; onze outras cores de estado do kit também não tinham valor
+* Correção: o pedido, a folha de impressão e o editor de produto diziam "não encontrado" para qualquer falha, até um erro do servidor
+* Atualização das traduções pt_BR
+
 Versão 4.1.0 (07/10/2026)
 * Correção de bugs
 * Otimizações

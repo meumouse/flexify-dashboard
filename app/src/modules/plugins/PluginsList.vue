@@ -112,7 +112,7 @@ async function onUpload(file: File): Promise<void> {
 					<!-- A failed load is not an empty list. -->
 					<Notice v-else-if="plugins.error.value && !shown.length" tone="error">{{ errorMessage(plugins.error.value) }}</Notice>
 					<EmptyState v-else-if="!shown.length" icon="extension" :title="__('No plugin here matches that.')" />
-					<ul v-else class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3" :aria-label="__('Installed plugins')">
+					<ul v-else class="defer-offscreen grid gap-4 [--fd-defer-size:15rem] @2xl:grid-cols-2 @5xl:grid-cols-3" :aria-label="__('Installed plugins')">
 						<PluginCard v-for="plugin in shown" :key="plugin.slug" :plugin="plugin" @details="(section?: string) => (details = { file: plugin.slug, section })" />
 					</ul>
 				</template>
@@ -131,7 +131,7 @@ async function onUpload(file: File): Promise<void> {
 						icon="extension"
 						:title="extensions.data.value?.stale ? __('The MeuMouse.com catalog could not be reached.') : __('No extension here matches that.')"
 					/>
-					<ul v-else class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3" :aria-label="__('MeuMouse.com extensions')">
+					<ul v-else class="defer-offscreen grid gap-4 [--fd-defer-size:15rem] @2xl:grid-cols-2 @5xl:grid-cols-3" :aria-label="__('MeuMouse.com extensions')">
 						<ExtensionCard v-for="extension in shownExtensions" :key="extension.slug" :extension="extension" />
 					</ul>
 				</template>

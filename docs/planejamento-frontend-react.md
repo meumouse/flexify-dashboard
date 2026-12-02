@@ -1,5 +1,7 @@
 # Planejamento — Frontend React (TailAdmin) com prioridade WooCommerce
 
+> **Substituído.** Este plano foi abandonado na 2.1.0: o frontend voltou para Vue 3 e o React foi removido do código. O plano em vigor é [planejamento-frontend-vue.md](planejamento-frontend-vue.md). O texto abaixo fica como registro das decisões da época.
+
 > Referência visual e de componentes: [TailAdmin React (MIT)](https://github.com/TailAdmin/free-react-tailwind-admin-dashboard) · [demo](https://demo.tailadmin.com/).
 > Versão alvo: **4.0.0**.
 

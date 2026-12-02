@@ -28,7 +28,7 @@ defineEmits<{ select: [id: number, value: boolean] }>();
 
 	<EmptyState v-else-if="!items.length" icon="images" :title="__('Nothing in the library matches this.')" />
 
-	<ul v-else-if="view === 'list'" class="flex flex-col gap-1" data-fd-component="media-list">
+	<ul v-else-if="view === 'list'" class="defer-offscreen flex flex-col gap-1 [--fd-defer-size:4rem]" data-fd-component="media-list">
 		<li v-for="item in items" :key="item.id" :class="['flex items-center gap-3 rounded-xl p-2', selected.includes(item.id) ? 'bg-ui-primary/10' : 'hover:bg-ui-surface-muted']">
 			<Checkbox :model-value="selected.includes(item.id)" class="max-sm:min-h-11 max-sm:items-center" @update:model-value="(value: boolean) => $emit('select', item.id, value)">
 				<span class="sr-only">{{ sprintf(__('Select %s'), nameOf(item)) }}</span>
@@ -48,7 +48,7 @@ defineEmits<{ select: [id: number, value: boolean] }>();
 		</li>
 	</ul>
 
-	<ul v-else class="grid grid-cols-2 gap-3 @md:grid-cols-3 @3xl:grid-cols-5 @6xl:grid-cols-6" data-fd-component="media-grid">
+	<ul v-else class="defer-offscreen grid grid-cols-2 gap-3 [--fd-defer-size:11rem] @md:grid-cols-3 @3xl:grid-cols-5 @6xl:grid-cols-6" data-fd-component="media-grid">
 		<li
 			v-for="item in items"
 			:key="item.id"

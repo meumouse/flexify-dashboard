@@ -47,7 +47,7 @@ const { installFromRepo, activate } = usePluginActions();
 
 	<EmptyState v-else-if="!results.data.value?.plugins.length" icon="search" :title="__('Nothing in the directory matches that.')" />
 
-	<ul v-else class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
+	<ul v-else class="defer-offscreen grid gap-4 [--fd-defer-size:15rem] @2xl:grid-cols-2 @5xl:grid-cols-3">
 		<li v-for="plugin in results.data.value.plugins" :key="plugin.slug" class="flex min-w-0 flex-col rounded-2xl border border-ui-border bg-ui-surface" :data-fd-repo-plugin="plugin.slug">
 			<div class="flex flex-1 flex-col gap-3 p-5">
 				<div class="flex items-start justify-between gap-3">

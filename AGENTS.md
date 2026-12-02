@@ -9,8 +9,7 @@ Quando uma regra aqui conflitar com o que o código faz hoje, **a regra ganha** 
 
 **API First.** O frontend nunca lê a tela; lê a API.
 
-- **Frontend:** Vue 3 + TypeScript 6, Pinia (com Pinia Colada para dados do servidor), Tailwind CSS v4, Vite. Fica em `app/src`. Referência visual: [TailAdmin](https://demo.tailadmin.com/). O plano em curso está em [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md).
-- **Legado em migração:** `app/src/react` é o frontend React, sendo substituído tela a tela até a 2.1.0. Cada entrada do build é de um framework só (`app/build/entries.ts`); nada novo é escrito em React.
+- **Frontend:** Vue 3 + TypeScript 6, Pinia (com Pinia Colada para dados do servidor), Tailwind CSS v4, Vite. Fica em `app/src`. Referência visual: [TailAdmin](https://demo.tailadmin.com/). O plano que levou a ele está em [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md).
 - **Backend:** PHP expondo rotas REST. Fica em `admin/src/Rest`, namespace `MeuMouse\Flexify_Dashboard\Rest`.
 - **Namespace REST:** `flexify-dashboard/v1`. Rotas do núcleo (`wp/v2/…`) e do WooCommerce (`wc/v3/…`) são usadas direto quando dão conta.
 - **Quando o WordPress não fornece a rota que a tela precisa, ela é construída** em `admin/src/Rest`, com `permission_callback`, sanitização dos argumentos e paginação nos cabeçalhos `X-WP-Total` / `X-WP-TotalPages`.
@@ -103,6 +102,8 @@ Cada peça tem uma razão para existir e um motivo para mudar.
 
 **Reaproveite antes de escrever.** Antes de criar componente, composable ou método: procure. O kit (`@/ui`) tem os componentes, `@/composables` os comportamentos, `@/shared` o que não é de framework nenhum. Terceira repetição de um trecho é sinal de que ele vira peça — a segunda, não necessariamente.
 
+Toda lista usa as mesmas peças: filtros no endereço com `useRouteFilters`, volta do detalhe com `useGoBack`, edição protegida com `useUnsavedChanges`, seleção com `useSelection`, busca com `SearchBox` ou `useSearchDraft`, ação em massa com `runInSequence` (`@/core/tasks`). A lista está em [docs/componentes.md](docs/componentes.md).
+
 **Onde cada coisa mora**
 
 | Camada | Lugar | O que pode |
@@ -175,7 +176,7 @@ Toda tela trabalhada é verificada em **três larguras**: 375px (celular), 768px
 
 O que se espera em cada uma:
 
-- **375px:** sem rolagem horizontal. Tabela vira lista — o `DataTable` já faz isso sozinho, com `columns[].card` para escolher o que vai no cartão. Filtros empilham. Ações viram menu. Modal ocupa a tela.
+- **375px:** sem rolagem horizontal. Tabela vira lista — o `Table` já faz isso sozinho, pelo tamanho do contêiner, e `hideOnMobile` tira uma coluna do cartão. Filtros empilham. Ações viram menu. Modal ocupa a tela.
 
 Duas armadilhas que já custaram caro aqui:
 
@@ -196,6 +197,12 @@ Recurso **Baseline widely available** é usado sem fallback. Recurso **Baseline 
 npx -y modern-web-guidance@latest search "<o que vai construir>"
 npx -y modern-web-guidance@latest retrieve "<id>"
 ```
+
+### Desempenho
+
+- **Biblioteca pesada chega por `import()`**, quando a tela precisa dela: gráfico grande, mapa, editor de texto. O orçamento (`app/build/budget.test.ts`, 140 kB de JS e 32 kB de CSS em gzip por tela) falha se uma delas entrar na primeira carga.
+- **O esqueleto ocupa o lugar do que vem.** Mesma altura de linha (`var(--fd-text-*-leading)`), e o que vai aparecer com o dado (uma dica, a linha de "selecionar tudo") já tem o espaço guardado. Esqueleto de outro tamanho empurra a tela quando o dado chega; o e2e `performance.e2e.ts` cobra deslocamento de no máximo 0,1.
+- **Lista longa usa `defer-offscreen`**, que deixa o navegador desenhar do 13º item em diante só perto da tela. Nunca no que aparece na primeira tela.
 
 ---
 
@@ -232,9 +239,11 @@ Para tarefa de vários passos, diga o plano antes: passo → como verifica.
 ## 8. Antes de commitar
 
 ```bash
-npm run check      # vue-tsc + tsc do legado, Vitest, build
+npm run check      # vue-tsc, build, Vitest (com o orçamento de bundle)
 npm run test:e2e   # Playwright no site local, com e sem WooCommerce
 ```
+
+**Uma execução do Playwright por vez** — o estado de login e o setup do site são compartilhados, e duas execuções se apagam.
 
 **Toda mudança de tela vem com e2e.** O spec abre a tela no WordPress de verdade, nas três larguras, faz o fluxo que mudou, roda o axe na parte que desenhamos e confere que não há rolagem horizontal. O e2e precisa de `FLEXIFY_DASHBOARD_WP_CLI` no `.env` da raiz (veja `.env.example`); ele cria um administrador de teste, liga ou desliga o WooCommerce e, no fim, devolve o site como encontrou.
 
@@ -256,16 +265,15 @@ String nova visível ao usuário: regenerar o POT e traduzir (`languages/`, veja
 
 ## 9. Testes que seguram padrão
 
-Alguns padrões aqui são verificados por teste, porque comentário não segura nada. Ficam em `app/tests/conventions`, leem o código como texto (`.vue`, `.ts`, `.js` de `app/src`, menos o legado React) e falham dizendo o que usar no lugar:
+Alguns padrões aqui são verificados por teste, porque comentário não segura nada. Ficam em `app/tests/conventions`, leem o código como texto (`.vue`, `.ts`, `.js` de `app/src`) e falham dizendo o que usar no lugar:
 
 - controle HTML cru, ou classe que estiliza controle nativo, fora de `app/src/ui`;
 - raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
-- sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`);
+- sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`, ids `ag-`);
+- variável `--fd-ui-*` lida e não declarada (`css-variables.test.ts`);
 - leitura de markup do WordPress (`DOMParser`, `#adminmenu`, `#wpadminbar`, `.notice`…).
 
 Cada regra é uma função pura que roda duas vezes: sobre violações escritas no próprio teste, para **provar que pega alguma coisa**, e sobre a árvore real, onde não pode achar nada. Regra nova segue o mesmo formato. Um teste que varre a árvore errada passa sem olhar nada — por isso há também um teste que confere que o leitor achou arquivos.
-
-O legado React mantém os testes dele (`app/src/react/**/{icons,scales,controls}.test.ts`) até ser removido.
 
 ---
 
@@ -280,4 +288,4 @@ O legado React mantém os testes dele (`app/src/react/**/{icons,scales,controls}
 | API de cartões do painel | [docs/dashboard-card-api.md](docs/dashboard-card-api.md) |
 | WooCommerce | [docs/woocommerce.md](docs/woocommerce.md) |
 | Plano de padronização | [docs/planejamento-padronizacao-ui-api.md](docs/planejamento-padronizacao-ui-api.md) |
-| Plano da 2.1.0 em Vue (em curso) | [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md) |
+| Plano da 2.1.0 em Vue (concluído) | [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md) |

@@ -30,7 +30,7 @@ As variáveis guardam canais RGB (`--fd-accent-500: 0 138 255`) e são impressas
 
 - Fonte padrão: **Outfit** (auto-hospedada). A fonte pode ser trocada nas configurações (`--fd-font-sans`).
 - Escala: `text-title-2xl` (72/90), `text-title-xl` (60/72), `text-title-lg` (48/60), `text-title-md` (36/44), `text-title-sm` (30/38), `text-title-xs` (24/32), `text-theme-xl` (20/30), `text-theme-lg` (18/28), `text-theme-md` (16/24), `text-theme-sm` (14/20), `text-theme-xs` (12/18), `text-theme-2xs` (10/14).
-- **É a única escala.** A crua do Tailwind (`text-sm`, `text-base`, `text-2xl`…) não se usa, e `app/src/react/ui/scales.test.ts` falha se ela aparecer. Tamanho por tag (`h1`–`h6`, `p`, `small`) em [AGENTS.md](../AGENTS.md).
+- **É a única escala.** A crua do Tailwind (`text-sm`, `text-base`, `text-2xl`…) não se usa, e o teste de padrão em `app/tests/conventions` falha se ela aparecer. Tamanho por tag (`h1`–`h6`, `p`, `small`) em [AGENTS.md](../AGENTS.md).
 
 | Elemento | Classes |
 |---|---|
@@ -61,12 +61,12 @@ A classe `.dark` no `<html>` ativa as variantes `dark:`.
 
 ## Gráficos
 
-- **ApexCharts** (`react-apexcharts`) é importado sob demanda (`lazy`), porque é a dependência mais pesada da tela. O gráfico recebe `key={isDark ? 'dark' : 'light'}`: remontar é o que faz o Apex pegar as cores novas. `RevenueChart.tsx` e `cards/ecommerce.tsx` são os exemplos.
-- **Cores:** `accentColor()` lê a cor de destaque dos tokens (`--fd-accent-*`), e `SERIES_COLORS` vem depois dela para séries categóricas. Os dois ficam em `features/dashboard/charts.ts`.
-- **Gráficos pequenos** (sparkline, meia-rosca de meta) são SVG, com a geometria em `charts.ts` e teste. Carregar o Apex para uma linha ou um arco custaria mais que o cartão.
+- **ApexCharts** fica em `app/src/charts/ApexChart.vue` e é importado com `import()` na montagem, porque é a dependência mais pesada do painel; o orçamento de bundle (`app/build/budget.test.ts`) falha se ele entrar na primeira carga de uma tela. O gráfico é redesenhado quando o esquema de cor muda, já que o Apex não lê variáveis CSS.
+- **Cores:** a cor de destaque e a de sucesso do TailAdmin por padrão; a prop `colors` troca as séries.
+- **Gráficos pequenos** (sparkline, barra, área, rosca) são SVG nossos: `Sparkline.vue`, `ChartBar.vue`, `ChartArea.vue`, `ChartDonut.vue`, com a geometria em `charts/scale.ts` e teste. Carregar o Apex para uma linha ou um arco custaria mais que o cartão.
 - **Grade:** `#F2F4F7` no claro e `#1D2939` no escuro, tracejada; o eixo X sem borda e sem marcas.
 
-## Extensões (React)
+## Extensões
 
 As variáveis `--fd-accent-*`, `--fd-base-*` e `--fd-font-sans` são públicas e podem ser usadas por cards e componentes de terceiros: `color: rgb(var(--fd-accent-500))`. O filtro PHP `flexify-dashboard/theme/tokens` permite ajustar as declarações.
 
@@ -74,15 +74,15 @@ As variáveis `--fd-accent-*`, `--fd-base-*` e `--fd-font-sans` são públicas e
 
 | Área | Implementação | Regras |
 |---|---|---|
-| Sidebar | `react/shell/AppSidebar.tsx` | 290 px expandida / 90 px recolhida; recolhida expande ao passar o mouse (sobrepõe o conteúdo). Abaixo de `lg` vira painel lateral (`Sheet`) aberto pelo botão de menu. Com `sidebar_resizable`, a borda arrasta entre 220 e 400 px (`shell/menu/useSidebarWidth.ts`). Com `enable_admin_menu_search`, um filtro no topo (`shell/menu/filterMenu.ts`). Separador com nome vira título de grupo. |
-| Itens de menu | `react/shell/SidebarItem.tsx` | Ativo `bg-brand-50 text-brand-500`, inativo `text-gray-700 hover:bg-gray-100`; submenu recuado `ms-9`; contadores em badge `brand`. |
-| Header | `react/shell/AppToolbar.tsx` | `bg-white border-b`, botão para recolher a sidebar, busca (`Ctrl/⌘ K`), barra do WP desenhada a partir de `WP_Admin_Bar`, alternância claro/escuro e menu do usuário (perfil, site, configurações, tema, sair). |
-| Barra de anúncio | `react/shell/notices/AnnouncementBar.tsx` | Abaixo do header, o aviso do plugin marcado como barra (`display: bar`), um por vez. |
-| Conteúdo | `react/shell/AppShell.tsx` | Fundo `bg-gray-50 dark:bg-gray-900`. |
+| Sidebar | `shell/AppSidebar.vue`, `shell/SidebarMenu.vue` | 290 px expandida / 90 px recolhida; recolhida expande ao passar o mouse (sobrepõe o conteúdo). Abaixo de `lg` vira gaveta. Com `sidebar_resizable`, a borda arrasta; com `enable_admin_menu_search`, um filtro no topo. Separador com nome vira título de grupo. O menu vem do JSON que o PHP imprime (`shell/useAdminMenu.ts`). |
+| Header | `shell/AppTopbar.vue`, `shell/WpToolbar.vue` | Botão para recolher a sidebar, busca (`Ctrl/⌘ K`), barra do WP desenhada a partir de `WP_Admin_Bar`, notificações, alternância claro/escuro e menu do usuário. |
+| Barra inferior | `shell/AppTabBar.vue` | No celular: os destinos principais e "Mais", acima da área segura. |
+| Barra de anúncio | `shell/AnnouncementBar.vue` | Abaixo do header, o aviso do plugin marcado como barra (`display: bar`), um por vez. |
+| Conteúdo | `shell/AppShell.vue`, `shell/PageShell.vue` | Fundo `bg-gray-50 dark:bg-gray-900`. `PageShell` monta em cada tela os hosts da confirmação, da biblioteca de mídia e dos toasts. |
 
 ## Movimento
 
-Popovers, sheets e modais entram com `fade-in` curto (`tw-animate-css`). Com `prefers-reduced-motion: reduce`, toda animação e transição vai a zero, menos o spinner (`globals.css`). Enquanto uma rota carrega, a tela mostra `PageSkeleton` (cabeçalho e cartão de linhas), não um spinner no meio.
+Popovers, menus e tooltips entram com um `fade-in` curto (`animate-fd-fade-in`). Com `prefers-reduced-motion: reduce`, toda animação e transição vai a zero, menos o spinner (`globals.css`). Enquanto os dados chegam, a tela mostra `Skeleton` no lugar e no tamanho do que vai aparecer, não um spinner no meio: esqueleto de outro tamanho empurra a tela quando o dado chega (o e2e `performance.e2e.ts` mede esse deslocamento).
 
 > Classes utilitárias **não se aplicam ao próprio elemento** `.flexify-dashboard-isolation` (o escopo vale para descendentes). Use uma regra CSS dedicada, como `.fd-sidebar-container`.
 
@@ -93,4 +93,4 @@ Popovers, sheets e modais entram com `fade-in` curto (`tw-animate-css`). Com `pr
 - `theme/wp-admin-legacy.css` — regras herdadas (dashboard, site health, metaboxes, integrações de plugins).
 - `theme/tailadmin-wp.css` — receitas do TailAdmin para títulos, botões (`.button`, `.button-primary`, `.page-title-action`), campos, avisos (`.notice`), abas (`.nav-tab`), tabelas (`.wp-list-table`), metaboxes (`.postbox`) e WooCommerce (`mark.instock`, `mark.order-status`, abas de dados do produto).
 
-Todas as regras ficam na camada `fd-theme` e usam `:not(:where(.flexify-dashboard-isolation *))` para não afetar as telas React. A ordem das camadas é `wordpress-base < base < fd-theme < theme < components < utilities < fd-isolation`, declarada em `globals.css` e em `Plugin::layer_wordpress_styles()`.
+Todas as regras ficam na camada `fd-theme` e usam `:not(:where(.flexify-dashboard-isolation *))` para não afetar as telas do plugin. A ordem das camadas é `wordpress-base < base < fd-theme < theme < components < utilities < fd-isolation`, declarada em `globals.css` e em `Plugin::layer_wordpress_styles()`.

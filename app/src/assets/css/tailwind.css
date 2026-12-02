@@ -12,7 +12,6 @@
  */
 
 @import 'tailwindcss/theme.css' theme(reference);
-@import 'tw-animate-css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -286,5 +285,18 @@
 
 	&::-webkit-scrollbar {
 		display: none;
+	}
+}
+
+/*
+ * Long lists: the items past the first twelve, which no screen shows on load, skip layout and
+ * paint until they come near the viewport. Each keeps a placeholder height (`--fd-defer-size`, the
+ * item's usual height) and then remembers its real one, so the scrollbar does not jump. The first
+ * items render as usual: deferring what is on screen would delay the first paint instead.
+ */
+@utility defer-offscreen {
+	& > :nth-child(n + 13) {
+		content-visibility: auto;
+		contain-intrinsic-size: auto none auto var(--fd-defer-size, 8rem);
 	}
 }

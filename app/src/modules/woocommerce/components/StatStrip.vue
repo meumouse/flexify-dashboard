@@ -46,9 +46,13 @@ const tones: Record<NonNullable<StatItem['tone']>, string> = {
 				@click="item.clickable && emit('select', item)"
 			>
 				<span class="text-theme-xs text-ui-muted">{{ item.label }}</span>
-				<Skeleton v-if="loading" width="4rem" height="1.75rem" />
+				<Skeleton v-if="loading" width="4rem" height="var(--fd-text-xl-leading)" />
 				<span v-else :class="['text-theme-xl font-semibold tabular-nums', tones[item.tone ?? 'default']]">{{ item.value }}</span>
-				<span v-if="item.hint && !loading" class="text-theme-xs text-ui-muted">{{ item.hint }}</span>
+				<!-- The hint's line is held while loading: the strip growing when the numbers arrive pushed the list down. -->
+				<template v-if="item.hint">
+					<Skeleton v-if="loading" width="5rem" height="var(--fd-text-xs-leading)" />
+					<span v-else class="text-theme-xs text-ui-muted">{{ item.hint }}</span>
+				</template>
 			</component>
 		</li>
 	</ul>

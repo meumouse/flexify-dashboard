@@ -85,7 +85,7 @@ const captionId = `fd-table-${useId()}-caption`;
     </div>
 
     <!-- Phones: one stacked block per row. -->
-    <ul class="flex flex-col @3xl:hidden">
+    <ul class="defer-offscreen flex flex-col [--fd-defer-size:9rem] @3xl:hidden">
       <template v-if="loading">
         <li v-for="index in 3" :key="index" class="border-t border-(--fd-ui-table-row-border) p-4 first:border-t-0"><Skeleton :lines="3" /></li>
       </template>

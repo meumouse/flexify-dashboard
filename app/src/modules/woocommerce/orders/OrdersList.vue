@@ -494,8 +494,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 			<OrdersBoard v-if="board" :params="searchParams" :counts="summary?.counts ?? {}" @open="openDetails" />
 
 			<template v-else>
-				<div v-if="rows.length" class="flex items-center gap-3 px-4 pt-3 @3xl:px-5">
-					<Checkbox v-model="allSelected" :label="__('Select all on this page')" />
+				<!-- Also there during the first load, so the table does not move down when the rows arrive. -->
+				<div v-if="rows.length || firstLoad" class="flex items-center gap-3 px-4 pt-3 @3xl:px-5">
+					<Checkbox v-model="allSelected" :label="__('Select all on this page')" :disabled="!rows.length" />
 				</div>
 
 				<Table :columns="columns" :rows="rows" row-key="id" :loading="firstLoad" :error="orders.error.value" :caption="__('Orders')">
