@@ -13,7 +13,7 @@ import { toIconRef } from '@/ui/icons/registry';
 import SearchBox from '@/modules/users/SearchBox.vue';
 import { useRouteFilters, useUnsavedChanges } from '@/modules/users/useRouteFilters';
 import SettingField from './SettingField.vue';
-import { useSaveSettings, useStoredSettings } from './api';
+import { useLicence, useSaveSettings, useStoredSettings } from './api';
 import { groupCategories, settingsCategories } from './categories';
 import { countByCategory, hasChanges, settingDefinitions, visibleSettings, type Settings } from './schema';
 
@@ -56,9 +56,9 @@ const shown = computed(() => visibleSettings(definitions, draft.value ?? {}, cur
 const dangerous = computed(() => current.value.value === 'advanced' && !search.value);
 
 // The licence decides what the site may use; without one those settings are shown but cannot be
-// changed, which is more honest than hiding them. The key is read from the stored option: the page
-// never prints it.
-const licensed = computed(() => Boolean(draft.value?.license_key));
+// changed, which is more honest than hiding them. Whether it is active is what MDS last said.
+const licence = useLicence();
+const licensed = computed(() => Boolean(licence.data.value?.active));
 
 const sectionOptions = computed(() => categories.map((item) => ({ value: item.value, label: item.label, meta: item.group })));
 

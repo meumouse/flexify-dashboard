@@ -3,13 +3,41 @@ import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } 
 import { wp } from './support/wp';
 
 /**
- * The plugins screen: the installed list drawn from the page, the views in the address, and a plugin
- * switched on and off. Only the sample plugin the fixture writes is switched — never WooCommerce or
- * this plugin, which the rest of the suite runs on.
+ * The plugins screen: the installed plugins as cards drawn from the page, the views in the address, a
+ * plugin switched on and off from its card, the two ways to add one, and the MeuMouse.com extensions.
+ * Only the sample plugin the fixture writes is switched — never WooCommerce or this plugin, which the
+ * rest of the suite runs on.
+ *
+ * WordPress.org and the MDS catalog are outside services: their answers are stubbed here, so what is
+ * tested is this screen, not their uptime. The PHP route of the catalog is checked by its own tests.
  */
 
 const ROOT = '#fd-plugins-page';
 const PAGE = 'admin.php?page=plugin-manager';
+const SAMPLE_NAME = 'E2E Sample Plugin';
+
+/** Featured plugins as the WordPress.org directory answers them. */
+const FEATURED = {
+	plugins: [
+		{ slug: 'e2e-featured', name: 'E2E Featured', short_description: 'A featured plugin.', author: 'E2E', version: '1.2.3', rating: 90, active_installs: 1000, icons: {}, homepage: 'https://example.org/e2e-featured' },
+	],
+};
+
+/** The MeuMouse.com extensions as `flexify-dashboard/v1/extensions` answers them. */
+const EXTENSIONS = {
+	stale: false,
+	fetched_at: 0,
+	items: [
+		{
+			slug: 'wc-bling-erp', name: 'Bling ERP para WooCommerce', description: 'Sincroniza pedidos e estoque.', category: 'ERP', distribution: 'licensed', version: '1.2.0',
+			requires: '7.0', requires_php: '8.1', homepage: '', purchase_url: 'https://meumouse.com/plugins/bling/', logo_url: '', installed: false, active: false, file: '', installed_version: '', installable: false,
+		},
+		{
+			slug: 'wc-flexify-checkout', name: 'Flexify Checkout para WooCommerce', description: '', category: '', distribution: 'free', version: '6.0.0',
+			requires: '6.0', requires_php: '8.1', homepage: '', purchase_url: '', logo_url: '', installed: false, active: false, file: '', installed_version: '', installable: true,
+		},
+	],
+};
 
 let sample = '';
 
@@ -34,18 +62,30 @@ test('the plugins screen renders the installed list, accessible and within the w
 	expect(errors).toEqual([]);
 });
 
-test('a plugin is activated and deactivated', async ({ page }) => {
+test('a plugin is switched on and off from its card', async ({ page }) => {
 	await openAdmin(page, PAGE);
 
-	const row = page.locator(`[data-fd-plugin="${sample}"]`);
+	const card = page.locator(`[data-fd-plugin="${sample}"]`);
+	const toggle = card.getByRole('switch', { name: `${SAMPLE_NAME} is active` });
 
-	await row.getByRole('button', { name: 'Activate' }).click();
+	await expect(toggle).toHaveAttribute('aria-checked', 'false');
+	await toggle.click();
 	await expect(page.getByText('Plugin activated')).toBeVisible();
-	await expect(row.getByText('Active', { exact: true })).toBeVisible();
+	await expect(toggle).toHaveAttribute('aria-checked', 'true');
 
-	await row.getByRole('button', { name: 'Deactivate' }).click();
+	await toggle.click();
 	await expect(page.getByText('Plugin deactivated')).toBeVisible();
-	await expect(row.getByRole('button', { name: 'Activate' })).toBeVisible();
+	await expect(toggle).toHaveAttribute('aria-checked', 'false');
+});
+
+test('Manage gathers what can be done to a plugin', async ({ page }) => {
+	await openAdmin(page, PAGE);
+	await page.locator(`[data-fd-plugin="${sample}"]`).getByRole('button', { name: `Manage ${SAMPLE_NAME}` }).click();
+
+	await expect(page.getByRole('menuitem', { name: /auto-updates/ })).toBeVisible();
+	await expect(page.getByRole('menuitem', { name: 'Delete' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('menuitem', { name: 'Delete' })).toBeHidden();
 });
 
 test('the view travels in the address', async ({ page }) => {
@@ -54,10 +94,46 @@ test('the view travels in the address', async ({ page }) => {
 
 	await expect(page).toHaveURL(/view=inactive/);
 	await expect(page.locator(`[data-fd-plugin="${sample}"]`)).toBeVisible();
-	// Only switched-off plugins: no row in this view carries the "Active" badge.
-	await expect(page.locator('[data-fd-plugin]').getByText('Active', { exact: true })).toHaveCount(0);
+	// Only switched-off plugins: no card in this view has its switch on.
+	await expect(page.locator('[data-fd-plugin] [role="switch"][aria-checked="true"]')).toHaveCount(0);
+});
 
-	await page.getByRole('tab', { name: 'Add new' }).click();
-	await expect(page.getByRole('searchbox', { name: 'Search the plugin directory' })).toBeVisible();
+test('Add plugin offers an upload and the directory, which opens on the featured plugins', async ({ page }) => {
+	await page.route('https://api.wordpress.org/plugins/info/1.2/**', (route) => route.fulfill({ json: FEATURED }));
+	await openAdmin(page, PAGE);
+
+	await page.locator(ROOT).getByRole('button', { name: 'Add plugin', exact: true }).click();
+	await page.getByRole('menuitem', { name: 'Upload plugin' }).click();
+
+	const upload = page.getByRole('dialog', { name: 'Upload plugin' });
+
+	await expect(upload).toBeVisible();
+	await expectAccessible(page, 'dialog[open]');
+	await page.keyboard.press('Escape');
+	await expect(upload).toBeHidden();
+
+	await page.locator(ROOT).getByRole('button', { name: 'Add plugin', exact: true }).click();
+	await page.getByRole('menuitem', { name: 'Search WordPress.org' }).click();
+
+	await expect(page).toHaveURL(/view=add/);
+	await expect(page.getByRole('heading', { name: 'Featured plugins' })).toBeVisible();
+	await expect(page.locator('[data-fd-repo-plugin="e2e-featured"]')).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Install E2E Featured' })).toBeVisible();
 	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
+});
+
+test('the MeuMouse.com tab lists the extensions, with what each one can do here', async ({ page }) => {
+	await page.route('**/wp-json/flexify-dashboard/v1/extensions**', (route) => route.fulfill({ json: EXTENSIONS }));
+	await openAdmin(page, `${PAGE}#/?view=meumouse`);
+
+	const licensed = page.locator('[data-fd-extension="wc-bling-erp"]');
+
+	await expect(licensed).toBeVisible();
+	await expect(licensed.getByText('Sincroniza pedidos e estoque.')).toBeVisible();
+	await expect(licensed.getByRole('link', { name: /Get it/ })).toHaveAttribute('href', 'https://meumouse.com/plugins/bling/');
+	await expect(page.locator('[data-fd-extension="wc-flexify-checkout"]').getByRole('button', { name: 'Install Flexify Checkout para WooCommerce' })).toBeVisible();
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
 });

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { button, mountForTest, printBootPage, settle, stubFetch } from '@/modules/users/testing';
 import PluginsApp from './PluginsApp.vue';
-import { formatInstalls, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, type Plugin } from './plugins';
+import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, siteHost, type Extension, type Plugin } from './plugins';
 import { routes } from './routes';
 
 const plugin = (name: string, file: string, folder: string, active: boolean, update = false): Plugin => ({
@@ -30,6 +30,31 @@ const installed: Plugin[] = [
 	{ ...plugin('Yoast SEO', 'wordpress-seo/wp-seo.php', 'wordpress-seo', false, true), new_version: '2.0.0' },
 ];
 
+/** One MeuMouse.com extension as `flexify-dashboard/v1/extensions` lists it. */
+const extension = (overrides: Partial<Extension> & Pick<Extension, 'slug' | 'name'>): Extension => ({
+	description: '',
+	category: '',
+	distribution: 'licensed',
+	version: '1.0.0',
+	requires: '6.0',
+	requires_php: '8.1',
+	homepage: '',
+	purchase_url: '',
+	logo_url: '',
+	installed: false,
+	active: false,
+	file: '',
+	installed_version: '',
+	installable: false,
+	...overrides,
+});
+
+const extensions: Extension[] = [
+	extension({ slug: 'wc-bling-erp', name: 'Bling ERP para WooCommerce', description: 'Sincroniza pedidos e estoque com o Bling.', purchase_url: 'https://meumouse.com/plugins/bling/' }),
+	extension({ slug: 'wc-flexify-checkout', name: 'Flexify Checkout para WooCommerce', distribution: 'free', installable: true }),
+	extension({ slug: 'joinotify', name: 'Joinotify', installed: true, active: true, file: 'joinotify/joinotify.php', installed_version: '1.4.0' }),
+];
+
 const information = {
 	name: 'WooCommerce',
 	slug: 'woocommerce',
@@ -53,10 +78,23 @@ const respond = ({ url, method }: { url: string; method: string }) => {
 		return { success: true };
 	}
 
+	if (url.includes('/extensions')) {
+		return { items: extensions, stale: false, fetched_at: 0 };
+	}
+
 	return url.includes('plugin/information/') ? information : { success: true, plugins: Object.fromEntries(installed.map((item) => [item.slug, item])) };
 };
 
 const row = (file: string) => document.querySelector<HTMLElement>(`[data-fd-plugin="${file}"]`)!;
+
+/** Open a card's "Manage" menu; its items are drawn only while it is open. */
+async function manage(name: string, file: string): Promise<void> {
+	button(`Manage ${name}`, row(file)).click();
+	await settle();
+}
+
+/** The items of the menu that is open. */
+const menuItems = () => [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')];
 
 beforeEach(() => printBootPage());
 
@@ -103,14 +141,15 @@ describe('plugins screen', () => {
 
 		const tabs = [...document.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent?.replace(/\s+/g, ' ').trim());
 
-		expect(tabs).toEqual(['Installed 2', 'Active 1', 'Inactive 1', 'Updates 1', 'Add new']);
+		expect(tabs).toEqual(['Installed 2', 'Active 1', 'Inactive 1', 'Updates 1', 'MeuMouse.com', 'WordPress.org']);
 	});
 
 	it('deactivates the plugin that is on', async () => {
 		const sent = stubFetch(respond);
 
 		await mountForTest(PluginsApp, routes);
-		button('Deactivate', row('woocommerce/woocommerce.php')).click();
+		// The card's switch says whether the plugin is on; turning it off deactivates it.
+		button('WooCommerce is active', row('woocommerce/woocommerce.php')).click();
 		await settle();
 
 		const writes = sent.filter((request) => request.method !== 'GET');
@@ -123,8 +162,14 @@ describe('plugins screen', () => {
 		stubFetch(respond);
 		await mountForTest(PluginsApp, routes);
 
-		expect(() => button('Update', row('woocommerce/woocommerce.php'))).toThrow();
-		expect(button('Update', row('wordpress-seo/wp-seo.php'))).toBeTruthy();
+		await manage('WooCommerce', 'woocommerce/woocommerce.php');
+		expect(menuItems().some((item) => item.textContent?.includes('Update'))).toBe(false);
+
+		document.body.click();
+		await settle();
+
+		await manage('Yoast SEO', 'wordpress-seo/wp-seo.php');
+		expect(menuItems().some((item) => item.textContent?.trim() === 'Update to 2.0.0')).toBe(true);
 	});
 
 	it('filters by view from the address', async () => {
@@ -146,11 +191,13 @@ describe('what the legacy table shows', () => {
 		expect(icons).toEqual(['https://ps.w.org/woocommerce/assets/icon.svg']);
 	});
 
-	it('lists the links the plugin adds, with their words', async () => {
+	it('lists the links the plugin adds, with their words, under Manage', async () => {
 		stubFetch(respond);
 		await mountForTest(PluginsApp, routes);
 
-		const links = [...row('woocommerce/woocommerce.php').querySelectorAll('a')];
+		await manage('WooCommerce', 'woocommerce/woocommerce.php');
+
+		const links = menuItems().filter((item) => item.tagName === 'A');
 		const settings = links.find((link) => link.textContent?.trim() === 'Settings');
 		const docs = links.find((link) => link.textContent?.trim() === 'Docs & guides');
 
@@ -158,11 +205,12 @@ describe('what the legacy table shows', () => {
 		expect(docs?.getAttribute('target')).toBe('_blank');
 	});
 
-	it('opens "View details" on the plugin card', async () => {
+	it('opens "View details" from the Manage menu of the card', async () => {
 		stubFetch(respond);
 		await mountForTest(PluginsApp, routes);
 
-		button('View details', row('woocommerce/woocommerce.php')).click();
+		await manage('WooCommerce', 'woocommerce/woocommerce.php');
+		button('View details').click();
 		await settle();
 
 		expect(document.body.textContent).toContain('Sell anything.');
@@ -193,5 +241,75 @@ describe('what the legacy table shows', () => {
 
 		expect(row('hello/hello.php').textContent).toContain('Hello Dolly');
 		expect(fetch).not.toHaveBeenCalled();
+	});
+});
+
+describe('the ways to add a plugin', () => {
+	it('offers an upload and the WordPress.org directory, which opens on the featured plugins', async () => {
+		const sent = stubFetch(respond);
+
+		await mountForTest(PluginsApp, routes);
+		button('Add plugin').click();
+		await settle();
+
+		expect([...document.querySelectorAll('[role="menuitem"]')].map((item) => item.textContent?.trim())).toEqual(['Upload plugin', 'Search WordPress.org']);
+
+		button('Search WordPress.org').click();
+		await settle();
+
+		expect(document.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toContain('WordPress.org');
+		expect(document.body.textContent).toContain('Featured plugins');
+		expect(sent.some((request) => request.url.includes('api.wordpress.org') && request.url.includes('request%5Bbrowse%5D=featured'))).toBe(true);
+	});
+
+	it('asks the directory for the featured plugins with nothing typed, and for the search otherwise', () => {
+		expect(repositoryUrl('').searchParams.get('request[browse]')).toBe('featured');
+		expect(repositoryUrl('').searchParams.has('request[search]')).toBe(false);
+		expect(repositoryUrl(' seo ').searchParams.get('request[search]')).toBe('seo');
+		expect(repositoryUrl('seo').searchParams.has('request[browse]')).toBe(false);
+	});
+});
+
+describe('MeuMouse.com extensions', () => {
+	it('lists the catalog, with what each one can do on this site', async () => {
+		stubFetch(respond);
+		await mountForTest(PluginsApp, routes, '/?view=meumouse');
+
+		const card = (slug: string) => document.querySelector<HTMLElement>(`[data-fd-extension="${slug}"]`)!;
+
+		// Licensed: bought on its page.
+		expect(card('wc-bling-erp').textContent).toContain('Sincroniza pedidos e estoque com o Bling.');
+		expect(card('wc-bling-erp').querySelector('a[target="_blank"][href="https://meumouse.com/plugins/bling/"]')).not.toBeNull();
+		// Free with a package: installed from here.
+		expect(button('Install Flexify Checkout para WooCommerce', card('wc-flexify-checkout'))).toBeTruthy();
+		// Already here: switched on or off.
+		expect(button('Joinotify is active', card('joinotify')).getAttribute('aria-checked')).toBe('true');
+	});
+
+	it('installs a free extension by its slug, never by an address from the page', async () => {
+		const sent = stubFetch(respond);
+
+		await mountForTest(PluginsApp, routes, '/?view=meumouse');
+		button('Install Flexify Checkout para WooCommerce').click();
+		await settle();
+
+		const writes = sent.filter((request) => request.method !== 'GET');
+
+		expect(writes).toHaveLength(1);
+		expect(writes[0].url).toMatch(/extensions\/install\/wc-flexify-checkout$/);
+		expect(writes[0].body).toBeFalsy();
+	});
+
+	it('finds an extension by its name, description or category', () => {
+		expect(filterExtensions(extensions, 'bling').map((item) => item.slug)).toEqual(['wc-bling-erp']);
+		expect(filterExtensions(extensions, 'estoque').map((item) => item.slug)).toEqual(['wc-bling-erp']);
+		expect(filterExtensions(extensions, '')).toHaveLength(3);
+	});
+
+	it('names a site by its host and an extension without a logo by its initials', () => {
+		expect(siteHost('https://www.meumouse.com/plugins/bling/')).toBe('meumouse.com');
+		expect(siteHost('not a url')).toBe('');
+		expect(initialsOf('Bling ERP para WooCommerce')).toBe('BE');
+		expect(initialsOf('Joinotify')).toBe('J');
 	});
 });

@@ -489,3 +489,19 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
   - unidade em `widgets/widgets.test.ts`;
   - e2e em `integrations.e2e.ts` com um mu-plugin de teste (`fixtures.php integrations`) que dá os plugins como ativos, concede as capacidades e responde às rotas sem dados: as 21 definições passam pelo registro e são desenhadas sem erro, com axe e sem rolagem horizontal, nas abas Visão geral e e-Commerce; sem o mu-plugin, nenhuma aparece.
 - **Rotas que faltam** (a pedir no repositório de cada plugin): estatísticas do Inter, do HubGo, do Joinotify e do Account Genius, e ofertas do Checkout Pro.
+
+### Plugins e MDS ✅
+
+- **Tela de plugins em cartões**, no padrão de "integrações" do TailAdmin: ícone, site de origem no canto, nome, descrição e, no rodapé, "Gerenciar" (os links do próprio plugin, detalhes, atualização, atualização automática, exclusão) e o interruptor que liga e desliga.
+  - "Adicionar plugin" abre duas opções: enviar um .zip (num `<dialog>` com a área de soltar) e buscar no WordPress.org.
+  - O WordPress.org abre nos plugins em destaque (`browse=featured`), como a tela "Adicionar plugins" do núcleo; a busca começa em duas letras.
+  - A aba **MeuMouse.com** lista as extensões do catálogo público do MDS (`Rest\Extensions`, `GET flexify-dashboard/v1/extensions`): pedido só quando a aba abre, guardado por seis horas, com a última cópia boa guardada à parte para quando o MDS não responde. Cada uma diz se está instalada e ativa; as gratuitas com pacote público instalam daqui (o endereço do pacote vem do catálogo que o servidor buscou, nunca da requisição); as licenciadas levam à página de compra.
+- **Licença e atualizações pelo MDS** (`Distribution\Mds`, SDK `meumouse/mds-php-sdk` 1.4): substitui o cliente de licença e o atualizador da 2.0 (`License\LicenseService` e `Update\Updater`, removidos). O produto é registrado em `mds_sdk_loaded`, depois de o SDK eleger a cópia mais nova entre os plugins MeuMouse; fica inerte sem chaves ou sem a extensão sodium. Host e chaves são os públicos que o Parcelas Customizadas já distribui (`cloud.meumouse.com`), e o wp-config.php pode trocá-los.
+  - As rotas `license/*` continuam, agora respondidas pelo SDK e todas com o mesmo estado (`LicenseManager::state`); a chave nunca volta inteira.
+  - A chave guardada pela 2.0 é oferecida no campo para ser ativada no MDS pela pessoa, nunca por trás dela; o resto do estado antigo é apagado uma vez.
+  - O que depende de licença nas configurações passa a seguir o estado do MDS.
+- **mds-api** (branch `feature/public-catalog-summary`): o catálogo público responde `summary`, `category` e `purchase_url`, publicados em `metadata.public` de cada produto. A `description` continua interna, como os testes da API já exigiam.
+- **Achados:**
+  - o hover do botão primário não tinha cor no esquema claro: a variável só existia no escuro, e o botão ficava branco sobre o cartão branco. O secundário, o contornado e o fantasma nem tinham variável de hover. Um teste de convenção agora exige que toda variável `--fd-ui-*` lida seja declarada, e achou mais onze (links, navegação, tabela, menu, breadcrumb, métrica, foco do campo);
+  - três cores ainda liam `--ag-color-primary`, sobra do Account Genius: o fundo do item ativo da navegação, o painel do login e o cartão de crédito. Outro teste de convenção proíbe `var(--ag-`.
+- **Testes:** unidade em `plugins.test.ts` (cartões, "Gerenciar", menu de adicionar, catálogo e seus três estados), `settings/licence.test.ts` e `tests/conventions/css-variables.test.ts`; e2e em `plugins.e2e.ts` com o WordPress.org e o catálogo respondidos por stubs.

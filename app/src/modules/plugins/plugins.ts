@@ -213,3 +213,115 @@ export function formatDay(value: string): string {
 
 	return Number.isNaN(day.getTime()) ? value : day.toLocaleDateString(document.documentElement.lang || undefined, { dateStyle: 'medium' });
 }
+
+/** A MeuMouse.com extension, from the MDS catalog (`flexify-dashboard/v1/extensions`). */
+export interface Extension {
+	slug: string;
+	name: string;
+	/** Empty until the catalog publishes one. */
+	description: string;
+	category: string;
+	distribution: 'free' | 'licensed';
+	version: string;
+	requires: string;
+	requires_php: string;
+	homepage: string;
+	purchase_url: string;
+	logo_url: string;
+	installed: boolean;
+	active: boolean;
+	/** The plugin file on this site, when it is installed. */
+	file: string;
+	installed_version: string;
+	/** A free extension with a public package, which this site can install by itself. */
+	installable: boolean;
+}
+
+/** What `flexify-dashboard/v1/extensions` answers. */
+export interface ExtensionCatalog {
+	items: Extension[];
+	/** The catalog did not answer: these are the last items that arrived. */
+	stale: boolean;
+	fetched_at: number;
+}
+
+/** Where a licensed extension is bought when the catalog names no page of its own. */
+export const MEUMOUSE_STORE_URL = 'https://meumouse.com/';
+
+/**
+ * The address of the WordPress.org directory for what was typed: the search, or — with nothing
+ * typed, as the core "Add Plugins" screen opens — the featured plugins.
+ *
+ * @param search What was typed.
+ * @param perPage How many plugins.
+ */
+export function repositoryUrl(search: string, perPage = 12): URL {
+	const url = new URL('https://api.wordpress.org/plugins/info/1.2/');
+	const term = search.trim();
+
+	url.searchParams.set('action', 'query_plugins');
+
+	if (term) {
+		url.searchParams.set('request[search]', term);
+	} else {
+		url.searchParams.set('request[browse]', 'featured');
+	}
+
+	url.searchParams.set('request[page]', '1');
+	url.searchParams.set('request[per_page]', String(perPage));
+	url.searchParams.set('request[fields][short_description]', '1');
+	url.searchParams.set('request[fields][icons]', '1');
+
+	return url;
+}
+
+/**
+ * The host of a site, for the link in the corner of a card ("meumouse.com"), or empty when the
+ * address is not one.
+ *
+ * @param url An address.
+ */
+export function siteHost(url?: string | null): string {
+	if (!url) {
+		return '';
+	}
+
+	try {
+		return new URL(url).hostname.replace(/^www\./, '');
+	} catch {
+		return '';
+	}
+}
+
+/**
+ * The extensions that match what was typed, by name, description or category.
+ *
+ * @param items The catalog.
+ * @param search What was typed.
+ */
+export function filterExtensions(items: Extension[], search: string): Extension[] {
+	const term = search.trim().toLocaleLowerCase();
+
+	if (!term) {
+		return items;
+	}
+
+	return items.filter((item) => [item.name, item.description, item.category].some((text) => text.toLocaleLowerCase().includes(term)));
+}
+
+/**
+ * Initials for an extension without a logo ("Bling ERP para WooCommerce" → "BE").
+ *
+ * @param name The extension's name.
+ */
+export function initialsOf(name: string): string {
+	const words = name
+		.replace(/\b(para|for|de|do|da|e|and|the)\b/gi, ' ')
+		.split(/\s+/)
+		.filter(Boolean);
+
+	return words
+		.slice(0, 2)
+		.map((word) => word[0]?.toLocaleUpperCase() ?? '')
+		.join('');
+}

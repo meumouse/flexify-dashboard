@@ -66,14 +66,26 @@ export function useResetSettings() {
 	});
 }
 
-/** What `license/status` says about the licence. */
+/**
+ * The licence, as `license/*` answers it (`Rest\LicenseManager::state`): checked by MDS, the
+ * MeuMouse distribution service.
+ */
 export interface LicenceStatus {
-	license_key?: string;
-	status?: string;
-	type?: string;
-	expires?: string;
-	is_dev?: boolean;
-	features?: string[];
+	/** MDS runs on this site: the SDK is there, with its keys and the sodium extension. */
+	available: boolean;
+	active: boolean;
+	status: 'active' | 'inactive' | 'expired' | 'invalid' | 'unknown' | 'not_required';
+	/** The stored key with only its last characters showing, or empty. */
+	license_key: string;
+	/** The key the 2.0 licence client kept, offered to be activated on MDS. */
+	previous_key: string;
+	plan: string;
+	expires_at: string | null;
+	renew_url: string;
+	updates_allowed: boolean;
+	message: string;
+	/** Unix time of the last check. */
+	checked_at: number;
 }
 
 /** The licence of this site. */
@@ -93,10 +105,14 @@ export function useLicenceAction() {
 	const cache = useQueryCache();
 
 	return useMutation({
-		mutation: ({ route, licenseKey }: { route: 'activate' | 'deactivate'; licenseKey?: string }) =>
+		mutation: ({ route, licenseKey }: { route: 'activate' | 'deactivate' | 'validate'; licenseKey?: string }) =>
 			panel.request<LicenceStatus>('POST', `license/${route}`, licenseKey ? { license_key: licenseKey } : {}),
-		onSuccess: (_result, { route }) => {
-			toasts.success(route === 'activate' ? __('Licence activated') : __('Licence deactivated'));
+		onSuccess: (state, { route }) => {
+			const done = { activate: __('Licence activated'), deactivate: __('Licence deactivated'), validate: __('Licence checked') };
+
+			toasts.success(done[route]);
+			// Every route answers with the whole state: draw it now, then read it again in the background.
+			cache.setQueryData(settingsKeys.licence, state);
 			refreshQueries(cache, settingsKeys.licence);
 		},
 		onError: (error) => toasts.error(errorMessage(error)),

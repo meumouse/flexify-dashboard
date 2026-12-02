@@ -29,6 +29,7 @@ use MeuMouse\Flexify_Dashboard\Pages\Settings as SettingsPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\OrdersPage as WooCommerceOrdersPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\ProductsPage as WooCommerceProductsPage;
 use MeuMouse\Flexify_Dashboard\Pages\Analytics as AnalyticsPage;
+use MeuMouse\Flexify_Dashboard\Rest\Extensions;
 use MeuMouse\Flexify_Dashboard\Rest\LicenseManager;
 use MeuMouse\Flexify_Dashboard\Rest\ActivityLog as RestActivityLog;
 use MeuMouse\Flexify_Dashboard\Rest\AdminBar;
@@ -63,7 +64,6 @@ use MeuMouse\Flexify_Dashboard\Rest\WooCommerceCustomer;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceDashboard;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceProducts;
-use MeuMouse\Flexify_Dashboard\Update\Updater;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use MeuMouse\Flexify_Dashboard\Utility\ThemeTokens;
 
@@ -164,7 +164,6 @@ class Plugin {
      */
     private function boot_services() {
         new GlobalOptions();
-        new Updater();
         new RestLogout();
         new UserRoles();
         new UserSessions();
@@ -175,6 +174,7 @@ class Plugin {
         new SettingsPage();
         new SettingsManager();
         new LicenseManager();
+        new Extensions();
 
         $login_page = new Login();
 

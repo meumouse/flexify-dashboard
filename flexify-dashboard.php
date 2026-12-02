@@ -23,6 +23,9 @@ define( 'FLEXIFY_DASHBOARD_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
 require FLEXIFY_DASHBOARD_PLUGIN_PATH . 'admin/vendor/autoload.php';
 
+// Licence and updates through MDS: the SDK has to load now, before it elects its newest copy on plugins_loaded.
+MeuMouse\Flexify_Dashboard\Distribution\Mds::bootstrap( __FILE__ );
+
 // Load custom field helper functions (global functions for theme developers)
 require FLEXIFY_DASHBOARD_PLUGIN_PATH . 'admin/src/Rest/CustomFields/FieldHelpers.php';
 

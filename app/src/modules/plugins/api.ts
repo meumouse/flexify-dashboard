@@ -2,10 +2,11 @@ import { useMutation, useQuery, useQueryCache } from '@pinia/colada';
 import { toValue, type MaybeRefOrGetter } from 'vue';
 import { useApi } from '@/core/api';
 import { bootJson } from '@/core/boot';
+import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
 import { __ } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
-import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, type Plugin, type PluginInformation, type RepoPlugin } from './plugins';
+import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, type ExtensionCatalog, type Plugin, type PluginInformation, type RepoPlugin } from './plugins';
 import { refreshQueries } from '@/core/queries';
 
 /**
@@ -58,31 +59,60 @@ export function usePluginInformation(slug: MaybeRefOrGetter<string | null>) {
  * nonce of ours — which is why this one request does not go through the site's REST client. Nothing
  * of the site is sent, only what was typed.
  *
- * @param search What was typed; two letters at least.
+ * With nothing typed it lists the featured plugins, as the core "Add Plugins" screen opens; a search
+ * starts at two letters.
+ *
+ * @param search What was typed.
  */
 export function useRepositorySearch(search: MaybeRefOrGetter<string>) {
+	// One letter is not a search yet: the featured plugins stay.
+	const term = () => (toValue(search).trim().length > 1 ? toValue(search).trim() : '');
+
 	return useQuery({
-		key: () => ['plugin-repo', toValue(search)],
-		enabled: () => toValue(search).trim().length > 1,
+		key: () => ['plugin-repo', term() || 'featured'],
 		staleTime: 600_000,
 		query: async ({ signal }) => {
-			const url = new URL('https://api.wordpress.org/plugins/info/1.2/');
-
-			url.searchParams.set('action', 'query_plugins');
-			url.searchParams.set('request[search]', toValue(search).trim());
-			url.searchParams.set('request[page]', '1');
-			url.searchParams.set('request[per_page]', '12');
-			url.searchParams.set('request[fields][short_description]', '1');
-			url.searchParams.set('request[fields][icons]', '1');
-
-			const response = await fetch(url, { signal });
+			const response = await fetch(repositoryUrl(term()), { signal });
 
 			if (!response.ok) {
-				throw new Error(__('The plugin directory could not be reached.'));
+				throw new ApiError(__('The WordPress.org plugin directory could not be reached. Try again in a moment.'), 'repository_unreachable', response.status);
 			}
 
 			return (await response.json()) as { plugins: RepoPlugin[] };
 		},
+	});
+}
+
+/**
+ * The MeuMouse.com extensions, from the MDS catalog the site keeps for six hours. Asked only when
+ * the tab that shows them opens.
+ *
+ * @param enabled Whether the tab is open.
+ */
+export function useExtensions(enabled: MaybeRefOrGetter<boolean>) {
+	const { panel } = useApi();
+
+	return useQuery({
+		key: ['extensions'],
+		enabled: () => toValue(enabled),
+		staleTime: 600_000,
+		query: ({ signal }) => panel.request<ExtensionCatalog>('GET', 'extensions', undefined, { signal }),
+	});
+}
+
+/** Installing a free MeuMouse.com extension from the package its catalog entry lists. */
+export function useInstallExtension() {
+	const { panel } = useApi();
+	const toasts = useToasts();
+	const cache = useQueryCache();
+
+	return useMutation({
+		mutation: (slug: string) => panel.request('POST', `extensions/install/${encodeURIComponent(slug)}`),
+		onSuccess: () => {
+			toasts.success(__('Extension installed'));
+			refreshQueries(cache, ['plugins'], ['extensions']);
+		},
+		onError: (error) => toasts.error(errorMessage(error)),
 	});
 }
 
@@ -100,7 +130,7 @@ export function usePluginActions() {
 			mutation: (file: string) => panel.request(method, route(file)),
 			onSuccess: () => {
 				toasts.success(message);
-				refreshQueries(cache, ['plugins']);
+				refreshQueries(cache, ['plugins'], ['extensions']);
 			},
 			onError: (error) => toasts.error(errorMessage(error)),
 		});
@@ -132,7 +162,7 @@ export function useUploadPlugin() {
 		},
 		onSuccess: () => {
 			toasts.success(__('Plugin installed'));
-			refreshQueries(cache, ['plugins']);
+			refreshQueries(cache, ['plugins'], ['extensions']);
 		},
 		onError: (error) => toasts.error(errorMessage(error)),
 	});

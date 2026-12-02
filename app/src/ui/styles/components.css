@@ -14,17 +14,23 @@
 	--fd-ui-button-text-transform: none;
 	--fd-ui-button-primary-bg: var(--fd-ui-color-primary);
 	--fd-ui-button-primary-text: var(--fd-ui-color-primary-contrast);
+	/* The hover fills: without them a hovered button had no background at all (white on white). */
+	--fd-ui-button-primary-hover-bg: var(--fd-ui-color-primary-hover);
 	--fd-ui-button-secondary-bg: var(--fd-ui-color-secondary);
 	--fd-ui-button-secondary-text: var(--fd-ui-color-secondary-contrast);
+	--fd-ui-button-secondary-hover-bg: var(--fd-ui-color-secondary-hover);
 	--fd-ui-button-outline-border: var(--fd-ui-color-border);
 	--fd-ui-button-outline-text: var(--fd-ui-color-text);
+	--fd-ui-button-outline-hover-border: var(--fd-ui-color-primary);
 	--fd-ui-button-ghost-text: var(--fd-ui-color-text);
+	--fd-ui-button-ghost-hover-bg: var(--fd-ui-color-surface-muted);
 	--fd-ui-button-danger-bg: var(--fd-ui-color-danger);
 	--fd-ui-button-danger-text: #ffffff;
 	/* input */
 	--fd-ui-input-bg: var(--fd-ui-color-surface);
 	--fd-ui-input-text: var(--fd-ui-color-text);
 	--fd-ui-input-border: var(--fd-ui-color-border);
+	--fd-ui-input-focus-border: var(--fd-ui-color-primary);
 	--fd-ui-input-placeholder: var(--fd-ui-color-muted);
 	--fd-ui-input-label: var(--fd-ui-color-text);
 	/* card */
@@ -37,11 +43,16 @@
 	--fd-ui-nav-bg: var(--fd-ui-color-surface);
 	--fd-ui-nav-item-text: var(--fd-ui-color-text);
 	--fd-ui-nav-item-icon: var(--fd-ui-color-muted);
-	--fd-ui-nav-item-active-bg: color-mix(in srgb, var(--ag-color-primary) 10%, transparent);
+	--fd-ui-nav-item-active-bg: color-mix(in srgb, var(--fd-ui-color-primary) 10%, transparent);
 	--fd-ui-nav-item-active-text: var(--fd-ui-color-primary-hover);
+	--fd-ui-nav-item-hover-bg: var(--fd-ui-color-surface-muted);
+	--fd-ui-nav-item-hover-text: var(--fd-ui-color-text);
+	--fd-ui-nav-badge-bg: var(--fd-ui-color-surface-muted);
+	--fd-ui-nav-badge-text: var(--fd-ui-color-muted);
+	--fd-ui-nav-group-bg: transparent;
 	--fd-ui-nav-group-text: var(--fd-ui-color-muted);
 	--fd-ui-nav-group-divider: var(--fd-ui-color-border);
-	--fd-ui-nav-count-bg: color-mix(in srgb, var(--ag-color-primary) 10%, transparent);
+	--fd-ui-nav-count-bg: color-mix(in srgb, var(--fd-ui-color-primary) 10%, transparent);
 	--fd-ui-nav-count-text: var(--fd-ui-color-primary-hover);
 	/* panel */
 	--fd-ui-panel-band: var(--fd-ui-color-primary);
@@ -69,6 +80,7 @@
 	--fd-ui-table-header-bg: var(--fd-ui-color-surface-muted);
 	--fd-ui-table-header-text: var(--fd-ui-color-muted);
 	--fd-ui-table-row-border: var(--fd-ui-color-border);
+	--fd-ui-table-row-hover-bg: color-mix(in srgb, var(--fd-ui-color-surface-muted) 60%, transparent);
 	/* badge */
 	--fd-ui-badge-neutral-bg: var(--fd-ui-color-surface-muted);
 	--fd-ui-badge-neutral-text: var(--fd-ui-color-muted);
@@ -114,7 +126,7 @@
 	--fd-ui-modal-overlay: rgb(15 23 42 / 0.5);
 	/* credit-card */
 	--fd-ui-credit-card-from: var(--fd-ui-color-primary);
-	--fd-ui-credit-card-to: color-mix(in srgb, var(--ag-color-primary) 45%, #0f172a);
+	--fd-ui-credit-card-to: color-mix(in srgb, var(--fd-ui-color-primary) 45%, #0f172a);
 	--fd-ui-credit-card-text: #ffffff;
 	--fd-ui-credit-card-label: rgb(255 255 255 / 0.7);
 	--fd-ui-credit-card-chip: #e3bb5f;
@@ -127,10 +139,12 @@
 	--fd-ui-dropdown-border: var(--fd-ui-color-border);
 	--fd-ui-dropdown-shadow: lg;
 	--fd-ui-dropdown-item-text: var(--fd-ui-color-text);
+	--fd-ui-dropdown-item-hover-bg: var(--fd-ui-color-surface-muted);
 	/* drawer */
 	--fd-ui-drawer-bg: var(--fd-ui-color-surface);
 	/* breadcrumb */
 	--fd-ui-breadcrumb-link: var(--fd-ui-color-muted);
+	--fd-ui-breadcrumb-link-hover: var(--fd-ui-color-text);
 	--fd-ui-breadcrumb-current: var(--fd-ui-color-text);
 	--fd-ui-breadcrumb-separator: var(--fd-ui-color-border);
 	/* order-row */
@@ -142,6 +156,7 @@
 	/* metric */
 	--fd-ui-metric-icon-bg: var(--fd-ui-color-surface-muted);
 	--fd-ui-metric-icon-color: var(--fd-ui-color-text);
+	--fd-ui-metric-hover-border: var(--fd-ui-color-primary);
 	/* trend */
 	--fd-ui-trend-up-bg: rgb(22 163 74 / 0.12);
 	--fd-ui-trend-up-text: var(--fd-ui-color-success);
@@ -165,12 +180,13 @@
 	--fd-ui-segmented-active-bg: var(--fd-ui-color-surface);
 	--fd-ui-segmented-active-text: var(--fd-ui-color-text);
 	/* auth */
-	--fd-ui-auth-panel-bg: color-mix(in srgb, var(--ag-color-primary) 24%, #0c111d);
+	--fd-ui-auth-panel-bg: color-mix(in srgb, var(--fd-ui-color-primary) 24%, #0c111d);
 	--fd-ui-auth-panel-text: #ffffff;
 	/* notification */
 	--fd-ui-notification-dot: var(--fd-ui-color-danger);
 	/* link */
 	--fd-ui-link-color: var(--fd-ui-color-primary);
+	--fd-ui-link-hover-color: var(--fd-ui-color-primary-hover);
 	/* heading */
 	--fd-ui-heading-color: var(--fd-ui-color-text);
 	--fd-ui-heading-weight: var(--fd-ui-font-heading-weight);
