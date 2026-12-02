@@ -52,7 +52,12 @@ const tabs = computed(() => [
 	{ value: 'add', label: __('WordPress.org') },
 ]);
 
-const view = computed({ get: () => filters.value.view, set: (value: string) => setFilters({ view: value }) });
+const view = computed({
+	get: () => filters.value.view,
+	// The installed views share one search; the directory searches something else, so crossing into it or out of it starts over.
+	set: (value: string) => setFilters(value === 'add' || filters.value.view === 'add' ? { view: value, search: '' } : { view: value }),
+});
+const repositorySearch = computed({ get: () => filters.value.search, set: (search: string) => setFilters({ search }) });
 const installedView = computed(() => !['meumouse', 'add'].includes(filters.value.view));
 
 const addItems: DropdownItem[] = [
@@ -91,7 +96,7 @@ async function onUpload(file: File): Promise<void> {
 
 	<Tabs v-model="view" :tabs="tabs" :label="__('Plugins')" class="mt-6">
 		<div class="@container">
-			<PluginRepository v-if="view === 'add'" :installed="all" />
+			<PluginRepository v-if="view === 'add'" v-model:search="repositorySearch" :installed="all" />
 
 			<template v-else>
 				<div class="mb-5">

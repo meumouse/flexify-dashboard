@@ -1,4 +1,4 @@
-import { onMounted, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
+import { onMounted, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
 
 /**
  * Drive a native `<dialog>` as a modal from a `v-model:open` ref.
@@ -17,10 +17,44 @@ import { onMounted, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
  *
  * @param dialog The `<dialog>` element.
  * @param open Whether it is open; set to `false` when the user closes it.
+ * With `animateExit`, closing sets `data-closing` on the still-open dialog and calls `close()` only
+ * once the transitions that attribute starts have run, so the dialog can leave the way it came in.
+ * Leaving the top layer by transitioning `display` and `overlay` would do it in pure CSS, but Firefox
+ * and Safari cut the dialog off at once (modern-web-guidance, `animate-to-from-top-layer`). Escape and
+ * a click outside are routed through the same path. `shown` stays true until the dialog has closed,
+ * for content that has to stay on screen while it leaves.
+ *
+ * @param dialog The `<dialog>` element.
+ * @param open Whether it is open; set to `false` when the user closes it.
  * @param dismissible Whether Escape and a click outside may close it. A dialog that is not
  *                    dismissible (a form with unsaved changes) closes only through its own controls.
+ * @param animateExit Whether to wait for the closing transitions before closing.
  */
-export function useModalDialog(dialog: Ref<HTMLDialogElement | null>, open: Ref<boolean>, dismissible: MaybeRefOrGetter<boolean> = true) {
+export function useModalDialog(dialog: Ref<HTMLDialogElement | null>, open: Ref<boolean>, dismissible: MaybeRefOrGetter<boolean> = true, animateExit = false) {
+	const shown = ref(false);
+
+	async function close(element: HTMLDialogElement): Promise<void> {
+		if (animateExit) {
+			element.setAttribute('data-closing', '');
+			// Reading the animations flushes the style change, so the transitions have started by now.
+			const animations = element.getAnimations({ subtree: true });
+
+			if (animations.length) {
+				await Promise.race([Promise.allSettled(animations.map((animation) => animation.finished)), new Promise((resolve) => setTimeout(resolve, 1000))]);
+			}
+
+			// Opened again while it was leaving: it stays.
+			if (!element.hasAttribute('data-closing')) {
+				return;
+			}
+
+			element.removeAttribute('data-closing');
+		}
+
+		element.close();
+		shown.value = false;
+	}
+
 	function sync(value: boolean): void {
 		const element = dialog.value;
 
@@ -28,10 +62,15 @@ export function useModalDialog(dialog: Ref<HTMLDialogElement | null>, open: Ref<
 			return;
 		}
 
-		if (value && !element.open) {
-			element.showModal();
-		} else if (!value && element.open) {
-			element.close();
+		if (value) {
+			element.removeAttribute('data-closing');
+			shown.value = true;
+
+			if (!element.open) {
+				element.showModal();
+			}
+		} else if (element.open) {
+			void close(element);
 		}
 	}
 
@@ -54,14 +93,19 @@ export function useModalDialog(dialog: Ref<HTMLDialogElement | null>, open: Ref<
 	};
 
 	return {
+		shown,
 		handlers: {
 			close: () => {
+				shown.value = false;
 				open.value = false;
 			},
 			cancel: (event: Event) => {
 				// Escape and the back gesture fire `cancel` first, whatever `closedby` says.
 				if (!toValue(dismissible)) {
 					event.preventDefault();
+				} else if (animateExit) {
+					event.preventDefault();
+					open.value = false;
 				}
 			},
 			pointerdown: (event: PointerEvent) => {

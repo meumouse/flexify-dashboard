@@ -8,8 +8,9 @@ import { __ } from '@/core/i18n';
  * Off-canvas panel (the navigation on phones, filters, details): a native modal `<dialog>` that slides
  * in from a side or, as a bottom sheet, from the bottom (modern-web-guidance, `navigation-drawer`).
  * Escape, the back gesture, a click on the backdrop and the close button dismiss it; focus stays inside
- * while it is open and returns to the trigger afterwards. Side panels start below the WordPress
- * toolbar when it shows.
+ * while it is open and returns to the trigger afterwards. It slides back out the way it came in
+ * (ui/styles/theme.css), keeping its content until it is gone. Side panels take the full height: in
+ * the top layer, above a backdrop, there is nothing for them to leave room for.
  */
 const open = defineModel<boolean>('open', { default: false });
 
@@ -28,14 +29,14 @@ const props = withDefaults(
 
 const id = `fd-drawer-${useId()}`;
 const dialog = ref<HTMLDialogElement | null>(null);
-const { handlers } = useModalDialog(dialog, open);
+const { handlers, shown } = useModalDialog(dialog, open, true, true);
 
 /* A dialog is centred by `margin: auto`; each side pins it to one edge instead. */
 const placement = computed(
 	() =>
 		({
-			left: 'm-0 mr-auto mt-[var(--wp-admin--admin-bar--height,0px)] h-[calc(100dvh-var(--wp-admin--admin-bar--height,0px))] max-h-none open:animate-fd-slide-right',
-			right: 'm-0 ml-auto mt-[var(--wp-admin--admin-bar--height,0px)] h-[calc(100dvh-var(--wp-admin--admin-bar--height,0px))] max-h-none open:animate-fd-slide-left',
+			left: 'm-0 mr-auto h-dvh max-h-none open:animate-fd-slide-right',
+			right: 'm-0 ml-auto h-dvh max-h-none open:animate-fd-slide-left',
 			bottom: 'm-0 mt-auto w-full max-w-full max-h-[92dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] open:animate-fd-slide-up',
 		})[props.side],
 );
@@ -52,7 +53,7 @@ const placement = computed(
 		:data-fd-variant="side"
 		v-on="handlers"
 	>
-		<template v-if="open">
+		<template v-if="open || shown">
 			<span v-if="side === 'bottom'" aria-hidden="true" class="mx-auto mt-2 block h-1 w-10 shrink-0 rounded-full bg-ui-border" />
 			<header v-if="!hideHeader" class="flex items-center justify-between gap-3 border-b border-ui-border px-4 py-3">
 				<h1 :id="`${id}-title`" class="text-theme-md font-(--fd-ui-heading-weight) text-ui-text">{{ title }}</h1>

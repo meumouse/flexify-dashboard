@@ -26,11 +26,19 @@ import { formatInstalls, isInstalled, repoIcon, siteHost, type Plugin, type Repo
 
 defineProps<{ installed: Plugin[] }>();
 
-const search = ref('');
+/** What was searched; the list keeps it in the address, so a search can be reloaded and shared. */
+const search = defineModel<string>('search', { default: '' });
 const results = useRepositorySearch(search);
 const searching = computed(() => search.value.trim().length > 1);
-/** The plugin whose card is open, kept whole so the panel can still install it. */
+/** The plugin whose card is open, kept whole so the panel can still install it — and kept after
+ * closing, so its footer does not empty while the panel slides out. */
 const details = ref<RepoPlugin | null>(null);
+const detailsOpen = ref(false);
+
+function showDetails(plugin: RepoPlugin): void {
+	details.value = plugin;
+	detailsOpen.value = true;
+}
 </script>
 
 <template>
@@ -63,7 +71,7 @@ const details = ref<RepoPlugin | null>(null);
 
 				<div class="min-w-0">
 					<h3 class="text-theme-sm font-semibold text-ui-text">
-						<button type="button" class="text-start hover:text-ui-primary hover:underline focus-visible:underline" @click="details = plugin">{{ htmlToText(plugin.name) }}</button>
+						<button type="button" class="text-start hover:text-ui-primary hover:underline focus-visible:underline" @click="showDetails(plugin)">{{ htmlToText(plugin.name) }}</button>
 					</h3>
 					<p class="truncate text-theme-xs text-ui-muted">{{ htmlToText(plugin.author) }}</p>
 				</div>
@@ -79,7 +87,7 @@ const details = ref<RepoPlugin | null>(null);
 			<div class="flex min-h-14 items-center justify-between gap-3 border-t border-ui-border px-5 py-3">
 				<span class="text-theme-xs text-ui-muted">{{ isInstalled(plugin.slug, installed) ? __('Installed') : sprintf(__('Version %s'), plugin.version) }}</span>
 				<div class="flex items-center gap-2">
-					<Button variant="ghost" size="sm" class="max-sm:h-11" :aria-label="sprintf(__('View details of %s'), htmlToText(plugin.name))" @click="details = plugin">
+					<Button variant="ghost" size="sm" class="max-sm:h-11" :aria-label="sprintf(__('View details of %s'), htmlToText(plugin.name))" @click="showDetails(plugin)">
 						{{ __('View details') }}
 					</Button>
 					<RepoPluginAction :plugin="plugin" :installed="installed" />
@@ -88,7 +96,7 @@ const details = ref<RepoPlugin | null>(null);
 		</li>
 	</ul>
 
-	<PluginDetails :slug="details?.slug ?? null" :name="details?.name" :icon="details ? repoIcon(details) : ''" @close="details = null">
+	<PluginDetails :slug="detailsOpen && details ? details.slug : null" :name="details?.name" :icon="details ? repoIcon(details) : ''" @close="detailsOpen = false">
 		<template v-if="details" #actions>
 			<RepoPluginAction :plugin="details" :installed="installed" />
 		</template>

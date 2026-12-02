@@ -38,14 +38,30 @@ const props = withDefaults(
 
 const emit = defineEmits<{ close: [] }>();
 
+/** What the panel shows. It keeps the last plugin after closing, so the card slides out whole. */
+const current = ref({ slug: props.slug ?? '', name: props.name, icon: props.icon, plugin: props.plugin });
+
 const phone = useMediaQuery('(max-width: 639px)');
-const information = usePluginInformation(() => props.slug);
+const information = usePluginInformation(() => current.value.slug || null);
 const { update } = usePluginActions();
 const picked = ref<string | null>(null);
 
 watch(
+	() => [props.slug, props.name, props.icon, props.plugin] as const,
+	([slug, name, icon, plugin]) => {
+		if (slug !== null) {
+			current.value = { slug, name, icon, plugin };
+		}
+	},
+);
+
+watch(
 	() => props.slug,
-	() => (picked.value = null),
+	(slug) => {
+		if (slug !== null) {
+			picked.value = null;
+		}
+	},
 );
 
 const info = computed(() => information.data.value);
@@ -56,7 +72,7 @@ const shown = computed({
 });
 const tabs = computed(() => names.value.map((name) => ({ value: name, label: sectionLabel(name) })));
 const banner = computed(() => info.value?.banners?.low || info.value?.banners?.high || '');
-const title = computed(() => htmlToText(info.value?.name || props.name));
+const title = computed(() => htmlToText(info.value?.name || current.value.name));
 
 const facts = computed(() =>
 	info.value
@@ -96,7 +112,7 @@ const open = computed({
 
 			<template v-else>
 				<img v-if="banner" :src="banner" alt="" class="aspect-[772/250] w-full rounded-xl object-cover" />
-				<PluginIcon v-else :src="icon" :size="64" />
+				<PluginIcon v-else :src="current.icon" :size="64" />
 
 				<div class="rounded-xl border border-ui-border p-4">
 					<DescriptionList :items="facts" :columns="2" />
@@ -112,11 +128,11 @@ const open = computed({
 			</template>
 		</div>
 
-		<template v-if="info?.homepage || plugin?.has_update || $slots.actions" #footer>
+		<template v-if="info?.homepage || current.plugin?.has_update || $slots.actions" #footer>
 			<div class="flex flex-wrap justify-end gap-2">
 				<Button v-if="info?.homepage" variant="outline" icon-end="arrow-up-right" :href="info.homepage" target="_blank">{{ __('Plugin homepage') }}</Button>
-				<Button v-if="plugin?.has_update" icon="refresh-cw" :loading="update.isLoading.value" @click="update.mutate(plugin.slug)">
-					{{ sprintf(__('Update to %s'), plugin.new_version ?? '') }}
+				<Button v-if="current.plugin?.has_update" icon="refresh-cw" :loading="update.isLoading.value" @click="update.mutate(current.plugin.slug)">
+					{{ sprintf(__('Update to %s'), current.plugin.new_version ?? '') }}
 				</Button>
 				<slot name="actions" />
 			</div>

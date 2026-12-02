@@ -89,6 +89,39 @@ dialog.fd-dialog::backdrop {
 	overscroll-behavior: contain;
 }
 
+/*
+ * A drawer leaves the way it came in. `useModalDialog` sets `data-closing` while the dialog is still
+ * open and closes it once these transitions end; with reduced motion the duration is 0 and it closes
+ * at once. The entry stays on the `animate-fd-slide-*` keyframes.
+ */
+dialog.fd-dialog[data-fd-component='drawer'] {
+	transition-property: translate;
+	transition-duration: calc(var(--fd-ui-duration) * 1.5);
+	transition-timing-function: ease-in;
+}
+
+dialog.fd-dialog[data-fd-component='drawer']::backdrop {
+	transition-property: opacity;
+	transition-duration: calc(var(--fd-ui-duration) * 1.5);
+	transition-timing-function: ease-in;
+}
+
+dialog.fd-dialog[data-fd-component='drawer'][data-closing]::backdrop {
+	opacity: 0;
+}
+
+dialog.fd-dialog[data-fd-variant='right'][data-closing] {
+	translate: 100% 0;
+}
+
+dialog.fd-dialog[data-fd-variant='left'][data-closing] {
+	translate: -100% 0;
+}
+
+dialog.fd-dialog[data-fd-variant='bottom'][data-closing] {
+	translate: 0 100%;
+}
+
 /* Motion is opt-in: with reduced motion asked for, transitions end at once (modern-web-guidance, motion). */
 @media (prefers-reduced-motion: reduce) {
 	:root {
