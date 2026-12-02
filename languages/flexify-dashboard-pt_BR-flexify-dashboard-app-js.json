@@ -408,6 +408,9 @@
       "API key used by the analytics map card. Store the token here instead of keeping it in source code.": [
         "Chave de API usada pelo cartão de mapa de análise. Armazene o token aqui em vez de mantê-lo no código-fonte."
       ],
+      "AVIF (smallest files)": [
+        "AVIF (arquivos menores)"
+      ],
       "Abandoned": [
         "Abandonado"
       ],
@@ -1598,6 +1601,9 @@
       ],
       "Contrast": [
         "Contraste"
+      ],
+      "Convert Uploaded Images": [
+        "Converter imagens enviadas"
       ],
       "Cool ← → Warm": [
         "Frio ← → Quente"
@@ -3279,6 +3285,9 @@
       "Its shipping methods are deleted with it. Addresses in its regions fall to the next zone that covers them.": [
         "Os métodos de entrega dela são excluídos junto. Os endereços das regiões dela passam para a próxima zona que os cobrir."
       ],
+      "JPG and PNG images uploaded to the media library are converted to this format, rotated as the camera took them and without their metadata. If the server can't create the chosen format, the other one is used; if it can create neither, or the converted file would be larger, the original is kept. GIFs keep their format.": [
+        "Imagens JPG e PNG enviadas à biblioteca de mídia são convertidas para este formato, giradas como a câmera as registrou e sem os metadados. Se o servidor não conseguir criar o formato escolhido, o outro é usado; se não conseguir criar nenhum dos dois, ou se o arquivo convertido ficar maior, o original é mantido. GIFs mantêm o formato."
+      ],
       "JSON must be a service account key (type should be \"service_account\")": [
         "O JSON deve ser uma chave de conta de serviço (o tipo deve ser \"service_account\")."
       ],
@@ -3287,6 +3296,9 @@
       ],
       "Keep me signed in": [
         "Manter-me conectado"
+      ],
+      "Keep the original format": [
+        "Manter o formato original"
       ],
       "Key": [
         "Chave"
@@ -7676,6 +7688,9 @@
       ],
       "Web admin": [
         "Painel administrativo"
+      ],
+      "WebP": [
+        "WebP"
       ],
       "Webhook created": [
         "Webhook criado"

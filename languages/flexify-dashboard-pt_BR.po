@@ -12539,3 +12539,18 @@ msgstr "Enviar outro"
 #, javascript-format
 msgid "Deleting %s…"
 msgstr "Excluindo %s…"
+
+msgid "Convert Uploaded Images"
+msgstr "Converter imagens enviadas"
+
+msgid "JPG and PNG images uploaded to the media library are converted to this format, rotated as the camera took them and without their metadata. If the server can't create the chosen format, the other one is used; if it can create neither, or the converted file would be larger, the original is kept. GIFs keep their format."
+msgstr "Imagens JPG e PNG enviadas à biblioteca de mídia são convertidas para este formato, giradas como a câmera as registrou e sem os metadados. Se o servidor não conseguir criar o formato escolhido, o outro é usado; se não conseguir criar nenhum dos dois, ou se o arquivo convertido ficar maior, o original é mantido. GIFs mantêm o formato."
+
+msgid "Keep the original format"
+msgstr "Manter o formato original"
+
+msgid "AVIF (smallest files)"
+msgstr "AVIF (arquivos menores)"
+
+msgid "WebP"
+msgstr "WebP"

@@ -759,6 +759,26 @@ export const settingsConfig = [
     },
   },
 
+  {
+    id: 'image_conversion_format',
+    category: 'media',
+    type: 'select',
+    label: __('Convert Uploaded Images', 'flexify-dashboard'),
+    description: __(
+      'JPG and PNG images uploaded to the media library are converted to this format, rotated as the camera took them and without their metadata. If the server can\'t create the chosen format, the other one is used; if it can create neither, or the converted file would be larger, the original is kept. GIFs keep their format.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    default: 'off',
+    componentProps: {
+      options: [
+        { value: 'off', label: __('Keep the original format', 'flexify-dashboard') },
+        { value: 'avif', label: __('AVIF (smallest files)', 'flexify-dashboard') },
+        { value: 'webp', label: __('WebP', 'flexify-dashboard') },
+      ],
+    },
+  },
+
   // ============================================
   // USERS SETTINGS
   // ============================================

@@ -1161,7 +1161,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1126
+#: app/src/shared/settings/settings-config.js:1146
 msgid "All Actions"
 msgstr ""
 
@@ -1335,7 +1335,7 @@ msgstr ""
 msgid "Analytics property"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:973
+#: app/src/shared/settings/settings-config.js:993
 msgid "Analytics Provider"
 msgstr ""
 
@@ -1407,7 +1407,7 @@ msgstr ""
 msgid "API"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1011
+#: app/src/shared/settings/settings-config.js:1031
 msgid ""
 "API key used by the analytics map card. Store the token here instead of "
 "keeping it in source code."
@@ -1543,7 +1543,7 @@ msgstr ""
 msgid "Authorized (30 days)"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1137
+#: app/src/shared/settings/settings-config.js:1157
 msgid "Auto Cleanup"
 msgstr ""
 
@@ -1559,7 +1559,7 @@ msgstr ""
 msgid "Automatic updates changed"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1138
+#: app/src/shared/settings/settings-config.js:1158
 msgid ""
 "Automatically delete logs older than the retention period. Disable to keep "
 "logs indefinitely."
@@ -1589,6 +1589,10 @@ msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreMetricsCard.vue:25
 msgid "Average ticket"
+msgstr ""
+
+#: app/src/shared/settings/settings-config.js:776
+msgid "AVIF (smallest files)"
 msgstr ""
 
 #: app/src/ui/PageHeader.vue:85
@@ -2163,13 +2167,13 @@ msgstr ""
 msgid "Choose variation"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1118
+#: app/src/shared/settings/settings-config.js:1138
 msgid ""
 "Choose which actions to log. \"All Actions\" logs everything, \"Important "
 "Only\" logs only critical actions like deletions and role changes."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:974
+#: app/src/shared/settings/settings-config.js:994
 msgid ""
 "Choose which analytics provider to use for dashboard data. Select Built-in "
 "Analytics to use the Flexify Dashboard tracking system, or Google Analytics "
@@ -2425,7 +2429,7 @@ msgstr ""
 msgid "Configure remote WordPress sites for cross-site operations."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1028
+#: app/src/shared/settings/settings-config.js:1048
 msgid ""
 "Configure the site key and secret key used by the modern administrative "
 "login and password recovery forms."
@@ -2447,7 +2451,7 @@ msgstr ""
 msgid "Connect"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:991
+#: app/src/shared/settings/settings-config.js:1011
 msgid ""
 "Connect your Google Analytics 4 property to display analytics data in the "
 "dashboard. You will need to create OAuth credentials in Google Cloud "
@@ -2484,6 +2488,10 @@ msgstr ""
 
 #: app/src/modules/media/ImageEditor.vue:32
 msgid "Contrast"
+msgstr ""
+
+#: app/src/shared/settings/settings-config.js:766
+msgid "Convert Uploaded Images"
 msgstr ""
 
 #: app/src/modules/media/ImageEditor.vue:39
@@ -2674,7 +2682,7 @@ msgstr ""
 msgid "Create an order manually, e.g. for phone or in-store sales."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:816
+#: app/src/shared/settings/settings-config.js:836
 msgid ""
 "Create and edit products in a modern editor with pricing, inventory, "
 "images, attributes and variations. Keep it disabled if your extensions add "
@@ -2766,7 +2774,7 @@ msgstr ""
 msgid "Custom css added here will only be added in the admin area and login page."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:939
+#: app/src/shared/settings/settings-config.js:959
 msgid "Custom Dashboard"
 msgstr ""
 
@@ -3625,7 +3633,7 @@ msgid ""
 "below it."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1082
+#: app/src/shared/settings/settings-config.js:1102
 msgid "Enable Activity Logger"
 msgstr ""
 
@@ -3641,17 +3649,17 @@ msgstr ""
 msgid "Enable auto-updates"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:959
+#: app/src/shared/settings/settings-config.js:979
 msgid ""
 "Enable built-in analytics to track user behavior, page views, and "
 "performance metrics within your WordPress admin."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1044
+#: app/src/shared/settings/settings-config.js:1064
 msgid "Enable Database Explorer"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:958
+#: app/src/shared/settings/settings-config.js:978
 msgid "Enable Flexify Dashboard Analytics"
 msgstr ""
 
@@ -3678,7 +3686,7 @@ msgstr ""
 msgid "Enable reviews"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1063
+#: app/src/shared/settings/settings-config.js:1083
 msgid "Enable Role Editor"
 msgstr ""
 
@@ -3690,13 +3698,13 @@ msgstr ""
 msgid "Enable SVG Uploads"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1045
+#: app/src/shared/settings/settings-config.js:1065
 msgid ""
 "Enable the modern database explorer interface to browse tables, view data, "
 "and execute SQL queries safely."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1064
+#: app/src/shared/settings/settings-config.js:1084
 msgid ""
 "Enable the modern role editor interface to manage WordPress user roles and "
 "capabilities."
@@ -3766,7 +3774,7 @@ msgstr ""
 msgid "Enter your email or username to recover your password."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1018
+#: app/src/shared/settings/settings-config.js:1038
 msgid "Enter your Mapbox token"
 msgstr ""
 
@@ -4429,7 +4437,7 @@ msgstr ""
 msgid "Google Analytics 4"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:990
+#: app/src/shared/settings/settings-config.js:1010
 msgid "Google Analytics Connection"
 msgstr ""
 
@@ -4441,7 +4449,7 @@ msgstr ""
 msgid "Google Fonts"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1027
+#: app/src/shared/settings/settings-config.js:1047
 msgid "Google reCAPTCHA"
 msgstr ""
 
@@ -4606,7 +4614,7 @@ msgstr ""
 msgid "How it will look"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1098
+#: app/src/shared/settings/settings-config.js:1118
 msgid ""
 "How many days to keep activity logs before automatic cleanup. Default is 90 "
 "days."
@@ -4711,7 +4719,7 @@ msgstr ""
 msgid "Import users"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1127
+#: app/src/shared/settings/settings-config.js:1147
 msgid "Important Only"
 msgstr ""
 
@@ -5087,6 +5095,15 @@ msgid ""
 "the next zone that covers them."
 msgstr ""
 
+#: app/src/shared/settings/settings-config.js:767
+msgid ""
+"JPG and PNG images uploaded to the media library are converted to this "
+"format, rotated as the camera took them and without their metadata. If the "
+"server can't create the chosen format, the other one is used; if it can "
+"create neither, or the converted file would be larger, the original is "
+"kept. GIFs keep their format."
+msgstr ""
+
 #: admin/src/Rest/GoogleAnalyticsOAuth.php:574
 msgid "JSON must be a service account key (type should be \"service_account\")"
 msgstr ""
@@ -5097,6 +5114,10 @@ msgstr ""
 
 #: app/src/modules/login/LoginScreen.vue:90
 msgid "Keep me signed in"
+msgstr ""
+
+#: app/src/shared/settings/settings-config.js:775
+msgid "Keep the original format"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:63
@@ -5473,7 +5494,7 @@ msgstr ""
 msgid "Log entry not found."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1117
+#: app/src/shared/settings/settings-config.js:1137
 msgid "Log Level"
 msgstr ""
 
@@ -5597,7 +5618,7 @@ msgstr ""
 msgid "Map them in the classic importer"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1010
+#: app/src/shared/settings/settings-config.js:1030
 msgid "Mapbox API key"
 msgstr ""
 
@@ -5791,15 +5812,15 @@ msgstr ""
 msgid "Moderation"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:860
+#: app/src/shared/settings/settings-config.js:880
 msgid "Modern Analytics"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:920
+#: app/src/shared/settings/settings-config.js:940
 msgid "Modern Comments Page"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:845
+#: app/src/shared/settings/settings-config.js:865
 msgid "Modern Customers Page"
 msgstr ""
 
@@ -5811,7 +5832,7 @@ msgstr ""
 msgid "Modern Media Library"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:800
+#: app/src/shared/settings/settings-config.js:820
 msgid "Modern Orders Page"
 msgstr ""
 
@@ -5823,27 +5844,27 @@ msgstr ""
 msgid "Modern Post Editor"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:815
+#: app/src/shared/settings/settings-config.js:835
 msgid "Modern Product Editor"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:785
+#: app/src/shared/settings/settings-config.js:805
 msgid "Modern Products Page"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:875
+#: app/src/shared/settings/settings-config.js:895
 msgid "Modern Status Page"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:890
+#: app/src/shared/settings/settings-config.js:910
 msgid "Modern Store Home"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:830
+#: app/src/shared/settings/settings-config.js:850
 msgid "Modern Store Settings"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:770
+#: app/src/shared/settings/settings-config.js:790
 msgid "Modern Users Page"
 msgstr ""
 
@@ -5855,7 +5876,7 @@ msgstr ""
 msgid "Month to date"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:905
+#: app/src/shared/settings/settings-config.js:925
 msgid "Monthly revenue target"
 msgstr ""
 
@@ -8386,7 +8407,7 @@ msgid ""
 "profiling and improved features."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:921
+#: app/src/shared/settings/settings-config.js:941
 msgid ""
 "Replace the classic WordPress comments page with a modern, responsive "
 "comment manager with improved features and better organization."
@@ -8398,33 +8419,33 @@ msgid ""
 "manager with improved upload and organization features."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:771
+#: app/src/shared/settings/settings-config.js:791
 msgid ""
 "Replace the classic WordPress users page with a modern, responsive user "
 "manager with improved features and better organization."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:940
+#: app/src/shared/settings/settings-config.js:960
 msgid ""
 "Replace the default WordPress dashboard with a modern, customizable "
 "dashboard interface."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:891
+#: app/src/shared/settings/settings-config.js:911
 msgid ""
 "Replace the WooCommerce home, Marketing and Extensions screens with the "
 "panel: setup tasks, what needs attention, marketing channels and campaigns, "
 "and the WooCommerce.com catalog."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:801
+#: app/src/shared/settings/settings-config.js:821
 msgid ""
 "Replace the WooCommerce orders list and order details with a modern page "
 "featuring filters, previews, status changes, notes and refunds. Works with "
 "HPOS and legacy order storage."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:786
+#: app/src/shared/settings/settings-config.js:806
 msgid ""
 "Replace the WooCommerce products list with a modern page featuring "
 "counters, filters, quick edit and bulk actions. The classic editor is still "
@@ -8439,26 +8460,26 @@ msgstr ""
 msgid "Replace with, replacement %d"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:861
+#: app/src/shared/settings/settings-config.js:881
 msgid ""
 "Replace WooCommerce → Analytics with reports for revenue, orders, products, "
 "categories, coupons, taxes, downloads, stock and customers."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:846
+#: app/src/shared/settings/settings-config.js:866
 msgid ""
 "Replace WooCommerce → Customers with a customer list and profile: orders, "
 "spending, addresses and downloads."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:831
+#: app/src/shared/settings/settings-config.js:851
 msgid ""
 "Replace WooCommerce → Settings with pages built from the same settings, "
 "including the tabs of other extensions. Fields the panel cannot draw link "
 "to the classic screen."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:876
+#: app/src/shared/settings/settings-config.js:896
 msgid ""
 "Replace WooCommerce → Status with the system report, tools, logs, scheduled "
 "actions, webhooks and REST API keys."
@@ -8572,7 +8593,7 @@ msgstr ""
 msgid "Results come from WordPress.org. Only what you type is sent there."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1097
+#: app/src/shared/settings/settings-config.js:1117
 msgid "Retention Period (Days)"
 msgstr ""
 
@@ -11010,7 +11031,7 @@ msgstr ""
 msgid "Totals"
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:1083
+#: app/src/shared/settings/settings-config.js:1103
 msgid ""
 "Track and log all admin actions including post changes, user updates, "
 "plugin activations, and more."
@@ -11785,6 +11806,10 @@ msgstr ""
 msgid "Webhooks"
 msgstr ""
 
+#: app/src/shared/settings/settings-config.js:777
+msgid "WebP"
+msgstr ""
+
 #: app/src/modules/comments/CommentDetails.vue:141
 #: app/src/modules/users/CreateUserModal.vue:72
 #: app/src/modules/users/UserProfileForm.vue:69
@@ -11875,7 +11900,7 @@ msgstr ""
 msgid "What the image shows, for people who cannot see it."
 msgstr ""
 
-#: app/src/shared/settings/settings-config.js:906
+#: app/src/shared/settings/settings-config.js:926
 msgid ""
 "What the store aims to earn each calendar month. The dashboard measures the "
 "month against it; leave it at 0 to hide the target."

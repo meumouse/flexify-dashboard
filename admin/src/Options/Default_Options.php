@@ -88,6 +88,7 @@ class Default_Options {
             'enable_realtime_collaboration'              => false,
             'enable_svg_uploads'                         => false,
             'enable_font_uploads'                        => true,
+            'image_conversion_format'                    => 'off',
             'enable_database_explorer'                   => false,
             'enable_role_editor'                         => false,
             'enable_activity_logger'                     => false,

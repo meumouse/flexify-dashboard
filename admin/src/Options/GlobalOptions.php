@@ -29,6 +29,7 @@ class GlobalOptions {
         new AdminFavicon();
         new LoginOptions();
         new MediaOptions();
+        new ImageConversion();
     }
 
 
@@ -312,6 +313,10 @@ class GlobalOptions {
                     'type'    => 'boolean',
                     'default' => true,
                 ),
+                'image_conversion_format' => array(
+                    'type'    => 'string',
+                    'default' => 'off',
+                ),
                 'enable_database_explorer' => array(
                     'type'    => 'boolean',
                     'default' => false,
@@ -494,6 +499,12 @@ class GlobalOptions {
             $sanitized_value['activity_log_level'] = in_array( $value['activity_log_level'], $allowed_levels, true )
                 ? sanitize_text_field( $value['activity_log_level'] )
                 : 'important';
+        }
+
+        if ( isset( $value['image_conversion_format'] ) ) {
+            $sanitized_value['image_conversion_format'] = in_array( $value['image_conversion_format'], ImageConversion::FORMATS, true )
+                ? $value['image_conversion_format']
+                : 'off';
         }
 
         if ( isset( $value['google_analytics_service_account'] ) ) {

@@ -87,6 +87,46 @@ test('a file chosen in the file input is uploaded to the library', async ({ page
 	await expect(fileLink(page, /e2e-upload/)).toBeVisible();
 });
 
+test('with conversion on, a JPG uploaded to the library is stored as WebP', async ({ page }) => {
+	await openAdmin(page, 'admin.php?page=flexify-dashboard-settings#/?category=media');
+
+	const settings = page.locator('#fd-settings-app');
+
+	await settings.getByRole('combobox', { name: 'Convert Uploaded Images' }).click();
+	await page.getByRole('option', { name: 'WebP' }).click();
+	await settings.getByRole('button', { name: 'Save', exact: true }).click();
+	await expect(page.getByText('Settings saved').first()).toBeVisible();
+
+	await openAdmin(page, 'upload.php');
+	await expect(fileLink(page, /E2E Image/)).toBeVisible();
+
+	// A photo-like JPEG drawn by the browser: noise compresses badly, so WebP comes out smaller and
+	// the server keeps the converted file.
+	const jpeg = await page.evaluate(() => {
+		const canvas = document.createElement('canvas');
+		const context = canvas.getContext('2d')!;
+
+		canvas.width = 320;
+		canvas.height = 240;
+
+		for (let x = 0; x < 320; x += 4) {
+			for (let y = 0; y < 240; y += 4) {
+				context.fillStyle = `hsl(${(x * 7 + y * 13) % 360} 70% ${30 + ((x * y) % 40)}%)`;
+				context.fillRect(x, y, 4, 4);
+			}
+		}
+
+		return canvas.toDataURL('image/jpeg', 0.95).split(',')[1];
+	});
+
+	await root(page).locator('[data-fd-component="file-upload"] input[type="file"]').first().setInputFiles({ name: 'e2e-convert.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpeg, 'base64') });
+	await expect(page.getByText('Files uploaded')).toBeVisible();
+
+	await fileLink(page, /e2e-convert/).click();
+	await expect(root(page).getByText('image/webp')).toBeVisible();
+	await expect(root(page).getByText(/^e2e-convert(-\d+)?\.webp$/)).toBeVisible();
+});
+
 test('the image editor opens on an image and a change enables saving', async ({ page }) => {
 	await openAdmin(page, `upload.php#/file/${content.image}/edit`);
 

@@ -316,7 +316,8 @@ function flexify_dashboard_e2e_delete_content(): void {
  * @return void
  */
 function flexify_dashboard_e2e_content_screens( bool $on ): void {
-	$keys     = array( 'use_modern_media_page', 'use_modern_comments_page', 'use_classic_post_tables' );
+	// The media spec turns image conversion on through the settings screen; `off` puts it back too.
+	$keys     = array( 'use_modern_media_page', 'use_modern_comments_page', 'use_classic_post_tables', 'image_conversion_format' );
 	$settings = (array) get_option( 'flexify_dashboard_settings', array() );
 	$saved    = get_option( 'flexify_e2e_content_settings' );
 
