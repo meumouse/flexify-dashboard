@@ -106,51 +106,16 @@ abstract class WooAdminScreen extends ModernScreen {
 	 * Keep the WooCommerce app off this page.
 	 *
 	 * The app would boot into a `#root` the buffer has already thrown away and fail loudly in the
-	 * console. Extensions enqueue their wc-admin pages with the app as a dependency, and a
-	 * dependency comes back with whoever needs it, so everything that leans on the app goes too.
+	 * console.
 	 *
 	 * @since 2.1.0
 	 * @return void
 	 */
 	public function remove_wc_admin_app() {
-		$app = defined( 'WC_ADMIN_APP' ) ? WC_ADMIN_APP : 'wc-admin-app';
-		$scripts = wp_scripts();
+		$this->dequeue_with_dependents( array( defined( 'WC_ADMIN_APP' ) ? WC_ADMIN_APP : 'wc-admin-app' ) );
 
-		foreach ( $scripts->queue as $handle ) {
-			if ( $handle === $app || $this->depends_on( $scripts, $handle, $app ) ) {
-				wp_dequeue_script( $handle );
-			}
-		}
-
-		foreach ( array( $app, 'wc-material-icons', 'wc-onboarding' ) as $style ) {
+		foreach ( array( 'wc-material-icons', 'wc-onboarding' ) as $style ) {
 			wp_dequeue_style( $style );
 		}
-	}
-
-
-	/**
-	 * Whether a script needs another, directly or through its dependencies.
-	 *
-	 * @since 2.1.0
-	 * @param \WP_Scripts $scripts Registered scripts.
-	 * @param string      $handle The script to check.
-	 * @param string      $target The dependency looked for.
-	 * @param array       $seen Handles already visited (dependency cycles exist in the wild).
-	 * @return bool
-	 */
-	private function depends_on( $scripts, $handle, $target, &$seen = array() ) {
-		if ( isset( $seen[ $handle ] ) || ! isset( $scripts->registered[ $handle ] ) ) {
-			return false;
-		}
-
-		$seen[ $handle ] = true;
-
-		foreach ( (array) $scripts->registered[ $handle ]->deps as $dependency ) {
-			if ( $dependency === $target || $this->depends_on( $scripts, $dependency, $target, $seen ) ) {
-				return true;
-			}
-		}
-
-		return false;
 	}
 }

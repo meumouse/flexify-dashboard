@@ -136,6 +136,30 @@ abstract class ModernScreen {
 		}
 
 		printf( '<div id="%s"></div>', esc_attr( $this->get_mount_id() ) );
+
+		$boot = $this->get_boot_json();
+
+		if ( null !== $boot ) {
+			printf(
+				'<script type="application/json" id="%s">%s</script>',
+				esc_attr( $this->get_mount_id() . '-data' ),
+				wp_json_encode( $boot, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with tags and ampersands hex-escaped.
+			);
+		}
+	}
+
+
+	/**
+	 * Data the screen starts from, printed as JSON next to the mount point (`{mount id}-data`).
+	 *
+	 * For data that only exists inside an admin request (AGENTS.md, section 1). Screens that read
+	 * everything through REST print nothing.
+	 *
+	 * @since 2.1.0
+	 * @return array|null
+	 */
+	protected function get_boot_json() {
+		return null;
 	}
 
 
@@ -182,5 +206,58 @@ abstract class ModernScreen {
 				'woocommerce-data' => wp_json_encode( WooCommerce::get_js_data() ),
 			)
 		);
+	}
+
+
+	/**
+	 * Take scripts off the page, with everything that needs them.
+	 *
+	 * For scripts that drive the native screen this one replaced: with its markup gone, they fail in
+	 * the console. Extensions enqueue their own scripts with them as a dependency, and a dependency
+	 * comes back with whoever needs it, so the dependents go too.
+	 *
+	 * @since 2.1.0
+	 * @param string[] $handles Script handles.
+	 * @return void
+	 */
+	protected function dequeue_with_dependents( array $handles ) {
+		$scripts = wp_scripts();
+
+		foreach ( $scripts->queue as $handle ) {
+			if ( in_array( $handle, $handles, true ) || $this->depends_on( $scripts, $handle, $handles ) ) {
+				wp_dequeue_script( $handle );
+			}
+		}
+
+		foreach ( $handles as $handle ) {
+			wp_dequeue_style( $handle );
+		}
+	}
+
+
+	/**
+	 * Whether a script needs one of the given ones, directly or through its dependencies.
+	 *
+	 * @since 2.1.0
+	 * @param \WP_Scripts $scripts Registered scripts.
+	 * @param string      $handle The script to check.
+	 * @param string[]    $targets The dependencies looked for.
+	 * @param array       $seen Handles already visited (dependency cycles exist in the wild).
+	 * @return bool
+	 */
+	private function depends_on( $scripts, $handle, array $targets, &$seen = array() ) {
+		if ( isset( $seen[ $handle ] ) || ! isset( $scripts->registered[ $handle ] ) ) {
+			return false;
+		}
+
+		$seen[ $handle ] = true;
+
+		foreach ( (array) $scripts->registered[ $handle ]->deps as $dependency ) {
+			if ( in_array( $dependency, $targets, true ) || $this->depends_on( $scripts, $dependency, $targets, $seen ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

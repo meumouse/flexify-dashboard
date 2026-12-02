@@ -419,6 +419,9 @@
       "Address line 2": [
         "Complemento"
       ],
+      "Add…": [
+        "Adicionar…"
+      ],
       "Adjust by": [
         "Ajustar em"
       ],
@@ -938,11 +941,17 @@
       "Choose which post types are available in the global search": [
         "Escolha quais tipos de postagem estão disponíveis na pesquisa global."
       ],
+      "Choose who can see the store while it is being set up.": [
+        "Escolha quem pode ver a loja enquanto ela é montada."
+      ],
       "Choose your prefered admin layout": [
         "Escolha o layout de administração de sua preferência."
       ],
       "Chosen item": [
         "Item escolhido"
+      ],
+      "Chosen items": [
+        "Itens escolhidos"
       ],
       "City": [
         "Cidade"
@@ -1000,6 +1009,9 @@
       ],
       "Columns": [
         "Colunas"
+      ],
+      "Coming soon": [
+        "Em breve"
       ],
       "Comment": [
         "Comentário"
@@ -1285,6 +1297,9 @@
       ],
       "Date": [
         "Data"
+      ],
+      "Days": [
+        "Dias"
       ],
       "Deactivate": [
         "Desativar"
@@ -2465,6 +2480,9 @@
       "List view": [
         "Visualização em lista"
       ],
+      "Live": [
+        "No ar"
+      ],
       "Load more": [
         "Carregar mais"
       ],
@@ -2681,6 +2699,9 @@
       "Monthly target": [
         "Meta mensal"
       ],
+      "Months": [
+        "Meses"
+      ],
       "More": [
         "Mais"
       ],
@@ -2722,6 +2743,9 @@
       ],
       "Multiple statements are not allowed.": [
         "Não são permitidas múltiplas declarações."
+      ],
+      "N/A": [
+        "N/D"
       ],
       "NEW": [
         "NOVO"
@@ -3188,6 +3212,9 @@
       "Open settings": [
         "Abrir configurações"
       ],
+      "Open the classic screen": [
+        "Abrir a tela clássica"
+      ],
       "Operation": [
         "Operação"
       ],
@@ -3377,6 +3404,9 @@
       "People with an account on this site show up here.": [
         "As pessoas com conta neste site aparecem aqui."
       ],
+      "People with the link can see the store before it launches.": [
+        "Quem tiver o link pode ver a loja antes do lançamento."
+      ],
       "Per page": [
         "Por página"
       ],
@@ -3541,6 +3571,9 @@
       ],
       "Private": [
         "Privado"
+      ],
+      "Private link": [
+        "Link privado"
       ],
       "Private note": [
         "Nota privada"
@@ -3938,6 +3971,9 @@
       "Restore all Flexify Dashboard settings to their default values.": [
         "Restaure todas as configurações do painel Flexify para seus valores padrão."
       ],
+      "Restrict to store pages only": [
+        "Restringir às páginas da loja"
+      ],
       "Results come from WordPress.org. Only what you type is sent there.": [
         "Os resultados vêm do WordPress.org. Só o que você digita é enviado para lá."
       ],
@@ -4199,6 +4235,9 @@
       "Secret key": [
         "Chave secreta"
       ],
+      "Sections": [
+        "Seções"
+      ],
       "Security": [
         "Segurança"
       ],
@@ -4331,8 +4370,17 @@
       "Settings sections": [
         "Seções das configurações"
       ],
+      "Settings tab": [
+        "Aba de configurações"
+      ],
+      "Settings tabs": [
+        "Abas de configurações"
+      ],
       "Shadows": [
         "Sombras"
+      ],
+      "Share a private link": [
+        "Compartilhar um link privado"
       ],
       "Sharpness": [
         "Nitidez"
@@ -4388,6 +4436,9 @@
       "Show results": [
         "Ver resultados"
       ],
+      "Show the coming soon page only on the shop, cart, checkout and account pages.": [
+        "Mostrar a página \"em breve\" só na loja, no carrinho, no checkout e na conta."
+      ],
       "Show this notice": [
         "Mostrar este aviso"
       ],
@@ -4432,6 +4483,9 @@
       ],
       "Site settings": [
         "Configurações do site"
+      ],
+      "Site visibility": [
+        "Visibilidade do site"
       ],
       "Size": [
         "Tamanho"
@@ -4531,6 +4585,9 @@
       ],
       "Store overview": [
         "Visão geral da loja"
+      ],
+      "Store settings, saved by WooCommerce itself.": [
+        "Configurações da loja, salvas pelo próprio WooCommerce."
       ],
       "Strikethrough": [
         "Tachado"
@@ -4664,6 +4721,9 @@
       "The category name is required.": [
         "O nome da categoria é obrigatório."
       ],
+      "The changes made to these settings will be lost.": [
+        "As alterações feitas nestas configurações serão perdidas."
+      ],
       "The chosen categories replace the current ones.": [
         "As categorias escolhidas substituem as atuais."
       ],
@@ -4720,6 +4780,9 @@
       ],
       "The order may have been deleted or you do not have permission to view it.": [
         "O pedido pode ter sido excluído ou você não tem permissão para visualizá-lo."
+      ],
+      "The page has expired. Reload it and try again.": [
+        "A página expirou. Recarregue e tente de novo."
       ],
       "The payment method does not support automatic refunds. Remember to return the money to the customer manually.": [
         "O método de pagamento não suporta reembolsos automáticos. Lembre-se de devolver o valor ao cliente manualmente."
@@ -4786,6 +4849,9 @@
       ],
       "The user can change it after signing in.": [
         "O usuário poderá alterá-la depois de entrar."
+      ],
+      "The whole site is visible to everyone.": [
+        "O site inteiro fica visível para todos."
       ],
       "Their account goes. You choose who keeps what they wrote.": [
         "A conta é removida. Você escolhe quem fica com o que a pessoa escreveu."
@@ -4861,6 +4927,12 @@
       ],
       "This role could not be loaded.": [
         "Não foi possível carregar esta função."
+      ],
+      "This section is edited on the classic screen.": [
+        "Esta seção é editada na tela clássica."
+      ],
+      "This setting is edited on the classic screen.": [
+        "Esta configuração é editada na tela clássica."
       ],
       "This setting is not available on this screen.": [
         "Esta configuração não está disponível nesta tela."
@@ -5068,6 +5140,9 @@
       ],
       "Unique visitors": [
         "Visitantes únicos"
+      ],
+      "Unit of time": [
+        "Unidade de tempo"
       ],
       "Unknown": [
         "Desconhecido"
@@ -5339,6 +5414,9 @@
       "Virtual product (no shipping)": [
         "Produto virtual (sem entrega)"
       ],
+      "Visibility": [
+        "Visibilidade"
+      ],
       "Visible columns": [
         "Colunas visíveis"
       ],
@@ -5350,6 +5428,9 @@
       ],
       "Visitor map": [
         "Mapa de visitantes"
+      ],
+      "Visitors see a \"coming soon\" page while you build the store. You and your team still see the site.": [
+        "Os visitantes veem uma página \"em breve\" enquanto você monta a loja. Você e sua equipe continuam vendo o site."
       ],
       "Warning": [
         "Aviso"
@@ -5380,6 +5461,9 @@
       ],
       "Website": [
         "Site"
+      ],
+      "Weeks": [
+        "Semanas"
       ],
       "Weight": [
         "Peso"
@@ -5501,8 +5585,14 @@
       "Write something…": [
         "Escreva alguma coisa…"
       ],
+      "Years": [
+        "Anos"
+      ],
       "Yes": [
         "Sim"
+      ],
+      "You are not allowed to change the store settings.": [
+        "Você não tem permissão para alterar as configurações da loja."
       ],
       "You are not allowed to delete this order.": [
         "Você não tem permissão para excluir este pedido."

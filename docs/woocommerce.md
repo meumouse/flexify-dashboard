@@ -48,6 +48,14 @@ Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL s�
 |---|---|
 | `#/` | Relatório de clientes do Analytics (registrados e visitantes): busca por nome, usuário ou e-mail, tipo, ordenação, pedidos, gasto total, ticket médio e última atividade. |
 
+### Configurações (`entries/store-settings.ts`, montado em `#fd-store-settings-page`)
+
+Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=…&section=…`). O PHP imprime em `#fd-store-settings-page-data` as abas, as seções da aba e o esquema da seção que o próprio WooCommerce monta (`LegacySettingsPageAdapter`, público desde a 10.9). O formulário desenha cada campo pelo tipo (`modules/woocommerce/settings/fields/registry.ts`) e salva por admin-ajax, pelo mesmo caminho do formulário nativo — as extensões que escutam `woocommerce_update_options_{aba}` continuam ouvindo.
+
+- Seção sem nenhum campo que o painel saiba desenhar fica na tela do WooCommerce.
+- Campo de tipo desconhecido aparece com o nome e um link para a tela clássica; para desenhá-lo, a extensão libera o tipo com o filtro `flexify-dashboard/woocommerce/settings-drawn-types` e registra o controle com `registerSettingsControl()`.
+- Abas com tela própria: Visibilidade do site.
+
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 
 ## Dados e endpoints
@@ -79,6 +87,8 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 | Filtro | Descrição |
 |---|---|
 | `flexify-dashboard/woocommerce/page-enabled` | `( bool $enabled, string $page )` — liga/desliga a página `products`, `orders`, `customers`, `settings`, `analytics` ou `status`. |
+| `flexify-dashboard/woocommerce/settings-native` | `( array $native )` — abas e seções de configuração que ficam na tela do WooCommerce (`aba => [seções]`, `'*'` para a aba inteira). |
+| `flexify-dashboard/woocommerce/settings-drawn-types` | `( string[] $types )` — tipos de campo de configuração que o painel desenha. |
 | `flexify-dashboard/woocommerce/product-editor-enabled` | `( bool $enabled )` — liga/desliga o editor Vue de produtos. |
 | `flexify-dashboard/woocommerce/product-editor-extensions` | `( array $extensions )` — campos de extensões (`id`, `label`, `type`) sobre os quais o editor Vue avisa. Os metaboxes são registrados sempre que o editor clássico é aberto; as abas extras vêm do filtro `woocommerce_product_data_tabs`. |
 | `flexify-dashboard/woocommerce/order-statuses` | Lista de status (`value`, `label`, `color`) usada nos badges. Use para definir cores de status personalizados. |

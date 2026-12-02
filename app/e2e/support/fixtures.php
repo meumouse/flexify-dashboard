@@ -758,6 +758,189 @@ function flexify_dashboard_e2e_woo_data( bool $on ): array {
 	);
 }
 
+/**
+ * WooCommerce options the store settings specs change, put back by `woo-settings off`.
+ */
+const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order' );
+
+/**
+ * The shipping zones and classes the specs created (every name starts with `E2E `), or, with
+ * `$delete`, nothing left of them.
+ *
+ * @param bool $delete Whether to delete them.
+ * @return array Zones with their locations and methods (method settings as stored), and class names.
+ */
+function flexify_dashboard_e2e_shipping( bool $delete = false ): array {
+	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return array();
+	}
+
+	$zones = array();
+
+	foreach ( WC_Shipping_Zones::get_zones() as $data ) {
+		if ( 0 !== strpos( (string) $data['zone_name'], 'E2E ' ) ) {
+			continue;
+		}
+
+		if ( $delete ) {
+			WC_Shipping_Zones::delete_zone( (int) $data['id'] );
+			continue;
+		}
+
+		$methods = array();
+
+		foreach ( $data['shipping_methods'] as $method ) {
+			$methods[] = array( 'id' => $method->id, 'enabled' => 'yes' === $method->enabled, 'cost' => $method->get_option( 'cost' ) );
+		}
+
+		$zones[] = array(
+			'name'      => $data['zone_name'],
+			'locations' => array_map( fn( $location ) => $location->type . ':' . $location->code, $data['zone_locations'] ),
+			'methods'   => $methods,
+		);
+	}
+
+	$classes = array();
+
+	foreach ( get_terms( array( 'taxonomy' => 'product_shipping_class', 'hide_empty' => false ) ) as $term ) {
+		if ( 0 === strpos( $term->name, 'E2E ' ) ) {
+			$delete ? wp_delete_term( $term->term_id, 'product_shipping_class' ) : $classes[] = $term->name;
+		}
+	}
+
+	return array( 'zones' => $zones, 'classes' => $classes );
+}
+
+/**
+ * Install or remove a must-use plugin that adds a settings tab the way an extension does: a
+ * `WC_Settings_Page` with a text field, a field of a type the panel has no control for, and a save
+ * hook that reads `$_POST` like most extensions do. With `on`, the store options the specs change are
+ * backed up; with `off`, they are restored.
+ *
+ * @param string $mode `on`, `off`, or `check` (what the extension stored).
+ * @return array
+ */
+function flexify_dashboard_e2e_woo_settings( string $mode ): array {
+	$file = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-woo-settings.php';
+	$backup = 'flexify_dashboard_e2e_store_options';
+
+	if ( 'shipping' === $mode ) {
+		return flexify_dashboard_e2e_shipping();
+	}
+
+	if ( 'taxes' === $mode ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture.
+		return array( 'rates' => $wpdb->get_col( "SELECT CONCAT( tax_rate_country, ':', tax_rate_state, ':', tax_rate ) FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_name LIKE 'E2E%' ORDER BY tax_rate_order" ) );
+	}
+
+	if ( 'payments' === $mode ) {
+		$bacs = (array) get_option( 'woocommerce_bacs_settings', array() );
+
+		return array(
+			'enabled'  => 'yes' === ( $bacs['enabled'] ?? 'no' ),
+			'title'    => (string) ( $bacs['title'] ?? '' ),
+			'accounts' => array_column( (array) get_option( 'woocommerce_bacs_accounts', array() ), 'account_name' ),
+		);
+	}
+
+	if ( 'check' === $mode ) {
+		return array(
+			'text'  => get_option( 'flexify_e2e_text', '' ),
+			'heard' => get_option( 'flexify_e2e_heard', '' ),
+			'low_stock' => get_option( 'woocommerce_notify_low_stock_amount' ),
+			'coming_soon' => get_option( 'woocommerce_coming_soon' ),
+		);
+	}
+
+	if ( 'off' === $mode ) {
+		if ( file_exists( $file ) ) {
+			wp_delete_file( $file );
+		}
+
+		$saved = get_option( $backup );
+
+		if ( is_array( $saved ) ) {
+			foreach ( $saved as $name => $value ) {
+				false === $value ? delete_option( $name ) : update_option( $name, $value );
+			}
+		}
+
+		delete_option( $backup );
+		flexify_dashboard_e2e_shipping( true );
+
+		if ( class_exists( 'WC_Tax' ) ) {
+			global $wpdb;
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture.
+			foreach ( $wpdb->get_col( "SELECT tax_rate_id FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_name LIKE 'E2E%'" ) as $rate_id ) {
+				WC_Tax::_delete_tax_rate( (int) $rate_id );
+			}
+
+			foreach ( WC_Tax::get_tax_class_slugs() as $slug ) {
+				if ( 0 === strpos( $slug, 'e2e-' ) ) {
+					WC_Tax::delete_tax_class_by( 'slug', $slug );
+				}
+			}
+		}
+		delete_option( 'flexify_e2e_text' );
+		delete_option( 'flexify_e2e_heard' );
+
+		return array( 'off' => true );
+	}
+
+	if ( ! get_option( $backup ) ) {
+		$saved = array();
+
+		foreach ( FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS as $name ) {
+			$saved[ $name ] = get_option( $name );
+		}
+
+		update_option( $backup, $saved, false );
+	}
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+
+	$code = <<<'PHP'
+<?php
+// Written by the Flexify Dashboard end-to-end tests and removed by their teardown.
+add_filter( 'woocommerce_get_settings_pages', function ( $pages ) {
+	if ( ! class_exists( 'WC_Settings_Page' ) ) {
+		return $pages;
+	}
+
+	$pages[] = new class() extends WC_Settings_Page {
+		public function __construct() {
+			$this->id    = 'e2e';
+			$this->label = 'E2E Settings';
+			parent::__construct();
+		}
+
+		protected function get_settings_for_default_section() {
+			return array(
+				array( 'title' => 'E2E group', 'type' => 'title', 'id' => 'flexify_e2e_group' ),
+				array( 'title' => 'E2E text', 'id' => 'flexify_e2e_text', 'type' => 'text', 'default' => '' ),
+				array( 'title' => 'E2E picker', 'id' => 'flexify_e2e_picker', 'type' => 'e2e_picker' ),
+				array( 'type' => 'sectionend', 'id' => 'flexify_e2e_group' ),
+			);
+		}
+	};
+
+	return $pages;
+} );
+
+add_action( 'woocommerce_update_options_e2e', function () {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the save already checked it.
+	update_option( 'flexify_e2e_heard', sanitize_text_field( wp_unslash( $_POST['flexify_e2e_text'] ?? '' ) ) );
+} );
+PHP;
+
+	file_put_contents( $file, $code ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
+
+	return array( 'on' => file_exists( $file ) );
+}
+
 $flexify_dashboard_e2e_command = $args[0] ?? '';
 
 switch ( $flexify_dashboard_e2e_command ) {
@@ -845,8 +1028,13 @@ switch ( $flexify_dashboard_e2e_command ) {
 		flexify_dashboard_e2e_out( flexify_dashboard_e2e_woo_data( 'on' === ( $args[1] ?? '' ) ) );
 		break;
 
+	case 'woo-settings':
+		flexify_dashboard_e2e_out( flexify_dashboard_e2e_woo_settings( (string) ( $args[1] ?? 'off' ) ) );
+		break;
+
 	case 'teardown':
 		flexify_dashboard_e2e_widgets( false );
+		flexify_dashboard_e2e_woo_settings( 'off' );
 		flexify_dashboard_e2e_integrations( false );
 
 		$backup = get_option( FLEXIFY_DASHBOARD_E2E_BACKUP );

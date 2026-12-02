@@ -29,6 +29,7 @@ use MeuMouse\Flexify_Dashboard\Pages\Settings as SettingsPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\CustomersPage as WooCommerceCustomersPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\OrdersPage as WooCommerceOrdersPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\ProductsPage as WooCommerceProductsPage;
+use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\SettingsPage as WooCommerceSettingsPage;
 use MeuMouse\Flexify_Dashboard\Pages\Analytics as AnalyticsPage;
 use MeuMouse\Flexify_Dashboard\Rest\Extensions;
 use MeuMouse\Flexify_Dashboard\Rest\LicenseManager;
@@ -229,6 +230,7 @@ class Plugin {
         new WooCommerceProductsPage();
         new WooCommerceOrdersPage();
         new WooCommerceCustomersPage();
+        new WooCommerceSettingsPage();
         new WooCommerceOrders();
         new PostEditorMeta();
         new PostEditorSEO();

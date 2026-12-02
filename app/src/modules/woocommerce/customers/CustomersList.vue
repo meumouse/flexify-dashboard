@@ -139,7 +139,7 @@ function ordersUrl(row: CustomerReportRow): string {
 				<template #cell-date_last_active="{ row }">{{ row.date_last_active ? formatDate(row.date_last_active) : '—' }}</template>
 				<template #empty>
 					<EmptyState
-						icon="users"
+						icon="group"
 						:title="filters.search ? __('No customers match your search') : __('No customers yet')"
 						:description="filters.search ? sprintf(__('Nothing found for “%s”.'), String(filters.search)) : __('Customers show up here after their first order.')"
 					/>

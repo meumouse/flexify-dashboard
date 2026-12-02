@@ -871,6 +871,10 @@ msgstr ""
 msgid "Add value"
 msgstr ""
 
+#: app/src/ui/EntityPicker.vue:70
+msgid "Add…"
+msgstr ""
+
 #: app/src/modules/roles/RolesList.vue:78
 msgid "Added here"
 msgstr ""
@@ -1851,12 +1855,20 @@ msgstr ""
 msgid "Choose which post types are available in the global search"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:50
+msgid "Choose who can see the store while it is being set up."
+msgstr ""
+
 #: app/src/shared/settings/settings-config.js:218
 msgid "Choose your prefered admin layout"
 msgstr ""
 
 #: app/src/modules/menus/MenuEditor.vue:289
 msgid "Chosen item"
+msgstr ""
+
+#: app/src/ui/EntityPicker.vue:50
+msgid "Chosen items"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/AddressFields.vue:41
@@ -1880,6 +1892,7 @@ msgstr ""
 #: app/src/modules/woocommerce/products/CategoriesView.vue:119
 #: app/src/modules/woocommerce/products/CouponsView.vue:140
 #: app/src/modules/woocommerce/products/TagsView.vue:123
+#: app/src/modules/woocommerce/settings/SettingsApp.vue:35
 msgid "Classic screen"
 msgstr ""
 
@@ -1977,6 +1990,10 @@ msgstr ""
 #: app/src/modules/database/DatabaseExplorer.vue:133
 #: app/src/modules/posts/PostsSettings.vue:93
 msgid "Columns"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:30
+msgid "Coming soon"
 msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:109
@@ -2193,6 +2210,7 @@ msgstr ""
 msgid "Could not move the product to the trash."
 msgstr ""
 
+#: app/src/core/api/ajax.ts:33
 #: app/src/core/api/client.ts:100
 msgid "Could not reach the server. Check your connection and try again."
 msgstr ""
@@ -2487,6 +2505,10 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/fields/RelativeDateControl.vue:18
+msgid "Days"
+msgstr ""
+
 #: app/src/modules/settings/custom/LicenceKey.vue:95
 msgid "Deactivate"
 msgstr ""
@@ -2761,6 +2783,8 @@ msgstr ""
 msgid "Discard"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SchemaView.vue:62
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:78
 #: app/src/modules/woocommerce/shared/useUnsavedChanges.ts:30
 msgid "Discard changes"
 msgstr ""
@@ -4631,6 +4655,10 @@ msgstr ""
 msgid "List view"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:31
+msgid "Live"
+msgstr ""
+
 #: app/src/react/app/MediaPickerProvider.tsx:152
 #: app/src/shell/MediaPickerHost.vue:154
 #: app/src/ui/LoadMore.vue:14
@@ -5024,6 +5052,10 @@ msgstr ""
 msgid "Monthly target"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/fields/RelativeDateControl.vue:20
+msgid "Months"
+msgstr ""
+
 #: app/src/modules/woocommerce/orders/OrdersList.vue:415
 #: app/src/modules/woocommerce/orders/OrdersList.vue:417
 #: app/src/modules/woocommerce/products/ProductsList.vue:369
@@ -5121,6 +5153,10 @@ msgstr ""
 
 #: admin/src/Rest/DatabaseExplorer.php:657
 msgid "Multiple statements are not allowed."
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/fields/RelativeDateControl.vue:37
+msgid "N/A"
 msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:137
@@ -5907,6 +5943,10 @@ msgstr ""
 msgid "Open settings"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SettingsField.vue:28
+msgid "Open the classic screen"
+msgstr ""
+
 #: app/src/shell/AppTopbar.vue:51
 msgid "Open the menu"
 msgstr ""
@@ -6297,6 +6337,10 @@ msgstr ""
 msgid "People with an account on this site show up here."
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:66
+msgid "People with the link can see the store before it launches."
+msgstr ""
+
 #: app/src/modules/posts/PostsSettings.vue:86
 msgid "Per page"
 msgstr ""
@@ -6584,6 +6628,10 @@ msgstr ""
 #: app/src/modules/woocommerce/products/ProductsList.vue:121
 #: app/src/shared/menu/commands.ts:64
 msgid "Private"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:69
+msgid "Private link"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderNotes.vue:43
@@ -7029,6 +7077,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:415
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:173
 #: app/src/modules/woocommerce/products/editor/ProductPicker.vue:113
+#: app/src/ui/EntityPicker.vue:62
 msgid "Remove %s"
 msgstr ""
 
@@ -7316,6 +7365,10 @@ msgstr ""
 msgid "Restore all Flexify Dashboard settings to their default values."
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:59
+msgid "Restrict to store pages only"
+msgstr ""
+
 #: app/src/modules/plugins/PluginRepository.vue:36
 msgid "Results come from WordPress.org. Only what you type is sent there."
 msgstr ""
@@ -7547,6 +7600,8 @@ msgstr ""
 #: app/src/modules/woocommerce/products/CategoriesView.vue:163
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:258
 #: app/src/modules/woocommerce/products/TagsView.vue:179
+#: app/src/modules/woocommerce/settings/SchemaView.vue:63
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:79
 msgid "Save changes"
 msgstr ""
 
@@ -7820,6 +7875,10 @@ msgstr ""
 msgid "Secret key"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SettingsApp.vue:52
+msgid "Sections"
+msgstr ""
+
 #: app/src/modules/settings/categories.ts:47
 #: app/src/modules/users/UserSecurity.vue:111
 msgid "Security"
@@ -8041,6 +8100,7 @@ msgstr ""
 #: app/src/modules/posts/PostsSettings.vue:69
 #: app/src/modules/roles/roles.ts:32
 #: app/src/modules/settings/SettingsScreen.vue:90
+#: app/src/modules/woocommerce/settings/SettingsApp.vue:33
 msgid "Settings"
 msgstr ""
 
@@ -8057,6 +8117,8 @@ msgid "Settings reset to defaults."
 msgstr ""
 
 #: app/src/modules/settings/api.ts:46
+#: app/src/modules/woocommerce/settings/SchemaView.vue:36
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:41
 msgid "Settings saved"
 msgstr ""
 
@@ -8068,8 +8130,20 @@ msgstr ""
 msgid "Settings sections"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SettingsApp.vue:41
+msgid "Settings tab"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SettingsApp.vue:46
+msgid "Settings tabs"
+msgstr ""
+
 #: app/src/modules/media/ImageEditor.vue:35
 msgid "Shadows"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:65
+msgid "Share a private link"
 msgstr ""
 
 #: app/src/modules/media/ImageEditor.vue:41
@@ -8177,6 +8251,12 @@ msgstr ""
 msgid "Show the children of %s"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:60
+msgid ""
+"Show the coming soon page only on the shop, cart, checkout and account "
+"pages."
+msgstr ""
+
 #: app/src/modules/notices/NoticeEditor.vue:142
 msgid "Show this notice"
 msgstr ""
@@ -8256,6 +8336,10 @@ msgstr ""
 msgid "Site toolbar"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:50
+msgid "Site visibility"
+msgstr ""
+
 #: app/src/modules/dashboard/cards/MediaAnalyticsCard.vue:33
 #: app/src/modules/media/ImageEditor.vue:349
 #: app/src/modules/media/MediaDetails.vue:80
@@ -8332,6 +8416,7 @@ msgstr ""
 msgid "Something went wrong on this screen"
 msgstr ""
 
+#: app/src/core/api/ajax.ts:44
 #: app/src/core/errors.ts:19
 msgid "Something went wrong. Try again."
 msgstr ""
@@ -8468,6 +8553,10 @@ msgstr ""
 
 #: admin/src/Widgets/Integrations.php:378
 msgid "Store search"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SettingsApp.vue:33
+msgid "Store settings, saved by WooCommerce itself."
 msgstr ""
 
 #: admin/src/Widgets/Integrations.php:349
@@ -8701,6 +8790,11 @@ msgstr ""
 msgid "The changes made here will be lost."
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SchemaView.vue:29
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:34
+msgid "The changes made to these settings will be lost."
+msgstr ""
+
 #: app/src/modules/posts/BatchEditModal.vue:66
 msgid "The chosen categories replace the current ones."
 msgstr ""
@@ -8810,6 +8904,10 @@ msgstr ""
 
 #: app/src/modules/media/ImageEditor.vue:338
 msgid "The original image"
+msgstr ""
+
+#: admin/src/Pages/WooCommerce/SettingsPage.php:117
+msgid "The page has expired. Reload it and try again."
 msgstr ""
 
 #: app/src/modules/posts/QuickEditModal.vue:77
@@ -8933,6 +9031,10 @@ msgstr ""
 
 #: app/src/modules/users/CreateUserModal.vue:60
 msgid "The user can change it after signing in."
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:31
+msgid "The whole site is visible to everyone."
 msgstr ""
 
 #: app/src/modules/plugins/api.ts:78
@@ -9094,6 +9196,14 @@ msgstr ""
 
 #: app/src/modules/roles/RoleDetails.vue:148
 msgid "This role could not be loaded."
+msgstr ""
+
+#: admin/src/Pages/WooCommerce/SettingsPage.php:137
+msgid "This section is edited on the classic screen."
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SettingsField.vue:27
+msgid "This setting is edited on the classic screen."
 msgstr ""
 
 #: app/src/modules/settings/SettingField.vue:58
@@ -9425,6 +9535,10 @@ msgstr ""
 #: admin/src/Analytics/Providers/FlexifyDashboardAnalyticsProvider.php:594
 #: admin/src/Analytics/Providers/FlexifyDashboardAnalyticsProvider.php:628
 msgid "Unique Visitors"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/fields/RelativeDateControl.vue:45
+msgid "Unit of time"
 msgstr ""
 
 #: admin/src/Rest/ActivityLog.php:373
@@ -9908,6 +10022,10 @@ msgstr ""
 msgid "Virtual product (no shipping)"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:52
+msgid "Visibility"
+msgstr ""
+
 #: app/src/modules/woocommerce/products/ProductsList.vue:404
 #: app/src/modules/woocommerce/products/ProductsList.vue:406
 msgid "Visible columns"
@@ -9924,6 +10042,12 @@ msgstr ""
 
 #: app/src/modules/dashboard/register.ts:62
 msgid "Visitor map"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:30
+msgid ""
+"Visitors see a \"coming soon\" page while you build the store. You and your "
+"team still see the site."
 msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreMetricsCard.vue:40
@@ -9978,6 +10102,10 @@ msgstr ""
 #: app/src/modules/users/UserProfileForm.vue:69
 #: app/src/modules/users/users.ts:40
 msgid "Website"
+msgstr ""
+
+#: app/src/modules/woocommerce/settings/fields/RelativeDateControl.vue:19
+msgid "Weeks"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:432
@@ -10182,10 +10310,18 @@ msgstr ""
 msgid "Write something…"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/fields/RelativeDateControl.vue:21
+msgid "Years"
+msgstr ""
+
 #: app/src/modules/database/DatabaseExplorer.vue:136
 #: app/src/modules/woocommerce/products/AttributesView.vue:220
 #: app/src/shared/settings/settings-config.js:632
 msgid "Yes"
+msgstr ""
+
+#: admin/src/Pages/WooCommerce/SettingsPage.php:121
+msgid "You are not allowed to change the store settings."
 msgstr ""
 
 #: admin/src/Rest/WooCommerceOrders.php:480
