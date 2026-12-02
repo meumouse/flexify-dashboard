@@ -126,7 +126,7 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
           :aria-label="__('Search')"
           enterkeyhint="search"
           :placeholder="placeholder || __('Search pages, orders and downloads…')"
-          class="h-14 min-w-0 flex-1 bg-transparent text-theme-md text-ui-text outline-none placeholder:text-ui-muted"
+          class="h-14 min-w-0 flex-1 bg-transparent text-theme-md text-ui-text outline-none shadow-none! placeholder:text-ui-muted"
         />
         <Spinner v-if="loading" :size="18" />
         <kbd class="hidden rounded-sm border border-ui-border px-1.5 py-0.5 text-theme-2xs text-ui-muted sm:block">Esc</kbd>
