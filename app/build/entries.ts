@@ -2,8 +2,8 @@
  * The entries of the build: one per admin screen, keyed by the name the PHP side knows it by.
  *
  * The value is the source file, relative to `app/src`. It is also the key the PHP side looks up
- * in the Vite manifest (`Scripts::get_base_script_path()`), so moving a screen from React to Vue
- * is two edits: the path here and the path returned by that screen's PHP class.
+ * in the Vite manifest (`Scripts::get_base_script_path()`), so renaming a screen's entry is two
+ * edits: the path here and the path returned by that screen's PHP class.
  *
  * `theme` and `analytics` are plain JavaScript that runs outside any app: one sets the colour
  * scheme before anything renders, the other records page views on the site itself.

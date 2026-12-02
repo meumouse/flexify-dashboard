@@ -15,7 +15,7 @@ function files(dir: string): string[] {
 		const path = join(dir, name);
 
 		if (statSync(path).isDirectory()) {
-			return name === 'react' ? [] : files(path);
+			return files(path);
 		}
 
 		return /\.(vue|ts|js|css)$/.test(name) && !/\.test\.ts$/.test(name) ? [path] : [];

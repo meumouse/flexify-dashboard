@@ -9,9 +9,6 @@ import { join, relative, sep } from 'node:path';
  * function from files to offenders, so the same function runs over the real tree and over a
  * handful of deliberate violations — the second run is the proof that the rule catches anything
  * at all (a rule that scans the wrong tree passes without looking at a single file).
- *
- * The React tree (`src/react`) has its own copies of the first rules and is left alone until it
- * is deleted.
  */
 
 export type SourceFile = {
@@ -25,8 +22,8 @@ export type Offenders = Record<string, string[]>;
 
 export const SOURCE_ROOT = join(import.meta.dirname, '../../src');
 
-/** Directories that are not part of the Vue application. */
-const SKIPPED = ['react', 'assets'];
+/** Directories that hold no application code (fonts, images, the Tailwind entry). */
+const SKIPPED = ['assets'];
 
 const SOURCE_FILE = /\.(vue|ts|js)$/;
 const TEST_FILE = /\.test\.ts$/;

@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'node:path';
@@ -8,16 +7,12 @@ import { entries } from './build/entries';
 const root = import.meta.dirname;
 
 /**
- * One build for both frameworks while the screens move from React to Vue.
- *
- * Every admin screen is one entry, and each entry belongs to exactly one framework (see
- * `build/entries.ts`). Both plugins run over the same files, so each is told which files are
- * its own: React's would otherwise try to compile the TypeScript inside `.vue` files.
+ * One build, one entry per admin screen (see `build/entries.ts`), one manifest the PHP side reads.
  */
 export default defineConfig({
 	base: './',
 	root: 'src',
-	plugins: [tailwindcss(), vue(), react({ include: /\/src\/react\/.*\.tsx?$/ })],
+	plugins: [tailwindcss(), vue()],
 	resolve: {
 		alias: {
 			'@': resolve(root, 'src'),

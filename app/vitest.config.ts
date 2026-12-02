@@ -1,44 +1,20 @@
 import { defineConfig } from 'vitest/config';
-import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'node:path';
 
-const alias = { '@': resolve(import.meta.dirname, 'src') };
-
 /**
- * Two test projects while both frameworks live in the tree.
+ * Unit, component, convention and build tests in one project.
  *
- * The React tests were written against jsdom and Testing Library; the Vue ones use happy-dom,
- * which is faster and what the Account Genius kit was tested with. The `vue` project also runs
- * the convention tests under `tests/` and the build tests under `build/`, which read files and
- * need no DOM at all. The `react` project disappears with `src/react`.
+ * Components run in happy-dom. The convention tests under `tests/` and the build tests under
+ * `build/` read files and need no DOM at all, but happy-dom costs them nothing.
  */
 export default defineConfig({
+	plugins: [vue()],
+	resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
 	test: {
-		projects: [
-			{
-				plugins: [react()],
-				resolve: { alias },
-				test: {
-					name: 'react',
-					environment: 'jsdom',
-					globals: true,
-					include: ['src/react/**/*.test.{ts,tsx}'],
-					setupFiles: ['./tests/setup-react.ts'],
-					css: false,
-				},
-			},
-			{
-				plugins: [vue()],
-				resolve: { alias },
-				test: {
-					name: 'vue',
-					environment: 'happy-dom',
-					include: ['src/**/*.test.ts', 'tests/**/*.test.ts', 'build/**/*.test.ts'],
-					exclude: ['src/react/**', 'node_modules/**'],
-					css: false,
-				},
-			},
-		],
+		environment: 'happy-dom',
+		include: ['src/**/*.test.ts', 'tests/**/*.test.ts', 'build/**/*.test.ts'],
+		exclude: ['node_modules/**'],
+		css: false,
 	},
 });

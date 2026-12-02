@@ -20,11 +20,11 @@ const tree = sourceFiles();
 const screen = (contents: string): SourceFile => ({ path: 'modules/example/Example.vue', contents });
 
 describe('the source walker', () => {
-	it('reads the Vue application and skips the React tree', () => {
+	it('reads the application and skips the static assets', () => {
 		const paths = tree.map(({ path }) => path);
 
-		expect(paths.length).toBeGreaterThan(0);
-		expect(paths.some((path) => path.startsWith('react/'))).toBe(false);
+		expect(paths.some((path) => path.endsWith('.vue'))).toBe(true);
+		expect(paths.some((path) => path.startsWith('assets/'))).toBe(false);
 	});
 });
 
