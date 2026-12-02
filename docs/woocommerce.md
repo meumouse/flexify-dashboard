@@ -51,6 +51,10 @@ Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL s�
 | Rota | Tela |
 |---|---|
 | `#/` | Relatório de clientes do Analytics (registrados e visitantes): busca por nome, usuário ou e-mail, tipo, ordenação, pedidos, gasto total, ticket médio e última atividade. |
+| `#/user/:id`, `#/guest/:id` | Cliente: totais, últimos pedidos, downloads; conta e endereços editáveis (registrados). |
+| `#/new` | Novo cliente. |
+
+Sem Analytics, a lista mostra as contas da `wc/v3/customers`, sem pedidos e gasto.
 
 ### Configurações (`entries/store-settings.ts`, montado em `#fd-store-settings-page`)
 
@@ -72,6 +76,27 @@ Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=�
 
 Os links nativos que apontam para dentro dessas telas continuam valendo: `tab=shipping&zone_id=3` abre a zona, `tab=checkout&section=bacs` abre o gateway, `tab=email&section=wc_email_new_order` abre o e-mail.
 
+### Analytics (`entries/store-analytics.ts`, montado em `#fd-analytics-page`)
+
+| Rota | Tela |
+|---|---|
+| `#/` | Visão geral: indicadores do período contra o comparado e rankings. |
+| `#/report/:relatório` | Receita, pedidos, produtos, variações, categorias, cupons, impostos ou downloads, de `shared/woo/reports.ts`: totais, gráfico, tabela e CSV. |
+| `#/settings` | Configurações do Analytics (`wc/v3/settings/wc_admin`) e importação do histórico. |
+
+Período e comparação ficam no endereço (`?period=last_month&compare=previous_year`). `page=wc-reports` redireciona para cá.
+
+### Status (`entries/store-status.ts`, montado em `#fd-status-page`)
+
+| Rota | Tela |
+|---|---|
+| `#/` | Relatório do sistema, com cópia em texto para o suporte. |
+| `#/tools` | Ferramentas do WooCommerce. |
+| `#/logs` | Arquivos de log por origem, leitura e busca. |
+| `#/scheduled-actions` | Ações agendadas: executar e cancelar. |
+
+Chaves da API REST e webhooks estão em *Configurações → Avançado*.
+
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 
 ## Dados e endpoints
@@ -85,8 +110,11 @@ As páginas usam a API `wc/v3` para CRUD e endpoints próprios em `flexify-dashb
 | `POST products/{id}/duplicate` | Duplica um produto como rascunho. |
 | `GET orders/summary` | Contagens por status e receita do período (WooCommerce Analytics, com fallback). |
 | `POST orders/bulk` | Status, lixeira, restauração e exclusão em massa. |
-| `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: estatísticas do cliente, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens e quantidades reembolsadas. |
+| `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: estatísticas do cliente, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens, quantidades reembolsadas, campos adicionais do checkout em blocos e, com o recurso ligado, custo dos produtos e margem. |
 | `POST orders/{id}/action` | Executa ações do pedido (reenviar e-mails, regenerar permissões, ações de extensões). |
+| `GET logs`, `GET logs/sources`, `GET`/`DELETE logs/{arquivo}` | Logs em arquivo do WooCommerce. |
+| `GET scheduled-actions`, `GET scheduled-actions/counts`, `POST scheduled-actions/{id}/run\|cancel` | Ações agendadas (Action Scheduler). |
+| `GET`/`POST api-keys`, `PUT`/`DELETE api-keys/{id}` | Chaves da API REST (o segredo só na criação). |
 | `GET`/`PUT payments/bacs-accounts` | Contas bancárias da transferência bancária (opção `woocommerce_bacs_accounts`, que a `wc/v3` não expõe). |
 
 As configurações da loja (moeda, unidades, status, gateways, métodos de entrega, classes de imposto, permissões, recursos ligados, telas substituídas e URLs) chegam ao Vue pelo atributo `woocommerce-data` do script `#fd-woocommerce-script`. A store `useWooStore()` lê esse dado (`can()` para permissões, `has()` para recursos do WooCommerce como `cost_of_goods_sold` ou `fulfillments`) e `useWooApi()` dá os clientes `wc` (`wc/v3`), `analytics` (`wc-analytics`), `admin` (`wc-admin`) e `fd` (rotas do plugin).

@@ -75,6 +75,8 @@ class StoreSettings {
 		'tax/' => 'tax-options',
 		'tax' => 'tax-rates',
 		'email' => 'emails',
+		'advanced/keys' => 'api-keys',
+		'advanced/webhooks' => 'webhooks',
 	);
 
 	/**
@@ -117,7 +119,7 @@ class StoreSettings {
 	const NATIVE = array(
 		'shipping' => array( 'pickup_location' ),
 		'point-of-sale' => array( '*' ),
-		'advanced' => array( 'keys', 'webhooks', 'woocommerce_com', 'blueprint' ),
+		'advanced' => array( 'woocommerce_com', 'blueprint' ),
 	);
 
 

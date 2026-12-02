@@ -22,6 +22,8 @@ const VIEWS: Record<string, RouteRecordRaw[]> = {
 		{ path: '/', component: () => import('./emails/EmailsView.vue') },
 		{ path: '/email/:id', component: () => import('./emails/EmailView.vue') },
 	],
+	'api-keys': [{ path: '/', component: () => import('./advanced/ApiKeysView.vue') }],
+	webhooks: [{ path: '/', component: () => import('./advanced/WebhooksView.vue') }],
 };
 
 /**

@@ -1061,6 +1061,46 @@ PHP;
 	return array( 'on' => true );
 }
 
+/**
+ * What the status specs read: a log line under the `e2e-flexify` source and a scheduled action
+ * (`flexify_e2e_action`). `off` removes them, with the API keys and webhooks the specs created.
+ *
+ * @param bool $on Whether the data should exist.
+ * @return array
+ */
+function flexify_dashboard_e2e_status_data( bool $on ): array {
+	global $wpdb;
+
+	if ( function_exists( 'as_unschedule_all_actions' ) ) {
+		as_unschedule_all_actions( 'flexify_e2e_action' );
+	}
+
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- test fixture.
+	$wpdb->query( "DELETE FROM {$wpdb->prefix}woocommerce_api_keys WHERE description LIKE 'E2E%'" );
+	// phpcs:enable
+
+	foreach ( wc_get_container()->get( \Automattic\WooCommerce\Internal\Admin\Logging\FileV2\FileController::class )->get_files( array( 'source' => 'e2e-flexify', 'exact_source' => true ) ) as $file ) {
+		$file->delete();
+	}
+
+	foreach ( (array) WC_Data_Store::load( 'webhook' )->search_webhooks( array( 'search' => 'E2E', 'limit' => -1 ) ) as $webhook_id ) {
+		$webhook = wc_get_webhook( $webhook_id );
+
+		if ( $webhook && 0 === strpos( $webhook->get_name(), 'E2E ' ) ) {
+			$webhook->delete( true );
+		}
+	}
+
+	if ( ! $on ) {
+		return array( 'off' => true );
+	}
+
+	wc_get_logger()->info( 'E2E log line', array( 'source' => 'e2e-flexify' ) );
+	as_schedule_single_action( time() + DAY_IN_SECONDS, 'flexify_e2e_action', array(), 'flexify-e2e' );
+
+	return array( 'on' => true );
+}
+
 $flexify_dashboard_e2e_command = $args[0] ?? '';
 
 switch ( $flexify_dashboard_e2e_command ) {
@@ -1161,6 +1201,10 @@ switch ( $flexify_dashboard_e2e_command ) {
 		);
 		break;
 
+	case 'status-data':
+		flexify_dashboard_e2e_out( flexify_dashboard_e2e_status_data( 'on' === ( $args[1] ?? '' ) ) );
+		break;
+
 	case 'order-extras':
 		flexify_dashboard_e2e_out( flexify_dashboard_e2e_order_extras( (string) ( $args[1] ?? 'off' ), absint( $args[2] ?? 0 ), absint( $args[3] ?? 0 ) ) );
 		break;
@@ -1175,6 +1219,7 @@ switch ( $flexify_dashboard_e2e_command ) {
 
 		if ( class_exists( 'WooCommerce' ) ) {
 			flexify_dashboard_e2e_order_extras( 'off' );
+			flexify_dashboard_e2e_status_data( false );
 		}
 		flexify_dashboard_e2e_integrations( false );
 

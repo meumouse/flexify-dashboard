@@ -369,3 +369,12 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - Visão geral com os indicadores (`reports/performance-indicators`) e os rankings (`leaderboards`).
 - Configurações (`#/settings`) pelo grupo `wc_admin` da `wc/v3/settings` — o mesmo que a tela do WooCommerce grava — e importação do histórico com progresso (`reports/import`).
 - **Verificado:** `woocommerce-analytics.e2e.ts` — visão geral sem o app do WooCommerce, com axe e sem rolagem; o link de receita abre o relatório, o período vai para o endereço e o CSV baixa; o relatório de produtos mostra a venda do fixture; configurações e importação; `wc-reports` chega aqui.
+
+### Fase 10 — Status e ferramentas ✅
+
+- `Pages/WooCommerce/StatusPage.php` toma `page=wc-status` nas abas status, ferramentas, logs e ações agendadas (as abas de extensões e as ações nativas por link continuam lá).
+- **Relatório do sistema** (`wc/v3/system_status`) por seção, com "Copiar para o suporte" (`statusReportText()`, testado). **Ferramentas** (`system_status/tools`), cada uma com confirmação.
+- Rotas novas em `Rest/WooCommerceStatus.php`, todas com `manage_woocommerce`: **logs** (arquivos do `LogHandlerFileV2` por origem, leitura paginada com busca, exclusão — com o log em banco, o painel avisa e leva à tela clássica), **ações agendadas** (Action Scheduler por situação, com contadores, busca, executar e cancelar) e **chaves da API REST** (listar, criar — o segredo aparece uma vez, a chave é guardada com hash como o WooCommerce faz —, alterar e revogar).
+- **Webhooks** e **chaves da API** ganharam views nas seções de *Configurações → Avançado* (`api-keys`, `webhooks`), que deixaram de ser nativas.
+- **Achado no teste:** o primeiro "Cancelar" clicado antes de a busca filtrar a lista cancelou outra ação pendente do site. Os botões agora levam o hook no nome acessível ("Cancelar flexify_e2e_action") e o teste mira só a ação dele; a ação cancelada por engano (`woocommerce_delete_legacy_report_transients`) foi reagendada.
+- **Verificado:** `woocommerce-status.e2e.ts` — relatório com axe e sem rolagem; ferramenta executada; log do fixture lido; ação agendada do fixture cancelada; chave gerada (segredo mostrado uma vez) e revogada; webhook criado e apagado.

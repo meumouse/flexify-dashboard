@@ -102,7 +102,7 @@ test.describe('with WooCommerce', () => {
 	});
 
 	test('a section the panel does not draw stays on WooCommerce', async ({ page }) => {
-		await openAdmin(page, `${SETTINGS}&tab=advanced&section=keys`);
+		await openAdmin(page, `${SETTINGS}&tab=shipping&section=pickup_location`);
 		await expect(page.locator(ROOT)).toHaveCount(0);
 	});
 });
