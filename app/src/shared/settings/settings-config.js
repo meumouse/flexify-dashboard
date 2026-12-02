@@ -884,6 +884,21 @@ export const settingsConfig = [
   },
 
   {
+    id: 'use_modern_store_home',
+    category: 'woocommerce',
+    type: 'toggle',
+    label: __('Modern Store Home', 'flexify-dashboard'),
+    description: __(
+      'Replace the WooCommerce home, Marketing and Extensions screens with the panel: setup tasks, what needs attention, marketing channels and campaigns, and the WooCommerce.com catalog.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+  },
+
+  {
     id: 'monthly_revenue_target',
     category: 'woocommerce',
     type: 'number',

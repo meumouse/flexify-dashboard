@@ -12,6 +12,7 @@ const VIEWS: Record<string, RouteRecordRaw[]> = {
 		{ path: '/zone/:id(\\d+|new)', component: () => import('./shipping/ShippingZoneView.vue') },
 	],
 	'shipping-classes': [{ path: '/', component: () => import('./shipping/ShippingClassesView.vue') }],
+	'pickup-location': [{ path: '/', component: () => import('./shipping/PickupLocationView.vue') }],
 	payments: [
 		{ path: '/', component: () => import('./payments/PaymentsView.vue') },
 		{ path: '/gateway/:id', component: () => import('./payments/GatewayView.vue') },

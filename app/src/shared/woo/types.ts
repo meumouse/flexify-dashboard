@@ -46,7 +46,7 @@ export type StoreFeature =
 	| 'custom_order_tables';
 
 /** The WooCommerce screens the panel replaces (`WooCommerce::PAGE_OPTIONS`). */
-export type StorePage = 'products' | 'orders' | 'settings' | 'customers' | 'analytics' | 'status';
+export type StorePage = 'products' | 'orders' | 'settings' | 'customers' | 'analytics' | 'status' | 'home';
 
 export type StoreUrls = Partial<
 	Record<
@@ -73,6 +73,8 @@ export type StoreUrls = Partial<
 		| 'status'
 		| 'classic_status'
 		| 'classic_settings'
+		| 'home'
+		| 'classic_home'
 		| 'user_edit',
 		string
 	>

@@ -798,7 +798,7 @@ function flexify_dashboard_e2e_woo_data( bool $on ): array {
 /**
  * WooCommerce options the store settings specs change, put back by `woo-settings off`.
  */
-const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order', 'woocommerce_calc_taxes', 'woocommerce_new_order_settings' );
+const FLEXIFY_DASHBOARD_E2E_STORE_OPTIONS = array( 'woocommerce_notify_low_stock_amount', 'woocommerce_coming_soon', 'woocommerce_store_pages_only', 'woocommerce_bacs_settings', 'woocommerce_bacs_accounts', 'woocommerce_gateway_order', 'woocommerce_calc_taxes', 'woocommerce_new_order_settings', 'woocommerce_pickup_location_settings', 'pickup_location_pickup_locations' );
 
 /**
  * The shipping zones and classes the specs created (every name starts with `E2E `), or, with
@@ -882,6 +882,10 @@ function flexify_dashboard_e2e_woo_settings( string $mode ): array {
 		$settings = (array) get_option( 'woocommerce_new_order_settings', array() );
 
 		return array( 'subject' => (string) ( $settings['subject'] ?? '' ) );
+	}
+
+	if ( 'pickup' === $mode ) {
+		return array( 'locations' => array_column( (array) get_option( 'pickup_location_pickup_locations', array() ), 'name' ) );
 	}
 
 	if ( 'payments' === $mode ) {
@@ -981,6 +985,13 @@ add_filter( 'woocommerce_get_settings_pages', function ( $pages ) {
 
 	return $pages;
 } );
+
+// A page an extension adds under the WooCommerce menu, which the panel does not draw.
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'woocommerce', 'E2E Extensão', 'E2E Extensão', 'manage_woocommerce', 'e2e-extension', function () {
+		echo '<div class="wrap"><h1>E2E extension page</h1><p>Content of the extension.</p></div>';
+	} );
+}, 99 );
 
 add_action( 'woocommerce_update_options_e2e', function () {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the save already checked it.

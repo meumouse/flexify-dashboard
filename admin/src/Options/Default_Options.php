@@ -82,6 +82,7 @@ class Default_Options {
             'use_modern_customers_page'                  => true,
             'use_modern_analytics_page'                  => true,
             'use_modern_status_page'                     => true,
+            'use_modern_store_home'                      => true,
             'monthly_revenue_target'                     => 0,
             'use_modern_post_editor'                     => false,
             'enable_realtime_collaboration'              => false,

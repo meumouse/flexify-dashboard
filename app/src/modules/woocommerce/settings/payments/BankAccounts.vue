@@ -25,9 +25,18 @@ const accounts = useBankAccounts(true);
 const rows = ref<BankAccount[]>([]);
 const saving = ref(false);
 
+const stored = ref('[]');
+
+// A refetch replaces the rows only when nothing was edited since the last time they were read.
 watch(
 	() => accounts.data.value,
-	(value) => (rows.value = structuredClone(value ?? [])),
+	(value) => {
+		if (JSON.stringify(rows.value) === stored.value) {
+			rows.value = structuredClone(value ?? []);
+		}
+
+		stored.value = JSON.stringify(value ?? []);
+	},
 	{ immediate: true },
 );
 
@@ -62,7 +71,7 @@ async function save(): Promise<void> {
 <template>
 	<Card :title="__('Bank accounts')" :description="__('Shown to the customer with the order, so they know where to pay.')">
 		<template #actions>
-			<Button size="sm" variant="outline" icon="plus" @click="add">{{ __('Add account') }}</Button>
+			<Button size="sm" variant="outline" icon="plus" :disabled="accounts.isPending.value" @click="add">{{ __('Add account') }}</Button>
 		</template>
 
 		<Skeleton v-if="accounts.isPending.value" height="8rem" />

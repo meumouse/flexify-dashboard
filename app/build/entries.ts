@@ -30,6 +30,7 @@ export const entries: Record<string, string> = {
 	'role-editor': 'entries/role-editor.ts',
 	settings: 'entries/settings.ts',
 	'store-analytics': 'entries/store-analytics.ts',
+	'store-home': 'entries/store-home.ts',
 	'store-settings': 'entries/store-settings.ts',
 	'store-status': 'entries/store-status.ts',
 	users: 'entries/users.ts',

@@ -92,7 +92,8 @@ async function save(): Promise<void> {
 	try {
 		await wc.request('PUT', `payment_gateways/${id.value}`, { ...form.value, settings: apiValuesToSave(schema.value, values.value) });
 		start.value = JSON.stringify([form.value, values.value]);
-		refreshQueries(cache, paymentKeys.root);
+		// Not the whole payments cache: the bank accounts below may be in the middle of an edit.
+		refreshQueries(cache, paymentKeys.gateway(id.value), paymentKeys.providers);
 		toasts.success(__('Payment method saved'));
 	} catch (error) {
 		toasts.error(errorMessage(error));

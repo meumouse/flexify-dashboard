@@ -47,6 +47,7 @@ class WooCommerce {
 		'customers' => 'use_modern_customers_page',
 		'analytics' => 'use_modern_analytics_page',
 		'status' => 'use_modern_status_page',
+		'home' => 'use_modern_store_home',
 	);
 
 	/**
@@ -368,6 +369,8 @@ class WooCommerce {
 				'status' => admin_url( 'admin.php?page=wc-status' ),
 				'classic_status' => admin_url( 'admin.php?page=wc-status&fd_classic=1' ),
 				'classic_settings' => admin_url( 'admin.php?page=wc-settings&fd_classic=1' ),
+				'home' => admin_url( 'admin.php?page=wc-admin' ),
+				'classic_home' => admin_url( 'admin.php?page=wc-admin&fd_classic=1' ),
 				'user_edit' => admin_url( 'user-edit.php' ),
 			),
 		);

@@ -71,6 +71,7 @@ class StoreSettings {
 		'site-visibility' => 'site-visibility',
 		'shipping/' => 'shipping-zones',
 		'shipping/classes' => 'shipping-classes',
+		'shipping/pickup_location' => 'pickup-location',
 		'checkout' => 'payments',
 		'tax/' => 'tax-options',
 		'tax' => 'tax-rates',
@@ -117,8 +118,6 @@ class StoreSettings {
 	 * @var array Tab => sections ('*' for the whole tab).
 	 */
 	const NATIVE = array(
-		'shipping' => array( 'pickup_location' ),
-		'point-of-sale' => array( '*' ),
 		'advanced' => array( 'woocommerce_com', 'blueprint' ),
 	);
 
