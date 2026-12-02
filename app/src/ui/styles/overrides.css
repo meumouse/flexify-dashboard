@@ -1,0 +1,14 @@
+/*
+ * Component variables whose generated default (ui/styles/components.css) is right in one scheme and
+ * wrong in the other. In dark mode the semantic colours are the light steps that read as text on a
+ * dark surface; a button is a fill with white text on it, and needs the dark step instead.
+ *
+ * Loaded after components.css, which declares the same names on :root and .dark.
+ */
+.dark {
+	--fd-ui-button-primary-bg: rgb(var(--fd-accent-600));
+	--fd-ui-button-primary-hover-bg: rgb(var(--fd-accent-500));
+	--fd-ui-button-primary-text: #ffffff;
+	--fd-ui-button-danger-bg: #d92d20;
+	--fd-ui-button-danger-text: #ffffff;
+}

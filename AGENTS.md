@@ -62,7 +62,7 @@ O lugar de um controle nativo é dentro do kit, em `app/src/ui`, embrulhado num 
 
 **Sobreposições usam a plataforma.** Modal e sheet são `<dialog>` aberto com `showModal()`; menu, filtro e tooltip são `popover` posicionados por CSS anchor positioning. Nada de biblioteca headless, focus trap manual, `role="dialog"` em `<dialog>` ou trava de rolagem com `overflow: hidden` no `body`. Os detalhes de cada padrão estão nos guias do [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (`dialog`, `navigation-drawer`, `viewport-aware-dropdowns`), consultados antes de escrever o componente.
 
-**Rótulo:** `Input`, `Select` e `Textarea` têm `label` próprio, que associa o rótulo ao campo. `Field` é só para o que **não** é campo (um seletor customizado, um editor) — e aí o controle interno precisa de `aria-label`.
+**Rótulo:** todo campo vai dentro de um `FormField`, que dá a ele rótulo, dica, erro e obrigatoriedade. O `FormField` passa um contexto (`provide`) que o controle lê: o `id` que o `<label>` aponta e o `aria-describedby` da dica e do erro. Controle fora de `FormField` precisa de `ariaLabel`. Para um grupo (`RadioGroup`, vários `Checkbox`), use `FormField group`, que vira `fieldset` com `legend`.
 
 **Estruturas legadas do WordPress** dentro das nossas páginas: a seção é ocultada e refeita com componentes. Se faltar rota para alimentar o componente, ela é criada (seção 1).
 
@@ -155,7 +155,9 @@ Variar o lado **de um valor da escala** é permitido quando a forma pede — `ro
 | `p` | 14px | `text-theme-sm` | `--fd-text-sm` |
 | `small` | 12px | `text-theme-xs` | `--fd-text-xs` |
 
-A escada está ancorada no kit: `PageHeader` usa `h2` a 20px e `Card` usa `h3` a 16px, então componente e tag caem no mesmo valor.
+A escada está ancorada no kit: `PageHeader` usa `h1` (o título da tela, como no wp-admin), `Section` usa `h2` e `Card` usa `h3`, então a ordem dos títulos acompanha o aninhamento — página, seção, cartão.
+
+**Contraste.** As cores do kit passam no AA do WCAG (4,5:1 para texto normal). Por isso a cor primária usada em preenchimento e texto é o passo 600 do acento, não o 500 que dá nome a ele (`#008aff` com texto branco fica em 3,5:1), e os tons de status são os passos 700 do TailAdmin. O axe do e2e cobra isso nos dois esquemas de cor.
 
 O arquivo é importado **duas vezes**, porque uma camada só não cobre os dois lados do admin: `layer(base)` em `globals.css` para as telas nativas, e `layer(fd-isolation-scope)` em `_base.css`, **depois do preflight**, para as nossas. O preflight do Tailwind achata todo heading em `font-size: inherit` numa camada acima de `base`; sem a segunda importação a escada morre justamente onde a interface vive.
 

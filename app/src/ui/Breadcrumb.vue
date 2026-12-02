@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router';
+import Icon from '@/ui/icons/Icon.vue';
+import { __ } from '@/core/i18n';
+
+export interface BreadcrumbItem {
+  label: string;
+  /** Router path inside the panel. */
+  to?: string;
+  /** Full URL. */
+  href?: string;
+  /** The page itself (its own navigation item): a page header shows its title in this step. */
+  current?: boolean;
+}
+
+/** Trail of the current page: every item links back except the last one (the current page). */
+defineProps<{ items: BreadcrumbItem[] }>();
+</script>
+
+<template>
+  <nav v-if="items.length > 1" :aria-label="__('Breadcrumb')" data-fd-component="breadcrumb">
+    <ol class="flex flex-wrap items-center gap-1.5 text-theme-sm">
+      <li v-for="(item, index) in items" :key="index" class="flex min-w-0 items-center gap-1.5">
+        <Icon v-if="index > 0" icon="chevron-right" :size="16" class="shrink-0 text-(--fd-ui-breadcrumb-separator)" />
+        <!-- The current page is never truncated: the ancestors give way first. -->
+        <span v-if="index === items.length - 1" aria-current="page" class="min-w-0 break-words text-(--fd-ui-breadcrumb-current)">{{ item.label }}</span>
+        <component
+          :is="item.to ? RouterLink : 'a'"
+          v-else
+          v-bind="item.to ? { to: item.to } : { href: item.href }"
+          class="truncate text-(--fd-ui-breadcrumb-link) underline-offset-2 transition-colors hover:text-(--fd-ui-breadcrumb-link-hover) hover:underline focus-visible:underline"
+        >
+          {{ item.label }}
+        </component>
+      </li>
+    </ol>
+  </nav>
+</template>

@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { ref, useId } from 'vue';
+import Icon from '@/ui/icons/Icon.vue';
+import Tooltip from './Tooltip.vue';
+import { __, sprintf } from '@/core/i18n';
+
+const props = withDefaults(
+  defineProps<{
+    accept?: string;
+    /** Largest file in bytes; bigger files are refused before upload. */
+    maxBytes?: number;
+    disabled?: boolean;
+    hint?: string;
+    /** "bare": only the slot (e.g. an icon), styled by the parent; the default is a drop zone. */
+    variant?: 'dropzone' | 'bare';
+    /** Accessible name of a bare trigger. */
+    label?: string;
+  }>(),
+  { accept: undefined, maxBytes: 0, disabled: false, hint: '', variant: 'dropzone', label: undefined },
+);
+
+const emit = defineEmits<{ select: [file: File]; error: [message: string] }>();
+
+const id = `ag-upload-${useId()}`;
+const dragging = ref(false);
+
+function take(files: FileList | null | undefined): void {
+  const file = files?.[0];
+
+  if (!file) {
+    return;
+  }
+
+  if (props.maxBytes > 0 && file.size > props.maxBytes) {
+    emit('error', sprintf(__('The file is larger than %s KB.'), Math.round(props.maxBytes / 1024)));
+
+    return;
+  }
+
+  emit('select', file);
+}
+
+function onDrop(event: DragEvent): void {
+  dragging.value = false;
+
+  if (!props.disabled) {
+    take(event.dataTransfer?.files);
+  }
+}
+</script>
+
+<template>
+  <!-- The tooltip repeats the hidden label, so it isn't wired as a description. -->
+  <Tooltip v-if="variant === 'bare'" :text="label" :describe="false">
+    <label
+      :for="id"
+      :class="['cursor-pointer', disabled ? 'pointer-events-none opacity-60' : '']"
+      data-fd-component="file-upload"
+    >
+      <slot />
+      <span v-if="label" class="sr-only">{{ label }}</span>
+      <input :id="id" type="file" class="sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+    </label>
+  </Tooltip>
+  <label
+    v-else
+    :for="id"
+    :class="[
+      'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition-colors',
+      dragging ? 'border-ui-primary bg-ui-primary/5' : 'border-ui-border hover:border-ui-primary',
+      disabled ? 'pointer-events-none opacity-60' : '',
+    ]"
+    data-fd-component="file-upload"
+    @dragover.prevent="dragging = true"
+    @dragleave.prevent="dragging = false"
+    @drop.prevent="onDrop"
+  >
+    <Icon icon="arrow-out-up-square-half" :size="28" class="text-ui-muted" />
+    <span class="text-theme-sm font-medium text-ui-text"><slot>{{ __('Choose a file or drag it here') }}</slot></span>
+    <span v-if="hint" class="text-theme-xs text-ui-muted">{{ hint }}</span>
+    <input :id="id" type="file" class="sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+  </label>
+</template>

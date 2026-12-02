@@ -17,7 +17,7 @@ export const entries: Record<string, string> = {
 	comments: 'react/main/comments.tsx',
 	dashboard: 'react/main/dashboard.tsx',
 	database: 'react/main/database.tsx',
-	'design-system': 'react/main/design-system.tsx',
+	'design-system': 'entries/design-system.ts',
 	frontend: 'react/main/frontend.tsx',
 	login: 'react/main/login.tsx',
 	media: 'react/main/media.tsx',

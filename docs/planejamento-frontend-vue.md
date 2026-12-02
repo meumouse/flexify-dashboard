@@ -323,3 +323,35 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
   - `fixtures.php` cria um administrador de teste com cookies, guarda as options `flexify_dashboard*` e o estado do WooCommerce, e devolve tudo no teardown.
   - Smoke: o wp-admin abre com a casca, e o menu impresso pelo PHP tem ou não o WooCommerce conforme a rodada.
 - **Outros:** extrator de POT lendo `.vue`, CI no GitHub Actions (PHP lint, typecheck, Vitest, build), AGENTS.md atualizado (stack, camadas, sobreposições nativas, navegadores, TSDoc, e2e obrigatório).
+
+### Fase 1 — Tokens e kit ✅
+
+- **Kit por codemod.** `scripts/codemods/import-account-genius-kit.mjs` copiou 78 arquivos do Account Genius para `app/src/{ui,charts,composables,core}`. No caminho, o script:
+  - tirou o prefixo `ag:`;
+  - trocou `--ag-*` por `--fd-ui-*`;
+  - renomeou as cores semânticas do kit para `ui-*` (`bg-ui-primary`, `text-ui-muted`), porque `primary`/`muted` já existem no tema com outro sentido;
+  - passou raios e tamanhos de fonte para a escala;
+  - reescreveu os imports;
+  - gerou `ui/styles/components.css` a partir do `Component_Schema`.
+  Ficaram de fora as peças de cliente (pedido, endereço, cartão, telefone, OTP, avaliação, carrossel).
+- **Tokens:**
+  - `ui/styles/theme.css` liga os tokens globais do kit à paleta do Flexify (`--fd-accent-*`, `--fd-base-*`), com claro e escuro (`body.dark`).
+  - As variáveis de componente são declaradas em `:root, .dark`. Só em `:root`, elas resolviam com as cores claras e o modo escuro não chegava aos componentes; o e2e pegou.
+  - `ui/styles/overrides.css` guarda os poucos casos em que o valor gerado serve a um esquema e não ao outro (botões no escuro).
+- **Contraste AA:**
+  - A cor primária de preenchimento e texto é o passo 600 do acento. `#008aff` com texto branco dá 3,5:1.
+  - Os tons de status são os passos 700 do TailAdmin.
+  - Achado pelo axe.
+- **Sobreposições nativas:**
+  - `useModalDialog`: `<dialog>` + `showModal()` + `closedby`, com fallback de clique fora para o Safari. Usado em Modal, Drawer, CommandPalette e na versão sheet do Popover.
+  - `useAnchoredPopover`: `popover="auto"` + CSS anchor positioning, com fallback por coordenadas. Usado no Popover e, por extensão, no Dropdown.
+  - Select e Tooltip continuam posicionados por JS, mas agora em `popover="manual"` no top layer, o que faz o Select funcionar dentro de um modal.
+  - Focus trap manual e `role="dialog"` saíram.
+- **Componentes:** `Slider` novo. `Card` passou a `h3` e `Section` a `h2`, para a ordem dos títulos acompanhar o aninhamento. `Input` repassa `autofocus`.
+- **Primeira tela Vue:**
+  - O design system (`entries/design-system.ts`, `modules/design-system/DesignSystemPage.vue`) é a vitrine do kit.
+  - Ela monta por `core/mount.ts` dentro de `shell/PageShell.vue`.
+  - O React dessa tela foi removido.
+- **Testes:** 48 de unidade do kit (`overlays.test.ts` novo). E2E `design-system.e2e.ts` nas três larguras: renderiza sem erro, axe limpo no claro e no escuro, sem rolagem horizontal, modal nativo com Escape e foco devolvido, select dentro do modal, menu (sheet no celular) e gaveta com clique no fundo.
+- **Ficou para quando a primeira tela precisar:** `RichText` (Tiptap), `DateRangePicker`, `EntityPicker`. Os badges no modo escuro ainda usam fundos claros, a revisar na Fase 3.
+- **Observação:** numa rodada o site Local deu instabilidade no meio do e2e e várias specs falharam juntas; a repetição passou inteira. Se voltar a acontecer, vale medir antes de pôr retry.

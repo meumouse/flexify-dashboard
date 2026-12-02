@@ -61,7 +61,7 @@ export async function expectAccessible(page: Page, selector: string): Promise<vo
 	const results = await new AxeBuilder({ page }).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 
 	expect(
-		results.violations.map(({ id, help, nodes }) => `${id}: ${help} (${nodes.length})`),
+		results.violations.map(({ id, help, nodes }) => `${id}: ${help} (${nodes.length}) → ${nodes.slice(0, 4).map((node) => node.target.join(' ')).join(' | ')}`),
 		'axe violations',
 	).toEqual([]);
 }

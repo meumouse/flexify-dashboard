@@ -1,0 +1,170 @@
+/*
+ * Global tokens of the kit, on the Flexify palette.
+ *
+ * The kit components read component variables (ui/styles/components.css), and those point here.
+ * Every value here comes from the palette in assets/css/globals.css (`--fd-base-*` neutrals and
+ * `--fd-accent-*`, the accent colour the settings can change), so the kit follows the same
+ * customisation as the rest of the panel. Status colours are TailAdmin's.
+ *
+ * Dark mode is the `.dark` class the shell puts on <body>, the same switch the Tailwind `dark:`
+ * variant uses (assets/css/tailwind.css).
+ */
+
+:root {
+	/*
+	 * The 600 step, not the 500 the accent is named after: white text on #008aff is 3.5:1 and the
+	 * accent as text on white is the same, both under the 4.5:1 WCAG AA asks of normal-size text.
+	 */
+	--fd-ui-color-primary: rgb(var(--fd-accent-600));
+	--fd-ui-color-primary-hover: rgb(var(--fd-accent-700));
+	--fd-ui-color-primary-contrast: #ffffff;
+	--fd-ui-color-secondary: rgb(var(--fd-base-800));
+	--fd-ui-color-secondary-hover: rgb(var(--fd-base-900));
+	--fd-ui-color-secondary-contrast: #ffffff;
+	--fd-ui-color-background: rgb(var(--fd-base-50));
+	--fd-ui-color-surface: rgb(var(--fd-base-0));
+	--fd-ui-color-surface-muted: rgb(var(--fd-base-100));
+	--fd-ui-color-text: rgb(var(--fd-base-800));
+	--fd-ui-color-muted: rgb(var(--fd-base-500));
+	--fd-ui-color-border: rgb(var(--fd-base-200));
+	/* TailAdmin's 700 steps: they are read as text on their soft backgrounds, so they need 4.5:1. */
+	--fd-ui-color-success: #027a48;
+	--fd-ui-color-warning: #b54708;
+	--fd-ui-color-danger: #b42318;
+	--fd-ui-color-info: #026aa2;
+	--fd-ui-color-success-soft: #ecfdf3;
+	--fd-ui-color-warning-soft: #fffaeb;
+	--fd-ui-color-danger-soft: #fef3f2;
+	--fd-ui-color-info-soft: #f0f9ff;
+
+	/* TailAdmin cards: a 1px border and no shadow. */
+	--fd-ui-shadow-card: none;
+	--fd-ui-font-heading-weight: 600;
+	--fd-ui-duration: 150ms;
+}
+
+.dark {
+	/* On the dark surface the lighter step reads as text; fills keep the 600 step (below). */
+	--fd-ui-color-primary: rgb(var(--fd-accent-400));
+	--fd-ui-color-primary-hover: rgb(var(--fd-accent-300));
+	--fd-ui-color-secondary: rgb(var(--fd-base-100));
+	--fd-ui-color-secondary-hover: rgb(var(--fd-base-0));
+	--fd-ui-color-secondary-contrast: rgb(var(--fd-base-900));
+	--fd-ui-color-background: rgb(var(--fd-base-950));
+	--fd-ui-color-surface: rgb(var(--fd-base-900));
+	--fd-ui-color-surface-muted: rgb(var(--fd-base-800));
+	--fd-ui-color-text: rgb(255 255 255 / 0.9);
+	--fd-ui-color-muted: rgb(var(--fd-base-400));
+	--fd-ui-color-border: rgb(var(--fd-base-800));
+	--fd-ui-color-success: #32d583;
+	--fd-ui-color-warning: #fdb022;
+	--fd-ui-color-danger: #f97066;
+	--fd-ui-color-info: #36bffa;
+	--fd-ui-color-success-soft: rgb(18 183 106 / 0.15);
+	--fd-ui-color-warning-soft: rgb(247 144 9 / 0.15);
+	--fd-ui-color-danger-soft: rgb(240 68 56 / 0.15);
+	--fd-ui-color-info-soft: rgb(11 165 236 / 0.15);
+}
+
+/*
+ * Native modal dialogs of the kit (Modal, Drawer, sheets, the command palette). Without these two
+ * rules, scrolling over the backdrop or past the end of the dialog scrolls the page behind it
+ * (modern-web-guidance, dialog). The page itself is never locked with overflow: hidden.
+ */
+dialog.fd-dialog:modal {
+	overscroll-behavior: contain;
+}
+
+dialog.fd-dialog::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+/* Motion is opt-in: with reduced motion asked for, transitions end at once (modern-web-guidance, motion). */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--fd-ui-duration: 0ms;
+	}
+}
+
+/*
+ * The kit's colour utilities (`bg-ui-primary`, `text-ui-muted`…) and animations. `inline reference`
+ * like the main theme: the classes embed the variable, and no `--color-ui-*` is published.
+ */
+@theme inline reference {
+	--color-ui-primary: var(--fd-ui-color-primary);
+	--color-ui-primary-hover: var(--fd-ui-color-primary-hover);
+	--color-ui-primary-contrast: var(--fd-ui-color-primary-contrast);
+	--color-ui-secondary: var(--fd-ui-color-secondary);
+	--color-ui-secondary-hover: var(--fd-ui-color-secondary-hover);
+	--color-ui-secondary-contrast: var(--fd-ui-color-secondary-contrast);
+	--color-ui-background: var(--fd-ui-color-background);
+	--color-ui-surface: var(--fd-ui-color-surface);
+	--color-ui-surface-muted: var(--fd-ui-color-surface-muted);
+	--color-ui-text: var(--fd-ui-color-text);
+	--color-ui-muted: var(--fd-ui-color-muted);
+	--color-ui-border: var(--fd-ui-color-border);
+	--color-ui-success: var(--fd-ui-color-success);
+	--color-ui-warning: var(--fd-ui-color-warning);
+	--color-ui-danger: var(--fd-ui-color-danger);
+	--color-ui-info: var(--fd-ui-color-info);
+	--color-ui-success-soft: var(--fd-ui-color-success-soft);
+	--color-ui-warning-soft: var(--fd-ui-color-warning-soft);
+	--color-ui-danger-soft: var(--fd-ui-color-danger-soft);
+	--color-ui-info-soft: var(--fd-ui-color-info-soft);
+
+	--animate-fd-spin: fd-spin 0.8s linear infinite;
+	--animate-fd-pulse: fd-pulse 1.6s ease-in-out infinite;
+	--animate-fd-fade-in: fd-fade-in var(--fd-ui-duration) ease-out;
+	--animate-fd-slide-up: fd-slide-up calc(var(--fd-ui-duration) * 1.4) ease-out;
+	--animate-fd-slide-right: fd-slide-right calc(var(--fd-ui-duration) * 1.5) ease-out;
+	--animate-fd-slide-left: fd-slide-left calc(var(--fd-ui-duration) * 1.5) ease-out;
+	--animate-fd-toast-progress: fd-toast-progress 4s linear forwards;
+}
+
+@keyframes fd-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes fd-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+@keyframes fd-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes fd-slide-up {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+}
+
+@keyframes fd-slide-right {
+	from {
+		transform: translateX(-100%);
+	}
+}
+
+@keyframes fd-slide-left {
+	from {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes fd-toast-progress {
+	from {
+		transform: scaleX(1);
+	}
+
+	to {
+		transform: scaleX(0);
+	}
+}

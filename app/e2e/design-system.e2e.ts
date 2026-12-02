@@ -1,0 +1,114 @@
+import { expect, test, type Page } from '@playwright/test';
+import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
+
+/**
+ * The kit, on its showcase page (WP_DEBUG only): every component renders, is accessible and fits the
+ * width, and the overlays behave as the native elements they are built on.
+ */
+
+const PAGE = 'admin.php?page=flexify-dashboard-design-system';
+const ROOT = '#fd-design-system-app';
+
+async function open(page: Page): Promise<string[]> {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, PAGE);
+	await expect(page.getByRole('heading', { name: 'Design System', level: 1 })).toBeVisible();
+
+	return errors;
+}
+
+test('the showcase renders the kit without errors, accessible and within the width', async ({ page }) => {
+	const errors = await open(page);
+
+	await expect(page.locator(`${ROOT} [data-fd-component="button"]`).first()).toBeVisible();
+	await expect(page.locator(`${ROOT} [data-fd-component="table"]`)).toBeAttached();
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
+	expect(errors).toEqual([]);
+});
+
+test('a modal is a native modal dialog: Escape closes it and focus goes back', async ({ page }) => {
+	await open(page);
+
+	const trigger = page.getByRole('button', { name: 'Open modal' });
+
+	await trigger.click();
+
+	const dialog = page.getByRole('dialog', { name: 'Quick edit' });
+
+	await expect(dialog).toBeVisible();
+	expect(await dialog.evaluate((element) => element.matches('dialog:modal'))).toBe(true);
+	await expect(dialog.getByRole('textbox', { name: 'Product name' })).toBeFocused();
+
+	await page.keyboard.press('Escape');
+
+	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
+});
+
+test('a select inside a modal lists its options above the dialog', async ({ page }) => {
+	await open(page);
+	await page.getByRole('button', { name: 'Open modal' }).click();
+
+	const dialog = page.getByRole('dialog', { name: 'Quick edit' });
+
+	await dialog.getByRole('combobox', { name: 'Order status' }).click();
+
+	const option = page.getByRole('option', { name: 'Completed' });
+
+	await expect(option).toBeVisible();
+	await option.click();
+	await expect(dialog.getByRole('combobox', { name: 'Order status' })).toContainText('Completed');
+});
+
+test('the actions menu opens next to its trigger and closes on a click outside', async ({ page, isMobile }) => {
+	await open(page);
+
+	const trigger = page.getByRole('button', { name: 'Actions' });
+
+	await trigger.scrollIntoViewIfNeeded();
+	await trigger.click();
+
+	const item = page.getByRole('menuitem', { name: 'Duplicate' });
+
+	await expect(item).toBeVisible();
+
+	if (isMobile) {
+		// On a phone the menu is a bottom sheet: a modal dialog.
+		expect(await page.locator('dialog[data-fd-variant="sheet"]').evaluate((element) => element.matches(':modal'))).toBe(true);
+		await page.keyboard.press('Escape');
+	} else {
+		await page.mouse.click(5, 5);
+	}
+
+	await expect(item).toBeHidden();
+});
+
+test('the drawer closes on a click on the backdrop', async ({ page }) => {
+	await open(page);
+	await page.getByRole('button', { name: 'Open drawer' }).click();
+
+	const drawer = page.getByRole('dialog', { name: 'Filters' });
+
+	await expect(drawer).toBeVisible();
+
+	// The backdrop is on the left of a right-side drawer.
+	await page.mouse.click(4, 400);
+
+	await expect(drawer).toBeHidden();
+});
+
+test('dark mode restyles the kit through its tokens', async ({ page }) => {
+	await open(page);
+
+	const card = page.locator(`${ROOT} [data-fd-component="card"]`).first();
+	const light = await card.evaluate((element) => getComputedStyle(element).backgroundColor);
+
+	await page.evaluate(() => document.body.classList.add('dark'));
+
+	const dark = await card.evaluate((element) => getComputedStyle(element).backgroundColor);
+
+	expect(dark).not.toBe(light);
+	await expectAccessible(page, ROOT);
+});
