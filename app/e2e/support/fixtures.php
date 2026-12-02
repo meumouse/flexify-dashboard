@@ -634,6 +634,31 @@ function flexify_dashboard_e2e_woo_data_delete(): void {
 		$order->delete( true );
 	}
 
+	// The customer the customers spec creates.
+	$created = get_user_by( 'email', 'e2e-novo@example.test' );
+
+	if ( $created ) {
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		wp_delete_user( $created->ID );
+	}
+
+	// Products the import spec created from a file, and brands the catalog spec added.
+	foreach ( get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 'numberposts' => -1, 's' => 'E2E', 'fields' => 'ids' ) ) as $product_id ) {
+		$product = wc_get_product( $product_id );
+
+		if ( $product && 0 === strpos( $product->get_name(), 'E2E ' ) ) {
+			$product->delete( true );
+		}
+	}
+
+	if ( taxonomy_exists( 'product_brand' ) ) {
+		foreach ( get_terms( array( 'taxonomy' => 'product_brand', 'hide_empty' => false ) ) as $term ) {
+			if ( 0 === strpos( $term->name, 'E2E ' ) ) {
+				wp_delete_term( $term->term_id, 'product_brand' );
+			}
+		}
+	}
+
 	// The report keeps the guest after the orders go; the next run would find two of them.
 	$customers = '\Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore';
 
@@ -733,6 +758,18 @@ function flexify_dashboard_e2e_woo_data( bool $on ): array {
 	}
 
 	WC_Product_Variable::sync( $variable->get_id() );
+
+	$review = wp_insert_comment(
+		array(
+			'comment_post_ID'      => $simple->get_id(),
+			'comment_author'       => 'E2E Leitora',
+			'comment_author_email' => 'e2e-leitora@example.test',
+			'comment_content'      => 'E2E muito boa a camiseta.',
+			'comment_type'         => 'review',
+			'comment_approved'     => 0,
+		)
+	);
+	update_comment_meta( $review, 'rating', 4 );
 
 	$processing = flexify_dashboard_e2e_order( $simple, 2, 'processing' );
 	$pending    = flexify_dashboard_e2e_order( $simple, 1, 'pending' );
@@ -956,6 +993,74 @@ PHP;
 	return array( 'on' => file_exists( $file ) );
 }
 
+/**
+ * Extras of an order the order specs read: an additional checkout field (registered by a must-use
+ * plugin, as an extension would) filled in on the processing order, and cost of goods turned on with
+ * a cost on the simple product. `off` removes the plugin and puts the feature back as it was.
+ *
+ * @param string $mode `on` or `off`.
+ * @param int    $order_id The fixture's processing order (with `on`).
+ * @param int    $product_id The fixture's simple product (with `on`).
+ * @return array
+ */
+function flexify_dashboard_e2e_order_extras( string $mode, int $order_id = 0, int $product_id = 0 ): array {
+	$file = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-checkout-field.php';
+	$features = wc_get_container()->get( \Automattic\WooCommerce\Internal\Features\FeaturesController::class );
+	$backup = 'flexify_dashboard_e2e_cogs';
+
+	if ( 'off' === $mode ) {
+		if ( file_exists( $file ) ) {
+			wp_delete_file( $file );
+		}
+
+		$was = get_option( $backup, null );
+
+		if ( null !== $was ) {
+			$features->change_feature_enable( 'cost_of_goods_sold', 'yes' === $was );
+			delete_option( $backup );
+		}
+
+		return array( 'off' => true );
+	}
+
+	if ( null === get_option( $backup, null ) ) {
+		update_option( $backup, $features->feature_is_enabled( 'cost_of_goods_sold' ) ? 'yes' : 'no', false );
+	}
+
+	$features->change_feature_enable( 'cost_of_goods_sold', true );
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+	$code = <<<'PHP'
+<?php
+// Written by the Flexify Dashboard end-to-end tests and removed by their teardown.
+add_action( 'woocommerce_init', function () {
+	if ( function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
+		woocommerce_register_additional_checkout_field( array( 'id' => 'e2e/gift-message', 'label' => 'E2E Gift message', 'location' => 'order', 'type' => 'text' ) );
+	}
+} );
+PHP;
+	file_put_contents( $file, $code ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
+
+	$product = wc_get_product( $product_id );
+	$order = wc_get_order( $order_id );
+
+	if ( $product && $order ) {
+		$product->set_cogs_value( 20 );
+		$product->save();
+
+		foreach ( $order->get_items() as $item ) {
+			$item->set_cogs_value( 20 * $item->get_quantity() );
+			$item->save();
+		}
+
+		$order->update_meta_data( '_wc_other/e2e/gift-message', 'Feliz aniversário' );
+		$order->calculate_cogs_total_value();
+		$order->save();
+	}
+
+	return array( 'on' => true );
+}
+
 $flexify_dashboard_e2e_command = $args[0] ?? '';
 
 switch ( $flexify_dashboard_e2e_command ) {
@@ -1043,6 +1148,23 @@ switch ( $flexify_dashboard_e2e_command ) {
 		flexify_dashboard_e2e_out( flexify_dashboard_e2e_woo_data( 'on' === ( $args[1] ?? '' ) ) );
 		break;
 
+	case 'woo-product':
+		$product = wc_get_product( absint( $args[1] ?? 0 ) );
+
+		flexify_dashboard_e2e_out(
+			$product ? array(
+				'gtin'   => $product->get_global_unique_id(),
+				'brands' => wp_get_object_terms( $product->get_id(), 'product_brand', array( 'fields' => 'names' ) ),
+				'color'  => $product->get_meta( 'e2e_color' ),
+				'stock'  => $product->get_stock_quantity(),
+			) : array()
+		);
+		break;
+
+	case 'order-extras':
+		flexify_dashboard_e2e_out( flexify_dashboard_e2e_order_extras( (string) ( $args[1] ?? 'off' ), absint( $args[2] ?? 0 ), absint( $args[3] ?? 0 ) ) );
+		break;
+
 	case 'woo-settings':
 		flexify_dashboard_e2e_out( flexify_dashboard_e2e_woo_settings( (string) ( $args[1] ?? 'off' ) ) );
 		break;
@@ -1050,6 +1172,10 @@ switch ( $flexify_dashboard_e2e_command ) {
 	case 'teardown':
 		flexify_dashboard_e2e_widgets( false );
 		flexify_dashboard_e2e_woo_settings( 'off' );
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			flexify_dashboard_e2e_order_extras( 'off' );
+		}
 		flexify_dashboard_e2e_integrations( false );
 
 		$backup = get_option( FLEXIFY_DASHBOARD_E2E_BACKUP );

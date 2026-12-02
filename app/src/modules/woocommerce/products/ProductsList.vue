@@ -23,7 +23,7 @@ import ListPanel, { type ActiveFilter } from '../components/ListPanel.vue';
 import SearchField from '../components/SearchField.vue';
 import StatStrip, { type StatItem } from '../components/StatStrip.vue';
 import Thumb from '../components/Thumb.vue';
-import { useCategories, useDuplicateProduct, useProducts, useProductsBulk, useProductsSummary, useTags, useUpdateProduct } from '../queries';
+import { useBrands, useCategories, useDuplicateProduct, useProducts, useProductsBulk, useProductsSummary, useTags, useUpdateProduct } from '../queries';
 import { useRouteFilters } from '../shared/routeFilters';
 import { useHiddenColumns } from '../shared/useHiddenColumns';
 import { useWooStore } from '../store';
@@ -47,6 +47,7 @@ const DEFAULT_FILTERS = {
 	featured: '',
 	low_stock: '',
 	tag: '',
+	brand: '',
 	min_price: '',
 	max_price: '',
 	page: 1,
@@ -79,6 +80,7 @@ const products = useProducts(() => filters.value);
 const summaryQuery = useProductsSummary();
 const categoriesQuery = useCategories();
 const tagsQuery = useTags();
+const brandsQuery = useBrands();
 const bulk = useProductsBulk();
 const duplicate = useDuplicateProduct();
 const updateProduct = useUpdateProduct();
@@ -87,6 +89,7 @@ const rows = computed(() => products.data.value?.items ?? []);
 const summary = computed(() => summaryQuery.data.value);
 const categories = computed(() => categoriesQuery.data.value ?? []);
 const categoryChoices = computed(() => categoryOptions(categories.value));
+const brandChoices = computed(() => (brandsQuery.data.value ?? []).map((brand) => ({ value: String(brand.id), label: htmlToText(brand.name) })));
 const tagChoices = computed(() => (tagsQuery.data.value?.items ?? []).map((tag) => ({ value: String(tag.id), label: htmlToText(tag.name) })));
 const badges = statusBadges();
 const isTrash = computed(() => filters.value.status === 'trash');
@@ -95,7 +98,7 @@ const firstLoad = computed(() => products.isPending.value);
 const hasActiveFilters = computed(() => {
 	const value = filters.value;
 
-	return Boolean(value.search || value.category || value.type || value.stock_status || value.featured || value.low_stock || value.tag || value.min_price || value.max_price);
+	return Boolean(value.search || value.category || value.type || value.stock_status || value.featured || value.low_stock || value.tag || value.brand || value.min_price || value.max_price);
 });
 
 /** Changing anything but the page goes back to the first page; the selection goes with the rows. */
@@ -300,11 +303,14 @@ function onMoreBulk(id: string): void {
 const pageLinks = computed<DropdownItem[]>(() => [
 	{ id: 'categories', label: __('Categories'), icon: 'categories', to: '/categories' },
 	{ id: 'tags', label: __('Tags'), icon: 'tag', to: '/tags' },
+	{ id: 'brands', label: __('Brands'), icon: 'diamond', to: '/brands' },
 	{ id: 'attributes', label: __('Attributes'), icon: 'layers', to: '/attributes' },
+	{ id: 'reviews', label: __('Reviews'), icon: 'star', to: '/reviews' },
+	{ id: 'stock', label: __('Stock'), icon: 'package', to: '/stock' },
 	...(woo.data.coupons_enabled !== false ? [{ id: 'coupons', label: __('Coupons'), icon: 'gift', to: '/coupons' }] : []),
 	{ id: 'sep-1', label: '', separator: true },
-	{ id: 'import', label: __('Import products'), icon: 'arrow-out-up-square-half', href: woo.data.urls.product_import },
-	{ id: 'export', label: __('Export products'), icon: 'arrow-in-down-square-half', href: woo.data.urls.product_export },
+	{ id: 'import', label: __('Import products'), icon: 'arrow-out-up-square-half', to: '/import' },
+	{ id: 'export', label: __('Export products'), icon: 'arrow-in-down-square-half', to: '/export' },
 	{ id: 'sep-2', label: '', separator: true },
 	{ id: 'classic', label: __('Classic products screen'), icon: 'arrow-up-right', href: woo.data.urls.classic_products },
 ]);
@@ -319,6 +325,7 @@ const activeFilters = computed<ActiveFilter[]>(() => {
 	if (value.low_stock) list.push({ key: 'low_stock', label: __('Low stock') });
 	if (value.featured) list.push({ key: 'featured', label: __('Featured only') });
 	if (value.tag) list.push({ key: 'tag', label: sprintf(__('Tag: %s'), labelOf(tagChoices.value, value.tag)) });
+	if (value.brand) list.push({ key: 'brand', label: sprintf(__('Brand: %s'), labelOf(brandChoices.value, value.brand)) });
 	if (value.min_price) list.push({ key: 'min_price', label: sprintf(__('From %s'), woo.price(value.min_price)) });
 	if (value.max_price) list.push({ key: 'max_price', label: sprintf(__('Up to %s'), woo.price(value.max_price)) });
 	if (value.search) list.push({ key: 'search', label: sprintf(__('Search: %s'), value.search) });
@@ -420,6 +427,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				</FormField>
 				<FormField :label="__('Tag')">
 					<Select :model-value="filters.tag" :options="tagChoices" :placeholder="__('All tags')" @update:model-value="applyFilters({ tag: $event })" />
+				</FormField>
+				<FormField v-if="brandChoices.length" :label="__('Brand')">
+					<Select :model-value="filters.brand" :options="brandChoices" :placeholder="__('All brands')" @update:model-value="applyFilters({ brand: $event })" />
 				</FormField>
 				<div class="grid grid-cols-2 gap-3">
 					<FormField :label="sprintf(__('Min. price (%s)'), woo.currency.symbol)">

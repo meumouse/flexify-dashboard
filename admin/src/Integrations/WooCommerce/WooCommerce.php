@@ -352,6 +352,8 @@ class WooCommerce {
 				'product_export' => admin_url( 'edit.php?post_type=product&page=product_exporter' ),
 				'product_categories' => admin_url( 'edit-tags.php?taxonomy=product_cat&post_type=product' ),
 				'product_tags' => admin_url( 'edit-tags.php?taxonomy=product_tag&post_type=product' ),
+				'product_brands' => admin_url( 'edit-tags.php?taxonomy=product_brand&post_type=product' ),
+				'product_reviews' => admin_url( 'edit.php?post_type=product&page=product-reviews&fd_classic=1' ),
 				'orders' => self::is_hpos_enabled() ? admin_url( 'admin.php?page=wc-orders' ) : admin_url( 'edit.php?post_type=shop_order' ),
 				'classic_orders' => self::get_native_orders_url(),
 				'new_order' => self::is_hpos_enabled() ? admin_url( 'admin.php?page=wc-orders&action=new&fd_classic=1' ) : admin_url( 'post-new.php?post_type=shop_order&fd_classic=1' ),

@@ -27,11 +27,15 @@ Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL s�
 | Rota | Tela |
 |---|---|
 | `#/` | Lista com contadores, abas de status, filtros na URL (categoria, tipo, estoque, destaque, tag e faixa de preço), colunas visíveis, variações expansíveis, edição rápida e ações em massa (status, estoque, preço, categorias, destaque, lixeira). |
-| `#/new`, `#/product/:id` | Editor de produto: geral, preços (com agendamento), estoque, entrega, arquivos para download, atributos, variações, produtos vinculados (upsell, cross-sell e agrupados), avançado, imagens (biblioteca de mídia do WordPress), categorias e tags. Avisa sobre alterações não salvas. |
+| `#/new`, `#/product/:id` | Editor de produto: geral, preços (com agendamento e custo, quando ligado), estoque (com GTIN), entrega, arquivos para download, atributos, variações, produtos vinculados (upsell, cross-sell e agrupados), avançado, imagens (biblioteca de mídia do WordPress), categorias, marcas, tags e campos personalizados. Avisa sobre alterações não salvas. |
 | `#/categories` | Categorias hierárquicas. |
 | `#/tags` | Tags de produtos com exclusão em massa. |
 | `#/attributes` | Atributos globais e seus valores. |
 | `#/coupons` | Lista e editor de cupons. |
+| `#/brands` | Marcas (mesma tela das categorias, com filtro de marca na lista). |
+| `#/reviews` | Avaliações: moderação, resposta e lixeira. *Produtos → Avaliações* redireciona para cá. |
+| `#/stock` | Relatório de estoque com a quantidade editável. |
+| `#/export`, `#/import` | CSV pelas ações AJAX do WooCommerce; o upload e o mapeamento das colunas pela ação `flexify_dashboard_product_import_prepare`. |
 
 ### Pedidos (`entries/orders.ts`, montado em `#fd-orders-page`)
 

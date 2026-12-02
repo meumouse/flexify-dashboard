@@ -33,6 +33,31 @@ class ProductsPage extends ModernScreen {
 		add_action( 'load-post.php', array( $this, 'maybe_redirect_to_editor' ) );
 		add_action( 'load-post-new.php', array( $this, 'maybe_redirect_to_editor' ) );
 		add_action( 'add_meta_boxes_product', array( $this, 'remember_extension_meta_boxes' ), PHP_INT_MAX );
+		add_action( 'load-product_page_product-reviews', array( $this, 'redirect_reviews' ) );
+	}
+
+
+	/**
+	 * Send Products → Reviews to the reviews view of the products screen.
+	 *
+	 * Only plain visits: the classic screen's own actions (approve, spam, bulk) post or carry an
+	 * `action`, and keep working there.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function redirect_reviews() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( $this->is_classic_requested() || ! WooCommerce::is_page_enabled( 'products' ) || ! current_user_can( 'moderate_comments' ) || isset( $_REQUEST['action'] ) ) {
+			return;
+		}
+
+		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' !== $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			return;
+		}
+
+		wp_safe_redirect( admin_url( 'edit.php?post_type=product#/reviews' ) );
+		exit;
 	}
 
 

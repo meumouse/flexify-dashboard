@@ -46,6 +46,11 @@ export const wooKeys = {
 	coupons: (params: Params) => ['woo', 'coupons', params],
 	couponsRoot: ['woo', 'coupons'],
 	shippingClasses: ['woo', 'shipping-classes'],
+	brands: ['woo', 'brands'],
+	reviews: (params: Params) => ['woo', 'reviews', params],
+	reviewsRoot: ['woo', 'reviews'],
+	stock: (params: Params) => ['woo', 'stock', params],
+	stockRoot: ['woo', 'stock'],
 } satisfies Record<string, EntryKey | ((...args: never[]) => EntryKey)>;
 
 export const orderKeys = {
@@ -141,6 +146,7 @@ export interface ProductListParams {
 	featured?: string;
 	low_stock?: string;
 	tag?: string;
+	brand?: string;
 	min_price?: string;
 	max_price?: string;
 }
@@ -170,6 +176,7 @@ export function useProducts(filters: MaybeRefOrGetter<ProductListParams>) {
 			type: value.type,
 			stock_status: value.stock_status,
 			tag: value.tag,
+			brand: value.brand,
 			min_price: value.min_price,
 			max_price: value.max_price,
 			featured: value.featured === '1' ? 'true' : '',
@@ -222,6 +229,17 @@ export function useTags(params: MaybeRefOrGetter<Record<string, unknown>> = { pe
 		key: () => wooKeys.tags(current()),
 		query: () => wc.requestPage<Tag>(withQuery('products/tags', current())),
 		placeholderData: (previous) => previous,
+	});
+}
+
+/** Product brands (WooCommerce 9.6+), the whole list: a store has tens of them, not thousands. */
+export function useBrands() {
+	const { wc } = useWooApi();
+
+	return useQuery<Category[]>({
+		key: wooKeys.brands,
+		query: () => fetchAll<Category>(wc, 'products/brands', { _fields: 'id,name,parent,count,slug,description,image' }),
+		staleTime: 60_000,
 	});
 }
 

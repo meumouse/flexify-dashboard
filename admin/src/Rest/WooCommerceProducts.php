@@ -62,6 +62,27 @@ class WooCommerceProducts {
 		add_action( 'woocommerce_product_set_stock', array( __CLASS__, 'flush_cache' ) );
 		add_action( 'woocommerce_variation_set_stock', array( __CLASS__, 'flush_cache' ) );
 		add_action( 'woocommerce_product_set_stock_status', array( __CLASS__, 'flush_cache' ) );
+		add_action( 'woocommerce_rest_insert_product_object', array( __CLASS__, 'clear_brands' ), 20, 2 );
+	}
+
+
+	/**
+	 * Take every brand off a product when the request sends an empty list.
+	 *
+	 * WooCommerce sets brands from `brands` only when the list has something in it, so the last brand
+	 * removed in the editor would stay on the product.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Product      $product The product saved.
+	 * @param WP_REST_Request $request The request.
+	 * @return void
+	 */
+	public static function clear_brands( $product, $request ) {
+		$params = $request->get_params();
+
+		if ( array_key_exists( 'brands', $params ) && array() === $params['brands'] && taxonomy_exists( 'product_brand' ) ) {
+			wp_set_object_terms( $product->get_id(), array(), 'product_brand' );
+		}
 	}
 
 

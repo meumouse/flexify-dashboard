@@ -43,3 +43,71 @@ export async function postAdminAjax<T>(url: string, action: string, nonce: strin
 
 	throw new ApiError(data.message || __('Something went wrong. Try again.'), 'ajax_error', response.status, data.fields ?? {});
 }
+
+/** A form value: text, a list (`name[]`), or a map (`name[key]`, or `name[key][]` for a list). */
+export type FormValue = string | number | boolean | (string | number)[] | Record<string, string | number | (string | number)[]>;
+
+/**
+ * A call to an admin-ajax action that reads `$_POST` the way a form posts it — WooCommerce's own
+ * import and export actions. Lists go as `name[]`, maps as `name[key]` (`name[key][]` for a list).
+ *
+ * @param url `admin-ajax.php` as the page printed it.
+ * @param fields The form fields, `action` and the nonce field included.
+ */
+export async function postAdminAjaxForm<T>(url: string, fields: Record<string, FormValue | undefined>): Promise<T> {
+	const body = new URLSearchParams();
+
+	for (const [name, value] of Object.entries(fields)) {
+		if (value === undefined) {
+			continue;
+		}
+
+		if (Array.isArray(value)) {
+			value.forEach((item) => body.append(`${name}[]`, String(item)));
+		} else if (typeof value === 'object') {
+			Object.entries(value).forEach(([key, item]) =>
+				Array.isArray(item) ? item.forEach((entry) => body.append(`${name}[${key}][]`, String(entry))) : body.append(`${name}[${key}]`, String(item)),
+			);
+		} else {
+			body.append(name, String(value));
+		}
+	}
+
+	return send<T>(url, { body });
+}
+
+/**
+ * Upload a file to an admin-ajax action, with other fields beside it.
+ *
+ * @param url `admin-ajax.php` as the page printed it.
+ * @param fields `action`, the nonce and anything else the action reads.
+ * @param file The file and the field it goes in.
+ */
+export async function uploadAdminAjax<T>(url: string, fields: Record<string, string>, file: { name: string; file: File }): Promise<T> {
+	const body = new FormData();
+
+	Object.entries(fields).forEach(([name, value]) => body.append(name, value));
+	body.append(file.name, file.file);
+
+	return send<T>(url, { body });
+}
+
+async function send<T>(url: string, init: { body: BodyInit }): Promise<T> {
+	let response: Response;
+
+	try {
+		response = await fetch(new URL(url, window.location.href), { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json' }, body: init.body });
+	} catch {
+		throw new ApiError(__('Could not reach the server. Check your connection and try again.'), 'network_error', 0);
+	}
+
+	const body = (await response.json().catch(() => null)) as { success?: boolean; data?: unknown } | null;
+
+	if (response.ok && body?.success) {
+		return body.data as T;
+	}
+
+	const data = (body?.data ?? {}) as { message?: string };
+
+	throw new ApiError(data.message || __('Something went wrong. Try again.'), 'ajax_error', response.status);
+}

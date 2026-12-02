@@ -13,6 +13,7 @@ import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
+import EntityPicker from '@/ui/EntityPicker.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import FormField from '@/ui/FormField.vue';
 import Icon from '@/ui/icons/Icon.vue';
@@ -28,7 +29,7 @@ import Tabs from '@/ui/Tabs.vue';
 import Textarea from '@/ui/Textarea.vue';
 import type { Category, Product } from '@/shared/woo/types';
 import { useWooApi } from '../../api';
-import { useCategories, useShippingClasses, wooKeys } from '../../queries';
+import { useBrands, useCategories, useShippingClasses, wooKeys } from '../../queries';
 import { useGoBack } from '../../shared/routeFilters';
 import { useUnsavedChanges } from '../../shared/useUnsavedChanges';
 import { useWooStore } from '../../store';
@@ -36,7 +37,7 @@ import CategoryChecklist from '../CategoryChecklist.vue';
 import ProductAttributes from './ProductAttributes.vue';
 import ProductPicker from './ProductPicker.vue';
 import ProductVariationsEditor from './ProductVariationsEditor.vue';
-import { emptyProductForm, productPayload, productShape, productToForm, validateProductForm, type ProductForm, type ProductFormErrors } from './productForm';
+import { customFields, emptyProductForm, productPayload, productShape, productToForm, validateProductForm, type ProductForm, type ProductFormErrors } from './productForm';
 import { refreshQueries } from '@/core/queries';
 
 /**
@@ -56,6 +57,8 @@ const goBack = useGoBack();
 const confirm = useConfirm();
 const toasts = useToasts();
 const pickMedia = useMediaPicker();
+const brandsQuery = useBrands();
+const brandOptions = computed(() => (brandsQuery.data.value ?? []).map((brand) => ({ value: String(brand.id), label: brand.name })));
 const cache = useQueryCache();
 
 const id = ref(0);
@@ -148,7 +151,14 @@ async function save(status = form.status): Promise<void> {
 
 	try {
 		const variationsSaved = variationsEditor.value ? await variationsEditor.value.save() : true;
-		const payload = productPayload(form, { status, isNew: isNew.value, existingTags: product.value?.tags ?? [], toDecimal: woo.toDecimal });
+		const payload = productPayload(form, {
+			status,
+			isNew: isNew.value,
+			existingTags: product.value?.tags ?? [],
+			toDecimal: woo.toDecimal,
+			cogs: woo.has('cost_of_goods_sold'),
+			existingFields: product.value ? customFields(product.value) : [],
+		});
 		const data = isNew.value ? await wc.request<Product>('POST', 'products', payload) : await wc.request<Product>('PUT', `products/${id.value}`, payload);
 		const created = isNew.value;
 
@@ -371,6 +381,11 @@ const excludeSelf = computed(() => (id.value ? [id.value] : []));
 									<FormField :label="`${__('Regular price')} (${woo.currency.symbol})`"><Input v-model="form.regular_price" inputmode="decimal" /></FormField>
 									<FormField :label="`${__('Sale price')} (${woo.currency.symbol})`" :error="errors.sale_price"><Input v-model="form.sale_price" inputmode="decimal" /></FormField>
 								</div>
+								<div v-if="woo.has('cost_of_goods_sold')" class="@xl:max-w-xs">
+									<FormField :label="`${__('Cost of goods')} (${woo.currency.symbol})`" :hint="__('What one unit costs the store; analytics use it for the margin.')">
+										<Input v-model="form.cost" inputmode="decimal" />
+									</FormField>
+								</div>
 								<FormField :label="__('Schedule sale')" inline><Switch v-model="form.schedule_sale" /></FormField>
 								<div v-if="form.schedule_sale" class="grid gap-4 @xl:grid-cols-2">
 									<FormField :label="__('Sale starts')"><Input v-model="form.date_on_sale_from" type="date" :max="form.date_on_sale_to || undefined" /></FormField>
@@ -392,7 +407,10 @@ const excludeSelf = computed(() => (id.value ? [id.value] : []));
 
 					<Card v-if="shape.hasInventory" :title="__('Inventory')">
 						<div class="flex flex-col gap-5">
-							<div class="@xl:max-w-xs"><FormField :label="__('SKU')" :hint="__('Stock keeping unit, unique per product.')"><Input v-model="form.sku" /></FormField></div>
+							<div class="grid gap-4 @xl:grid-cols-2">
+								<FormField :label="__('SKU')" :hint="__('Stock keeping unit, unique per product.')"><Input v-model="form.sku" /></FormField>
+								<FormField :label="__('GTIN, UPC, EAN or ISBN')" :hint="__('The product’s global barcode number.')"><Input v-model="form.global_unique_id" inputmode="numeric" /></FormField>
+							</div>
 							<FormField :label="shape.isVariable ? __('Track stock at product level') : __('Track stock quantity')" inline><Switch v-model="form.manage_stock" /></FormField>
 							<div v-if="form.manage_stock" class="grid gap-4 @xl:grid-cols-3">
 								<FormField :label="__('Quantity')"><Input v-model="form.stock_quantity" type="number" step="1" /></FormField>
@@ -479,6 +497,15 @@ const excludeSelf = computed(() => (id.value ? [id.value] : []));
 								</FormField>
 							</div>
 							<Checkbox v-model="form.reviews_allowed" :label="__('Enable reviews')" />
+							<fieldset class="flex flex-col gap-3">
+								<legend class="mb-1 text-theme-sm font-medium text-ui-text">{{ __('Custom fields') }}</legend>
+								<div v-for="(field, index) in form.custom_fields" :key="field.id ?? `new-${index}`" class="grid items-end gap-3 @xl:grid-cols-[1fr_2fr_auto]">
+									<FormField :label="__('Name')"><Input v-model="field.key" /></FormField>
+									<FormField :label="__('Value')"><Input v-model="field.value" /></FormField>
+									<IconButton icon="trash" :label="sprintf(__('Remove the custom field %s'), field.key || String(index + 1))" @click="form.custom_fields.splice(index, 1)" />
+								</div>
+								<div><Button size="sm" variant="outline" icon="plus" @click="form.custom_fields.push({ key: '', value: '' })">{{ __('Add custom field') }}</Button></div>
+							</fieldset>
 						</div>
 					</Card>
 				</div>
@@ -540,6 +567,17 @@ const excludeSelf = computed(() => (id.value ? [id.value] : []));
 							</div>
 							<IconButton icon="plus" :label="__('Add category')" variant="outline" @click="createCategory" />
 						</div>
+					</Card>
+
+					<Card v-if="brandOptions.length || brandsQuery.isPending.value" :title="__('Brands')">
+						<FormField :label="__('Brands')">
+							<EntityPicker
+								:model-value="form.brands.map(String)"
+								:options="brandOptions"
+								:placeholder="__('Add a brand…')"
+								@update:model-value="form.brands = $event.map(Number)"
+							/>
+						</FormField>
 					</Card>
 
 					<Card :title="__('Tags')">

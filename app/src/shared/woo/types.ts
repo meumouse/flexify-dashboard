@@ -56,6 +56,8 @@ export type StoreUrls = Partial<
 		| 'product_import'
 		| 'product_export'
 		| 'product_categories'
+		| 'product_brands'
+		| 'product_reviews'
 		| 'product_tags'
 		| 'orders'
 		| 'classic_orders'
@@ -84,6 +86,8 @@ export type StoreData = {
 	features?: Partial<Record<StoreFeature, boolean>>;
 	/** Which replaced screens are on, to link to the screen or to WooCommerce's. */
 	pages?: Partial<Record<StorePage, boolean>>;
+	/** What the product import and export need: admin-ajax and the nonces of WooCommerce's actions. */
+	transfer?: { ajax_url: string; export: string; import: string; prepare: string };
 	currency: Currency;
 	weight_unit: string;
 	dimension_unit: string;
@@ -104,6 +108,13 @@ export type StoreData = {
 	store?: { name: string; address: string[]; email: string };
 	urls: StoreUrls;
 };
+
+/** A custom field of a product or order, as `wc/v3` lists them. */
+export interface MetaData {
+	id?: number;
+	key: string;
+	value: unknown;
+}
 
 export type TermRef = {
 	id: number;
@@ -164,6 +175,12 @@ export type Product = {
 	tax_status?: string;
 	tax_class?: string;
 	low_stock_amount?: number | null;
+	/** GTIN, UPC, EAN or ISBN. */
+	global_unique_id?: string;
+	brands?: TermRef[];
+	/** Cost of goods, when the feature is on. */
+	cost_of_goods_sold?: { values?: { defined_value: number | null; effective_value?: number }[]; total_value?: number };
+	meta_data?: MetaData[];
 	sold_individually?: boolean;
 	virtual?: boolean;
 	downloadable?: boolean;
@@ -455,6 +472,10 @@ export type OrderContext = {
 	actions: OrderAction[];
 	items: Record<number, OrderContextItem>;
 	custom_fields?: { key: string; value: string }[];
+	/** Additional fields of the block checkout the customer filled in. */
+	checkout_fields?: { label: string; value: string; group: 'contact' | 'order' | 'billing' | 'shipping' }[];
+	/** Cost of goods and margin, with the feature on. */
+	cogs?: { cost: number; margin: number } | null;
 };
 
 export type Country = {
@@ -478,3 +499,32 @@ export type ExtensionCard = {
 		requiresPlugins?: string[];
 	};
 };
+
+/** A product review as `wc/v3/products/reviews` lists it. */
+export interface ProductReview {
+	id: number;
+	date_created: string;
+	product_id: number;
+	product_name: string;
+	product_permalink: string;
+	status: 'approved' | 'hold' | 'spam' | 'unspam' | 'trash' | 'untrash';
+	reviewer: string;
+	reviewer_email: string;
+	/** HTML. */
+	review: string;
+	rating: number;
+	verified: boolean;
+	reviewer_avatar_urls?: Record<string, string>;
+}
+
+/** A row of the Analytics stock report (`wc-analytics/reports/stock`). */
+export interface StockRow {
+	id: number;
+	parent_id: number;
+	name: string;
+	sku: string;
+	stock_status: string;
+	stock_quantity: number | null;
+	manage_stock: boolean;
+	low_stock_amount?: number | null;
+}

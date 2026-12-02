@@ -10,6 +10,8 @@ import { tagsPayload } from '../productFormat';
  */
 
 export type DownloadFile = { id: string; name: string; file: string };
+/** A custom field: `id` once stored, none for a new one. */
+export type CustomField = { id?: number; key: string; value: string };
 export type EditorImage = { id: number; src: string; alt: string };
 
 export interface ProductForm {
@@ -57,6 +59,12 @@ export interface ProductForm {
 	downloads: DownloadFile[];
 	download_limit: string;
 	download_expiry: string;
+	/** GTIN, UPC, EAN or ISBN. */
+	global_unique_id: string;
+	brands: number[];
+	/** Cost of goods, as the user types it; used only with the feature on. */
+	cost: string;
+	custom_fields: CustomField[];
 }
 
 export type ProductFormErrors = Partial<Record<'name' | 'sale_price' | 'date_on_sale_to' | 'external_url' | 'attributes', string>>;
@@ -107,6 +115,10 @@ export const emptyProductForm = (): ProductForm => ({
 	downloads: [],
 	download_limit: '',
 	download_expiry: '',
+	global_unique_id: '',
+	brands: [],
+	cost: '',
+	custom_fields: [],
 });
 
 const optionalNumber = (value: number | null | undefined): string => (value === null || value === undefined ? '' : String(value));
@@ -166,7 +178,45 @@ export function productToForm(product: Product, localize: (value: string) => str
 		downloads: (product.downloads ?? []).map((file) => ({ id: file.id || '', name: file.name || '', file: file.file || '' })),
 		download_limit: limit(product.download_limit),
 		download_expiry: limit(product.download_expiry),
+		global_unique_id: product.global_unique_id || '',
+		brands: (product.brands ?? []).map((brand) => brand.id),
+		cost: localize(String(product.cost_of_goods_sold?.values?.[0]?.defined_value ?? '')),
+		custom_fields: customFields(product),
 	};
+}
+
+/**
+ * The custom fields a person can edit: meta without the leading underscore WordPress uses for
+ * hidden ones, with a value that is text. Arrays and objects belong to extensions and stay as
+ * they are.
+ */
+export function customFields(product: Pick<Product, 'meta_data'>): CustomField[] {
+	return (product.meta_data ?? [])
+		.filter((meta) => !meta.key.startsWith('_') && (typeof meta.value === 'string' || typeof meta.value === 'number'))
+		.map((meta) => ({ id: meta.id, key: meta.key, value: String(meta.value) }));
+}
+
+/**
+ * Custom fields as `wc/v3` takes them: new and changed ones, and the removed ones with a `null`
+ * value, which is how WooCommerce deletes a meta entry.
+ *
+ * @param before The fields the product had.
+ * @param after The fields in the form.
+ */
+export function customFieldsPayload(before: CustomField[], after: CustomField[]): { id?: number; key: string; value: string | null }[] {
+	const kept = new Set(after.filter((field) => field.id).map((field) => field.id));
+	const previous = new Map(before.map((field) => [field.id, field]));
+	const changed = after
+		.filter((field) => field.key.trim())
+		.filter((field) => {
+			const old = field.id ? previous.get(field.id) : undefined;
+
+			return !old || old.key !== field.key || old.value !== field.value;
+		})
+		.map((field) => ({ ...(field.id ? { id: field.id } : {}), key: field.key.trim(), value: field.value }));
+	const removed = before.filter((field) => field.id && !kept.has(field.id)).map((field) => ({ id: field.id, key: field.key, value: null }));
+
+	return [...changed, ...removed];
 }
 
 /** What the product type turns on and off in the form. */
@@ -237,7 +287,16 @@ export function downloadsPayload(files: DownloadFile[]): Record<string, unknown>
  */
 export function productPayload(
 	form: ProductForm,
-	context: { status: string; isNew: boolean; existingTags?: { id: number; name: string }[]; toDecimal: (value: string) => string },
+	context: {
+		status: string;
+		isNew: boolean;
+		existingTags?: { id: number; name: string }[];
+		toDecimal: (value: string) => string;
+		/** Whether cost of goods is on in the store. */
+		cogs?: boolean;
+		/** The custom fields the product had, to tell what was removed. */
+		existingFields?: CustomField[];
+	},
 ): Record<string, unknown> {
 	const { isVariable, isExternal, isGrouped, hasPrice, hasInventory, hasDownloads } = productShape(form);
 	const { toDecimal } = context;
@@ -275,7 +334,14 @@ export function productPayload(
 		reviews_allowed: form.reviews_allowed,
 		upsell_ids: form.upsell_ids,
 		cross_sell_ids: form.cross_sell_ids,
+		global_unique_id: form.global_unique_id.trim(),
+		brands: form.brands.map((id) => ({ id })),
+		meta_data: customFieldsPayload(context.existingFields ?? [], form.custom_fields),
 	};
+
+	if (context.cogs && hasPrice) {
+		payload.cost_of_goods_sold = { values: form.cost.trim() === '' ? [] : [{ defined_value: Number(toDecimal(form.cost)) || 0 }] };
+	}
 
 	if (isGrouped) {
 		payload.grouped_products = form.grouped_products;

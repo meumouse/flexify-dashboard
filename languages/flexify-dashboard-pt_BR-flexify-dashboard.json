@@ -7,6 +7,9 @@
         "lang": "pt_BR",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
+      "%1$d of %2$d columns were recognised.": [
+        "%1$d de %2$d colunas foram reconhecidas."
+      ],
       "%1$d user(s) have the role %2$s. They keep their account but lose what the role allowed.": [
         "%1$d usuário(s) têm a função %2$s. Eles mantêm a conta, mas perdem o que a função permitia."
       ],
@@ -27,6 +30,10 @@
       ],
       "%d available": [
         "%d disponível(is)"
+      ],
+      "%d brand": [
+        "%d marca",
+        "%d marcas"
       ],
       "%d comment(s) will be deleted for good. There is no undo.": [
         "%d comentário(s) serão excluídos definitivamente. Não há como desfazer."
@@ -206,6 +213,12 @@
       "90 days": [
         "90 dias"
       ],
+      "A CSV file with the products, in the format WooCommerce imports.": [
+        "Um arquivo CSV com os produtos, no formato que o WooCommerce importa."
+      ],
+      "A CSV file, UTF-8, like the one the export makes.": [
+        "Um arquivo CSV, em UTF-8, como o que a exportação gera."
+      ],
       "A draft is kept but shown to nobody.": [
         "Um rascunho é guardado, mas não é mostrado a ninguém."
       ],
@@ -335,6 +348,9 @@
       "Add a brand…": [
         "Adicionar uma marca…"
       ],
+      "Add a category…": [
+        "Adicionar uma categoria…"
+      ],
       "Add a link": [
         "Adicionar um link"
       ],
@@ -359,6 +375,9 @@
       "Add a shipping method": [
         "Adicionar um método de entrega"
       ],
+      "Add a type…": [
+        "Adicionar um tipo…"
+      ],
       "Add a user": [
         "Adicionar um usuário"
       ],
@@ -379,6 +398,9 @@
       ],
       "Add attribute…": [
         "Adicionar atributo…"
+      ],
+      "Add brand": [
+        "Adicionar marca"
       ],
       "Add category": [
         "Adicionar categoria"
@@ -535,6 +557,9 @@
       ],
       "All Tags": [
         "Todas as etiquetas"
+      ],
+      "All brands": [
+        "Todas as marcas"
       ],
       "All categories": [
         "Todas as categorias"
@@ -845,6 +870,21 @@
       "Bounce rate": [
         "Taxa de rejeição"
       ],
+      "Brand": [
+        "Marca"
+      ],
+      "Brand created": [
+        "Marca criada"
+      ],
+      "Brand deleted": [
+        "Marca excluída"
+      ],
+      "Brand updated": [
+        "Marca atualizada"
+      ],
+      "Brand: %s": [
+        "Marca: %s"
+      ],
       "Brands": [
         "Marcas"
       ],
@@ -1055,6 +1095,9 @@
       "Classic checkout": [
         "Checkout clássico"
       ],
+      "Classic importer": [
+        "Importador clássico"
+      ],
       "Classic orders screen": [
         "Tela clássica de pedidos"
       ],
@@ -1102,6 +1145,9 @@
       ],
       "Column": [
         "Coluna"
+      ],
+      "Column separator": [
+        "Separador de colunas"
       ],
       "Columns": [
         "Colunas"
@@ -1298,6 +1344,9 @@
       "Create one in Google Cloud, give it read access to the property, and paste its JSON key here. It is stored encrypted.": [
         "Crie uma no Google Cloud, dê a ela acesso de leitura à propriedade e cole aqui a chave JSON. Ela é guardada criptografada."
       ],
+      "Create or update products from a CSV file in WooCommerce’s format.": [
+        "Crie ou atualize produtos a partir de um arquivo CSV no formato do WooCommerce."
+      ],
       "Create order": [
         "Criar pedido"
       ],
@@ -1439,6 +1488,9 @@
       "Delete attribute?": [
         "Excluir atributo?"
       ],
+      "Delete brand?": [
+        "Excluir a marca?"
+      ],
       "Delete category?": [
         "Excluir categoria?"
       ],
@@ -1489,6 +1541,9 @@
       ],
       "Delete this plugin?": [
         "Excluir este plugin?"
+      ],
+      "Delete this review for good?": [
+        "Excluir esta avaliação de vez?"
       ],
       "Delete this role?": [
         "Excluir esta função?"
@@ -1604,6 +1659,9 @@
       "Download expiry (days)": [
         "Expiração do download (dias)"
       ],
+      "Download it again": [
+        "Baixar de novo"
+      ],
       "Download limit": [
         "Limite de downloads"
       ],
@@ -1669,6 +1727,9 @@
       ],
       "Edit billing address": [
         "Editar endereço de cobrança"
+      ],
+      "Edit brand": [
+        "Editar marca"
       ],
       "Edit category": [
         "Editar categoria"
@@ -1898,8 +1959,14 @@
       "Export current page (CSV)": [
         "Exportar página atual (CSV)"
       ],
+      "Export custom meta": [
+        "Exportar metadados personalizados"
+      ],
       "Export products": [
         "Exportar produtos"
+      ],
+      "Exported %d%%": [
+        "%d%% exportado"
       ],
       "Exposure": [
         "Exposição"
@@ -1978,6 +2045,9 @@
       ],
       "Fictitious analytics data successfully generated for %d months.": [
         "Dados analíticos fictícios gerados com sucesso durante %d meses."
+      ],
+      "Fields that extensions keep on products.": [
+        "Campos que extensões guardam nos produtos."
       ],
       "File": [
         "Arquivo"
@@ -2113,6 +2183,9 @@
       ],
       "Generate": [
         "Gerar"
+      ],
+      "Generate CSV": [
+        "Gerar CSV"
       ],
       "Generate Dummy Analytics Data": [
         "Gerar dados analíticos fictícios"
@@ -2324,6 +2397,9 @@
       "Import CSV": [
         "Importar CSV"
       ],
+      "Import finished": [
+        "Importação concluída"
+      ],
       "Import products": [
         "Importar produtos"
       ],
@@ -2332,6 +2408,12 @@
       ],
       "Important Only": [
         "Somente importante"
+      ],
+      "Imported": [
+        "Importados"
+      ],
+      "Imported %d%%": [
+        "%d%% importado"
       ],
       "In period": [
         "No período"
@@ -2483,6 +2565,9 @@
       "Inventory": [
         "Estoque"
       ],
+      "It cannot be restored.": [
+        "Ela não pode ser restaurada."
+      ],
       "It stops being shown and cannot be brought back.": [
         "Ele deixa de ser mostrado e não pode ser recuperado."
       ],
@@ -2605,6 +2690,12 @@
       ],
       "Leave empty to create a guest order.": [
         "Deixe em branco para criar um pedido de visitante."
+      ],
+      "Leave empty to export every category.": [
+        "Deixe vazio para exportar todas as categorias."
+      ],
+      "Leave empty to export every type.": [
+        "Deixe vazio para exportar todos os tipos."
       ],
       "Leave empty to generate it from the name.": [
         "Deixe em branco para gerar a partir do nome."
@@ -2740,6 +2831,9 @@
       ],
       "Manual refund": [
         "Reembolso manual"
+      ],
+      "Map them in the classic importer": [
+        "Mapeie-as no importador clássico"
       ],
       "Mapbox API key": [
         "Chave da API do Mapbox"
@@ -3056,6 +3150,9 @@
       "No billing address.": [
         "Sem endereço de cobrança."
       ],
+      "No brands found": [
+        "Nenhuma marca encontrada"
+      ],
       "No capability matches that.": [
         "Nenhuma permissão corresponde a isso."
       ],
@@ -3173,6 +3270,9 @@
       "No price": [
         "Sem preço"
       ],
+      "No product is in this stock status.": [
+        "Nenhum produto está nesta situação de estoque."
+      ],
       "No products found.": [
         "Nenhum produto encontrado."
       ],
@@ -3193,6 +3293,12 @@
       ],
       "No regions yet": [
         "Nenhuma região ainda"
+      ],
+      "No reviews here": [
+        "Nenhuma avaliação aqui"
+      ],
+      "No reviews match your search": [
+        "Nenhuma avaliação corresponde à busca"
       ],
       "No roles": [
         "Nenhuma função"
@@ -3274,6 +3380,9 @@
       ],
       "Not signed in anywhere": [
         "Sem sessão em nenhum lugar"
+      ],
+      "Not spam": [
+        "Não é spam"
       ],
       "Note": [
         "Nota"
@@ -3578,6 +3687,9 @@
       "Paragraph": [
         "Parágrafo"
       ],
+      "Parent brand": [
+        "Marca ascendente"
+      ],
       "Parent category": [
         "Categoria ascendente"
       ],
@@ -3863,6 +3975,9 @@
       "Product type": [
         "Tipo de produto"
       ],
+      "Product types": [
+        "Tipos de produto"
+      ],
       "Product updated": [
         "Produto atualizado"
       ],
@@ -3872,17 +3987,26 @@
       "Products are taxed by the rates of their class. The standard class always exists.": [
         "Os produtos são tributados pelas taxas da classe deles. A classe padrão sempre existe."
       ],
+      "Products in the file that match one in the store by ID or SKU are updated; otherwise they are skipped.": [
+        "Produtos do arquivo que correspondem a um da loja por ID ou SKU são atualizados; os outros são ignorados."
+      ],
       "Products in this category will not be deleted.": [
         "Os produtos desta categoria não serão excluídos."
       ],
       "Products in this class go back to no class. Flat rate costs set for it are lost.": [
         "Os produtos desta classe ficam sem classe. Os custos de taxa fixa definidos para ela são perdidos."
       ],
+      "Products of this brand will not be deleted.": [
+        "Os produtos desta marca não serão excluídos."
+      ],
       "Products promoted in the cart based on this product.": [
         "Produtos promovidos no carrinho com base neste produto."
       ],
       "Products recommended instead of this one, usually more profitable or better quality.": [
         "Produtos recomendados no lugar deste, geralmente mais lucrativos ou de melhor qualidade."
+      ],
+      "Products that need restocking, and the quantity changed on the spot.": [
+        "Produtos que precisam de reposição, com a quantidade alterada na hora."
       ],
       "Profile": [
         "Perfil"
@@ -3905,11 +4029,17 @@
       "Published": [
         "Publicado"
       ],
+      "Published under your name, under the review.": [
+        "Publicada com o seu nome, abaixo da avaliação."
+      ],
       "Purchase note": [
         "Nota de compra"
       ],
       "Quantity": [
         "Quantidade"
+      ],
+      "Quantity of %s": [
+        "Quantidade de %s"
       ],
       "Query": [
         "Consulta"
@@ -3952,6 +4082,9 @@
       ],
       "Rate %d": [
         "Taxa %d"
+      ],
+      "Rated %d out of 5": [
+        "Nota %d de 5"
       ],
       "Rates": [
         "Taxas"
@@ -4184,6 +4317,9 @@
       "Replace with": [
         "Substituir por"
       ],
+      "Reply to %s": [
+        "Responder a %s"
+      ],
       "Requires PHP": [
         "Requer PHP"
       ],
@@ -4250,6 +4386,33 @@
       "Revenue period": [
         "Período da receita"
       ],
+      "Review approved": [
+        "Avaliação aprovada"
+      ],
+      "Review deleted": [
+        "Avaliação excluída"
+      ],
+      "Review marked as spam": [
+        "Avaliação marcada como spam"
+      ],
+      "Review moved to the trash": [
+        "Avaliação movida para a lixeira"
+      ],
+      "Review restored": [
+        "Avaliação restaurada"
+      ],
+      "Review status": [
+        "Situação da avaliação"
+      ],
+      "Review unapproved": [
+        "Avaliação desaprovada"
+      ],
+      "Review updated": [
+        "Avaliação atualizada"
+      ],
+      "Reviews": [
+        "Avaliações"
+      ],
       "Role": [
         "Função"
       ],
@@ -4312,6 +4475,9 @@
       ],
       "Run": [
         "Executar"
+      ],
+      "Run the import": [
+        "Importar"
       ],
       "SKU": [
         "SKU"
@@ -4382,6 +4548,9 @@
       "Save the product to use the attribute changes in the variations.": [
         "Salve o produto para usar as alterações de atributos nas variações."
       ],
+      "Save the quantity of %s": [
+        "Salvar a quantidade de %s"
+      ],
       "Save zone": [
         "Salvar zona"
       ],
@@ -4417,6 +4586,9 @@
       ],
       "Search Traffic": [
         "Tráfego de pesquisa"
+      ],
+      "Search brands": [
+        "Buscar marcas"
       ],
       "Search by name or SKU": [
         "Buscar por nome ou SKU"
@@ -4475,6 +4647,9 @@
       "Search results only": [
         "Somente nos resultados de busca"
       ],
+      "Search reviews": [
+        "Buscar avaliações"
+      ],
       "Search settings": [
         "Pesquisar configurações"
       ],
@@ -4516,6 +4691,9 @@
       ],
       "Security check failed. Please try again or contact the site administrator.": [
         "A verificação de segurança falhou. Tente novamente ou entre em contato com o administrador do site."
+      ],
+      "See the products": [
+        "Ver os produtos"
       ],
       "Seen by": [
         "Visto por"
@@ -4805,6 +4983,9 @@
       "Skeletons": [
         "Esqueletos"
       ],
+      "Skipped": [
+        "Ignorados"
+      ],
       "Slug": [
         "Lesma"
       ],
@@ -4885,6 +5066,9 @@
       ],
       "Stock keeping unit, unique per product.": [
         "Código de controle de estoque, único por produto."
+      ],
+      "Stock of %s saved": [
+        "Estoque de %s salvo"
       ],
       "Stock quantity": [
         "Quantidade em estoque"
@@ -5063,6 +5247,9 @@
       "The attribute name is required.": [
         "O nome do atributo é obrigatório."
       ],
+      "The brand name is required.": [
+        "O nome da marca é obrigatório."
+      ],
       "The category name is required.": [
         "O nome da categoria é obrigatório."
       ],
@@ -5116,6 +5303,12 @@
       ],
       "The end date must be after the start date.": [
         "A data final deve ser posterior à data inicial."
+      ],
+      "The file is empty or is not in UTF-8.": [
+        "O arquivo está vazio ou não está em UTF-8."
+      ],
+      "The file is ready.": [
+        "O arquivo está pronto."
       ],
       "The file will be deleted for good. The media library has no trash.": [
         "O arquivo será excluído definitivamente. A biblioteca de mídia não tem lixeira."
@@ -5233,6 +5426,9 @@
       ],
       "There is nothing to export.": [
         "Não há nada para exportar."
+      ],
+      "These columns will be skipped: %s.": [
+        "Estas colunas serão ignoradas: %s."
       ],
       "They will have to sign in again wherever they were.": [
         "A pessoa vai precisar entrar de novo em todos os lugares."
@@ -5555,11 +5751,17 @@
       "Update available": [
         "Atualização disponível"
       ],
+      "Update existing products": [
+        "Atualizar produtos existentes"
+      ],
       "Update status": [
         "Atualizar status"
       ],
       "Update to %s": [
         "Atualizar para %s"
+      ],
+      "Updated": [
+        "Atualizados"
       ],
       "Updates": [
         "Atualizações"
@@ -5717,6 +5919,9 @@
       "Variations": [
         "Variações"
       ],
+      "Verified owner": [
+        "Comprador verificado"
+      ],
       "Verifique seu e-mail para ativar a conta.": [
         "Verifique seu e-mail para ativar a conta."
       ],
@@ -5864,6 +6069,9 @@
       "What customers in this zone can choose at checkout.": [
         "O que os clientes desta zona podem escolher no checkout."
       ],
+      "What customers wrote about the products.": [
+        "O que os clientes escreveram sobre os produtos."
+      ],
       "What each kind of account on this site is allowed to do.": [
         "O que cada tipo de conta deste site pode fazer."
       ],
@@ -5896,6 +6104,9 @@
       ],
       "What the store aims to earn each calendar month. The dashboard measures the month against it; leave it at 0 to hide the target.": [
         "Quanto a loja pretende faturar em cada mês do calendário. O painel compara o mês com esse valor; deixe 0 para esconder a meta."
+      ],
+      "What to export": [
+        "O que exportar"
       ],
       "What visitors read under the heading.": [
         "O que os visitantes leem abaixo do título."
@@ -5992,6 +6203,12 @@
       ],
       "You are not allowed to edit this product.": [
         "Você não tem permissão para editar este produto."
+      ],
+      "You are not allowed to export products.": [
+        "Você não tem permissão para exportar produtos."
+      ],
+      "You are not allowed to import products.": [
+        "Você não tem permissão para importar produtos."
       ],
       "You are not allowed to publish products.": [
         "Você não tem permissão para publicar produtos."
