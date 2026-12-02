@@ -12,3 +12,9 @@ export function showInTopLayer(element: HTMLElement | null | undefined): void {
 		element.showPopover();
 	}
 }
+
+/**
+ * Name of the event the admin shell dispatches on `document` after moving the page into its frame.
+ * A moved element drops out of the top layer, so what was shown there by then has to be shown again.
+ */
+export const CONTENT_MOVED = 'fd:content-moved';

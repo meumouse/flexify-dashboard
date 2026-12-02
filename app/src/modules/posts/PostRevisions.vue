@@ -162,7 +162,8 @@ const SIGN = { same: ' ', added: '+', removed: '−' } as const;
 							{{ dateTimeText(revision.date) }}
 							<Badge v-if="index === 0" tone="info">{{ __('Current') }}</Badge>
 						</span>
-						<span class="text-theme-xs text-ui-muted">{{ authorName(revision.author) }}</span>
+						<!-- On the tinted background of the selected row the muted tone falls under 4.5:1. -->
+						<span :class="['text-theme-xs', revision.id === selectedId ? 'text-ui-text' : 'text-ui-muted']">{{ authorName(revision.author) }}</span>
 					</button>
 				</li>
 			</ol>

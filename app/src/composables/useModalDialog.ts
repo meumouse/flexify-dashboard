@@ -1,4 +1,5 @@
-import { onMounted, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
+import { CONTENT_MOVED } from './topLayer';
 
 /**
  * Drive a native `<dialog>` as a modal from a `v-model:open` ref.
@@ -74,7 +75,26 @@ export function useModalDialog(dialog: Ref<HTMLDialogElement | null>, open: Ref<
 		}
 	}
 
-	onMounted(() => sync(open.value));
+	/*
+	 * The admin shell moves the page into its frame after the screens have mounted, and an element
+	 * that is moved leaves the top layer: a dialog that was open by then keeps its `open` attribute
+	 * but is no longer modal — it sits in the flow of the page, below whatever is fixed. Put it back.
+	 * `open` is dropped by hand: `close()` would fire the event that tells the screen it was dismissed.
+	 */
+	function restore(): void {
+		const element = dialog.value;
+
+		if (element && open.value && element.open && !element.matches(':modal')) {
+			element.removeAttribute('open');
+			element.showModal();
+		}
+	}
+
+	onMounted(() => {
+		sync(open.value);
+		document.addEventListener(CONTENT_MOVED, restore);
+	});
+	onBeforeUnmount(() => document.removeEventListener(CONTENT_MOVED, restore));
 	watch(open, sync, { flush: 'post' });
 
 	/*

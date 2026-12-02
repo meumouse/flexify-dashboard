@@ -508,6 +508,26 @@ Aprovadas em 02/12/2026 com as recomendações abaixo.
 
 ### Estado da verificação
 
-As fases 0 a 12 foram escritas enquanto outra sessão rodava o Playwright no mesmo site, então **nenhum e2e deste plano rodou ainda** e o `npm run check` completo (que constrói em `app/dist`) também não. O que rodou, fase a fase: `vue-tsc`, os testes de unidade, um build em pasta separada e os testes de integração por WP-CLI no site real — que pegaram quatro defeitos de verdade antes de qualquer tela existir (um `enum` que não validava, uma chamada por referência fatal no PHP 8, e a falha de `WP_Theme::exists()` nas rotas de arquivos e de temas).
+**Commits.** O pedido era um commit por fase. Enquanto o e2e rodava, outra sessão commitou a árvore inteira de uma vez (`77a1a50`, "Manage WordPress core screens from the dashboard", 184 arquivos), com as fases 0 a 13 dentro. Dividir depois exigiria reescrever o histórico de uma branch em que outras sessões trabalham; ficou o commit único, por decisão registrada em 02/12/2026. O que foi corrigido depois dele entrou em commits próprios.
 
-As telas das fases 1 a 12 **não estão ligadas no site**: as classes existem, as rotas REST respondem, mas `Plugin.php` ainda não instancia as páginas. Ligar, construir e rodar o e2e é o próximo passo, e só depois dele cada fase vira um commit.
+**Passada com WooCommerce** (13 specs, três larguras, 174 testes): 137 passaram de primeira. As falhas eram doze casos, repetidos nas três larguras, e nenhum era ruído:
+
+| O que falhou | Causa | Correção |
+|---|---|---|
+| Saúde do site, taxonomias, temas, editor de arquivos: erro no console | Os scripts da tela nativa continuavam na página e procuravam o markup que não existe mais (`Template not found: #tmpl-theme`…) | `ModernScreen::get_native_scripts()`: cada tela nomeia os scripts dela, tirados da fila com o que depende deles |
+| Configurações Geral e Links permanentes: axe | O seletor do controle `preset` não tinha nome acessível (o `FormField` em grupo não rotula o controle de dentro) | `aria-label` com o rótulo do campo |
+| Editor de plugin abria o arquivo errado | Escolhia o primeiro `.php` em ordem alfabética | Abre o arquivo principal do plugin, como o editor nativo |
+| Revisões: axe | Texto esmaecido sobre a linha selecionada ficava abaixo de 4,5:1 | Tom de texto normal na linha selecionada |
+| Nome repetido em taxonomias, só no celular | **Defeito da casca, não da tela:** ela move `#wpcontent` para a sua moldura depois de as telas montarem, e um elemento movido sai da camada superior. Um `<dialog>` aberto junto com a página (rota `#/new`) continuava com `open`, mas deixava de ser modal: ficava no fluxo da página, e o toque no botão do rodapé caía noutro elemento | A casca avisa (`fd:content-moved`) e `useModalDialog` devolve o diálogo à camada superior. Vale para todo diálogo que abre com a página, da loja inclusive |
+| Conteúdo: post da fixture não encontrado | Erro do spec: `content on` de `fixtures.php` apaga todo post "E2E" ao começar | Ordem das fixtures invertida |
+| Editor de tema em tela estreita: clique sem efeito | O aviso "Arquivo salvo" fica sobre o botão que ele comenta e não some com o ponteiro em cima | O spec fecha o aviso. **A sobreposição em si continua**: é do componente de avisos, de outra sessão |
+
+Depois das correções, a reexecução dos seis specs afetados deu 90 de 96, com as quatro falhas restantes cobertas pelas duas últimas linhas da tabela e dois testes instáveis (atualização automática de tema no tablet, Discussão no desktop) que passaram na segunda tentativa.
+
+**Não verificado:**
+
+- **Passada sem WooCommerce.** Foi iniciada duas vezes e nas duas outra execução do Playwright começou no mesmo site, apagando o estado de login e misturando os resultados. Não há resultado válido dela.
+- A correção de contraste das revisões e a do diálogo foram conferidas isoladamente (a segunda, medindo no navegador: o diálogo volta a ser `:modal` e o POST acontece), não numa passada completa.
+- O que já estava listado: atualizar o WordPress e as traduções, e instalar, atualizar ou excluir um tema.
+
+**Lição de processo:** três sessões no mesmo site Local, cada uma com o seu Playwright, não produzem resultado confiável para nenhuma. Filtros como `plugins`, `dashboard` e `settings` casam com o caminho da pasta do plugin e rodam a suíte inteira; os specs se filtram por `nome.e2e`.

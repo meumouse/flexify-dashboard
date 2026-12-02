@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue';
 import { __ } from '@/core/i18n';
+import { CONTENT_MOVED } from '@/composables/topLayer';
 import { useMediaQuery } from '@/composables/useMediaQuery';
 import { iconOverrideStyles } from '@/shared/menu/iconStyles';
 import { COLLAPSED_WIDTH, DEFAULT_WIDTH, clampSidebarWidth, readSidebarWidth, storeSidebarWidth } from '@/shared/menu/sidebarWidth';
@@ -99,6 +100,9 @@ onMounted(() => {
 
 	if (content && bodyHolder.value) {
 		bodyHolder.value.appendChild(content);
+		// Moving an element takes it out of the top layer: a dialog a screen opened with the page
+		// (a route such as `#/new`) is left open but no longer modal. Whoever cares is told.
+		document.dispatchEvent(new CustomEvent(CONTENT_MOVED));
 	}
 
 	document.body.classList.add('fd-body');
