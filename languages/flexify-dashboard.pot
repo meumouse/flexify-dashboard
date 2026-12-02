@@ -202,7 +202,7 @@ msgstr ""
 msgid "%d person included"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:168
+#: app/src/modules/design-system/DesignSystemPage.vue:178
 msgid "%d posts in total"
 msgstr ""
 
@@ -362,11 +362,11 @@ msgstr ""
 msgid "%s in stock"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:82
+#: app/src/modules/plugins/PluginsList.vue:87
 msgid "%s installed"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:75
+#: app/src/modules/plugins/PluginRepository.vue:83
 msgid "%s installs"
 msgstr ""
 
@@ -427,7 +427,7 @@ msgstr ""
 msgid "%s ran"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:105
+#: app/src/modules/plugins/PluginDetails.vue:121
 msgid "%s ratings"
 msgstr ""
 
@@ -491,15 +491,15 @@ msgstr ""
 msgid "1 child item"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:268
+#: app/src/modules/design-system/DesignSystemPage.vue:287
 msgid "1 to 2 business days"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:281
+#: app/src/modules/design-system/DesignSystemPage.vue:300
 msgid "12 months"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:280
+#: app/src/modules/design-system/DesignSystemPage.vue:299
 #: app/src/modules/woocommerce/orders/OrdersList.vue:411
 msgid "30 days"
 msgstr ""
@@ -508,11 +508,11 @@ msgstr ""
 msgid "404 Monitor"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:267
+#: app/src/modules/design-system/DesignSystemPage.vue:286
 msgid "5 to 8 business days"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:279
+#: app/src/modules/design-system/DesignSystemPage.vue:298
 #: app/src/modules/woocommerce/orders/OrdersList.vue:410
 msgid "7 days"
 msgstr ""
@@ -521,7 +521,7 @@ msgstr ""
 msgid "90 days"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:144
+#: app/src/modules/plugins/PluginsList.vue:149
 msgid "A .zip file"
 msgstr ""
 
@@ -553,7 +553,7 @@ msgstr ""
 msgid "A percentage discount cannot be higher than 100."
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:143
+#: app/src/modules/plugins/PluginsList.vue:148
 msgid ""
 "A plugin in a .zip file can be installed here. It stays inactive until you "
 "turn it on."
@@ -611,7 +611,7 @@ msgstr ""
 msgid "Accent base"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:257
+#: app/src/modules/design-system/DesignSystemPage.vue:276
 msgid "Accent colour"
 msgstr ""
 
@@ -657,7 +657,7 @@ msgid "Action: %s"
 msgstr ""
 
 #: app/src/modules/comments/CommentsList.vue:87
-#: app/src/modules/design-system/DesignSystemPage.vue:336
+#: app/src/modules/design-system/DesignSystemPage.vue:355
 #: app/src/modules/menus/MenusList.vue:36
 #: app/src/modules/notices/NoticesList.vue:46
 #: app/src/modules/posts/PostsList.vue:109
@@ -746,7 +746,7 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:69
+#: app/src/modules/plugins/PluginDetails.vue:85
 msgid "Active installations"
 msgstr ""
 
@@ -969,8 +969,8 @@ msgstr ""
 msgid "Add order in classic screen"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:84
-#: app/src/modules/plugins/PluginsList.vue:86
+#: app/src/modules/plugins/PluginsList.vue:89
+#: app/src/modules/plugins/PluginsList.vue:91
 msgid "Add plugin"
 msgstr ""
 
@@ -1572,7 +1572,7 @@ msgstr ""
 msgid "Available to refund: %s"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:218
+#: app/src/modules/design-system/DesignSystemPage.vue:237
 #: app/src/modules/woocommerce/customers/CustomersList.vue:85
 #: app/src/modules/woocommerce/customers/CustomerView.vue:218
 msgid "Average order"
@@ -1630,7 +1630,7 @@ msgstr ""
 msgid "Backorders"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:194
+#: app/src/modules/design-system/DesignSystemPage.vue:204
 msgid "Badges"
 msgstr ""
 
@@ -1801,7 +1801,7 @@ msgstr ""
 msgid "Button text"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:173
+#: app/src/modules/design-system/DesignSystemPage.vue:183
 msgid "Buttons"
 msgstr ""
 
@@ -1809,7 +1809,7 @@ msgstr ""
 msgid "Buy product"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:87
+#: app/src/modules/plugins/PluginDetails.vue:103
 msgid "By %s"
 msgstr ""
 
@@ -1817,7 +1817,7 @@ msgstr ""
 msgid "Calendar"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:377
+#: app/src/modules/design-system/DesignSystemPage.vue:396
 msgid "Camiseta Básica"
 msgstr ""
 
@@ -1836,13 +1836,13 @@ msgstr ""
 msgid "Can be dismissed"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:159
+#: app/src/modules/design-system/DesignSystemPage.vue:169
 msgid "can manage the site"
 msgstr ""
 
 #: app/src/modules/dashboard/PeriodPicker.vue:68
 #: app/src/modules/database/DropTableModal.vue:62
-#: app/src/modules/design-system/DesignSystemPage.vue:387
+#: app/src/modules/design-system/DesignSystemPage.vue:406
 #: app/src/modules/media/ImageEditor.vue:323
 #: app/src/modules/media/ImageEditor.vue:367
 #: app/src/modules/media/MediaBulkEdit.vue:48
@@ -1886,11 +1886,11 @@ msgstr ""
 msgid "Canceled"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:106
+#: app/src/modules/design-system/DesignSystemPage.vue:116
 msgid "Cancelled"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:245
+#: app/src/modules/design-system/DesignSystemPage.vue:264
 msgid "Cancelled orders cannot be chosen here."
 msgstr ""
 
@@ -1904,7 +1904,7 @@ msgid ""
 "users to another role first."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:159
+#: app/src/modules/design-system/DesignSystemPage.vue:169
 msgid "cannot manage the site"
 msgstr ""
 
@@ -2023,7 +2023,7 @@ msgstr ""
 msgid "Channels WooCommerce suggests for the store."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:222
+#: app/src/modules/design-system/DesignSystemPage.vue:241
 msgid "Charts"
 msgstr ""
 
@@ -2031,7 +2031,8 @@ msgstr ""
 msgid "Check now"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:206
+#: app/src/modules/design-system/DesignSystemPage.vue:216
+#: app/src/modules/design-system/DesignSystemPage.vue:224
 msgid "Check the stock"
 msgstr ""
 
@@ -2072,7 +2073,7 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:292
+#: app/src/modules/design-system/DesignSystemPage.vue:311
 #: app/src/modules/users/ImportUsersModal.vue:110
 msgid "Choose a CSV file"
 msgstr ""
@@ -2269,9 +2270,9 @@ msgstr ""
 
 #: app/src/modules/users/ImportUsersModal.vue:155
 #: app/src/shell/NotificationsDrawer.vue:86
-#: app/src/ui/Drawer.vue:59
+#: app/src/ui/Drawer.vue:60
 #: app/src/ui/Modal.vue:66
-#: app/src/ui/ToastStack.vue:269
+#: app/src/ui/ToastStack.vue:294
 msgid "Close"
 msgstr ""
 
@@ -2410,8 +2411,8 @@ msgstr ""
 msgid "Complete"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:105
-#: app/src/modules/design-system/DesignSystemPage.vue:198
+#: app/src/modules/design-system/DesignSystemPage.vue:115
+#: app/src/modules/design-system/DesignSystemPage.vue:208
 msgid "Completed"
 msgstr ""
 
@@ -2663,7 +2664,7 @@ msgstr ""
 msgid "Create a page listing the products with each value."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:364
+#: app/src/modules/design-system/DesignSystemPage.vue:383
 msgid "Create an order"
 msgstr ""
 
@@ -2785,7 +2786,7 @@ msgid "Custom Plugins"
 msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreRecentOrdersCard.vue:19
-#: app/src/modules/design-system/DesignSystemPage.vue:118
+#: app/src/modules/design-system/DesignSystemPage.vue:128
 #: app/src/modules/users/UserCommercePanel.vue:71
 #: app/src/modules/woocommerce/customers/CustomersList.vue:81
 #: app/src/modules/woocommerce/customers/CustomerView.vue:186
@@ -2837,7 +2838,7 @@ msgid "Customer: %s"
 msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreMetricsCard.vue:24
-#: app/src/modules/design-system/DesignSystemPage.vue:217
+#: app/src/modules/design-system/DesignSystemPage.vue:236
 #: app/src/modules/woocommerce/analytics/AnalyticsApp.vue:32
 #: app/src/modules/woocommerce/customers/CustomersList.vue:92
 #: app/src/modules/woocommerce/customers/CustomersList.vue:123
@@ -2917,7 +2918,7 @@ msgstr ""
 msgid "Data and security"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:344
+#: app/src/modules/design-system/DesignSystemPage.vue:363
 msgid "Data table"
 msgstr ""
 
@@ -2977,8 +2978,8 @@ msgid "Default timezone"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:77
-#: app/src/modules/design-system/DesignSystemPage.vue:113
-#: app/src/modules/design-system/DesignSystemPage.vue:180
+#: app/src/modules/design-system/DesignSystemPage.vue:123
+#: app/src/modules/design-system/DesignSystemPage.vue:190
 #: app/src/modules/media/MediaDetails.vue:139
 #: app/src/modules/media/MediaLibrary.vue:273
 #: app/src/modules/menus/MenuEditor.vue:186
@@ -3054,7 +3055,7 @@ msgstr ""
 msgid "Delete note?"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:335
+#: app/src/modules/design-system/DesignSystemPage.vue:354
 msgid "Delete order"
 msgstr ""
 
@@ -3179,7 +3180,7 @@ msgstr ""
 msgid "Delivered"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:317
+#: app/src/modules/design-system/DesignSystemPage.vue:336
 msgid "Delivered to the front desk."
 msgstr ""
 
@@ -3225,7 +3226,7 @@ msgid "Descriptions"
 msgstr ""
 
 #: admin/src/Pages/DesignSystemPage.php:70
-#: app/src/modules/design-system/DesignSystemPage.vue:147
+#: app/src/modules/design-system/DesignSystemPage.vue:157
 msgid "Design System"
 msgstr ""
 
@@ -3276,7 +3277,7 @@ msgstr ""
 msgid "Disable theme"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:182
+#: app/src/modules/design-system/DesignSystemPage.vue:192
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:355
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:63
 msgid "Disabled"
@@ -3310,7 +3311,7 @@ msgstr ""
 msgid "Disconnected"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:260
+#: app/src/modules/design-system/DesignSystemPage.vue:279
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:85
 #: app/src/modules/woocommerce/products/CouponsView.vue:66
 #: app/src/modules/woocommerce/products/CouponsView.vue:212
@@ -3453,7 +3454,7 @@ msgstr ""
 msgid "Dummy analytics data generated successfully for %d month(s)."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:111
+#: app/src/modules/design-system/DesignSystemPage.vue:121
 #: app/src/modules/posts/PostRowMenu.vue:40
 #: app/src/modules/posts/PostsList.vue:246
 #: app/src/modules/woocommerce/products/ProductsList.vue:228
@@ -3477,7 +3478,7 @@ msgstr ""
 msgid "Earlier lines"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:110
+#: app/src/modules/design-system/DesignSystemPage.vue:120
 #: app/src/modules/media/MediaLibrary.vue:271
 #: app/src/modules/menus/MenusList.vue:101
 #: app/src/modules/notices/NoticesList.vue:50
@@ -3600,7 +3601,7 @@ msgstr ""
 msgid "Email address"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:273
+#: app/src/modules/design-system/DesignSystemPage.vue:292
 msgid "Email the customer"
 msgstr ""
 
@@ -3608,7 +3609,7 @@ msgstr ""
 msgid "Empty allowed"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:360
+#: app/src/modules/design-system/DesignSystemPage.vue:379
 msgid "Empty and loading states"
 msgstr ""
 
@@ -3723,7 +3724,7 @@ msgstr ""
 msgid "Enter a licence key."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:251
+#: app/src/modules/design-system/DesignSystemPage.vue:270
 msgid "Enter a price greater than zero."
 msgstr ""
 
@@ -3783,6 +3784,7 @@ msgstr ""
 msgid "Entry"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:223
 #: app/src/modules/notices/notices.ts:62
 msgid "Error"
 msgstr ""
@@ -3815,7 +3817,7 @@ msgstr ""
 msgid "Every card is hidden"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:147
+#: app/src/modules/design-system/DesignSystemPage.vue:157
 msgid "Every component of the kit, in each of its states."
 msgstr ""
 
@@ -3920,7 +3922,7 @@ msgstr ""
 msgid "Exposure"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:268
+#: app/src/modules/design-system/DesignSystemPage.vue:287
 msgid "Express"
 msgstr ""
 
@@ -3943,7 +3945,7 @@ msgstr ""
 
 #: admin/src/Widgets/Integrations.php:218
 #: admin/src/Widgets/Integrations.php:359
-#: app/src/modules/design-system/DesignSystemPage.vue:200
+#: app/src/modules/design-system/DesignSystemPage.vue:210
 #: app/src/modules/woocommerce/products/ImportView.vue:65
 #: app/src/modules/woocommerce/status/ScheduledActionsView.vue:59
 msgid "Failed"
@@ -4041,11 +4043,11 @@ msgstr ""
 msgid "Featured only"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:42
+#: app/src/modules/plugins/PluginRepository.vue:50
 msgid "Featured plugins"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:274
+#: app/src/modules/design-system/DesignSystemPage.vue:293
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:518
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:215
 msgid "Featured product"
@@ -4158,7 +4160,7 @@ msgid "Filter the menu"
 msgstr ""
 
 #: app/src/modules/activity/ActivityList.vue:128
-#: app/src/modules/design-system/DesignSystemPage.vue:392
+#: app/src/modules/design-system/DesignSystemPage.vue:411
 #: app/src/modules/media/MediaLibrary.vue:229
 #: app/src/modules/media/MediaLibrary.vue:232
 #: app/src/modules/posts/PostsSettings.vue:74
@@ -4256,7 +4258,7 @@ msgstr ""
 msgid "Force global theme"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:239
+#: app/src/modules/design-system/DesignSystemPage.vue:258
 msgid "Form controls"
 msgstr ""
 
@@ -4370,7 +4372,7 @@ msgstr ""
 msgid "Get it: %s on MeuMouse.com"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:179
+#: app/src/modules/design-system/DesignSystemPage.vue:189
 msgid "Ghost"
 msgstr ""
 
@@ -4408,7 +4410,7 @@ msgstr ""
 msgid "Go to the dashboard"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:298
+#: app/src/modules/design-system/DesignSystemPage.vue:317
 msgid "Goal"
 msgstr ""
 
@@ -4590,7 +4592,7 @@ msgstr ""
 msgid "Hover"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:338
+#: app/src/modules/design-system/DesignSystemPage.vue:357
 msgid "Hover me"
 msgstr ""
 
@@ -4671,7 +4673,7 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:297
+#: app/src/modules/design-system/DesignSystemPage.vue:316
 #: app/src/modules/users/ImportUsersModal.vue:157
 #: app/src/modules/users/UsersList.vue:142
 msgid "Import"
@@ -4757,6 +4759,7 @@ msgstr ""
 msgid "Individual use only"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:225
 #: app/src/modules/notices/notices.ts:59
 msgid "Information"
 msgstr ""
@@ -4783,13 +4786,13 @@ msgstr ""
 msgid "Installation"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:80
+#: app/src/modules/plugins/PluginRepository.vue:88
 #: app/src/modules/plugins/PluginsList.vue:47
 #: app/src/modules/woocommerce/home/ExtensionsView.vue:84
 msgid "Installed"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:115
+#: app/src/modules/plugins/PluginsList.vue:120
 msgid "Installed plugins"
 msgstr ""
 
@@ -4805,7 +4808,7 @@ msgstr ""
 msgid "Integrations"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:254
+#: app/src/modules/design-system/DesignSystemPage.vue:273
 msgid "Internal note"
 msgstr ""
 
@@ -5016,7 +5019,7 @@ msgstr ""
 msgid "Item updated"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:311
+#: app/src/modules/design-system/DesignSystemPage.vue:330
 #: app/src/modules/menus/MenuEditor.vue:229
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:238
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:239
@@ -5126,7 +5129,7 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:184
+#: app/src/modules/design-system/DesignSystemPage.vue:194
 msgid "Large"
 msgstr ""
 
@@ -5147,7 +5150,7 @@ msgstr ""
 msgid "Last 30 Days"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:217
+#: app/src/modules/design-system/DesignSystemPage.vue:236
 #: app/src/modules/media/MediaLibrary.vue:86
 #: app/src/modules/woocommerce/orders/OrdersList.vue:342
 msgid "Last 7 days"
@@ -5193,7 +5196,7 @@ msgstr ""
 msgid "Last sent"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:65
+#: app/src/modules/plugins/PluginDetails.vue:81
 msgid "Last updated"
 msgstr ""
 
@@ -5234,7 +5237,7 @@ msgstr ""
 msgid "Latest Blog Posts from Rank Math"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:346
+#: app/src/modules/design-system/DesignSystemPage.vue:365
 #: app/src/modules/woocommerce/customers/CustomerView.vue:258
 #: app/src/modules/woocommerce/customers/CustomerView.vue:264
 msgid "Latest orders"
@@ -5390,7 +5393,7 @@ msgstr ""
 msgid "Load more"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:162
+#: app/src/modules/design-system/DesignSystemPage.vue:172
 msgid "Load the latest posts"
 msgstr ""
 
@@ -5398,10 +5401,10 @@ msgstr ""
 #: app/src/modules/dashboard/cards/CardState.vue:24
 #: app/src/modules/database/DatabaseExplorer.vue:93
 #: app/src/modules/notices/NoticeEditor.vue:173
-#: app/src/modules/plugins/PluginDetails.vue:90
-#: app/src/modules/plugins/PluginRepository.vue:45
-#: app/src/modules/plugins/PluginsList.vue:109
-#: app/src/modules/plugins/PluginsList.vue:125
+#: app/src/modules/plugins/PluginDetails.vue:106
+#: app/src/modules/plugins/PluginRepository.vue:53
+#: app/src/modules/plugins/PluginsList.vue:114
+#: app/src/modules/plugins/PluginsList.vue:130
 #: app/src/modules/roles/RoleDetails.vue:154
 #: app/src/modules/users/UserDetails.vue:123
 #: app/src/modules/users/UserSecurity.vue:67
@@ -5722,7 +5725,7 @@ msgstr ""
 msgid "Method"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:213
+#: app/src/modules/design-system/DesignSystemPage.vue:232
 msgid "Metrics"
 msgstr ""
 
@@ -5730,11 +5733,11 @@ msgstr ""
 msgid "MeuMouse.com"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:122
+#: app/src/modules/plugins/PluginsList.vue:127
 msgid "MeuMouse.com did not answer just now: this is the list it gave last time."
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:134
+#: app/src/modules/plugins/PluginsList.vue:139
 msgid "MeuMouse.com extensions"
 msgstr ""
 
@@ -6023,7 +6026,7 @@ msgstr ""
 msgid "Name, Z to A"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:304
+#: app/src/modules/design-system/DesignSystemPage.vue:323
 msgid "Navigation"
 msgstr ""
 
@@ -6057,7 +6060,7 @@ msgstr ""
 msgid "Net revenue (%s days)"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:196
+#: app/src/modules/design-system/DesignSystemPage.vue:206
 msgid "Neutral"
 msgstr ""
 
@@ -6282,7 +6285,7 @@ msgstr ""
 msgid "No downloads."
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:132
+#: app/src/modules/plugins/PluginsList.vue:137
 msgid "No extension here matches that."
 msgstr ""
 
@@ -6374,7 +6377,7 @@ msgstr ""
 msgid "No orders selected."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:363
+#: app/src/modules/design-system/DesignSystemPage.vue:382
 #: app/src/modules/woocommerce/customers/CustomerView.vue:263
 #: app/src/modules/woocommerce/orders/OrdersList.vue:560
 msgid "No orders yet"
@@ -6409,7 +6412,7 @@ msgstr ""
 msgid "No plugin file uploaded"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:114
+#: app/src/modules/plugins/PluginsList.vue:119
 msgid "No plugin here matches that."
 msgstr ""
 
@@ -6624,7 +6627,7 @@ msgstr ""
 msgid "Note to customer"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:312
+#: app/src/modules/design-system/DesignSystemPage.vue:331
 msgid "Notes"
 msgstr ""
 
@@ -6654,7 +6657,7 @@ msgstr ""
 msgid "Nothing here."
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:51
+#: app/src/modules/plugins/PluginRepository.vue:59
 msgid "Nothing in the directory matches that."
 msgstr ""
 
@@ -6731,14 +6734,14 @@ msgstr ""
 msgid "Notice updated"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:203
+#: app/src/modules/design-system/DesignSystemPage.vue:213
 msgid "Notices"
 msgstr ""
 
 #: app/src/shell/AppTopbar.vue:84
 #: app/src/shell/NotificationsDrawer.vue:68
 #: app/src/shell/NotificationsDrawer.vue:85
-#: app/src/ui/ToastStack.vue:212
+#: app/src/ui/ToastStack.vue:224
 msgid "Notifications"
 msgstr ""
 
@@ -6812,12 +6815,12 @@ msgid ""
 "(80000...82999)."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:137
+#: app/src/modules/design-system/DesignSystemPage.vue:147
 #: app/src/modules/woocommerce/orders/OrdersList.vue:511
 msgid "Online store"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:397
+#: app/src/modules/design-system/DesignSystemPage.vue:416
 msgid "Only paid orders"
 msgstr ""
 
@@ -6860,7 +6863,7 @@ msgstr ""
 msgid "Open Bling ERP"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:334
+#: app/src/modules/design-system/DesignSystemPage.vue:353
 msgid "Open drawer"
 msgstr ""
 
@@ -6887,7 +6890,7 @@ msgstr ""
 msgid "Open in classic editor"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:333
+#: app/src/modules/design-system/DesignSystemPage.vue:352
 msgid "Open modal"
 msgstr ""
 
@@ -6944,7 +6947,7 @@ msgstr ""
 
 #: app/src/modules/activity/ActivityList.vue:119
 #: app/src/modules/dashboard/cards/StoreRecentOrdersCard.vue:18
-#: app/src/modules/design-system/DesignSystemPage.vue:117
+#: app/src/modules/design-system/DesignSystemPage.vue:127
 #: app/src/modules/posts/PostsSettings.vue:88
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:179
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:491
@@ -6993,6 +6996,7 @@ msgid "Order deleted"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:82
+#: app/src/modules/design-system/DesignSystemPage.vue:88
 msgid "Order deleted."
 msgstr ""
 
@@ -7031,7 +7035,7 @@ msgstr ""
 msgid "Order number, low to high"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:321
+#: app/src/modules/design-system/DesignSystemPage.vue:340
 msgid "Order placed"
 msgstr ""
 
@@ -7039,13 +7043,13 @@ msgstr ""
 msgid "Order restored"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:308
+#: app/src/modules/design-system/DesignSystemPage.vue:327
 msgid "Order sections"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:245
-#: app/src/modules/design-system/DesignSystemPage.vue:382
-#: app/src/modules/design-system/DesignSystemPage.vue:394
+#: app/src/modules/design-system/DesignSystemPage.vue:264
+#: app/src/modules/design-system/DesignSystemPage.vue:401
+#: app/src/modules/design-system/DesignSystemPage.vue:413
 #: app/src/modules/woocommerce/orders/OrdersList.vue:441
 msgid "Order status"
 msgstr ""
@@ -7068,8 +7072,8 @@ msgid "Order without items"
 msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreMetricsCard.vue:23
-#: app/src/modules/design-system/DesignSystemPage.vue:216
-#: app/src/modules/design-system/DesignSystemPage.vue:228
+#: app/src/modules/design-system/DesignSystemPage.vue:235
+#: app/src/modules/design-system/DesignSystemPage.vue:247
 #: app/src/modules/users/UserCommercePanel.vue:74
 #: app/src/modules/woocommerce/customers/CustomersList.vue:83
 #: app/src/modules/woocommerce/customers/CustomerView.vue:216
@@ -7087,8 +7091,8 @@ msgstr ""
 msgid "Orders from this customer"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:230
-#: app/src/modules/design-system/DesignSystemPage.vue:231
+#: app/src/modules/design-system/DesignSystemPage.vue:249
+#: app/src/modules/design-system/DesignSystemPage.vue:250
 msgid "Orders per day"
 msgstr ""
 
@@ -7098,7 +7102,7 @@ msgid ""
 "imported."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:363
+#: app/src/modules/design-system/DesignSystemPage.vue:382
 msgid "Orders show up here as soon as a customer checks out."
 msgstr ""
 
@@ -7159,7 +7163,7 @@ msgstr ""
 msgid "Out of stock"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:178
+#: app/src/modules/design-system/DesignSystemPage.vue:188
 msgid "Outline"
 msgstr ""
 
@@ -7167,11 +7171,11 @@ msgstr ""
 msgid "Outside services and their keys"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:330
+#: app/src/modules/design-system/DesignSystemPage.vue:349
 msgid "Overlays"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:310
+#: app/src/modules/design-system/DesignSystemPage.vue:329
 #: app/src/modules/woocommerce/analytics/AnalyticsApp.vue:29
 msgid "Overview"
 msgstr ""
@@ -7287,11 +7291,12 @@ msgstr ""
 msgid "Payment"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:322
+#: app/src/modules/design-system/DesignSystemPage.vue:341
 msgid "Payment approved"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:207
+#: app/src/modules/design-system/DesignSystemPage.vue:217
+#: app/src/modules/design-system/DesignSystemPage.vue:223
 msgid "Payment failed"
 msgstr ""
 
@@ -7331,8 +7336,9 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:103
-#: app/src/modules/design-system/DesignSystemPage.vue:199
+#: app/src/modules/design-system/DesignSystemPage.vue:113
+#: app/src/modules/design-system/DesignSystemPage.vue:209
+#: app/src/modules/design-system/DesignSystemPage.vue:225
 #: app/src/modules/woocommerce/orders/OrdersList.vue:189
 msgid "Pending payment"
 msgstr ""
@@ -7378,7 +7384,7 @@ msgid "Performance"
 msgstr ""
 
 #: app/src/modules/dashboard/PeriodPicker.vue:56
-#: app/src/modules/design-system/DesignSystemPage.vue:277
+#: app/src/modules/design-system/DesignSystemPage.vue:296
 #: app/src/modules/woocommerce/analytics/PeriodControls.vue:35
 msgid "Period"
 msgstr ""
@@ -7478,11 +7484,11 @@ msgstr ""
 msgid "Plugin deleted successfully"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:109
+#: app/src/modules/plugins/PluginDetails.vue:125
 msgid "Plugin details"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:117
+#: app/src/modules/plugins/PluginDetails.vue:133
 msgid "Plugin homepage"
 msgstr ""
 
@@ -7561,8 +7567,8 @@ msgid "Plugin updated successfully but reactivation failed: %s"
 msgstr ""
 
 #: admin/src/Pages/CustomPluginsPage.php:56
-#: app/src/modules/plugins/PluginsList.vue:82
-#: app/src/modules/plugins/PluginsList.vue:92
+#: app/src/modules/plugins/PluginsList.vue:87
+#: app/src/modules/plugins/PluginsList.vue:97
 #: app/src/modules/roles/roles.ts:30
 #: app/src/modules/settings/categories.ts:44
 msgid "Plugins"
@@ -7635,7 +7641,7 @@ msgstr ""
 msgid "Previous year"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:251
+#: app/src/modules/design-system/DesignSystemPage.vue:270
 #: app/src/modules/woocommerce/products/BulkPriceModal.vue:67
 #: app/src/modules/woocommerce/products/BulkPriceModal.vue:70
 #: app/src/modules/woocommerce/products/ProductsList.vue:251
@@ -7669,7 +7675,7 @@ msgstr ""
 msgid "Pricing"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:176
+#: app/src/modules/design-system/DesignSystemPage.vue:186
 msgid "Primary"
 msgstr ""
 
@@ -7702,8 +7708,9 @@ msgstr ""
 msgid "Private note"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:104
-#: app/src/modules/design-system/DesignSystemPage.vue:197
+#: app/src/modules/design-system/DesignSystemPage.vue:114
+#: app/src/modules/design-system/DesignSystemPage.vue:207
+#: app/src/modules/design-system/DesignSystemPage.vue:225
 #: app/src/modules/woocommerce/orders/OrdersList.vue:190
 msgid "Processing"
 msgstr ""
@@ -7747,8 +7754,8 @@ msgstr ""
 msgid "Product moved to the trash"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:242
-#: app/src/modules/design-system/DesignSystemPage.vue:379
+#: app/src/modules/design-system/DesignSystemPage.vue:261
+#: app/src/modules/design-system/DesignSystemPage.vue:398
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:358
 msgid "Product name"
 msgstr ""
@@ -7860,7 +7867,7 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:294
+#: app/src/modules/design-system/DesignSystemPage.vue:313
 msgid "Progress"
 msgstr ""
 
@@ -7947,7 +7954,7 @@ msgstr ""
 msgid "Quick Draft"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:377
+#: app/src/modules/design-system/DesignSystemPage.vue:396
 #: app/src/modules/posts/PostRowMenu.vue:38
 #: app/src/modules/posts/QuickEditModal.vue:73
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:194
@@ -8461,11 +8468,11 @@ msgstr ""
 msgid "Requires a free shipping method that accepts coupons."
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:68
+#: app/src/modules/plugins/PluginDetails.vue:84
 msgid "Requires PHP"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:66
+#: app/src/modules/plugins/PluginDetails.vue:82
 msgid "Requires WordPress"
 msgstr ""
 
@@ -8543,7 +8550,7 @@ msgstr ""
 msgid "Restrict to store pages only"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:39
+#: app/src/modules/plugins/PluginRepository.vue:47
 msgid "Results come from WordPress.org. Only what you type is sent there."
 msgstr ""
 
@@ -8560,8 +8567,8 @@ msgid "Return only unused media items (unattached and not used as featured image
 msgstr ""
 
 #: app/src/modules/dashboard/register.ts:70
-#: app/src/modules/design-system/DesignSystemPage.vue:215
-#: app/src/modules/design-system/DesignSystemPage.vue:224
+#: app/src/modules/design-system/DesignSystemPage.vue:234
+#: app/src/modules/design-system/DesignSystemPage.vue:243
 msgid "Revenue"
 msgstr ""
 
@@ -8569,7 +8576,7 @@ msgstr ""
 msgid "Revenue by channel"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:225
+#: app/src/modules/design-system/DesignSystemPage.vue:244
 msgid "Revenue in the last 7 days"
 msgstr ""
 
@@ -8750,7 +8757,7 @@ msgstr ""
 msgid "Rows per page"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:316
+#: app/src/modules/design-system/DesignSystemPage.vue:335
 msgid "Rua das Flores, 120 — São Paulo"
 msgstr ""
 
@@ -8792,8 +8799,8 @@ msgid "Sale starts"
 msgstr ""
 
 #: app/src/modules/dashboard/register.ts:73
-#: app/src/modules/design-system/DesignSystemPage.vue:227
-#: app/src/modules/design-system/DesignSystemPage.vue:228
+#: app/src/modules/design-system/DesignSystemPage.vue:246
+#: app/src/modules/design-system/DesignSystemPage.vue:247
 msgid "Sales by channel"
 msgstr ""
 
@@ -8809,7 +8816,7 @@ msgstr ""
 msgid "Saturation"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:388
+#: app/src/modules/design-system/DesignSystemPage.vue:407
 #: app/src/modules/media/ImageEditor.vue:368
 #: app/src/modules/menus/MenuEditor.vue:224
 #: app/src/modules/notices/NoticeEditor.vue:95
@@ -8896,11 +8903,12 @@ msgstr ""
 msgid "Save zone"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:205
+#: app/src/modules/design-system/DesignSystemPage.vue:215
+#: app/src/modules/design-system/DesignSystemPage.vue:222
 msgid "Saved"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:181
+#: app/src/modules/design-system/DesignSystemPage.vue:191
 msgid "Saving"
 msgstr ""
 
@@ -8937,7 +8945,7 @@ msgstr ""
 msgid "Screenshots"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:248
+#: app/src/modules/design-system/DesignSystemPage.vue:267
 #: app/src/ui/CommandPalette.vue:108
 #: app/src/ui/CommandPalette.vue:126
 msgid "Search"
@@ -9007,7 +9015,7 @@ msgstr ""
 msgid "Search icons"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:100
+#: app/src/modules/plugins/PluginsList.vue:105
 msgid "Search installed plugins"
 msgstr ""
 
@@ -9015,7 +9023,7 @@ msgstr ""
 msgid "Search menus"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:100
+#: app/src/modules/plugins/PluginsList.vue:105
 msgid "Search MeuMouse.com extensions"
 msgstr ""
 
@@ -9035,7 +9043,7 @@ msgstr ""
 msgid "Search orders"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:249
+#: app/src/modules/design-system/DesignSystemPage.vue:268
 msgid "Search orders…"
 msgstr ""
 
@@ -9069,7 +9077,7 @@ msgstr ""
 msgid "Search products to group"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:42
+#: app/src/modules/plugins/PluginRepository.vue:50
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:389
 #: app/src/modules/woocommerce/products/editor/ProductPicker.vue:92
 msgid "Search results"
@@ -9114,7 +9122,7 @@ msgstr ""
 msgid "Search the log"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:38
+#: app/src/modules/plugins/PluginRepository.vue:46
 msgid "Search the plugin directory"
 msgstr ""
 
@@ -9134,7 +9142,7 @@ msgstr ""
 msgid "Search users"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:60
+#: app/src/modules/plugins/PluginsList.vue:65
 msgid "Search WordPress.org"
 msgstr ""
 
@@ -9152,7 +9160,7 @@ msgstr ""
 msgid "Searches"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:177
+#: app/src/modules/design-system/DesignSystemPage.vue:187
 msgid "Secondary"
 msgstr ""
 
@@ -9352,7 +9360,7 @@ msgstr ""
 msgid "Service account key"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:154
+#: app/src/modules/design-system/DesignSystemPage.vue:164
 msgid "Session and data"
 msgstr ""
 
@@ -9419,8 +9427,8 @@ msgstr ""
 
 #: admin/src/Pages/Settings.php:64
 #: admin/src/Pages/Settings.php:65
-#: app/src/modules/design-system/DesignSystemPage.vue:185
-#: app/src/modules/design-system/DesignSystemPage.vue:186
+#: app/src/modules/design-system/DesignSystemPage.vue:195
+#: app/src/modules/design-system/DesignSystemPage.vue:196
 #: app/src/modules/posts/PostsSettings.vue:69
 #: app/src/modules/roles/roles.ts:32
 #: app/src/modules/settings/SettingsScreen.vue:91
@@ -9479,11 +9487,11 @@ msgstr ""
 msgid "Shipment #%d"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:323
+#: app/src/modules/design-system/DesignSystemPage.vue:342
 msgid "Shipped"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:263
+#: app/src/modules/design-system/DesignSystemPage.vue:282
 #: app/src/modules/woocommerce/customers/CustomerView.vue:239
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:261
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:524
@@ -9497,7 +9505,7 @@ msgstr ""
 msgid "Shipping"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:316
+#: app/src/modules/design-system/DesignSystemPage.vue:335
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:358
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:453
 msgid "Shipping address"
@@ -9589,7 +9597,7 @@ msgstr ""
 msgid "Short description"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:149
+#: app/src/modules/design-system/DesignSystemPage.vue:159
 msgid "Show a toast"
 msgstr ""
 
@@ -9640,11 +9648,11 @@ msgstr ""
 msgid "Showing the newest %d"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:274
+#: app/src/modules/design-system/DesignSystemPage.vue:293
 msgid "Shown first in the catalogue."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:337
+#: app/src/modules/design-system/DesignSystemPage.vue:356
 msgid "Shown on hover and keyboard focus"
 msgstr ""
 
@@ -9678,7 +9686,7 @@ msgstr ""
 msgid "Sign out of every device?"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:158
+#: app/src/modules/design-system/DesignSystemPage.vue:168
 msgid "Signed in as"
 msgstr ""
 
@@ -9726,7 +9734,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:367
+#: app/src/modules/design-system/DesignSystemPage.vue:386
 msgid "Skeletons"
 msgstr ""
 
@@ -9768,7 +9776,7 @@ msgstr ""
 msgid "Slug"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:183
+#: app/src/modules/design-system/DesignSystemPage.vue:193
 msgid "Small"
 msgstr ""
 
@@ -9852,7 +9860,7 @@ msgid "SSL"
 msgstr ""
 
 #: admin/src/Integrations/WooCommerce/WooCommerce.php:531
-#: app/src/modules/design-system/DesignSystemPage.vue:267
+#: app/src/modules/design-system/DesignSystemPage.vue:286
 msgid "Standard"
 msgstr ""
 
@@ -9885,7 +9893,7 @@ msgstr ""
 #: app/src/modules/comments/CommentDetails.vue:147
 #: app/src/modules/comments/CommentsList.vue:85
 #: app/src/modules/dashboard/cards/StoreRecentOrdersCard.vue:20
-#: app/src/modules/design-system/DesignSystemPage.vue:119
+#: app/src/modules/design-system/DesignSystemPage.vue:129
 #: app/src/modules/menus/MenusList.vue:35
 #: app/src/modules/notices/NoticesList.vue:44
 #: app/src/modules/posts/BatchEditModal.vue:64
@@ -9909,7 +9917,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:192
+#: app/src/modules/design-system/DesignSystemPage.vue:202
 msgid "Status and feedback"
 msgstr ""
 
@@ -9960,7 +9968,7 @@ msgstr ""
 msgid "Storage"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:296
+#: app/src/modules/design-system/DesignSystemPage.vue:315
 msgid "Storage used"
 msgstr ""
 
@@ -10030,6 +10038,7 @@ msgstr ""
 msgid "Subtotal"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:222
 #: app/src/modules/notices/notices.ts:60
 msgid "Success"
 msgstr ""
@@ -10217,7 +10226,7 @@ msgstr ""
 msgid "Test mode"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:67
+#: app/src/modules/plugins/PluginDetails.vue:83
 msgid "Tested up to"
 msgstr ""
 
@@ -10266,7 +10275,8 @@ msgstr ""
 msgid "The brand name is required."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:207
+#: app/src/modules/design-system/DesignSystemPage.vue:217
+#: app/src/modules/design-system/DesignSystemPage.vue:223
 msgid "The card was declined."
 msgstr ""
 
@@ -10343,7 +10353,7 @@ msgstr ""
 msgid "The database explorer"
 msgstr ""
 
-#: app/src/modules/plugins/PluginDetails.vue:95
+#: app/src/modules/plugins/PluginDetails.vue:111
 msgid "The details of this plugin could not be loaded."
 msgstr ""
 
@@ -10379,7 +10389,7 @@ msgstr ""
 msgid "The file will be deleted for good. The media library has no trash."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:292
+#: app/src/modules/design-system/DesignSystemPage.vue:311
 #: app/src/modules/users/ImportUsersModal.vue:109
 msgid "The first row has to be the column headings."
 msgstr ""
@@ -10400,7 +10410,7 @@ msgstr ""
 msgid "The media library and uploads"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:132
+#: app/src/modules/plugins/PluginsList.vue:137
 msgid "The MeuMouse.com catalog could not be reached."
 msgstr ""
 
@@ -10425,6 +10435,7 @@ msgid "The one WordPress gives it"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:76
+#: app/src/modules/design-system/DesignSystemPage.vue:87
 msgid "The order and its notes are deleted for good."
 msgstr ""
 
@@ -10870,6 +10881,10 @@ msgstr ""
 msgid "To"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:220
+msgid "Toasts"
+msgstr ""
+
 #: app/src/modules/dashboard/cards/ScheduledPostsCard.vue:28
 msgid "today"
 msgstr ""
@@ -10920,7 +10935,7 @@ msgstr ""
 #: app/src/modules/dashboard/cards/StoreChannelsCard.vue:27
 #: app/src/modules/dashboard/cards/StoreRecentOrdersCard.vue:21
 #: app/src/modules/dashboard/cards/UsersChartCard.vue:27
-#: app/src/modules/design-system/DesignSystemPage.vue:120
+#: app/src/modules/design-system/DesignSystemPage.vue:130
 #: app/src/modules/woocommerce/orders/orderFormat.ts:227
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:97
 #: app/src/modules/woocommerce/orders/OrdersList.vue:307
@@ -11000,7 +11015,7 @@ msgstr ""
 msgid "Track, fulfil and manage your store orders."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:323
+#: app/src/modules/design-system/DesignSystemPage.vue:342
 msgid "Tracking code BR123456789"
 msgstr ""
 
@@ -11023,7 +11038,7 @@ msgstr ""
 msgid "Trash"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:233
+#: app/src/modules/design-system/DesignSystemPage.vue:252
 msgid "Trend"
 msgstr ""
 
@@ -11053,7 +11068,8 @@ msgstr ""
 msgid "Turnstyle site key"
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:206
+#: app/src/modules/design-system/DesignSystemPage.vue:216
+#: app/src/modules/design-system/DesignSystemPage.vue:224
 msgid "Two products are running low."
 msgstr ""
 
@@ -11111,6 +11127,7 @@ msgstr ""
 msgid "Uncategorized"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:90
 #: app/src/ui/RichText.vue:146
 msgid "Undo"
 msgstr ""
@@ -11222,7 +11239,7 @@ msgid "Update Tag"
 msgstr ""
 
 #: app/src/modules/plugins/PluginCard.vue:51
-#: app/src/modules/plugins/PluginDetails.vue:119
+#: app/src/modules/plugins/PluginDetails.vue:135
 msgid "Update to %s"
 msgstr ""
 
@@ -11247,7 +11264,7 @@ msgstr ""
 msgid "Upload a file or change the search."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:289
+#: app/src/modules/design-system/DesignSystemPage.vue:308
 msgid "Upload and progress"
 msgstr ""
 
@@ -11259,8 +11276,8 @@ msgstr ""
 msgid "Upload failed"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:59
-#: app/src/modules/plugins/PluginsList.vue:142
+#: app/src/modules/plugins/PluginsList.vue:64
+#: app/src/modules/plugins/PluginsList.vue:147
 msgid "Upload plugin"
 msgstr ""
 
@@ -11274,7 +11291,7 @@ msgstr ""
 msgid "Uploading"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:144
+#: app/src/modules/plugins/PluginsList.vue:149
 msgid "Uploading…"
 msgstr ""
 
@@ -11523,13 +11540,13 @@ msgid "Verifique seu e-mail para ativar a conta."
 msgstr ""
 
 #: admin/src/Widgets/Integrations.php:110
-#: app/src/modules/plugins/PluginDetails.vue:64
+#: app/src/modules/plugins/PluginDetails.vue:80
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:79
 msgid "Version"
 msgstr ""
 
 #: app/src/modules/plugins/ExtensionCard.vue:50
-#: app/src/modules/plugins/PluginRepository.vue:80
+#: app/src/modules/plugins/PluginRepository.vue:88
 msgid "Version %s"
 msgstr ""
 
@@ -11574,13 +11591,13 @@ msgid "View comment"
 msgstr ""
 
 #: app/src/modules/plugins/PluginCard.vue:52
-#: app/src/modules/plugins/PluginRepository.vue:83
+#: app/src/modules/plugins/PluginRepository.vue:91
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:131
 #: app/src/modules/woocommerce/orders/OrdersList.vue:262
 msgid "View details"
 msgstr ""
 
-#: app/src/modules/plugins/PluginRepository.vue:82
+#: app/src/modules/plugins/PluginRepository.vue:90
 msgid "View details of %s"
 msgstr ""
 
@@ -11595,6 +11612,10 @@ msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:162
 msgid "View on the site"
+msgstr ""
+
+#: app/src/modules/design-system/DesignSystemPage.vue:91
+msgid "View order"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/CategoriesView.vue:147
@@ -11676,6 +11697,7 @@ msgstr ""
 msgid "vs previous period"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:224
 #: app/src/modules/notices/notices.ts:61
 msgid "Warning"
 msgstr ""
@@ -11920,6 +11942,10 @@ msgstr ""
 msgid "Width of %s"
 msgstr ""
 
+#: app/src/modules/design-system/DesignSystemPage.vue:226
+msgid "With actions"
+msgstr ""
+
 #: admin/src/Widgets/Integrations.php:318
 msgid "With errors"
 msgstr ""
@@ -12100,8 +12126,10 @@ msgid ""
 "panel."
 msgstr ""
 
-#: app/src/modules/design-system/DesignSystemPage.vue:149
-#: app/src/modules/design-system/DesignSystemPage.vue:205
+#: app/src/modules/design-system/DesignSystemPage.vue:90
+#: app/src/modules/design-system/DesignSystemPage.vue:159
+#: app/src/modules/design-system/DesignSystemPage.vue:215
+#: app/src/modules/design-system/DesignSystemPage.vue:222
 msgid "Your changes are live."
 msgstr ""
 
