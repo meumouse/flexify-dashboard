@@ -463,3 +463,20 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
   - o autor da linha vem com `avatar_url`, para a tela desenhar o avatar sem ler HTML;
   - as telas roteiam no hash (`upload.php#/`), e a sidebar comparava o endereço inteiro com os links do menu, que não têm hash: na mídia, nenhum item ficava marcado como atual. `shared/menu/location.ts` compara também o endereço sem o hash.
 - **Testes:** e2e em `posts.e2e.ts`, `media.e2e.ts`, `comments.e2e.ts`, com conteúdo próprio (`fixtures.php content`), que liga as telas opcionais só durante a execução e devolve os ajustes do site depois.
+
+### Fase 7 — Administração ✅
+
+- **Telas em Vue:** usuários (com sessões), funções, plugins, banco de dados, registro de atividade, avisos, configurações, construtor de menu, login e barra do frontend. `react/shell` e as telas React correspondentes saíram.
+- **CSS por entrada:** cada entrada importa o seu `apps/css/<entrada>.css`, e o PHP pede a folha ao manifesto (`Scripts::get_stylesheet_path`). O Vite junta CSS idêntico num arquivo só, com nome de outra entrada; o nome fixo dava 404 no design system e na barra do frontend.
+- **Achados:**
+  - `user-roles` responde `{ value, label }`, mas a lista de funções lia `slug`/`name`: as caixas de público de avisos e menus saíam sem rótulo. `useRoles` aceita os dois formatos e os testes de unidade usam o formato do servidor;
+  - a lista do editor de funções esperava `user_count` e `capability_count` de uma rota que não os tinha (a 2.0.0 fazia uma requisição de usuários por função). Agora `user-roles` traz também `slug`, `name`, `user_count` (de um único `count_users()`), `capability_count` e `is_default`, sem tirar `value`/`label`;
+  - as rotas `plugin/*` recebem o slug do plugin (pasta, ou arquivo sem `.php`), não o arquivo: ativar e desativar davam "rota não encontrada" (o React também enviava o arquivo);
+  - o gancho dos avisos usava `admin_head_` em vez de `admin_head-`;
+  - o construtor de menu registrava a meta num subtipo errado; agora usa a constante `POST_TYPE`. A meta também não declarava o tipo fora do esquema REST, então era registrada como texto e o núcleo convertia o array salvo em string ao comparar ("Array to string conversion"). Com o tipo declarado, `menu_items` passou a precisar de esquema para os itens (`items`), sem o qual o WordPress não a registra para REST;
+  - só a lista de posts mostrava falha ao carregar; nas outras, um erro do servidor aparecia como "nada aqui" e contadores zerados. A `Table` do kit ganhou `error`: diz o motivo acima da tabela e, sem linhas, toma o lugar do estado vazio. Comentários, usuários, funções, menus, avisos, atividade, banco, pedidos, produtos, categorias, tags, atributos e cupons passam o erro da consulta; a lista de plugins e as colunas do quadro de pedidos fazem o mesmo à parte;
+  - a tabela selecionada no banco de dados (só no desktop, onde a lista fica ao lado) tinha texto primário e cinza sobre o fundo tingido, abaixo de 4,5:1; agora usa o tom mais forte do primário;
+  - no celular, um elemento rolado até a vista ou focado pelo teclado podia ficar debaixo da barra inferior fixa, e o toque ia para a barra. O `html` ganha `scroll-padding-bottom` da altura da barra enquanto ela está na tela;
+  - os gráficos ApexCharts tinham `role="img"` em volta, e o próprio ApexCharts põe a legenda e os pontos como controles de teclado: controles aninhados numa imagem. O rótulo agora vai para `chart.accessibility.description` e o invólucro não tem papel.
+- **Barra do frontend:** construída e testada, mas `App\Frontend`, a classe que a carrega, nunca foi instanciada (nem na 2.0.0). Ligar troca a barra do WordPress para todo visitante logado; fica como decisão de produto, e `frontend.e2e.ts` fica pulado até lá.
+- **Testes:** e2e em `users`, `roles`, `plugins`, `database`, `activity`, `notices`, `settings`, `menus` e `login`, nas três larguras, cada um com axe e sem rolagem horizontal.

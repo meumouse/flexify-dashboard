@@ -68,7 +68,7 @@ class CustomUsersPage {
      * @return string
      */
     private function get_entry() {
-    	return 'react/main/users.tsx';
+    	return 'entries/users.ts';
     }
 
 

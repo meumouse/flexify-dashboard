@@ -79,7 +79,8 @@ class CustomActivityLogPage {
      */
     public static function load_styles() {
         $base_url = plugins_url( 'flexify-dashboard/' );
-        $style_src = $base_url . 'app/dist/assets/styles/activity-log.css';
+        // The manifest names the stylesheet: Vite shares one file between screens whose CSS is the same.
+        $style_src = $base_url . 'app/dist/' . ( Scripts::get_stylesheet_path( self::get_entry() ) ?: 'assets/styles/activity-log.css' );
 
         wp_enqueue_style(
             'flexify-dashboard-activity-log',
@@ -102,7 +103,7 @@ class CustomActivityLogPage {
      * @return string
      */
     private static function get_entry() {
-    	return 'react/main/activity-log.tsx';
+    	return 'entries/activity-log.ts';
     }
 
 

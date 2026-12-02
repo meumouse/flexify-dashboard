@@ -121,7 +121,7 @@ class Frontend {
      * @return string
      */
     private static function get_entry() {
-    	return 'react/main/frontend.tsx';
+    	return 'entries/frontend.ts';
     }
 
 
@@ -183,6 +183,11 @@ class Frontend {
         <style id="fd-temp-style">
             #wpadminbar {
                 opacity: 0;
+            }
+
+            /* The plugin's bar (entries/frontend.ts) took its place; transparent alone, the toolbar would still take clicks and focus. */
+            html.fd-frontend-bar-ready #wpadminbar {
+                display: none !important;
             }
         </style>
         <?php

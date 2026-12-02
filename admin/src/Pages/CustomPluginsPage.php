@@ -114,7 +114,7 @@ class CustomPluginsPage {
      * @return string
      */
     private function get_entry() {
-    	return 'react/main/plugins.tsx';
+    	return 'entries/plugins.ts';
     }
 
 

@@ -1,0 +1,65 @@
+/*
+ * Rules of kit components that utilities cannot express (pseudo-elements of a range input, the
+ * editor area Tiptap renders). Global rather than in each component's <style>: a component used by
+ * several screens would otherwise get a stylesheet of its own, shared between entries, which the
+ * PHP pages do not load.
+ */
+
+/* Slider.vue */
+/*
+ * The track and thumb are pseudo-elements, which utilities cannot reach. The filled part of the track
+ * is a gradient driven by --fd-slider-fill, since only Firefox has a pseudo-element for it.
+ */
+.fd-slider::-webkit-slider-runnable-track {
+	height: 0.375rem;
+	border-radius: 9999px;
+	background: linear-gradient(to right, var(--fd-ui-color-primary) var(--fd-slider-fill), var(--fd-ui-color-border) var(--fd-slider-fill));
+}
+
+.fd-slider::-moz-range-track {
+	height: 0.375rem;
+	border-radius: 9999px;
+	background: linear-gradient(to right, var(--fd-ui-color-primary) var(--fd-slider-fill), var(--fd-ui-color-border) var(--fd-slider-fill));
+}
+
+.fd-slider::-webkit-slider-thumb {
+	appearance: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: -0.4375rem;
+	border: 2px solid var(--fd-ui-color-primary);
+	border-radius: 9999px;
+	background: var(--fd-ui-color-surface);
+}
+
+.fd-slider::-moz-range-thumb {
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid var(--fd-ui-color-primary);
+	border-radius: 9999px;
+	background: var(--fd-ui-color-surface);
+}
+
+.fd-slider:focus-visible {
+	outline: 2px solid var(--fd-ui-color-primary);
+	outline-offset: 2px;
+	border-radius: 9999px;
+}
+
+/* RichText.vue */
+.fd-richtext .ProseMirror {
+	min-height: var(--fd-richtext-min, 12rem);
+}
+
+.fd-richtext .ProseMirror p.is-editor-empty:first-child::before {
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	pointer-events: none;
+	color: var(--fd-ui-color-muted);
+}
+
+.fd-richtext .editor-image {
+	max-width: 100%;
+	height: auto;
+}

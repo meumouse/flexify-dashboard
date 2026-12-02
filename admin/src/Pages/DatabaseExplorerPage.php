@@ -70,7 +70,7 @@ class DatabaseExplorerPage {
      * @return string
      */
     private function get_entry() {
-    	return 'react/main/database.tsx';
+    	return 'entries/database.ts';
     }
 
 

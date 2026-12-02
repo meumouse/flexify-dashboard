@@ -23,6 +23,15 @@ defined('ABSPATH') || exit;
 class MenuBuilder {
 
 	/**
+	 * Name of the post type that holds the custom menus (its REST base is `flexify-dashboard-menus`).
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	public const POST_TYPE = 'flexify-dash-menu';
+
+
+	/**
 	 * Constructor.
 	 *
 	 * Register hooks for menu builder initialization.
@@ -104,7 +113,13 @@ class MenuBuilder {
 				'post',
 				$type['name'],
 				array(
-					'object_subtype'    => 'flexify-dashboard-menu',
+					// The post type name, which WordPress caps at 20 characters (see create_post_type()).
+					// Registered under the longer name, the meta never reached the REST API and the
+					// menu builder's items and audience were silently dropped on save.
+					'object_subtype'    => self::POST_TYPE,
+					// Without it the meta is registered as a string, and core casts the saved array to
+					// a string while comparing it with the stored one ("Array to string conversion").
+					'type'              => $type['type'],
 					'single'            => true,
 					'default'           => $type['default'],
 					'show_in_rest'      => array(
@@ -113,6 +128,7 @@ class MenuBuilder {
 							'default'    => $type['default'],
 							'context'    => array( 'edit', 'view', 'embed' ),
 							'properties' => isset( $type['properties'] ) ? $type['properties'] : null,
+							'items'      => isset( $type['items'] ) ? $type['items'] : null,
 						),
 					),
 					'auth_callback'     => function() {
@@ -304,6 +320,12 @@ class MenuBuilder {
 				'type'     => 'array',
 				'default'  => array(),
 				'sanitize' => array( __CLASS__, 'sanitize_fields' ),
+				// An array meta must describe its items to be registered for REST; sanitize_fields()
+				// decides which keys an item keeps, so the schema only says each one is an object.
+				'items'    => array(
+					'type'                 => 'object',
+					'additionalProperties' => true,
+				),
 			),
 		);
 	}
@@ -316,7 +338,7 @@ class MenuBuilder {
 	 * @return void
 	 */
 	public static function create_post_type() {
-		register_post_type( 'flexify-dash-menu', self::return_post_type_args() );
+		register_post_type( self::POST_TYPE, self::return_post_type_args() );
 	}
 
 
@@ -402,7 +424,7 @@ class MenuBuilder {
 	 * @return string
 	 */
 	private static function get_entry() {
-		return 'react/main/menu-creator.tsx';
+		return 'entries/menu-creator.ts';
 	}
 
 

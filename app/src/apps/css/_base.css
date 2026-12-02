@@ -15,9 +15,14 @@
 @import 'tailwindcss/utilities.css' layer(fd-isolation-scope) source(none);
 @import './isolation/after.css' layer(fd-isolation);
 
+/* The kit's tokens and component variables, on the Flexify palette. */
+@import '../../ui/styles/theme.css';
+@import '../../ui/styles/components.css';
+@import '../../ui/styles/overrides.css';
+@import '../../ui/styles/kit.css';
+
 @source '../../';
 
-html,
-body {
+body:is(.wp-admin, .login) {
 	font-family: var(--fd-font-sans);
 }

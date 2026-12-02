@@ -1,0 +1,157 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue';
+import { htmlToText } from '@/core/html';
+import { __, sprintf } from '@/core/i18n';
+import { useMediaQuery } from '@/composables/useMediaQuery';
+import Button from '@/ui/Button.vue';
+import DescriptionList from '@/ui/DescriptionList.vue';
+import Drawer from '@/ui/Drawer.vue';
+import Skeleton from '@/ui/Skeleton.vue';
+import Tabs from '@/ui/Tabs.vue';
+import PluginIcon from './PluginIcon.vue';
+import PluginStars from './PluginStars.vue';
+import { usePluginActions, usePluginInformation } from './api';
+import { formatDay, formatInstalls, sectionLabel, type Plugin } from './plugins';
+
+/**
+ * "View details": the plugin's card in the directory (or in its own updater), which the legacy screen
+ * shows in a thickbox — read from the API and drawn here instead. A side panel on wide screens, a
+ * bottom sheet on a phone.
+ */
+
+const props = withDefaults(
+	defineProps<{
+		/** The plugin whose card is open; `null` closes it. */
+		plugin: Plugin | null;
+		/** Section to open on; the update link opens on the changelog, as core does. */
+		section?: string;
+	}>(),
+	{ section: 'description' },
+);
+
+const emit = defineEmits<{ close: [] }>();
+
+const phone = useMediaQuery('(max-width: 639px)');
+const information = usePluginInformation(() => props.plugin?.details_slug ?? null);
+const { update } = usePluginActions();
+const picked = ref<string | null>(null);
+
+watch(
+	() => props.plugin?.slug,
+	() => (picked.value = null),
+);
+
+const info = computed(() => information.data.value);
+const names = computed(() => Object.keys(info.value?.sections ?? {}));
+const shown = computed({
+	get: () => (picked.value && names.value.includes(picked.value) ? picked.value : names.value.includes(props.section) ? props.section : (names.value[0] ?? '')),
+	set: (value: string) => (picked.value = value),
+});
+const tabs = computed(() => names.value.map((name) => ({ value: name, label: sectionLabel(name) })));
+const banner = computed(() => info.value?.banners?.low || info.value?.banners?.high || '');
+const title = computed(() => htmlToText(info.value?.name || props.plugin?.Name || ''));
+
+const facts = computed(() =>
+	info.value
+		? [
+				{ label: __('Version'), value: info.value.version },
+				{ label: __('Last updated'), value: info.value.last_updated ? formatDay(info.value.last_updated) : '' },
+				{ label: __('Requires WordPress'), value: info.value.requires },
+				{ label: __('Tested up to'), value: info.value.tested },
+				{ label: __('Requires PHP'), value: info.value.requires_php },
+				{ label: __('Active installations'), value: info.value.active_installs ? formatInstalls(info.value.active_installs) : '' },
+			].filter((fact) => fact.value)
+		: [],
+);
+
+const open = computed({
+	get: () => props.plugin !== null,
+	set: (value: boolean) => {
+		if (!value) {
+			emit('close');
+		}
+	},
+});
+</script>
+
+<template>
+	<Drawer v-model:open="open" :title="title" :side="phone ? 'bottom' : 'right'" width="min(42rem, 92vw)">
+		<div class="flex flex-col gap-5 p-4">
+			<p v-if="info?.author" class="text-theme-sm text-ui-muted">{{ sprintf(__('By %s'), htmlToText(info.author)) }}</p>
+
+			<div v-if="information.isPending.value && !information.error.value" class="flex flex-col gap-3" role="status">
+				<span class="sr-only">{{ __('Loading') }}</span>
+				<Skeleton height="8rem" rounded="card" />
+				<Skeleton :lines="6" />
+			</div>
+
+			<p v-else-if="!info" class="text-theme-sm text-ui-muted">{{ __('The details of this plugin could not be loaded.') }}</p>
+
+			<template v-else>
+				<img v-if="banner" :src="banner" alt="" class="aspect-[772/250] w-full rounded-xl object-cover" />
+				<PluginIcon v-else :src="plugin?.icon" :size="64" />
+
+				<div class="rounded-xl border border-ui-border p-4">
+					<DescriptionList :items="facts" :columns="2" />
+					<div v-if="info.num_ratings" class="mt-3 flex items-center gap-2 text-theme-xs text-ui-muted">
+						<PluginStars :rating="info.rating" />
+						{{ sprintf(__('%s ratings'), String(info.num_ratings)) }}
+					</div>
+				</div>
+
+				<Tabs v-if="tabs.length > 1" v-model="shown" :tabs="tabs" :label="__('Plugin details')" />
+				<!-- Cut down to safe tags by the server (`PluginManager::get_plugin_information`). -->
+				<div v-if="shown" class="fd-plugin-section text-theme-sm text-ui-text" v-html="info.sections[shown]" />
+			</template>
+		</div>
+
+		<template v-if="info?.homepage || plugin?.has_update" #footer>
+			<div class="flex flex-wrap justify-end gap-2">
+				<Button v-if="info?.homepage" variant="outline" icon-end="arrow-up-right" :href="info.homepage" target="_blank">{{ __('Plugin homepage') }}</Button>
+				<Button v-if="plugin?.has_update" icon="refresh-cw" :loading="update.isLoading.value" @click="update.mutate(plugin.slug)">
+					{{ sprintf(__('Update to %s'), plugin.new_version ?? '') }}
+				</Button>
+			</div>
+		</template>
+	</Drawer>
+</template>
+
+<style scoped>
+/* The sections are HTML written by the plugin's author, so they carry no classes of ours. */
+.fd-plugin-section :deep(:is(p, ul, ol, pre, blockquote)) {
+	margin-block-end: 0.75rem;
+}
+
+.fd-plugin-section :deep(ul) {
+	list-style: disc;
+	padding-inline-start: 1.25rem;
+}
+
+.fd-plugin-section :deep(ol) {
+	list-style: decimal;
+	padding-inline-start: 1.25rem;
+}
+
+.fd-plugin-section :deep(:is(h2, h3, h4)) {
+	margin-block: 1rem 0.5rem;
+	font-weight: 600;
+}
+
+.fd-plugin-section :deep(a) {
+	color: var(--fd-ui-link-color);
+	text-decoration: underline;
+}
+
+.fd-plugin-section :deep(pre) {
+	overflow-x: auto;
+	padding: 0.75rem;
+	border-radius: 0.5rem;
+	background: var(--fd-ui-color-surface-muted, rgb(0 0 0 / 0.04));
+}
+
+.fd-plugin-section :deep(img) {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+}
+</style>

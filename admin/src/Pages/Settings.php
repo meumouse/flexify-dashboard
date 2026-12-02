@@ -117,7 +117,7 @@ class Settings {
 	 * @return string
 	 */
 	private static function get_entry() {
-		return 'react/main/settings.tsx';
+		return 'entries/settings.ts';
 	}
 
 

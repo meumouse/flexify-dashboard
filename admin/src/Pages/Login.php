@@ -1132,7 +1132,7 @@ class Login {
 	 * @return string
 	 */
 	private static function get_entry() {
-		return 'react/main/login.tsx';
+		return 'entries/login.ts';
 	}
 
 

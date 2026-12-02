@@ -1,11 +1,8 @@
 /*
- * Stylesheet of every Vue entry: the shared base (Tailwind scoped to `.flexify-dashboard-isolation`,
- * the palette and the type scale, see docs/arquitetura-css.md) plus the kit's own tokens.
+ * The base of every Vue stylesheet: Tailwind scoped to `.flexify-dashboard-isolation`, the palette,
+ * the type scale and the kit's tokens (apps/css/_base.css, see docs/arquitetura-css.md).
  *
- * Each entry imports this file once, and Vite gives the entry's stylesheet the entry's name
- * (`assets/styles/<entry>.css`), which is the path the PHP page falls back to.
+ * Entries do not import this file: each imports its own `apps/css/<entry>.css`, so Vite emits one
+ * complete stylesheet per screen under the name the PHP page loads (`assets/styles/<entry>.css`).
  */
 @import '../apps/css/_base.css';
-@import '../ui/styles/theme.css';
-@import '../ui/styles/components.css';
-@import '../ui/styles/overrides.css';

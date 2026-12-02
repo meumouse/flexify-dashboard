@@ -73,7 +73,7 @@ class RoleEditorPage {
 	 * @return string
 	 */
 	private static function get_entry() {
-		return 'react/main/role-editor.tsx';
+		return 'entries/role-editor.ts';
 	}
 
 

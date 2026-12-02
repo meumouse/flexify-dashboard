@@ -1,0 +1,128 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { htmlToText } from '@/core/html';
+import { __, sprintf } from '@/core/i18n';
+import { useSessionStore } from '@/stores/session';
+import Avatar from '@/ui/Avatar.vue';
+import Badge from '@/ui/Badge.vue';
+import Button from '@/ui/Button.vue';
+import Card from '@/ui/Card.vue';
+import EmptyState from '@/ui/EmptyState.vue';
+import PageHeader from '@/ui/PageHeader.vue';
+import ProfileHeader from '@/ui/ProfileHeader.vue';
+import Skeleton from '@/ui/Skeleton.vue';
+import Tabs from '@/ui/Tabs.vue';
+import DeleteUsersModal from './DeleteUsersModal.vue';
+import UserActivityPanel from './UserActivityPanel.vue';
+import UserCommercePanel from './UserCommercePanel.vue';
+import UserProfileForm from './UserProfileForm.vue';
+import UserSecurity from './UserSecurity.vue';
+import { useRoles, useUser } from './api';
+import { formatDate } from './users';
+
+/**
+ * One user's page: their profile, what they have been doing, and what they bought — each a tab,
+ * the store one only when WooCommerce is active. On a phone it sits on top of the list, and the
+ * back arrow of the top bar (or the back gesture) returns to the list as it was.
+ */
+
+const route = useRoute();
+const router = useRouter();
+const session = useSessionStore();
+const id = computed(() => Number(route.params.id) || null);
+const user = useUser(id);
+const roles = useRoles();
+const tab = ref('details');
+const deleteOpen = ref(false);
+
+const tabs = computed(() => [
+	{ value: 'details', label: __('Details') },
+	{ value: 'activity', label: __('Activity') },
+	...(session.isPluginActive('woocommerce/woocommerce.php') ? [{ value: 'commerce', label: __('Commerce') }] : []),
+]);
+
+const name = computed(() => htmlToText(user.data.value?.name ?? ''));
+const roleName = (slug: string) => roles.data.value?.find((role) => role.slug === slug)?.name ?? slug;
+const meta = computed(() => {
+	const data = user.data.value;
+
+	if (!data) {
+		return '';
+	}
+
+	return [`@${data.slug}`, data.registered_date ? sprintf(__('Member since %s'), formatDate(data.registered_date, 'long')) : ''].filter(Boolean).join(' · ');
+});
+
+watch(name, (value) => {
+	if (value) {
+		document.title = `${value} ‹ ${__('Users')}`;
+	}
+});
+
+/** Back to the list the user came from, or to the first page when the profile was opened directly. */
+function back(): void {
+	if (window.history.state?.back) {
+		router.back();
+	} else {
+		router.push('/');
+	}
+}
+</script>
+
+<template>
+	<PageHeader :title="__('User profile')" back @back="back">
+		<template v-if="user.data.value" #actions>
+			<Button variant="outline" icon="eye" :href="user.data.value.link" target="_blank" class="max-sm:h-11">{{ __('View profile') }}</Button>
+		</template>
+	</PageHeader>
+
+	<div v-if="user.data.value" class="mt-6 flex flex-col gap-6">
+		<ProfileHeader :name="name" :email="user.data.value.email" :meta="meta">
+			<template #avatar>
+				<Avatar :src="user.data.value.avatar_urls?.['96']" :name="name" :size="72" />
+			</template>
+			<template v-if="user.data.value.roles.length" #aside>
+				<span class="flex flex-wrap justify-center gap-2">
+					<Badge v-for="role in user.data.value.roles" :key="role" tone="info">{{ roleName(role) }}</Badge>
+				</span>
+			</template>
+		</ProfileHeader>
+
+		<Tabs v-model="tab" :tabs="tabs" :label="__('User sections')">
+			<template #default="{ active }">
+				<div v-if="active === 'details'" class="flex flex-col gap-6">
+					<UserProfileForm :user="user.data.value" />
+					<div class="grid gap-6 lg:grid-cols-3">
+						<UserSecurity :user="user.data.value" class="lg:col-span-2" />
+						<Card :title="__('Danger zone')" class="border-ui-danger/40">
+							<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+								<div class="min-w-0 flex-1 basis-56">
+									<p class="text-theme-sm font-medium text-ui-text">{{ __('Delete this user') }}</p>
+									<p class="text-theme-xs text-ui-muted">{{ __('Their account goes. You choose who keeps what they wrote.') }}</p>
+								</div>
+								<Button variant="outline" size="sm" icon="trash" class="text-ui-danger max-sm:h-11" @click="deleteOpen = true">{{ __('Delete user') }}</Button>
+							</div>
+						</Card>
+					</div>
+				</div>
+				<UserActivityPanel v-else-if="active === 'activity'" :user-id="user.data.value.id" />
+				<UserCommercePanel v-else-if="active === 'commerce'" :user-id="user.data.value.id" />
+			</template>
+		</Tabs>
+
+		<DeleteUsersModal v-model:open="deleteOpen" :ids="[user.data.value.id]" @done="router.push('/')" />
+	</div>
+	<Card v-else-if="user.error.value || !id" class="mt-6">
+		<EmptyState icon="user" :title="__('This user could not be loaded.')">
+			<Button variant="outline" @click="router.push('/')">{{ __('Back to users') }}</Button>
+		</EmptyState>
+	</Card>
+
+	<div v-else class="mt-6 flex flex-col gap-4" role="status">
+		<span class="sr-only">{{ __('Loading') }}</span>
+		<Skeleton height="7rem" rounded="card" />
+		<Skeleton height="16rem" rounded="card" />
+	</div>
+
+</template>

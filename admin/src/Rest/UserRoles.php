@@ -92,10 +92,23 @@ class UserRoles {
 			return new WP_REST_Response( $roles, 200 );
 		}
 
+		// One query for every role's head count, rather than a users request per role from the browser.
+		$counts = count_users();
+		$counts = isset( $counts['avail_roles'] ) && is_array( $counts['avail_roles'] ) ? $counts['avail_roles'] : array();
+
 		foreach ( $wp_roles->roles as $role_slug => $role_info ) {
+			$label = isset( $role_info['name'] ) ? translate_user_role( $role_info['name'] ) : $role_slug;
+
 			$roles[] = array(
-				'value' => $role_slug,
-				'label' => isset( $role_info['name'] ) ? translate_user_role( $role_info['name'] ) : $role_slug,
+				// `value` and `label` for the pickers (users, notices, menus) that read them since 2.0.0.
+				'value'            => $role_slug,
+				'label'            => $label,
+				// The role editor's list: the same role, with what it holds.
+				'slug'             => $role_slug,
+				'name'             => $label,
+				'user_count'       => (int) ( $counts[ $role_slug ] ?? 0 ),
+				'capability_count' => count( array_filter( (array) ( $role_info['capabilities'] ?? array() ) ) ),
+				'is_default'       => in_array( $role_slug, RoleEditor::DEFAULT_WORDPRESS_ROLES, true ),
 			);
 		}
 

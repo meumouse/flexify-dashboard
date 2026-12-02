@@ -86,7 +86,8 @@ class Frontend {
         }
 
         $base_url = plugins_url( 'flexify-dashboard/' );
-        $style_src = $base_url . 'app/dist/assets/styles/frontend.css';
+        // The manifest names the stylesheet: Vite shares one file between screens whose CSS is the same.
+        $style_src = $base_url . 'app/dist/' . ( \MeuMouse\Flexify_Dashboard\Utility\Scripts::get_stylesheet_path( 'entries/frontend.ts' ) ?: 'assets/styles/frontend.css' );
 
         wp_enqueue_style(
             'flexify-dashboard-frontend',

@@ -1,0 +1,85 @@
+<script setup lang="ts">
+import { computed, reactive } from 'vue';
+import { __ } from '@/core/i18n';
+import Button from '@/ui/Button.vue';
+import FormField from '@/ui/FormField.vue';
+import Input from '@/ui/Input.vue';
+import Modal from '@/ui/Modal.vue';
+import PasswordInput from '@/ui/PasswordInput.vue';
+import Select from '@/ui/Select.vue';
+import Textarea from '@/ui/Textarea.vue';
+import { useUserMutations, type Role, type User } from './api';
+import { generatePassword } from './users';
+
+/** Adding a person: the three things WordPress needs, and the few it is polite to ask. */
+
+const open = defineModel<boolean>('open', { default: false });
+
+const props = defineProps<{ roles: Role[] }>();
+
+const emit = defineEmits<{ created: [user: User] }>();
+
+const { create } = useUserMutations();
+
+const empty = () => ({ username: '', email: '', password: '', name: '', url: '', description: '', role: 'subscriber' });
+const form = reactive(empty());
+
+const complete = computed(() => Boolean(form.username && form.email && form.password));
+const roleOptions = computed(() => props.roles.map((role) => ({ value: role.slug, label: role.name })));
+
+async function submit(): Promise<void> {
+	const user = await create
+		.mutateAsync({
+			username: form.username,
+			email: form.email,
+			password: form.password,
+			name: form.name || form.username,
+			url: form.url,
+			description: form.description,
+			roles: [form.role],
+		})
+		.catch(() => null);
+
+	if (user) {
+		Object.assign(form, empty());
+		open.value = false;
+		emit('created', user);
+	}
+}
+</script>
+
+<template>
+	<Modal v-model:open="open" :title="__('Add a user')">
+		<form id="fd-create-user" class="flex flex-col gap-4" @submit.prevent="complete && submit()">
+			<FormField :label="__('Username')" required>
+				<Input v-model="form.username" autocomplete="off" :spellcheck="false" autocapitalize="none" autofocus />
+			</FormField>
+			<FormField :label="__('Email')" required>
+				<Input v-model="form.email" type="email" autocomplete="off" />
+			</FormField>
+			<FormField :label="__('Password')" required :hint="__('The user can change it after signing in.')">
+				<div class="flex items-start gap-2">
+					<PasswordInput v-model="form.password" autocomplete="new-password" class="min-w-0 flex-1" />
+					<Button variant="outline" icon="refresh-cw" @click="form.password = generatePassword()">{{ __('Generate') }}</Button>
+				</div>
+			</FormField>
+			<FormField :label="__('Display name')">
+				<Input v-model="form.name" />
+			</FormField>
+			<FormField :label="__('Role')">
+				<Select v-model="form.role" :options="roleOptions" />
+			</FormField>
+			<FormField :label="__('Website')">
+				<Input v-model="form.url" type="url" />
+			</FormField>
+			<FormField :label="__('Biography')">
+				<Textarea v-model="form.description" :rows="3" />
+			</FormField>
+		</form>
+
+		<template #footer>
+			<Button variant="outline" @click="open = false">{{ __('Cancel') }}</Button>
+			<Button type="submit" form="fd-create-user" :loading="create.isLoading.value" :disabled="!complete">{{ __('Add user') }}</Button>
+		</template>
+	</Modal>
+</template>

@@ -270,8 +270,10 @@ class AdminNotices {
 			return;
 		}
 
-		add_action( "admin_head_{$hook_suffix}", array( __CLASS__, 'load_styles' ) );
-		add_action( "admin_head_{$hook_suffix}", array( __CLASS__, 'load_scripts' ) );
+		// WordPress fires `admin_head-{$hook_suffix}`, with a hyphen: with an underscore the screen
+		// loaded neither its script nor its stylesheet and stayed an empty mount point.
+		add_action( "admin_head-{$hook_suffix}", array( __CLASS__, 'load_styles' ) );
+		add_action( "admin_head-{$hook_suffix}", array( __CLASS__, 'load_scripts' ) );
 	}
 
 
@@ -297,7 +299,7 @@ class AdminNotices {
 	 * @return string
 	 */
 	private static function get_entry() {
-		return 'react/main/admin-notices.tsx';
+		return 'entries/admin-notices.ts';
 	}
 
 

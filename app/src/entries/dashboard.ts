@@ -2,7 +2,7 @@
 // evaluated, so the globals go in first.
 import '@/core/globals';
 
-import '@/styles/app.css';
+import '@/apps/css/dashboard.css';
 
 import { mountScreen } from '@/core/mount';
 import DashboardPage from '@/modules/dashboard/DashboardPage.vue';
