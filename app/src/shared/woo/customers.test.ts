@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { customerLabel, customerLocation, customerReportParams, type CustomerFilters } from './customers';
+import { customerFromAccount, customerLabel, customerLocation, customerPayload, customerReportParams, type CustomerFilters } from './customers';
 
 const base: CustomerFilters = { search: '', type: 'all', orderby: 'date_last_active', order: 'desc', page: 1, per_page: 20 };
 
@@ -30,5 +30,29 @@ describe('customer labels', () => {
 
 	it('uses the e-mail when there is no name', () => {
 		expect(customerLabel({ name: ' ', email: 'a@b.test', username: 'a' })).toBe('a@b.test');
+	});
+});
+
+describe('customerPayload', () => {
+	const address = { first_name: '', last_name: '', company: '', address_1: '', address_2: '', city: '', state: '', postcode: '', country: '', phone: '' };
+	const form = { email: ' ana@loja.test ', first_name: 'Ana', last_name: 'Lima', username: 'ana', billing: { ...address, email: '' }, shipping: { ...address } };
+
+	it('gives the billing address the account e-mail when it has none', () => {
+		expect(customerPayload(form, false).billing).toMatchObject({ email: 'ana@loja.test' });
+		expect(customerPayload({ ...form, billing: { ...address, email: 'nf@loja.test' } }, false).billing).toMatchObject({ email: 'nf@loja.test' });
+	});
+
+	it('sends the username only when creating', () => {
+		expect(customerPayload(form, true).username).toBe('ana');
+		expect(customerPayload(form, false).username).toBeUndefined();
+	});
+});
+
+describe('customerFromAccount', () => {
+	it('lists an account without inventing what only Analytics knows', () => {
+		const row = customerFromAccount({ id: 7, email: 'a@b.test', first_name: 'Ana', last_name: '', username: 'ana', date_created: '2026-01-01T00:00:00', billing: { city: 'Curitiba', country: 'BR' } });
+
+		expect(row).toMatchObject({ id: 7, user_id: 7, name: 'Ana', city: 'Curitiba', country: 'BR' });
+		expect(Number.isNaN(row.total_spend)).toBe(true);
 	});
 });

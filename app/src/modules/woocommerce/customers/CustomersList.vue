@@ -11,7 +11,7 @@ import PageHeader from '@/ui/PageHeader.vue';
 import Select from '@/ui/Select.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
 import Tabs from '@/ui/Tabs.vue';
-import { customerLabel, customerLocation, customerReportParams, type CustomerFilters, type CustomerReportRow } from '@/shared/woo/customers';
+import { customerFromAccount, customerLabel, customerLocation, customerReportParams, type CustomerAccount, type CustomerFilters, type CustomerReportRow } from '@/shared/woo/customers';
 import ListPanel from '../components/ListPanel.vue';
 import SearchField from '../components/SearchField.vue';
 import { useWooApi, withQuery } from '../api';
@@ -27,7 +27,10 @@ import { customerKeys } from './queries';
  */
 
 const woo = useWooStore();
-const { analytics } = useWooApi();
+const { analytics, wc } = useWooApi();
+
+// Without Analytics there is no customers report: the list falls back to the accounts.
+const hasReport = woo.has('analytics');
 
 const DEFAULTS = { search: '', type: 'all', orderby: 'date_last_active', order: 'desc', page: 1, per_page: 20 };
 const { filters, setFilters } = useRouteFilters(DEFAULTS);
@@ -35,8 +38,16 @@ const { filters, setFilters } = useRouteFilters(DEFAULTS);
 const params = computed(() => customerReportParams(filters.value as CustomerFilters));
 
 const list = useQuery<ListPage<CustomerReportRow>>({
-	key: () => customerKeys.list(params.value),
-	query: () => analytics.requestPage<CustomerReportRow>(withQuery('reports/customers', params.value)),
+	key: () => customerKeys.list({ ...params.value, report: hasReport ? 1 : 0 }),
+	query: async () => {
+		if (hasReport) {
+			return analytics.requestPage<CustomerReportRow>(withQuery('reports/customers', params.value));
+		}
+
+		const page = await wc.requestPage<CustomerAccount>(withQuery('customers', { page: filters.value.page, per_page: filters.value.per_page, search: filters.value.search || undefined, role: 'all' }));
+
+		return { ...page, items: page.items.map(customerFromAccount) };
+	},
 	placeholderData: (previous) => previous,
 });
 
@@ -74,11 +85,6 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'avg_order_value', label: __('Average order'), align: 'right', hideOnMobile: true },
 	{ key: 'date_last_active', label: __('Last active'), hideOnMobile: true },
 ]);
-
-/** The customer's orders in the orders screen, searched by e-mail (the one thing guests and users share). */
-function ordersUrl(row: CustomerReportRow): string {
-	return `${woo.data.urls.orders ?? ''}#/?search=${encodeURIComponent(row.email)}`;
-}
 </script>
 
 <template>
@@ -86,6 +92,7 @@ function ordersUrl(row: CustomerReportRow): string {
 		<PageHeader :title="__('Customers')" :description="__('Everyone who bought from the store, with what they spent.')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_customers">{{ __('Classic screen') }}</Button>
+				<Button v-if="woo.can('create_users')" icon="plus" to="/new">{{ __('Add customer') }}</Button>
 			</template>
 		</PageHeader>
 
@@ -98,7 +105,7 @@ function ordersUrl(row: CustomerReportRow): string {
 			@update:page="setFilters({ page: $event })"
 			@update:per-page="setFilters({ per_page: $event, page: 1 })"
 		>
-			<template #tabs>
+			<template v-if="hasReport" #tabs>
 				<Tabs v-model="type" :tabs="typeTabs" :label="__('Customer type')" />
 			</template>
 			<template #search>
@@ -109,7 +116,7 @@ function ordersUrl(row: CustomerReportRow): string {
 					@update:model-value="setFilters({ search: $event, page: 1 })"
 				/>
 			</template>
-			<template #tools>
+			<template v-if="hasReport" #tools>
 				<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort customers')" class="w-full sm:w-56" />
 			</template>
 
@@ -118,7 +125,7 @@ function ordersUrl(row: CustomerReportRow): string {
 					<div class="flex min-w-0 items-center gap-3">
 						<Avatar :name="customerLabel(row)" :size="36" />
 						<div class="min-w-0">
-							<Link :href="ordersUrl(row)" class="block truncate font-medium">{{ customerLabel(row) }}</Link>
+							<Link :to="row.user_id ? `/user/${row.user_id}` : `/guest/${row.id}`" class="block truncate font-medium">{{ customerLabel(row) }}</Link>
 							<p class="truncate text-theme-xs text-ui-muted">
 								{{ row.email }}
 								<Badge v-if="!row.user_id" tone="neutral" class="ms-1">{{ __('Guest') }}</Badge>
@@ -128,13 +135,13 @@ function ordersUrl(row: CustomerReportRow): string {
 				</template>
 				<template #cell-location="{ row }">{{ customerLocation(row) || '—' }}</template>
 				<template #cell-orders_count="{ row }">
-					<span class="tabular-nums">{{ Number(row.orders_count).toLocaleString() }}</span>
+					<span class="tabular-nums">{{ Number.isNaN(row.orders_count) ? '—' : Number(row.orders_count).toLocaleString() }}</span>
 				</template>
 				<template #cell-total_spend="{ row }">
-					<span class="font-medium tabular-nums">{{ woo.price(row.total_spend) }}</span>
+					<span class="font-medium tabular-nums">{{ Number.isNaN(row.total_spend) ? '—' : woo.price(row.total_spend) }}</span>
 				</template>
 				<template #cell-avg_order_value="{ row }">
-					<span class="tabular-nums">{{ woo.price(row.avg_order_value) }}</span>
+					<span class="tabular-nums">{{ Number.isNaN(row.avg_order_value) ? '—' : woo.price(row.avg_order_value) }}</span>
 				</template>
 				<template #cell-date_last_active="{ row }">{{ row.date_last_active ? formatDate(row.date_last_active) : '—' }}</template>
 				<template #empty>

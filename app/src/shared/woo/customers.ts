@@ -70,3 +70,84 @@ export function customerLocation(row: Pick<CustomerReportRow, 'city' | 'state' |
 export function customerLabel(row: Pick<CustomerReportRow, 'name' | 'email' | 'username'>): string {
 	return row.name.trim() || row.email || row.username;
 }
+
+/** An address of a customer, in the `wc/v3` shape. */
+export interface CustomerAddress {
+	first_name: string;
+	last_name: string;
+	company: string;
+	address_1: string;
+	address_2: string;
+	city: string;
+	state: string;
+	postcode: string;
+	country: string;
+	email?: string;
+	phone: string;
+}
+
+/** The customer form. */
+export interface CustomerForm {
+	email: string;
+	first_name: string;
+	last_name: string;
+	username: string;
+	billing: CustomerAddress;
+	shipping: CustomerAddress;
+}
+
+/**
+ * The `wc/v3/customers` payload of the form. WooCommerce validates the billing e-mail as an e-mail
+ * even when it is empty, so an empty one takes the account's — the address the store writes to
+ * anyway. The username only goes on creation: WordPress does not change it afterwards.
+ *
+ * @param form The form.
+ * @param isNew Whether the customer is being created.
+ */
+export function customerPayload(form: CustomerForm, isNew: boolean): Record<string, unknown> {
+	const email = form.email.trim();
+
+	return {
+		email,
+		first_name: form.first_name.trim(),
+		last_name: form.last_name.trim(),
+		billing: { ...form.billing, email: form.billing.email?.trim() || email },
+		shipping: { ...form.shipping },
+		...(isNew && form.username.trim() ? { username: form.username.trim() } : {}),
+	};
+}
+
+/** A customer account as `wc/v3/customers` lists it (the fields the list needs). */
+export interface CustomerAccount {
+	id: number;
+	email: string;
+	first_name: string;
+	last_name: string;
+	username: string;
+	date_created: string | null;
+	billing?: Partial<CustomerAddress>;
+}
+
+/**
+ * An account as a list row, for a store with Analytics off: there is no customers report then, so
+ * the list shows registered accounts and nothing it cannot know (orders and spend stay empty).
+ */
+export function customerFromAccount(account: CustomerAccount): CustomerReportRow {
+	return {
+		id: account.id,
+		user_id: account.id,
+		name: `${account.first_name} ${account.last_name}`.trim(),
+		username: account.username,
+		email: account.email,
+		country: account.billing?.country ?? '',
+		state: account.billing?.state ?? '',
+		city: account.billing?.city ?? '',
+		postcode: account.billing?.postcode ?? '',
+		date_registered: account.date_created,
+		date_last_active: null,
+		date_last_order: null,
+		orders_count: Number.NaN,
+		total_spend: Number.NaN,
+		avg_order_value: Number.NaN,
+	};
+}

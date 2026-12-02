@@ -351,3 +351,11 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - **Envios parciais** (`FulfillmentsCard`): só com os recursos `fulfillments` e `rest-api-v4` ligados (os dois beta, desligados por padrão); lista os envios do pedido pela `wc/v4/fulfillments`, com situação e rastreio. Criar e editar envios continua na tela do WooCommerce enquanto o recurso é beta.
 - **Fica para depois:** o pedido de arrependimento (UE, `order_withdrawal`) — experimental, sem rota.
 - **Verificado:** `woocommerce-order-extras.e2e.ts` — com um campo de checkout registrado por um mu-plugin (como uma extensão faria) e o custo ligado, o pedido mostra o campo preenchido, o custo (R$ 40,00) e a margem (R$ 79,80), com axe e sem rolagem.
+
+### Fase 8 — Clientes ✅
+
+- **Detalhe** (`#/user/:id` para registrados, `#/guest/:id` para visitantes, pelo id do relatório): totais do relatório de clientes (pedidos, gasto, ticket médio, último pedido), últimos pedidos, downloads; para registrados, conta e endereços editáveis (o `AddressFields` dos pedidos) e o perfil do WordPress a um clique. Visitante não tem conta para editar.
+- **Novo cliente** (`#/new`).
+- **Achado:** a `wc/v3/customers` valida o e-mail de cobrança como e-mail mesmo vazio, e recusava o formulário. `customerPayload()` (testado) dá a ele o e-mail da conta quando está vazio.
+- **Sem Analytics** a lista cai para `wc/v3/customers` (`customerFromAccount()`), só com contas registradas e sem pedidos ou gasto — o que só o relatório sabe fica com "—".
+- **Verificado:** `woocommerce-customers.e2e.ts` — a lista leva ao visitante do fixture, com os pedidos dele; cliente criado e editado.

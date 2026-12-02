@@ -13,6 +13,7 @@ const PATH = 'admin.php?page=wc-admin&path=/customers';
 
 interface WooData {
 	customer: string;
+	orders: { processing: number; pending: number };
 }
 
 let data: WooData;
@@ -49,11 +50,39 @@ test.describe('with WooCommerce', () => {
 		const row = page.locator(ROOT).getByRole('link', { name: 'E2E Cliente' });
 
 		await expect(row).toBeVisible();
-		await expect(row).toHaveAttribute('href', new RegExp(encodeURIComponent(data.customer)));
+		// A guest opens by the report's own id (registered customers by user id).
+		await expect(row).toHaveAttribute('href', /#\/guest\/\d+$/);
 
 		await page.getByRole('tab', { name: 'Registered' }).click();
 		await expect(page).toHaveURL(/type=registered/);
 		await expect(page.locator(ROOT).getByRole('link', { name: 'E2E Cliente' })).toHaveCount(0);
+	});
+
+	test('a guest opens with what they bought', async ({ page }) => {
+		await openAdmin(page, `${PATH}#/?search=e2e-cliente`);
+		await page.locator(ROOT).getByRole('link', { name: 'E2E Cliente' }).click();
+
+		await expect(page).toHaveURL(/#\/guest\/\d+$/);
+		await expect(page.getByRole('heading', { name: 'E2E Cliente', level: 1 })).toBeVisible();
+		await expect(page.getByRole('list', { name: 'Latest orders' }).getByRole('link', { name: `#${data.orders.processing}` })).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+	});
+
+	test('a customer is created and edited', async ({ page }) => {
+		await openAdmin(page, `${PATH}#/new`);
+		await page.getByRole('textbox', { name: /^E-mail/ }).first().fill('e2e-novo@example.test');
+		await page.getByLabel('First name').first().fill('E2E');
+		await page.getByLabel('Last name').first().fill('Novo');
+		await page.getByRole('button', { name: 'Create customer' }).click();
+
+		await expect(page.getByText('Customer created')).toBeVisible();
+		await expect(page).toHaveURL(/#\/user\/\d+$/);
+
+		await page.getByLabel('Last name').first().fill('Novíssimo');
+		await page.getByRole('button', { name: 'Save changes' }).click();
+		await expect(page.getByText('Customer saved')).toBeVisible();
+		await expectAccessible(page, ROOT);
 	});
 
 	test('the classic screen is one link away', async ({ page }) => {
