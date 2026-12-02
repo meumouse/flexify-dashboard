@@ -12535,3 +12535,7 @@ msgstr "Progresso do envio"
 
 msgid "Upload another"
 msgstr "Enviar outro"
+
+#, javascript-format
+msgid "Deleting %s…"
+msgstr "Excluindo %s…"

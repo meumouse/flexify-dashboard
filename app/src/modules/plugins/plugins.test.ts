@@ -338,3 +338,42 @@ describe('directory icons', () => {
 		expect(repoIcon(found())).toBe('');
 	});
 });
+
+describe('deleting a plugin', () => {
+	it('marks the card busy and takes no other action on it until the delete ends', async () => {
+		let finish: () => void = () => {};
+		const pending = new Promise<void>((resolve) => (finish = resolve));
+
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+				if (init?.method === 'DELETE') {
+					await pending;
+				}
+
+				return new Response(JSON.stringify(respond({ url: String(input), method: init?.method ?? 'GET' })), { status: 200, headers: { 'Content-Type': 'application/json' } });
+			}),
+		);
+
+		await mountForTest(PluginsApp, routes);
+		await manage('Yoast SEO', 'wordpress-seo/wp-seo.php');
+		menuItems()
+			.find((item) => item.textContent?.trim() === 'Delete')!
+			.click();
+		await settle();
+
+		// The confirmation's own "Delete" is the last button of that name on the page.
+		const confirmButtons = [...document.querySelectorAll<HTMLButtonElement>('dialog[open] button')].filter((item) => item.textContent?.trim() === 'Delete');
+		confirmButtons[confirmButtons.length - 1].click();
+		await settle();
+
+		const card = row('wordpress-seo/wp-seo.php');
+
+		expect(card.getAttribute('aria-busy')).toBe('true');
+		expect(card.querySelector('[role="status"]')?.textContent).toContain('Deleting Yoast SEO');
+		expect([...card.querySelectorAll('[inert]')]).toHaveLength(2);
+
+		finish();
+		await settle();
+	});
+});
