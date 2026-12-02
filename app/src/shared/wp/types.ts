@@ -7,9 +7,16 @@ export type PluginSettings = Record<string, unknown> & {
 	remote_sites?: Array<{ url: string; username?: string; app_password?: string }>;
 };
 
+/** The `current-user` attribute of #fd-script (App\Plugin): WP_User fields under their own names. */
 export type CurrentUser = {
+	ID?: number;
+	display_name?: string;
+	user_email?: string;
+	/** @deprecated Never printed; kept for the legacy React tree. Use `ID`. */
 	id?: number;
+	/** @deprecated Never printed; kept for the legacy React tree. Use `display_name`. */
 	name?: string;
+	/** @deprecated Never printed; kept for the legacy React tree. Use `user_email`. */
 	email?: string;
 	avatar?: string;
 	roles?: string[];

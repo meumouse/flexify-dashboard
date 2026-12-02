@@ -18,8 +18,9 @@ defineEmits<{ confirm: [] }>();
     <p v-if="message" class="text-theme-sm text-ui-muted">{{ message }}</p>
     <slot />
     <template #footer>
-      <Button variant="ghost" :disabled="loading" @click="open = false">{{ __('Cancel') }}</Button>
-      <Button :variant="danger ? 'danger' : 'primary'" :loading="loading" @click="$emit('confirm')">
+      <!-- In a destructive confirmation the safe action takes the focus (modern-web-guidance, dialog). -->
+      <Button variant="ghost" :disabled="loading" :autofocus="danger" @click="open = false">{{ __('Cancel') }}</Button>
+      <Button :variant="danger ? 'danger' : 'primary'" :loading="loading" :autofocus="!danger" @click="$emit('confirm')">
         {{ confirmLabel || __('Confirm') }}
       </Button>
     </template>

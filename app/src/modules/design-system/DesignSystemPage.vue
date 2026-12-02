@@ -5,8 +5,14 @@ import ChartBar from '@/charts/ChartBar.vue';
 import ChartDonut from '@/charts/ChartDonut.vue';
 import Sparkline from '@/charts/Sparkline.vue';
 import type { ChartPoint } from '@/charts/scale';
+import { useQuery } from '@pinia/colada';
+import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
-import { __ } from '@/core/i18n';
+import { useApi } from '@/core/api';
+import { errorMessage } from '@/core/errors';
+import { htmlToText } from '@/core/html';
+import { useSessionStore } from '@/stores/session';
+import { __, sprintf } from '@/core/i18n';
 import PageShell from '@/shell/PageShell.vue';
 import Accordion from '@/ui/Accordion.vue';
 import Avatar from '@/ui/Avatar.vue';
@@ -15,7 +21,6 @@ import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import ColorPicker from '@/ui/ColorPicker.vue';
-import ConfirmDialog from '@/ui/ConfirmDialog.vue';
 import Drawer from '@/ui/Drawer.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
@@ -40,7 +45,6 @@ import Table, { type TableColumn } from '@/ui/Table.vue';
 import Tabs from '@/ui/Tabs.vue';
 import Textarea from '@/ui/Textarea.vue';
 import Timeline from '@/ui/Timeline.vue';
-import ToastStack from '@/ui/ToastStack.vue';
 import Tooltip from '@/ui/Tooltip.vue';
 
 /**
@@ -51,6 +55,33 @@ import Tooltip from '@/ui/Tooltip.vue';
  */
 
 const toasts = useToasts();
+const confirm = useConfirm();
+const session = useSessionStore();
+const { wp } = useApi();
+
+/*
+ * The data layer on the page: the user comes from the boot data (no request), the posts from a cached
+ * query that only runs when asked for. Opening it twice inside thirty seconds hits the cache.
+ */
+const postsWanted = ref(false);
+const posts = useQuery({
+	key: ['design-system', 'posts'],
+	query: () => wp.requestPage<{ id: number; title: { rendered: string } }>('posts?per_page=3&_fields=id,title'),
+	enabled: () => postsWanted.value,
+});
+
+async function deleteOrder(): Promise<void> {
+	const confirmed = await confirm({
+		title: __('Delete this order?'),
+		message: __('The order and its notes are deleted for good.'),
+		confirmLabel: __('Delete'),
+		danger: true,
+	});
+
+	if (confirmed) {
+		toasts.success(__('Order deleted.'));
+	}
+}
 
 const name = ref('Camiseta Básica');
 const status = ref('processing');
@@ -67,7 +98,6 @@ const accordion = ref(false);
 
 const modalOpen = ref(false);
 const drawerOpen = ref(false);
-const confirmOpen = ref(false);
 
 const statuses: SelectOption[] = [
 	{ value: 'pending', label: __('Pending payment') },
@@ -121,6 +151,25 @@ const percent = computed(() => (value: number) => `${value}%`);
 		</PageHeader>
 
 		<div class="mt-6 grid gap-6">
+			<Section :title="__('Session and data')">
+				<Card>
+					<div class="flex flex-wrap items-center justify-between gap-4">
+						<p class="text-theme-sm" data-testid="session-user">
+							{{ __('Signed in as') }} <strong>{{ session.user.name }}</strong>
+							<span class="text-ui-muted"> · {{ session.can('manage_options') ? __('can manage the site') : __('cannot manage the site') }}</span>
+						</p>
+						<Button variant="outline" icon="refresh-cw" :loading="posts.isLoading.value" @click="postsWanted ? posts.refetch() : (postsWanted = true)">
+							{{ __('Load the latest posts') }}
+						</Button>
+					</div>
+					<Notice v-if="posts.error.value" tone="error" class="mt-4">{{ errorMessage(posts.error.value) }}</Notice>
+					<ul v-else-if="posts.data.value" class="mt-4 grid gap-1 text-theme-sm" data-testid="latest-posts">
+						<li v-for="post in posts.data.value.items" :key="post.id">{{ htmlToText(post.title.rendered) }}</li>
+						<li class="text-ui-muted">{{ sprintf(__('%d posts in total'), posts.data.value.total) }}</li>
+					</ul>
+				</Card>
+			</Section>
+
 			<Section :title="__('Buttons')">
 				<Card>
 					<div class="flex flex-wrap items-center gap-3">
@@ -283,7 +332,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 					<div class="flex flex-wrap items-center gap-3">
 						<Button variant="outline" @click="modalOpen = true">{{ __('Open modal') }}</Button>
 						<Button variant="outline" @click="drawerOpen = true">{{ __('Open drawer') }}</Button>
-						<Button variant="danger" @click="confirmOpen = true">{{ __('Delete order') }}</Button>
+						<Button variant="danger" @click="deleteOrder">{{ __('Delete order') }}</Button>
 						<Dropdown :items="actions" :label="__('Actions')" icon="dots-vertical" sheet @select="(id) => toasts.info(id)" />
 						<Tooltip :text="__('Shown on hover and keyboard focus')">
 							<Button variant="ghost">{{ __('Hover me') }}</Button>
@@ -349,15 +398,6 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</div>
 		</Drawer>
 
-		<ConfirmDialog
-			v-model:open="confirmOpen"
-			:title="__('Delete this order?')"
-			:message="__('The order and its notes are deleted for good.')"
-			:confirm-label="__('Delete')"
-			danger
-			@confirm="toasts.success(__('Order deleted.'))"
-		/>
 
-		<ToastStack />
 	</PageShell>
 </template>

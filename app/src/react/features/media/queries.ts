@@ -2,7 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useRest } from '@/react/app/WpDataProvider';
 import { useNotify } from '@/react/app/ToastProvider';
 import { __ } from '@/react/lib/i18n';
-import type { RestListResult } from '@/react/types/wordpress';
+import type { RestListResult } from '@/shared/wp/types';
 
 /**
  * The media library, through the core REST routes plus the few the plugin adds for what core

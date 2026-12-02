@@ -11,7 +11,7 @@ import { OrdersBoard } from '@/react/features/orders/OrdersBoard';
 import { boardColumns, statusAfterDrop } from '@/react/features/orders/board';
 import { customerName, formatAddress, itemsCount, safeHtml, totalRefunded } from '@/react/features/orders/orderFormat';
 import type { Address, Order, StoreData } from '@/react/woo/types';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const store: Partial<StoreData> = {
 	active: true,

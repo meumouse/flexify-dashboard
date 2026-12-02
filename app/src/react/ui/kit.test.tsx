@@ -29,7 +29,7 @@ import {
 	type RowKey,
 	type SortState,
 } from '@/react/ui';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

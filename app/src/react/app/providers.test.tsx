@@ -6,7 +6,7 @@ import { AppProviders } from '@/react/app/AppProviders';
 import { PageShell, PORTAL_ID } from '@/react/app/PageShell';
 import { useNotify } from '@/react/app/ToastProvider';
 import { useCan, useRest, useWpData } from '@/react/app/WpDataProvider';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

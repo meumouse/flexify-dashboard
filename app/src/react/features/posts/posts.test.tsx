@@ -7,7 +7,7 @@ import { PostsList } from '@/react/features/posts/PostsList';
 import { applyStoredColumns } from '@/react/features/posts/usePostColumns';
 import { buildPostsUrl, countChildren, flattenPosts, parsePostsPayload, viewParams } from '@/react/features/posts/usePostsData';
 import type { PostRow, PostsPayload, PostsQuery } from '@/react/features/posts/types';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

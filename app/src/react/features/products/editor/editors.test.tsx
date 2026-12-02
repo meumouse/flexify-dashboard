@@ -9,7 +9,7 @@ import { ProductEditor } from '@/react/features/products/editor/ProductEditor';
 import { OrderEditor } from '@/react/features/orders/OrderEditor';
 import { buildCombos, comboKey, missingCombos } from '@/react/features/products/editor/variationCombos';
 import type { Address, Order, Product, StoreData } from '@/react/woo/types';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const store: Partial<StoreData> = {
 	active: true,

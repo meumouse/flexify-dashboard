@@ -6,7 +6,7 @@ import { AppProviders } from '@/react/app/AppProviders';
 import { NoticeEditor } from '@/react/features/notices/NoticeEditor';
 import { NoticesList } from '@/react/features/notices/NoticesList';
 import type { Notice } from '@/react/features/notices/queries';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

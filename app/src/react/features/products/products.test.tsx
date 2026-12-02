@@ -8,7 +8,7 @@ import { WooProvider } from '@/react/woo/WooProvider';
 import { ProductsList } from '@/react/features/products/ProductsList';
 import { categoryOptions, stockBadge } from '@/react/features/products/productFormat';
 import type { Category, Product, StoreData } from '@/react/woo/types';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const store: Partial<StoreData> = {
 	active: true,

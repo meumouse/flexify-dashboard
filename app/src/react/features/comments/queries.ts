@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRest } from '@/react/app/WpDataProvider';
 import { useNotify } from '@/react/app/ToastProvider';
 import { __ } from '@/react/lib/i18n';
-import type { RestListResult } from '@/react/types/wordpress';
+import type { RestListResult } from '@/shared/wp/types';
 
 /**
  * Comments, through the core REST routes.

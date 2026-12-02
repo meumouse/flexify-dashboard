@@ -7,7 +7,7 @@ import { DatabaseExplorer, cellText } from '@/react/features/database/DatabaseEx
 import { formatSize, isReadOnly } from '@/react/features/database/queries';
 import { RoleDetails } from '@/react/features/roles/RoleDetails';
 import { slugify } from '@/react/features/roles/queries';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 /** The database explorer and the role editor: the two screens that can lock a site. */
 

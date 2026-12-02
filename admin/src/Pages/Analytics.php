@@ -52,7 +52,7 @@ class Analytics {
 
         wp_print_script_tag( array(
             'id'    => 'flexify-dashboard-analytics-script',
-            'src'   => esc_url( $script_src ),
+            'src'   => esc_url_raw( $script_src ),
             'type'  => 'module',
             'defer' => true,
         ) );

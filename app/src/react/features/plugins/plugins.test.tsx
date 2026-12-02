@@ -6,7 +6,7 @@ import { AppProviders } from '@/react/app/AppProviders';
 import { PluginsList } from '@/react/features/plugins/PluginsList';
 import { formatInstalls, isInstalled } from '@/react/features/plugins/PluginRepository';
 import { keepAdminLinks, pluginPath, readPrintedPlugins, PLUGINS_SCRIPT_ID, type Plugin } from '@/react/features/plugins/queries';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

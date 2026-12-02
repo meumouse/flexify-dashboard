@@ -171,7 +171,7 @@ abstract class ModernScreen {
 				'id' => 'fd-woocommerce-script',
 				'src' => $base_url . "app/dist/{$script_name}",
 				'type' => 'module',
-				'woocommerce-data' => esc_attr( wp_json_encode( WooCommerce::get_js_data() ) ),
+				'woocommerce-data' => wp_json_encode( WooCommerce::get_js_data() ),
 			)
 		);
 	}

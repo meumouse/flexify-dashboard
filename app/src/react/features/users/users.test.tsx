@@ -10,7 +10,7 @@ import { guessMapping } from '@/react/features/users/ImportUsersModal';
 import { generatePassword } from '@/react/features/users/UserModals';
 import { SecurityCard } from '@/react/features/users/UserSecurity';
 import type { User } from '@/react/features/users/queries';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

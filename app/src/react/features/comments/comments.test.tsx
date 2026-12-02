@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { AppProviders } from '@/react/app/AppProviders';
 import { CommentsList } from '@/react/features/comments/CommentsList';
 import { postOf, type Comment } from '@/react/features/comments/queries';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

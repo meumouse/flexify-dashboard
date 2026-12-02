@@ -6,7 +6,7 @@ import { AppSidebar } from '@/react/shell/AppSidebar';
 import { MENU_SCRIPT_ID, readAdminMenu } from '@/react/shell/menu/read';
 import { reconcileMenu } from '@/react/shell/menu/useAdminMenu';
 import type { MenuItem } from '@/react/shell/menu/types';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

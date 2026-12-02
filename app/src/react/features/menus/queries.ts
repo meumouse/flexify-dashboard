@@ -3,7 +3,7 @@ import { useRest } from '@/react/app/WpDataProvider';
 import { useNotify } from '@/react/app/ToastProvider';
 import { __ } from '@/react/lib/i18n';
 import type { MenuItem } from '@/react/shell/menu/types';
-import type { RestListResult } from '@/react/types/wordpress';
+import type { RestListResult } from '@/shared/wp/types';
 
 /**
  * Custom admin menus. A menu is a post type whose meta holds the items and who they are for.

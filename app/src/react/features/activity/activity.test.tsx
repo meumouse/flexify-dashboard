@@ -7,7 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { AppProviders } from '@/react/app/AppProviders';
 import { ActivityList, lookOf, subjectOf } from '@/react/features/activity/ActivityList';
 import { userName, type Activity } from '@/react/features/activity/queries';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

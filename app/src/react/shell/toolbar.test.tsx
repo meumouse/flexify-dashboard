@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppProviders } from '@/react/app/AppProviders';
 import { BAR_SCRIPT_ID, WpToolbar, readBar } from '@/react/shell/WpToolbar';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

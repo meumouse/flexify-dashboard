@@ -1,5 +1,5 @@
 import { __ } from '@/react/lib/i18n';
-import type { RestListResult } from '@/react/types/wordpress';
+import type { RestListResult } from '@/shared/wp/types';
 
 /**
  * Minimal REST client for the WordPress and WooCommerce endpoints.

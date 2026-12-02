@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { usePageData, useRest } from '@/react/app/WpDataProvider';
 import type { RestClient } from '@/react/lib/rest';
-import type { RestListResult } from '@/react/types/wordpress';
+import type { RestListResult } from '@/shared/wp/types';
 import { DEFAULT_CURRENCY, formatPrice, parsePrice } from '@/react/woo/price';
 import type { Currency, OrderStatusOption, StoreCapability, StoreData } from '@/react/woo/types';
 

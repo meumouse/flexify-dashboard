@@ -8,7 +8,7 @@ import { SAVED_ELSEWHERE } from '@/react/features/settings/queries';
 import { CATEGORIES, groupCategories } from '@/react/features/settings/categories';
 import { googleFontUrl, normaliseSiteUrl } from '@/react/features/settings/custom/connections';
 import type { SettingDefinition } from '@/shared/settings/settings-config.js';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

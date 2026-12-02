@@ -1,4 +1,4 @@
-import type { CurrentUser, PluginSettings, WpData } from '@/react/types/wordpress';
+import type { CurrentUser, PluginSettings, WpData } from '@/shared/wp/types';
 
 /**
  * Read the data attributes the plugin prints on the admin script tags.

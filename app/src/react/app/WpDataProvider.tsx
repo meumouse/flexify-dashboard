@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { readWpData } from '@/react/lib/script-data';
+import { readWpData } from '@/shared/wp/script-data';
 import { createRestClient, type RestClient } from '@/react/lib/rest';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 type WpContextValue = {
 	wp: WpData;

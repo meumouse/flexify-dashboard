@@ -122,7 +122,7 @@ class CustomMediaPage {
 
         wp_print_script_tag( array(
             'id'   => 'fd-media-script',
-            'src'  => esc_url( $base_url . 'app/dist/' . $script_name ),
+            'src'  => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
             'type' => 'module',
         ) );
     }

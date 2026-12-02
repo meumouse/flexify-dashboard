@@ -5,7 +5,7 @@ import { AppProviders } from '@/react/app/AppProviders';
 import { CommandPalette } from '@/react/shell/search/CommandPalette';
 import { inSearch, parseCommandSyntax } from '@/react/shell/search/commands';
 import type { MenuItem } from '@/react/shell/menu/types';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

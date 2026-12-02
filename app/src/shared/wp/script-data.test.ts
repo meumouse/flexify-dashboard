@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { readWpData } from '@/react/lib/script-data';
+import { readWpData } from '@/shared/wp/script-data';
 
 const mainTag = (attributes: Record<string, string>) => {
 	const script = document.createElement('script');

@@ -5,7 +5,7 @@ import { StoreChannelsCard, StoreMetricsCard, StoreRecentOrdersCard, StoreTarget
 import { sparklinePoints, targetProgress } from '@/react/features/dashboard/charts';
 import { applyStoredLayout, clampWidth, type DashboardCard } from '@/react/features/dashboard/useDashboardLayout';
 import { isoDate, parseDay, rangeForDays } from '@/react/features/dashboard/useWooDashboard';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

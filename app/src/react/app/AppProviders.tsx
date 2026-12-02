@@ -8,7 +8,7 @@ import { ToastProvider, useNotify } from '@/react/app/ToastProvider';
 import { WpDataProvider } from '@/react/app/WpDataProvider';
 import { RestError } from '@/react/lib/rest';
 import { __ } from '@/react/lib/i18n';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 /**
  * Everything a React screen needs: WordPress data, REST client, dark mode, toasts and

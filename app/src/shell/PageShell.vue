@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import ConfirmHost from './ConfirmHost.vue';
+import ToastStack from '@/ui/ToastStack.vue';
+
 /**
- * The frame of a screen that replaces a wp-admin page: the page background, the scroll area and the
- * content width, plus the portal some kit components render into (`[data-fd-portal]`).
+ * The frame of a screen that replaces a wp-admin page: the page background, the content width, and
+ * what every screen shares — the toasts (`useToasts()`), the confirmation (`useConfirm()`) and the
+ * portal some kit components render into (`[data-fd-portal]`).
  *
  * WordPress pads `#wpcontent` and `#wpbody-content`; the screen draws its own spacing, so the frame
  * zeroes them while it is on the page.
@@ -23,6 +27,8 @@ withDefaults(
 				<slot />
 			</main>
 		</div>
+		<ConfirmHost />
+		<ToastStack />
 		<div data-fd-portal />
 	</div>
 </template>

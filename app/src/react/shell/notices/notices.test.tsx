@@ -5,7 +5,7 @@ import { AppProviders } from '@/react/app/AppProviders';
 import { AnnouncementBar } from '@/react/shell/notices/AnnouncementBar';
 import { NotificationsPanel } from '@/react/shell/notices/NotificationsPanel';
 import { NOTICES_SCRIPT_ID, readWpNotices } from '@/react/shell/notices/useWpNotices';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: 'https://site.test/plugin/',

@@ -6,7 +6,7 @@ import { AppProviders } from '@/react/app/AppProviders';
 import { MediaLibrary } from '@/react/features/media/MediaLibrary';
 import { fileNameOf, formatBytes, typeBreakdown, type MediaItem } from '@/react/features/media/queries';
 import { NO_EDITS, cropFromCanvas, fitWithin, hasEdits, keepRatio, rectBetween } from '@/react/features/media/imageEdits';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 import { openFilters } from '../../../../tests/filters';
 
 const wpData: WpData = {

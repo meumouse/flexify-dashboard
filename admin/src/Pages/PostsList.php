@@ -127,9 +127,9 @@ class PostsList {
 				'id'                  => 'fd-posts-script',
 				'src'                 => $base_url . "app/dist/{$script_name}",
 				'type'                => 'module',
-				'supports_categories' => esc_attr( $supports_categories ? 'true' : 'false' ),
-				'supports_tags'       => esc_attr( $supports_tags ? 'true' : 'false' ),
-				'post_statuses'       => esc_attr( wp_json_encode( self::get_post_type_statuses( $post_type ) ) ),
+				'supports_categories' => $supports_categories ? 'true' : 'false',
+				'supports_tags'       => $supports_tags ? 'true' : 'false',
+				'post_statuses'       => wp_json_encode( self::get_post_type_statuses( $post_type ) ),
 			)
 		);
 	}

@@ -355,3 +355,24 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
 - **Testes:** 48 de unidade do kit (`overlays.test.ts` novo). E2E `design-system.e2e.ts` nas três larguras: renderiza sem erro, axe limpo no claro e no escuro, sem rolagem horizontal, modal nativo com Escape e foco devolvido, select dentro do modal, menu (sheet no celular) e gaveta com clique no fundo.
 - **Ficou para quando a primeira tela precisar:** `RichText` (Tiptap), `DateRangePicker`, `EntityPicker`. Os badges no modo escuro ainda usam fundos claros, a revisar na Fase 3.
 - **Observação:** numa rodada o site Local deu instabilidade no meio do e2e e várias specs falharam juntas; a repetição passou inteira. Se voltar a acontecer, vale medir antes de pôr retry.
+
+### Fase 2 — Núcleo de dados ✅
+
+- **Boot.** `core/boot.ts` lê o que o PHP imprime:
+  - `bootData()`: atributos de `#fd-script`, pelo leitor que passou de `react/lib` para `shared/wp/script-data.ts`, compartilhado com o React até ele sair;
+  - `bootJson(id)`: blocos `<script type="application/json">`.
+  Lido uma vez por página.
+- **Sessão.** `stores/session.ts` (Pinia) tem usuário, URLs, raiz REST e nonce, configurações e `can(capability)`, tudo dos dados de boot, sem request.
+- **API.** `core/api/index.ts`: `useApi()` (`wp/v2` e `flexify-dashboard/v1`) e `useNamespace(ns)` para outros (`wc/v3`, plugins irmãos), sobre o cliente do Account Genius (nonce, 422 por campo, `X-WP-Total`, abort).
+- **Cache.** Pinia Colada instalada em `core/mount.ts` (`staleTime` 30 s, `gcTime` 5 min).
+- **Confirmação e erros:**
+  - `useConfirm()` devolve uma promessa, desenhada por `shell/ConfirmHost.vue`; o foco vai para a ação segura quando é destrutiva.
+  - `core/errors.ts` (`errorMessage`) e `core/html.ts` (`htmlToText`, num `<template>` inerte).
+  - `PageShell` passa a incluir toasts e confirmação para toda tela.
+- **Bug achado e corrigido no PHP.**
+  - `wp_print_script_tag()` escapa os atributos, e o plugin os escapava antes com `esc_attr()`/`esc_url()`. No WordPress 7.1 isso dobrava o escape.
+  - Todos os atributos JSON de `#fd-script` (usuário, papéis, configurações, tipos de post, plugins) e das páginas chegavam como `&quot;…`, e o leitor caía no valor padrão sem aviso. O React vinha rodando sem configurações, e o mesmo código já estava na 2.0.0.
+  - 34 valores em 12 arquivos agora vão crus; URLs por `esc_url_raw`.
+  - O e2e `the JSON attributes of the boot script tag parse` prende isso: ele falha com o código antigo (seis atributos quebrados) e passa com o novo.
+- **O `CurrentUser` estava errado.** O tipo compartilhado descrevia `name`/`email`/`id`, que nunca chegam; o PHP imprime `display_name`/`user_email`/`ID`. O tipo agora tem os campos reais (os antigos ficam marcados como obsoletos para o React).
+- **Testes:** `core/core.test.ts` (boot, sessão, clientes, confirmação, erros, HTML). E2E `data-layer.e2e.ts`: sessão vinda da página, posts buscados só quando pedidos (um request), confirmação destrutiva com foco no Cancelar, Escape responde "não", confirmar mostra o toast.

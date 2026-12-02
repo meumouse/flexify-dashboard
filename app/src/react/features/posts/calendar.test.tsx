@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AppProviders } from '@/react/app/AppProviders';
 import { PostsCalendar } from '@/react/features/posts/PostsCalendar';
 import { canMoveTo, groupByDay, rescheduledDate, type CalendarPost } from '@/react/features/posts/calendar';
-import type { WpData } from '@/react/types/wordpress';
+import type { WpData } from '@/shared/wp/types';
 
 const wpData: WpData = {
 	pluginBase: '',

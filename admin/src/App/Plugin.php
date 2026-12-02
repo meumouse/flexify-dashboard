@@ -1062,46 +1062,46 @@ class Plugin {
         $colors = wp_get_global_settings( array( 'color', 'palette' ) );
         $spacing = wp_get_global_settings( array( 'spacing', 'spacingSizes' ) );
 
+        // Raw values: wp_print_script_tag() escapes every attribute itself. Escaping them here as well
+        // printed `&amp;quot;` into the JSON ones, which then failed to parse in the browser.
         $builder_script = array(
             'id'                        => 'fd-script',
             'type'                      => 'module',
-            'theme-colors'              => esc_attr( wp_json_encode( $colors ) ),
-            'theme-spacing'             => esc_attr( wp_json_encode( $spacing ) ),
-            'plugin-base'               => esc_url( $plugin_url ),
-            'rest-base'                 => esc_url( $rest_base ),
-            'rest-nonce'                => esc_attr( $rest_nonce ),
-            'admin-url'                 => esc_url( $admin_url ),
-            'login-url'                 => esc_url( $login_url ),
-            'user-id'                   => esc_attr( get_current_user_id() ),
-            'user-roles'                => esc_attr( wp_json_encode( $roles ) ),
-            'flexify-dashboard-settings'=> esc_attr( wp_json_encode( $options, $format_args ) ),
-            'user-name'                 => esc_attr( $first_name ),
-            'can-manage-options'        => esc_attr( $manage_options ),
-            'user-email'                => esc_attr( $email ),
-            'site-url'                  => esc_url( get_home_url() ),
-            'front-page'                => esc_attr( $front_page ),
-            'post_types'                => esc_attr( wp_json_encode( $wp_post_types ) ),
-            'mime_types'                => esc_attr( wp_json_encode( $mime_types ) ),
-            'active-plugins'            => esc_attr( wp_json_encode( $active_plugins ) ),
-            'current-user'              => esc_attr(
-                wp_json_encode(
-                    array(
-                        'ID'           => $current_user->ID,
-                        'display_name' => $current_user->display_name,
-                        'user_email'   => $current_user->user_email,
-                        'roles'        => $current_user->roles,
-                        // WordPress's own address: it follows the site's avatar settings and any
-                        // local-avatar plugin, and never answers 404 the way a bare Gravatar does.
-                        'avatar'       => get_avatar_url( $current_user->ID, array( 'size' => 88 ) ),
-                    ),
-                    $format_args
-                )
+            'theme-colors'              => wp_json_encode( $colors ),
+            'theme-spacing'             => wp_json_encode( $spacing ),
+            'plugin-base'               => esc_url_raw( $plugin_url ),
+            'rest-base'                 => esc_url_raw( $rest_base ),
+            'rest-nonce'                => $rest_nonce,
+            'admin-url'                 => esc_url_raw( $admin_url ),
+            'login-url'                 => esc_url_raw( $login_url ),
+            'user-id'                   => get_current_user_id(),
+            'user-roles'                => wp_json_encode( $roles ),
+            'flexify-dashboard-settings'=> wp_json_encode( $options, $format_args ),
+            'user-name'                 => $first_name,
+            'can-manage-options'        => $manage_options,
+            'user-email'                => $email,
+            'site-url'                  => esc_url_raw( get_home_url() ),
+            'front-page'                => $front_page,
+            'post_types'                => wp_json_encode( $wp_post_types ),
+            'mime_types'                => wp_json_encode( $mime_types ),
+            'active-plugins'            => wp_json_encode( $active_plugins ),
+            'current-user'              => wp_json_encode(
+                array(
+                    'ID'           => $current_user->ID,
+                    'display_name' => $current_user->display_name,
+                    'user_email'   => $current_user->user_email,
+                    'roles'        => $current_user->roles,
+                    // WordPress's own address: it follows the site's avatar settings and any
+                    // local-avatar plugin, and never answers 404 the way a bare Gravatar does.
+                    'avatar'       => get_avatar_url( $current_user->ID, array( 'size' => 88 ) ),
+                ),
+                $format_args
             ),
-            'user-allcaps'              => esc_attr( wp_json_encode( $current_user->allcaps, $format_args ) ),
-            'supports_categories'       => esc_attr( $supports_categories ),
-            'supports_tags'             => esc_attr( $supports_tags ),
-            'post_statuses'             => esc_attr( wp_json_encode( self::get_post_type_statuses( $post_type ) ) ),
-            'menu-cache-key'            => esc_attr( $menu_cache_key ),
+            'user-allcaps'              => wp_json_encode( $current_user->allcaps, $format_args ),
+            'supports_categories'       => $supports_categories,
+            'supports_tags'             => $supports_tags,
+            'post_statuses'             => wp_json_encode( self::get_post_type_statuses( $post_type ) ),
+            'menu-cache-key'            => $menu_cache_key,
         );
 
         wp_print_script_tag( $builder_script );

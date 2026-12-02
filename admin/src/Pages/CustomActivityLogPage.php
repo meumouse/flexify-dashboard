@@ -125,17 +125,17 @@ class CustomActivityLogPage {
 
         wp_print_script_tag( array(
             'id'                           => 'fd-activity-log-script',
-            'src'                          => esc_url( $base_url . 'app/dist/' . $script_name ),
-            'plugin-base'                  => esc_url( $base_url ),
-            'rest-base'                    => esc_url( rest_url() ),
+            'src'                          => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
+            'plugin-base'                  => esc_url_raw( $base_url ),
+            'rest-base'                    => esc_url_raw( rest_url() ),
             'rest-nonce'                   => wp_create_nonce( 'wp_rest' ),
-            'admin-url'                    => esc_url( admin_url() ),
-            'site-url'                     => esc_url( site_url() ),
+            'admin-url'                    => esc_url_raw( admin_url() ),
+            'site-url'                     => esc_url_raw( site_url() ),
             'user-id'                      => absint( $current_user->ID ),
-            'user-name'                    => esc_attr( $current_user->display_name ),
-            'user-email'                   => esc_attr( $current_user->user_email ),
+            'user-name'                    => $current_user->display_name,
+            'user-email'                   => $current_user->user_email,
             'front-page'                   => is_front_page() ? 'true' : 'false',
-            'flexify-dashboard-settings'   => esc_attr( wp_json_encode( $options ) ),
+            'flexify-dashboard-settings'   => wp_json_encode( $options ),
             'type'                         => 'module',
         ) );
     }
