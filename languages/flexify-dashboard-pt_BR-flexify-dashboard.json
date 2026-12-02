@@ -2010,6 +2010,9 @@
       "Delete “%s”?": [
         "Excluir “%s”?"
       ],
+      "Deleting %s…": [
+        "Excluindo %s…"
+      ],
       "Delivered": [
         "Entregue"
       ],
@@ -3089,6 +3092,9 @@
       ],
       "Installed, version %s": [
         "Instalado, versão %s"
+      ],
+      "Installing…": [
+        "Instalando…"
       ],
       "Integration with Google reCAPTCHA removed.": [
         "Integração com o Google reCAPTCHA removida."
@@ -5235,6 +5241,9 @@
       "Reading": [
         "Leitura"
       ],
+      "Ready to install": [
+        "Pronto para instalar"
+      ],
       "Real-time Collaboration": [
         "Colaboração em tempo real"
       ],
@@ -7359,6 +7368,9 @@
       "Upload and progress": [
         "Envio e progresso"
       ],
+      "Upload another": [
+        "Enviar outro"
+      ],
       "Upload directory is not available.": [
         "O diretório de uploads não está disponível."
       ],
@@ -7368,6 +7380,9 @@
       "Upload plugin": [
         "Enviar plugin"
       ],
+      "Upload progress": [
+        "Progresso do envio"
+      ],
       "Uploaded": [
         "Enviado"
       ],
@@ -7376,6 +7391,9 @@
       ],
       "Uploading…": [
         "Enviando…"
+      ],
+      "Uploading… %s": [
+        "Enviando… %s"
       ],
       "Upsells": [
         "Upsells"

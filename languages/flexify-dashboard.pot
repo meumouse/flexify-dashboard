@@ -326,7 +326,7 @@ msgstr ""
 msgid "%s and everything in it will be gone."
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:73
+#: app/src/modules/plugins/PluginCard.vue:79
 msgid ""
 "%s and its files are removed from the site. Anything it stored in the "
 "database may stay behind."
@@ -362,7 +362,7 @@ msgstr ""
 msgid "%s in stock"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:87
+#: app/src/modules/plugins/PluginsList.vue:76
 msgid "%s installed"
 msgstr ""
 
@@ -371,7 +371,7 @@ msgid "%s installs"
 msgstr ""
 
 #: app/src/modules/plugins/ExtensionCard.vue:65
-#: app/src/modules/plugins/PluginCard.vue:122
+#: app/src/modules/plugins/PluginCard.vue:141
 msgid "%s is active"
 msgstr ""
 
@@ -521,7 +521,7 @@ msgstr ""
 msgid "90 days"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:149
+#: app/src/modules/plugins/PluginUpload.vue:119
 msgid "A .zip file"
 msgstr ""
 
@@ -553,7 +553,7 @@ msgstr ""
 msgid "A percentage discount cannot be higher than 100."
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:148
+#: app/src/modules/plugins/PluginUpload.vue:117
 msgid ""
 "A plugin in a .zip file can be installed here. It stays inactive until you "
 "turn it on."
@@ -713,6 +713,7 @@ msgstr ""
 msgid "Actions for the comment by %s"
 msgstr ""
 
+#: app/src/modules/plugins/PluginUpload.vue:159
 #: app/src/modules/plugins/RepoPluginAction.vue:32
 #: app/src/modules/settings/custom/LicenceKey.vue:110
 msgid "Activate"
@@ -737,8 +738,8 @@ msgstr ""
 
 #: app/src/modules/notices/NoticesList.vue:98
 #: app/src/modules/plugins/ExtensionCard.vue:64
-#: app/src/modules/plugins/PluginCard.vue:121
-#: app/src/modules/plugins/PluginsList.vue:48
+#: app/src/modules/plugins/PluginCard.vue:140
+#: app/src/modules/plugins/PluginsList.vue:46
 #: app/src/modules/plugins/RepoPluginAction.vue:22
 #: app/src/modules/settings/custom/LicenceKey.vue:83
 #: app/src/modules/woocommerce/products/CouponsView.vue:62
@@ -969,8 +970,8 @@ msgstr ""
 msgid "Add order in classic screen"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:89
-#: app/src/modules/plugins/PluginsList.vue:91
+#: app/src/modules/plugins/PluginsList.vue:78
+#: app/src/modules/plugins/PluginsList.vue:80
 msgid "Add plugin"
 msgstr ""
 
@@ -2002,7 +2003,7 @@ msgid ""
 "remember what you change this to."
 msgstr ""
 
-#: app/src/modules/plugins/plugins.ts:222
+#: app/src/modules/plugins/plugins.ts:231
 msgid "Changelog"
 msgstr ""
 
@@ -2271,7 +2272,7 @@ msgstr ""
 #: app/src/modules/users/ImportUsersModal.vue:155
 #: app/src/shell/NotificationsDrawer.vue:86
 #: app/src/ui/Drawer.vue:60
-#: app/src/ui/Modal.vue:66
+#: app/src/ui/Modal.vue:72
 #: app/src/ui/ToastStack.vue:294
 msgid "Close"
 msgstr ""
@@ -2581,6 +2582,7 @@ msgstr ""
 #: app/src/core/api/ajax.ts:33
 #: app/src/core/api/ajax.ts:101
 #: app/src/core/api/client.ts:100
+#: app/src/core/api/client.ts:184
 msgid "Could not reach the server. Check your connection and try again."
 msgstr ""
 
@@ -2990,8 +2992,8 @@ msgstr ""
 #: app/src/modules/notices/NoticeEditor.vue:94
 #: app/src/modules/notices/NoticesList.vue:52
 #: app/src/modules/notices/NoticesList.vue:60
-#: app/src/modules/plugins/PluginCard.vue:60
-#: app/src/modules/plugins/PluginCard.vue:74
+#: app/src/modules/plugins/PluginCard.vue:66
+#: app/src/modules/plugins/PluginCard.vue:80
 #: app/src/modules/posts/PostsList.vue:198
 #: app/src/modules/posts/PostsList.vue:247
 #: app/src/modules/roles/RolesList.vue:36
@@ -3143,7 +3145,7 @@ msgstr ""
 msgid "Delete this order?"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:72
+#: app/src/modules/plugins/PluginCard.vue:78
 msgid "Delete this plugin?"
 msgstr ""
 
@@ -3175,6 +3177,10 @@ msgstr ""
 msgid "Delete variation?"
 msgstr ""
 
+#: app/src/modules/plugins/PluginCard.vue:152
+msgid "Deleting %s…"
+msgstr ""
+
 #: admin/src/Widgets/Integrations.php:216
 #: admin/src/Widgets/Integrations.php:358
 msgid "Delivered"
@@ -3203,7 +3209,7 @@ msgstr ""
 
 #: app/src/modules/media/MediaBulkEdit.vue:44
 #: app/src/modules/media/MediaDetails.vue:179
-#: app/src/modules/plugins/plugins.ts:218
+#: app/src/modules/plugins/plugins.ts:227
 #: app/src/modules/woocommerce/products/CategoriesView.vue:203
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:365
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:370
@@ -3261,7 +3267,7 @@ msgstr ""
 msgid "Direct"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:55
+#: app/src/modules/plugins/PluginCard.vue:61
 msgid "Disable auto-updates"
 msgstr ""
 
@@ -3631,7 +3637,7 @@ msgstr ""
 msgid "Enable archives"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:55
+#: app/src/modules/plugins/PluginCard.vue:61
 msgid "Enable auto-updates"
 msgstr ""
 
@@ -4026,7 +4032,7 @@ msgstr ""
 msgid "Fair"
 msgstr ""
 
-#: app/src/modules/plugins/plugins.ts:220
+#: app/src/modules/plugins/plugins.ts:229
 msgid "FAQ"
 msgstr ""
 
@@ -4746,8 +4752,8 @@ msgid "In use"
 msgstr ""
 
 #: app/src/modules/plugins/ExtensionCard.vue:64
-#: app/src/modules/plugins/PluginCard.vue:121
-#: app/src/modules/plugins/PluginsList.vue:49
+#: app/src/modules/plugins/PluginCard.vue:140
+#: app/src/modules/plugins/PluginsList.vue:47
 msgid "Inactive"
 msgstr ""
 
@@ -4773,6 +4779,7 @@ msgid "Insert image"
 msgstr ""
 
 #: app/src/modules/plugins/ExtensionCard.vue:70
+#: app/src/modules/plugins/PluginUpload.vue:162
 #: app/src/modules/plugins/RepoPluginAction.vue:43
 msgid "Install"
 msgstr ""
@@ -4782,22 +4789,27 @@ msgstr ""
 msgid "Install %s"
 msgstr ""
 
-#: app/src/modules/plugins/plugins.ts:219
+#: app/src/modules/plugins/plugins.ts:228
 msgid "Installation"
 msgstr ""
 
 #: app/src/modules/plugins/PluginRepository.vue:88
-#: app/src/modules/plugins/PluginsList.vue:47
+#: app/src/modules/plugins/PluginsList.vue:45
 #: app/src/modules/woocommerce/home/ExtensionsView.vue:84
 msgid "Installed"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:120
+#: app/src/modules/plugins/PluginsList.vue:109
 msgid "Installed plugins"
 msgstr ""
 
 #: app/src/modules/plugins/ExtensionCard.vue:62
 msgid "Installed, version %s"
+msgstr ""
+
+#: app/src/modules/plugins/PluginUpload.vue:42
+#: app/src/modules/plugins/PluginUpload.vue:135
+msgid "Installing…"
 msgstr ""
 
 #: admin/src/Pages/Login.php:483
@@ -5403,8 +5415,8 @@ msgstr ""
 #: app/src/modules/notices/NoticeEditor.vue:173
 #: app/src/modules/plugins/PluginDetails.vue:106
 #: app/src/modules/plugins/PluginRepository.vue:53
-#: app/src/modules/plugins/PluginsList.vue:114
-#: app/src/modules/plugins/PluginsList.vue:130
+#: app/src/modules/plugins/PluginsList.vue:103
+#: app/src/modules/plugins/PluginsList.vue:119
 #: app/src/modules/roles/RoleDetails.vue:154
 #: app/src/modules/users/UserDetails.vue:123
 #: app/src/modules/users/UserSecurity.vue:67
@@ -5535,15 +5547,15 @@ msgstr ""
 msgid "Maintenance mode is on"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:116
+#: app/src/modules/plugins/PluginCard.vue:135
 #: app/src/modules/woocommerce/home/MarketingView.vue:70
 #: app/src/modules/woocommerce/settings/emails/EmailsView.vue:48
 #: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:90
 msgid "Manage"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:114
-#: app/src/modules/plugins/PluginCard.vue:116
+#: app/src/modules/plugins/PluginCard.vue:133
+#: app/src/modules/plugins/PluginCard.vue:135
 #: app/src/modules/woocommerce/settings/emails/EmailsView.vue:48
 #: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:90
 msgid "Manage %s"
@@ -5729,15 +5741,15 @@ msgstr ""
 msgid "Metrics"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:51
+#: app/src/modules/plugins/PluginsList.vue:49
 msgid "MeuMouse.com"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:127
+#: app/src/modules/plugins/PluginsList.vue:116
 msgid "MeuMouse.com did not answer just now: this is the list it gave last time."
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:139
+#: app/src/modules/plugins/PluginsList.vue:128
 msgid "MeuMouse.com extensions"
 msgstr ""
 
@@ -6285,7 +6297,7 @@ msgstr ""
 msgid "No downloads."
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:137
+#: app/src/modules/plugins/PluginsList.vue:126
 msgid "No extension here matches that."
 msgstr ""
 
@@ -6412,7 +6424,7 @@ msgstr ""
 msgid "No plugin file uploaded"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:119
+#: app/src/modules/plugins/PluginsList.vue:108
 msgid "No plugin here matches that."
 msgstr ""
 
@@ -7150,7 +7162,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: app/src/modules/plugins/plugins.ts:223
+#: app/src/modules/plugins/plugins.ts:232
 msgid "Other notes"
 msgstr ""
 
@@ -7498,7 +7510,8 @@ msgid "Plugin installation failed"
 msgstr ""
 
 #: app/src/modules/plugins/api.ts:145
-#: app/src/modules/plugins/api.ts:164
+#: app/src/modules/plugins/api.ts:167
+#: app/src/modules/plugins/PluginUpload.vue:44
 msgid "Plugin installed"
 msgstr ""
 
@@ -7567,8 +7580,8 @@ msgid "Plugin updated successfully but reactivation failed: %s"
 msgstr ""
 
 #: admin/src/Pages/CustomPluginsPage.php:56
-#: app/src/modules/plugins/PluginsList.vue:87
-#: app/src/modules/plugins/PluginsList.vue:97
+#: app/src/modules/plugins/PluginsList.vue:76
+#: app/src/modules/plugins/PluginsList.vue:86
 #: app/src/modules/roles/roles.ts:30
 #: app/src/modules/settings/categories.ts:44
 msgid "Plugins"
@@ -8020,6 +8033,10 @@ msgstr ""
 msgid "Reading"
 msgstr ""
 
+#: app/src/modules/plugins/PluginUpload.vue:48
+msgid "Ready to install"
+msgstr ""
+
 #: app/src/shared/settings/settings-config.js:656
 msgid "Real-time Collaboration"
 msgstr ""
@@ -8224,6 +8241,7 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#: app/src/modules/plugins/PluginUpload.vue:130
 #: app/src/modules/settings/custom/RemoteSites.vue:76
 #: app/src/modules/users/UserPicker.vue:80
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:415
@@ -8941,7 +8959,7 @@ msgstr ""
 msgid "Scheduled Posts"
 msgstr ""
 
-#: app/src/modules/plugins/plugins.ts:221
+#: app/src/modules/plugins/plugins.ts:230
 msgid "Screenshots"
 msgstr ""
 
@@ -9015,7 +9033,7 @@ msgstr ""
 msgid "Search icons"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:105
+#: app/src/modules/plugins/PluginsList.vue:94
 msgid "Search installed plugins"
 msgstr ""
 
@@ -9023,7 +9041,7 @@ msgstr ""
 msgid "Search menus"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:105
+#: app/src/modules/plugins/PluginsList.vue:94
 msgid "Search MeuMouse.com extensions"
 msgstr ""
 
@@ -9142,7 +9160,7 @@ msgstr ""
 msgid "Search users"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:65
+#: app/src/modules/plugins/PluginsList.vue:63
 msgid "Search WordPress.org"
 msgstr ""
 
@@ -10410,7 +10428,7 @@ msgstr ""
 msgid "The media library and uploads"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:137
+#: app/src/modules/plugins/PluginsList.vue:126
 msgid "The MeuMouse.com catalog could not be reached."
 msgstr ""
 
@@ -10522,8 +10540,8 @@ msgstr ""
 msgid "The request could not be completed."
 msgstr ""
 
-#: app/src/core/api/client.ts:111
-#: app/src/core/api/client.ts:141
+#: app/src/core/api/client.ts:119
+#: app/src/core/api/client.ts:146
 #: app/src/core/errors.ts:16
 msgid "The request failed."
 msgstr ""
@@ -11050,6 +11068,7 @@ msgstr ""
 msgid "Try adjusting the search or filters."
 msgstr ""
 
+#: app/src/modules/plugins/PluginUpload.vue:131
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:182
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:98
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:319
@@ -11217,12 +11236,12 @@ msgstr ""
 msgid "Up to %s"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:51
+#: app/src/modules/plugins/PluginCard.vue:57
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:342
 msgid "Update"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:106
+#: app/src/modules/plugins/PluginCard.vue:125
 msgid "Update available"
 msgstr ""
 
@@ -11238,7 +11257,7 @@ msgstr ""
 msgid "Update Tag"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:51
+#: app/src/modules/plugins/PluginCard.vue:57
 #: app/src/modules/plugins/PluginDetails.vue:135
 msgid "Update to %s"
 msgstr ""
@@ -11247,7 +11266,7 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:50
+#: app/src/modules/plugins/PluginsList.vue:48
 msgid "Updates"
 msgstr ""
 
@@ -11268,6 +11287,10 @@ msgstr ""
 msgid "Upload and progress"
 msgstr ""
 
+#: app/src/modules/plugins/PluginUpload.vue:153
+msgid "Upload another"
+msgstr ""
+
 #: admin/src/Rest/MediaBulk.php:207
 msgid "Upload directory is not available."
 msgstr ""
@@ -11276,9 +11299,14 @@ msgstr ""
 msgid "Upload failed"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:64
-#: app/src/modules/plugins/PluginsList.vue:147
+#: app/src/modules/plugins/PluginsList.vue:62
+#: app/src/modules/plugins/PluginUpload.vue:115
 msgid "Upload plugin"
+msgstr ""
+
+#: app/src/modules/plugins/PluginUpload.vue:134
+#: app/src/modules/plugins/PluginUpload.vue:138
+msgid "Upload progress"
 msgstr ""
 
 #: app/src/modules/media/MediaDetails.vue:83
@@ -11291,8 +11319,8 @@ msgstr ""
 msgid "Uploading"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:149
-msgid "Uploading…"
+#: app/src/modules/plugins/PluginUpload.vue:40
+msgid "Uploading… %s"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:482
@@ -11550,7 +11578,7 @@ msgstr ""
 msgid "Version %s"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:106
+#: app/src/modules/plugins/PluginCard.vue:125
 msgid "Version %s available"
 msgstr ""
 
@@ -11590,7 +11618,7 @@ msgstr ""
 msgid "View comment"
 msgstr ""
 
-#: app/src/modules/plugins/PluginCard.vue:52
+#: app/src/modules/plugins/PluginCard.vue:58
 #: app/src/modules/plugins/PluginRepository.vue:91
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:131
 #: app/src/modules/woocommerce/orders/OrdersList.vue:262
@@ -12023,7 +12051,7 @@ msgstr ""
 msgid "WordPress version"
 msgstr ""
 
-#: app/src/modules/plugins/PluginsList.vue:52
+#: app/src/modules/plugins/PluginsList.vue:50
 msgid "WordPress.org"
 msgstr ""
 
