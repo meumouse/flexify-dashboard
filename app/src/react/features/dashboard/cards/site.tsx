@@ -165,7 +165,7 @@ export const UsersChartCard = ({ dateRange }: CardProps) => {
 		dataLabels: { enabled: false },
 		grid: { borderColor: isDark ? '#1D2939' : '#F2F4F7', strokeDashArray: 4, xaxis: { lines: { show: false } } },
 		xaxis: { categories: chart?.labels ?? [], axisBorder: { show: false }, axisTicks: { show: false } },
-		tooltip: { theme: isDark ? 'dark' : 'light' },
+		tooltip: { theme: (isDark ? 'dark' : 'light') as 'dark' | 'light' },
 		legend: { show: false },
 	};
 

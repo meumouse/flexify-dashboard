@@ -206,7 +206,7 @@ export const StoreChannelsCard = ({ dateRange }: CardProps) => {
 					},
 				},
 			},
-			tooltip: { theme: isDark ? 'dark' : 'light', y: { formatter: (value: number) => money(value, currency) } },
+			tooltip: { theme: (isDark ? 'dark' : 'light') as 'dark' | 'light', y: { formatter: (value: number) => money(value, currency) } },
 		}),
 		[channels, currency, isDark, metrics.revenue?.net]
 	);

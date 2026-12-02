@@ -1,0 +1,38 @@
+name: CI
+
+# What can run without a WordPress site: PHP syntax, types, unit and convention tests, and the
+# build. The end-to-end suite needs the development site (WP-CLI) and runs locally with
+# `npm run test:e2e` before each commit (AGENTS.md, section 8).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: none
+      - name: Lint PHP
+        run: find admin/src app/e2e/support -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

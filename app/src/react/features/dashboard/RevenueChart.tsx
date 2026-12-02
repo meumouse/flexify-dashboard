@@ -47,10 +47,10 @@ export const RevenueChart = ({ labels, datasets, currency, subtitle, loading = f
 				},
 			},
 			tooltip: {
-				theme: isDark ? 'dark' : 'light',
+				theme: (isDark ? 'dark' : 'light') as 'dark' | 'light',
 				y: { formatter: (value: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(value) },
 			},
-			legend: { position: 'top' as const, horizontalAlign: 'right' as const, markers: { radius: 12 } },
+			legend: { position: 'top' as const, horizontalAlign: 'right' as const, markers: { shape: 'circle' as const } },
 		}),
 		[currency, datasets, isDark, labels]
 	);

@@ -32,3 +32,6 @@ dist-ssr
 
 # Release project files
 release/
+# End-to-end test output
+app/e2e/.results/
+playwright-report/

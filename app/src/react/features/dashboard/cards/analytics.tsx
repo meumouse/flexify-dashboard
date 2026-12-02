@@ -418,7 +418,7 @@ export const PageViewsChartCard = ({ dateRange }: CardProps) => {
 		fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.3, opacityTo: 0.02, stops: [0, 90, 100] } },
 		grid: { borderColor: isDark ? '#1D2939' : '#F2F4F7', strokeDashArray: 4, xaxis: { lines: { show: false } } },
 		xaxis: { categories: data?.labels ?? [], axisBorder: { show: false }, axisTicks: { show: false } },
-		tooltip: { theme: isDark ? 'dark' : 'light' },
+		tooltip: { theme: (isDark ? 'dark' : 'light') as 'dark' | 'light' },
 		legend: { position: 'top' as const, horizontalAlign: 'right' as const },
 	};
 

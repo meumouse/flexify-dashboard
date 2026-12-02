@@ -1,0 +1,179 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+/**
+ * Project-wide conventions, checked by reading the source as text.
+ *
+ * Some rules cannot be checked by rendering a component: "no raw control outside the kit",
+ * "no border radius outside the scale", "never read WordPress markup". Each rule here is a pure
+ * function from files to offenders, so the same function runs over the real tree and over a
+ * handful of deliberate violations — the second run is the proof that the rule catches anything
+ * at all (a rule that scans the wrong tree passes without looking at a single file).
+ *
+ * The React tree (`src/react`) has its own copies of the first rules and is left alone until it
+ * is deleted.
+ */
+
+export type SourceFile = {
+	/** Path relative to `app/src`, which is how a failure should name the file. */
+	path: string;
+	contents: string;
+};
+
+/** What a rule found: offending token (with the fix, when there is one) → files. */
+export type Offenders = Record<string, string[]>;
+
+export const SOURCE_ROOT = join(import.meta.dirname, '../../src');
+
+/** Directories that are not part of the Vue application. */
+const SKIPPED = ['react', 'assets'];
+
+const SOURCE_FILE = /\.(vue|ts|js)$/;
+const TEST_FILE = /\.test\.ts$/;
+
+const walk = (directory: string): string[] =>
+	readdirSync(directory).flatMap((entry) => {
+		const path = join(directory, entry);
+
+		if (statSync(path).isDirectory()) {
+			return walk(path);
+		}
+
+		return SOURCE_FILE.test(entry) && !TEST_FILE.test(entry) ? [path] : [];
+	});
+
+/** Every source file of the Vue application, tests excluded. */
+export const sourceFiles = (root: string = SOURCE_ROOT): SourceFile[] =>
+	readdirSync(root)
+		.filter((entry) => !SKIPPED.includes(entry))
+		.flatMap((entry) => {
+			const path = join(root, entry);
+
+			return statSync(path).isDirectory() ? walk(path) : SOURCE_FILE.test(entry) && !TEST_FILE.test(entry) ? [path] : [];
+		})
+		.map((path) => ({ path: relative(root, path).split(sep).join('/'), contents: readFileSync(path, 'utf8') }));
+
+/**
+ * The string literals in a file, which is where Tailwind classes live — in a script as much as in
+ * a template attribute (`class="…"` is a double-quoted literal to this regular expression).
+ *
+ * Scanning the whole file would also match prop names and identifiers. Interpolations inside a
+ * template literal come back as part of the text; a class never spans one.
+ */
+export const stringLiterals = (contents: string): string[] =>
+	[...contents.matchAll(/'([^'\n]*)'|"([^"\n]*)"|`([^`]*)`/g)].map((match) => match[1] ?? match[2] ?? match[3] ?? '');
+
+const collect = (files: SourceFile[], find: (file: SourceFile) => string[]): Offenders => {
+	const found = new Map<string, Set<string>>();
+
+	files.forEach((file) => {
+		find(file).forEach((token) => found.set(token, (found.get(token) ?? new Set()).add(file.path)));
+	});
+
+	return Object.fromEntries([...found].map(([token, paths]) => [token, [...paths].sort()]));
+};
+
+/** The kit: the one place where native controls and their styling may appear. */
+const isKit = (path: string) => path.startsWith('ui/');
+
+/* -------------------------------------------------------------------------------------------- */
+
+const RAW_CONTROL = /<(select)\b|<input\b[^>]*\btype=["'](checkbox|radio|range|color|file)["']/g;
+
+const CONTROL_INSTEAD: Record<string, string> = {
+	select: 'Select',
+	checkbox: 'Checkbox',
+	radio: 'RadioGroup',
+	range: 'Slider',
+	color: 'ColorPicker',
+	file: 'FileUpload',
+};
+
+/**
+ * Raw HTML controls belong to the kit, not to a screen. A native control carries the browser's
+ * own look and none of the states the design system draws; wrapped once in a component, every
+ * screen gets the same thing.
+ */
+export const rawControls = (files: SourceFile[]): Offenders =>
+	collect(
+		files.filter(({ path }) => !isKit(path)),
+		({ contents }) =>
+			[...contents.matchAll(RAW_CONTROL)].map(([, tag, type]) => {
+				const control = (tag ?? type) as string;
+
+				return `${control} (use ${CONTROL_INSTEAD[control]})`;
+			}),
+	);
+
+/** Styling a native control through a class is the same rule read from the other side. */
+export const nativeControlStyling = (files: SourceFile[]): Offenders =>
+	collect(
+		files.filter(({ path }) => !isKit(path)),
+		({ contents }) => stringLiterals(contents).flatMap((literal) => [...literal.matchAll(/\baccent-[a-z]+-\d+\b/g)].map(([token]) => token)),
+	);
+
+/* -------------------------------------------------------------------------------------------- */
+
+/** The radii of the design system: `sm` badges, `lg` controls, `xl` blocks, `2xl` cards. */
+const RADII = ['sm', 'lg', 'xl', '2xl', 'full', 'none'];
+
+/** Optional side or corner, then the size. The lookbehind skips flags such as `fd-rounded`. */
+const RADIUS = /(?<![\w:-])rounded(?:-(?:t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee))?(?:-([a-z0-9]+|\[[^\]]+\]))?(?![\w-])/g;
+
+/** The raw Tailwind type scale. `text-` also spells colours and alignment, so only sizes count. */
+const RAW_TYPE = /(?<![\w-])text-(xs|sm|base|lg|xl|[2-9]xl|\[[^\]]+\])(?![\w-])/g;
+
+const SCALE_INSTEAD: Record<string, string> = {
+	'text-xs': 'text-theme-xs',
+	'text-sm': 'text-theme-sm',
+	'text-base': 'text-theme-md',
+	'text-lg': 'text-theme-lg',
+	'text-xl': 'text-theme-xl',
+	'text-2xl': 'text-title-xs',
+	'text-3xl': 'text-title-sm',
+	'text-4xl': 'text-title-md',
+	'text-5xl': 'text-title-lg',
+	'text-[10px]': 'text-theme-2xs',
+	rounded: 'rounded-sm',
+	'rounded-md': 'rounded-lg',
+	'rounded-3xl': 'rounded-2xl',
+};
+
+const withFix = (token: string) => (SCALE_INSTEAD[token] ? `${token} (use ${SCALE_INSTEAD[token]})` : token);
+
+/** Border radii outside the four values of the scale. */
+export const offScaleRadii = (files: SourceFile[]): Offenders =>
+	collect(files, ({ contents }) =>
+		stringLiterals(contents).flatMap((literal) =>
+			[...literal.matchAll(RADIUS)].filter(([, size]) => !size || !RADII.includes(size)).map(([token]) => withFix(token)),
+		),
+	);
+
+/** Font sizes from the raw Tailwind scale instead of the design system tokens. */
+export const rawTypeScale = (files: SourceFile[]): Offenders =>
+	collect(files, ({ contents }) => stringLiterals(contents).flatMap((literal) => [...literal.matchAll(RAW_TYPE)].map(([token]) => withFix(token))));
+
+/* -------------------------------------------------------------------------------------------- */
+
+/**
+ * Leftovers of the Account Genius kit, which lived inside someone else's page: a Tailwind prefix
+ * (`ag:`) and component variables generated by its PHP (`--ag-*`). Here the kit is ours, so
+ * neither has a reason to exist; a leftover is a class or a colour that silently does nothing.
+ */
+export const accountGeniusLeftovers = (files: SourceFile[]): Offenders =>
+	collect(files, ({ contents }) => [
+		...stringLiterals(contents).flatMap((literal) => [...literal.matchAll(/(?<![\w-])ag:[a-z[(]/g)].map(() => 'ag: prefix')),
+		...[...contents.matchAll(/--ag-[a-z]/g)].map(() => '--ag-* variable'),
+	]);
+
+/* -------------------------------------------------------------------------------------------- */
+
+/**
+ * Reading information out of WordPress markup. The interface reads the API (AGENTS.md, section
+ * 1): the menu, the toolbar and the notices come from routes or from the JSON the PHP prints.
+ * Mounting into an element or moving `#wpcontent` into the shell is not reading, and is allowed.
+ */
+const WP_MARKUP = /\bDOMParser\b|#adminmenu\b|#wpadminbar\b|['"`]\.(?:notice|update-nag|wrap)\b/g;
+
+export const wordpressMarkupReads = (files: SourceFile[]): Offenders =>
+	collect(files, ({ contents }) => [...contents.matchAll(WP_MARKUP)].map(([token]) => token.replace(/^['"`]/, '')));

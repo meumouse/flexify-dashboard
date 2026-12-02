@@ -9,7 +9,8 @@ Quando uma regra aqui conflitar com o que o código faz hoje, **a regra ganha** 
 
 **API First.** O frontend nunca lê a tela; lê a API.
 
-- **Frontend:** React + TypeScript, Tailwind CSS v4, Vite. Fica em `app/src/react`.
+- **Frontend:** Vue 3 + TypeScript 6, Pinia (com Pinia Colada para dados do servidor), Tailwind CSS v4, Vite. Fica em `app/src`. Referência visual: [TailAdmin](https://demo.tailadmin.com/). O plano em curso está em [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md).
+- **Legado em migração:** `app/src/react` é o frontend React, sendo substituído tela a tela até a 2.1.0. Cada entrada do build é de um framework só (`app/build/entries.ts`); nada novo é escrito em React.
 - **Backend:** PHP expondo rotas REST. Fica em `admin/src/Rest`, namespace `MeuMouse\Flexify_Dashboard\Rest`.
 - **Namespace REST:** `flexify-dashboard/v1`. Rotas do núcleo (`wp/v2/…`) e do WooCommerce (`wc/v3/…`) são usadas direto quando dão conta.
 - **Quando o WordPress não fornece a rota que a tela precisa, ela é construída** em `admin/src/Rest`, com `permission_callback`, sanitização dos argumentos e paginação nos cabeçalhos `X-WP-Total` / `X-WP-TotalPages`.
@@ -34,9 +35,9 @@ Referências: [WordPress REST API](https://developer.wordpress.org/rest-api/refe
 
 ## 2. Componentes
 
-**Todo controle de interface é componente React do kit.** Código de tela não escreve controle HTML cru.
+**Todo controle de interface é componente Vue do kit.** Código de tela não escreve controle HTML cru.
 
-Proibido em `app/src/react/features`, `shell` e `data`:
+Proibido fora de `app/src/ui`:
 
 ```
 <select>   <input type="checkbox">   <input type="radio">
@@ -45,7 +46,7 @@ Proibido em `app/src/react/features`, `shell` e `data`:
 
 Classe que estiliza controle nativo (`accent-brand-500`) também não, pela mesma razão: ela só existe porque alguém usou o controle cru.
 
-O lugar de um controle nativo é dentro do kit, em `app/src/react/form`, embrulhado num componente. É lá que `<input>` e `<button>` nativos podem aparecer.
+O lugar de um controle nativo é dentro do kit, em `app/src/ui`, embrulhado num componente. É lá que `<input>` e `<button>` nativos podem aparecer.
 
 | Precisa de | Use |
 |---|---|
@@ -57,7 +58,9 @@ O lugar de um controle nativo é dentro do kit, em `app/src/react/form`, embrulh
 | Texto, número, data, senha | `Input` |
 | Texto longo | `Textarea` |
 | Texto formatado | `RichText` |
-| Arquivo do disco | `useFilePicker` |
+| Arquivo do disco | `FileUpload` |
+
+**Sobreposições usam a plataforma.** Modal e sheet são `<dialog>` aberto com `showModal()`; menu, filtro e tooltip são `popover` posicionados por CSS anchor positioning. Nada de biblioteca headless, focus trap manual, `role="dialog"` em `<dialog>` ou trava de rolagem com `overflow: hidden` no `body`. Os detalhes de cada padrão estão nos guias do [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (`dialog`, `navigation-drawer`, `viewport-aware-dropdowns`), consultados antes de escrever o componente.
 
 **Rótulo:** `Input`, `Select` e `Textarea` têm `label` próprio, que associa o rótulo ao campo. `Field` é só para o que **não** é campo (um seletor customizado, um editor) — e aí o controle interno precisa de `aria-label`.
 
@@ -67,7 +70,9 @@ O lugar de um controle nativo é dentro do kit, em `app/src/react/form`, embrulh
 
 ## 3. Como o código é escrito
 
-**Código-fonte em inglês.** Nome de variável, função, classe, arquivo, e **todo comentário**. Vale para TypeScript, PHP e CSS. A documentação em `docs/` e este arquivo ficam em português; o código, não.
+**Código-fonte em inglês.** Nome de variável, função, classe, arquivo, e **todo comentário**. Vale para TypeScript, Vue, PHP e CSS. A documentação em `docs/` e este arquivo ficam em português; o código, não.
+
+**Toda API pública tem TSDoc.** Componente do kit (cada prop e evento), store, composable, função de `core/` e o contrato de widgets dizem o que recebem, o que devolvem e o caso que não é óbvio. É a documentação que o editor mostra a quem vai usar a peça, e a que não envelhece longe do código.
 
 **Comentário diz por quê, não o quê.** O código já diz o que faz. O comentário existe para o que não está escrito: a razão da escolha, o caso que obrigou aquela linha, a consequência de mudar.
 
@@ -94,20 +99,27 @@ Cada peça tem uma razão para existir e um motivo para mudar.
 - **Aberto para extensão.** Variação nova entra por prop ou por registro, não por `if` novo no meio do componente.
 - **Substituição.** Componente do kit aceita as props do elemento que ele embrulha, para poder ser usado onde o elemento seria.
 - **Interface enxuta.** Props que ninguém usa não existem. Hook não devolve o que a tela não pede.
-- **Inversão de dependência.** Tela fala com `useRest()`, não com `fetch`. Tela fala com `useConfirm()`, não com `window.confirm`.
+- **Inversão de dependência.** Tela fala com o cliente de `core/api`, não com `fetch`. Tela fala com `useConfirm()`, não com `window.confirm`.
 
-**Reaproveite antes de escrever.** Antes de criar componente, hook ou método: procure. O kit tem 30 componentes, `@/react/data` tem os genéricos de dados, `@/shared` tem o que não é de framework nenhum. Terceira repetição de um trecho é sinal de que ele vira peça — a segunda, não necessariamente.
+**Reaproveite antes de escrever.** Antes de criar componente, composable ou método: procure. O kit (`@/ui`) tem os componentes, `@/composables` os comportamentos, `@/shared` o que não é de framework nenhum. Terceira repetição de um trecho é sinal de que ele vira peça — a segunda, não necessariamente.
 
 **Onde cada coisa mora**
 
 | Camada | Lugar | O que pode |
 |---|---|---|
-| Kit de UI | `app/src/react/ui`, `app/src/react/form` | HTML nativo, nenhuma regra de negócio, nenhuma chamada de rede |
-| Genéricos de dados | `app/src/react/data` | Componentes que falam com a API de forma genérica |
-| Telas | `app/src/react/features/<tela>` | Compõe kit e hooks; não desenha controle cru |
-| Casca | `app/src/react/shell` | Barra, menu, busca, avisos |
+| Kit de UI | `app/src/ui` | HTML nativo, nenhuma regra de negócio, nenhuma chamada de rede |
+| Gráficos | `app/src/charts` | Desenhar séries; nenhuma chamada de rede |
+| Núcleo | `app/src/core` | Cliente REST, dados que o PHP imprime, i18n, erros |
+| Estado | `app/src/stores` | Pinia: sessão, preferências, casca, layout do dashboard |
+| Comportamentos | `app/src/composables` | Lógica reaproveitável de Vue, sem desenho |
+| Casca | `app/src/shell` | Sidebar, barra superior, busca, avisos, barra inferior e gaveta do celular |
+| Widgets | `app/src/widgets` | Registro e renderizadores de widgets do dashboard |
+| Telas | `app/src/modules/<tela>` | Compõe kit, stores e composables; não desenha controle cru |
+| Entradas | `app/src/entries` | Uma por tela do wp-admin; só monta |
 | Sem framework | `app/src/shared` | Cálculo puro, reaproveitado por qualquer lado |
 | Rotas REST | `admin/src/Rest` | Permissão, sanitização, resposta |
+
+**WooCommerce é opcional.** Tudo o que depende dele mora em `modules/woocommerce` (e no PHP, atrás de `class_exists( 'WooCommerce' )`): rotas, entradas, itens de menu e widgets. Sem o WooCommerce nada disso é registrado nem baixado, e o resto do painel funciona igual.
 
 ---
 
@@ -170,7 +182,18 @@ Duas armadilhas que já custaram caro aqui:
 - **768px:** duas colunas onde fazia sentido ter duas.
 - **1440px:** o layout cheio.
 
-"Funciona no meu monitor" não é verificação. Abrir nas três é.
+"Funciona no meu monitor" não é verificação. Abrir nas três é — e o e2e abre: os três projetos do Playwright são essas três larguras.
+
+**No celular, o painel é um aplicativo.** Barra inferior com os destinos principais, sheet para o resto, lista → detalhe em pilha com voltar por gesto, áreas seguras (`env(safe-area-inset-*)`), `dvh` e alvos de toque de 44 px ou mais. Componentes se adaptam ao próprio espaço com **container queries**; `@media` fica para o que é de fato da janela (a casca).
+
+### Navegadores
+
+Recurso **Baseline widely available** é usado sem fallback. Recurso **Baseline newly available** é usado com o fallback que o guia do modern-web-guidance indicar para ele, e só se esse fallback não passar de umas 20 linhas e não trouxer dependência; se passar, a solução é outra. Antes de usar um recurso de plataforma novo, consulte o guia dele:
+
+```bash
+npx -y modern-web-guidance@latest search "<o que vai construir>"
+npx -y modern-web-guidance@latest retrieve "<id>"
+```
 
 ---
 
@@ -207,8 +230,11 @@ Para tarefa de vários passos, diga o plano antes: passo → como verifica.
 ## 8. Antes de commitar
 
 ```bash
-cd app && npm run typecheck && npm test && npx vite build
+npm run check      # vue-tsc + tsc do legado, Vitest, build
+npm run test:e2e   # Playwright no site local, com e sem WooCommerce
 ```
+
+**Toda mudança de tela vem com e2e.** O spec abre a tela no WordPress de verdade, nas três larguras, faz o fluxo que mudou, roda o axe na parte que desenhamos e confere que não há rolagem horizontal. O e2e precisa de `FLEXIFY_DASHBOARD_WP_CLI` no `.env` da raiz (veja `.env.example`); ele cria um administrador de teste, liga ou desliga o WooCommerce e, no fim, devolve o site como encontrou.
 
 PHP alterado: `php -l` em cada arquivo.
 
@@ -228,15 +254,16 @@ String nova visível ao usuário: regenerar o POT e traduzir (`languages/`, veja
 
 ## 9. Testes que seguram padrão
 
-Alguns padrões aqui são verificados por teste, porque comentário não segura nada:
+Alguns padrões aqui são verificados por teste, porque comentário não segura nada. Ficam em `app/tests/conventions`, leem o código como texto (`.vue`, `.ts`, `.js` de `app/src`, menos o legado React) e falham dizendo o que usar no lugar:
 
-- `app/src/react/ui/icons.test.ts` — falha se um nome de ícone não tiver arquivo em `assets/icons`.
-- `app/src/react/ui/scales.test.ts` — falha se aparecer raio fora da escala ou tamanho de fonte da escala crua do Tailwind. A mensagem diz qual classe usar no lugar.
-- `app/src/react/form/controls.test.ts` — falha se um controle HTML cru aparecer fora de `app/src/react/form`. A mensagem diz qual componente usar no lugar.
+- controle HTML cru, ou classe que estiliza controle nativo, fora de `app/src/ui`;
+- raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
+- sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`);
+- leitura de markup do WordPress (`DOMParser`, `#adminmenu`, `#wpadminbar`, `.notice`…).
 
-Os três leem o código como texto, com `app/tests/source-tree.ts`, que varre `app/src/react` e também `app/src/shared` — é de lá que vêm as classes compartilhadas, então é lá que elas se escondem.
+Cada regra é uma função pura que roda duas vezes: sobre violações escritas no próprio teste, para **provar que pega alguma coisa**, e sobre a árvore real, onde não pode achar nada. Regra nova segue o mesmo formato. Um teste que varre a árvore errada passa sem olhar nada — por isso há também um teste que confere que o leitor achou arquivos.
 
-Ao escrever um teste desses, **prove que ele pega alguma coisa**: insira a violação, veja falhar, tire. Um teste que varre a árvore errada passa sem olhar nada.
+O legado React mantém os testes dele (`app/src/react/**/{icons,scales,controls}.test.ts`) até ser removido.
 
 ---
 
@@ -250,4 +277,5 @@ Ao escrever um teste desses, **prove que ele pega alguma coisa**: insira a viola
 | Ambiente, build, traduções | [docs/desenvolvimento.md](docs/desenvolvimento.md) |
 | API de cartões do painel | [docs/dashboard-card-api.md](docs/dashboard-card-api.md) |
 | WooCommerce | [docs/woocommerce.md](docs/woocommerce.md) |
-| Plano de padronização (em curso) | [docs/planejamento-padronizacao-ui-api.md](docs/planejamento-padronizacao-ui-api.md) |
+| Plano de padronização | [docs/planejamento-padronizacao-ui-api.md](docs/planejamento-padronizacao-ui-api.md) |
+| Plano da 2.1.0 em Vue (em curso) | [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md) |

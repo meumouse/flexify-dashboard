@@ -1,10 +1,14 @@
 {
 	"name": "flexify-dashboard-plugin",
 	"private": true,
-	"version": "4.0.0",
+	"version": "2.1.0",
 	"scripts": {
 		"build:app": "npm run build --prefix app",
 		"build:zip": "powershell -ExecutionPolicy Bypass -File scripts/build-plugin-zip.ps1",
-		"release": "npm run build:app && npm run build:zip"
+		"release": "npm run build:app && npm run build:zip",
+		"typecheck": "npm run typecheck --prefix app",
+		"test": "npm test --prefix app",
+		"test:e2e": "npm run test:e2e --prefix app",
+		"check": "npm run check --prefix app"
 	}
 }

@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest';
+import {
+	accountGeniusLeftovers,
+	nativeControlStyling,
+	offScaleRadii,
+	rawControls,
+	rawTypeScale,
+	sourceFiles,
+	wordpressMarkupReads,
+	type SourceFile,
+} from './rules';
+
+/**
+ * Each rule runs twice: over deliberate violations, to prove it catches them, and over the real
+ * tree, where it must find nothing. AGENTS.md lists the rules and what to use instead.
+ */
+
+const tree = sourceFiles();
+
+const screen = (contents: string): SourceFile => ({ path: 'modules/example/Example.vue', contents });
+
+describe('the source walker', () => {
+	it('reads the Vue application and skips the React tree', () => {
+		const paths = tree.map(({ path }) => path);
+
+		expect(paths.length).toBeGreaterThan(0);
+		expect(paths.some((path) => path.startsWith('react/'))).toBe(false);
+	});
+});
+
+describe('raw controls', () => {
+	it('are caught outside the kit', () => {
+		const violations = [
+			screen('<template><select v-model="value"><option>1</option></select></template>'),
+			screen('<template><input type="checkbox" v-model="on" /></template>'),
+			screen(`<template><input class="x" type='file' /></template>`),
+		];
+
+		expect(rawControls(violations)).toEqual({
+			'select (use Select)': ['modules/example/Example.vue'],
+			'checkbox (use Checkbox)': ['modules/example/Example.vue'],
+			'file (use FileUpload)': ['modules/example/Example.vue'],
+		});
+	});
+
+	it('are allowed inside the kit', () => {
+		expect(rawControls([{ path: 'ui/Select.vue', contents: '<select></select>' }])).toEqual({});
+	});
+
+	it('do not appear in the application', () => {
+		expect(rawControls(tree)).toEqual({});
+	});
+});
+
+describe('native control styling', () => {
+	it('is caught outside the kit', () => {
+		expect(nativeControlStyling([screen('<div class="accent-brand-500" />')])).toEqual({ 'accent-brand-500': ['modules/example/Example.vue'] });
+	});
+
+	it('does not appear in the application', () => {
+		expect(nativeControlStyling(tree)).toEqual({});
+	});
+});
+
+describe('border radius', () => {
+	it('outside the scale is caught, with the value to use instead', () => {
+		const offenders = offScaleRadii([screen('<div class="rounded-md p-2" /><div class="rounded" /><div class="rounded-[7px]" />')]);
+
+		expect(Object.keys(offenders).sort()).toEqual(['rounded (use rounded-sm)', 'rounded-[7px]', 'rounded-md (use rounded-lg)']);
+	});
+
+	it('inside the scale, on any side, passes', () => {
+		expect(offScaleRadii([screen('<div class="rounded-2xl rounded-t-xl rounded-full lg:rounded-lg" />')])).toEqual({});
+	});
+
+	it('stays on the scale in the application', () => {
+		expect(offScaleRadii(tree)).toEqual({});
+	});
+});
+
+describe('type scale', () => {
+	it('from raw Tailwind is caught, with the token to use instead', () => {
+		expect(rawTypeScale([screen('<p class="text-sm text-gray-500 text-left" />')])).toEqual({
+			'text-sm (use text-theme-sm)': ['modules/example/Example.vue'],
+		});
+	});
+
+	it('uses only design system tokens in the application', () => {
+		expect(rawTypeScale(tree)).toEqual({});
+	});
+});
+
+describe('Account Genius leftovers', () => {
+	it('are caught: the ag: prefix and --ag-* variables', () => {
+		expect(accountGeniusLeftovers([screen('<div class="ag:flex ag:bg-(--ag-card-bg)" />')])).toEqual({
+			'ag: prefix': ['modules/example/Example.vue'],
+			'--ag-* variable': ['modules/example/Example.vue'],
+		});
+	});
+
+	it('do not remain in the application', () => {
+		expect(accountGeniusLeftovers(tree)).toEqual({});
+	});
+});
+
+describe('WordPress markup reads', () => {
+	it('are caught', () => {
+		const violations = [
+			screen("const doc = new DOMParser().parseFromString(html, 'text/html');"),
+			screen("document.querySelector('#adminmenu')"),
+			screen("document.querySelectorAll('.notice')"),
+		];
+
+		expect(Object.keys(wordpressMarkupReads(violations)).sort()).toEqual(['#adminmenu', '.notice', 'DOMParser']);
+	});
+
+	it('do not happen in the application', () => {
+		expect(wordpressMarkupReads(tree)).toEqual({});
+	});
+});
