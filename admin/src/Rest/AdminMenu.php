@@ -127,10 +127,18 @@ class AdminMenu {
 
 		$title = self::split_title( isset( $entry[0] ) ? $entry[0] : '' );
 
+		/*
+		 * A parent with children links to its first child, as WordPress prints it. The parent's
+		 * own slug may have no page behind it: `woocommerce` is registered without a callback,
+		 * and `admin.php?page=woocommerce` dies with "Cannot load woocommerce.".
+		 */
+		$children = isset( $submenu[ $file ] ) ? array_values( (array) $submenu[ $file ] ) : array();
+		$first = isset( $children[0][2] ) ? (string) $children[0][2] : '';
+
 		return array(
 			'id' => isset( $entry[5] ) && '' !== $entry[5] ? $entry[5] : self::id_for( $file ),
 			'name' => $title['name'],
-			'url' => self::url_for( $file ),
+			'url' => '' !== $first ? self::url_for( $first, $file ) : self::url_for( $file ),
 			'notifications' => $title['count'],
 			'icon' => self::icon_for( isset( $entry[6] ) ? $entry[6] : '' ),
 			'classes' => array_values( array_filter( $classes ) ),

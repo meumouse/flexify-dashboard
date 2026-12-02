@@ -58,6 +58,30 @@ test('desktop: the sidebar navigates and collapses to a rail that is remembered'
 	await expect(page.locator(SIDEBAR).getByRole('link', { name: 'Media', exact: true })).toBeVisible();
 });
 
+test('every top-level menu item links to a page that loads', async ({ page }) => {
+	await openAdmin(page);
+
+	const items = await page.locator('#fd-admin-menu').evaluate((tag) => JSON.parse(tag.textContent ?? '[]') as { type?: string; name?: string; url?: string }[]);
+	const links = items.filter((item) => item.type !== 'separator' && item.url?.startsWith(new URL(page.url()).origin));
+
+	expect(links.length).toBeGreaterThan(5);
+
+	if (wooActive()) {
+		expect(links.map((item) => item.name)).toContain('WooCommerce');
+	}
+
+	/*
+	 * A parent whose slug has no page of its own (WooCommerce, Marketing) must link to its first
+	 * child: `admin.php?page=woocommerce` answers 500 with "Cannot load woocommerce.".
+	 */
+	for (const { name, url } of links) {
+		const response = await page.request.get(url as string);
+
+		expect(response.status(), `${name} → ${url}`).toBeLessThan(400);
+		expect(await response.text(), `${name} → ${url}`).not.toMatch(/Cannot load |Sorry, you are not allowed to access this page/);
+	}
+});
+
 test('the search palette opens with the keyboard and goes to a menu entry', async ({ page, isMobile }) => {
 	await openAdmin(page);
 
