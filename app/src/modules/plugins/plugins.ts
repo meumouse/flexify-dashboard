@@ -144,6 +144,17 @@ export function formatInstalls(count?: number): string {
 }
 
 /**
+ * The icon of a directory plugin, sharpest first, as the installed list picks it.
+ *
+ * @param plugin Directory search result.
+ */
+export function repoIcon(plugin: RepoPlugin): string {
+	const icons = plugin.icons ?? {};
+
+	return icons.svg || icons['2x'] || icons['1x'] || icons.default || '';
+}
+
+/**
  * Stars out of five, to one decimal, for a rating out of a hundred, which is how the directory rates.
  *
  * @param rating 0–100.

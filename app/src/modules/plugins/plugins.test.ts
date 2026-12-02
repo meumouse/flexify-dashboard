@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { button, mountForTest, printBootPage, settle, stubFetch } from '@/modules/users/testing';
 import PluginsApp from './PluginsApp.vue';
-import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, siteHost, starFill, starsOf, type Extension, type Plugin } from './plugins';
+import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, repoIcon, siteHost, starFill, starsOf, type Extension, type RepoPlugin, type Plugin } from './plugins';
 import { routes } from './routes';
 
 const plugin = (name: string, file: string, folder: string, active: boolean, update = false): Plugin => ({
@@ -325,5 +325,16 @@ describe('star ratings', () => {
 	it('fills each star up to the rating', () => {
 		expect([1, 2, 3, 4, 5].map((index) => starFill(4.6, index))).toEqual([1, 1, 1, 1, expect.closeTo(0.6)]);
 		expect([1, 2, 3].map((index) => starFill(1.5, index))).toEqual([1, 0.5, 0]);
+	});
+});
+
+describe('directory icons', () => {
+	const found = (icons?: Record<string, string>): RepoPlugin => ({ slug: 'x', name: 'X', short_description: '', author: '', version: '1.0', icons });
+
+	it('picks the sharpest icon a directory plugin has', () => {
+		expect(repoIcon(found({ '1x': 'a.png', '2x': 'b.png' }))).toBe('b.png');
+		expect(repoIcon(found({ svg: 'c.svg', '1x': 'a.png' }))).toBe('c.svg');
+		expect(repoIcon(found({ default: 'd.png' }))).toBe('d.png');
+		expect(repoIcon(found())).toBe('');
 	});
 });

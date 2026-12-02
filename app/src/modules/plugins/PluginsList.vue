@@ -144,5 +144,5 @@ async function onUpload(file: File): Promise<void> {
 		<FileUpload accept=".zip,application/zip" :disabled="upload.isLoading.value" :hint="upload.isLoading.value ? __('Uploading…') : __('A .zip file')" @select="onUpload" />
 	</Modal>
 
-	<PluginDetails :plugin="open" :section="details?.section" @close="details = null" />
+	<PluginDetails :slug="open?.details_slug ?? null" :name="open?.Name" :icon="open?.icon" :plugin="open" :section="details?.section" @close="details = null" />
 </template>

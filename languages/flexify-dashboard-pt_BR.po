@@ -11648,3 +11648,7 @@ msgstr "Nome da zona"
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:110
 msgid "Zone saved"
 msgstr "Zona salva"
+
+#, javascript-format
+msgid "View details of %s"
+msgstr "Ver detalhes de %s"

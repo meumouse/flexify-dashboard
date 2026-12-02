@@ -16,28 +16,35 @@ import { formatDay, formatInstalls, sectionLabel, type Plugin } from './plugins'
 /**
  * "View details": the plugin's card in the directory (or in its own updater), which the legacy screen
  * shows in a thickbox — read from the API and drawn here instead. A side panel on wide screens, a
- * bottom sheet on a phone.
+ * bottom sheet on a phone. It opens for an installed plugin and for one found in the directory; what
+ * the latter can do (install, activate) comes in through the `actions` slot.
  */
 
 const props = withDefaults(
 	defineProps<{
-		/** The plugin whose card is open; `null` closes it. */
-		plugin: Plugin | null;
+		/** Directory slug of the card to show; `null` closes it. */
+		slug: string | null;
+		/** Shown as the title until the card answers. */
+		name?: string;
+		/** Drawn when the card has no banner. */
+		icon?: string;
+		/** The installed copy, when there is one: it is what can be updated from here. */
+		plugin?: Plugin | null;
 		/** Section to open on; the update link opens on the changelog, as core does. */
 		section?: string;
 	}>(),
-	{ section: 'description' },
+	{ name: '', icon: '', plugin: null, section: 'description' },
 );
 
 const emit = defineEmits<{ close: [] }>();
 
 const phone = useMediaQuery('(max-width: 639px)');
-const information = usePluginInformation(() => props.plugin?.details_slug ?? null);
+const information = usePluginInformation(() => props.slug);
 const { update } = usePluginActions();
 const picked = ref<string | null>(null);
 
 watch(
-	() => props.plugin?.slug,
+	() => props.slug,
 	() => (picked.value = null),
 );
 
@@ -49,7 +56,7 @@ const shown = computed({
 });
 const tabs = computed(() => names.value.map((name) => ({ value: name, label: sectionLabel(name) })));
 const banner = computed(() => info.value?.banners?.low || info.value?.banners?.high || '');
-const title = computed(() => htmlToText(info.value?.name || props.plugin?.Name || ''));
+const title = computed(() => htmlToText(info.value?.name || props.name));
 
 const facts = computed(() =>
 	info.value
@@ -65,7 +72,7 @@ const facts = computed(() =>
 );
 
 const open = computed({
-	get: () => props.plugin !== null,
+	get: () => props.slug !== null,
 	set: (value: boolean) => {
 		if (!value) {
 			emit('close');
@@ -89,7 +96,7 @@ const open = computed({
 
 			<template v-else>
 				<img v-if="banner" :src="banner" alt="" class="aspect-[772/250] w-full rounded-xl object-cover" />
-				<PluginIcon v-else :src="plugin?.icon" :size="64" />
+				<PluginIcon v-else :src="icon" :size="64" />
 
 				<div class="rounded-xl border border-ui-border p-4">
 					<DescriptionList :items="facts" :columns="2" />
@@ -105,12 +112,13 @@ const open = computed({
 			</template>
 		</div>
 
-		<template v-if="info?.homepage || plugin?.has_update" #footer>
+		<template v-if="info?.homepage || plugin?.has_update || $slots.actions" #footer>
 			<div class="flex flex-wrap justify-end gap-2">
 				<Button v-if="info?.homepage" variant="outline" icon-end="arrow-up-right" :href="info.homepage" target="_blank">{{ __('Plugin homepage') }}</Button>
 				<Button v-if="plugin?.has_update" icon="refresh-cw" :loading="update.isLoading.value" @click="update.mutate(plugin.slug)">
 					{{ sprintf(__('Update to %s'), plugin.new_version ?? '') }}
 				</Button>
+				<slot name="actions" />
 			</div>
 		</template>
 	</Drawer>
