@@ -15,6 +15,17 @@
 @import 'tailwindcss/utilities.css' layer(fd-isolation-scope) source(none);
 @import './isolation/after.css' layer(fd-isolation);
 
+/*
+ * Pointer on whatever can be clicked or opened. Tailwind v4's preflight sets no cursor, so buttons
+ * and selects fall back to the browser's arrow. Zero specificity and the utilities' layer: any
+ * `cursor-*` class on a component (`cursor-not-allowed`, `cursor-progress`) still wins.
+ */
+@layer fd-isolation-scope {
+	:where(a[href], button:not(:disabled), select:not(:disabled), [role='button']:not([aria-disabled='true']), [role='option']:not([aria-disabled='true']), summary) {
+		cursor: pointer;
+	}
+}
+
 /* The kit's tokens and component variables, on the Flexify palette. */
 @import '../../ui/styles/theme.css';
 @import '../../ui/styles/components.css';
