@@ -13,9 +13,11 @@ import RecentPostsCard from './cards/RecentPostsCard.vue';
 import ScheduledPostsCard from './cards/ScheduledPostsCard.vue';
 import ServerHealthCard from './cards/ServerHealthCard.vue';
 import StoreChannelsCard from './cards/StoreChannelsCard.vue';
+import StoreInboxCard from './cards/StoreInboxCard.vue';
 import StoreMetricsCard from './cards/StoreMetricsCard.vue';
 import StoreRecentOrdersCard from './cards/StoreRecentOrdersCard.vue';
 import StoreRevenueCard from './cards/StoreRevenueCard.vue';
+import StoreSetupCard from './cards/StoreSetupCard.vue';
 import StoreTargetCard from './cards/StoreTargetCard.vue';
 import StoreTopProductsCard from './cards/StoreTopProductsCard.vue';
 import TrafficCard from './cards/TrafficCard.vue';
@@ -70,6 +72,8 @@ const NATIVE: Native[] = [
 	{ id: 'woo-monthly-target', title: __('Monthly target'), category: 'ecommerce', width: 4, priority: 40, component: StoreTargetCard, plugins: WOO },
 	{ id: 'woo-sales-channels', title: __('Sales by channel'), category: 'ecommerce', width: 8, priority: 50, component: StoreChannelsCard, plugins: WOO },
 	{ id: 'woo-recent-orders', title: __('Recent orders'), category: 'ecommerce', width: 12, priority: 60, component: StoreRecentOrdersCard, plugins: WOO },
+	{ id: 'woo-setup-tasks', title: __('Store setup'), category: 'ecommerce', width: 4, priority: 70, component: StoreSetupCard, plugins: WOO, capabilities: ['manage_woocommerce'] },
+	{ id: 'woo-inbox', title: __('Store inbox'), category: 'ecommerce', width: 8, priority: 80, component: StoreInboxCard, plugins: WOO, capabilities: ['manage_woocommerce'] },
 ];
 
 export function registerNativeCards(): void {
