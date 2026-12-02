@@ -1,0 +1,292 @@
+# Plano: gestão completa do WooCommerce no Flexify Dashboard
+
+> **Situação:** em execução desde 02/12/2026, com as recomendações da seção 6 aprovadas. O andamento de cada fase está na seção 8.
+> **Objetivo:** gerir a loja inteira pelo painel Vue — configurações, catálogo, pedidos, clientes, relatórios, estoque e ferramentas — sem abrir as telas nativas do WooCommerce para o dia a dia, e sem quebrar as extensões que penduram coisas nelas.
+> **Base analisada:** WooCommerce **11.3.1** (`wp-content/plugins/woocommerce`) e a `release/2.1.0` do Flexify.
+
+Este plano segue o [AGENTS.md](../AGENTS.md): API First, nada lido do DOM, controles só do kit, WooCommerce opcional (`modules/woocommerce` e `class_exists( 'WooCommerce' )`), e2e em três larguras com e sem WooCommerce.
+
+---
+
+## 1. O que já existe
+
+Feito na Fase 5 do [plano da 2.1.0](planejamento-frontend-vue.md):
+
+| Área | Coberto | Onde |
+|---|---|---|
+| Produtos | Lista com abas, filtros, colunas, variações, edição rápida, ações em massa; editor (geral, preços, estoque, entrega, downloads, atributos, variações, vinculados, imagens, categorias, tags); duplicar | `modules/woocommerce/products`, `Rest/WooCommerceProducts.php` |
+| Taxonomias | Categorias, tags, atributos globais e termos | idem |
+| Cupons | Lista e editor | `products/CouponsView.vue` |
+| Pedidos | Lista, quadro por status, prévia, detalhe, notas, reembolso, ações do pedido, edição, criação manual, impressão, exportação CSV | `modules/woocommerce/orders`, `Rest/WooCommerceOrders.php` |
+| Dashboard | Receita, métricas, canais, meta, pedidos recentes, mais vendidos | `modules/dashboard/cards/Store*` |
+
+**O que falta, em uma frase:** tudo o que está em *WooCommerce → Configurações, Clientes, Relatórios/Analytics, Status, Marketing* e algumas peças do catálogo e do pedido que vieram nas versões 9.x–11.x (marcas, custo dos produtos, GTIN, avaliações, alertas de estoque, envios parciais).
+
+> Dívida encontrada na análise: [docs/woocommerce.md](woocommerce.md) ainda descreve as telas como React (`react/main/products.tsx`) e lista os filtros `react-products` / `react-orders`. Atualizar na Fase 0.
+
+---
+
+## 2. Inventário do WooCommerce 11.3.1
+
+### 2.1 Telas nativas
+
+| Menu | URL | Como é feita | Fonte de dados para nós |
+|---|---|---|---|
+| Início | `admin.php?page=wc-admin` | React (wc-admin) | `wc-admin/onboarding/tasks`, `wc-analytics/admin/notes` |
+| Pedidos | `page=wc-orders` / `edit.php?post_type=shop_order` | PHP | **já feito** |
+| Clientes | `page=wc-admin&path=/customers` | React | `wc-analytics/reports/customers`, `wc/v3/customers` |
+| Relatórios | `page=wc-reports` (legado) | PHP | `wc/v3/reports/*` (legado) |
+| Analytics | `page=wc-admin&path=/analytics/*` | React | `wc-analytics/reports/*` |
+| Marketing | `page=wc-admin&path=/marketing` | React | `wc-admin/marketing/*` |
+| Configurações | `page=wc-settings&tab=…&section=…` | PHP (`WC_Settings_Page`) + trechos React (Pagamentos, E-mails) | ver 2.3 |
+| Status | `page=wc-status&tab=status\|tools\|logs\|action-scheduler` | PHP | `wc/v3/system_status`, `system_status/tools`; logs e ações agendadas **sem rota** |
+| Extensões | `page=wc-addons` | React (marketplace) | fica nativo |
+| Produtos | `edit.php?post_type=product`, `product_attributes`, marcas, avaliações | PHP | parcialmente feito |
+
+### 2.2 APIs disponíveis
+
+| Namespace | Situação | Usar para |
+|---|---|---|
+| `wc/v3` | Estável, documentada | CRUD de produtos, variações, pedidos, notas, reembolsos, clientes, cupons, taxonomias, marcas, avaliações, classes de entrega, zonas e métodos de entrega, impostos e classes, gateways (com `settings`), configurações (`settings/{group}`), webhooks, `data/countries\|currencies\|continents`, `system_status` e ferramentas |
+| `wc-analytics` | Estável, usada pelo próprio Woo | Relatórios com intervalo, comparação e segmentos (`reports/revenue/stats`, `orders`, `products`, `variations`, `categories`, `coupons`, `taxes`, `downloads`, `stock`, `customers`, `performance-indicators`), `leaderboards`, exportação e importação de histórico |
+| `wc-admin` | Interna do Woo | `settings/payments` (ordem e provedores), `options`, `features`, `marketing/*`, `onboarding/*` |
+| `wc-admin-email` | Interna | `settings/email/send-preview`, `preview-subject` |
+| `wc/v4` | **Atrás da feature `rest-api-v4`, desligada por padrão** | Não usar como base. Só `fulfillments` não tem equivalente na v3 (ver Fase 7) |
+| `wc/store/v1` | Loja (front) | Não se aplica ao admin |
+
+### 2.3 Configurações: a peça que muda o plano
+
+Desde a **10.9**, o WooCommerce tem uma API **pública** que transforma qualquer aba de configuração legada num esquema canônico:
+
+- `Automattic\WooCommerce\Admin\Settings\LegacySettingsPageAdapter` — recebe um `WC_Settings_Page` e devolve `get_schema( $section )`.
+- `Automattic\WooCommerce\Admin\Settings\SettingsUISchema::from_legacy_settings()` — o conversor: grupos (a partir dos marcadores `title`/`sectionend`), campos com `id`, `label`, `type`, `description`, `value`, `options`, `customAttributes` (min/max/step), `visibility` (regras de mostrar/esconder) e o adaptador de gravação de cada campo.
+- `SettingsSectionRegistry` — seções registradas pelo jeito novo.
+
+Tipos normalizados: `text`, `email`, `url`, `tel`, `password`, `number`, `integer`, `textarea`, `checkbox`, `radio`, `select`, `array` (multiselect e países), `date`, `time`, `datetime-local`, `info`. Tipos que o Woo não conhece (`color`, `image_width`, `relative_date_selector`, `wc_bacs_accounts` e os de extensões) **passam com o tipo cru** — é aí que entra o fallback (seção 3.2).
+
+Consequência: **não vamos escrever uma tela por aba.** Escrevemos um renderizador de esquema e ele desenha Geral, Produtos, Contas, Avançado, Integração e as abas de extensões de terceiros de graça. Telas sob medida só onde o dado não é uma lista de campos: zonas de entrega, gateways, tabelas de impostos, e-mails.
+
+### 2.4 Recursos novos (9.x–11.x) e onde vivem
+
+| Recurso | Feature flag | Dado | Prioridade |
+|---|---|---|---|
+| Marcas (`product_brand`) | sempre | `wc/v3/products/brands` | alta |
+| Custo dos produtos (COGS) | `cost_of_goods_sold` | campos `cost_of_goods_sold` no produto/variação/pedido (`CogsAwareRestControllerTrait`) | média |
+| GTIN/UPC/EAN | sempre | `global_unique_id` no produto/variação | alta |
+| Avaliações | sempre | `wc/v3/products/reviews` | alta |
+| Alertas de "voltou ao estoque" | `StockNotifications` | **sem rota REST**; tabela própria + `NotificationQuery` | média |
+| Envios parciais (fulfillments) | `fulfillments` (beta) | só `wc/v4/fulfillments` | baixa, condicional |
+| Atribuição de origem | `order_attribution` | meta do pedido (já lida em `orders/{id}/context`) | feito |
+| Direito de arrependimento (UE) | `order_withdrawal` | meta/notas do pedido | baixa |
+| Editor de e-mail em blocos | `block_email_editor` | Gutenberg | **fica nativo** |
+| Ponto de venda | `point_of_sale` | app móvel | fica nativo |
+| Visibilidade do site (em breve) | sempre | `wc/v3/settings/site-visibility` | alta (simples) |
+
+---
+
+## 3. Arquitetura
+
+### 3.1 Como as telas entram
+
+O mesmo padrão de produtos e pedidos: **a URL nativa é tomada** por uma página `ModernScreen` que monta uma entrada Vue com rotas no hash, e `fd_classic=1` sempre devolve a tela nativa. Assim os links que extensões, e-mails e avisos apontam para `wc-settings&tab=shipping` continuam funcionando.
+
+| Entrada nova | Toma | Hash |
+|---|---|---|
+| `entries/store-settings.ts` | `page=wc-settings` (todas as abas) | `#/general`, `#/shipping/zones/3`, `#/checkout/bacs`, … espelhando `tab`/`section` |
+| `entries/customers.ts` | `page=wc-admin&path=/customers` | `#/`, `#/customer/12` |
+| `entries/analytics.ts` | `page=wc-admin&path=/analytics/*` e `page=wc-reports` | `#/revenue`, `#/products`, … |
+| `entries/store-status.ts` | `page=wc-status` | `#/status`, `#/tools`, `#/logs`, `#/scheduled-actions` |
+
+`wc-admin` é uma SPA React do Woo: tomar `path=/customers` exige impedir o app deles de montar naquela rota (desenfileirar `wc-admin-app` só quando o `path` é nosso). É o primeiro risco técnico (seção 7).
+
+Novas opções em **Configurações → WooCommerce**, como as que existem: `use_modern_store_settings`, `use_modern_customers`, `use_modern_analytics`, `use_modern_status`. Ligadas por padrão quando a fase fechar; o filtro `flexify-dashboard/woocommerce/page-enabled` passa a aceitar as novas páginas.
+
+### 3.2 Motor de configurações
+
+```
+PHP (admin)                              Vue
+───────────                              ───
+LegacySettingsPageAdapter::get_schema ─▶ SettingsSchemaForm (modules/woocommerce/settings)
+  + nossos acréscimos (tipos crus,          ├─ grupo → Section
+    navegação de abas e seções)             ├─ campo → controle do kit por tipo (registro, não if)
+                                            ├─ visibility → regras puras em shared/woo/settingsVisibility.ts
+WC_Admin_Settings::save_fields  ◀──────    └─ dirty tracking (useUnsavedChanges, já existe)
+  + do_action woocommerce_update_options_{tab}[_{section}]
+```
+
+- **Leitura:** a página de configurações é uma requisição do admin, então o PHP **imprime o esquema em JSON** (`<script type="application/json">`), como menu e avisos. É a regra "o que não cabe em rota" do AGENTS.md: várias extensões só registram a aba de configuração quando `is_admin()`, e uma rota REST devolveria a lista sem elas — resposta parcial em silêncio.
+- **Gravação:** endpoint em `admin-ajax.php` (onde `is_admin()` é verdadeiro e as abas de extensões existem), com nonce e `manage_woocommerce`. Ele monta a aba, chama `WC_Admin_Settings::save_fields()` com os campos da seção, dispara os mesmos `woocommerce_update_options_*` que o formulário nativo dispara e **devolve o esquema novo em JSON** — nada de HTML em volta. Erros de validação voltam por campo.
+- **Tipos:** registro `type → componente` (`text`→`Input`, `select`→`Select`, `array`→`EntityPicker`, `checkbox`→`Switch`/`Checkbox`, `radio`→`RadioGroup`, `color`→`ColorPicker`, `textarea`→`Textarea`, `info`→texto, `single_select_page`→busca de páginas). Extensões podem registrar renderizador para o tipo delas pelo sistema de hooks JS.
+- **Fallback:** campo de tipo desconhecido, ou seção que imprime HTML próprio (`woocommerce_admin_field_{type}` sem esquema), vira um aviso "Esta configuração é editada na tela clássica" com link `fd_classic=1` para aquela seção. Nunca se perde configuração por falta de componente.
+- Os campos `wc/v3/settings/{group}` ficam para quem precisar fora do admin (widgets, app); a tela não depende deles.
+
+### 3.3 Onde o código mora
+
+```
+app/src/modules/woocommerce/
+  settings/       motor de esquema + telas sob medida (shipping, payments, tax, emails)
+  customers/
+  analytics/
+  status/
+  products/       (já existe — recebe marcas, avaliações, importação)
+  orders/         (já existe — recebe envios parciais)
+app/src/shared/woo/   regras puras: visibilidade, períodos de relatório, CSV, taxas
+admin/src/Rest/WooCommerce*.php        rotas novas (logs, ações agendadas, chaves de API, alertas de estoque, importação)
+admin/src/Pages/WooCommerce/*Page.php  tomada das telas
+admin/src/Ajax/WooCommerceSettings.php gravação das configurações (admin-ajax)
+```
+
+### 3.4 Rotas que precisaremos criar
+
+| Rota (`flexify-dashboard/v1/woocommerce/…`) | Por quê |
+|---|---|
+| `settings/save` (admin-ajax) | seção 3.2 |
+| `logs`, `logs/{file}`, `logs/{file}/delete` | não há REST para o `LogHandlerFileV2`; leitura paginada por linhas |
+| `scheduled-actions`, `scheduled-actions/{id}/run\|cancel` | Action Scheduler não tem REST |
+| `api-keys` (CRUD) | o Woo só tem `wp_ajax_woocommerce_update_api_key`; segredo mostrado **uma vez** |
+| `stock-notifications` | tabela própria, sem REST |
+| `products/import` (lotes) e `products/export` | o importador CSV roda por AJAX em lotes no admin; a rota faz o mesmo com upload pela biblioteca de mídia |
+| `customers/{id}/summary` | estatísticas do cliente num lugar só (já existe parecido em `orders/{id}/context`) |
+
+---
+
+## 4. Fases
+
+Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem WooCommerce, três larguras, axe, sem rolagem horizontal), `php -l`, `composer dump-autoload --classmap-authoritative` quando houver classe nova, POT regenerado e **um commit por tela**.
+
+### Fase 0 — Fundação do módulo de loja
+
+- `ModernScreen` aceita tomar páginas `wc-admin&path=…` (prova de conceito em `/customers` com tela vazia).
+- Detecção de recursos impressa no `woocommerce-data`: HPOS, Analytics ligado, features (`cost_of_goods_sold`, `fulfillments`, `order_attribution`, `point_of_sale`…), versões. As telas leem isso, não testam rota por tentativa.
+- Mapa de capacidades por tela (`manage_woocommerce`, `view_woocommerce_reports`, `edit_shop_orders`, `manage_product_terms`).
+- Itens de menu e destinos da barra inferior para as telas novas.
+- Atualizar `docs/woocommerce.md` (React → Vue).
+- **Verifica:** e2e abre `wc-admin&path=/customers` e vê o ponto de montagem; com `fd_classic=1` vê o app do Woo; sem Woo, a URL não existe.
+
+### Fase 1 — Motor de configurações + abas simples
+
+- Esquema impresso, renderizador por registro, visibilidade, rascunho não salvo, gravação via admin-ajax, fallback.
+- Abas que saem só com o motor: **Geral, Produtos (todas as seções), Contas e privacidade, Visibilidade do site, Avançado** (configuração de páginas, recursos, REST legado), **Integração**, e as abas de extensões instaladas.
+- **Verifica:** unidade das regras de visibilidade e da conversão de valores; e2e muda moeda e posição do símbolo, salva, recarrega e confere; muda uma opção na tela nativa e vê no Vue (ida e volta); aba de um mu-plugin de teste com tipo desconhecido mostra o fallback.
+
+### Fase 2 — Entrega
+
+- Zonas: lista ordenável, regiões (países, estados, CEPs com curingas e faixas) por `wc/v3/data/countries`, métodos por zona com ativar/desativar e configurações da instância (o `settings` da `wc/v3/shipping/zones/{id}/methods` traz os campos — reaproveita o renderizador da Fase 1).
+- Classes de entrega (`products/shipping_classes`) e as opções da aba.
+- **Verifica:** e2e cria zona com estado + faixa de CEP, adiciona frete fixo com custo por classe, reordena, apaga.
+
+### Fase 3 — Pagamentos
+
+- Lista de provedores na ordem do checkout (`wc-admin/settings/payments` para ordem e provedores, `wc/v3/payment_gateways` para ligar/desligar e configurar), métodos offline (transferência com contas bancárias — tipo `wc_bacs_accounts`, componente próprio —, cheque, na entrega).
+- Onboarding do WooPayments e sugestões de provedores: **ficam no Woo**, com link.
+- **Verifica:** e2e liga BACS, adiciona conta, reordena gateways, confere na `wc/v3`.
+
+### Fase 4 — Impostos
+
+- Opções (motor), classes de imposto, tabela de taxas por classe com edição em grade, ordenação, importação e exportação CSV (`shared/woo/taxCsv.ts` puro e testado).
+- **Verifica:** unidade do CSV; e2e importa um CSV com duas taxas, edita uma, exporta e compara.
+
+### Fase 5 — E-mails
+
+- Lista de e-mails (destinatário, status, tipo), configurações de cada um e do remetente/modelo (motor, grupos `email_{id}`), pré-visualização (`wc-admin-email/settings/email/preview-subject` e a prévia do Woo) e envio de teste (`send-preview`).
+- Com `block_email_editor` ligado, o botão "Editar conteúdo" leva ao editor de blocos nativo.
+- **Verifica:** e2e desliga "Novo pedido", muda assunto, envia prévia (e-mail interceptado no fixture).
+
+### Fase 6 — Catálogo completo
+
+- Editor de produto: **marcas, GTIN (`global_unique_id`), custo (COGS, se ligado), datas agendadas de promoção, campos personalizados** (`wc/v3/products/custom-fields` para nomes, `meta_data` para valores).
+- Tela de **marcas** (taxonomia com imagem) e de **classes de entrega** (se não ficou na Fase 2).
+- **Avaliações:** lista, filtros por nota e status, aprovar/spam/lixeira, responder, verificadas.
+- **Importar/exportar CSV** de produtos, com mapeamento de colunas.
+- **Estoque:** relatório de estoque baixo/esgotado (`wc-analytics/reports/stock`) com edição em linha; alertas de "voltou ao estoque" (se o recurso estiver ativo).
+- **Verifica:** e2e por tela; importação de um CSV de três produtos (simples, variável, variação).
+
+### Fase 7 — Pedidos: o que falta
+
+- Envios parciais (`fulfillments`), **só quando a feature e a `wc/v4` estiverem ligadas** — senão, nada aparece.
+- Campos adicionais do checkout em blocos (Additional Checkout Fields) no detalhe e na edição.
+- Custo e margem por pedido (COGS).
+- Pedido de arrependimento (UE), se ligado.
+- **Verifica:** e2e com a feature ligada e desligada.
+
+### Fase 8 — Clientes
+
+- Lista com busca, filtros (país, gasto, nº de pedidos, último pedido) e colunas da `wc-analytics/reports/customers` (inclui visitantes); fallback para `wc/v3/customers` quando o Analytics estiver desligado.
+- Detalhe: dados, endereços editáveis, pedidos, downloads, gasto total, ticket médio, notas; criar cliente; ações (redefinir senha, abrir no editor de usuário).
+- **Verifica:** e2e cria cliente, edita endereço, abre pedido a partir dele.
+
+### Fase 9 — Analytics
+
+- Uma tela por relatório (Receita, Pedidos, Produtos, Variações, Categorias, Cupons, Impostos, Downloads, Estoque, Clientes) com o mesmo esqueleto: período + comparação no endereço, indicadores (`performance-indicators`), gráfico por intervalo, tabela paginada, segmentos, exportação (síncrona até o limite, por e-mail acima — como o Woo).
+- Visão geral com os indicadores e `leaderboards` escolhidos pelo usuário.
+- Configurações do Analytics: status excluídos e acionáveis, período padrão, **importação do histórico** (`reports/import` com progresso).
+- Gráficos: os SVG do kit; ApexCharts sob demanda só se um gráfico precisar (decisão D2 da 2.1.0).
+- **Verifica:** unidade de períodos e comparação (`shared/woo/reportPeriods.ts`); e2e troca período, compara, segmenta e exporta CSV.
+
+### Fase 10 — Status e ferramentas
+
+- Relatório do sistema (`wc/v3/system_status`) com "copiar para suporte".
+- Ferramentas (`system_status/tools` — limpar transients, regenerar lookups, etc.) com confirmação.
+- **Logs** (rota nova): arquivos por origem, leitura paginada, busca, apagar.
+- **Ações agendadas** (rota nova): fila por status, executar, cancelar, ver log.
+- **Webhooks** (`wc/v3/webhooks`) e **chaves da REST API** (rota nova).
+- **Verifica:** e2e roda uma ferramenta, cria e revoga chave (segredo visível só na criação), executa uma ação pendente.
+
+### Fase 11 — Início, Marketing e encerramento
+
+- Notas da caixa de entrada do Woo (`wc-analytics/admin/notes`) entram no painel de notificações da casca, com as ações delas.
+- Tarefas de configuração da loja (`onboarding/tasks`) como cartão do dashboard enquanto houver pendência.
+- Marketing: cupons já existem; canais e campanhas ficam no Woo, com link.
+- Desempenho (cada entrada sob demanda), documentação em `docs/woocommerce.md`, teste da matriz completa.
+
+---
+
+## 5. Ordem sugerida e tamanho
+
+| Bloco | Fases | Por quê |
+|---|---|---|
+| **1º — Configurações** | 0, 1, 2, 3 | Maior ganho por esforço: o motor desenha a maior parte das abas de uma vez, e entrega + pagamentos são o que lojista mexe ao montar a loja |
+| **2º — Operação diária** | 6, 8, 7 | Catálogo e clientes completam o dia a dia que produtos e pedidos já começaram |
+| **3º — Visão** | 9, 4, 5 | Analytics é a fase maior; impostos e e-mails mudam pouco depois de configurados |
+| **4º — Suporte** | 10, 11 | Usado com menos frequência; logs e ações agendadas exigem rotas novas |
+
+---
+
+## 6. Decisões em aberto
+
+| # | Decisão | Recomendação | Alternativas |
+|---|---|---|---|
+| W1 | Tomar as URLs nativas (`wc-settings`, `wc-admin&path=…`) ou criar páginas próprias do Flexify | **Tomar**, com `fd_classic=1` — mantém links de extensões e e-mails | Páginas `flexify-dashboard-store-*` e links nativos intactos |
+| W2 | Configurações: renderizador de esquema genérico ou telas sob medida por aba | **Genérico** sobre o `LegacySettingsPageAdapter` do Woo, sob medida só onde não é lista de campos | Tela por aba (mais bonita, muito mais código, quebra com extensões) |
+| W3 | Analytics desligado no Woo | Telas que dependem dele mostram o estado e o botão de ligar; Clientes cai para `wc/v3` | Exigir Analytics |
+| W4 | Recursos beta (fulfillments, `wc/v4`) | Só aparecem quando a feature está ligada; não ligar por nós | Ignorar até sair do beta |
+| W5 | Relatórios legados (`wc-reports`) | Redirecionar para Analytics | Manter a tela legada |
+| W6 | Marketplace, onboarding do WooPayments, editor de e-mail em blocos, POS | **Ficam nativos**, com link | Reescrever |
+
+---
+
+## 7. Riscos
+
+| Risco | Mitigação |
+|---|---|
+| Tomar `page=wc-admin&path=…` sem que o app React do Woo monte por cima | Prova de conceito na Fase 0 antes de qualquer tela |
+| `SettingsUISchema` é recente (10.9) e pode mudar | Tudo passa por uma classe nossa que adapta; teste de integração PHP que gera o esquema de todas as abas e falha se o formato mudar |
+| Extensões que salvam configuração em `woocommerce_update_options_*` lendo `$_POST` cru | O endpoint de gravação popula `$_POST` com os campos da seção antes de disparar os hooks, como o formulário nativo faria |
+| Campos HTML próprios de extensões | Fallback por seção para a tela clássica (3.2) |
+| Volume do Analytics em lojas grandes | Paginação no servidor, nada de "carregar tudo"; o cache do próprio `wc-analytics` |
+| Chaves de API e logs expõem dados sensíveis | `manage_woocommerce`, segredo exibido uma vez, logs com escape e sem download direto por URL pública |
+| Telas novas nunca rodaram num WP ativo (lição da Fase 5) | O e2e de cada fase roda no site Local real, com e sem WooCommerce |
+
+---
+
+## 8. Andamento
+
+### Fase 0 — Fundação ✅
+
+- `Pages/WooCommerce/WooAdminScreen.php`: base das telas que o WooCommerce desenha com o app React (`page=wc-admin&path=…`). Cada tela reivindica os `path` dela; o resto continua com o WooCommerce. O `wc-admin-app` sai da fila junto com tudo que depende dele, direta ou indiretamente — extensões registram as páginas delas com o app como dependência, e uma dependência volta com quem precisa dela.
+- `WooCommerce::PAGE_OPTIONS` liga cada tela substituída a uma opção (`use_modern_customers_page`, `use_modern_store_settings`, `use_modern_analytics_page`, `use_modern_status_page`, ligadas por padrão) e o filtro `page-enabled` passa a valer para todas.
+- O `woocommerce-data` ganhou `features` (recursos do WooCommerce que mudam uma tela), `pages` (telas substituídas ligadas), capacidades de relatórios, termos e usuários, e as URLs novas. No Vue, `useWooStore().has()` e os clientes `analytics` / `admin` em `useWooApi()`.
+- **Clientes** como prova de conceito do `wc-admin`: lista do relatório de clientes (`shared/woo/customers.ts`, testado), com busca, tipo e ordenação no endereço.
+- O fixture importa os pedidos de teste no Analytics na hora (`OrdersScheduler::import`) e apaga o visitante do relatório no fim.
+- `docs/woocommerce.md` atualizado (as telas eram descritas como React).
+- **Verificado:** `woocommerce-customers.e2e.ts` — a tela monta, o `#root` do WooCommerce não existe, axe e sem rolagem horizontal; busca e tipo no endereço; `fd_classic=1` devolve o app do WooCommerce; sem WooCommerce, nada.

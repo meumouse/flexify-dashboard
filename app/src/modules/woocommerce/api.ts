@@ -2,13 +2,18 @@ import { PANEL_NAMESPACE, useNamespace } from '@/core/api';
 import { query, type ApiClient, type Method, type Page } from '@/core/api/client';
 
 /**
- * The two REST clients of the WooCommerce screens: WooCommerce's own routes (`wc/v3`) and the
+ * The REST clients of the WooCommerce screens: WooCommerce's own routes (`wc/v3`, `wc-analytics`,
+ * `wc-admin`) and the
  * plugin's WooCommerce routes (`flexify-dashboard/v1/woocommerce/…`: summaries, bulk actions, the
  * order context), which answer what `wc/v3` cannot.
  */
 export interface WooApi {
 	/** `wc/v3`, e.g. `wc.request('GET', 'orders/12')`. */
 	wc: ApiClient;
+	/** `wc-analytics`, the reports WooCommerce's own screens read: `analytics.requestPage('reports/customers')`. */
+	analytics: ApiClient;
+	/** `wc-admin`, the internal routes of WooCommerce's admin (payments order, options). */
+	admin: ApiClient;
 	/** A plugin WooCommerce route, e.g. `fd('POST', 'products/bulk', payload)`. */
 	fd: <T>(method: Method, path: string, body?: unknown, options?: { signal?: AbortSignal }) => Promise<T>;
 }
@@ -20,6 +25,8 @@ export function useWooApi(): WooApi {
 
 	return {
 		wc,
+		analytics: useNamespace('wc-analytics'),
+		admin: useNamespace('wc-admin'),
 		fd: (method, path, body, options) => panel.request(method, `woocommerce/${path.replace(/^\//, '')}`, body, options),
 	};
 }

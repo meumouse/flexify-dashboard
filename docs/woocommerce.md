@@ -1,6 +1,6 @@
 # Gestão WooCommerce
 
-O Flexify Dashboard substitui as telas de produtos e pedidos do WooCommerce por páginas Vue construídas com o kit do design system. As telas nativas continuam acessíveis a qualquer momento: todo link "tela clássica" / "editor clássico" adiciona `fd_classic=1` à URL, e esse parâmetro sempre desativa a substituição.
+O Flexify Dashboard substitui as telas do WooCommerce (produtos, pedidos, clientes e, conforme o [plano de gestão completa](planejamento-woocommerce-completo.md) avança, configurações, analytics e status) por páginas Vue construídas com o kit do design system. As telas nativas continuam acessíveis a qualquer momento: todo link "tela clássica" / "editor clássico" adiciona `fd_classic=1` à URL, e esse parâmetro sempre desativa a substituição.
 
 ## Configurações
 
@@ -11,10 +11,18 @@ Em **Flexify Dashboard → Configurações → WooCommerce**:
 | `use_modern_products_page` | ativada | Substitui `edit.php?post_type=product` pela lista moderna, categorias, atributos e cupons. |
 | `use_modern_orders_page` | ativada | Substitui a lista e a edição de pedidos (HPOS e armazenamento legado) e a criação manual de pedidos. |
 | `use_modern_product_editor` | desativada | Redireciona `post.php` / `post-new.php` de produtos para o editor Vue. Fica desligado por padrão porque muitas extensões adicionam metaboxes ao editor nativo. |
+| `use_modern_customers_page` | ativada | Substitui *WooCommerce → Clientes* (`admin.php?page=wc-admin&path=/customers`). |
+| `use_modern_store_settings` | ativada | Substitui *WooCommerce → Configurações* (`admin.php?page=wc-settings`). |
+| `use_modern_analytics_page` | ativada | Substitui *Analytics* (`admin.php?page=wc-admin&path=/analytics/…`) e os relatórios legados. |
+| `use_modern_status_page` | ativada | Substitui *WooCommerce → Status* (`admin.php?page=wc-status`). |
+
+### Telas que o WooCommerce desenha em React
+
+Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL só (`page=wc-admin`) e a tela escolhida por `path`. A classe `WooAdminScreen` reivindica os `path` de cada tela nossa, descarta a saída da página e tira da fila o `wc-admin-app` **e tudo o que depende dele** (extensões penduram as páginas delas no app). Os demais `path` continuam com o WooCommerce.
 
 ## Telas
 
-### Produtos (`react/main/products.tsx`, montado em `#fd-products-page`)
+### Produtos (`entries/products.ts`, montado em `#fd-products-page`)
 
 | Rota | Tela |
 |---|---|
@@ -25,7 +33,7 @@ Em **Flexify Dashboard → Configurações → WooCommerce**:
 | `#/attributes` | Atributos globais e seus valores. |
 | `#/coupons` | Lista e editor de cupons. |
 
-### Pedidos (`react/main/orders.tsx`, montado em `#fd-orders-page`)
+### Pedidos (`entries/orders.ts`, montado em `#fd-orders-page`)
 
 | Rota | Tela |
 |---|---|
@@ -33,6 +41,12 @@ Em **Flexify Dashboard → Configurações → WooCommerce**:
 | `#/order/:id` | Detalhes: itens, totais, reembolsos, linha do tempo de notas, cliente, endereços editáveis, pagamento, origem, ações do pedido, navegação para o pedido mais recente/antigo. |
 | `#/new` | Criação manual: busca de produtos e variações, cliente (ou visitante), entrega, taxas, cupons, endereços, status e pagamento. |
 | `#/order/:id/edit` | Edição de itens, entrega, taxas e cupons de pedidos pendentes ou aguardando. O WooCommerce recalcula os totais ao salvar. |
+
+### Clientes (`entries/customers.ts`, montado em `#fd-customers-page`)
+
+| Rota | Tela |
+|---|---|
+| `#/` | Relatório de clientes do Analytics (registrados e visitantes): busca por nome, usuário ou e-mail, tipo, ordenação, pedidos, gasto total, ticket médio e última atividade. |
 
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 
@@ -50,11 +64,12 @@ As páginas usam a API `wc/v3` para CRUD e endpoints próprios em `flexify-dashb
 | `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: estatísticas do cliente, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens e quantidades reembolsadas. |
 | `POST orders/{id}/action` | Executa ações do pedido (reenviar e-mails, regenerar permissões, ações de extensões). |
 
-As configurações da loja (moeda, unidades, status, gateways, métodos de entrega, classes de imposto, permissões e URLs) chegam ao Vue pelo atributo `woocommerce-data` do script `#fd-woocommerce-script` e ficam em `appStore.state.woocommerce`. Use `useWooCommerce()` para acessá-las e para chamar as APIs (`wc()` e `fd()`).
+As configurações da loja (moeda, unidades, status, gateways, métodos de entrega, classes de imposto, permissões, recursos ligados, telas substituídas e URLs) chegam ao Vue pelo atributo `woocommerce-data` do script `#fd-woocommerce-script`. A store `useWooStore()` lê esse dado (`can()` para permissões, `has()` para recursos do WooCommerce como `cost_of_goods_sold` ou `fulfillments`) e `useWooApi()` dá os clientes `wc` (`wc/v3`), `analytics` (`wc-analytics`), `admin` (`wc-admin`) e `fd` (rotas do plugin).
 
 ## Testes
 
-- **Unitários (JS):** as funções puras de preço (`app/src/composables/wooPrice.js`) e de combinação de variações (`app/src/pages/products/src/editor/variationCombos.js`) têm testes em `app/tests` (`npm test` dentro de `app/`).
+- **Unitários (JS):** as funções puras de `app/src/shared/woo` (preço, combinação de variações, quadro, clientes…) e de `app/src/modules/woocommerce` têm testes ao lado (`npm test`).
+- **E2E:** `app/e2e/woocommerce-*.e2e.ts`, com os dados de `fixtures.php woo-data` (os pedidos são importados no Analytics na hora, para os relatórios os verem).
 - **Integração (WooCommerce real):** `tests/integration/woocommerce-rest.php` exercita produtos, variações, ações em massa, criação e edição de pedidos, filtros, contexto, notas, reembolsos, cupons, atributos e tags pela API; `tests/integration/woocommerce-redirects.php` cobre os redirecionamentos das telas nativas. Rode com `wp eval-file <arquivo>` num site de desenvolvimento com o WooCommerce ativo. Os testes rodam dentro de uma transação revertida no final (tabelas InnoDB) e bloqueiam o envio de e-mails.
 
 ## Pontos de extensão
@@ -63,11 +78,9 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 
 | Filtro | Descrição |
 |---|---|
-| `flexify-dashboard/woocommerce/page-enabled` | `( bool $enabled, string $page )` — liga/desliga a página `products` ou `orders`. |
+| `flexify-dashboard/woocommerce/page-enabled` | `( bool $enabled, string $page )` — liga/desliga a página `products`, `orders`, `customers`, `settings`, `analytics` ou `status`. |
 | `flexify-dashboard/woocommerce/product-editor-enabled` | `( bool $enabled )` — liga/desliga o editor Vue de produtos. |
 | `flexify-dashboard/woocommerce/product-editor-extensions` | `( array $extensions )` — campos de extensões (`id`, `label`, `type`) sobre os quais o editor Vue avisa. Os metaboxes são registrados sempre que o editor clássico é aberto; as abas extras vêm do filtro `woocommerce_product_data_tabs`. |
-| `flexify-dashboard/woocommerce/react-products` | `( bool $enabled )` — usa a tela React do catálogo. Ligada por padrão; desligue para voltar à tela Vue. |
-| `flexify-dashboard/woocommerce/react-orders` | `( bool $enabled )` — usa a tela React de pedidos. Ligada por padrão; desligue para voltar à tela Vue. |
 | `flexify-dashboard/woocommerce/order-statuses` | Lista de status (`value`, `label`, `color`) usada nos badges. Use para definir cores de status personalizados. |
 | `flexify-dashboard/woocommerce/js-data` | Dados da loja enviados ao Vue. |
 | `flexify-dashboard/woocommerce/order-context` | `( array $context, WC_Order $order )` — dados extras exibidos no detalhe do pedido. |

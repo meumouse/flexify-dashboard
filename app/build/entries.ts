@@ -15,6 +15,7 @@ export const entries: Record<string, string> = {
 	'activity-log': 'entries/activity-log.ts',
 	'admin-notices': 'entries/admin-notices.ts',
 	comments: 'entries/comments.ts',
+	customers: 'entries/customers.ts',
 	dashboard: 'entries/dashboard.ts',
 	database: 'entries/database.ts',
 	'design-system': 'entries/design-system.ts',

@@ -1,0 +1,150 @@
+<script setup lang="ts">
+import { useQuery } from '@pinia/colada';
+import { computed } from 'vue';
+import { __, sprintf } from '@/core/i18n';
+import Avatar from '@/ui/Avatar.vue';
+import Badge from '@/ui/Badge.vue';
+import Button from '@/ui/Button.vue';
+import EmptyState from '@/ui/EmptyState.vue';
+import Link from '@/ui/Link.vue';
+import PageHeader from '@/ui/PageHeader.vue';
+import Select from '@/ui/Select.vue';
+import Table, { type TableColumn } from '@/ui/Table.vue';
+import Tabs from '@/ui/Tabs.vue';
+import { customerLabel, customerLocation, customerReportParams, type CustomerFilters, type CustomerReportRow } from '@/shared/woo/customers';
+import ListPanel from '../components/ListPanel.vue';
+import SearchField from '../components/SearchField.vue';
+import { useWooApi, withQuery } from '../api';
+import { formatDate } from '../orders/orderFormat';
+import type { ListPage } from '../queries';
+import { useRouteFilters } from '../shared/routeFilters';
+import { useWooStore } from '../store';
+import { customerKeys } from './queries';
+
+/**
+ * The store's customers, registered and guests, from WooCommerce's customers report: what each one
+ * bought, spent and when they were last seen. Filters live in the address.
+ */
+
+const woo = useWooStore();
+const { analytics } = useWooApi();
+
+const DEFAULTS = { search: '', type: 'all', orderby: 'date_last_active', order: 'desc', page: 1, per_page: 20 };
+const { filters, setFilters } = useRouteFilters(DEFAULTS);
+
+const params = computed(() => customerReportParams(filters.value as CustomerFilters));
+
+const list = useQuery<ListPage<CustomerReportRow>>({
+	key: () => customerKeys.list(params.value),
+	query: () => analytics.requestPage<CustomerReportRow>(withQuery('reports/customers', params.value)),
+	placeholderData: (previous) => previous,
+});
+
+const rows = computed(() => list.data.value?.items ?? []);
+
+const typeTabs = [
+	{ value: 'all', label: __('All') },
+	{ value: 'registered', label: __('Registered') },
+	{ value: 'guest', label: __('Guests') },
+];
+
+const sortOptions = [
+	{ value: 'date_last_active:desc', label: __('Last active') },
+	{ value: 'date_registered:desc', label: __('Newest') },
+	{ value: 'total_spend:desc', label: __('Highest spend') },
+	{ value: 'orders_count:desc', label: __('Most orders') },
+	{ value: 'avg_order_value:desc', label: __('Highest average order') },
+	{ value: 'name:asc', label: __('Name (A–Z)') },
+];
+
+const type = computed({ get: () => String(filters.value.type), set: (value: string) => setFilters({ type: value, page: 1 }) });
+const sort = computed({
+	get: () => `${filters.value.orderby}:${filters.value.order}`,
+	set: (value: string) => {
+		const [orderby, order] = value.split(':');
+		setFilters({ orderby, order, page: 1 });
+	},
+});
+
+const columns = computed<TableColumn[]>(() => [
+	{ key: 'name', label: __('Customer') },
+	{ key: 'location', label: __('Location'), hideOnMobile: true },
+	{ key: 'orders_count', label: __('Orders'), align: 'right' },
+	{ key: 'total_spend', label: __('Total spend'), align: 'right' },
+	{ key: 'avg_order_value', label: __('Average order'), align: 'right', hideOnMobile: true },
+	{ key: 'date_last_active', label: __('Last active'), hideOnMobile: true },
+]);
+
+/** The customer's orders in the orders screen, searched by e-mail (the one thing guests and users share). */
+function ordersUrl(row: CustomerReportRow): string {
+	return `${woo.data.urls.orders ?? ''}#/?search=${encodeURIComponent(row.email)}`;
+}
+</script>
+
+<template>
+	<div class="flex flex-col gap-6 @container">
+		<PageHeader :title="__('Customers')" :description="__('Everyone who bought from the store, with what they spent.')">
+			<template #actions>
+				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_customers">{{ __('Classic screen') }}</Button>
+			</template>
+		</PageHeader>
+
+		<ListPanel
+			:busy="list.isLoading.value && !list.isPending.value"
+			:total="list.data.value?.total ?? 0"
+			:total-pages="list.data.value?.totalPages ?? 0"
+			:page="Number(filters.page)"
+			:per-page="Number(filters.per_page)"
+			@update:page="setFilters({ page: $event })"
+			@update:per-page="setFilters({ per_page: $event, page: 1 })"
+		>
+			<template #tabs>
+				<Tabs v-model="type" :tabs="typeTabs" :label="__('Customer type')" />
+			</template>
+			<template #search>
+				<SearchField
+					:model-value="String(filters.search)"
+					:label="__('Search customers')"
+					:placeholder="__('Search by name, username or e-mail')"
+					@update:model-value="setFilters({ search: $event, page: 1 })"
+				/>
+			</template>
+			<template #tools>
+				<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort customers')" class="w-full sm:w-56" />
+			</template>
+
+			<Table :columns="columns" :rows="rows" row-key="id" :loading="list.isPending.value" :error="list.error.value" :caption="__('Customers')">
+				<template #cell-name="{ row }">
+					<div class="flex min-w-0 items-center gap-3">
+						<Avatar :name="customerLabel(row)" :size="36" />
+						<div class="min-w-0">
+							<Link :href="ordersUrl(row)" class="block truncate font-medium">{{ customerLabel(row) }}</Link>
+							<p class="truncate text-theme-xs text-ui-muted">
+								{{ row.email }}
+								<Badge v-if="!row.user_id" tone="neutral" class="ms-1">{{ __('Guest') }}</Badge>
+							</p>
+						</div>
+					</div>
+				</template>
+				<template #cell-location="{ row }">{{ customerLocation(row) || '—' }}</template>
+				<template #cell-orders_count="{ row }">
+					<span class="tabular-nums">{{ Number(row.orders_count).toLocaleString() }}</span>
+				</template>
+				<template #cell-total_spend="{ row }">
+					<span class="font-medium tabular-nums">{{ woo.price(row.total_spend) }}</span>
+				</template>
+				<template #cell-avg_order_value="{ row }">
+					<span class="tabular-nums">{{ woo.price(row.avg_order_value) }}</span>
+				</template>
+				<template #cell-date_last_active="{ row }">{{ row.date_last_active ? formatDate(row.date_last_active) : '—' }}</template>
+				<template #empty>
+					<EmptyState
+						icon="users"
+						:title="filters.search ? __('No customers match your search') : __('No customers yet')"
+						:description="filters.search ? sprintf(__('Nothing found for “%s”.'), String(filters.search)) : __('Customers show up here after their first order.')"
+					/>
+				</template>
+			</Table>
+		</ListPanel>
+	</div>
+</template>

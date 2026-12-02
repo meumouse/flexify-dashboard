@@ -22,7 +22,31 @@ export type Currency = {
 	decimals: number;
 };
 
-export type StoreCapability = 'edit_products' | 'delete_products' | 'edit_shop_orders' | 'delete_shop_orders' | 'manage_woocommerce';
+export type StoreCapability =
+	| 'edit_products'
+	| 'delete_products'
+	| 'edit_shop_orders'
+	| 'delete_shop_orders'
+	| 'manage_woocommerce'
+	| 'view_woocommerce_reports'
+	| 'manage_product_terms'
+	| 'edit_users'
+	| 'create_users';
+
+/** WooCommerce features a screen adapts to (`WooCommerce::WATCHED_FEATURES`). */
+export type StoreFeature =
+	| 'analytics'
+	| 'cost_of_goods_sold'
+	| 'fulfillments'
+	| 'order_attribution'
+	| 'order_withdrawal'
+	| 'point_of_sale'
+	| 'block_email_editor'
+	| 'rest-api-v4'
+	| 'custom_order_tables';
+
+/** The WooCommerce screens the panel replaces (`WooCommerce::PAGE_OPTIONS`). */
+export type StorePage = 'products' | 'orders' | 'settings' | 'customers' | 'analytics' | 'status';
 
 export type StoreUrls = Partial<
 	Record<
@@ -39,7 +63,15 @@ export type StoreUrls = Partial<
 		| 'settings'
 		| 'users'
 		| 'coupons'
-		| 'product_attributes',
+		| 'product_attributes'
+		| 'customers'
+		| 'classic_customers'
+		| 'analytics'
+		| 'classic_analytics'
+		| 'status'
+		| 'classic_status'
+		| 'classic_settings'
+		| 'user_edit',
 		string
 	>
 >;
@@ -48,6 +80,10 @@ export type StoreData = {
 	active: boolean;
 	version?: string;
 	hpos: boolean;
+	/** Which watched features are on; an absent one is off. */
+	features?: Partial<Record<StoreFeature, boolean>>;
+	/** Which replaced screens are on, to link to the screen or to WooCommerce's. */
+	pages?: Partial<Record<StorePage, boolean>>;
 	currency: Currency;
 	weight_unit: string;
 	dimension_unit: string;

@@ -272,6 +272,22 @@ class GlobalOptions {
                     'type'    => 'boolean',
                     'default' => false,
                 ),
+                'use_modern_store_settings' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'use_modern_customers_page' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'use_modern_analytics_page' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'use_modern_status_page' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
                 'monthly_revenue_target' => array(
                     'type'    => 'number',
                     'default' => 0,
@@ -408,6 +424,10 @@ class GlobalOptions {
             'use_modern_products_page',
             'use_modern_orders_page',
             'use_modern_product_editor',
+            'use_modern_store_settings',
+            'use_modern_customers_page',
+            'use_modern_analytics_page',
+            'use_modern_status_page',
             'use_modern_post_editor',
             'enable_realtime_collaboration',
             'enable_svg_uploads',

@@ -824,6 +824,66 @@ export const settingsConfig = [
   },
 
   {
+    id: 'use_modern_store_settings',
+    category: 'woocommerce',
+    type: 'toggle',
+    label: __('Modern Store Settings', 'flexify-dashboard'),
+    description: __(
+      'Replace WooCommerce → Settings with pages built from the same settings, including the tabs of other extensions. Fields the panel cannot draw link to the classic screen.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+  },
+
+  {
+    id: 'use_modern_customers_page',
+    category: 'woocommerce',
+    type: 'toggle',
+    label: __('Modern Customers Page', 'flexify-dashboard'),
+    description: __(
+      'Replace WooCommerce → Customers with a customer list and profile: orders, spending, addresses and downloads.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+  },
+
+  {
+    id: 'use_modern_analytics_page',
+    category: 'woocommerce',
+    type: 'toggle',
+    label: __('Modern Analytics', 'flexify-dashboard'),
+    description: __(
+      'Replace WooCommerce → Analytics with reports for revenue, orders, products, categories, coupons, taxes, downloads, stock and customers.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+  },
+
+  {
+    id: 'use_modern_status_page',
+    category: 'woocommerce',
+    type: 'toggle',
+    label: __('Modern Status Page', 'flexify-dashboard'),
+    description: __(
+      'Replace WooCommerce → Status with the system report, tools, logs, scheduled actions, webhooks and REST API keys.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+  },
+
+  {
     id: 'monthly_revenue_target',
     category: 'woocommerce',
     type: 'number',

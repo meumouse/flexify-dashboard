@@ -633,6 +633,17 @@ function flexify_dashboard_e2e_woo_data_delete(): void {
 	foreach ( $orders as $order ) {
 		$order->delete( true );
 	}
+
+	// The report keeps the guest after the orders go; the next run would find two of them.
+	$customers = '\Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore';
+
+	if ( class_exists( $customers ) ) {
+		$guest = $customers::get_guest_id_by_email( FLEXIFY_DASHBOARD_E2E_CUSTOMER );
+
+		if ( $guest ) {
+			$customers::delete_customer( $guest );
+		}
+	}
 }
 
 /**
@@ -656,6 +667,13 @@ function flexify_dashboard_e2e_order( WC_Product $product, int $quantity, string
 	$order->calculate_totals();
 	$order->set_status( $status );
 	$order->save();
+
+	// Analytics imports orders in the background; the specs read the reports right away.
+	$scheduler = '\Automattic\WooCommerce\Internal\Admin\Schedulers\OrdersScheduler';
+
+	if ( class_exists( $scheduler ) ) {
+		$scheduler::import( $order->get_id() );
+	}
 
 	return $order;
 }
@@ -734,7 +752,9 @@ function flexify_dashboard_e2e_woo_data( bool $on ): array {
 		'paths'    => array(
 			'products' => 'edit.php?post_type=product',
 			'orders'   => $hpos ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order',
+			'customers' => 'admin.php?page=wc-admin&path=/customers',
 		),
+		'customer' => FLEXIFY_DASHBOARD_E2E_CUSTOMER,
 	);
 }
 

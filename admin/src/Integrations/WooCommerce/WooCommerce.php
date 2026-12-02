@@ -33,6 +33,41 @@ class WooCommerce {
 	 */
 	const CORE_PRODUCT_DATA_TABS = array( 'general', 'inventory', 'shipping', 'linked_product', 'attribute', 'variations', 'advanced', 'get_more' );
 
+
+	/**
+	 * The setting that turns each replaced WooCommerce screen on, by page key.
+	 *
+	 * @since 2.1.0
+	 * @var array
+	 */
+	const PAGE_OPTIONS = array(
+		'products' => 'use_modern_products_page',
+		'orders' => 'use_modern_orders_page',
+		'settings' => 'use_modern_store_settings',
+		'customers' => 'use_modern_customers_page',
+		'analytics' => 'use_modern_analytics_page',
+		'status' => 'use_modern_status_page',
+	);
+
+	/**
+	 * WooCommerce features the screens adapt to. Each one shows or hides a part of a screen, so
+	 * the page says which are on instead of the screen probing a route to find out.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const WATCHED_FEATURES = array(
+		'analytics',
+		'cost_of_goods_sold',
+		'fulfillments',
+		'order_attribution',
+		'order_withdrawal',
+		'point_of_sale',
+		'block_email_editor',
+		'rest-api-v4',
+		'custom_order_tables',
+	);
+
 	/**
 	 * Constructor.
 	 *
@@ -91,23 +126,22 @@ class WooCommerce {
 	 * Check whether a modern WooCommerce page is enabled in the settings.
 	 *
 	 * @since 3.0.0
-	 * @param string $page products|orders
+	 * @param string $page products|orders|settings|customers|analytics|status
 	 * @return bool
 	 */
 	public static function is_page_enabled( $page ) {
-		if ( ! self::is_active() ) {
+		if ( ! self::is_active() || ! isset( self::PAGE_OPTIONS[ $page ] ) ) {
 			return false;
 		}
 
-		$key = 'orders' === $page ? 'use_modern_orders_page' : 'use_modern_products_page';
-		$value = Settings::get_setting( $key, true );
+		$value = Settings::get_setting( self::PAGE_OPTIONS[ $page ], true );
 
 		/**
 		 * Filter whether a modern WooCommerce page is enabled.
 		 *
 		 * @since 3.0.0
 		 * @param bool $enabled Whether the page is enabled.
-		 * @param string $page products|orders
+		 * @param string $page products|orders|settings|customers|analytics|status
 		 */
 		return (bool) apply_filters( 'flexify-dashboard/woocommerce/page-enabled', false !== $value, $page );
 	}
@@ -270,6 +304,8 @@ class WooCommerce {
 			'active' => true,
 			'version' => defined( 'WC_VERSION' ) ? WC_VERSION : '',
 			'hpos' => self::is_hpos_enabled(),
+			'features' => self::get_enabled_features(),
+			'pages' => self::get_enabled_pages(),
 			'currency' => array(
 				'code' => get_woocommerce_currency(),
 				'symbol' => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
@@ -298,6 +334,10 @@ class WooCommerce {
 				'edit_shop_orders' => current_user_can( 'edit_shop_orders' ),
 				'delete_shop_orders' => current_user_can( 'delete_shop_orders' ),
 				'manage_woocommerce' => current_user_can( 'manage_woocommerce' ),
+				'view_woocommerce_reports' => current_user_can( 'view_woocommerce_reports' ),
+				'manage_product_terms' => current_user_can( 'manage_product_terms' ),
+				'edit_users' => current_user_can( 'edit_users' ),
+				'create_users' => current_user_can( 'create_users' ),
 			),
 			'store' => array(
 				'name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
@@ -319,6 +359,14 @@ class WooCommerce {
 				'users' => admin_url( 'users.php' ),
 				'coupons' => admin_url( 'edit.php?post_type=shop_coupon' ),
 				'product_attributes' => admin_url( 'edit.php?post_type=product&page=product_attributes' ),
+				'customers' => admin_url( 'admin.php?page=wc-admin&path=/customers' ),
+				'classic_customers' => admin_url( 'admin.php?page=wc-admin&path=/customers&fd_classic=1' ),
+				'analytics' => admin_url( 'admin.php?page=wc-admin&path=/analytics/overview' ),
+				'classic_analytics' => admin_url( 'admin.php?page=wc-admin&path=/analytics/overview&fd_classic=1' ),
+				'status' => admin_url( 'admin.php?page=wc-status' ),
+				'classic_status' => admin_url( 'admin.php?page=wc-status&fd_classic=1' ),
+				'classic_settings' => admin_url( 'admin.php?page=wc-settings&fd_classic=1' ),
+				'user_edit' => admin_url( 'user-edit.php' ),
 			),
 		);
 
@@ -329,6 +377,41 @@ class WooCommerce {
 		 * @param array $data Store data.
 		 */
 		return apply_filters( 'flexify-dashboard/woocommerce/js-data', $data );
+	}
+
+
+	/**
+	 * Which of the watched WooCommerce features are on.
+	 *
+	 * @since 2.1.0
+	 * @return array Feature id => bool.
+	 */
+	public static function get_enabled_features() {
+		$features = array();
+
+		foreach ( self::WATCHED_FEATURES as $feature ) {
+			$features[ $feature ] = class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' )
+				&& \Automattic\WooCommerce\Utilities\FeaturesUtil::feature_is_enabled( $feature );
+		}
+
+		return $features;
+	}
+
+
+	/**
+	 * Which replaced screens are on, so a screen links to its sibling or to the native one.
+	 *
+	 * @since 2.1.0
+	 * @return array Page key => bool.
+	 */
+	public static function get_enabled_pages() {
+		$pages = array();
+
+		foreach ( array_keys( self::PAGE_OPTIONS ) as $page ) {
+			$pages[ $page ] = self::is_page_enabled( $page );
+		}
+
+		return $pages;
 	}
 
 

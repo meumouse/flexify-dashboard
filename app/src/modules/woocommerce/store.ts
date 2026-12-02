@@ -3,7 +3,7 @@ import { bootData } from '@/core/boot';
 import { __ } from '@/core/i18n';
 import type { BadgeTone } from '@/ui/Badge.vue';
 import { DEFAULT_CURRENCY, formatPrice, localizeDecimal, parsePrice } from '@/shared/woo/price';
-import type { Currency, Option, OrderStatusOption, StoreCapability, StoreData } from '@/shared/woo/types';
+import type { Currency, Option, OrderStatusOption, StoreCapability, StoreData, StoreFeature } from '@/shared/woo/types';
 
 /** The script tag the WooCommerce screens print, carrying the store data in `woocommerce-data`. */
 export const WOO_SCRIPT = '#fd-woocommerce-script';
@@ -101,5 +101,10 @@ export const useWooStore = defineStore('woocommerce', () => {
 		return data.capabilities[capability] !== false;
 	}
 
-	return { data, currency, stockStatuses, price, toDecimal, localize, orderStatus, can };
+	/** Whether a WooCommerce feature is on. An absent one is off: the screen hides what needs it. */
+	function has(feature: StoreFeature): boolean {
+		return data.features?.[feature] === true;
+	}
+
+	return { data, currency, stockStatuses, price, toDecimal, localize, orderStatus, can, has };
 });
