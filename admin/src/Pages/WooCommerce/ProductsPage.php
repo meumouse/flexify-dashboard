@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
  * Class ProductsPage
  *
  * Replaces the WooCommerce products list (edit.php?post_type=product) with the
- * React products manager.
+ * products screen (Vue).
  *
  * @since 3.0.0
  * @package MeuMouse\Flexify_Dashboard\Pages\WooCommerce
@@ -196,7 +196,7 @@ class ProductsPage extends ModernScreen {
 	 * {@inheritdoc}
 	 */
 	protected function get_entry() {
-		return 'react/main/products.tsx';
+		return 'entries/products.ts';
 	}
 
 

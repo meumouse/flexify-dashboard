@@ -2,10 +2,12 @@
 import { MENU_SCRIPT_ID } from '@/shared/menu/read';
 import ToastStack from '@/ui/ToastStack.vue';
 import ConfirmHost from './ConfirmHost.vue';
+import MediaPickerHost from './MediaPickerHost.vue';
 
 /**
  * The frame of a screen that replaces a wp-admin page: the page background, the content width, and
- * the portal some kit components render into (`[data-fd-portal]`).
+ * the portal some kit components render into (`[data-fd-portal]`), and the hosts of the imperative
+ * dialogs every screen may open: `useConfirm()` and `useMediaPicker()`.
  *
  * The toasts (`useToasts()`, one queue per page) are drawn once: by the admin shell when the screen
  * sits inside it — two stacks would show every message twice — and here otherwise. The confirmation
@@ -35,6 +37,7 @@ const insideShell = typeof document !== 'undefined' && document.getElementById(M
 			</main>
 		</div>
 		<ConfirmHost />
+		<MediaPickerHost />
 		<ToastStack v-if="!insideShell" />
 		<div data-fd-portal />
 	</div>

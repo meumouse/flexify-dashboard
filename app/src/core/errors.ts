@@ -23,3 +23,14 @@ export function errorMessage(error: unknown): string {
 export function isAbort(error: unknown): boolean {
 	return error instanceof DOMException && error.name === 'AbortError';
 }
+
+/**
+ * Whether the API said the record is not there (404) or not the user's to see (403). Only then may a
+ * screen say "not found": a server that failed to answer (502, a network error) knows nothing about
+ * the record, and saying it is gone would send the user away from something that still exists.
+ *
+ * @param error What was thrown.
+ */
+export function isNotFound(error: unknown): boolean {
+	return error instanceof ApiError && (error.status === 404 || error.status === 403);
+}

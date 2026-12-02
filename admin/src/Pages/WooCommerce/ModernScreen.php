@@ -22,7 +22,7 @@ defined('ABSPATH') || exit;
 abstract class ModernScreen {
 
 	/**
-	 * Vite entry file (e.g. Products.js).
+	 * Vite entry file relative to app/src (e.g. entries/products.ts).
 	 *
 	 * @since 3.0.0
 	 * @return string
@@ -70,6 +70,14 @@ abstract class ModernScreen {
 		}
 
 		add_filter( 'admin_body_class', array( $this, 'add_body_class' ) );
+
+		/*
+		 * WooCommerce embeds its own header (title, activity panel) on the screens it "connects",
+		 * printed on `in_admin_header` before the buffer below starts. Over this screen it was a
+		 * second title bar and a second <h1>; disconnecting the page drops it and its scripts.
+		 */
+		add_filter( 'woocommerce_navigation_is_connected_page', '__return_false' );
+
 		add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
 		add_action( 'admin_footer', array( $this, 'render_mount' ), 0 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );

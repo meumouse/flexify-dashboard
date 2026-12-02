@@ -39,7 +39,7 @@ function build(): Record<string, unknown> {
 	const isDark = dark();
 
 	return {
-		chart: { type: props.type, height: props.height, toolbar: { show: false }, fontFamily: 'inherit', foreColor: isDark ? '#98A2B3' : '#667085', animations: { enabled: false }, background: 'transparent' },
+		chart: { type: props.type, height: props.height, toolbar: { show: false }, accessibility: { description: props.label }, fontFamily: 'inherit', foreColor: isDark ? '#98A2B3' : '#667085', animations: { enabled: false }, background: 'transparent' },
 		series: props.series,
 		colors: props.colors,
 		dataLabels: { enabled: false },
@@ -90,6 +90,8 @@ onBeforeUnmount(() => {
 <template>
 	<div class="relative" :style="{ minHeight: `${height}px` }" data-fd-component="apex-chart">
 		<Skeleton v-if="!ready" :height="`${height}px`" rounded="card" class="absolute inset-0" />
-		<div ref="element" role="img" :aria-label="label" />
+		<!-- ApexCharts labels its own SVG (from accessibility.description) and makes the legend and the
+		     data points keyboard-operable; a role="img" wrapper would turn those controls into a picture. -->
+		<div ref="element" />
 	</div>
 </template>

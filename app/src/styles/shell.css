@@ -28,3 +28,14 @@
 		view-transition-name: fd-tab-bar;
 	}
 }
+
+/*
+ * On a phone the tab bar is fixed over the bottom of the page. Without this, an element scrolled into
+ * view or reached with the keyboard can land under it: hidden from sight, and a tap meant for it hits
+ * the bar instead (WCAG 2.4.11, focus not obscured).
+ */
+@media (width < 40rem) {
+	html:has([data-fd-component='tab-bar']) {
+		scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+	}
+}

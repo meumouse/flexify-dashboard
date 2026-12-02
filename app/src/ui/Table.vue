@@ -1,5 +1,7 @@
 <script setup lang="ts" generic="Row extends Record<string, any>">
 import { useId } from 'vue';
+import { errorMessage } from '@/core/errors';
+import Notice from './Notice.vue';
 import Skeleton from './Skeleton.vue';
 
 export interface TableColumn {
@@ -19,8 +21,13 @@ withDefaults(
     rowKey: keyof Row & string;
     loading?: boolean;
     caption?: string;
+    /**
+     * Why the rows could not be read (a query's `error`). It is said above the table, and with no
+     * rows it takes the place of the empty state: a failed load is not an empty list.
+     */
+    error?: unknown;
   }>(),
-  { loading: false, caption: '' },
+  { loading: false, caption: '', error: undefined },
 );
 
 defineSlots<{
@@ -34,6 +41,8 @@ const captionId = `ag-table-${useId()}-caption`;
 
 <template>
   <div data-fd-component="table">
+    <Notice v-if="error" tone="error" class="mb-4">{{ errorMessage(error) }}</Notice>
+
     <!-- Wide screens: a real table. Its scroll box takes the keyboard focus (arrows scroll it) and, named by the caption, is a region. -->
     <div
       class="hidden overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary @3xl:block"
@@ -92,6 +101,6 @@ const captionId = `ag-table-${useId()}-caption`;
       </li>
     </ul>
 
-    <div v-if="!loading && rows.length === 0"><slot name="empty" /></div>
+    <div v-if="!loading && !error && rows.length === 0"><slot name="empty" /></div>
   </div>
 </template>

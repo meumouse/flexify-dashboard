@@ -16,7 +16,12 @@ export default defineConfig({
 	testMatch: '**/*.e2e.ts',
 	fullyParallel: false,
 	workers: 1,
-	retries: 0,
+	/*
+	 * One more try. Local's PHP on Windows recycles its processes under this load, and nginx answers
+	 * 502 ("no live upstreams") until one is back. A test that only passes on the retry is reported
+	 * as flaky, not hidden: look at those before blaming the site.
+	 */
+	retries: 1,
 	timeout: 45_000,
 	expect: { timeout: 10_000 },
 	reporter: [['list']],

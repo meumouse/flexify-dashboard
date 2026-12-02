@@ -1,0 +1,552 @@
+<script setup lang="ts">
+import { useQueryCache } from '@pinia/colada';
+import { computed, reactive, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useConfirm } from '@/composables/useConfirm';
+import { useMediaPicker } from '@/composables/useMediaPicker';
+import { useToasts } from '@/composables/useToasts';
+import { errorMessage, isNotFound } from '@/core/errors';
+import { __, sprintf } from '@/core/i18n';
+import { useSessionStore } from '@/stores/session';
+import Badge from '@/ui/Badge.vue';
+import Button from '@/ui/Button.vue';
+import Card from '@/ui/Card.vue';
+import Checkbox from '@/ui/Checkbox.vue';
+import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
+import EmptyState from '@/ui/EmptyState.vue';
+import FormField from '@/ui/FormField.vue';
+import Icon from '@/ui/icons/Icon.vue';
+import IconButton from '@/ui/IconButton.vue';
+import Input from '@/ui/Input.vue';
+import Notice from '@/ui/Notice.vue';
+import PageHeader from '@/ui/PageHeader.vue';
+import RichText from '@/ui/RichText.vue';
+import Select from '@/ui/Select.vue';
+import Skeleton from '@/ui/Skeleton.vue';
+import Switch from '@/ui/Switch.vue';
+import Tabs from '@/ui/Tabs.vue';
+import Textarea from '@/ui/Textarea.vue';
+import type { Category, Product } from '@/shared/woo/types';
+import { useWooApi } from '../../api';
+import { useCategories, useShippingClasses, wooKeys } from '../../queries';
+import { useGoBack } from '../../shared/routeFilters';
+import { useUnsavedChanges } from '../../shared/useUnsavedChanges';
+import { useWooStore } from '../../store';
+import CategoryChecklist from '../CategoryChecklist.vue';
+import ProductAttributes from './ProductAttributes.vue';
+import ProductPicker from './ProductPicker.vue';
+import ProductVariationsEditor from './ProductVariationsEditor.vue';
+import { emptyProductForm, productPayload, productShape, productToForm, validateProductForm, type ProductForm, type ProductFormErrors } from './productForm';
+import { refreshQueries } from '@/core/queries';
+
+/**
+ * The full product editor: general data, pricing, inventory, shipping, attributes, variations,
+ * linked products, images, categories and tags. `#/new` creates, `#/product/<id>` edits.
+ */
+
+/** A literal `https://` attribute trips the template type checker; a binding does not. */
+const URL_PLACEHOLDER = 'https://';
+
+const woo = useWooStore();
+const session = useSessionStore();
+const { wc } = useWooApi();
+const route = useRoute();
+const router = useRouter();
+const goBack = useGoBack();
+const confirm = useConfirm();
+const toasts = useToasts();
+const pickMedia = useMediaPicker();
+const cache = useQueryCache();
+
+const id = ref(0);
+const isNew = computed(() => !id.value);
+const loading = ref(false);
+const notFound = ref(false);
+/** A load that failed for another reason than the product being gone: shown with another try. */
+const loadError = ref<unknown>(null);
+const saving = ref(false);
+const product = ref<Product | null>(null);
+const form = reactive<ProductForm>(emptyProductForm());
+const errors = ref<ProductFormErrors>({});
+const savedSnapshot = ref(JSON.stringify(emptyProductForm()));
+const variationsDirty = ref(false);
+const newCategory = ref('');
+const descriptionTab = ref('description');
+const variationsEditor = ref<InstanceType<typeof ProductVariationsEditor> | null>(null);
+
+const categoriesQuery = useCategories();
+const shippingClassesQuery = useShippingClasses();
+const categories = computed(() => categoriesQuery.data.value ?? []);
+
+const snapshot = computed(() => JSON.stringify(form));
+const isDirty = computed(() => snapshot.value !== savedSnapshot.value || variationsDirty.value);
+const shape = computed(() => productShape(form));
+const attributesDirty = computed(() => JSON.stringify(form.attributes) !== JSON.stringify((JSON.parse(savedSnapshot.value) as ProductForm).attributes));
+const featuredImage = computed(() => form.images[0] ?? null);
+const gallery = computed(() => form.images.slice(1));
+const classicUrl = computed(() =>
+	isNew.value ? `${session.urls.admin}post-new.php?post_type=product&fd_classic=1` : `${session.urls.admin}post.php?post=${id.value}&action=edit&fd_classic=1`,
+);
+
+useUnsavedChanges(() => isDirty.value && !saving.value, __('Your changes to this product have not been saved.'));
+
+function fill(data: Product): void {
+	product.value = data;
+	Object.assign(form, productToForm(data, woo.localize));
+	savedSnapshot.value = JSON.stringify(form);
+}
+
+async function load(routeId: number): Promise<void> {
+	id.value = routeId;
+	notFound.value = false;
+	loadError.value = null;
+	product.value = null;
+
+	if (!routeId) {
+		Object.assign(form, emptyProductForm());
+		savedSnapshot.value = JSON.stringify(form);
+		return;
+	}
+
+	loading.value = true;
+
+	try {
+		fill(await wc.request<Product>('GET', `products/${routeId}`));
+	} catch (error) {
+		if (isNotFound(error)) {
+			notFound.value = true;
+		} else {
+			loadError.value = error;
+		}
+	} finally {
+		loading.value = false;
+	}
+}
+
+watch(
+	() => Number(route.params.id) || 0,
+	(routeId) => {
+		// Saving a new product replaces `#/new` with `#/product/<id>`: the editor already holds it.
+		if (routeId && routeId === id.value && product.value) {
+			return;
+		}
+
+		void load(routeId);
+	},
+	{ immediate: true },
+);
+
+async function save(status = form.status): Promise<void> {
+	errors.value = validateProductForm(form, woo.toDecimal);
+
+	if (Object.keys(errors.value).length) {
+		toasts.error(__('Please review the highlighted fields'));
+		return;
+	}
+
+	saving.value = true;
+
+	try {
+		const variationsSaved = variationsEditor.value ? await variationsEditor.value.save() : true;
+		const payload = productPayload(form, { status, isNew: isNew.value, existingTags: product.value?.tags ?? [], toDecimal: woo.toDecimal });
+		const data = isNew.value ? await wc.request<Product>('POST', 'products', payload) : await wc.request<Product>('PUT', `products/${id.value}`, payload);
+		const created = isNew.value;
+
+		fill(data);
+		variationsDirty.value = false;
+		id.value = data.id;
+		refreshQueries(cache, wooKeys.productsRoot);
+		refreshQueries(cache, wooKeys.summary);
+
+		if (variationsSaved) {
+			toasts.success(status === 'publish' && data.status === 'publish' ? __('Product saved and published') : __('Product saved'));
+		}
+
+		if (created) {
+			await router.replace(`/product/${data.id}`);
+		}
+	} catch (error) {
+		toasts.error(errorMessage(error));
+	} finally {
+		saving.value = false;
+	}
+}
+
+async function chooseFeatured(): Promise<void> {
+	const [image] = await pickMedia({ title: __('Product image'), button: __('Set product image'), type: 'image' });
+
+	if (image) {
+		form.images = [{ id: image.id, src: image.src, alt: image.alt }, ...form.images.slice(1).filter((item) => item.id !== image.id)];
+	}
+}
+
+async function addGallery(): Promise<void> {
+	const images = await pickMedia({ title: __('Product gallery'), button: __('Add to gallery'), multiple: true, type: 'image' });
+	const known = new Set(form.images.map((image) => image.id));
+
+	// Without a product image, the first gallery image becomes it: the order is the meaning.
+	form.images = [...form.images, ...images.filter((image) => !known.has(image.id)).map((image) => ({ id: image.id, src: image.src, alt: image.alt }))];
+}
+
+function promote(index: number): void {
+	form.images = [form.images[index], ...form.images.filter((_, itemIndex) => itemIndex !== index)];
+}
+
+function removeImage(index: number): void {
+	form.images = form.images.filter((_, itemIndex) => itemIndex !== index);
+}
+
+async function chooseDownloadFile(index: number): Promise<void> {
+	const [file] = await pickMedia({ title: __('Downloadable file'), button: __('Use file'), type: '' });
+
+	if (file) {
+		form.downloads = form.downloads.map((item, itemIndex) => (itemIndex === index ? { ...item, file: file.url, name: item.name || file.title } : item));
+	}
+}
+
+async function createCategory(): Promise<void> {
+	const name = newCategory.value.trim();
+
+	if (!name) {
+		return;
+	}
+
+	try {
+		const created = await wc.request<Category>('POST', 'products/categories', { name });
+
+		cache.setQueryData(wooKeys.categories, [...categories.value, created]);
+		form.categories = [...form.categories, created.id];
+		newCategory.value = '';
+	} catch (error) {
+		toasts.error(errorMessage(error));
+	}
+}
+
+async function trashProduct(): Promise<void> {
+	if (!(await confirm({ title: __('Move to trash?'), message: form.name, confirmLabel: __('Move to trash'), danger: true }))) {
+		return;
+	}
+
+	try {
+		await wc.request('DELETE', `products/${id.value}`);
+		savedSnapshot.value = snapshot.value;
+		variationsDirty.value = false;
+		toasts.success(__('Product moved to the trash'));
+		refreshQueries(cache, wooKeys.productsRoot);
+		await router.push('/');
+	} catch (error) {
+		toasts.error(errorMessage(error));
+	}
+}
+
+const title = computed(() => (isNew.value ? __('Add product') : form.name || __('(no title)')));
+const isPublished = computed(() => form.status === 'publish' && product.value?.status === 'publish');
+
+const typeOptions = computed(() =>
+	woo.data.product_types.length
+		? woo.data.product_types
+		: [
+				{ value: 'simple', label: __('Simple product') },
+				{ value: 'variable', label: __('Variable product') },
+				{ value: 'grouped', label: __('Grouped product') },
+				{ value: 'external', label: __('External/Affiliate product') },
+			],
+);
+
+const statusOptions = [
+	{ value: 'publish', label: __('Published') },
+	{ value: 'draft', label: __('Draft') },
+	{ value: 'pending', label: __('Pending review') },
+	{ value: 'private', label: __('Private') },
+];
+
+const visibilityOptions = [
+	{ value: 'visible', label: __('Shop and search results') },
+	{ value: 'catalog', label: __('Shop only') },
+	{ value: 'search', label: __('Search results only') },
+	{ value: 'hidden', label: __('Hidden') },
+];
+
+const backorderOptions = [
+	{ value: 'no', label: __('Do not allow') },
+	{ value: 'notify', label: __('Allow, but notify customer') },
+	{ value: 'yes', label: __('Allow') },
+];
+
+const taxStatusOptions = [
+	{ value: 'taxable', label: __('Taxable') },
+	{ value: 'shipping', label: __('Shipping only') },
+	{ value: 'none', label: __('None') },
+];
+
+const moreActions = computed<DropdownItem[]>(() => [
+	...(product.value?.permalink ? [{ id: 'view', label: form.status === 'publish' ? __('View in store') : __('Preview'), icon: 'arrow-up-right', href: product.value.permalink, newTab: true }] : []),
+	{ id: 'classic', label: __('Open in classic editor'), icon: 'edit', href: classicUrl.value },
+	...(!isNew.value && woo.can('delete_products') ? [{ id: 'sep', label: '', separator: true }, { id: 'trash', label: __('Move to trash'), icon: 'trash', danger: true }] : []),
+]);
+
+const lastModified = computed(() =>
+	product.value?.date_modified ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(product.value.date_modified)) : '',
+);
+const isExtensionType = computed(() => !isNew.value && Boolean(product.value?.type) && !['simple', 'variable', 'grouped', 'external'].includes(product.value?.type ?? ''));
+const excludeSelf = computed(() => (id.value ? [id.value] : []));
+</script>
+
+<template>
+	<div class="flex flex-col gap-6 @container">
+		<template v-if="loading">
+			<Skeleton width="18rem" height="2rem" />
+			<div class="grid gap-6 @5xl:grid-cols-3">
+				<div class="flex flex-col gap-6 @5xl:col-span-2"><Skeleton height="18rem" rounded="card" /><Skeleton height="14rem" rounded="card" /></div>
+				<div class="flex flex-col gap-6"><Skeleton height="12rem" rounded="card" /><Skeleton height="16rem" rounded="card" /></div>
+			</div>
+		</template>
+
+		<template v-else-if="loadError">
+			<PageHeader :title="__('Product')" back @back="goBack('/')" />
+			<Notice tone="error" :title="__('The product could not be loaded.')">
+				{{ errorMessage(loadError) }}
+				<Button variant="outline" size="sm" icon="refresh-cw" class="mt-3" @click="load(id)">{{ __('Try again') }}</Button>
+			</Notice>
+		</template>
+
+		<template v-else-if="notFound">
+			<PageHeader :title="__('Product not found')" back @back="goBack('/')" />
+			<Card>
+				<EmptyState icon="search" :title="__('Product not found')" :description="__('The product may have been deleted or you do not have permission to edit it.')">
+					<Button icon="arrow-left" variant="outline" to="/">{{ __('Back to products') }}</Button>
+				</EmptyState>
+			</Card>
+		</template>
+
+		<form v-else class="flex flex-col gap-6" novalidate @submit.prevent="save()">
+			<PageHeader :title="title" back @back="goBack('/')">
+				<template #actions>
+					<Badge v-if="isDirty" tone="warning">{{ __('Unsaved changes') }}</Badge>
+					<Dropdown :items="moreActions" :label="__('More actions')" sheet @select="$event === 'trash' && trashProduct()">
+						<template #trigger="{ toggle, attrs }">
+							<IconButton icon="dots-horizontal" :label="__('More actions')" variant="outline" v-bind="attrs" @click="toggle" />
+						</template>
+					</Dropdown>
+					<Button v-if="!isPublished" variant="outline" :loading="saving && form.status !== 'publish'" @click="save(form.status === 'publish' ? 'draft' : form.status)">{{ __('Save draft') }}</Button>
+					<Button icon="check" :loading="saving" @click="save('publish')">{{ isPublished ? __('Update') : __('Publish') }}</Button>
+				</template>
+			</PageHeader>
+
+			<Notice v-if="isExtensionType" tone="warning" :title="__('This product type is managed by an extension')">{{ __('Some fields may only be available in the classic editor.') }}</Notice>
+			<Notice v-if="woo.data.product_editor_extensions?.length" :title="__('Some extensions add fields only available in the classic editor')">
+				<p>{{ woo.data.product_editor_extensions.map((extension) => extension.label).join(', ') }}</p>
+				<Button class="mt-2" size="sm" variant="outline" icon="edit" :href="classicUrl">{{ __('Open in classic editor') }}</Button>
+			</Notice>
+
+			<div class="grid gap-6 @5xl:grid-cols-3">
+				<div class="flex min-w-0 flex-col gap-6 @5xl:col-span-2">
+					<Card :title="__('General')">
+						<div class="flex flex-col gap-5 @container">
+							<div class="grid gap-5 @xl:grid-cols-2">
+								<div :class="isNew ? '@xl:col-span-2' : ''">
+									<FormField :label="__('Product name')" :error="errors.name" required><Input v-model="form.name" /></FormField>
+								</div>
+								<FormField v-if="!isNew" :label="__('Slug')" :hint="product?.permalink"><Input v-model="form.slug" /></FormField>
+							</div>
+							<Tabs
+								v-model="descriptionTab"
+								:tabs="[
+									{ value: 'description', label: __('Description') },
+									{ value: 'short', label: __('Short description') },
+								]"
+								:label="__('Descriptions')"
+							>
+								<RichText v-if="descriptionTab === 'description'" key="description" v-model="form.description" :aria-label="__('Description')" :placeholder="__('Describe the product in detail…')" min-height="16rem" />
+								<RichText v-else key="short" v-model="form.short_description" :aria-label="__('Short description')" :placeholder="__('A short summary shown next to the product image…')" min-height="8rem" />
+							</Tabs>
+						</div>
+					</Card>
+
+					<Card :title="__('Pricing')">
+						<div class="flex flex-col gap-5">
+							<div class="@xl:max-w-xs"><FormField :label="__('Product type')"><Select v-model="form.type" :options="typeOptions" /></FormField></div>
+							<template v-if="shape.hasPrice">
+								<div class="grid gap-4 @xl:grid-cols-2">
+									<FormField :label="`${__('Regular price')} (${woo.currency.symbol})`"><Input v-model="form.regular_price" inputmode="decimal" /></FormField>
+									<FormField :label="`${__('Sale price')} (${woo.currency.symbol})`" :error="errors.sale_price"><Input v-model="form.sale_price" inputmode="decimal" /></FormField>
+								</div>
+								<FormField :label="__('Schedule sale')" inline><Switch v-model="form.schedule_sale" /></FormField>
+								<div v-if="form.schedule_sale" class="grid gap-4 @xl:grid-cols-2">
+									<FormField :label="__('Sale starts')"><Input v-model="form.date_on_sale_from" type="date" :max="form.date_on_sale_to || undefined" /></FormField>
+									<FormField :label="__('Sale ends')" :error="errors.date_on_sale_to"><Input v-model="form.date_on_sale_to" type="date" :min="form.date_on_sale_from || undefined" /></FormField>
+								</div>
+							</template>
+							<p v-else-if="shape.isVariable" class="text-theme-sm text-ui-muted">{{ __('Prices are set on each variation.') }}</p>
+							<p v-else class="text-theme-sm text-ui-muted">{{ __('Grouped products take their prices from the child products.') }}</p>
+							<div v-if="shape.isExternal" class="grid gap-4 @xl:grid-cols-2">
+								<FormField :label="__('Product URL')" :error="errors.external_url"><Input v-model="form.external_url" type="url" :placeholder="URL_PLACEHOLDER" /></FormField>
+								<FormField :label="__('Button text')"><Input v-model="form.button_text" :placeholder="__('Buy product')" /></FormField>
+							</div>
+							<div v-if="woo.data.taxes_enabled" class="grid gap-4 @xl:grid-cols-2">
+								<FormField :label="__('Tax status')"><Select v-model="form.tax_status" :options="taxStatusOptions" /></FormField>
+								<FormField :label="__('Tax class')"><Select v-model="form.tax_class" :options="woo.data.tax_classes ?? []" /></FormField>
+							</div>
+						</div>
+					</Card>
+
+					<Card v-if="shape.hasInventory" :title="__('Inventory')">
+						<div class="flex flex-col gap-5">
+							<div class="@xl:max-w-xs"><FormField :label="__('SKU')" :hint="__('Stock keeping unit, unique per product.')"><Input v-model="form.sku" /></FormField></div>
+							<FormField :label="shape.isVariable ? __('Track stock at product level') : __('Track stock quantity')" inline><Switch v-model="form.manage_stock" /></FormField>
+							<div v-if="form.manage_stock" class="grid gap-4 @xl:grid-cols-3">
+								<FormField :label="__('Quantity')"><Input v-model="form.stock_quantity" type="number" step="1" /></FormField>
+								<FormField :label="__('Backorders')"><Select v-model="form.backorders" :options="backorderOptions" /></FormField>
+								<FormField :label="__('Low stock threshold')"><Input v-model="form.low_stock_amount" type="number" min="0" step="1" :placeholder="String(woo.data.low_stock_amount)" /></FormField>
+							</div>
+							<div v-else-if="!shape.isVariable" class="@xl:max-w-xs"><FormField :label="__('Stock status')"><Select v-model="form.stock_status" :options="woo.stockStatuses" /></FormField></div>
+							<Checkbox v-model="form.sold_individually" :label="__('Limit purchases to 1 item per order')" />
+						</div>
+					</Card>
+
+					<Card v-if="!shape.isExternal && !shape.isGrouped" :title="__('Shipping')">
+						<div class="flex flex-col gap-5">
+							<div class="grid gap-3 @xl:grid-cols-2">
+								<FormField :label="__('Virtual product (no shipping)')" inline><Switch v-model="form.virtual" /></FormField>
+								<FormField :label="__('Downloadable')" inline><Switch v-model="form.downloadable" /></FormField>
+							</div>
+							<Notice v-if="form.downloadable && shape.isVariable">{{ __('Downloadable files of variable products are managed in the classic editor.') }}</Notice>
+							<div v-if="shape.hasDownloads" class="flex flex-col gap-4 rounded-xl border border-ui-border p-4">
+								<h4 class="text-theme-sm font-medium text-ui-text">{{ __('Downloadable files') }}</h4>
+								<div v-for="(file, index) in form.downloads" :key="index" class="grid items-end gap-3 @xl:grid-cols-[1fr_2fr_auto]">
+									<FormField :label="__('File name')"><Input v-model="file.name" /></FormField>
+									<FormField :label="__('File URL')"><Input v-model="file.file" type="url" :placeholder="URL_PLACEHOLDER" /></FormField>
+									<div class="flex gap-1">
+										<IconButton icon="paperclip" :label="__('Choose file')" variant="outline" @click="chooseDownloadFile(index)" />
+										<IconButton icon="trash" :label="__('Remove file')" @click="form.downloads = form.downloads.filter((_, itemIndex) => itemIndex !== index)" />
+									</div>
+								</div>
+								<div><Button size="sm" variant="outline" icon="plus" @click="form.downloads = [...form.downloads, { id: '', name: '', file: '' }]">{{ __('Add file') }}</Button></div>
+								<div class="grid gap-4 @xl:grid-cols-2">
+									<FormField :label="__('Download limit')"><Input v-model="form.download_limit" type="number" min="0" step="1" :placeholder="__('Unlimited')" /></FormField>
+									<FormField :label="__('Download expiry (days)')"><Input v-model="form.download_expiry" type="number" min="0" step="1" :placeholder="__('Never')" /></FormField>
+								</div>
+							</div>
+							<template v-if="shape.hasShipping">
+								<div class="grid grid-cols-2 gap-4 @xl:grid-cols-4">
+									<FormField :label="`${__('Weight')} (${woo.data.weight_unit})`"><Input v-model="form.weight" inputmode="decimal" /></FormField>
+									<FormField :label="`${__('Length')} (${woo.data.dimension_unit})`"><Input v-model="form.length" inputmode="decimal" /></FormField>
+									<FormField :label="`${__('Width')} (${woo.data.dimension_unit})`"><Input v-model="form.width" inputmode="decimal" /></FormField>
+									<FormField :label="`${__('Height')} (${woo.data.dimension_unit})`"><Input v-model="form.height" inputmode="decimal" /></FormField>
+								</div>
+								<div class="@xl:max-w-xs">
+									<FormField :label="__('Shipping class')">
+										<Select v-model="form.shipping_class" :options="[{ value: '', label: __('No shipping class') }, ...(shippingClassesQuery.data.value ?? [])]" />
+									</FormField>
+								</div>
+							</template>
+						</div>
+					</Card>
+
+					<Card v-if="!shape.isGrouped" :title="__('Attributes')">
+						<Notice v-if="errors.attributes" tone="error" :title="errors.attributes" class="mb-4" />
+						<ProductAttributes v-model="form.attributes" :is-variable="shape.isVariable" />
+					</Card>
+
+					<Card v-if="shape.isVariable" :title="__('Variations')">
+						<Notice v-if="isNew || product?.type !== 'variable'">{{ __('Save the product to start adding variations.') }}</Notice>
+						<template v-else>
+							<Notice v-if="attributesDirty" tone="warning" class="mb-4">{{ __('Save the product to use the attribute changes in the variations.') }}</Notice>
+							<ProductVariationsEditor ref="variationsEditor" :product-id="product.id" :attributes="product.attributes ?? []" @dirty-change="variationsDirty = $event" />
+						</template>
+					</Card>
+
+					<Card :title="__('Linked products')">
+						<div class="flex flex-col gap-5">
+							<FormField v-if="shape.isGrouped" :label="__('Grouped products')" group>
+								<ProductPicker v-model="form.grouped_products" :label="__('Search products to group')" :exclude="excludeSelf" :types="['simple', 'variable', 'external']" />
+							</FormField>
+							<FormField :label="__('Upsells')" :hint="__('Products recommended instead of this one, usually more profitable or better quality.')" group>
+								<ProductPicker v-model="form.upsell_ids" :label="__('Search upsells')" :exclude="excludeSelf" />
+							</FormField>
+							<FormField :label="__('Cross-sells')" :hint="__('Products promoted in the cart based on this product.')" group>
+								<ProductPicker v-model="form.cross_sell_ids" :label="__('Search cross-sells')" :exclude="excludeSelf" />
+							</FormField>
+						</div>
+					</Card>
+
+					<Card :title="__('Advanced')">
+						<div class="flex flex-col gap-5">
+							<FormField :label="__('Purchase note')" :hint="__('Sent to the customer after purchase.')"><Textarea v-model="form.purchase_note" :rows="3" /></FormField>
+							<div class="@xl:max-w-xs">
+								<FormField :label="__('Menu order')">
+									<Input :model-value="String(form.menu_order)" type="number" step="1" @update:model-value="form.menu_order = Number($event) || 0" />
+								</FormField>
+							</div>
+							<Checkbox v-model="form.reviews_allowed" :label="__('Enable reviews')" />
+						</div>
+					</Card>
+				</div>
+
+				<div class="flex min-w-0 flex-col gap-6">
+					<Card :title="__('Publish')">
+						<div class="flex flex-col gap-4">
+							<FormField :label="__('Status')"><Select v-model="form.status" :options="statusOptions" /></FormField>
+							<FormField :label="__('Catalog visibility')"><Select v-model="form.catalog_visibility" :options="visibilityOptions" /></FormField>
+							<FormField :label="__('Featured product')" inline><Switch v-model="form.featured" /></FormField>
+							<p v-if="lastModified" class="text-theme-xs text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
+						</div>
+					</Card>
+
+					<Card :title="__('Images')">
+						<button
+							v-if="!featuredImage"
+							type="button"
+							class="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-ui-border bg-ui-surface-muted text-theme-sm text-ui-muted transition-colors hover:border-ui-primary hover:text-ui-primary"
+							@click="chooseFeatured"
+						>
+							<Icon icon="image" :size="32" />
+							{{ __('Set product image') }}
+						</button>
+						<div v-else class="flex flex-col gap-2">
+							<img :src="featuredImage.src" :alt="featuredImage.alt" class="aspect-square w-full rounded-xl border border-ui-border object-cover" />
+							<div class="flex justify-end gap-2">
+								<Button size="sm" variant="outline" @click="chooseFeatured">{{ __('Replace') }}</Button>
+								<IconButton icon="trash" :label="__('Remove product image')" @click="removeImage(0)" />
+							</div>
+						</div>
+						<h4 class="mb-2 mt-4 text-theme-sm font-medium text-ui-text">{{ __('Gallery') }}</h4>
+						<ul class="grid grid-cols-3 gap-2" :aria-label="__('Gallery')">
+							<li v-for="(image, index) in gallery" :key="image.id" class="flex flex-col gap-1">
+								<img :src="image.src" :alt="image.alt" class="aspect-square w-full rounded-lg border border-ui-border object-cover" />
+								<div class="flex justify-center">
+									<IconButton icon="star" :label="__('Use as product image')" size="sm" @click="promote(index + 1)" />
+									<IconButton icon="x" :label="__('Remove image')" size="sm" @click="removeImage(index + 1)" />
+								</div>
+							</li>
+							<li>
+								<button
+									type="button"
+									class="flex aspect-square w-full items-center justify-center rounded-lg border border-dashed border-ui-border text-ui-muted transition-colors hover:border-ui-primary hover:text-ui-primary"
+									:aria-label="__('Add gallery images')"
+									@click="addGallery"
+								>
+									<Icon icon="plus" :size="24" />
+								</button>
+							</li>
+						</ul>
+					</Card>
+
+					<Card :title="__('Categories')">
+						<CategoryChecklist v-model="form.categories" :categories="categories" :label="__('Categories')" />
+						<div class="mt-3 flex gap-2">
+							<div class="min-w-0 flex-1">
+								<Input v-model="newCategory" :placeholder="__('New category')" :aria-label="__('New category')" @keydown.enter.prevent="createCategory" />
+							</div>
+							<IconButton icon="plus" :label="__('Add category')" variant="outline" @click="createCategory" />
+						</div>
+					</Card>
+
+					<Card :title="__('Tags')">
+						<FormField :label="__('Tags')" :hint="__('Separate tags with commas.')"><Input v-model="form.tags" /></FormField>
+					</Card>
+				</div>
+			</div>
+		</form>
+	</div>
+</template>

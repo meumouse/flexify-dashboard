@@ -429,3 +429,26 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
 - **Testes:**
   - unidade em `widgets/widgets.test.ts`: caminhos, formatos, moeda, layout salvo, largura na grade;
   - e2e em `dashboard.e2e.ts`: renderiza com axe e sem rolagem horizontal; aba da loja só com WooCommerce; período no endereço; cartão oculto continua oculto após recarregar; cartão move com o teclado; widget declarativo de um mu-plugin aparece e o de plugin inativo não; cartão HTML registrado em tempo de execução pela API 2.0.0 aparece.
+
+### Fase 5 — WooCommerce ✅
+
+- **Produtos e pedidos em Vue** (`entries/products.ts`, `entries/orders.ts`, `modules/woocommerce/`). As páginas PHP (`Pages/WooCommerce/*`) apontam para as entradas novas; sem WooCommerce, nada disso é registrado.
+- **Produtos:**
+  - catálogo com abas de status no endereço, colunas ocultáveis, edição rápida e edição em massa (preço, categoria);
+  - variações listadas a partir do catálogo;
+  - editor de produto com atributos, variações (combinações geradas por `shared/woo/variationCombos.ts`), imagens pelo seletor de mídia e descrição em `ui/RichText.vue` (Tiptap, com as mesmas extensões da 2.0.0, então o HTML gravado antes continua igual);
+  - categorias, tags, atributos e cupons.
+- **Pedidos:**
+  - lista e quadro por status (`shared/woo/board.ts`), com mover pedido entre colunas;
+  - pedido em painel lateral sobre a lista, com notas, reembolso, endereços, impressão e cartões de extensões;
+  - editor de pedido; prévia rápida sobre a lista.
+- **Núcleo que entrou junto:**
+  - `composables/useMediaPicker` com `shell/MediaPickerHost.vue`, a biblioteca de mídia num `<dialog>`;
+  - o cliente REST envia `FormData` como multipart (upload);
+  - `core/queries.ts` (`refreshQueries`): invalida sem deixar promessa rejeitada. O `invalidateQueries` do Pinia Colada rejeita quando um refetch falha ou é cancelado (registro recém-apagado, tela que mudou); sem ninguém esperando, virava erro não tratado na página.
+- **Achado:** as rotas `/order/:id(\d+)` e `/product/:id(\d+)` estavam numa string comum, onde `\d` vira só `d`: nenhum id numérico casava e a rota curinga mandava de volta para a lista, sem os filtros. A barra é dobrada (`\\d+`), e `routes.test.ts` resolve caminhos reais.
+- **Achado:** o pedido, a folha de impressão e o editor de produto diziam "não encontrado" para qualquer falha, até um 502 do servidor, e mandavam o usuário embora de algo que existe. Agora só dizem isso quando a API responde 404 ou 403 (`isNotFound` em `core/errors.ts`); nas outras falhas mostram o erro com "Tentar de novo".
+- **Achado:** o WooCommerce embute o próprio cabeçalho (título e painel de atividade) nas telas que considera "conectadas", impresso antes de o `ModernScreen` começar a capturar a saída: a tela de pedidos tinha duas barras de título e dois `<h1>`. O `ModernScreen` desconecta a página (`woocommerce_navigation_is_connected_page`).
+- **Testes:**
+  - unidade em `shared/woo/*.test.ts`, `modules/woocommerce/*.test.ts`;
+  - e2e em `woocommerce-products.e2e.ts` e `woocommerce-orders.e2e.ts`, com dados próprios (`fixtures.php woo-data`): catálogo e lista com axe e sem rolagem horizontal; abas no endereço; edição rápida de preço; variações; editor abre pelo endereço e salva; quadro move pedido; pedido muda de status, recebe nota e volta para a lista; prévia rápida. Na passada sem WooCommerce, as duas telas não existem.

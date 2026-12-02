@@ -37,6 +37,7 @@ provide(fieldKey, {
     <component
       :is="group ? 'legend' : 'label'"
       v-if="label"
+      :id="`${id}-label`"
       :for="group ? undefined : id"
       class="text-theme-sm font-medium text-(--fd-ui-input-label)"
     >

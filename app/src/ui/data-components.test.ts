@@ -8,6 +8,8 @@ import CopyValue from './CopyValue.vue';
 import LoadMore from './LoadMore.vue';
 import Progress from './Progress.vue';
 import Segmented from './Segmented.vue';
+import Table from './Table.vue';
+import { ApiError } from '@/core/api/client';
 import TrendBadge from './TrendBadge.vue';
 
 describe('TrendBadge', () => {
@@ -138,5 +140,26 @@ describe('charts', () => {
     expect(wrapper.text()).toContain('4');
     expect(wrapper.text()).toContain('75%');
     expect(wrapper.text()).toContain('25%');
+  });
+});
+
+describe('Table', () => {
+  const columns = [{ key: 'name', label: 'Name' }];
+  const slots = { empty: '<p>Nothing yet</p>' };
+
+  it('says a failed load instead of showing the empty state', () => {
+    const failed = mount(Table, { props: { columns, rows: [], rowKey: 'name', error: new ApiError('The server did not answer.', 'http_502', 502) }, slots });
+
+    expect(failed.text()).toContain('The server did not answer.');
+    expect(failed.text()).not.toContain('Nothing yet');
+  });
+
+  it('keeps the rows it has when a refresh fails, and shows the empty state only when there was no error', () => {
+    const stale = mount(Table, { props: { columns, rows: [{ name: 'Kept' }], rowKey: 'name', error: new ApiError('Offline', 'network_error', 0) }, slots });
+    const empty = mount(Table, { props: { columns, rows: [], rowKey: 'name' }, slots });
+
+    expect(stale.text()).toContain('Kept');
+    expect(stale.text()).toContain('Offline');
+    expect(empty.text()).toContain('Nothing yet');
   });
 });

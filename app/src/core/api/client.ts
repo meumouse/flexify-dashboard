@@ -74,6 +74,10 @@ export function createApiClient(config: ApiConfig) {
   async function fetchJson<T>(method: Method, url: string, body?: unknown, options: RequestOptions = {}): Promise<{ data: T; response: Response }> {
     let response: Response;
 
+    // A FormData body (a file upload) goes as it is: the browser writes the multipart boundary into
+    // the Content-Type itself, and setting one by hand would drop it.
+    const multipart = body instanceof FormData;
+
     try {
       response = await fetch(url, {
         method,
@@ -81,9 +85,9 @@ export function createApiClient(config: ApiConfig) {
         headers: {
           Accept: 'application/json',
           'X-WP-Nonce': config.nonce,
-          ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+          ...(body === undefined || multipart ? {} : { 'Content-Type': 'application/json' }),
         },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined ? undefined : multipart ? body : JSON.stringify(body),
         ...(options.priority ? { priority: options.priority } : {}),
         ...(options.signal ? { signal: options.signal } : {}),
       });

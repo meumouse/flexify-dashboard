@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 /**
  * Class OrdersPage
  *
- * Replaces the WooCommerce orders list and order edit screens with the React
+ * Replaces the WooCommerce orders list and order edit screens with the plugin
  * orders manager. Supports High-Performance Order Storage
  * (admin.php?page=wc-orders) and the legacy posts storage
  * (edit.php?post_type=shop_order).
@@ -178,7 +178,7 @@ class OrdersPage extends ModernScreen {
 	 * {@inheritdoc}
 	 */
 	protected function get_entry() {
-		return 'react/main/orders.tsx';
+		return 'entries/orders.ts';
 	}
 
 
