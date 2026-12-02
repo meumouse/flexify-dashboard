@@ -65,6 +65,7 @@ use MeuMouse\Flexify_Dashboard\Rest\UserSessions;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceCustomer;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceDashboard;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
+use MeuMouse\Flexify_Dashboard\Rest\WooCommercePayments;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceProducts;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use MeuMouse\Flexify_Dashboard\Utility\ThemeTokens;
@@ -232,6 +233,7 @@ class Plugin {
         new WooCommerceCustomersPage();
         new WooCommerceSettingsPage();
         new WooCommerceOrders();
+        new WooCommercePayments();
         new PostEditorMeta();
         new PostEditorSEO();
         new Collaboration();

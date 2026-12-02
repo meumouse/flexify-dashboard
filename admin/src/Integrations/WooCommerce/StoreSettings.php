@@ -71,6 +71,7 @@ class StoreSettings {
 		'site-visibility' => 'site-visibility',
 		'shipping/' => 'shipping-zones',
 		'shipping/classes' => 'shipping-classes',
+		'checkout' => 'payments',
 	);
 
 	/**
@@ -82,7 +83,6 @@ class StoreSettings {
 	 */
 	const NATIVE = array(
 		'shipping' => array( 'pickup_location' ),
-		'checkout' => array( '*' ),
 		'tax' => array( '*' ),
 		'email' => array( '*' ),
 		'point-of-sale' => array( '*' ),
@@ -334,9 +334,34 @@ class StoreSettings {
 			'classic_url' => self::get_url( $tab, $section, true ),
 			// WooCommerce links to a zone with `zone_id` (a number, or `new`); the view opens it.
 			'zone' => isset( $_GET['zone_id'] ) ? sanitize_key( wp_unslash( $_GET['zone_id'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			// A payments section names a gateway (`section=bacs`, or its class name); the view opens it.
+			'gateway' => 'checkout' === $tab ? self::get_gateway_id( $section ) : '',
 			'ajax_url' => admin_url( 'admin-ajax.php' ),
 			'nonce' => wp_create_nonce( self::NONCE ),
 		);
+	}
+
+
+	/**
+	 * The payment gateway a payments section names: WooCommerce links to a gateway by its id or
+	 * by its class name, lowercased.
+	 *
+	 * @since 2.1.0
+	 * @param string $section Section id.
+	 * @return string Gateway id, or '' for the list (`''`, `main`, `offline`) or an unknown name.
+	 */
+	public static function get_gateway_id( $section ) {
+		if ( in_array( $section, array( '', 'main', 'offline' ), true ) || ! WC()->payment_gateways() ) {
+			return '';
+		}
+
+		foreach ( WC()->payment_gateways()->payment_gateways() as $gateway ) {
+			if ( strtolower( $gateway->id ) === $section || strtolower( get_class( $gateway ) ) === $section ) {
+				return (string) $gateway->id;
+			}
+		}
+
+		return '';
 	}
 
 

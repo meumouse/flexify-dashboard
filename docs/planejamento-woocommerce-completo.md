@@ -309,3 +309,10 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - **Achado:** `data/continents` mescla os dados de localidade sobre cada país e o `name` da localidade (a moeda, "Brazilian real") sobrescreve o do país. Os nomes vêm de `data/countries` (`regionOptions()`).
 - **Classes de entrega**: lista, criar, editar e apagar.
 - **Verificado:** `woocommerce-shipping.e2e.ts` — lista com axe e sem rolagem; `zone_id=new` abre a zona nova; zona com estado e faixa de CEP recebe uma taxa fixa com custo (conferido no WooCommerce); método desligado pela zona; classe criada e apagada; opções pelo esquema.
+
+### Fase 3 — Pagamentos ✅
+
+- A aba Pagamentos (`checkout`) inteira é a view `payments`. A lista segue o modelo do WooCommerce 11: provedores numa ordem só (`wc-admin/settings/payments/providers`), com os gateways de plugins e os métodos offline (transferência, cheque, na entrega) em grupo. Ligar e desligar pela `wc/v3`; mover dentro do grupo grava o mapa de ordem inteiro (`providers/order`), como a tela do WooCommerce faz (`moveProvider()`, testado). As sugestões de extensões ficam de fora.
+- **Gateway**: título, descrição e ligado/desligado no topo; as demais configurações pelo formulário (sem repetir o título, que a `wc/v3` também põe em `settings`). Gateway que ainda precisa de configuração avisa e leva à tela dele. O link nativo `section=bacs` (ou pelo nome da classe) abre o gateway aqui (`StoreSettings::get_gateway_id()`).
+- **Contas bancárias** do BACS: rota própria `woocommerce/payments/bacs-accounts` (`Rest/WooCommercePayments.php`) — o WooCommerce as guarda numa opção à parte e a `wc/v3` não as expõe.
+- **Verificado:** `woocommerce-payments.e2e.ts` — lista com axe e sem rolagem; método offline descido dentro do grupo; `section=bacs` abre o gateway, que salva título e uma conta bancária (conferidos no WooCommerce).
