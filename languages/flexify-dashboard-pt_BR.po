@@ -12519,3 +12519,19 @@ msgstr "Menus do admin"
 msgctxt "admin menu"
 msgid "Admin Notices"
 msgstr "Avisos do admin"
+
+#, javascript-format
+msgid "Uploading… %s"
+msgstr "Enviando… %s"
+
+msgid "Installing…"
+msgstr "Instalando…"
+
+msgid "Ready to install"
+msgstr "Pronto para instalar"
+
+msgid "Upload progress"
+msgstr "Progresso do envio"
+
+msgid "Upload another"
+msgstr "Enviar outro"

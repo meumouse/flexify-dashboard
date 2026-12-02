@@ -7,8 +7,6 @@ import { useRouteFilters } from '@/composables/useRouteFilters';
 import Button from '@/ui/Button.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
-import FileUpload from '@/ui/FileUpload.vue';
-import Modal from '@/ui/Modal.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Skeleton from '@/ui/Skeleton.vue';
@@ -17,7 +15,8 @@ import ExtensionCard from './ExtensionCard.vue';
 import PluginCard from './PluginCard.vue';
 import PluginDetails from './PluginDetails.vue';
 import PluginRepository from './PluginRepository.vue';
-import { useExtensions, usePlugins, useUploadPlugin } from './api';
+import PluginUpload from './PluginUpload.vue';
+import { useExtensions, usePlugins } from './api';
 import { countViews, filterExtensions, filterPlugins } from './plugins';
 
 /**
@@ -31,7 +30,6 @@ const DEFAULTS = { view: 'installed', search: '' };
 
 const { filters, setFilters } = useRouteFilters(DEFAULTS);
 const plugins = usePlugins();
-const upload = useUploadPlugin();
 const extensions = useExtensions(() => filters.value.view === 'meumouse');
 const uploadOpen = ref(false);
 /** Kept by file, so the card follows the list when an update changes the plugin under it. */
@@ -70,15 +68,6 @@ function onAdd(id: string): void {
 		uploadOpen.value = true;
 	} else {
 		setFilters({ view: 'add', search: '' });
-	}
-}
-
-async function onUpload(file: File): Promise<void> {
-	try {
-		await upload.mutateAsync(file);
-		uploadOpen.value = false;
-	} catch {
-		// The mutation already said what went wrong; the dialog stays for another file.
 	}
 }
 </script>
@@ -144,10 +133,7 @@ async function onUpload(file: File): Promise<void> {
 		</div>
 	</Tabs>
 
-	<Modal v-model:open="uploadOpen" :title="__('Upload plugin')" size="sm">
-		<p class="mb-4 text-theme-sm text-ui-muted">{{ __('A plugin in a .zip file can be installed here. It stays inactive until you turn it on.') }}</p>
-		<FileUpload accept=".zip,application/zip" :disabled="upload.isLoading.value" :hint="upload.isLoading.value ? __('Uploading…') : __('A .zip file')" @select="onUpload" />
-	</Modal>
+	<PluginUpload v-model:open="uploadOpen" />
 
 	<PluginDetails :slug="open?.details_slug ?? null" :name="open?.Name" :icon="open?.icon" :plugin="open" :section="details?.section" @close="details = null" />
 </template>

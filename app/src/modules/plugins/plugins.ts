@@ -73,6 +73,15 @@ export interface RepoPlugin {
 	homepage?: string;
 }
 
+/** What `plugin/install` answers for an uploaded ZIP. */
+export interface UploadedPlugin {
+	success: boolean;
+	message: string;
+	/** Missing when the plugin went in but its main file could not be told. */
+	plugin?: { Name: string; Version: string; slug: string; active: boolean };
+	was_update?: boolean;
+}
+
 /** Id of the JSON block the plugins page prints (`InstalledPlugins::SCRIPT_ID`). */
 export const PLUGINS_SCRIPT_ID = 'fd-plugins-data';
 

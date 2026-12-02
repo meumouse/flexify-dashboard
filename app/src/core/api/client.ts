@@ -107,16 +107,21 @@ export function createApiClient(config: ApiConfig) {
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-      throw new ApiError(
-        data?.message ?? __('The request failed.'),
-        data?.code ?? 'unknown_error',
-        response.status,
-        data?.data?.fields ?? {},
-        data?.data && typeof data.data === 'object' ? data.data : {},
-      );
+      throw toApiError(data, response.status);
     }
 
     return { data: data as T, response };
+  }
+
+  /** The ApiError of a failed response, from the WP_Error it carries. */
+  function toApiError(data: { message?: string; code?: string; data?: { fields?: FieldErrors } & Record<string, unknown> } | null, status: number): ApiError {
+    return new ApiError(
+      data?.message ?? __('The request failed.'),
+      data?.code ?? 'unknown_error',
+      status,
+      data?.data?.fields ?? {},
+      data?.data && typeof data.data === 'object' ? data.data : {},
+    );
   }
 
   return {
@@ -142,6 +147,43 @@ export function createApiClient(config: ApiConfig) {
       }
 
       return (await fetchJson<T>(method, target.href, body)).data;
+    },
+
+    /**
+     * POST a file to a route relative to the namespace, reporting how much of it has been sent.
+     * fetch() cannot tell how far an upload is, so this one request goes through XMLHttpRequest.
+     *
+     * @param path Route, e.g. "plugin/install".
+     * @param body The form with the file.
+     * @param onProgress Called with the share sent so far, from 0 to 1.
+     */
+    upload<T>(path: string, body: FormData, onProgress?: (sent: number) => void): Promise<T> {
+      return new Promise<T>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+
+        xhr.open('POST', base + path.replace(/^\//, ''));
+        xhr.withCredentials = true;
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.setRequestHeader('X-WP-Nonce', config.nonce);
+        xhr.responseType = 'json';
+
+        xhr.upload.addEventListener('progress', (event) => {
+          if (event.lengthComputable && event.total > 0) {
+            onProgress?.(event.loaded / event.total);
+          }
+        });
+
+        xhr.addEventListener('load', () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(xhr.response as T);
+          } else {
+            reject(toApiError(xhr.response, xhr.status));
+          }
+        });
+
+        xhr.addEventListener('error', () => reject(new ApiError(__('Could not reach the server. Check your connection and try again.'), 'network_error', 0)));
+        xhr.send(body);
+      });
     },
 
     /** GET a paginated list route. */

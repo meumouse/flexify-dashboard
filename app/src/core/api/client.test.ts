@@ -38,3 +38,75 @@ describe('requestUrl', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 });
+
+describe('upload', () => {
+  /** A stand-in XMLHttpRequest: it records what was sent and answers when told to. */
+  class FakeXhr {
+    static last: FakeXhr;
+    headers: Record<string, string> = {};
+    url = '';
+    status = 0;
+    response: unknown = null;
+    responseType = '';
+    withCredentials = false;
+    private listeners: Record<string, () => void> = {};
+    upload = { listeners: [] as ((event: { lengthComputable: boolean; loaded: number; total: number }) => void)[], addEventListener: (_: string, listener: (event: { lengthComputable: boolean; loaded: number; total: number }) => void) => this.upload.listeners.push(listener) };
+
+    constructor() {
+      FakeXhr.last = this;
+    }
+
+    open(_method: string, url: string): void {
+      this.url = url;
+    }
+
+    setRequestHeader(name: string, value: string): void {
+      this.headers[name] = value;
+    }
+
+    addEventListener(type: string, listener: () => void): void {
+      this.listeners[type] = listener;
+    }
+
+    send(): void {}
+
+    progress(loaded: number, total: number): void {
+      this.upload.listeners.forEach((listener) => listener({ lengthComputable: true, loaded, total }));
+    }
+
+    answer(status: number, response: unknown): void {
+      this.status = status;
+      this.response = response;
+      this.listeners.load?.();
+    }
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('reports how much has been sent and resolves with the answer', async () => {
+    vi.stubGlobal('XMLHttpRequest', FakeXhr);
+    const client = createApiClient({ restUrl: 'https://shop.test/wp-json/flexify-dashboard/v1/', nonce: 'n' });
+    const progress = vi.fn();
+    const done = client.upload<{ ok: boolean }>('plugin/install', new FormData(), progress);
+
+    FakeXhr.last.progress(50, 100);
+    FakeXhr.last.answer(200, { ok: true });
+
+    await expect(done).resolves.toEqual({ ok: true });
+    expect(progress).toHaveBeenCalledWith(0.5);
+    expect(FakeXhr.last.url).toBe('https://shop.test/wp-json/flexify-dashboard/v1/plugin/install');
+    expect(FakeXhr.last.headers['X-WP-Nonce']).toBe('n');
+  });
+
+  it('fails with the WP_Error the server answers', async () => {
+    vi.stubGlobal('XMLHttpRequest', FakeXhr);
+    const client = createApiClient({ restUrl: 'https://shop.test/wp-json/flexify-dashboard/v1/', nonce: 'n' });
+    const done = client.upload('plugin/install', new FormData());
+
+    FakeXhr.last.answer(400, { code: 'bad_zip', message: 'Invalid file type. Please upload a ZIP file.' });
+
+    await expect(done).rejects.toMatchObject({ code: 'bad_zip', status: 400, message: 'Invalid file type. Please upload a ZIP file.' });
+  });
+});

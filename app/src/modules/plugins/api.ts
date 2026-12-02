@@ -6,7 +6,7 @@ import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
 import { __ } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
-import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, type ExtensionCatalog, type Plugin, type PluginInformation, type RepoPlugin } from './plugins';
+import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, type ExtensionCatalog, type Plugin, type PluginInformation, type RepoPlugin, type UploadedPlugin } from './plugins';
 import { refreshQueries } from '@/core/queries';
 
 /**
@@ -146,24 +146,26 @@ export function usePluginActions() {
 	};
 }
 
-/** Installing a plugin from a ZIP the user picked. */
+/**
+ * Installing a plugin from a ZIP the user picked. A failure is not toasted: the upload dialog shows it
+ * on the file's row, next to the button that tries again.
+ */
 export function useUploadPlugin() {
 	const { panel } = useApi();
 	const toasts = useToasts();
 	const cache = useQueryCache();
 
 	return useMutation({
-		mutation: (file: File) => {
+		mutation: ({ file, onProgress }: { file: File; onProgress?: (sent: number) => void }) => {
 			const body = new FormData();
 
 			body.append('plugin_zip', file, file.name);
 
-			return panel.request('POST', 'plugin/install', body);
+			return panel.upload<UploadedPlugin>('plugin/install', body, onProgress);
 		},
-		onSuccess: () => {
-			toasts.success(__('Plugin installed'));
+		onSuccess: (result) => {
+			toasts.success(result.message || __('Plugin installed'));
 			refreshQueries(cache, ['plugins'], ['extensions']);
 		},
-		onError: (error) => toasts.error(errorMessage(error)),
 	});
 }
