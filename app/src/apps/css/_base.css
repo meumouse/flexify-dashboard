@@ -26,3 +26,19 @@
 body:is(.wp-admin, .login) {
 	font-family: var(--fd-font-sans);
 }
+
+/*
+ * No focus ring on links and buttons. Three things draw one: the browser's default outline, the
+ * kit's `focus-visible:outline-*` utilities, and WordPress core's `a:focus` box-shadow
+ * (common.css). That last one is unlayered, so it beats every layered utility. The override
+ * rebuilds the box-shadow the way Tailwind composes it, so a link that carries its own shadow
+ * utility (a MetricCard) keeps it and only WordPress's ring goes; the extra class is what lets it
+ * outrank `a:focus`. (`revert-layer` would read better, but Chrome falls back to WordPress's value.)
+ */
+:where(.flexify-dashboard-isolation) :is(a, button):is(:focus, :focus-visible) {
+	outline: none !important;
+}
+
+.flexify-dashboard-isolation a:focus {
+	box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
