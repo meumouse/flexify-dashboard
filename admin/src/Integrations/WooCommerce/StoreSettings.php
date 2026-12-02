@@ -72,7 +72,18 @@ class StoreSettings {
 		'shipping/' => 'shipping-zones',
 		'shipping/classes' => 'shipping-classes',
 		'checkout' => 'payments',
+		'tax/' => 'tax-options',
+		'tax' => 'tax-rates',
 	);
+
+	/**
+	 * Views that draw the section's schema form, alone or with something of their own beside it.
+	 * They get the schema on the page and save through the schema.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const SCHEMA_VIEWS = array( 'schema', 'tax-options', 'emails' );
 
 	/**
 	 * Tabs and sections that stay with WooCommerce even when they have fields: they are apps of
@@ -83,7 +94,6 @@ class StoreSettings {
 	 */
 	const NATIVE = array(
 		'shipping' => array( 'pickup_location' ),
-		'tax' => array( '*' ),
 		'email' => array( '*' ),
 		'point-of-sale' => array( '*' ),
 		'advanced' => array( 'keys', 'webhooks', 'woocommerce_com', 'blueprint' ),
@@ -329,7 +339,7 @@ class StoreSettings {
 			'view' => $view,
 			'tabs' => self::get_tabs(),
 			'sections' => self::get_sections( $tab ),
-			'schema' => 'schema' === $view ? self::get_schema( $tab, $section ) : null,
+			'schema' => in_array( $view, self::SCHEMA_VIEWS, true ) ? self::get_schema( $tab, $section ) : null,
 			'values' => self::get_view_values( $view ),
 			'classic_url' => self::get_url( $tab, $section, true ),
 			// WooCommerce links to a zone with `zone_id` (a number, or `new`); the view opens it.

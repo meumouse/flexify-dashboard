@@ -228,6 +228,10 @@ msgid_plural "%d products will be permanently deleted. This action cannot be und
 msgstr[0] ""
 msgstr[1] ""
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:80
+msgid "%d rates imported. Save to keep them."
+msgstr "%d taxas importadas. Salve para mantê-las."
+
 #: app/src/modules/menus/audience.ts:93
 msgid "%d role(s)"
 msgstr "%d função(ões)"
@@ -336,6 +340,11 @@ msgstr "%s itens filhos"
 msgid "%s comment(s)"
 msgstr "%s comentário(s)"
 
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:80
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:252
+msgid "%s enabled"
+msgstr "%s ativado"
+
 #: app/src/modules/activity/ActivityList.vue:103
 msgid "%s entries"
 msgstr "%s entradas"
@@ -365,6 +374,14 @@ msgstr "%s instalações"
 #: app/src/modules/plugins/PluginCard.vue:122
 msgid "%s is active"
 msgstr ""
+
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:56
+msgid "%s is off"
+msgstr "%s desligado"
+
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:56
+msgid "%s is on"
+msgstr "%s ligado"
 
 #: app/src/modules/woocommerce/components/ListPanel.vue:107
 msgid "%s item"
@@ -573,6 +590,18 @@ msgstr ""
 msgid "Accent theme colors"
 msgstr "Cores temáticas de destaque"
 
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:72
+msgid "Account %d"
+msgstr "Conta %d"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:35
+msgid "Account name"
+msgstr "Nome da conta"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:37
+msgid "Account number"
+msgstr "Número da conta"
+
 #: app/src/modules/settings/custom/LayoutSelector.vue:14
 msgid "Across the top"
 msgstr "No topo"
@@ -600,6 +629,8 @@ msgstr "Ação: %s"
 #: app/src/modules/woocommerce/products/CouponsView.vue:70
 #: app/src/modules/woocommerce/products/ProductsList.vue:252
 #: app/src/modules/woocommerce/products/TagsView.vue:58
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:54
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:54
 msgid "Actions"
 msgstr "Ações"
 
@@ -621,6 +652,8 @@ msgstr ""
 #: app/src/modules/woocommerce/products/ProductsList.vue:521
 #: app/src/modules/woocommerce/products/TagsView.vue:159
 #: app/src/modules/woocommerce/products/TagsView.vue:161
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:127
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:132
 msgid "Actions for %s"
 msgstr "Ações de %s"
 
@@ -725,6 +758,14 @@ msgstr "Adicione uma chave do Mapbox para ver de onde vêm seus visitantes."
 msgid "Add a note about this order…"
 msgstr "Adicione uma nota sobre este pedido…"
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:112
+msgid "Add a rate or import a CSV file."
+msgstr "Adicione uma taxa ou importe um arquivo CSV."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:226
+msgid "Add a region…"
+msgstr "Adicionar uma região…"
+
 #: app/src/modules/settings/custom/TextPairs.vue:35
 msgid "Add a replacement"
 msgstr "Adicionar uma substituição"
@@ -733,9 +774,17 @@ msgstr "Adicionar uma substituição"
 msgid "Add a role"
 msgstr "Adicionar uma função"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:281
+msgid "Add a shipping method"
+msgstr "Adicionar um método de entrega"
+
 #: app/src/modules/users/CreateUserModal.vue:52
 msgid "Add a user"
 msgstr "Adicionar um usuário"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:65
+msgid "Add account"
+msgstr "Adicionar conta"
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:286
 msgid "Add at least one product to the order."
@@ -793,6 +842,11 @@ msgstr "Adicionar manualmente"
 msgid "Add menu"
 msgstr "Adicionar menu"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:242
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:287
+msgid "Add method"
+msgstr "Adicionar método"
+
 #: app/src/modules/posts/PostsList.vue:180
 #: app/src/modules/posts/PostsList.vue:282
 msgid "Add new"
@@ -844,6 +898,10 @@ msgstr ""
 msgid "Add product"
 msgstr "Adicionar produto"
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:139
+msgid "Add rate"
+msgstr "Adicionar taxa"
+
 #: app/src/modules/roles/CreateRoleModal.vue:59
 #: app/src/modules/roles/RolesList.vue:62
 msgid "Add role"
@@ -853,11 +911,21 @@ msgstr "Adicionar função"
 msgid "Add shipping"
 msgstr "Adicionar entrega"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:92
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:109
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:117
+msgid "Add shipping class"
+msgstr "Adicionar classe de entrega"
+
 #: app/src/modules/woocommerce/products/TagsView.vue:124
 #: app/src/modules/woocommerce/products/TagsView.vue:171
 #: app/src/modules/woocommerce/products/TagsView.vue:179
 msgid "Add tag"
 msgstr "Adicionar tag"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:96
+msgid "Add tax class"
+msgstr "Adicionar classe de imposto"
 
 #: app/src/modules/settings/custom/RemoteSites.vue:95
 msgid "Add the site"
@@ -888,6 +956,10 @@ msgstr "Adicionar usuário"
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:159
 msgid "Add value"
 msgstr "Adicionar valor"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:110
+msgid "Add zone"
+msgstr "Adicionar zona"
 
 #: app/src/ui/EntityPicker.vue:70
 msgid "Add…"
@@ -1017,6 +1089,10 @@ msgstr "Todas as categorias"
 msgid "All caught up"
 msgstr "Tudo em dia"
 
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:108
+msgid "All payment methods"
+msgstr "Todos os métodos de pagamento"
+
 #: app/src/modules/users/UsersList.vue:64
 msgid "All roles"
 msgstr "Todas as funções"
@@ -1036,6 +1112,10 @@ msgstr "Todos os tipos"
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:229
 msgid "All variations already exist"
 msgstr "Todas as variações já existem"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:215
+msgid "All zones"
+msgstr "Todas as zonas"
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:273
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:119
@@ -1087,6 +1167,10 @@ msgstr "Permitir, mas avisar o cliente"
 msgid "Allowed emails"
 msgstr "E-mails permitidos"
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:126
+msgid "Also charged on shipping."
+msgstr "Cobrado também sobre o frete."
+
 #: app/src/modules/menus/MenuEditor.vue:342
 #: app/src/modules/menus/MenuEditor.vue:343
 msgid "Also these people"
@@ -1108,6 +1192,14 @@ msgstr ""
 #: app/src/modules/woocommerce/products/CouponsView.vue:215
 msgid "Amount (%s)"
 msgstr ""
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:108
+msgid ""
+"An address gets the methods of the first zone, from the top, whose regions "
+"include it."
+msgstr ""
+"Um endereço recebe os métodos da primeira zona, de cima para baixo, cujas "
+"regiões o incluem."
 
 #: app/src/modules/settings/custom/RemoteSites.vue:90
 msgid ""
@@ -1158,6 +1250,10 @@ msgstr "Fornecedor de análises"
 msgid "Analytics settings to update"
 msgstr "Atualizar as configurações do Analytics"
 
+#: app/src/modules/woocommerce/settings/shipping/ZoneSummary.vue:16
+msgid "and %d more"
+msgstr "e mais %d"
+
 #: app/src/modules/comments/CommentDetails.vue:46
 #: app/src/modules/comments/CommentsList.vue:159
 #: app/src/modules/comments/CommentsList.vue:166
@@ -1167,6 +1263,10 @@ msgid "Anonymous"
 msgstr "Anônimo"
 
 #: app/src/modules/woocommerce/products/ProductVariations.vue:59
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:117
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:118
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:119
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:120
 msgid "Any"
 msgstr "Qualquer"
 
@@ -1231,6 +1331,10 @@ msgstr "Aparência"
 msgid "Application password"
 msgstr "Senha de aplicativo"
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:125
+msgid "Applied on top of the other taxes."
+msgstr "Aplicado sobre os demais impostos."
+
 #: app/src/modules/dashboard/PeriodPicker.vue:69
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:503
 #: app/src/modules/woocommerce/products/BulkPriceModal.vue:104
@@ -1272,6 +1376,10 @@ msgstr "Ascendente"
 #: app/src/modules/database/DropTableModal.vue:56
 msgid "Asked again because this cannot be undone."
 msgstr "Pedida novamente porque não há como desfazer."
+
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:122
+msgid "At checkout"
+msgstr "No checkout"
 
 #: app/src/modules/users/UserSecurity.vue:143
 msgid "At least 8 characters."
@@ -1434,6 +1542,18 @@ msgstr "Encomendas"
 msgid "Badges"
 msgstr "Selos"
 
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:63
+msgid "Bank accounts"
+msgstr "Contas bancárias"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:53
+msgid "Bank accounts saved"
+msgstr "Contas bancárias salvas"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:36
+msgid "Bank name"
+msgstr "Nome do banco"
+
 #: app/src/shared/settings/settings-config.js:447
 msgid "Base"
 msgstr "Base"
@@ -1457,6 +1577,10 @@ msgid ""
 msgstr ""
 "Além do painel de notificações, aparece no topo do admin até ser "
 "dispensado. Para o que ninguém pode deixar de ver."
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:40
+msgid "BIC / Swift"
+msgstr "BIC / Swift"
 
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:105
 msgid "Billing"
@@ -1626,6 +1750,9 @@ msgstr ""
 #: app/src/modules/woocommerce/products/CouponsView.vue:243
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:257
 #: app/src/modules/woocommerce/products/TagsView.vue:178
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:116
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:276
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:286
 #: app/src/react/app/ConfirmProvider.tsx:60
 #: app/src/react/app/MediaPickerProvider.tsx:88
 #: app/src/react/ui/RichText.tsx:213
@@ -1797,6 +1924,10 @@ msgstr ""
 msgid "Checkout health"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:77
+msgid "Checkout offers the methods that are on, in this order."
+msgstr "O checkout oferece os métodos ligados, nesta ordem."
+
 #: app/src/modules/settings/custom/FontSelector.vue:108
 #: app/src/modules/settings/fields/ImageField.vue:44
 msgid "Choose"
@@ -1930,6 +2061,10 @@ msgstr "Item escolhido"
 #: app/src/ui/EntityPicker.vue:50
 msgid "Chosen items"
 msgstr "Itens escolhidos"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:120
+msgid "Cities"
+msgstr "Cidades"
 
 #: app/src/modules/woocommerce/orders/AddressFields.vue:41
 #: app/src/modules/woocommerce/orders/orderFormat.ts:227
@@ -2140,6 +2275,10 @@ msgstr "Comparar"
 msgid "Completed"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:125
+msgid "Compound"
+msgstr "Composto"
+
 #: app/src/shared/settings/settings-config.js:115
 msgid "Configure remote WordPress sites for cross-site operations."
 msgstr "Configure sites WordPress remotos para operações entre sites."
@@ -2300,9 +2439,21 @@ msgstr "Não foi possível restaurar o produto."
 msgid "Could not save the changes"
 msgstr "Não foi possível salvar as alterações"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:225
+msgid ""
+"Countries, states or continents. An address in any of them falls in this "
+"zone."
+msgstr ""
+"Países, estados ou continentes. Um endereço em qualquer um deles cai nesta "
+"zona."
+
 #: app/src/modules/woocommerce/orders/AddressFields.vue:33
 msgid "Country / Region"
 msgstr "País / Região"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:117
+msgid "Country code"
+msgstr "Código do país"
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:502
 #: app/src/modules/woocommerce/products/CouponsView.vue:204
@@ -2391,9 +2542,17 @@ msgstr ""
 msgid "Create order"
 msgstr "Criar pedido"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:245
+msgid "Create the zone to add shipping methods to it."
+msgstr "Crie a zona para adicionar métodos de entrega a ela."
+
 #: app/src/modules/woocommerce/products/ProductsList.vue:530
 msgid "Create your first product to start selling."
 msgstr "Crie seu primeiro produto para começar a vender."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:235
+msgid "Create zone"
+msgstr "Criar zona"
 
 #: admin/src/Rest/WooCommerceDashboard.php:671
 #: app/src/modules/woocommerce/orders/OrdersList.vue:351
@@ -2501,6 +2660,14 @@ msgstr "Cliente: %s"
 #: app/src/modules/woocommerce/orders/OrdersList.vue:318
 msgid "Customers"
 msgstr "Clientes"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:247
+msgid "Customers in this zone cannot check out until it has one."
+msgstr "Clientes nesta zona não conseguem finalizar a compra até ela ter um."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:166
+msgid "Customers in this zone stop seeing this shipping option."
+msgstr "Os clientes desta zona deixam de ver esta opção de entrega."
 
 #: app/src/modules/woocommerce/customers/CustomersList.vue:144
 msgid "Customers show up here after their first order."
@@ -2646,11 +2813,24 @@ msgstr "Ordenação padrão"
 #: app/src/modules/woocommerce/products/TagsView.vue:83
 #: app/src/modules/woocommerce/products/TagsView.vue:100
 #: app/src/modules/woocommerce/products/TagsView.vue:143
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:78
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:81
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:96
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:167
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:66
 msgid "Delete"
 msgstr "Excluir"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:76
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:165
+msgid "Delete “%s”?"
+msgstr "Excluir “%s”?"
+
 #: app/src/modules/woocommerce/products/AttributesView.vue:267
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:356
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:102
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:260
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:91
 msgid "Delete %s"
 msgstr ""
 
@@ -2711,6 +2891,14 @@ msgstr "Excluir tags?"
 #: app/src/modules/database/DropTableModal.vue:63
 msgid "Delete the table"
 msgstr "Excluir a tabela"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:64
+msgid "Delete the tax class “%s”?"
+msgstr "Excluir a classe de imposto “%s”?"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:79
+msgid "Delete the zone “%s”?"
+msgstr "Excluir a zona “%s”?"
 
 #: app/src/modules/users/DeleteUsersModal.vue:41
 msgid "Delete their content too"
@@ -2796,6 +2984,9 @@ msgstr "Descreva o produto em detalhes…"
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:360
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:384
 #: app/src/modules/woocommerce/products/TagsView.vue:175
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:128
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:52
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:113
 msgid "Description"
 msgstr "Descrição"
 
@@ -2868,8 +3059,9 @@ msgstr "Desativada"
 msgid "Discard"
 msgstr "Descartar"
 
-#: app/src/modules/woocommerce/settings/SchemaView.vue:62
+#: app/src/modules/woocommerce/settings/SchemaView.vue:64
 #: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:78
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:148
 #: app/src/modules/woocommerce/shared/useUnsavedChanges.ts:30
 msgid "Discard changes"
 msgstr "Descartar alterações"
@@ -3039,8 +3231,14 @@ msgstr "Duplicado"
 #: app/src/modules/woocommerce/products/CouponsView.vue:118
 #: app/src/modules/woocommerce/products/ProductsList.vue:222
 #: app/src/modules/woocommerce/products/TagsView.vue:97
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:92
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:259
 msgid "Edit"
 msgstr "Editar"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:265
+msgid "Edit %s"
+msgstr "Editar %s"
 
 #: admin/src/Pages/MenuBuilder.php:360
 msgid "Edit Admin Menu"
@@ -3097,6 +3295,10 @@ msgstr "Editar perfil"
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:353
 msgid "Edit shipping address"
 msgstr "Editar endereço de entrega"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:109
+msgid "Edit shipping class"
+msgstr "Editar classe de entrega"
 
 #: app/src/modules/woocommerce/products/TagsView.vue:171
 msgid "Edit tag"
@@ -3384,6 +3586,15 @@ msgid ""
 "undo."
 msgstr "Tudo nesta tela volta a como o plugin vem de fábrica. Não há como desfazer."
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:115
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:209
+msgid "Everywhere else"
+msgstr "Em qualquer outro lugar"
+
+#: app/src/modules/woocommerce/settings/shipping/ZoneSummary.vue:21
+msgid "Everywhere not covered by the other zones"
+msgstr "Todo lugar não coberto pelas outras zonas"
+
 #: app/src/modules/menus/MenuEditor.vue:345
 #: app/src/modules/menus/MenuEditor.vue:346
 msgid "Except these people"
@@ -3424,6 +3635,7 @@ msgid "Export"
 msgstr "Exportar"
 
 #: app/src/modules/woocommerce/orders/OrdersList.vue:489
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:108
 msgid "Export CSV"
 msgstr "Exportar CSV"
 
@@ -3963,6 +4175,14 @@ msgstr "Receita bruta"
 msgid "Group heading"
 msgstr "Título do grupo"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:90
+msgid ""
+"Group products that ship at their own cost, then price each class in a flat "
+"rate."
+msgstr ""
+"Agrupe produtos que têm custo de envio próprio e defina o preço de cada "
+"classe numa taxa fixa."
+
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:251
 msgid "Grouped product"
 msgstr "Produto agrupado"
@@ -4123,6 +4343,10 @@ msgstr "Matiz"
 msgid "I forgot my password"
 msgstr "Esqueci minha senha"
 
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:39
+msgid "IBAN"
+msgstr "IBAN"
+
 #: app/src/modules/menus/MenuEditor.vue:299
 msgid "Icon"
 msgstr "Ícone"
@@ -4164,6 +4388,11 @@ msgstr "Importar"
 #: app/src/modules/users/ImportUsersModal.vue:157
 msgid "Import %d row(s)"
 msgstr "Importar %d linha(s)"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:140
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:141
+msgid "Import CSV"
+msgstr "Importar CSV"
 
 #: app/src/modules/woocommerce/products/ProductsList.vue:306
 msgid "Import products"
@@ -4518,6 +4747,18 @@ msgstr ""
 msgid "Items updated"
 msgstr "Itens atualizados"
 
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:65
+msgid "Its rates are deleted, and products in it go back to the standard rate."
+msgstr "As taxas dela são excluídas e os produtos dela voltam à taxa padrão."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:80
+msgid ""
+"Its shipping methods are deleted with it. Addresses in its regions fall to "
+"the next zone that covers them."
+msgstr ""
+"Os métodos de entrega dela são excluídos junto. Os endereços das regiões "
+"dela passam para a próxima zona que os cobrir."
+
 #: admin/src/Rest/GoogleAnalyticsOAuth.php:574
 msgid "JSON must be a service account key (type should be \"service_account\")"
 msgstr ""
@@ -4652,6 +4893,14 @@ msgstr ""
 msgid "Leave"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:106
+msgid ""
+"Leave a field empty to match any value. Separate several postcodes or "
+"cities with a semicolon."
+msgstr ""
+"Deixe um campo vazio para valer qualquer valor. Separe vários CEPs ou "
+"cidades com ponto e vírgula."
+
 #: app/src/shared/settings/settings-config.js:198
 msgid "Leave empty for \"We will be back soon\"."
 msgstr "Deixe vazio para \"Voltamos em breve\"."
@@ -4666,6 +4915,7 @@ msgstr "Deixe em branco para criar um pedido de visitante."
 
 #: app/src/modules/woocommerce/products/CategoriesView.vue:157
 #: app/src/modules/woocommerce/products/TagsView.vue:174
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:112
 msgid "Leave empty to generate it from the name."
 msgstr "Deixe em branco para gerar a partir do nome."
 
@@ -4743,6 +4993,10 @@ msgstr "Modo claro"
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:403
 msgid "Limit purchases to 1 item per order"
 msgstr "Limitar compras a 1 item por pedido"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:228
+msgid "Limit to specific postcodes"
+msgstr "Limitar a CEPs específicos"
 
 #: app/src/react/ui/RichText.tsx:171
 #: app/src/react/ui/RichText.tsx:209
@@ -4895,11 +5149,13 @@ msgid "Maintenance mode is on"
 msgstr "Modo manutenção ativo"
 
 #: app/src/modules/plugins/PluginCard.vue:116
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:90
 msgid "Manage"
 msgstr ""
 
 #: app/src/modules/plugins/PluginCard.vue:114
 #: app/src/modules/plugins/PluginCard.vue:116
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:90
 msgid "Manage %s"
 msgstr ""
 
@@ -5046,6 +5302,7 @@ msgid "Message history"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:367
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:282
 msgid "Method"
 msgstr "Método"
 
@@ -5202,10 +5459,14 @@ msgid "Move %s"
 msgstr ""
 
 #: app/src/modules/posts/PostsSettings.vue:98
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:89
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:129
 msgid "Move %s down"
 msgstr ""
 
 #: app/src/modules/posts/PostsSettings.vue:97
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:88
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:128
 msgid "Move %s up"
 msgstr ""
 
@@ -5214,6 +5475,7 @@ msgid "Move coupon to trash?"
 msgstr "Mover cupom para a lixeira?"
 
 #: app/src/modules/menus/MenuEditor.vue:232
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:94
 msgid "Move down"
 msgstr "Mover para baixo"
 
@@ -5263,6 +5525,7 @@ msgid "Move to trash?"
 msgstr "Mover para a lixeira?"
 
 #: app/src/modules/menus/MenuEditor.vue:231
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:93
 msgid "Move up"
 msgstr "Mover para cima"
 
@@ -5286,6 +5549,7 @@ msgstr "N/D"
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:206
 #: app/src/modules/woocommerce/products/TagsView.vue:55
 #: app/src/modules/woocommerce/products/TagsView.vue:173
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:111
 msgid "Name"
 msgstr "Nome"
 
@@ -5304,6 +5568,10 @@ msgstr "Nome A–Z"
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:431
 msgid "Name shown to customer"
 msgstr "Nome exibido ao cliente"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:219
+msgid "Name the zone and choose the regions it covers."
+msgstr "Dê um nome à zona e escolha as regiões que ela cobre."
 
 #: app/src/modules/media/MediaLibrary.vue:93
 msgid "Name Z–A"
@@ -5326,6 +5594,10 @@ msgstr ""
 #: app/src/modules/settings/SettingsScreen.vue:141
 msgid "Needs a licence"
 msgstr "Precisa de licença"
+
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:84
+msgid "Needs setup"
+msgstr "Precisa de configuração"
 
 #: app/src/modules/media/ImageEditor.vue:41
 msgid "Negative blurs, positive sharpens"
@@ -5393,6 +5665,10 @@ msgstr "Nova senha"
 msgid "New Post"
 msgstr "Nova publicação"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:209
+msgid "New shipping zone"
+msgstr "Nova zona de entrega"
+
 #: app/src/modules/media/MediaDetails.vue:194
 msgid "New tag"
 msgstr ""
@@ -5400,6 +5676,10 @@ msgstr ""
 #: admin/src/Rest/MediaTags.php:135
 msgid "New Tag Name"
 msgstr "Novo nome da tag"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:95
+msgid "New tax class"
+msgstr "Nova classe de imposto"
 
 #: admin/src/Rest/UserAnalytics.php:356
 msgid "New Users"
@@ -5472,6 +5752,10 @@ msgstr "Nenhum atributo usado para variações"
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:122
 msgid "No attributes yet"
 msgstr "Nenhum atributo ainda"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:70
+msgid "No bank account yet."
+msgstr "Nenhuma conta bancária ainda."
 
 #: app/src/modules/users/UserCommercePanel.vue:102
 msgid "No billing address on file."
@@ -5640,6 +5924,10 @@ msgstr "Nenhuma visualização de página neste período."
 msgid "No payment method"
 msgstr "Sem método de pagamento"
 
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:74
+msgid "No payment methods"
+msgstr "Nenhum método de pagamento"
+
 #: admin/src/Rest/PluginManager.php:677
 msgid "No plugin file uploaded"
 msgstr "Nenhum arquivo de plugin foi carregado."
@@ -5677,9 +5965,17 @@ msgstr "Nenhum produto ainda"
 msgid "No Rank Math sections are enabled."
 msgstr "Nenhuma seção do Rank Math está ativada."
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:112
+msgid "No rates in this class"
+msgstr "Nenhuma taxa nesta classe"
+
 #: app/src/modules/dashboard/register.ts:61
 msgid "No referrers in this period."
 msgstr "Nenhuma origem neste período."
+
+#: app/src/modules/woocommerce/settings/shipping/ZoneSummary.vue:23
+msgid "No regions yet"
+msgstr "Nenhuma região ainda"
 
 #: app/src/modules/roles/RolesList.vue:86
 msgid "No roles"
@@ -5710,6 +6006,19 @@ msgstr "Sem endereço de entrega."
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:246
 msgid "No shipping class"
 msgstr "Sem classe de entrega"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:105
+msgid "No shipping classes yet"
+msgstr "Nenhuma classe de entrega ainda"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:247
+#: app/src/modules/woocommerce/settings/shipping/ZoneSummary.vue:27
+msgid "No shipping methods"
+msgstr "Nenhum método de entrega"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:137
+msgid "No shipping zones yet"
+msgstr "Nenhuma zona de entrega ainda"
 
 #: admin/src/Rest/MediaTags.php:141
 msgid "No tags found"
@@ -5945,6 +6254,10 @@ msgstr "Objeto"
 msgid "Off"
 msgstr "Desligado"
 
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:124
+msgid "Offer this payment method at checkout"
+msgstr "Oferecer este método de pagamento no checkout"
+
 #: app/src/modules/activity/api.ts:99
 msgid "Old entries removed"
 msgstr "Entradas antigas removidas"
@@ -5974,6 +6287,14 @@ msgstr "Aguardando"
 #: app/src/modules/notices/NoticeEditor.vue:149
 msgid "Once dismissed, that person does not see it again."
 msgstr "Depois de dispensado, a pessoa não o vê novamente."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:231
+msgid ""
+"One per line. Use * as a wildcard (80000*) and ... for a range "
+"(80000...82999)."
+msgstr ""
+"Um por linha. Use * como curinga (80000*) e ... para uma faixa "
+"(80000...82999)."
 
 #: app/src/modules/design-system/DesignSystemPage.vue:137
 #: app/src/modules/woocommerce/orders/OrdersList.vue:510
@@ -6007,6 +6328,10 @@ msgstr "Apenas SELECT roda aqui, e o servidor limita quantas linhas voltam."
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:234
 msgid "Only the first %d variations will be created."
 msgstr "Somente as primeiras %d variações serão criadas."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:222
+msgid "Only you see it, e.g. “South region” or “Local delivery”."
+msgstr "Só você vê, por exemplo “Região Sul” ou “Entrega local”."
 
 #: app/src/modules/menus/MenuEditor.vue:266
 msgid "Only you see this; it is how you tell your menus apart."
@@ -6060,6 +6385,7 @@ msgstr ""
 msgid "Open settings"
 msgstr "Abrir configurações"
 
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:118
 #: app/src/modules/woocommerce/settings/SettingsField.vue:28
 msgid "Open the classic screen"
 msgstr "Abrir a tela clássica"
@@ -6377,6 +6703,10 @@ msgstr "Parágrafo"
 msgid "Parent category"
 msgstr "Categoria ascendente"
 
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:117
+msgid "Part of its setup happens on its own screen."
+msgstr "Parte da configuração acontece na tela própria dele."
+
 #: app/src/modules/login/LoginScreen.vue:87
 #: app/src/modules/users/CreateUserModal.vue:60
 #: app/src/modules/users/users.ts:36
@@ -6417,8 +6747,17 @@ msgstr "Pagamento recusado"
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:494
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:167
 #: app/src/modules/woocommerce/orders/OrdersList.vue:458
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:109
 msgid "Payment method"
 msgstr "Método de pagamento"
+
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:96
+msgid "Payment method saved"
+msgstr "Método de pagamento salvo"
+
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:43
+msgid "Payment providers"
+msgstr "Provedores de pagamento"
 
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:63
 msgid "Payment via %s"
@@ -6674,6 +7013,11 @@ msgstr "Tipo de postagem usado para os menus flexify-dashboards"
 msgid "Postcode / ZIP"
 msgstr "CEP"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:231
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:119
+msgid "Postcodes"
+msgstr "CEPs"
+
 #: app/src/modules/posts/PostsList.vue:71
 #: app/src/modules/roles/roles.ts:26
 #: app/src/modules/settings/categories.ts:40
@@ -6756,6 +7100,10 @@ msgstr "Imprimir"
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:106
 msgid "Print order #%s"
 msgstr "Imprimir pedido #%s"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:123
+msgid "Priority"
+msgstr "Prioridade"
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:260
 #: app/src/modules/woocommerce/products/productFormat.ts:21
@@ -6854,12 +7202,29 @@ msgstr "URL do produto"
 #: app/src/modules/woocommerce/products/ProductsList.vue:367
 #: app/src/modules/woocommerce/products/ProductsList.vue:467
 #: app/src/modules/woocommerce/products/TagsView.vue:57
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:53
 msgid "Products"
 msgstr "Produtos"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:85
+msgid ""
+"Products are taxed by the rates of their class. The standard class always "
+"exists."
+msgstr ""
+"Os produtos são tributados pelas taxas da classe deles. A classe padrão "
+"sempre existe."
 
 #: app/src/modules/woocommerce/products/CategoriesView.vue:93
 msgid "Products in this category will not be deleted."
 msgstr "Os produtos desta categoria não serão excluídos."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:77
+msgid ""
+"Products in this class go back to no class. Flat rate costs set for it are "
+"lost."
+msgstr ""
+"Os produtos desta classe ficam sem classe. Os custos de taxa fixa definidos "
+"para ela são perdidos."
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:467
 msgid "Products promoted in the cart based on this product."
@@ -6991,6 +7356,18 @@ msgstr "O Rank Math não está disponível neste site."
 #: admin/src/Rest/RankMathDashboardWidget.php:164
 msgid "Rank Math Overview"
 msgstr "Visão geral do Rank Math"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:121
+msgid "Rate %"
+msgstr "Taxa %"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:101
+msgid "Rate %d"
+msgstr "Taxa %d"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:90
+msgid "Rates"
+msgstr "Taxas"
 
 #: admin/src/Widgets/Integrations.php:217
 msgid "Read"
@@ -7158,6 +7535,11 @@ msgstr "Reembolsos"
 msgid "Refused checkouts"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:52
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:225
+msgid "Regions"
+msgstr "Regiões"
+
 #: app/src/modules/users/UsersList.vue:101
 #: app/src/modules/woocommerce/customers/CustomersList.vue:47
 msgid "Registered"
@@ -7216,9 +7598,14 @@ msgstr "Remover"
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:415
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:173
 #: app/src/modules/woocommerce/products/editor/ProductPicker.vue:113
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:130
 #: app/src/ui/EntityPicker.vue:62
 msgid "Remove %s"
 msgstr "Remover %s"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:79
+msgid "Remove account %d"
+msgstr "Remover a conta %d"
 
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:135
 msgid "Remove attribute %s"
@@ -7762,6 +8149,10 @@ msgstr "Salvar endereço"
 msgid "Save attribute"
 msgstr "Salvar atributo"
 
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:83
+msgid "Save bank accounts"
+msgstr "Salvar contas bancárias"
+
 #: app/src/modules/comments/CommentDetails.vue:95
 #: app/src/modules/media/MediaBulkEdit.vue:49
 #: app/src/modules/media/MediaDetails.vue:139
@@ -7773,7 +8164,10 @@ msgstr "Salvar atributo"
 #: app/src/modules/woocommerce/products/CategoriesView.vue:163
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:258
 #: app/src/modules/woocommerce/products/TagsView.vue:179
-#: app/src/modules/woocommerce/settings/SchemaView.vue:63
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:140
+#: app/src/modules/woocommerce/settings/SchemaView.vue:65
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:117
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:277
 #: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:79
 msgid "Save changes"
 msgstr "Salvar alterações"
@@ -7794,6 +8188,10 @@ msgstr "Salvar itens"
 msgid "Save password"
 msgstr "Salvar senha"
 
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:149
+msgid "Save rates"
+msgstr "Salvar taxas"
+
 #: app/src/modules/settings/custom/GoogleRecaptchaConnection.vue:50
 msgid "Save the keys"
 msgstr "Salvar as chaves"
@@ -7805,6 +8203,10 @@ msgstr "Salve o produto para começar a adicionar variações."
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:454
 msgid "Save the product to use the attribute changes in the variations."
 msgstr "Salve o produto para usar as alterações de atributos nas variações."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:235
+msgid "Save zone"
+msgstr "Salvar zona"
 
 #: app/src/modules/design-system/DesignSystemPage.vue:205
 msgid "Saved"
@@ -8285,6 +8687,7 @@ msgstr "Define a data de pagamento e move o pedido para processando ou concluíd
 #: app/src/modules/posts/PostsSettings.vue:69
 #: app/src/modules/roles/roles.ts:32
 #: app/src/modules/settings/SettingsScreen.vue:90
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:132
 #: app/src/modules/woocommerce/settings/SettingsApp.vue:33
 msgid "Settings"
 msgstr "Configurações"
@@ -8302,7 +8705,7 @@ msgid "Settings reset to defaults."
 msgstr "As configurações foram redefinidas para os padrões de fábrica."
 
 #: app/src/modules/settings/api.ts:46
-#: app/src/modules/woocommerce/settings/SchemaView.vue:36
+#: app/src/modules/woocommerce/settings/SchemaView.vue:38
 #: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:41
 msgid "Settings saved"
 msgstr "Configurações salvas"
@@ -8348,6 +8751,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrdersList.vue:309
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:407
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:238
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:126
 msgid "Shipping"
 msgstr "Entrega"
 
@@ -8367,8 +8771,26 @@ msgstr "Entrega e taxas"
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:438
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:245
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:50
 msgid "Shipping class"
 msgstr "Classe de entrega"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:70
+msgid "Shipping class created"
+msgstr "Classe de entrega criada"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:84
+msgid "Shipping class deleted"
+msgstr "Classe de entrega excluída"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:70
+msgid "Shipping class saved"
+msgstr "Classe de entrega salva"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:90
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:95
+msgid "Shipping classes"
+msgstr "Classes de entrega"
 
 #: admin/src/Widgets/Integrations.php:409
 msgid "Shipping integrations"
@@ -8379,9 +8801,32 @@ msgstr ""
 msgid "Shipping method"
 msgstr "Método de entrega"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:178
+msgid "Shipping method deleted"
+msgstr "Método de entrega excluído"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:145
+msgid "Shipping method saved"
+msgstr "Método de entrega salvo"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:53
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:240
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:248
+msgid "Shipping methods"
+msgstr "Métodos de entrega"
+
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:278
 msgid "Shipping only"
 msgstr "Somente entrega"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:209
+msgid "Shipping zone"
+msgstr "Zona de entrega"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:108
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:113
+msgid "Shipping zones"
+msgstr "Zonas de entrega"
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:277
 msgid "Shipping: %s"
@@ -8471,6 +8916,10 @@ msgstr ""
 #: app/src/modules/notices/NoticesList.vue:43
 msgid "Shown to"
 msgstr "Mostrado para"
+
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:63
+msgid "Shown to the customer with the order, so they know where to pay."
+msgstr "Mostradas ao cliente com o pedido, para ele saber onde pagar."
 
 #: app/src/modules/settings/custom/LayoutSelector.vue:13
 msgid "Sidebar"
@@ -8562,6 +9011,8 @@ msgstr "SKU: %s"
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:210
 #: app/src/modules/woocommerce/products/TagsView.vue:56
 #: app/src/modules/woocommerce/products/TagsView.vue:174
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:51
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:112
 msgid "Slug"
 msgstr "Lesma"
 
@@ -8623,6 +9074,10 @@ msgstr "Ordenar"
 msgid "Sort by"
 msgstr ""
 
+#: app/src/modules/woocommerce/settings/payments/BankAccounts.vue:38
+msgid "Sort code / branch"
+msgstr "Agência"
+
 #: app/src/modules/woocommerce/customers/CustomersList.vue:113
 msgid "Sort customers"
 msgstr "Ordenar clientes"
@@ -8664,6 +9119,10 @@ msgstr "Estado"
 #: app/src/modules/woocommerce/orders/AddressFields.vue:37
 msgid "State / County"
 msgstr "Estado"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:118
+msgid "State code"
+msgstr "Código do estado"
 
 #: admin/src/Rest/PostsTables.php:441
 #: app/src/modules/comments/CommentDetails.vue:145
@@ -8876,6 +9335,10 @@ msgstr "Tags atualizadas"
 msgid "Tags: %d"
 msgstr "Tags: %d"
 
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:44
+msgid "Take offline payments"
+msgstr "Receber pagamentos offline"
+
 #: app/src/modules/roles/RoleDetails.vue:99
 msgid ""
 "Taking capabilities away from it can lock everyone out of parts of the "
@@ -8891,6 +9354,32 @@ msgstr "Meta"
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:388
 msgid "Tax class"
 msgstr "Classe de imposto"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:54
+msgid "Tax class added"
+msgstr "Classe de imposto adicionada"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:77
+msgid "Tax class deleted"
+msgstr "Classe de imposto excluída"
+
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:85
+#: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:87
+msgid "Tax classes"
+msgstr "Classes de imposto"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:122
+msgid "Tax name"
+msgstr "Nome do imposto"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:35
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:113
+msgid "Tax rates"
+msgstr "Taxas de imposto"
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:93
+msgid "Tax rates saved"
+msgstr "Taxas de imposto salvas"
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:387
 msgid "Tax status"
@@ -8917,6 +9406,10 @@ msgstr "Temperatura"
 #: app/src/modules/woocommerce/products/AttributesView.vue:51
 msgid "Term ID"
 msgstr "ID do termo"
+
+#: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:85
+msgid "Test mode"
+msgstr "Modo de teste"
 
 #: app/src/modules/plugins/PluginDetails.vue:60
 msgid "Tested up to"
@@ -8981,10 +9474,22 @@ msgstr "O nome da categoria é obrigatório."
 msgid "The changes made here will be lost."
 msgstr ""
 
-#: app/src/modules/woocommerce/settings/SchemaView.vue:29
+#: app/src/modules/woocommerce/settings/SchemaView.vue:31
 #: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:34
 msgid "The changes made to these settings will be lost."
 msgstr "As alterações feitas nestas configurações serão perdidas."
+
+#: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:57
+msgid "The changes made to these tax rates will be lost."
+msgstr "As alterações feitas nestas taxas serão perdidas."
+
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:83
+msgid "The changes made to this payment method will be lost."
+msgstr "As alterações feitas neste método de pagamento serão perdidas."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:90
+msgid "The changes made to this zone will be lost."
+msgstr "As alterações feitas nesta zona serão perdidas."
 
 #: app/src/modules/posts/BatchEditModal.vue:66
 msgid "The chosen categories replace the current ones."
@@ -9188,6 +9693,10 @@ msgstr "O arquivo SVG higienizado não pôde ser salvo."
 msgid "The settings could not be loaded."
 msgstr "Não foi possível carregar as configurações."
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:65
+msgid "The shipping class needs a name."
+msgstr "A classe de entrega precisa de um nome."
+
 #: admin/src/Security/MaintenanceMode.php:93
 msgid "The site is being updated. Thank you for your patience."
 msgstr "O site está sendo atualizado. Obrigado pela paciência."
@@ -9245,6 +9754,10 @@ msgid ""
 "The WordPress.org plugin directory could not be reached. Try again in a "
 "moment."
 msgstr ""
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:94
+msgid "The zone needs a name."
+msgstr "A zona precisa de um nome."
 
 #: app/src/modules/users/UserDetails.vue:102
 msgid "Their account goes. You choose who keeps what they wrote."
@@ -9396,6 +9909,10 @@ msgstr ""
 msgid "This order can no longer be edited"
 msgstr "Este pedido não pode mais ser editado"
 
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:116
+msgid "This payment method needs setup"
+msgstr "Este método de pagamento precisa ser configurado"
+
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:373
 #: app/src/modules/woocommerce/products/ProductVariations.vue:115
 msgid "This product has no variations."
@@ -9487,6 +10004,7 @@ msgstr "Matiz"
 #: app/src/modules/media/MediaDetails.vue:175
 #: app/src/modules/notices/NoticeEditor.vue:103
 #: app/src/modules/posts/QuickEditModal.vue:76
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:127
 msgid "Title"
 msgstr "Título"
 
@@ -10366,6 +10884,10 @@ msgstr "O que %s significa"
 msgid "What changed"
 msgstr "O que mudou"
 
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:240
+msgid "What customers in this zone can choose at checkout."
+msgstr "O que os clientes desta zona podem escolher no checkout."
+
 #: app/src/modules/roles/RolesList.vue:60
 msgid "What each kind of account on this site is allowed to do."
 msgstr "O que cada tipo de conta deste site pode fazer."
@@ -10389,6 +10911,10 @@ msgstr "O que é medido e como"
 #: app/src/modules/roles/CreateRoleModal.vue:21
 msgid "What people see, for example \"Shop manager\"."
 msgstr "O que as pessoas veem, por exemplo \"Gerente da loja\"."
+
+#: app/src/modules/woocommerce/settings/payments/GatewayView.vue:127
+msgid "What the customer sees at checkout."
+msgstr "O que o cliente vê no checkout."
 
 #: app/src/modules/media/MediaBulkEdit.vue:42
 msgid "What the file shows, for people who cannot see it."
@@ -10655,3 +11181,24 @@ msgstr ""
 #: admin/src/Rest/MediaBulk.php:197
 msgid "ZIP functionality is not available on this server."
 msgstr "A funcionalidade ZIP não está disponível neste servidor."
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:219
+msgid "Zone"
+msgstr "Zona"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:110
+msgid "Zone created"
+msgstr "Zona criada"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:87
+msgid "Zone deleted"
+msgstr "Zona excluída"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:51
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:222
+msgid "Zone name"
+msgstr "Nome da zona"
+
+#: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:110
+msgid "Zone saved"
+msgstr "Zona salva"

@@ -59,6 +59,9 @@
       "%d person included": [
         "%d pessoa(s) incluída(s)"
       ],
+      "%d rates imported. Save to keep them.": [
+        "%d taxas importadas. Salve para mantê-las."
+      ],
       "%d role(s)": [
         "%d função(ões)"
       ],
@@ -107,6 +110,9 @@
       "%s comment(s)": [
         "%s comentário(s)"
       ],
+      "%s enabled": [
+        "%s ativado"
+      ],
       "%s entries": [
         "%s entradas"
       ],
@@ -124,6 +130,12 @@
       ],
       "%s installs": [
         "%s instalações"
+      ],
+      "%s is off": [
+        "%s desligado"
+      ],
+      "%s is on": [
+        "%s ligado"
       ],
       "%s item(s)": [
         "%s item(ns)"
@@ -245,6 +257,15 @@
       "Accent theme colors": [
         "Cores temáticas de destaque"
       ],
+      "Account %d": [
+        "Conta %d"
+      ],
+      "Account name": [
+        "Nome da conta"
+      ],
+      "Account number": [
+        "Número da conta"
+      ],
       "Across the top": [
         "No topo"
       ],
@@ -320,14 +341,26 @@
       "Add a note about this order…": [
         "Adicione uma nota sobre este pedido…"
       ],
+      "Add a rate or import a CSV file.": [
+        "Adicione uma taxa ou importe um arquivo CSV."
+      ],
+      "Add a region…": [
+        "Adicionar uma região…"
+      ],
       "Add a replacement": [
         "Adicionar uma substituição"
       ],
       "Add a role": [
         "Adicionar uma função"
       ],
+      "Add a shipping method": [
+        "Adicionar um método de entrega"
+      ],
       "Add a user": [
         "Adicionar um usuário"
+      ],
+      "Add account": [
+        "Adicionar conta"
       ],
       "Add at least one product to the order.": [
         "Adicione pelo menos um produto ao pedido."
@@ -365,6 +398,9 @@
       "Add menu": [
         "Adicionar menu"
       ],
+      "Add method": [
+        "Adicionar método"
+      ],
       "Add new": [
         "Adicionar novo"
       ],
@@ -386,14 +422,23 @@
       "Add product": [
         "Adicionar produto"
       ],
+      "Add rate": [
+        "Adicionar taxa"
+      ],
       "Add role": [
         "Adicionar função"
       ],
       "Add shipping": [
         "Adicionar entrega"
       ],
+      "Add shipping class": [
+        "Adicionar classe de entrega"
+      ],
       "Add tag": [
         "Adicionar tag"
+      ],
+      "Add tax class": [
+        "Adicionar classe de imposto"
       ],
       "Add the site": [
         "Adicionar o site"
@@ -406,6 +451,9 @@
       ],
       "Add value": [
         "Adicionar valor"
+      ],
+      "Add zone": [
+        "Adicionar zona"
       ],
       "Added here": [
         "Adicionada aqui"
@@ -488,6 +536,9 @@
       "All caught up": [
         "Tudo em dia"
       ],
+      "All payment methods": [
+        "Todos os métodos de pagamento"
+      ],
       "All roles": [
         "Todas as funções"
       ],
@@ -499,6 +550,9 @@
       ],
       "All variations already exist": [
         "Todas as variações já existem"
+      ],
+      "All zones": [
+        "Todas as zonas"
       ],
       "Allow": [
         "Permitir"
@@ -524,6 +578,9 @@
       "Allowed emails": [
         "E-mails permitidos"
       ],
+      "Also charged on shipping.": [
+        "Cobrado também sobre o frete."
+      ],
       "Also these people": [
         "Também estas pessoas"
       ],
@@ -532,6 +589,9 @@
       ],
       "Always show hidden update notifications for specific users/roles": [
         "Exibir sempre as notificações de atualização ocultas para usuários/funções específicos."
+      ],
+      "An address gets the methods of the first zone, from the top, whose regions include it.": [
+        "Um endereço recebe os métodos da primeira zona, de cima para baixo, cujas regiões o incluem."
       ],
       "An application password, made on the other site. Not the password you sign in with.": [
         "Uma senha de aplicativo, criada no outro site. Não é a senha com que você entra."
@@ -602,6 +662,9 @@
       "Application password": [
         "Senha de aplicativo"
       ],
+      "Applied on top of the other taxes.": [
+        "Aplicado sobre os demais impostos."
+      ],
       "Apply": [
         "Aplicar"
       ],
@@ -628,6 +691,9 @@
       ],
       "Asked again because this cannot be undone.": [
         "Pedida novamente porque não há como desfazer."
+      ],
+      "At checkout": [
+        "No checkout"
       ],
       "At least 8 characters.": [
         "Pelo menos 8 caracteres."
@@ -695,6 +761,9 @@
       "Average ticket": [
         "Ticket médio"
       ],
+      "BIC / Swift": [
+        "BIC / Swift"
+      ],
       "Back": [
         "Voltar"
       ],
@@ -715,6 +784,15 @@
       ],
       "Badges": [
         "Selos"
+      ],
+      "Bank accounts": [
+        "Contas bancárias"
+      ],
+      "Bank accounts saved": [
+        "Contas bancárias salvas"
+      ],
+      "Bank name": [
+        "Nome do banco"
       ],
       "Base": [
         "Base"
@@ -884,6 +962,9 @@
       "Check your email to continue the password recovery process.": [
         "Verifique seu e-mail para continuar o processo de recuperação de senha."
       ],
+      "Checkout offers the methods that are on, in this order.": [
+        "O checkout oferece os métodos ligados, nesta ordem."
+      ],
       "Choose": [
         "Escolher"
       ],
@@ -952,6 +1033,9 @@
       ],
       "Chosen items": [
         "Itens escolhidos"
+      ],
+      "Cities": [
+        "Cidades"
       ],
       "City": [
         "Cidade"
@@ -1058,6 +1142,9 @@
       "Compare": [
         "Comparar"
       ],
+      "Compound": [
+        "Composto"
+      ],
       "Configure remote WordPress sites for cross-site operations.": [
         "Configure sites WordPress remotos para operações entre sites."
       ],
@@ -1142,8 +1229,14 @@
       "Could not save the changes": [
         "Não foi possível salvar as alterações"
       ],
+      "Countries, states or continents. An address in any of them falls in this zone.": [
+        "Países, estados ou continentes. Um endereço em qualquer um deles cai nesta zona."
+      ],
       "Country / Region": [
         "País / Região"
+      ],
+      "Country code": [
+        "Código do país"
       ],
       "Coupon code": [
         "Código do cupom"
@@ -1193,8 +1286,14 @@
       "Create order": [
         "Criar pedido"
       ],
+      "Create the zone to add shipping methods to it.": [
+        "Crie a zona para adicionar métodos de entrega a ela."
+      ],
       "Create your first product to start selling.": [
         "Crie seu primeiro produto para começar a vender."
+      ],
+      "Create zone": [
+        "Criar zona"
       ],
       "Created in admin": [
         "Criado no painel"
@@ -1249,6 +1348,12 @@
       ],
       "Customers": [
         "Clientes"
+      ],
+      "Customers in this zone cannot check out until it has one.": [
+        "Clientes nesta zona não conseguem finalizar a compra até ela ter um."
+      ],
+      "Customers in this zone stop seeing this shipping option.": [
+        "Os clientes desta zona deixam de ver esta opção de entrega."
       ],
       "Customers show up here after their first order.": [
         "Os clientes aparecem aqui depois do primeiro pedido."
@@ -1343,6 +1448,12 @@
       "Delete the table": [
         "Excluir a tabela"
       ],
+      "Delete the tax class “%s”?": [
+        "Excluir a classe de imposto “%s”?"
+      ],
+      "Delete the zone “%s”?": [
+        "Excluir a zona “%s”?"
+      ],
       "Delete their content too": [
         "Excluir também o conteúdo"
       ],
@@ -1381,6 +1492,9 @@
       ],
       "Delete variation?": [
         "Excluir variação?"
+      ],
+      "Delete “%s”?": [
+        "Excluir “%s”?"
       ],
       "Descending": [
         "Descendente"
@@ -1514,6 +1628,9 @@
       "Edit": [
         "Editar"
       ],
+      "Edit %s": [
+        "Editar %s"
+      ],
       "Edit Admin Menu": [
         "Editar menu de administração"
       ],
@@ -1555,6 +1672,9 @@
       ],
       "Edit shipping address": [
         "Editar endereço de entrega"
+      ],
+      "Edit shipping class": [
+        "Editar classe de entrega"
       ],
       "Edit tag": [
         "Editar tag"
@@ -1717,6 +1837,12 @@
       ],
       "Everything on this screen goes back to how the plugin ships. There is no undo.": [
         "Tudo nesta tela volta a como o plugin vem de fábrica. Não há como desfazer."
+      ],
+      "Everywhere else": [
+        "Em qualquer outro lugar"
+      ],
+      "Everywhere not covered by the other zones": [
+        "Todo lugar não coberto pelas outras zonas"
       ],
       "Except these people": [
         "Exceto estas pessoas"
@@ -2042,6 +2168,9 @@
       "Group heading": [
         "Título do grupo"
       ],
+      "Group products that ship at their own cost, then price each class in a flat rate.": [
+        "Agrupe produtos que têm custo de envio próprio e defina o preço de cada classe numa taxa fixa."
+      ],
       "Grouped product": [
         "Produto agrupado"
       ],
@@ -2138,6 +2267,9 @@
       "I forgot my password": [
         "Esqueci minha senha"
       ],
+      "IBAN": [
+        "IBAN"
+      ],
       "ID of the notice to mark as seen": [
         "Identificação do aviso a ser marcado como visto"
       ],
@@ -2161,6 +2293,9 @@
       ],
       "Import %d row(s)": [
         "Importar %d linha(s)"
+      ],
+      "Import CSV": [
+        "Importar CSV"
       ],
       "Import products": [
         "Importar produtos"
@@ -2369,6 +2504,12 @@
       "Items updated": [
         "Itens atualizados"
       ],
+      "Its rates are deleted, and products in it go back to the standard rate.": [
+        "As taxas dela são excluídas e os produtos dela voltam à taxa padrão."
+      ],
+      "Its shipping methods are deleted with it. Addresses in its regions fall to the next zone that covers them.": [
+        "Os métodos de entrega dela são excluídos junto. Os endereços das regiões dela passam para a próxima zona que os cobrir."
+      ],
       "JSON must be a service account key (type should be \"service_account\")": [
         "O JSON deve ser uma chave de conta de serviço (o tipo deve ser \"service_account\")."
       ],
@@ -2429,6 +2570,9 @@
       "Latest Blog Posts from Rank Math": [
         "Últimas postagens do blog Rank Math"
       ],
+      "Leave a field empty to match any value. Separate several postcodes or cities with a semicolon.": [
+        "Deixe um campo vazio para valer qualquer valor. Separe vários CEPs ou cidades com ponto e vírgula."
+      ],
       "Leave empty for \"We will be back soon\".": [
         "Deixe vazio para \"Voltamos em breve\"."
       ],
@@ -2467,6 +2611,9 @@
       ],
       "Limit purchases to 1 item per order": [
         "Limitar compras a 1 item por pedido"
+      ],
+      "Limit to specific postcodes": [
+        "Limitar a CEPs específicos"
       ],
       "Link": [
         "Link"
@@ -2768,8 +2915,14 @@
       "Name shown to customer": [
         "Nome exibido ao cliente"
       ],
+      "Name the zone and choose the regions it covers.": [
+        "Dê um nome à zona e escolha as regiões que ela cobre."
+      ],
       "Needs a licence": [
         "Precisa de licença"
+      ],
+      "Needs setup": [
+        "Precisa de configuração"
       ],
       "Negative blurs, positive sharpens": [
         "Negativo desfoca, positivo aumenta a nitidez"
@@ -2819,6 +2972,12 @@
       "New password": [
         "Nova senha"
       ],
+      "New shipping zone": [
+        "Nova zona de entrega"
+      ],
+      "New tax class": [
+        "Nova classe de imposto"
+      ],
       "New value": [
         "Novo valor"
       ],
@@ -2857,6 +3016,9 @@
       ],
       "No attributes yet": [
         "Nenhum atributo ainda"
+      ],
+      "No bank account yet.": [
+        "Nenhuma conta bancária ainda."
       ],
       "No billing address on file.": [
         "Nenhum endereço de cobrança cadastrado."
@@ -2966,6 +3128,9 @@
       "No payment method": [
         "Sem método de pagamento"
       ],
+      "No payment methods": [
+        "Nenhum método de pagamento"
+      ],
       "No plugin file uploaded": [
         "Nenhum arquivo de plugin foi carregado."
       ],
@@ -2990,8 +3155,14 @@
       "No products yet": [
         "Nenhum produto ainda"
       ],
+      "No rates in this class": [
+        "Nenhuma taxa nesta classe"
+      ],
       "No referrers in this period.": [
         "Nenhuma origem neste período."
+      ],
+      "No regions yet": [
+        "Nenhuma região ainda"
       ],
       "No roles": [
         "Nenhuma função"
@@ -3013,6 +3184,15 @@
       ],
       "No shipping class": [
         "Sem classe de entrega"
+      ],
+      "No shipping classes yet": [
+        "Nenhuma classe de entrega ainda"
+      ],
+      "No shipping methods": [
+        "Nenhum método de entrega"
+      ],
+      "No shipping zones yet": [
+        "Nenhuma zona de entrega ainda"
       ],
       "No tags found": [
         "Nenhuma etiqueta encontrada"
@@ -3158,6 +3338,9 @@
       "Off": [
         "Desligado"
       ],
+      "Offer this payment method at checkout": [
+        "Oferecer este método de pagamento no checkout"
+      ],
       "Old entries removed": [
         "Entradas antigas removidas"
       ],
@@ -3176,6 +3359,9 @@
       "Once dismissed, that person does not see it again.": [
         "Depois de dispensado, a pessoa não o vê novamente."
       ],
+      "One per line. Use * as a wildcard (80000*) and ... for a range (80000...82999).": [
+        "Um por linha. Use * como curinga (80000*) e ... para uma faixa (80000...82999)."
+      ],
       "Online store": [
         "Loja virtual"
       ],
@@ -3193,6 +3379,9 @@
       ],
       "Only the first %d variations will be created.": [
         "Somente as primeiras %d variações serão criadas."
+      ],
+      "Only you see it, e.g. “South region” or “Local delivery”.": [
+        "Só você vê, por exemplo “Região Sul” ou “Entrega local”."
       ],
       "Only you see this; it is how you tell your menus apart.": [
         "Só você vê isso; é como você diferencia seus menus."
@@ -3359,6 +3548,9 @@
       "Parent category": [
         "Categoria ascendente"
       ],
+      "Part of its setup happens on its own screen.": [
+        "Parte da configuração acontece na tela própria dele."
+      ],
       "Password": [
         "Senha"
       ],
@@ -3382,6 +3574,12 @@
       ],
       "Payment method": [
         "Método de pagamento"
+      ],
+      "Payment method saved": [
+        "Método de pagamento salvo"
+      ],
+      "Payment providers": [
+        "Provedores de pagamento"
       ],
       "Payment via %s": [
         "Pagamento via %s"
@@ -3536,6 +3734,9 @@
       "Postcode / ZIP": [
         "CEP"
       ],
+      "Postcodes": [
+        "CEPs"
+      ],
       "Posts": [
         "Postagens"
       ],
@@ -3568,6 +3769,9 @@
       ],
       "Print order #%s": [
         "Imprimir pedido #%s"
+      ],
+      "Priority": [
+        "Prioridade"
       ],
       "Private": [
         "Privado"
@@ -3632,8 +3836,14 @@
       "Products": [
         "Produtos"
       ],
+      "Products are taxed by the rates of their class. The standard class always exists.": [
+        "Os produtos são tributados pelas taxas da classe deles. A classe padrão sempre existe."
+      ],
       "Products in this category will not be deleted.": [
         "Os produtos desta categoria não serão excluídos."
+      ],
+      "Products in this class go back to no class. Flat rate costs set for it are lost.": [
+        "Os produtos desta classe ficam sem classe. Os custos de taxa fixa definidos para ela são perdidos."
       ],
       "Products promoted in the cart based on this product.": [
         "Produtos promovidos no carrinho com base neste produto."
@@ -3703,6 +3913,15 @@
       ],
       "Rank Math is not available on this site.": [
         "O Rank Math não está disponível neste site."
+      ],
+      "Rate %": [
+        "Taxa %"
+      ],
+      "Rate %d": [
+        "Taxa %d"
+      ],
+      "Rates": [
+        "Taxas"
       ],
       "Read more": [
         "Ler mais"
@@ -3794,6 +4013,9 @@
       "Refunds": [
         "Reembolsos"
       ],
+      "Regions": [
+        "Regiões"
+      ],
       "Registered": [
         "Registrado"
       ],
@@ -3826,6 +4048,9 @@
       ],
       "Remove %s": [
         "Remover %s"
+      ],
+      "Remove account %d": [
+        "Remover a conta %d"
       ],
       "Remove category": [
         "Remover categoria"
@@ -4091,6 +4316,9 @@
       "Save attribute": [
         "Salvar atributo"
       ],
+      "Save bank accounts": [
+        "Salvar contas bancárias"
+      ],
       "Save changes": [
         "Salvar alterações"
       ],
@@ -4106,6 +4334,9 @@
       "Save password": [
         "Salvar senha"
       ],
+      "Save rates": [
+        "Salvar taxas"
+      ],
       "Save the keys": [
         "Salvar as chaves"
       ],
@@ -4114,6 +4345,9 @@
       ],
       "Save the product to use the attribute changes in the variations.": [
         "Salve o produto para usar as alterações de atributos nas variações."
+      ],
+      "Save zone": [
+        "Salvar zona"
       ],
       "Saved": [
         "Salvo"
@@ -4400,11 +4634,38 @@
       "Shipping class": [
         "Classe de entrega"
       ],
+      "Shipping class created": [
+        "Classe de entrega criada"
+      ],
+      "Shipping class deleted": [
+        "Classe de entrega excluída"
+      ],
+      "Shipping class saved": [
+        "Classe de entrega salva"
+      ],
+      "Shipping classes": [
+        "Classes de entrega"
+      ],
       "Shipping method": [
         "Método de entrega"
       ],
+      "Shipping method deleted": [
+        "Método de entrega excluído"
+      ],
+      "Shipping method saved": [
+        "Método de entrega salvo"
+      ],
+      "Shipping methods": [
+        "Métodos de entrega"
+      ],
       "Shipping only": [
         "Somente entrega"
+      ],
+      "Shipping zone": [
+        "Zona de entrega"
+      ],
+      "Shipping zones": [
+        "Zonas de entrega"
       ],
       "Shipping: %s": [
         "Entrega: %s"
@@ -4450,6 +4711,9 @@
       ],
       "Shown to": [
         "Mostrado para"
+      ],
+      "Shown to the customer with the order, so they know where to pay.": [
+        "Mostradas ao cliente com o pedido, para ele saber onde pagar."
       ],
       "Sidebar": [
         "Barra lateral"
@@ -4526,6 +4790,9 @@
       "Sort": [
         "Ordenar"
       ],
+      "Sort code / branch": [
+        "Agência"
+      ],
       "Sort customers": [
         "Ordenar clientes"
       ],
@@ -4552,6 +4819,9 @@
       ],
       "State / County": [
         "Estado"
+      ],
+      "State code": [
+        "Código do estado"
       ],
       "Status": [
         "Status"
@@ -4658,6 +4928,9 @@
       "Tags: %d": [
         "Tags: %d"
       ],
+      "Take offline payments": [
+        "Receber pagamentos offline"
+      ],
       "Taking capabilities away from it can lock everyone out of parts of the site, including this screen.": [
         "Tirar permissões dela pode trancar todo mundo fora de partes do site, inclusive desta tela."
       ],
@@ -4666,6 +4939,24 @@
       ],
       "Tax class": [
         "Classe de imposto"
+      ],
+      "Tax class added": [
+        "Classe de imposto adicionada"
+      ],
+      "Tax class deleted": [
+        "Classe de imposto excluída"
+      ],
+      "Tax classes": [
+        "Classes de imposto"
+      ],
+      "Tax name": [
+        "Nome do imposto"
+      ],
+      "Tax rates": [
+        "Taxas de imposto"
+      ],
+      "Tax rates saved": [
+        "Taxas de imposto salvas"
       ],
       "Tax status": [
         "Status do imposto"
@@ -4684,6 +4975,9 @@
       ],
       "Term ID": [
         "ID do termo"
+      ],
+      "Test mode": [
+        "Modo de teste"
       ],
       "Tested up to": [
         "Testado até"
@@ -4723,6 +5017,15 @@
       ],
       "The changes made to these settings will be lost.": [
         "As alterações feitas nestas configurações serão perdidas."
+      ],
+      "The changes made to these tax rates will be lost.": [
+        "As alterações feitas nestas taxas serão perdidas."
+      ],
+      "The changes made to this payment method will be lost.": [
+        "As alterações feitas neste método de pagamento serão perdidas."
+      ],
+      "The changes made to this zone will be lost.": [
+        "As alterações feitas nesta zona serão perdidas."
       ],
       "The chosen categories replace the current ones.": [
         "As categorias escolhidas substituem as atuais."
@@ -4829,6 +5132,9 @@
       "The settings could not be loaded.": [
         "Não foi possível carregar as configurações."
       ],
+      "The shipping class needs a name.": [
+        "A classe de entrega precisa de um nome."
+      ],
       "The site is being updated. Thank you for your patience.": [
         "O site está sendo atualizado. Obrigado pela paciência."
       ],
@@ -4852,6 +5158,9 @@
       ],
       "The whole site is visible to everyone.": [
         "O site inteiro fica visível para todos."
+      ],
+      "The zone needs a name.": [
+        "A zona precisa de um nome."
       ],
       "Their account goes. You choose who keeps what they wrote.": [
         "A conta é removida. Você escolhe quem fica com o que a pessoa escreveu."
@@ -4918,6 +5227,9 @@
       ],
       "This order can no longer be edited": [
         "Este pedido não pode mais ser editado"
+      ],
+      "This payment method needs setup": [
+        "Este método de pagamento precisa ser configurado"
       ],
       "This product has no variations.": [
         "Este produto não tem variações."
@@ -5486,6 +5798,9 @@
       "What changed": [
         "O que mudou"
       ],
+      "What customers in this zone can choose at checkout.": [
+        "O que os clientes desta zona podem escolher no checkout."
+      ],
       "What each kind of account on this site is allowed to do.": [
         "O que cada tipo de conta deste site pode fazer."
       ],
@@ -5503,6 +5818,9 @@
       ],
       "What people see, for example \"Shop manager\".": [
         "O que as pessoas veem, por exemplo \"Gerente da loja\"."
+      ],
+      "What the customer sees at checkout.": [
+        "O que o cliente vê no checkout."
       ],
       "What the file shows, for people who cannot see it.": [
         "O que o arquivo mostra, para quem não pode vê-lo."
@@ -5647,6 +5965,24 @@
       ],
       "ZIP functionality is not available on this server.": [
         "A funcionalidade ZIP não está disponível neste servidor."
+      ],
+      "Zone": [
+        "Zona"
+      ],
+      "Zone created": [
+        "Zona criada"
+      ],
+      "Zone deleted": [
+        "Zona excluída"
+      ],
+      "Zone name": [
+        "Nome da zona"
+      ],
+      "Zone saved": [
+        "Zona salva"
+      ],
+      "and %d more": [
+        "e mais %d"
       ],
       "copy": [
         "cópia"

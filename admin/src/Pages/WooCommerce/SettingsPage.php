@@ -133,7 +133,7 @@ class SettingsPage extends ModernScreen {
 			wp_send_json_success( StoreSettings::get_boot( $tab, $section, $view ) + array( 'errors' => array() ) );
 		}
 
-		if ( 'schema' !== $view ) {
+		if ( ! in_array( $view, StoreSettings::SCHEMA_VIEWS, true ) ) {
 			wp_send_json_error( array( 'message' => __( 'This section is edited on the classic screen.', 'flexify-dashboard' ) ), 400 );
 		}
 

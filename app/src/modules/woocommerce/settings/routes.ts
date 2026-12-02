@@ -16,6 +16,8 @@ const VIEWS: Record<string, RouteRecordRaw[]> = {
 		{ path: '/', component: () => import('./payments/PaymentsView.vue') },
 		{ path: '/gateway/:id', component: () => import('./payments/GatewayView.vue') },
 	],
+	'tax-options': [{ path: '/', component: () => import('./tax/TaxOptionsView.vue') }],
+	'tax-rates': [{ path: '/', component: () => import('./tax/TaxRatesView.vue') }],
 };
 
 /**

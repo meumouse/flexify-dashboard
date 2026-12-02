@@ -54,7 +54,18 @@ Uma seção por página, como no WooCommerce (`admin.php?page=wc-settings&tab=�
 
 - Seção sem nenhum campo que o painel saiba desenhar fica na tela do WooCommerce.
 - Campo de tipo desconhecido aparece com o nome e um link para a tela clássica; para desenhá-lo, a extensão libera o tipo com o filtro `flexify-dashboard/woocommerce/settings-drawn-types` e registra o controle com `registerSettingsControl()`.
-- Abas com tela própria: Visibilidade do site.
+- Telas próprias, além do esquema:
+
+| Aba / seção | Tela | Dados |
+|---|---|---|
+| Visibilidade do site | ao vivo / em breve, só páginas da loja, link privado | opções `woocommerce_coming_soon`, `_store_pages_only`, `_private_link` (admin-ajax) |
+| Entrega → Zonas (`#/`, `#/zone/:id`) | zonas em ordem, regiões, CEPs, métodos e as configurações de cada método | `wc/v3/shipping/zones*`, `data/continents`, `data/countries` |
+| Entrega → Classes | classes de entrega | `wc/v3/products/shipping_classes` |
+| Pagamentos (`#/`, `#/gateway/:id`) | provedores e métodos offline em ordem, cada gateway com as configurações dele, contas do BACS | `wc-admin/settings/payments/providers*`, `wc/v3/payment_gateways`, `flexify-dashboard/v1/woocommerce/payments/bacs-accounts` |
+| Impostos → Opções | esquema + classes de imposto | `wc/v3/taxes/classes` |
+| Impostos → taxas de uma classe | lista editável, CSV | `wc/v3/taxes`, `taxes/batch` |
+
+Os links nativos que apontam para dentro dessas telas continuam valendo: `tab=shipping&zone_id=3` abre a zona, `tab=checkout&section=bacs` abre o gateway.
 
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 
@@ -71,6 +82,7 @@ As páginas usam a API `wc/v3` para CRUD e endpoints próprios em `flexify-dashb
 | `POST orders/bulk` | Status, lixeira, restauração e exclusão em massa. |
 | `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: estatísticas do cliente, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens e quantidades reembolsadas. |
 | `POST orders/{id}/action` | Executa ações do pedido (reenviar e-mails, regenerar permissões, ações de extensões). |
+| `GET`/`PUT payments/bacs-accounts` | Contas bancárias da transferência bancária (opção `woocommerce_bacs_accounts`, que a `wc/v3` não expõe). |
 
 As configurações da loja (moeda, unidades, status, gateways, métodos de entrega, classes de imposto, permissões, recursos ligados, telas substituídas e URLs) chegam ao Vue pelo atributo `woocommerce-data` do script `#fd-woocommerce-script`. A store `useWooStore()` lê esse dado (`can()` para permissões, `has()` para recursos do WooCommerce como `cost_of_goods_sold` ou `fulfillments`) e `useWooApi()` dá os clientes `wc` (`wc/v3`), `analytics` (`wc-analytics`), `admin` (`wc-admin`) e `fd` (rotas do plugin).
 

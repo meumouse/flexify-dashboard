@@ -316,3 +316,10 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - **Gateway**: título, descrição e ligado/desligado no topo; as demais configurações pelo formulário (sem repetir o título, que a `wc/v3` também põe em `settings`). Gateway que ainda precisa de configuração avisa e leva à tela dele. O link nativo `section=bacs` (ou pelo nome da classe) abre o gateway aqui (`StoreSettings::get_gateway_id()`).
 - **Contas bancárias** do BACS: rota própria `woocommerce/payments/bacs-accounts` (`Rest/WooCommercePayments.php`) — o WooCommerce as guarda numa opção à parte e a `wc/v3` não as expõe.
 - **Verificado:** `woocommerce-payments.e2e.ts` — lista com axe e sem rolagem; método offline descido dentro do grupo; `section=bacs` abre o gateway, que salva título e uma conta bancária (conferidos no WooCommerce).
+
+### Fase 4 — Impostos ✅
+
+- "Opções de imposto" pelo esquema, com as **classes de imposto** num cartão ao lado (o campo de classes do esquema não é salvo com a seção — o `SchemaView` agora não desenha campos que a gravação ignora). Cada classe tem a seção de **taxas** (`tax-rates`): lista editável, mover, remover, e uma gravação só por `taxes/batch` com o que foi criado, mudado, movido e removido (`rateChanges()`).
+- **CSV** no formato do WooCommerce (mesmas colunas, `*` para "qualquer"), importado e exportado (`shared/woo/taxRates.ts`, testado; `core/download.ts` para entregar o arquivo).
+- **Achado:** a aba Impostos só existe com os impostos ligados; o fixture liga e devolve como estava.
+- **Verificado:** `woocommerce-taxes.e2e.ts` — opções e classes juntas, com axe e sem rolagem; classe criada; taxa adicionada à mão e outra importada de CSV, gravadas juntas (conferidas na tabela do WooCommerce).
