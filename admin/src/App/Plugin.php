@@ -26,6 +26,7 @@ use MeuMouse\Flexify_Dashboard\Pages\MenuBuilder;
 use MeuMouse\Flexify_Dashboard\Pages\PostsList;
 use MeuMouse\Flexify_Dashboard\Pages\RoleEditorPage;
 use MeuMouse\Flexify_Dashboard\Pages\Settings as SettingsPage;
+use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\AnalyticsPage as WooCommerceAnalyticsPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\CustomersPage as WooCommerceCustomersPage;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\ProductTransfer as WooCommerceProductTransfer;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\OrdersPage as WooCommerceOrdersPage;
@@ -232,6 +233,7 @@ class Plugin {
         new WooCommerceProductsPage();
         new WooCommerceOrdersPage();
         new WooCommerceCustomersPage();
+        new WooCommerceAnalyticsPage();
         new WooCommerceSettingsPage();
         new WooCommerceProductTransfer();
         new WooCommerceOrders();

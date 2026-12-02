@@ -29,6 +29,7 @@ export const entries: Record<string, string> = {
 	products: 'entries/products.ts',
 	'role-editor': 'entries/role-editor.ts',
 	settings: 'entries/settings.ts',
+	'store-analytics': 'entries/store-analytics.ts',
 	'store-settings': 'entries/store-settings.ts',
 	users: 'entries/users.ts',
 };

@@ -359,3 +359,13 @@ Cada fase fecha como as da 2.1.0: `npm run check`, `npm run test:e2e` (com e sem
 - **Achado:** a `wc/v3/customers` valida o e-mail de cobrança como e-mail mesmo vazio, e recusava o formulário. `customerPayload()` (testado) dá a ele o e-mail da conta quando está vazio.
 - **Sem Analytics** a lista cai para `wc/v3/customers` (`customerFromAccount()`), só com contas registradas e sem pedidos ou gasto — o que só o relatório sabe fica com "—".
 - **Verificado:** `woocommerce-customers.e2e.ts` — a lista leva ao visitante do fixture, com os pedidos dele; cliente criado e editado.
+
+### Fase 9 — Analytics ✅
+
+- `Pages/WooCommerce/AnalyticsPage.php` toma `page=wc-admin&path=/analytics*` e manda os relatórios legados (`page=wc-reports`) para a visão geral (W5). O `path` vai na página e o app abre o relatório certo (`routeOfPath()`, testado): `/analytics/revenue` → `#/report/revenue`.
+- Relatórios **declarativos** (`shared/woo/reports.ts`, testado): cada um diz a rota da `wc-analytics`, os totais e as colunas. Um único `ReportView` desenha qualquer um — receita, pedidos, produtos, variações, categorias, cupons, impostos e downloads; estoque e clientes levam às telas próprias.
+- Período e comparação no endereço (`usePeriod()`, sobre `shared/woo/reportPeriods.ts`, testado): os mesmos atalhos do WooCommerce, personalizado, período anterior ou ano anterior; o intervalo do gráfico acompanha o tamanho do período.
+- Totais com a variação contra o período comparado (`TrendBadge`, invertida para devoluções e descontos); o total escolhido vira o gráfico (ApexChart, as duas séries); tabela ordenável e paginada pela rota; CSV de todas as linhas (`reportCsv()`).
+- Visão geral com os indicadores (`reports/performance-indicators`) e os rankings (`leaderboards`).
+- Configurações (`#/settings`) pelo grupo `wc_admin` da `wc/v3/settings` — o mesmo que a tela do WooCommerce grava — e importação do histórico com progresso (`reports/import`).
+- **Verificado:** `woocommerce-analytics.e2e.ts` — visão geral sem o app do WooCommerce, com axe e sem rolagem; o link de receita abre o relatório, o período vai para o endereço e o CSV baixa; o relatório de produtos mostra a venda do fixture; configurações e importação; `wc-reports` chega aqui.
