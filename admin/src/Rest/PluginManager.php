@@ -1008,7 +1008,8 @@ class PluginManager {
 
 		$info = (array) $info;
 		$allowed_tags = array(
-			'a' => array( 'href' => array(), 'title' => array(), 'target' => array() ),
+			// No `target`: every link gets its own below.
+			'a' => array( 'href' => array(), 'title' => array() ),
 			'abbr' => array( 'title' => array() ),
 			'acronym' => array( 'title' => array() ),
 			'code' => array(),
@@ -1035,6 +1036,10 @@ class PluginManager {
 
 		foreach ( (array) ( isset( $info['sections'] ) ? $info['sections'] : array() ) as $name => $html ) {
 			$html = trim( wp_kses( (string) $html, $allowed_tags ) );
+
+			// Everything in a plugin's card points away from this admin: the author's site, a
+			// full-size screenshot. Followed in place, it takes the panel and the screen with it.
+			$html = preg_replace( '/<a\s/i', '<a target="_blank" rel="noopener noreferrer" ', $html );
 
 			if ( '' !== $html && 'reviews' !== $name ) {
 				$sections[ sanitize_key( $name ) ] = $html;

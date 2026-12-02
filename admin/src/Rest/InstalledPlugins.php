@@ -249,11 +249,28 @@ class InstalledPlugins {
 			$normalized[] = array(
 				'label' => $label,
 				'url' => $url,
-				'external' => (bool) preg_match( '/target=["\']_blank["\']/i', $anchor[1] ),
+				'external' => preg_match( '/target=["\']_blank["\']/i', $anchor[1] ) || self::leaves_site( $url ),
 			);
 		}
 
 		return $normalized;
+	}
+
+
+	/**
+	 * Whether a link goes somewhere other than this site.
+	 *
+	 * Plugins rarely mark their Docs or Support links to open apart, and followed in place
+	 * they take the person out of the admin. A relative link, like Settings, stays here.
+	 *
+	 * @since 4.2.0
+	 * @param string $url Link URL.
+	 * @return bool
+	 */
+	private static function leaves_site( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+
+		return ! empty( $host ) && strtolower( $host ) !== strtolower( (string) wp_parse_url( admin_url(), PHP_URL_HOST ) );
 	}
 
 
