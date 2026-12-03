@@ -245,6 +245,7 @@ const columns = computed<TableColumn[]>(() => [
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_subscriptions">{{ __('Classic screen') }}</Button>
 				<Button v-if="woo.can('manage_woocommerce')" variant="outline" icon="cog" :href="subscriptions?.urls.settings">{{ __('Settings') }}</Button>
+				<Button v-if="woo.can('edit_shop_orders')" icon="plus" to="/new">{{ __('Add subscription') }}</Button>
 			</template>
 		</PageHeader>
 

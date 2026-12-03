@@ -109,6 +109,8 @@ export interface SubscriptionContext {
 	/** The "Actions" menu of the plugin's edit screen: its own and those of extensions. */
 	order_actions: { value: string; label: string }[];
 	related_orders: RelatedOrder[];
+	/** Methods an admin can move the subscription to, with the fields each gateway keeps for it. */
+	payment_methods: { id: string; title: string; fields: { table: string; key: string; label: string; value: string; disabled: boolean }[] }[];
 	/** Which dates the plugin lets change now (the gateway, the status and the payments decide). */
 	editable_dates: Record<'start' | 'trial_end' | 'next_payment' | 'end', boolean>;
 	payment: {
@@ -154,3 +156,82 @@ export type Subscription = Order & {
 	cancelled_date_gmt?: string;
 	end_date_gmt?: string;
 };
+
+/** The dates of a subscription a person sets. */
+export type ScheduleDate = 'start' | 'trial_end' | 'next_payment' | 'end';
+
+const pad = (value: number) => String(value).padStart(2, '0');
+
+/**
+ * A UTC date of the API (`2026-12-08T19:15:33Z`) as a `datetime-local` field shows it, in the
+ * browser's time zone (`2026-12-08T16:15`). Empty stays empty.
+ */
+export function toLocalInput(iso: string): string {
+	if (!iso) {
+		return '';
+	}
+
+	const date = new Date(iso);
+
+	if (Number.isNaN(date.getTime())) {
+		return '';
+	}
+
+	return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/**
+ * What a `datetime-local` field holds (the browser's time zone) as the plugin stores dates: UTC in
+ * `Y-m-d H:i:s`. The API's own ISO format, with the `T`, is refused by `update_dates()`.
+ */
+export function toSubscriptionDate(local: string): string {
+	if (!local) {
+		return '';
+	}
+
+	const date = new Date(local);
+
+	if (Number.isNaN(date.getTime())) {
+		return '';
+	}
+
+	return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:00`;
+}
+
+/**
+ * What is wrong with a schedule, by date, before it goes to the server — the rules of the plugin's
+ * `update_dates()` and of its edit screen, which wants every date but the start an hour ahead. The
+ * server checks again; this is for saying it next to the field.
+ *
+ * @param dates `datetime-local` values; empty for a date the subscription does not have.
+ * @param changed The dates the person changed: an untouched date in the past is not their mistake.
+ * @param messages The texts, translated by the caller.
+ * @param now Now, in milliseconds (a parameter for the tests).
+ */
+export function scheduleErrors(
+	dates: Partial<Record<ScheduleDate, string>>,
+	changed: ScheduleDate[],
+	messages: { soon: string; afterStart: string; afterTrial: string; afterNextPayment: string },
+	now = Date.now(),
+): Partial<Record<ScheduleDate, string>> {
+	const time = (key: ScheduleDate) => (dates[key] ? new Date(dates[key] as string).getTime() : 0);
+	const errors: Partial<Record<ScheduleDate, string>> = {};
+	const start = time('start');
+	const trial = time('trial_end');
+	const next = time('next_payment');
+	const end = time('end');
+
+	for (const key of ['trial_end', 'next_payment', 'end'] as const) {
+		if (changed.includes(key) && time(key) && time(key) < now + 60 * 60 * 1000) {
+			errors[key] = messages.soon;
+		}
+	}
+
+	if (trial && start && trial <= start) errors.trial_end ??= messages.afterStart;
+	if (next && start && next <= start) errors.next_payment ??= messages.afterStart;
+	if (next && trial && next < trial) errors.next_payment ??= messages.afterTrial;
+	if (end && trial && end < trial) errors.end ??= messages.afterTrial;
+	if (end && next && end <= next) errors.end ??= messages.afterNextPayment;
+
+	return errors;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actionNeedsConfirmation, isDestructiveAction, itemsSummary, subscriptionStatusTone } from './subscriptions';
+import { actionNeedsConfirmation, isDestructiveAction, itemsSummary, scheduleErrors, subscriptionStatusTone, toLocalInput, toSubscriptionDate } from './subscriptions';
 
 describe('subscriptionStatusTone', () => {
 	it('is green while the subscription renews and red once it was cancelled', () => {
@@ -43,5 +43,38 @@ describe('actionNeedsConfirmation', () => {
 		expect(actionNeedsConfirmation('wcs_process_renewal')).toBe(true);
 		expect(actionNeedsConfirmation('wcs_customer_notification_renewal')).toBe(true);
 		expect(actionNeedsConfirmation('wcs_create_pending_renewal')).toBe(false);
+	});
+});
+
+describe('toSubscriptionDate and toLocalInput', () => {
+	it('turn a field value into the UTC the plugin stores, and back', () => {
+		const local = toLocalInput('2026-12-08T19:15:33Z');
+
+		expect(local).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+		expect(toSubscriptionDate(local)).toBe('2026-12-08 19:15:00');
+	});
+
+	it('keep an empty date empty', () => {
+		expect(toLocalInput('')).toBe('');
+		expect(toSubscriptionDate('')).toBe('');
+	});
+});
+
+describe('scheduleErrors', () => {
+	const messages = { soon: 'soon', afterStart: 'after start', afterTrial: 'after trial', afterNextPayment: 'after next' };
+	const now = new Date('2026-12-01T12:00').getTime();
+
+	it('accepts a schedule in order', () => {
+		expect(scheduleErrors({ start: '2026-11-01T10:00', trial_end: '2026-12-05T10:00', next_payment: '2026-12-05T10:00', end: '2027-06-01T10:00' }, ['end'], messages, now)).toEqual({});
+	});
+
+	it('wants a changed date an hour ahead, and leaves an untouched past one alone', () => {
+		expect(scheduleErrors({ start: '2026-11-01T10:00', next_payment: '2026-12-01T12:30' }, ['next_payment'], messages, now)).toEqual({ next_payment: 'soon' });
+		expect(scheduleErrors({ start: '2026-11-01T10:00', next_payment: '2026-11-30T12:30' }, [], messages, now)).toEqual({});
+	});
+
+	it('wants the end after the next payment, and the next payment after the trial', () => {
+		expect(scheduleErrors({ start: '2026-11-01T10:00', next_payment: '2026-12-10T10:00', end: '2026-12-09T10:00' }, ['end'], messages, now)).toEqual({ end: 'after next' });
+		expect(scheduleErrors({ start: '2026-11-01T10:00', trial_end: '2026-12-20T10:00', next_payment: '2026-12-10T10:00' }, [], messages, now)).toEqual({ next_payment: 'after trial' });
 	});
 });

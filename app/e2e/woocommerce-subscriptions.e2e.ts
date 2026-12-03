@@ -130,6 +130,62 @@ test.describe('with WooCommerce Subscriptions', () => {
 		expect(errors).toEqual([]);
 	});
 
+	// The "active" subscription is on hold by now: the details test created a pending renewal for it.
+	// Manual renewal lets every date of an on-hold subscription change.
+	test('the schedule and the note of a subscription are edited', async ({ page }) => {
+		const id = data.subscriptions.active;
+
+		await openAdmin(page, `${PATH}#/subscription/${id}/edit`);
+		await expect(page.getByRole('heading', { name: `Edit subscription #${id}`, level: 1 })).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+
+		await page.locator(ROOT).getByRole('combobox', { name: 'Billing interval' }).click();
+		await page.getByRole('option', { name: 'every 2nd' }).click();
+		await page.getByLabel('Note', { exact: true }).fill('E2E nota da assinatura');
+		await page.getByRole('button', { name: 'Save subscription' }).click();
+
+		await expect(page.getByText('Subscription updated')).toBeVisible();
+		await expect(page).toHaveURL(new RegExp(`#/subscription/${id}$`));
+
+		const saved = stored(id);
+
+		expect(saved.billing_interval).toBe(2);
+		expect(saved.customer_note).toBe('E2E nota da assinatura');
+	});
+
+	test('a date out of order is refused next to the field', async ({ page }) => {
+		const id = data.subscriptions.active;
+
+		await openAdmin(page, `${PATH}#/subscription/${id}/edit`);
+		await page.getByLabel('End', { exact: true }).fill('2020-01-01T10:00');
+		await page.getByRole('button', { name: 'Save subscription' }).click();
+
+		await expect(page.getByText('Choose a date at least an hour from now.')).toBeVisible();
+		expect(stored(id).end || '').toBe('');
+	});
+
+	test('a subscription is created by hand for a customer', async ({ page }) => {
+		await openAdmin(page, `${PATH}#/new`);
+		await expect(page.getByRole('heading', { name: 'Add subscription', level: 1 })).toBeVisible();
+
+		await page.getByRole('searchbox', { name: 'Search customers by name or email' }).fill('e2e-assinante');
+		await page.getByRole('button', { name: /E2E Assinante/ }).click();
+		await page.getByRole('searchbox', { name: 'Search products by name or SKU to add' }).fill('Assinatura Mensal');
+		await page.getByRole('button', { name: /Assinatura Mensal E2E/ }).click();
+		await expect(page.getByRole('list', { name: 'Subscription items' })).toContainText('Assinatura Mensal E2E');
+
+		await expectNoHorizontalScroll(page);
+		await page.getByRole('button', { name: 'Create subscription' }).click();
+
+		await expect(page.getByText(/Subscription #\d+ created/)).toBeVisible();
+		await expect(page).toHaveURL(/#\/subscription\/\d+$/);
+
+		const created = Number(/#\/subscription\/(\d+)$/.exec(page.url())?.[1]);
+
+		expect(stored(created).status).toBe('active');
+	});
+
 	test('the plugin edit address opens the subscription here', async ({ page }) => {
 		await openAdmin(page, `${PATH}&action=edit&id=${data.subscriptions.pending_cancel}`);
 		await expect(page).toHaveURL(new RegExp(`#/subscription/${data.subscriptions.pending_cancel}$`));

@@ -74,6 +74,11 @@ function flexify_dashboard_e2e_subs_delete(): void {
 	$user = get_user_by( 'email', FLEXIFY_DASHBOARD_E2E_SUBS_EMAIL );
 
 	if ( $user ) {
+		// The subscriptions the specs created for the subscriber, which carry no mark.
+		foreach ( wcs_get_users_subscriptions( $user->ID ) as $subscription ) {
+			$subscription->delete( true );
+		}
+
 		require_once ABSPATH . 'wp-admin/includes/user.php';
 		wp_delete_user( $user->ID );
 	}

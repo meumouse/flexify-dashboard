@@ -218,6 +218,276 @@ class WooCommerceSubscriptions {
 				),
 			)
 		);
+
+		$this->register_edit_routes();
+	}
+
+
+	/**
+	 * Register the routes that change one subscription: its schedule and its payment method.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function register_edit_routes() {
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions/(?P<id>\d+)/schedule',
+			array(
+				'methods' => 'POST',
+				'callback' => array( $this, 'update_schedule' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+				'args' => array(
+					'billing_period' => array(
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_key',
+					),
+					'billing_interval' => array(
+						'type' => 'integer',
+						'sanitize_callback' => 'absint',
+					),
+					'dates' => array(
+						'type' => 'object',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions/(?P<id>\d+)/payment',
+			array(
+				'methods' => 'POST',
+				'callback' => array( $this, 'update_payment_method' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+				'args' => array(
+					'method' => array(
+						'required' => true,
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'meta' => array(
+						'type' => 'object',
+					),
+				),
+			)
+		);
+	}
+
+
+	/**
+	 * Change the billing period and the dates of a subscription, with the rules of the plugin's edit
+	 * screen: only the dates it lets change now, and none but the start in the past.
+	 *
+	 * Dates come in UTC as `Y-m-d H:i:s`, the format `update_dates()` takes; an empty one deletes the
+	 * date. `update_dates()` checks their order (trial before the next payment, the end after it…)
+	 * and its message is the answer when they are out of order.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function update_schedule( WP_REST_Request $request ) {
+		$subscription = $this->get_subscription( $request );
+
+		if ( is_wp_error( $subscription ) ) {
+			return $subscription;
+		}
+
+		if ( ! current_user_can( 'edit_post', $subscription->get_id() ) ) {
+			return new WP_Error( 'forbidden', __( 'You are not allowed to change this subscription.', 'flexify-dashboard' ), array( 'status' => 403 ) );
+		}
+
+		$period = (string) $request->get_param( 'billing_period' );
+		$interval = (int) $request->get_param( 'billing_interval' );
+
+		if ( '' !== $period && ! array_key_exists( $period, wcs_get_subscription_period_strings() ) ) {
+			return new WP_Error( 'invalid_period', __( 'Invalid billing period.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+		}
+
+		if ( $interval && ! array_key_exists( $interval, wcs_get_subscription_period_interval_strings() ) ) {
+			return new WP_Error( 'invalid_interval', __( 'Invalid billing interval.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+		}
+
+		$dates = array();
+		$deleted = array();
+		$requested = (array) $request->get_param( 'dates' );
+
+		foreach ( array( 'start', 'trial_end', 'next_payment', 'end' ) as $type ) {
+			if ( ! array_key_exists( $type, $requested ) ) {
+				continue;
+			}
+
+			$value = trim( (string) $requested[ $type ] );
+			$current = $subscription->get_date( $type );
+
+			if ( $value === (string) $current || ( '' === $value && ! $current ) ) {
+				continue;
+			}
+
+			if ( ! $subscription->can_date_be_updated( $type ) ) {
+				/* translators: %s: date type, e.g. next_payment */
+				return new WP_Error( 'date_locked', sprintf( __( 'The %s date of this subscription cannot be changed now.', 'flexify-dashboard' ), $type ), array( 'status' => 400 ) );
+			}
+
+			if ( '' === $value ) {
+				if ( 'start' === $type ) {
+					return new WP_Error( 'date_required', __( 'A subscription needs a start date.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+				}
+
+				$deleted[] = $type;
+				continue;
+			}
+
+			$time = strtotime( $value . ' UTC' );
+
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $value ) || ! $time ) {
+				return new WP_Error( 'invalid_date', __( 'Dates must be in the Y-m-d H:i:s format, in UTC.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+			}
+
+			// The plugin's edit screen asks for an hour ahead, so a renewal is never scheduled into the past.
+			if ( 'start' !== $type && $time < time() + HOUR_IN_SECONDS ) {
+				return new WP_Error( 'date_too_soon', __( 'Dates other than the start must be at least an hour from now.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+			}
+
+			$dates[ $type ] = $value;
+		}
+
+		try {
+			if ( '' !== $period ) {
+				$subscription->set_billing_period( $period );
+			}
+
+			if ( $interval ) {
+				$subscription->set_billing_interval( $interval );
+			}
+
+			$subscription->save();
+
+			if ( $dates ) {
+				$subscription->update_dates( $dates, 'gmt' );
+			}
+
+			foreach ( $deleted as $type ) {
+				$subscription->delete_date( $type );
+			}
+		} catch ( Exception $e ) {
+			return new WP_Error( 'invalid_schedule', $e->getMessage(), array( 'status' => 400 ) );
+		}
+
+		return new WP_REST_Response( $this->prepare_row( wcs_get_subscription( $subscription->get_id() ) ), 200 );
+	}
+
+
+	/**
+	 * The payment methods an admin can move a subscription to, with the fields each one keeps for it
+	 * (a customer or card token), as the plugin's edit screen offers them.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array
+	 */
+	private function get_payment_methods( WC_Subscription $subscription ) {
+		if ( ! class_exists( 'WCS_Change_Payment_Method_Admin' ) ) {
+			return array();
+		}
+
+		$meta = (array) apply_filters( 'woocommerce_subscription_payment_meta', array(), $subscription ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$methods = array();
+
+		foreach ( \WCS_Change_Payment_Method_Admin::get_valid_payment_methods( $subscription ) as $id => $title ) {
+			$fields = array();
+
+			foreach ( (array) ( $meta[ $id ] ?? array() ) as $table => $entries ) {
+				foreach ( (array) $entries as $key => $entry ) {
+					$fields[] = array(
+						'table' => (string) $table,
+						'key' => (string) $key,
+						'label' => ! empty( $entry['label'] ) ? (string) $entry['label'] : (string) $key,
+						'value' => isset( $entry['value'] ) ? (string) $entry['value'] : '',
+						'disabled' => ! empty( $entry['disabled'] ),
+					);
+				}
+			}
+
+			$methods[] = array(
+				'id' => (string) $id,
+				'title' => wp_strip_all_tags( (string) $title ),
+				'fields' => $fields,
+			);
+		}
+
+		return $methods;
+	}
+
+
+	/**
+	 * Move a subscription to another payment method, the way the plugin's edit screen does: only to a
+	 * method that allows it, telling the old gateway first, and turning automatic renewals on when it
+	 * leaves manual renewal for a gateway that renews.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function update_payment_method( WP_REST_Request $request ) {
+		$subscription = $this->get_subscription( $request );
+
+		if ( is_wp_error( $subscription ) ) {
+			return $subscription;
+		}
+
+		if ( ! current_user_can( 'edit_post', $subscription->get_id() ) ) {
+			return new WP_Error( 'forbidden', __( 'You are not allowed to change this subscription.', 'flexify-dashboard' ), array( 'status' => 403 ) );
+		}
+
+		$method = (string) $request->get_param( 'method' );
+		$valid = class_exists( 'WCS_Change_Payment_Method_Admin' ) ? \WCS_Change_Payment_Method_Admin::get_valid_payment_methods( $subscription ) : array();
+
+		if ( ! isset( $valid[ $method ] ) ) {
+			return new WP_Error( 'invalid_payment_method', __( 'This payment method cannot be used for this subscription.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+		}
+
+		$gateways = WC()->payment_gateways->payment_gateways();
+		$gateway = 'manual' !== $method && isset( $gateways[ $method ] ) ? $gateways[ $method ] : '';
+		$sent = (array) $request->get_param( 'meta' );
+		$meta = (array) apply_filters( 'woocommerce_subscription_payment_meta', array(), $subscription ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$meta = isset( $meta[ $method ] ) && is_array( $meta[ $method ] ) ? $meta[ $method ] : array();
+
+		// Only the fields the gateway declares, as the edit screen reads them from the form.
+		foreach ( $meta as $table => $entries ) {
+			foreach ( (array) $entries as $key => $entry ) {
+				$meta[ $table ][ $key ]['value'] = isset( $sent[ $table ][ $key ] ) ? wc_clean( wp_unslash( (string) $sent[ $table ][ $key ] ) ) : '';
+			}
+		}
+
+		try {
+			if ( ! $subscription->is_manual() && ( '' === $gateway || $subscription->get_payment_method() !== $gateway->id ) ) {
+				$status = apply_filters( 'wcs_gateway_status_payment_changed', 'cancelled', $subscription, $gateway ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+				$handler = \WC_Subscriptions_Core_Plugin::instance()->get_gateways_handler_class();
+
+				$handler::trigger_gateway_status_updated_hook( $subscription, $status );
+			}
+
+			if ( ! $subscription->is_manual() || 'manual' !== $method ) {
+				if ( $gateway && $subscription->get_requires_manual_renewal() && ! wcs_is_manual_renewal_required() && $gateway->supports( 'subscriptions' ) ) {
+					$subscription->set_requires_manual_renewal( false );
+					$subscription->add_order_note(
+						/* translators: %s: payment gateway title */
+						sprintf( __( 'Admin turned on automatic renewals by changing payment method to "%s" in the dashboard.', 'flexify-dashboard' ), $gateway->get_title() ),
+						false,
+						true
+					);
+				}
+
+				$subscription->set_payment_method( $gateway, $meta );
+				$subscription->save();
+			}
+		} catch ( Exception $e ) {
+			return new WP_Error( 'payment_method_failed', $e->getMessage(), array( 'status' => 400 ) );
+		}
+
+		return new WP_REST_Response( $this->prepare_row( wcs_get_subscription( $subscription->get_id() ) ), 200 );
 	}
 
 
@@ -266,6 +536,7 @@ class WooCommerceSubscriptions {
 				'row' => $this->prepare_row( $subscription ),
 				'order_actions' => $this->get_order_actions( $subscription ),
 				'related_orders' => $this->get_related_orders( $subscription ),
+				'payment_methods' => $this->get_payment_methods( $subscription ),
 				'editable_dates' => $editable_dates,
 				'payment' => array(
 					'count' => (int) $subscription->get_payment_count(),

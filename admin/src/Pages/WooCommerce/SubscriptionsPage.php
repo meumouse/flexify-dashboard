@@ -33,6 +33,29 @@ class SubscriptionsPage extends ModernScreen {
 		add_action( 'load-woocommerce_page_wc-orders--shop_subscription', array( $this, 'maybe_take_over_hpos' ), 5 );
 		add_action( 'load-edit.php', array( $this, 'maybe_take_over_legacy' ) );
 		add_action( 'load-post.php', array( $this, 'maybe_redirect_legacy_edit' ) );
+		add_action( 'load-post-new.php', array( $this, 'maybe_redirect_legacy_new' ) );
+	}
+
+
+	/**
+	 * Legacy "Add subscription" screen (post-new.php?post_type=shop_subscription): the editor opens here.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function maybe_redirect_legacy_new() {
+		if ( WooCommerce::is_hpos_enabled() || ! $this->can_take_over() ) {
+			return;
+		}
+
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'shop_subscription' !== $post_type ) {
+			return;
+		}
+
+		wp_safe_redirect( $this->get_modern_url( '/new' ) );
+		exit;
 	}
 
 
@@ -110,8 +133,12 @@ class SubscriptionsPage extends ModernScreen {
 			exit;
 		}
 
-		// Adding a subscription, and the list's own bulk actions and filters submitted as a form, stay
-		// with the plugin until the screen has its own.
+		if ( 'new' === $action ) {
+			wp_safe_redirect( $this->get_modern_url( '/new' ) );
+			exit;
+		}
+
+		// The list's own bulk actions and filters submitted as a form stay with the plugin.
 		if ( '' !== $action && '-1' !== $action ) {
 			return;
 		}

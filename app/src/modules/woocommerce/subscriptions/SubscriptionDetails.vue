@@ -204,6 +204,7 @@ async function onAction(itemId: string): Promise<void> {
 							<Button variant="outline" icon-end="chevron-down" :loading="subscriptionAction.isLoading.value" v-bind="attrs" @click="toggle">{{ __('Actions') }}</Button>
 						</template>
 					</Dropdown>
+					<Button variant="outline" icon="edit" :to="`/subscription/${id}/edit`">{{ __('Edit') }}</Button>
 					<Dropdown v-if="statusItems.length" :items="statusItems" :label="__('Change status')" sheet @select="changeStatus">
 						<template #trigger="{ toggle, attrs }">
 							<Button icon-end="chevron-down" :loading="statusActions.busy.value" v-bind="attrs" @click="toggle">{{ __('Change status') }}</Button>
