@@ -141,6 +141,9 @@ describe('the menu rows', () => {
 
 		// With the hover style nothing opens under the item, so there is no button for it either.
 		expect(wrapper.find('button[aria-label="Expand WooCommerce"]').exists()).toBe(false);
+		// An arrow still marks the items that have pages, and only those.
+		expect(row.querySelector('[data-fd-submenu-arrow]')).not.toBeNull();
+		expect(wrapper.findAll('[data-fd-submenu-arrow]')).toHaveLength(storeMenu.filter((entry) => entry.submenu?.length).length);
 
 		row.dispatchEvent(new Event('pointerenter'));
 		await vi.advanceTimersByTimeAsync(200);

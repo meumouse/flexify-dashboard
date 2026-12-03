@@ -6,6 +6,7 @@ import { isItemActive } from '@/shared/menu/active';
 import { formatUrl } from '@/shared/menu/location';
 import type { MenuItem, SubMenuItem } from '@/shared/menu/types';
 import IconButton from '@/ui/IconButton.vue';
+import Icon from '@/ui/icons/Icon.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Tooltip from '@/ui/Tooltip.vue';
 import MenuIcon from './MenuIcon.vue';
@@ -185,6 +186,10 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 						:class="['shrink-0 transition-transform duration-200', expanded ? 'rotate-180' : '']"
 						@click="emit('toggle', item.id)"
 					/>
+					<!-- Hover style: nothing to press, the arrow only says there are pages and where they open. -->
+					<span v-else-if="hasFlyout" class="flex size-8 shrink-0 items-center justify-center text-gray-500 rtl:rotate-180 dark:text-gray-400" aria-hidden="true" data-fd-submenu-arrow>
+						<Icon icon="chevron-right" :size="16" />
+					</span>
 				</div>
 
 				<SubmenuFlyout v-if="hasFlyout && flyout?.id === item.id" :item="item" :anchor="flyout.anchor" />
