@@ -47,6 +47,19 @@ class AdminBar {
 	public const SCRIPT_ID = 'fd-admin-bar';
 
 	/**
+	 * Top-level nodes the bar does not draw.
+	 *
+	 * `command-palette` is the button WordPress 7.0 adds for its own palette. The shell has one
+	 * of its own on the same shortcut, with a search field in the top bar that opens it, and the
+	 * node only works through an `onclick` that is not carried over: here it was a second way to
+	 * search that did nothing.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	private const HIDDEN_NODES = array( 'command-palette' );
+
+	/**
 	 * Nodes collected from the toolbar.
 	 *
 	 * @since 4.1.0
@@ -207,7 +220,7 @@ class AdminBar {
 		return array(
 			// `top-secondary` is itself a group sitting at the top, so the left side has to
 			// leave it alone or everything on the right is drawn on both sides.
-			'primary' => self::top_level( $nodes, array( '', 'root', 'root-default' ), array( 'top-secondary' ) ),
+			'primary' => self::top_level( $nodes, array( '', 'root', 'root-default' ), array_merge( array( 'top-secondary' ), self::HIDDEN_NODES ) ),
 			'secondary' => self::top_level( $nodes, array( 'top-secondary' ), array() ),
 		);
 	}
