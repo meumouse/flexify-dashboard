@@ -109,7 +109,8 @@ test('Add plugin offers an upload and the directory, which opens on the featured
 
 	await expect(upload).toBeVisible();
 	await expectAccessible(page, 'dialog[open]');
-	await page.keyboard.press('Escape');
+	// The dialog is persistent, so that a file being sent is not lost to Escape: its X closes it.
+	await upload.getByRole('button', { name: 'Close' }).click();
 	await expect(upload).toBeHidden();
 
 	await page.locator(ROOT).getByRole('button', { name: 'Add plugin', exact: true }).click();
