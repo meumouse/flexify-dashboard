@@ -72,6 +72,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Avatar`, `UserCard`, `ProfileHeader` | `name`, `src` / `avatar`, `email`, `size` | Iniciais quando não há imagem. |
 | `Accordion` | `title`, `description`, `v-model:open` | |
 | `CopyValue` | `value`, `label` | Valor com botão de copiar. |
+| `DeletingOverlay` | `label` | O que um cartão mostra enquanto o que ele representa é excluído (plugin, tema): faixa no topo e o aviso no meio, anunciado como status. O cartão é `relative` e esmaece o próprio conteúdo, `inert`, por baixo. |
 | `Divider`, `Skeleton`, `Spinner`, `EmptyState` | | `Skeleton` aceita `width`/`height` em qualquer unidade CSS; use as alturas de linha da escala (`var(--fd-text-xl-leading)`) para o esqueleto ocupar o mesmo lugar do texto. |
 
 ## Sobreposições e avisos

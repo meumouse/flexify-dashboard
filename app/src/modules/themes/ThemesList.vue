@@ -8,24 +8,23 @@ import { __, _n, sprintf } from '@/core/i18n';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import DeletingOverlay from '@/ui/DeletingOverlay.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
-import FormField from '@/ui/FormField.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
-import Modal from '@/ui/Modal.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Skeleton from '@/ui/Skeleton.vue';
-import Switch from '@/ui/Switch.vue';
 import Tabs from '@/ui/Tabs.vue';
 import { useThemeActions, useThemeRepository, useThemes, type RepositoryTheme, type Theme } from './api';
+import ThemeDetails from './ThemeDetails.vue';
 import ThemeUpload from './ThemeUpload.vue';
 
 /**
  * Appearance → Themes: the installed themes as cards — the active one first — with what can be done
- * to each (activate, update, automatic updates, delete), and "Add theme": a search of WordPress.org
- * or a ZIP from the computer.
+ * to each (activate, update, automatic updates, delete), and "Add theme", which offers the two ways
+ * in as "Add plugin" does: a ZIP from the computer or a search of WordPress.org.
  *
  * Customizing a theme is done in WordPress's own editors, which this screen links to.
  */
@@ -34,7 +33,7 @@ const route = useRoute();
 const router = useRouter();
 const confirm = useConfirm();
 const themes = useThemes();
-const { activate, update, remove, setAutoUpdate, install } = useThemeActions();
+const { activate, update, remove, install } = useThemeActions();
 
 /** `#/add` is the same screen on its second tab, so WordPress's "Add theme" link has where to land. */
 const tab = computed({
@@ -53,8 +52,21 @@ const tabs = computed(() => [
 
 const detailsOf = ref<string | null>(null);
 const details = computed(() => list.value.find((theme) => theme.stylesheet === detailsOf.value) ?? null);
-const detailsOpen = computed({ get: () => details.value !== null, set: (value: boolean) => !value && (detailsOf.value = null) });
 const uploadOpen = ref(false);
+
+/** The two ways in, as "Add plugin" offers them. */
+const addItems: DropdownItem[] = [
+	{ id: 'upload', label: __('Upload theme'), icon: 'arrow-out-up-square-half' },
+	{ id: 'directory', label: __('Search WordPress.org'), icon: 'globe' },
+];
+
+function onAdd(id: string): void {
+	if (id === 'upload') {
+		uploadOpen.value = true;
+	} else {
+		tab.value = 'add';
+	}
+}
 
 /** The theme a request is running for, so only its card shows as busy. */
 const busy = ref('');
@@ -83,17 +95,40 @@ async function askThenActivate(theme: Theme): Promise<void> {
 	}
 }
 
+/** The panel closes first: the confirmation is a dialog of its own, and the theme is about to change under it. */
+function activateFromDetails(theme: Theme): void {
+	detailsOf.value = null;
+	void askThenActivate(theme);
+}
+
+/**
+ * The themes being deleted, from the confirmation until the list drops them. Their cards say so and
+ * take no other action, as a plugin's does: nothing can activate or update a theme whose files are
+ * going. A failed delete gives the card back.
+ */
+const deleting = ref<string[]>([]);
+
 async function askThenRemove(theme: Theme): Promise<void> {
 	const confirmed = await confirm({
-		title: sprintf(__('Delete “%s”?'), theme.name),
-		message: __('Its files are removed from the site. It can be installed again later.'),
+		title: __('Delete this theme?'),
+		message: sprintf(__('%s and its files are removed from the site. It can be installed again later.'), theme.name),
 		confirmLabel: __('Delete'),
 		danger: true,
 	});
 
-	if (confirmed) {
-		detailsOf.value = null;
-		await run(theme.stylesheet, () => remove.mutateAsync(theme.stylesheet));
+	if (!confirmed) {
+		return;
+	}
+
+	detailsOf.value = null;
+	deleting.value = [...deleting.value, theme.stylesheet];
+
+	try {
+		await remove.mutateAsync(theme.stylesheet);
+	} catch {
+		// The action already said what went wrong.
+	} finally {
+		deleting.value = deleting.value.filter((stylesheet) => stylesheet !== theme.stylesheet);
 	}
 }
 
@@ -129,7 +164,11 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 <template>
 	<PageHeader :title="__('Themes')" :description="updates ? sprintf(_n('%d theme has an update waiting.', '%d themes have an update waiting.', updates), updates) : __('What the site looks like to visitors.')">
 		<template v-if="can.install" #actions>
-			<Button variant="outline" icon="plus" class="max-sm:min-h-11" @click="uploadOpen = true">{{ __('Upload theme') }}</Button>
+			<Dropdown :items="addItems" :label="__('Add theme')" sheet @select="onAdd">
+				<template #trigger="{ toggle, attrs }">
+					<Button icon="plus" icon-end="chevron-down" class="max-sm:h-11" v-bind="attrs" @click="toggle">{{ __('Add theme') }}</Button>
+				</template>
+			</Dropdown>
 		</template>
 	</PageHeader>
 
@@ -142,8 +181,16 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 					<Skeleton v-for="index in 3" :key="index" height="20rem" rounded="card" />
 				</div>
 				<ul v-else class="grid gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3" data-testid="themes">
-					<li v-for="theme in list" :key="theme.stylesheet" :data-theme="theme.stylesheet" class="min-w-0">
-						<Card flush :class="['flex h-full flex-col overflow-hidden', theme.active ? 'ring-2 ring-ui-primary' : '']">
+					<li v-for="theme in list" :key="theme.stylesheet" :data-theme="theme.stylesheet" :class="['relative min-w-0', deleting.includes(theme.stylesheet) ? 'overflow-hidden rounded-2xl' : '']" :aria-busy="deleting.includes(theme.stylesheet) || undefined">
+						<Card
+							flush
+							:class="[
+								'flex h-full flex-col overflow-hidden transition-opacity',
+								theme.active ? 'ring-2 ring-ui-primary' : '',
+								deleting.includes(theme.stylesheet) ? 'border-ui-danger/40 opacity-40 grayscale' : '',
+							]"
+							:inert="deleting.includes(theme.stylesheet)"
+						>
 							<button type="button" class="block w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary" :aria-label="sprintf(__('Details of %s'), theme.name)" @click="detailsOf = theme.stylesheet">
 								<img v-if="theme.screenshot" :src="theme.screenshot" alt="" loading="lazy" class="aspect-[4/3] w-full rounded-t-2xl bg-ui-surface-muted object-cover object-top" />
 								<span v-else class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-ui-surface-muted text-theme-sm text-ui-muted">{{ __('No preview') }}</span>
@@ -185,6 +232,7 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 								</div>
 							</div>
 						</Card>
+						<DeletingOverlay v-if="deleting.includes(theme.stylesheet)" :label="sprintf(__('Deleting %s…'), theme.name)" />
 					</li>
 				</ul>
 			</div>
@@ -222,27 +270,7 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 		</Tabs>
 	</div>
 
-	<Modal v-model:open="detailsOpen" :title="details?.name ?? ''" :description="details ? sprintf(__('Version %1$s · %2$s'), details.version, details.author) : ''" size="lg">
-		<div v-if="details" class="flex flex-col gap-4" data-testid="theme-details">
-			<img v-if="details.screenshot" :src="details.screenshot" alt="" class="w-full rounded-xl border border-ui-border" />
-			<p class="text-theme-sm text-ui-text">{{ details.description || __('This theme has no description.') }}</p>
-			<p v-if="details.tags.length" class="flex flex-wrap gap-2">
-				<Badge v-for="tag in details.tags" :key="tag" tone="neutral">{{ tag }}</Badge>
-			</p>
-			<FormField v-if="can.update" :label="__('Update automatically')" :hint="__('WordPress installs new versions of this theme by itself.')" inline>
-				<Switch
-					:model-value="details.auto_update"
-					:disabled="setAutoUpdate.isLoading.value"
-					@update:model-value="(enabled: boolean) => details && setAutoUpdate.mutate({ stylesheet: details.stylesheet, enabled })"
-				/>
-			</FormField>
-		</div>
-
-		<template v-if="details" #footer>
-			<Button v-if="can.delete && !details.in_use" variant="outline" class="text-ui-danger" icon="trash" @click="askThenRemove(details)">{{ __('Delete') }}</Button>
-			<Button v-if="!details.active && !details.error" @click="details && (askThenActivate(details), (detailsOf = null))">{{ __('Activate') }}</Button>
-		</template>
-	</Modal>
+	<ThemeDetails :theme="details" :can="can" @close="detailsOf = null" @activate="activateFromDetails" @remove="askThenRemove" />
 
 	<ThemeUpload v-model:open="uploadOpen" />
 </template>

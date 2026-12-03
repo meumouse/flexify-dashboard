@@ -5,10 +5,10 @@ import { __, sprintf } from '@/core/i18n';
 import { useConfirm } from '@/composables/useConfirm';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
+import DeletingOverlay from '@/ui/DeletingOverlay.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import Link from '@/ui/Link.vue';
-import Spinner from '@/ui/Spinner.vue';
 import Switch from '@/ui/Switch.vue';
 import PluginIcon from './PluginIcon.vue';
 import { usePluginActions } from './api';
@@ -142,41 +142,6 @@ function setActive(active: boolean): void {
 			</span>
 		</div>
 
-		<template v-if="deleting">
-			<span class="fd-plugin-deleting absolute inset-x-0 top-0 h-1 overflow-hidden bg-ui-danger/15" aria-hidden="true">
-				<span class="block h-full w-1/3 bg-ui-danger" />
-			</span>
-			<div class="absolute inset-0 flex items-center justify-center" role="status">
-				<span class="flex items-center gap-2 rounded-full border border-ui-border bg-ui-surface px-4 py-2 text-theme-sm font-medium text-ui-danger shadow-sm">
-					<Spinner :size="16" />
-					{{ sprintf(__('Deleting %s…'), name) }}
-				</span>
-			</div>
-		</template>
+		<DeletingOverlay v-if="deleting" :label="sprintf(__('Deleting %s…'), name)" />
 	</li>
 </template>
-
-<style scoped>
-/* A stripe runs along the top of the card while its files are removed. */
-.fd-plugin-deleting > span {
-	animation: fd-plugin-deleting 1.1s ease-in-out infinite;
-}
-
-@keyframes fd-plugin-deleting {
-	from {
-		translate: -100% 0;
-	}
-
-	to {
-		translate: 300% 0;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.fd-plugin-deleting > span {
-		width: 100%;
-		animation: none;
-		opacity: 0.6;
-	}
-}
-</style>
