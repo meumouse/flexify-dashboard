@@ -78,7 +78,8 @@ function onKeydown(event: KeyboardEvent, index: number): void {
       >
         <Icon v-if="tab.icon" :icon="tab.icon" :size="18" />
         {{ tab.label }}
-        <span v-if="tab.badge !== undefined" class="rounded-full bg-ui-surface-muted px-1.5 text-theme-xs">{{ tab.badge }}</span>
+        <!-- The selected tab's primary colour is 4.4:1 on this grey, under the 4.5 text needs: its count is in the text colour. -->
+        <span v-if="tab.badge !== undefined" :class="['rounded-full bg-ui-surface-muted px-1.5 text-theme-xs', model === tab.value ? 'text-ui-text' : '']">{{ tab.badge }}</span>
       </button>
     </div>
     <div :id="`${id}-panel`" role="tabpanel" :aria-labelledby="`${id}-${model}`">

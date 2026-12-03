@@ -12,6 +12,7 @@ import DeletingOverlay from '@/ui/DeletingOverlay.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import IconButton from '@/ui/IconButton.vue';
+import Icon from '@/ui/icons/Icon.vue';
 import Input from '@/ui/Input.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
@@ -193,7 +194,8 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 						>
 							<button type="button" class="block w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary" :aria-label="sprintf(__('Details of %s'), theme.name)" @click="detailsOf = theme.stylesheet">
 								<img v-if="theme.screenshot" :src="theme.screenshot" alt="" loading="lazy" class="aspect-[4/3] w-full rounded-t-2xl bg-ui-surface-muted object-cover object-top" />
-								<span v-else class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-ui-surface-muted text-theme-sm text-ui-muted">{{ __('No preview') }}</span>
+								<!-- A picture, not words: words inside the button would have to be part of its name (WCAG 2.5.3). -->
+								<span v-else class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-ui-surface-muted text-ui-muted"><Icon icon="image" :size="32" /></span>
 							</button>
 							<div class="flex flex-1 flex-col gap-3 p-4">
 								<div class="flex items-start justify-between gap-3">

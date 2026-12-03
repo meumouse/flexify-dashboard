@@ -92,8 +92,10 @@ const captionId = `fd-table-${useId()}-caption`;
       <li v-for="row in rows" v-else :key="String(row[rowKey])" class="flex flex-col gap-2 border-t border-(--fd-ui-table-row-border) p-4 first:border-t-0">
         <template v-for="column in columns" :key="column.key">
           <div v-if="!column.hideOnMobile" class="flex items-center justify-between gap-4 text-theme-sm">
-            <span v-if="!column.srOnly" class="text-ui-muted">{{ column.label }}</span>
-            <span :class="column.srOnly ? 'w-full' : 'text-right'">
+            <span v-if="!column.srOnly" class="shrink-0 text-ui-muted">{{ column.label }}</span>
+            <!-- min-w-0: without it a flex item is never narrower than its content, and a long value (a post
+                 title) pushes the card past the screen instead of being cut short by its own truncate. -->
+            <span :class="column.srOnly ? 'w-full min-w-0' : 'min-w-0 text-right'">
               <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]">{{ row[column.key] }}</slot>
             </span>
           </div>
