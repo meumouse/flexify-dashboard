@@ -33,7 +33,16 @@ export interface CommandGroup {
 const open = defineModel<boolean>('open', { default: false });
 const query = defineModel<string>('query', { default: '' });
 
-const props = withDefaults(defineProps<{ groups: CommandGroup[]; loading?: boolean; placeholder?: string }>(), { loading: false, placeholder: '' });
+const props = withDefaults(
+  defineProps<{
+    groups: CommandGroup[];
+    loading?: boolean;
+    placeholder?: string;
+    /** How to go to an item's `href`. The default loads the page; a host that can show it in place passes its own. */
+    go?: (href: string) => void;
+  }>(),
+  { loading: false, placeholder: '', go: (href: string) => window.location.assign(href) },
+);
 
 const id = `fd-command-${useId()}`;
 // Optional: the admin shell has no router, and its items are full-page links or actions.
@@ -67,7 +76,7 @@ function choose(item: CommandItem | undefined): void {
   } else if (item.to && router) {
     void router.push(item.to);
   } else if (item.href) {
-    window.location.href = item.href;
+    props.go(item.href);
   }
 }
 

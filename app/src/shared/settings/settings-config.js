@@ -179,6 +179,17 @@ export const settingsConfig = [
   },
 
   {
+    id: 'disable_instant_navigation',
+    category: 'general',
+    type: 'toggle',
+    label: __('Disable instant navigation', 'flexify-dashboard'),
+    description: __('Load a full page on every click in the menu, instead of swapping only the screen.', 'flexify-dashboard'),
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+  },
+
+  {
     id: 'maintenance_mode',
     category: 'general',
     type: 'toggle',

@@ -1,23 +1,29 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue';
+import { getActivePinia } from 'pinia';
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue';
+import { useMediaPickerStore } from '@/composables/useMediaPicker';
 import { __ } from '@/core/i18n';
 import { CONTENT_MOVED } from '@/composables/topLayer';
 import { useMediaQuery } from '@/composables/useMediaQuery';
 import { iconOverrideStyles } from '@/shared/menu/iconStyles';
 import { COLLAPSED_WIDTH, DEFAULT_WIDTH, clampSidebarWidth, readSidebarWidth, storeSidebarWidth } from '@/shared/menu/sidebarWidth';
 import { useSessionStore } from '@/stores/session';
+import { MENU_SCRIPT_ID } from '@/shared/menu/read';
+import type { MenuPayloadItem } from '@/shared/menu/types';
 import CommandPalette from '@/ui/CommandPalette.vue';
 import Drawer from '@/ui/Drawer.vue';
+import NavigationProgress from '@/ui/NavigationProgress.vue';
 import ToastStack from '@/ui/ToastStack.vue';
 import AnnouncementBar from './AnnouncementBar.vue';
 import AppSidebar from './AppSidebar.vue';
 import AppTabBar from './AppTabBar.vue';
 import AppTopbar from './AppTopbar.vue';
 import ConfirmHost from './ConfirmHost.vue';
+import { installScreenHost, onScreenShown, useScreenHost } from './navigation/host';
 import NotificationsDrawer from './NotificationsDrawer.vue';
 import { fitQueryMonitorPanel } from './queryMonitorPanel';
 import SidebarMenu from './SidebarMenu.vue';
-import { useAdminMenu } from './useAdminMenu';
+import { refreshAdminMenu, useAdminMenu } from './useAdminMenu';
 import { applyColorScheme, useColorScheme } from './useColorScheme';
 import { useGlobalSearch } from './useGlobalSearch';
 import { useWpNotices } from './useNotices';
@@ -31,12 +37,25 @@ import { useWpNotices } from './useNotices';
  * - desktop (≥1024px): the TailAdmin sidebar, collapsible to a rail, optionally resizable;
  * - tablet (640–1023px): the sidebar becomes a drawer opened from the top bar;
  * - phone (<640px): an app — a bottom tab bar with the main destinations and "More" for the rest.
+ *
+ * It also hosts the screens of the panel: a link from one to another swaps the screen in place, with
+ * no page load (see `navigation/host`).
  */
+
+// The picker brings the media library with it; only a screen that asks for it should pay for that.
+const MediaPickerHost = defineAsyncComponent(() => import('./MediaPickerHost.vue'));
 
 const COLLAPSED_KEY = 'fd-menu-minimised';
 
 const session = useSessionStore();
-const settings = session.settings as { sidebar_resizable?: boolean; sidebar_theme?: string; disable_search?: boolean; custom_css?: string; external_stylesheets?: string[] };
+const settings = session.settings as {
+	sidebar_resizable?: boolean;
+	sidebar_theme?: string;
+	disable_search?: boolean;
+	disable_instant_navigation?: boolean;
+	custom_css?: string;
+	external_stylesheets?: string[];
+};
 
 applyColorScheme();
 
@@ -45,6 +64,18 @@ const { menu, loading, toggleOpen } = useAdminMenu();
 const search = useGlobalSearch(menu);
 const wpNotices = useWpNotices();
 const phone = useMediaQuery('(max-width: 639px)');
+const host = useScreenHost();
+const mediaPicker = useMediaPickerStore();
+// Once asked for, the picker stays: taking it away as it answers would cut its closing short.
+const pickerWanted = ref(false);
+
+watch(
+	() => mediaPicker.pending,
+	(pending) => {
+		pickerWanted.value ||= pending !== null;
+	},
+);
+const pinia = getActivePinia();
 
 const readCollapsed = (): boolean => {
 	try {
@@ -109,9 +140,34 @@ onMounted(() => {
 	document.documentElement.classList.add('fd-rounded', 'uixp');
 	window.addEventListener('keydown', onKeydown, { capture: true });
 	fitQueryMonitorPanel();
+
+	if (pinia && !settings.disable_instant_navigation) {
+		stopHosting = installScreenHost({ pinia, adminUrl: session.urls.admin });
+	}
 });
 
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, { capture: true }));
+let stopHosting: (() => void) | undefined;
+
+// The menu travels with every screen the shell shows: its counters and current item are that request's.
+const stopListening = onScreenShown((context) => {
+	const payload = context.json[MENU_SCRIPT_ID];
+
+	if (Array.isArray(payload)) {
+		refreshAdminMenu(payload as MenuPayloadItem[]);
+	}
+});
+
+// A screen was chosen: whatever was open over the page to choose it has done its job.
+watch(host.location, () => {
+	drawerOpen.value = false;
+	moreOpen.value = false;
+});
+
+onBeforeUnmount(() => {
+	window.removeEventListener('keydown', onKeydown, { capture: true });
+	stopHosting?.();
+	stopListening();
+});
 
 /*
  * The browser paints its own UI (the address bar on Android, the status bar of an installed app) in
@@ -144,6 +200,11 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 		<template v-if="Array.isArray(settings.external_stylesheets)">
 			<link v-for="(href, index) in settings.external_stylesheets" :id="`fd-external-${index}-css`" :key="href" rel="stylesheet" :href="href" media="all" />
 		</template>
+
+		<div class="flexify-dashboard-isolation">
+			<NavigationProgress :active="host.navigating.value" :label="__('Loading the screen')" />
+			<p role="status" class="sr-only">{{ host.announcement.value }}</p>
+		</div>
 
 		<div class="flexify-dashboard-layout">
 			<div :class="['flexify-dashboard-isolation fd-sidebar-container font-sans', sidebarDark ? 'dark' : '']" :style="sidebarStyle">
@@ -210,6 +271,7 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 				:groups="search.groups.value"
 				:loading="search.loading.value"
 				:placeholder="__('Search the admin, posts, pages and users…')"
+				:go="host.navigate"
 			/>
 
 			<NotificationsDrawer
@@ -221,6 +283,7 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 			/>
 
 			<ConfirmHost />
+			<MediaPickerHost v-if="pickerWanted" />
 			<ToastStack />
 			<div data-fd-portal />
 		</div>

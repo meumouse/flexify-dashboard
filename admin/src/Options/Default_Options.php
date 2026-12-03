@@ -37,6 +37,7 @@ class Default_Options {
             'disable_theme'                              => array(),
             'search_post_types'                          => array(),
             'disable_search'                             => false,
+            'disable_instant_navigation'                 => false,
             'maintenance_mode'                           => false,
             'maintenance_title'                          => '',
             'maintenance_message'                        => '',

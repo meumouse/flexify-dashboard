@@ -1,4 +1,4 @@
-import { createApiClient, type ApiClient } from './client';
+import { createApiClient, type ApiClient, type ApiConfig } from './client';
 import { useSessionStore } from '@/stores/session';
 
 /**
@@ -16,6 +16,51 @@ import { useSessionStore } from '@/stores/session';
  */
 
 const clients = new Map<string, ApiClient>();
+const configs: ApiConfig[] = [];
+/** The newest nonce known, when it is newer than the one the page was printed with. */
+let freshNonce: string | null = null;
+let refreshing: Promise<string | null> | null = null;
+
+/**
+ * Use a newer REST nonce in every client, present and future.
+ *
+ * The page prints one when it loads; the shell gets another with every screen it shows without a
+ * page load, and the clients ask for one themselves when the server says theirs expired.
+ *
+ * @param nonce The new nonce. An empty one is ignored.
+ */
+export function setRestNonce(nonce: string): void {
+	if (!nonce) {
+		return;
+	}
+
+	freshNonce = nonce;
+	configs.forEach((config) => (config.nonce = nonce));
+}
+
+/**
+ * Ask WordPress for a new REST nonce (its own `rest-nonce` action, the one the block editor uses).
+ * Simultaneous requests that all failed on the old nonce share one answer.
+ */
+function refreshNonce(adminUrl: string): Promise<string | null> {
+	refreshing ??= fetch(`${adminUrl}admin-ajax.php?action=rest-nonce`, { credentials: 'same-origin' })
+		.then(async (response) => {
+			const nonce = response.ok ? (await response.text()).trim() : '';
+
+			// Signed out, the action answers "0": there is no nonce to continue with.
+			if (!/^[a-f0-9]{10}$/.test(nonce)) {
+				return null;
+			}
+
+			setRestNonce(nonce);
+
+			return nonce;
+		})
+		.catch(() => null)
+		.finally(() => (refreshing = null));
+
+	return refreshing;
+}
 
 /** The plugin's own namespace. */
 export const PANEL_NAMESPACE = 'flexify-dashboard/v1';
@@ -31,7 +76,10 @@ export function useNamespace(namespace: string): ApiClient {
 	const key = `${root}${namespace}`;
 
 	if (!clients.has(key)) {
-		clients.set(key, createApiClient({ restUrl: `${root}${namespace}/`, nonce: session.rest.nonce }));
+		const config: ApiConfig = { restUrl: `${root}${namespace}/`, nonce: freshNonce ?? session.rest.nonce, refreshNonce: () => refreshNonce(session.urls.admin) };
+
+		configs.push(config);
+		clients.set(key, createApiClient(config));
 	}
 
 	return clients.get(key)!;
@@ -45,4 +93,7 @@ export function useApi(): { wp: ApiClient; panel: ApiClient } {
 /** Forget the clients, so a test can start from another session. */
 export function resetApiClients(): void {
 	clients.clear();
+	configs.length = 0;
+	freshNonce = null;
+	refreshing = null;
 }

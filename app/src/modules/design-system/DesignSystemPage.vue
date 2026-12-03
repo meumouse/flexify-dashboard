@@ -33,6 +33,7 @@ import Modal from '@/ui/Modal.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Pagination from '@/ui/Pagination.vue';
+import NavigationProgress from '@/ui/NavigationProgress.vue';
 import Progress from '@/ui/Progress.vue';
 import RadioGroup from '@/ui/RadioGroup.vue';
 import Section from '@/ui/Section.vue';
@@ -64,6 +65,7 @@ const { wp } = useApi();
  * query that only runs when asked for. Opening it twice inside thirty seconds hits the cache.
  */
 const postsWanted = ref(false);
+const navigating = ref(false);
 const posts = useQuery({
 	key: ['design-system', 'posts'],
 	query: () => wp.requestPage<{ id: number; title: { rendered: string } }>('posts?per_page=3&_fields=id,title'),
@@ -315,6 +317,10 @@ const percent = computed(() => (value: number) => `${value}%`);
 							<Progress :value="72" :label="__('Storage used')" />
 							<Progress :value="35" :label="__('Import')" tone="warning" />
 							<Progress :value="90" :label="__('Goal')" variant="ring" tone="success" />
+							<div>
+								<Button variant="secondary" data-testid="navigation-progress-toggle" @click="navigating = !navigating">{{ navigating ? __('Finish the navigation') : __('Start a navigation') }}</Button>
+								<NavigationProgress :active="navigating" :label="__('Loading the screen')" />
+							</div>
 						</div>
 					</Card>
 				</div>

@@ -110,3 +110,37 @@ describe('upload', () => {
     await expect(done).rejects.toMatchObject({ code: 'bad_zip', status: 400, message: 'Invalid file type. Please upload a ZIP file.' });
   });
 });
+
+describe('an expired nonce', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const expired = () => new Response(JSON.stringify({ code: 'rest_cookie_invalid_nonce', message: 'Cookie check failed' }), { status: 403 });
+  const nonceOf = (call: unknown[]) => (call[1] as { headers: Record<string, string> }).headers['X-WP-Nonce'];
+
+  it('is renewed once and the request sent again, the same', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(expired()).mockResolvedValueOnce(new Response(JSON.stringify({ saved: true }), { status: 200 }));
+    const refreshNonce = vi.fn().mockResolvedValue('fresh');
+
+    vi.stubGlobal('fetch', fetch);
+
+    const client = createApiClient({ restUrl: 'https://shop.test/wp-json/wp/v2/', nonce: 'old', refreshNonce });
+
+    await expect(client.request('POST', 'posts/3', { title: 'x' })).resolves.toEqual({ saved: true });
+    expect(refreshNonce).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls.map(nonceOf)).toEqual(['old', 'fresh']);
+    expect(fetch.mock.calls[1][1].body).toBe(fetch.mock.calls[0][1].body);
+  });
+
+  it('fails as before when there is no new nonce, or the new one is refused too', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => expired()));
+
+    const signedOut = createApiClient({ restUrl: 'https://shop.test/wp-json/wp/v2/', nonce: 'old', refreshNonce: async () => null });
+    const stillRefused = createApiClient({ restUrl: 'https://shop.test/wp-json/wp/v2/', nonce: 'old', refreshNonce: async () => 'fresh' });
+
+    await expect(signedOut.request('GET', 'posts')).rejects.toMatchObject({ code: 'rest_cookie_invalid_nonce' });
+    await expect(stillRefused.request('GET', 'posts')).rejects.toBeInstanceOf(ApiError);
+    expect(vi.mocked(globalThis.fetch)).toHaveBeenCalledTimes(3);
+  });
+});

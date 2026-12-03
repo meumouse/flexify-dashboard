@@ -51,4 +51,12 @@ export const readMenuPayload = (root: Document | HTMLElement = document): MenuPa
 	}
 };
 
-export const readAdminMenu = (root: Document | HTMLElement = document): MenuItem[] => applyDirectMatches(readMenuPayload(root).map(toItem));
+/**
+ * The menu of a payload, with the item of the current address marked.
+ *
+ * @param payload The menu as the PHP builds it: printed on the page, or sent with a screen the shell
+ *   shows without a page load.
+ */
+export const menuFromPayload = (payload: MenuPayloadItem[]): MenuItem[] => applyDirectMatches(payload.map(toItem));
+
+export const readAdminMenu = (root: Document | HTMLElement = document): MenuItem[] => menuFromPayload(readMenuPayload(root));

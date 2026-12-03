@@ -32,6 +32,12 @@ export interface ApiConfig {
   restUrl: string;
   nonce: string;
   transport?: Transport;
+  /**
+   * Get a new nonce when the server refuses this one as expired. A nonce lasts half a day, and a
+   * panel that no longer reloads on every click can stay open longer than that. Answer `null` when
+   * there is none to get (the session itself ended).
+   */
+  refreshNonce?: () => Promise<string | null>;
 }
 
 /** Fetch options of one request. */
@@ -71,7 +77,7 @@ export function createApiClient(config: ApiConfig) {
     return fetchJson<T>(method, base + path.replace(/^\//, ''), body, options);
   }
 
-  async function fetchJson<T>(method: Method, url: string, body?: unknown, options: RequestOptions = {}): Promise<{ data: T; response: Response }> {
+  async function fetchJson<T>(method: Method, url: string, body?: unknown, options: RequestOptions = {}, retried = false): Promise<{ data: T; response: Response }> {
     let response: Response;
 
     // A FormData body (a file upload) goes as it is: the browser writes the multipart boundary into
@@ -107,6 +113,17 @@ export function createApiClient(config: ApiConfig) {
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
+      // The nonce expired with the page still open: one new nonce, one more try, the same request.
+      if (!retried && (data as { code?: string } | null)?.code === 'rest_cookie_invalid_nonce' && config.refreshNonce) {
+        const nonce = await config.refreshNonce().catch(() => null);
+
+        if (nonce) {
+          config.nonce = nonce;
+
+          return fetchJson<T>(method, url, body, options, true);
+        }
+      }
+
       throw toApiError(data, response.status);
     }
 

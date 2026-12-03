@@ -18,6 +18,23 @@ export interface ScreenOptions {
  */
 export const HOSTED_BY_SHELL: InjectionKey<boolean> = Symbol('fd-hosted-by-shell');
 
+let activeScreen: App | null = null;
+
+/**
+ * Unmount the screen on the page, if there is one. The shell calls it right before it mounts the
+ * screen it navigated to; the first screen of a document was mounted by its own entry, and this is
+ * how the shell reaches it.
+ */
+export function unmountActiveScreen(): void {
+	activeScreen?.unmount();
+	activeScreen = null;
+}
+
+/** Whether a screen of the panel is mounted on the page. */
+export function hasActiveScreen(): boolean {
+	return activeScreen !== null;
+}
+
 /**
  * Mount a Vue screen into the admin page.
  *
@@ -67,6 +84,11 @@ export function mountScreen(mountId: string, root: Component, options: ScreenOpt
 	app.provide(HOSTED_BY_SHELL, options.pinia !== undefined);
 	options.setup?.(app);
 	app.mount(container);
+
+	// The shell mounts through here too, unscoped; it is the frame, not the screen in it.
+	if (options.isolate !== false) {
+		activeScreen = app;
+	}
 
 	return app;
 }

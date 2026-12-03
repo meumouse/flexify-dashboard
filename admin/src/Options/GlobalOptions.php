@@ -110,6 +110,10 @@ class GlobalOptions {
                     'type'    => 'boolean',
                     'default' => false,
                 ),
+                'disable_instant_navigation' => array(
+                    'type'    => 'boolean',
+                    'default' => false,
+                ),
                 'maintenance_mode' => array(
                     'type'    => 'boolean',
                     'default' => false,
@@ -448,6 +452,7 @@ class GlobalOptions {
             'activity_log_auto_cleanup',
             'hide_language_selector',
             'disable_search',
+            'disable_instant_navigation',
             'maintenance_mode',
             'hide_screenoptions',
             'hide_help_toggle',

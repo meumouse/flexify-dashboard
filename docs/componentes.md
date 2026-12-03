@@ -67,6 +67,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `MetricCard` | `label`, `value`, `icon`, `trend`, `trendLabel`, `hint`, `sparkline`, `to` | |
 | `StatTile`, `TrendBadge` | | Número com rótulo; variação com seta e cor. |
 | `Progress` | `value`, `label`, `tone`, `size`, `display` | `role="progressbar"`. |
+| `NavigationProgress` | `active`, `label`, `delay` | A barra fina no topo da janela enquanto a próxima tela chega. `<progress>` nativo; não mede nada, anda cada vez mais devagar e fecha quando `active` desliga. Abaixo de `delay` (120 ms) não aparece. Quem usa é a casca. |
 | `Badge` | `tone`, `icon` | |
 | `Avatar`, `UserCard`, `ProfileHeader` | `name`, `src` / `avatar`, `email`, `size` | Iniciais quando não há imagem. |
 | `Accordion` | `title`, `description`, `v-model:open` | |

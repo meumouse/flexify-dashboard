@@ -2,8 +2,8 @@ import { computed, ref } from 'vue';
 import { useNamespace } from '@/core/api';
 import { useSessionStore } from '@/stores/session';
 import { NO_MENUS, matchMenuForUser, readCache, reconcileMenu, writeCache, type RemoteMenu } from '@/shared/menu/customMenu';
-import { readAdminMenu } from '@/shared/menu/read';
-import type { MenuItem } from '@/shared/menu/types';
+import { menuFromPayload, readAdminMenu } from '@/shared/menu/read';
+import type { MenuItem, MenuPayloadItem } from '@/shared/menu/types';
 
 /**
  * The admin menu: the native one the plugin printed into the page (first paint, no request), then
@@ -15,11 +15,14 @@ const menu = ref<MenuItem[]>([]);
 const loading = ref(true);
 let loaded = false;
 
-async function load(): Promise<void> {
+/**
+ * @param payload The native menu, when it did not come printed on the page.
+ */
+async function load(payload?: MenuPayloadItem[]): Promise<void> {
 	loaded = true;
 
 	const session = useSessionStore();
-	const native = readAdminMenu();
+	const native = payload ? menuFromPayload(payload) : readAdminMenu();
 	const cacheKey = `flexify_dashboard_menu_${session.user.id}_${(session.settings as { menu_cache_key?: string }).menu_cache_key ?? ''}`;
 	const cached = readCache(cacheKey);
 
@@ -77,6 +80,16 @@ export function useAdminMenu() {
 	}
 
 	return { menu: visible, loading, toggleOpen };
+}
+
+/**
+ * Draw the menu again from a newer copy: the one sent with a screen the shell showed without a page
+ * load. The counters and the current item are that request's, as they would be after a page load.
+ *
+ * @param payload The native menu as the PHP builds it.
+ */
+export function refreshAdminMenu(payload: MenuPayloadItem[]): void {
+	void load(payload);
 }
 
 /** Forget the loaded menu, so a test can print a different page. */
