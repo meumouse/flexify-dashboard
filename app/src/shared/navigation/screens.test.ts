@@ -55,7 +55,9 @@ describe('resolveScreen', () => {
 		const hosted = [...new Set(HOSTED_SCREENS.map((rule) => rule.name))].sort();
 
 		expect(hosted.filter((screen) => !(screen in entries))).toEqual([]);
-		expect(hosted).toEqual(Object.keys(SCREEN_LOADERS).sort());
+		// Every rule has code behind it; a loader may have no rule, when only the server can name its screen.
+		expect(hosted.filter((screen) => !(screen in SCREEN_LOADERS))).toEqual([]);
+		expect(Object.keys(SCREEN_LOADERS).filter((screen) => !(screen in entries))).toEqual([]);
 		expect(HOSTED_SCREENS.every((rule) => rule.file.endsWith('.php'))).toBe(true);
 	});
 });

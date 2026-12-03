@@ -74,6 +74,15 @@ export const HOSTED_SCREENS: ScreenRule[] = [
 	{ name: 'database', file: 'admin.php', page: 'flexify-dashboard-database-explorer' },
 	{ name: 'role-editor', file: 'admin.php', page: 'flexify-dashboard-role-editor' },
 	{ name: 'design-system', file: 'admin.php', page: 'flexify-dashboard-design-system' },
+	// The store. Products and legacy orders live at edit.php, already above: the server tells them
+	// from posts. One wc-admin address is the home, analytics, customers and more, told apart by `path`.
+	{ name: 'orders', file: 'admin.php', page: 'wc-orders' },
+	{ name: 'store-home', file: 'admin.php', page: 'wc-admin' },
+	{ name: 'store-settings', file: 'admin.php', page: 'wc-settings' },
+	{ name: 'store-status', file: 'admin.php', page: 'wc-status' },
+	// WooCommerce's legacy reports and extensions addresses, answered with where they went.
+	{ name: 'store-analytics', file: 'admin.php', page: 'wc-reports' },
+	{ name: 'store-home', file: 'admin.php', page: 'wc-addons' },
 ];
 
 /**

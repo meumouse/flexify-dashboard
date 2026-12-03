@@ -1,5 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
+import { wooActive } from './support/wp';
 
 /**
  * Going from one screen of the panel to another swaps the screen in place: the document stays, the
@@ -119,6 +120,37 @@ test('every WordPress screen the panel draws is reached without loading a page',
 test('every page of the plugin itself is reached without loading a page', async ({ page }) => {
 	test.setTimeout(120_000);
 	await tour(page, OWN_SCREENS);
+});
+
+/** The store. Products share edit.php with posts, and wc-admin is several screens told apart by `path`. */
+const STORE_SCREENS = [
+	{ path: 'admin.php?page=wc-orders', mount: 'fd-orders-page' },
+	{ path: 'edit.php?post_type=product', mount: 'fd-products-page' },
+	{ path: 'admin.php?page=wc-admin', mount: 'fd-store-home-page' },
+	{ path: 'admin.php?page=wc-admin&path=/analytics/overview', mount: 'fd-analytics-page' },
+	{ path: 'admin.php?page=wc-admin&path=/customers', mount: 'fd-customers-page' },
+	{ path: 'admin.php?page=wc-settings', mount: 'fd-store-settings-page' },
+	{ path: 'admin.php?page=wc-status', mount: 'fd-status-page' },
+	// And back out of the store, to a screen that shares a file with one of its own.
+	{ path: 'edit.php', mount: 'fd-posts-page' },
+];
+
+test('every screen of the store is reached without loading a page', async ({ page }) => {
+	test.skip(!wooActive(), 'The store screens need WooCommerce.');
+	test.setTimeout(180_000);
+	await tour(page, STORE_SCREENS);
+});
+
+test('the legacy reports address lands on Analytics without loading a page', async ({ page }) => {
+	test.skip(!wooActive(), 'The store screens need WooCommerce.');
+
+	await openAdmin(page, 'users.php');
+	await mark(page);
+	await follow(page, 'admin.php?page=wc-reports');
+
+	await expect(page).toHaveURL(/page=wc-admin&path=\/analytics\/overview/);
+	await expect(page.locator('#fd-analytics-page h1').first()).toBeVisible();
+	expect(await sameDocument(page)).toBe(true);
 });
 
 test('a menu link to another screen of the panel swaps the screen without loading a page', async ({ page }, info) => {
