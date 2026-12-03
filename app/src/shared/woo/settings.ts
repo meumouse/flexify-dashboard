@@ -5,6 +5,7 @@
  */
 
 import { isFieldVisible as isSchemaFieldVisible, type SettingsField, type SettingsSchema, type SettingsValues } from '@/shared/settings/schema';
+import { SUBSCRIPTIONS_VISIBILITY } from './subscriptionSettings';
 
 // The form itself is not about the store; what it shares with the WordPress settings lives there.
 export { changedFields, initialValues, relativeDate, sameValue, schemaFields, valuesToSave } from '@/shared/settings/schema';
@@ -70,11 +71,17 @@ export const CORE_VISIBILITY: Record<string, { controller: string; values: unkno
 };
 
 /**
- * Whether a field shows, given the values in the form right now: the schema's own rule, then
- * `CORE_VISIBILITY`. A hidden field keeps its value, and the server stores it as it was.
+ * Whether a field shows, given the values in the form right now: the schema's own rule, the rules of
+ * extensions the panel knows (`SUBSCRIPTIONS_VISIBILITY`), then `CORE_VISIBILITY`. A hidden field keeps its value, and the server stores it as it was.
  */
 export function isFieldVisible(field: SettingsField, values: SettingsValues): boolean {
 	if (!isSchemaFieldVisible(field, values)) {
+		return false;
+	}
+
+	const extension = SUBSCRIPTIONS_VISIBILITY[field.id];
+
+	if (extension && !extension(values)) {
 		return false;
 	}
 

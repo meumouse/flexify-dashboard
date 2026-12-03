@@ -7,7 +7,9 @@ import ActionBar from '@/ui/ActionBar.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Notice from '@/ui/Notice.vue';
+import { isSavedField } from '@/shared/settings/schema';
 import { isFieldVisible, valuesToSave } from '@/shared/woo/settings';
+import { settingsControl } from '@/modules/settings-schema/fields/registry';
 import { useUnsavedChanges } from '../shared/useUnsavedChanges';
 import SettingsField from '@/modules/settings-schema/SettingsField.vue';
 import { useStoreSettings } from './store';
@@ -24,7 +26,10 @@ const groups = computed(() =>
 	(settings.boot.schema?.groups ?? [])
 		// A field WooCommerce does not save with the section (tax classes, kept elsewhere) is not
 		// drawn as an input: it would look editable and drop what was typed.
-		.map((group) => ({ ...group, fields: group.fields.filter((field) => isFieldVisible(field, settings.values) && (field.save.adapter === 'form_post' || field.type === 'info')) }))
+		.map((group) => ({
+			...group,
+			fields: group.fields.filter((field) => isFieldVisible(field, settings.values) && (isSavedField(field) || field.type === 'info' || settingsControl(field.type)?.display)),
+		}))
 		.filter((group) => group.fields.length > 0),
 );
 

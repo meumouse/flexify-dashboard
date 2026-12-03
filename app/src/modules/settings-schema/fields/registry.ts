@@ -1,6 +1,7 @@
 import type { Component } from 'vue';
 import CheckboxControl from './CheckboxControl.vue';
 import ColorControl from './ColorControl.vue';
+import CopyUrlControl from './CopyUrlControl.vue';
 import ImageControl from './ImageControl.vue';
 import InfoControl from './InfoControl.vue';
 import ListControl from './ListControl.vue';
@@ -19,6 +20,8 @@ export interface SettingsControl {
 	ownsLabel?: boolean;
 	/** The control is several inputs answering one question: `FormField group` (fieldset/legend). */
 	group?: boolean;
+	/** The field shows something and stores nothing (an address to copy): drawn though it is not saved. */
+	display?: boolean;
 }
 
 const text: SettingsControl = { component: TextControl };
@@ -45,6 +48,8 @@ const controls = new Map<string, SettingsControl>([
 	['image', { component: ImageControl, group: true }],
 	['preset', { component: PresetControl, group: true }],
 	['info', { component: InfoControl, ownsLabel: true }],
+	// WooCommerce Subscriptions' web cron address (StoreSettings lets the type through when it is active).
+	['wcs_external_trigger_url', { component: CopyUrlControl, display: true }],
 ]);
 
 /**

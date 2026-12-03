@@ -40,6 +40,14 @@ describe('settings schema rules', () => {
 		expect(Object.keys(valuesToSave(schema, current))).toEqual(['show_on_front', 'page_on_front', 'siteurl', 'home']);
 	});
 
+	it('sends a relative date an extension marked as not saved, as WooCommerce’s control posts it itself', () => {
+		const pair = field('reminder', { type: 'relative_date_selector', value: { number: '3', unit: 'days' }, save: { adapter: 'none' } });
+		const display = field('cron_url', { type: 'copy_url', save: { adapter: 'none' } });
+		const withPair: SettingsSchema = { groups: [{ id: 'g', title: '', description: '', fields: [pair, display] }] };
+
+		expect(valuesToSave(withPair, { reminder: { number: '5', unit: 'days' }, cron_url: 'x' })).toEqual({ reminder: { number: '5', unit: 'days' } });
+	});
+
 	it('asks once for the warning two changed fields share, and not at all when neither changed', () => {
 		const start = initialValues(schema);
 

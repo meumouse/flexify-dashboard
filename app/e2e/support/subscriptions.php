@@ -37,7 +37,11 @@ function flexify_dashboard_e2e_subs_out( array $data ): void {
  * @return string[]
  */
 function flexify_dashboard_e2e_subs_options(): array {
-	return array( 'woocommerce_subscriptions_enable_simple_subscription' );
+	return array(
+		'woocommerce_subscriptions_enable_simple_subscription',
+		// The settings spec turns suspensions on.
+		'woocommerce_subscriptions_max_customer_suspensions',
+	);
 }
 
 /**

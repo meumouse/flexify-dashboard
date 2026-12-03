@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { wooActive, wpSubscriptions } from './support/wp';
+import { wooActive, wpSite, wpSubscriptions } from './support/wp';
 
 /**
  * The subscriptions screen (Vue), which takes over WooCommerce Subscriptions' list. It exists only
@@ -190,6 +190,25 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await openAdmin(page, `${PATH}&action=edit&id=${data.subscriptions.pending_cancel}`);
 		await expect(page).toHaveURL(new RegExp(`#/subscription/${data.subscriptions.pending_cancel}$`));
 		await expect(page.getByRole('heading', { name: `Subscription #${data.subscriptions.pending_cancel}`, level: 1 })).toBeVisible();
+	});
+
+	test('the settings tab shows suspension options as the plugin does, and saves what it packs them into', async ({ page }) => {
+		const settings = page.locator('#fd-store-settings-page');
+
+		await openAdmin(page, 'admin.php?page=wc-settings&tab=subscriptions');
+		await expect(settings.getByRole('checkbox', { name: /^Enable subscriber suspensions/ })).toBeVisible();
+		await expect(settings.getByLabel('Suspensions per Billing Period')).toHaveCount(0);
+
+		await settings.getByRole('checkbox', { name: /^Enable subscriber suspensions/ }).check();
+		await settings.getByRole('checkbox', { name: /^Limit the number of times/ }).check();
+		await settings.getByLabel('Suspensions per Billing Period').fill('2');
+		await page.getByRole('button', { name: 'Save changes' }).click();
+
+		await expect(page.getByText('Settings saved')).toBeVisible();
+		// Three controls on screen, one option in the database: the plugin's own save packs them.
+		expect(wpSite<{ value: string }>('option', 'woocommerce_subscriptions_max_customer_suspensions').value).toBe('2');
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-store-settings-page');
 	});
 
 	test('the classic screen is one link away', async ({ page }) => {

@@ -47,6 +47,43 @@ class Subscriptions {
 	public function __construct() {
 		add_filter( 'flexify-dashboard/woocommerce/page-enabled', array( $this, 'filter_page_enabled' ), 5, 2 );
 		add_filter( 'flexify-dashboard/woocommerce/js-data', array( $this, 'add_js_data' ) );
+		add_filter( 'flexify-dashboard/woocommerce/settings-drawn-types', array( $this, 'add_drawn_types' ) );
+		add_filter( 'flexify-dashboard/woocommerce/settings-save-fields', array( $this, 'add_settings_nonce' ), 10, 2 );
+	}
+
+
+	/**
+	 * The plugin saves its settings tab only when the form carries the nonce its page prints
+	 * (`WC_Subscriptions_Admin::update_subscription_settings()`); without it WooCommerce still says
+	 * "saved" and nothing is. The panel's save has checked its own nonce and capability already.
+	 *
+	 * @since 2.1.0
+	 * @param array $post Fields of the save.
+	 * @param string $tab Tab id.
+	 * @return array
+	 */
+	public function add_settings_nonce( $post, $tab ) {
+		if ( 'subscriptions' === $tab && self::is_active() ) {
+			$post['_wcsnonce'] = wp_create_nonce( 'wcs_subscription_settings' );
+		}
+
+		return $post;
+	}
+
+
+	/**
+	 * Field types of the plugin's settings the panel draws (the web cron address).
+	 *
+	 * @since 2.1.0
+	 * @param string[] $types Field types.
+	 * @return string[]
+	 */
+	public function add_drawn_types( $types ) {
+		if ( self::is_active() ) {
+			$types[] = 'wcs_external_trigger_url';
+		}
+
+		return $types;
 	}
 
 

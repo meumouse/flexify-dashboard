@@ -513,6 +513,16 @@ class StoreSettings {
 			foreach ( $group['fields'] as $field ) {
 				$save = (array) ( $field['save'] ?? array() );
 
+				/*
+				 * A `{ number, unit }` pair cannot go through the schema's scalar save, so an extension
+				 * may mark it as not saved and leave it to WooCommerce's relative date control, which
+				 * posts the pair itself (Subscriptions does, for its reminder timing). This form is
+				 * that control here; without it the native save finds nothing and stores an empty number.
+				 */
+				if ( 'relative_date_selector' === ( $field['type'] ?? '' ) && 'none' === ( $save['adapter'] ?? '' ) ) {
+					$save = array( 'adapter' => 'form_post', 'name' => $field['id'] );
+				}
+
 				if ( 'form_post' !== ( $save['adapter'] ?? '' ) || ! array_key_exists( $field['id'], $values ) ) {
 					continue;
 				}
@@ -520,6 +530,18 @@ class StoreSettings {
 				self::set_posted( $post, (string) ( $save['name'] ?? $field['id'] ), self::to_form_value( $values[ $field['id'] ], (string) $field['type'] ) );
 			}
 		}
+
+		/**
+		 * Filter the form fields a settings save posts, for what the native page prints besides the
+		 * settings: a nonce of the extension's own that its save handler checks, say. The panel's
+		 * request has passed its own nonce and capability check by now.
+		 *
+		 * @since 2.1.0
+		 * @param array  $post    Field name => value, as the form would post them.
+		 * @param string $tab     Tab id.
+		 * @param string $section Section id.
+		 */
+		$post = (array) apply_filters( 'flexify-dashboard/woocommerce/settings-save-fields', $post, $tab, $section );
 
 		$current_tab = $tab; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WooCommerce reads them.
 		$current_section = $section; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited

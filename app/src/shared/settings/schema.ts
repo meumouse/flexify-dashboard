@@ -88,9 +88,18 @@ export function changedFields(schema: SettingsSchema | null, start: SettingsValu
 export function valuesToSave(schema: SettingsSchema | null, values: SettingsValues): SettingsValues {
 	return Object.fromEntries(
 		schemaFields(schema)
-			.filter((field) => field.drawn && field.save.adapter === 'form_post')
+			.filter((field) => field.drawn && isSavedField(field))
 			.map((field) => [field.id, values[field.id]]),
 	);
+}
+
+/**
+ * Whether the section's save stores a field. A `{ number, unit }` pair an extension marked as not
+ * saved is still stored: WooCommerce's relative date control posts it itself, and so does this form
+ * (`StoreSettings::save()` does the same on the server).
+ */
+export function isSavedField(field: SettingsField): boolean {
+	return field.save.adapter === 'form_post' || (field.type === 'relative_date_selector' && field.save.adapter === 'none');
 }
 
 /** A relative date setting (`{ number: '3', unit: 'months' }`), whatever form the value came in. */
