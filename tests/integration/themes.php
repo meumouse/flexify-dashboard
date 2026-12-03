@@ -1,7 +1,8 @@
 <?php
 /**
  * Integration test of the `themes` routes: the list, activating, automatic updates, and what is
- * refused. Nothing is installed, updated or deleted for real.
+ * refused. Nothing is installed or updated for real, and the only theme deleted is one the test
+ * writes for that.
  *
  * Usage: wp eval-file wp-content/plugins/flexify-dashboard/tests/integration/themes.php
  * Runs inside a database transaction that is rolled back at the end.
@@ -81,6 +82,22 @@ if ( $other ) {
 } else {
 	echo "  SKIP only one usable theme is installed\n";
 }
+
+// A theme written for this, so a real one is not lost: a folder with the two files that make a theme.
+$fixture = get_theme_root() . '/fd-test-delete';
+wp_mkdir_p( $fixture );
+file_put_contents( $fixture . '/style.css', "/*
+Theme Name: FD Test Delete
+*/
+" );
+file_put_contents( $fixture . '/index.php', "<?php
+" );
+wp_clean_themes_cache();
+
+$check( 'the theme to delete is listed', isset( $by( $call( 'GET', 'themes' ) )['fd-test-delete'] ), true );
+$response = $call( 'DELETE', 'themes/fd-test-delete' );
+$check( 'a theme not in use is deleted', $response->get_status() . ':' . (int) is_dir( $fixture ), '200:0' );
+$check( 'and the answer no longer lists it', 200 === $response->get_status() && isset( $by( $response )['fd-test-delete'] ), false );
 
 $check( 'an unknown theme is not found', $call( 'POST', 'themes/fd-no-such-theme/activate' )->get_status(), 404 );
 

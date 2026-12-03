@@ -311,6 +311,13 @@ class ThemeManager {
 			return new WP_Error( 'rest_theme_not_deleted', __( 'The theme could not be deleted.', 'flexify-dashboard' ), array( 'status' => 500 ) );
 		}
 
+		/*
+		 * `delete_theme()` removes the folder but leaves the list of theme folders WordPress keeps
+		 * for the request, filled when the theme was looked up above. Without this the answer
+		 * still lists the theme that has just gone, as a folder with nothing in it.
+		 */
+		wp_clean_themes_cache();
+
 		return $this->list_themes();
 	}
 
