@@ -7,6 +7,7 @@ import {
 	rawTypeScale,
 	screensOnlyAnEntryMounts,
 	sourceFiles,
+	visuallyHiddenTables,
 	wordpressMarkupReads,
 	type SourceFile,
 } from './rules';
@@ -109,6 +110,22 @@ describe('type scale', () => {
 
 	it('uses only design system tokens in the application', () => {
 		expect(rawTypeScale(tree)).toEqual({});
+	});
+});
+
+describe('visually hidden tables', () => {
+	it('are caught when the class is on the table, and pass when it is on a wrapper or the caption', () => {
+		const files = [
+			{ path: 'charts/Bad.vue', contents: '<table class="sr-only"><caption>Sales</caption></table>' },
+			{ path: 'charts/Good.vue', contents: '<div class="sr-only"><table><caption>Sales</caption></table></div>' },
+			{ path: 'ui/Table.vue', contents: '<table class="w-full"><caption class="sr-only">Sales</caption></table>' },
+		];
+
+		expect(visuallyHiddenTables(files)).toEqual({ 'table.sr-only (wrap the table in a div.sr-only)': ['charts/Bad.vue'] });
+	});
+
+	it('do not appear in the application', () => {
+		expect(visuallyHiddenTables(tree)).toEqual({});
 	});
 });
 

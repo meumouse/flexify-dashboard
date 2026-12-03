@@ -111,11 +111,15 @@ const tooltip = computed(() => (active.value === null ? null : points.value[acti
       <span class="block text-theme-2xs opacity-75">{{ tooltip.label }}</span>
       <strong class="font-semibold">{{ tooltip.formatted ?? tooltip.value }}</strong>
     </div>
-    <table class="sr-only">
-      <caption>{{ label }}</caption>
-      <tbody>
-        <tr v-for="point in data" :key="point.label"><th scope="row">{{ point.label }}</th><td>{{ point.formatted ?? point.value }}</td></tr>
-      </tbody>
-    </table>
+    <!-- The wrapper is what hides it: a table ignores `height` and `overflow`, so `sr-only` on the
+         table itself leaves it at full height, out of flow, stretching the page past its end. -->
+    <div class="sr-only">
+      <table>
+        <caption>{{ label }}</caption>
+        <tbody>
+          <tr v-for="point in data" :key="point.label"><th scope="row">{{ point.label }}</th><td>{{ point.formatted ?? point.value }}</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
