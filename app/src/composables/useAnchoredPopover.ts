@@ -2,7 +2,8 @@ import { onBeforeUnmount, toValue, useId, watch, type MaybeRefOrGetter, type Ref
 
 /** Side of the trigger the panel opens on, and the edge of the trigger it lines up with. */
 export interface AnchorPlacement {
-	placement?: 'bottom' | 'top';
+	/** `inline-end` opens beside the trigger (a submenu next to its menu), top edges lined up; `align` does not apply to it. */
+	placement?: 'bottom' | 'top' | 'inline-end';
 	align?: 'start' | 'end';
 	/** Space between trigger and panel, in pixels. */
 	gap?: number;
@@ -53,6 +54,15 @@ export function useAnchoredPopover(
 		if (supportsAnchor) {
 			trigger.style.setProperty('anchor-name', name);
 			style.setProperty('position-anchor', name);
+
+			if (placement === 'inline-end') {
+				style.setProperty('position-area', 'span-block-end inline-end');
+				style.setProperty('position-try-fallbacks', 'flip-block, flip-inline, flip-block flip-inline');
+				style.setProperty('margin-inline-start', `${gap}px`);
+
+				return;
+			}
+
 			// `span-left` grows towards the left from the trigger's right edge: that is "align end".
 			style.setProperty('position-area', `${placement} ${align === 'end' ? 'span-left' : 'span-right'}`);
 			style.setProperty('position-try-fallbacks', 'flip-block, flip-inline');
@@ -64,11 +74,22 @@ export function useAnchoredPopover(
 		const rect = trigger.getBoundingClientRect();
 		const width = element.offsetWidth;
 		const height = element.offsetHeight;
+
+		style.position = 'fixed';
+
+		if (placement === 'inline-end') {
+			const rtl = getComputedStyle(trigger).direction === 'rtl';
+
+			style.top = `${Math.max(8, Math.min(rect.top, window.innerHeight - height - 8))}px`;
+			style.left = `${rtl ? rect.left - gap - width : rect.right + gap}px`;
+
+			return;
+		}
+
 		const roomBelow = window.innerHeight - rect.bottom;
 		const below = placement === 'bottom' ? roomBelow >= height + gap || roomBelow >= rect.top : rect.top < height + gap;
 		const left = align === 'end' ? rect.right - width : rect.left;
 
-		style.position = 'fixed';
 		style.top = `${below ? rect.bottom + gap : rect.top - gap - height}px`;
 		style.left = `${Math.max(8, Math.min(left, window.innerWidth - width - 8))}px`;
 	}

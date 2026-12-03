@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
 import { isItemActive } from '@/shared/menu/active';
@@ -9,11 +9,13 @@ import IconButton from '@/ui/IconButton.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Tooltip from '@/ui/Tooltip.vue';
 import MenuIcon from './MenuIcon.vue';
+import SubmenuFlyout from './SubmenuFlyout.vue';
 import { useFavorites } from './useFavorites';
 
 /**
  * The rows of the admin menu: top-level items with their notification bubble, submenus that open
- * under the current item or on request, and the star that pins a row to the favourites.
+ * under the current item or on request, and the star that pins a row to the favourites. An item whose
+ * submenu is closed shows its pages in a panel beside the sidebar while hovered or focused.
  *
  * Used by the desktop sidebar, the drawer and the phone's "More" sheet, so the three always show the
  * same menu. `minified` draws the icon rail of a collapsed sidebar: icons only, the name in a tooltip
@@ -24,7 +26,7 @@ const props = withDefaults(
 		menu: MenuItem[];
 		loading?: boolean;
 		minified?: boolean;
-		/** Submenus open on hover elsewhere (setting `submenu_style: hover`); here they stay closed. */
+		/** Submenus never open under their item, only in the panel beside it (setting `submenu_style: hover`). */
 		submenuOnHover?: boolean;
 	}>(),
 	{ loading: false, minified: false, submenuOnHover: false },
@@ -40,16 +42,65 @@ const rows = computed(() =>
 	props.menu.map((item) => {
 		const active = item.type !== 'separator' && isItemActive(item);
 		const hasSubmenu = Boolean(item.submenu?.length) && !props.submenuOnHover;
+		const expanded = hasSubmenu && (item.open || active);
 
 		return {
 			item,
 			active,
 			hasSubmenu,
-			expanded: hasSubmenu && (item.open || active),
+			expanded,
+			hasFlyout: Boolean(item.submenu?.length) && !expanded,
 			children: (item.submenu ?? []).map((entry) => ({ entry, active: isItemActive(entry) })),
 		};
 	}),
 );
+
+/** Time the pointer rests on a row before its pages show, and has to come back after leaving (ms). */
+const FLYOUT_SHOW_DELAY = 150;
+const FLYOUT_HIDE_DELAY = 200;
+
+/** The item whose pages are shown beside the sidebar, and the row they are anchored to. */
+const flyout = ref<{ id: string; anchor: HTMLElement } | null>(null);
+let flyoutTimer: ReturnType<typeof setTimeout> | undefined;
+
+function showFlyout(id: string, anchor: HTMLElement, delay: number): void {
+	clearTimeout(flyoutTimer);
+	flyoutTimer = setTimeout(() => (flyout.value = { id, anchor }), delay);
+}
+
+function hideFlyout(delay: number): void {
+	clearTimeout(flyoutTimer);
+	flyoutTimer = setTimeout(() => (flyout.value = null), delay);
+}
+
+function onRowEnter(event: PointerEvent, id: string): void {
+	// A touch has no hover: the tap follows the link, and the submenu opens with its button.
+	if (event.pointerType !== 'touch') {
+		showFlyout(id, event.currentTarget as HTMLElement, FLYOUT_SHOW_DELAY);
+	}
+}
+
+function onRowFocus(event: FocusEvent, id: string): void {
+	// Keyboard focus only: a click focuses the link too, on its way to another page.
+	if ((event.target as HTMLElement).matches(':focus-visible')) {
+		showFlyout(id, event.currentTarget as HTMLElement, 0);
+	}
+}
+
+function onRowBlur(event: FocusEvent): void {
+	// The panel is inside the row: focus moving into it has not left.
+	if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+		hideFlyout(0);
+	}
+}
+
+function onRowKeydown(event: KeyboardEvent): void {
+	if (event.key === 'Escape') {
+		hideFlyout(0);
+	}
+}
+
+onBeforeUnmount(() => clearTimeout(flyoutTimer));
 
 const rowClass = (active: boolean) => [
 	'group relative flex min-h-10 w-full items-center gap-1 rounded-lg text-theme-sm font-medium transition-colors duration-150',
@@ -67,7 +118,7 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 			<Skeleton v-for="index in 6" :key="index" height="2.5rem" rounded="control" />
 		</template>
 
-		<template v-for="{ item, active, hasSubmenu, expanded, children } in rows" :key="item.id">
+		<template v-for="{ item, active, hasSubmenu, expanded, hasFlyout, children } in rows" :key="item.id">
 			<template v-if="item.type === 'separator'">
 				<p v-if="item.settings?.name && !minified" :id="item.id" class="mb-2 mt-4 px-3 text-theme-xs uppercase leading-5 text-gray-400">{{ item.settings.name }}</p>
 				<hr v-else :id="item.id" class="my-2 w-full border-t border-gray-100 dark:border-gray-800" />
@@ -85,7 +136,21 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 				</a>
 			</Tooltip>
 
-			<div v-else class="relative">
+			<div
+				v-else
+				class="relative"
+				v-on="
+					hasFlyout
+						? {
+								pointerenter: (event: PointerEvent) => onRowEnter(event, item.id),
+								pointerleave: () => hideFlyout(FLYOUT_HIDE_DELAY),
+								focusin: (event: FocusEvent) => onRowFocus(event, item.id),
+								focusout: onRowBlur,
+								keydown: onRowKeydown,
+							}
+						: {}
+				"
+			>
 				<!-- The link and the row's buttons are siblings: a button inside a link is two controls in one. -->
 				<div :class="[rowClass(active), 'pe-1']">
 					<a
@@ -121,6 +186,8 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 						@click="emit('toggle', item.id)"
 					/>
 				</div>
+
+				<SubmenuFlyout v-if="hasFlyout && flyout?.id === item.id" :item="item" :anchor="flyout.anchor" />
 
 				<div v-if="expanded" class="mb-2 ms-11 mt-1 flex flex-col gap-1">
 					<div v-for="{ entry, active: current } in children" :key="entry.id" :class="[rowClass(current), 'pe-1']">

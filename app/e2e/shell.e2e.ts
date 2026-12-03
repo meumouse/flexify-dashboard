@@ -38,6 +38,50 @@ test('the shell renders without errors, accessible and within the width', async 
 	expect(errors).toEqual([]);
 });
 
+test('desktop: a closed menu item shows its pages beside the sidebar on hover and on keyboard focus', async ({ page }, info) => {
+	test.skip(info.project.name !== 'desktop', 'The sidebar is a drawer below 1024px, and a touch has no hover.');
+
+	await openAdmin(page);
+
+	const sidebar = page.locator(SIDEBAR);
+	const posts = sidebar.getByRole('link', { name: 'Posts', exact: true });
+	const flyout = page.locator('[data-fd-component="submenu-flyout"]');
+
+	await posts.hover();
+	await expect(flyout).toBeVisible();
+	await expect(flyout).toHaveAccessibleName('Posts');
+
+	// Beside the sidebar, not over its rows, and whole inside the window.
+	const edge = await sidebar.boundingBox();
+	const box = await flyout.boundingBox();
+
+	expect(box!.x).toBeGreaterThanOrEqual(edge!.x + edge!.width);
+	expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+
+	await expectAccessible(page, '[data-fd-component="submenu-flyout"]');
+	await page.screenshot({ path: info.outputPath('submenu-flyout.png') });
+
+	// The pointer crosses the gap to the panel without losing it.
+	await flyout.getByRole('link', { name: 'Categories' }).hover();
+	await expect(flyout).toBeVisible();
+
+	await page.mouse.move(900, 500);
+	await expect(flyout).toBeHidden();
+
+	// The keyboard gets the same pages: the panel follows the link in the tab order.
+	await posts.focus();
+	await page.keyboard.press('Shift+Tab');
+	await page.keyboard.press('Tab');
+	await expect(flyout).toBeVisible();
+
+	await page.keyboard.press('Escape');
+	await expect(flyout).toBeHidden();
+
+	await posts.hover();
+	await flyout.getByRole('link', { name: 'Categories' }).click();
+	await expect(page).toHaveURL(/edit-tags\.php\?taxonomy=category/);
+});
+
 test('desktop: the sidebar navigates and collapses to a rail that is remembered', async ({ page }, info) => {
 	test.skip(info.project.name !== 'desktop', 'The sidebar is a drawer below 1024px.');
 

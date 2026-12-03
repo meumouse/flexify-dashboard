@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick, ref } from 'vue';
 import { resetBoot } from '@/core/boot';
 import { parseBar } from '@/shared/menu/bar';
@@ -129,6 +129,52 @@ describe('the menu rows', () => {
 		// The submenu name carried WordPress's bubble markup; it is drawn as text, the count as a badge.
 		expect(wrapper.text()).toContain('Orders');
 		expect(wrapper.html()).not.toContain('awaiting-mod');
+	});
+
+	it('show the pages of a closed item beside it while the pointer rests there', async () => {
+		vi.useFakeTimers();
+
+		const wrapper = mount(SidebarMenu, { props: { menu: storeMenu, submenuOnHover: true } });
+		// The link sits in the row, and the row in the wrapper that listens: pointerenter does not bubble.
+		const row = wrapper.find('#toplevel_page_woocommerce').element.parentElement?.parentElement as HTMLElement;
+		const flyout = () => wrapper.find('[data-fd-component="submenu-flyout"]');
+
+		// With the hover style nothing opens under the item, so there is no button for it either.
+		expect(wrapper.find('button[aria-label="Expand WooCommerce"]').exists()).toBe(false);
+
+		row.dispatchEvent(new Event('pointerenter'));
+		await vi.advanceTimersByTimeAsync(200);
+
+		expect(flyout().attributes('aria-label')).toBe('WooCommerce');
+		expect(flyout().find('a[href$="admin.php?page=wc-orders"]').text()).toContain('Orders');
+		expect(flyout().html()).not.toContain('awaiting-mod');
+
+		// Leaving for a moment — the gap on the way to the panel — keeps it; staying away closes it.
+		row.dispatchEvent(new Event('pointerleave'));
+		await vi.advanceTimersByTimeAsync(100);
+		row.dispatchEvent(new Event('pointerenter'));
+		await vi.advanceTimersByTimeAsync(300);
+		expect(flyout().exists()).toBe(true);
+
+		row.dispatchEvent(new Event('pointerleave'));
+		await vi.advanceTimersByTimeAsync(300);
+		expect(flyout().exists()).toBe(false);
+
+		vi.useRealTimers();
+	});
+
+	it('keep the pages of an open item under it, with no panel beside', async () => {
+		vi.useFakeTimers();
+
+		const menu = storeMenu.map((entry) => (entry.id === 'toplevel_page_woocommerce' ? { ...entry, open: true } : entry));
+		const wrapper = mount(SidebarMenu, { props: { menu } });
+
+		(wrapper.find('#toplevel_page_woocommerce').element.parentElement?.parentElement as HTMLElement).dispatchEvent(new Event('pointerenter'));
+		await vi.advanceTimersByTimeAsync(300);
+
+		expect(wrapper.find('[data-fd-component="submenu-flyout"]').exists()).toBe(false);
+
+		vi.useRealTimers();
 	});
 
 	it('draw the rail of a collapsed sidebar with the name as the accessible name', () => {
