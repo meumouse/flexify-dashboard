@@ -45,10 +45,18 @@ const PAGE_PAYLOADS: Record<string, string> = {
 	plugins: 'plugins',
 };
 
-export const readWpData = (mainSelector = '#fd-script', pageSelector?: string): WpData => {
-	const main = typeof document === 'undefined' ? null : document.querySelector(mainSelector);
-	const page = pageSelector && typeof document !== 'undefined' ? document.querySelector(pageSelector) : null;
+/** The site and user data of the main tag: everything of {@link WpData} but the page payload. */
+export type WpMainData = Omit<WpData, 'page'>;
 
+/**
+ * Read the site and user data of the main tag.
+ *
+ * Meant to run once per document: the capability map is dropped from the DOM after it is read, so a
+ * second read would come back without it.
+ *
+ * @param main The main script tag, or `null` when the page has none.
+ */
+export const readMainData = (main: Element | null): WpMainData => {
 	const currentUser = json<CurrentUser | null>(main, 'current-user', null);
 	const allcaps = json<Record<string, boolean> | null>(main, 'user-allcaps', null);
 
@@ -57,11 +65,36 @@ export const readWpData = (mainSelector = '#fd-script', pageSelector?: string): 
 		main?.removeAttribute('user-allcaps');
 	}
 
+	return {
+		pluginBase: text(main, 'plugin-base'),
+		restBase: text(main, 'rest-base'),
+		restNonce: text(main, 'rest-nonce'),
+		adminUrl: text(main, 'admin-url'),
+		loginUrl: text(main, 'login-url'),
+		siteUrl: text(main, 'site-url'),
+		userId: Number.parseInt(text(main, 'user-id', '0'), 10) || 0,
+		userName: text(main, 'user-name'),
+		userEmail: text(main, 'user-email'),
+		userRoles: json<string[]>(main, 'user-roles', []),
+		canManageOptions: bool(main, 'can-manage-options'),
+		currentUser: currentUser && allcaps ? { ...currentUser, allcaps } : currentUser,
+		settings: json<PluginSettings>(main, 'flexify-dashboard-settings', {}),
+		activePlugins: json<ActivePlugin[]>(main, 'active-plugins', []),
+	};
+};
+
+/**
+ * Read the page payloads of one or more tags, the later ones winning.
+ *
+ * The main tag carries post types and statuses for every screen; a page tag may narrow them to what
+ * that screen is about, so it goes last.
+ *
+ * @param tags The tags to read, in order; missing ones are skipped.
+ */
+export const readPageData = (tags: (Element | null)[]): Record<string, unknown> => {
 	const pageData: Record<string, unknown> = {};
 
-	// The main tag carries post types and statuses for every screen; a page tag may narrow
-	// them to what that screen is about, so it is read last and wins.
-	[main, page].forEach((tag) => {
+	tags.forEach((tag) => {
 		if (!tag) {
 			return;
 		}
@@ -83,21 +116,12 @@ export const readWpData = (mainSelector = '#fd-script', pageSelector?: string): 
 		}
 	});
 
-	return {
-		pluginBase: text(main, 'plugin-base'),
-		restBase: text(main, 'rest-base'),
-		restNonce: text(main, 'rest-nonce'),
-		adminUrl: text(main, 'admin-url'),
-		loginUrl: text(main, 'login-url'),
-		siteUrl: text(main, 'site-url'),
-		userId: Number.parseInt(text(main, 'user-id', '0'), 10) || 0,
-		userName: text(main, 'user-name'),
-		userEmail: text(main, 'user-email'),
-		userRoles: json<string[]>(main, 'user-roles', []),
-		canManageOptions: bool(main, 'can-manage-options'),
-		currentUser: currentUser && allcaps ? { ...currentUser, allcaps } : currentUser,
-		settings: json<PluginSettings>(main, 'flexify-dashboard-settings', {}),
-		activePlugins: json<ActivePlugin[]>(main, 'active-plugins', []),
-		page: pageData,
-	};
+	return pageData;
+};
+
+export const readWpData = (mainSelector = '#fd-script', pageSelector?: string): WpData => {
+	const main = typeof document === 'undefined' ? null : document.querySelector(mainSelector);
+	const page = pageSelector && typeof document !== 'undefined' ? document.querySelector(pageSelector) : null;
+
+	return { ...readMainData(main), page: readPageData([main, page]) };
 };

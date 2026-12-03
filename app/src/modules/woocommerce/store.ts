@@ -64,8 +64,8 @@ export const defaultStockStatuses = (): Option[] => [
  * The store as the page was rendered: currency, statuses, units, capabilities and the classic URLs,
  * read from `#fd-woocommerce-script` without a request, plus the money helpers bound to it.
  *
- * The boot data is read once per page and the first caller decides which page tag is read, so the
- * WooCommerce entries read it with `WOO_SCRIPT` before anything else asks (see the entries).
+ * Every WooCommerce screen names `WOO_SCRIPT` as its tag when it mounts (see `screens/`), and the
+ * store names it again here, so it reads the store's payload whoever asked for the boot data first.
  */
 export const useWooStore = defineStore('woocommerce', () => {
 	const data: StoreData = { ...DEFAULTS, ...((bootData(WOO_SCRIPT).page.woocommerce as Partial<StoreData> | undefined) ?? {}) };

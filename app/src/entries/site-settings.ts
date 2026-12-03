@@ -1,9 +1,3 @@
-import '@/apps/css/site-settings.css';
+import { mount } from '@/screens/site-settings';
 
-import { bootData } from '@/core/boot';
-import { mountScreen } from '@/core/mount';
-import SiteSettingsApp from '@/modules/site-settings/SiteSettingsApp.vue';
-
-bootData();
-
-mountScreen('fd-site-settings-page', SiteSettingsApp);
+mount();

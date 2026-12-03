@@ -1,6 +1,22 @@
 import { PiniaColada } from '@pinia/colada';
-import { createPinia } from 'pinia';
-import { createApp, type App, type Component } from 'vue';
+import { createPinia, type Pinia } from 'pinia';
+import { createApp, type App, type Component, type InjectionKey } from 'vue';
+
+/** What the shell shares with a screen it hosts. Empty when the page loaded the screen itself. */
+export interface ScreenOptions {
+	/**
+	 * The shell's Pinia. A hosted screen uses it instead of making its own, so the server-data cache
+	 * outlives the screen: a list left and reopened is drawn from it at once.
+	 */
+	pinia?: Pinia;
+}
+
+/**
+ * Whether the screen runs on the shell's Pinia. Stores are then shared with the shell, so whatever
+ * draws from a store once per document (the confirmation dialog, the media picker) is drawn by the
+ * shell, and the screen must not draw it a second time.
+ */
+export const HOSTED_BY_SHELL: InjectionKey<boolean> = Symbol('fd-hosted-by-shell');
 
 /**
  * Mount a Vue screen into the admin page.
@@ -20,9 +36,10 @@ import { createApp, type App, type Component } from 'vue';
  * @param options.isolate Scope the plugin CSS to the mount point (default). The admin shell turns it off:
  *                        it hosts WordPress's own page, which the scoped preflight must not reach, and
  *                        isolates its own parts one by one instead.
+ * @param options.pinia The shell's Pinia, when the shell hosts the screen (see {@link ScreenOptions}).
  * @returns The app, or `null` when the mount point is not on the page.
  */
-export function mountScreen(mountId: string, root: Component, options: { setup?: (app: App) => void; isolate?: boolean } = {}): App | null {
+export function mountScreen(mountId: string, root: Component, options: ScreenOptions & { setup?: (app: App) => void; isolate?: boolean } = {}): App | null {
 	const container = document.getElementById(mountId);
 
 	if (!container) {
@@ -35,7 +52,9 @@ export function mountScreen(mountId: string, root: Component, options: { setup?:
 
 	const app = createApp(root);
 
-	app.use(createPinia());
+	app.use(options.pinia ?? createPinia());
+	// Installed per app even on a shared Pinia: the plugin is what gives this app's components the
+	// cache, and the cache itself lives in the Pinia, so it is the same one.
 	app.use(PiniaColada, {
 		queryOptions: {
 			// Admin data changes when someone acts on it, and mutations invalidate what they touch:
@@ -45,6 +64,7 @@ export function mountScreen(mountId: string, root: Component, options: { setup?:
 			gcTime: 300_000,
 		},
 	});
+	app.provide(HOSTED_BY_SHELL, options.pinia !== undefined);
 	options.setup?.(app);
 	app.mount(container);
 

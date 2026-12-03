@@ -4,7 +4,7 @@ import { useConfirm, useConfirmStore } from '@/composables/useConfirm';
 import { useSessionStore } from '@/stores/session';
 import { resetApiClients, useApi, useNamespace } from './api';
 import { ApiError } from './api/client';
-import { bootData, bootJson, resetBoot } from './boot';
+import { bootData, bootJson, resetBoot, setScreenBoot } from './boot';
 import { errorMessage } from './errors';
 import { htmlToText } from './html';
 
@@ -50,6 +50,37 @@ describe('boot data', () => {
 		expect(bootJson('fd-admin-menu', [])).toEqual([{ slug: 'index.php' }]);
 		expect(bootJson('fd-missing', 'fallback')).toBe('fallback');
 		expect(bootJson('fd-broken', null)).toBeNull();
+	});
+
+	it('gives every caller the payload of the tag the screen named, whoever read first', () => {
+		document.body.insertAdjacentHTML('beforeend', `<script id="fd-woocommerce-script" woocommerce-data='{"hpos":true}'></script>`);
+
+		// The shell reads before the screen: no tag yet, and the capability map is consumed.
+		expect(bootData().page.woocommerce).toBeUndefined();
+
+		expect(bootData('#fd-woocommerce-script').page.woocommerce).toEqual({ hpos: true });
+		expect(bootData().page.woocommerce).toEqual({ hpos: true });
+		expect(bootData().currentUser?.allcaps?.edit_posts).toBe(true);
+	});
+
+	it('starts a hosted screen from what the shell fetched, not from the first screen left in the document', () => {
+		document.body.insertAdjacentHTML('beforeend', `<script id="fd-posts-script" supports_tags="1"></script><script type="application/json" id="fd-users-page-data">{"me":7}</script>`);
+
+		expect(bootData('#fd-posts-script').page.supportsTags).toBe(true);
+		expect(bootJson('fd-users-page-data', null)).toEqual({ me: 7 });
+
+		setScreenBoot({ attrs: { 'woocommerce-data': '{"hpos":false}' }, json: { 'fd-users-page-data': { me: 9 }, 'fd-empty': null } });
+
+		expect(bootData('#fd-woocommerce-script').page).toEqual({ woocommerce: { hpos: false } });
+		expect(bootJson('fd-users-page-data', null)).toEqual({ me: 9 });
+		expect(bootJson('fd-empty', 'fallback')).toBe('fallback');
+		// The site and the user belong to the document: they are not read again.
+		expect(bootData().restBase).toBe('https://shop.test/wp-json/');
+		expect(bootData().currentUser?.allcaps?.edit_posts).toBe(true);
+
+		setScreenBoot(null);
+
+		expect(bootJson('fd-users-page-data', null)).toEqual({ me: 7 });
 	});
 });
 

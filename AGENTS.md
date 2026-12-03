@@ -116,7 +116,8 @@ Toda lista usa as mesmas peças: filtros no endereço com `useRouteFilters`, vol
 | Casca | `app/src/shell` | Sidebar, barra superior, busca, avisos, barra inferior e gaveta do celular |
 | Widgets | `app/src/widgets` | Registro e renderizadores de widgets do dashboard |
 | Telas | `app/src/modules/<tela>` | Compõe kit, stores e composables; não desenha controle cru |
-| Entradas | `app/src/entries` | Uma por tela do wp-admin; só monta |
+| Telas montáveis | `app/src/screens` | Uma por tela: exporta `mount(options)`, que lê o boot e monta. Quem chama é a entrada (a página carregou a tela) ou a casca (trocou de tela sem recarregar) |
+| Entradas | `app/src/entries` | Uma por tela do wp-admin; só chama o `mount` da tela |
 | Sem framework | `app/src/shared` | Cálculo puro, reaproveitado por qualquer lado |
 | Rotas REST | `admin/src/Rest` | Permissão, sanitização, resposta |
 

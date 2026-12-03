@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { inject } from 'vue';
+import { HOSTED_BY_SHELL } from '@/core/mount';
 import { MENU_SCRIPT_ID } from '@/shared/menu/read';
 import ToastStack from '@/ui/ToastStack.vue';
 import ConfirmHost from './ConfirmHost.vue';
@@ -11,7 +13,8 @@ import MediaPickerHost from './MediaPickerHost.vue';
  *
  * The toasts (`useToasts()`, one queue per page) are drawn once: by the admin shell when the screen
  * sits inside it — two stacks would show every message twice — and here otherwise. The confirmation
- * belongs to the screen's own Pinia, so the screen always hosts its own.
+ * and the media picker read a Pinia store: a screen on its own Pinia hosts its own, and a screen the
+ * shell hosts on the shell's Pinia leaves them to the shell, for the same reason as the toasts.
  *
  * WordPress pads `#wpcontent` and `#wpbody-content`; the screen draws its own spacing, so the frame
  * zeroes them while it is on the page.
@@ -26,6 +29,7 @@ withDefaults(
 
 // The shell mounts wherever the plugin printed the admin menu.
 const insideShell = typeof document !== 'undefined' && document.getElementById(MENU_SCRIPT_ID) !== null;
+const hosted = inject(HOSTED_BY_SHELL, false);
 </script>
 
 <template>
@@ -36,8 +40,8 @@ const insideShell = typeof document !== 'undefined' && document.getElementById(M
 				<slot />
 			</main>
 		</div>
-		<ConfirmHost />
-		<MediaPickerHost />
+		<ConfirmHost v-if="!hosted" />
+		<MediaPickerHost v-if="!hosted" />
 		<ToastStack v-if="!insideShell" />
 		<div data-fd-portal />
 	</div>
