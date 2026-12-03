@@ -54,4 +54,4 @@ export const ASSET_ICON_NAMES: readonly string[] = [
 ];
 
 /** Files of `assets/icons` that are artwork, not icons to pick. */
-export const ARTWORK = ['flexify-dashboard-logo', 'flexify-dashboard-logo-text', 'grid-login', 'logo', 'logo-meumouse', 'pb-logo-fill', 'pb-logo-lines'];
+export const ARTWORK = ['flexify-dashboard-icon', 'flexify-dashboard-logo', 'flexify-dashboard-logo-text', 'grid-login', 'logo', 'logo-meumouse', 'pb-logo-fill', 'pb-logo-lines'];
