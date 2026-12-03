@@ -195,7 +195,46 @@ class Scripts {
 				return $entry['css'][0];
 			}
 
-			return null;
+			return self::get_stylesheet_from_imports( $manifest, $entry );
+		}
+
+		return null;
+	}
+
+
+	/**
+	 * Find the stylesheet of an entry that has none of its own.
+	 *
+	 * When several entries share the module that imports the styles, Vite attaches the stylesheet to
+	 * that shared chunk rather than to each entry. Without this, those screens asked for a file named
+	 * after the entry, which the build never writes.
+	 *
+	 * @since 2.1.0
+	 * @param array $manifest Manifest data.
+	 * @param array $entry    Manifest entry.
+	 * @return string|null First stylesheet found among the static imports, nearest first.
+	 */
+	private static function get_stylesheet_from_imports( $manifest, $entry ) {
+		$queue = isset( $entry['imports'] ) && is_array( $entry['imports'] ) ? $entry['imports'] : array();
+		$seen  = array();
+
+		while ( $queue ) {
+			$key = array_shift( $queue );
+
+			if ( isset( $seen[ $key ] ) || ! isset( $manifest[ $key ] ) || ! is_array( $manifest[ $key ] ) ) {
+				continue;
+			}
+
+			$seen[ $key ] = true;
+			$chunk        = $manifest[ $key ];
+
+			if ( ! empty( $chunk['css'][0] ) ) {
+				return $chunk['css'][0];
+			}
+
+			if ( ! empty( $chunk['imports'] ) && is_array( $chunk['imports'] ) ) {
+				$queue = array_merge( $queue, $chunk['imports'] );
+			}
 		}
 
 		return null;

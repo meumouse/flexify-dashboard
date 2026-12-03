@@ -47,8 +47,9 @@
 	@apply block;
 }
 
-/* Below lg the bar scrolls sideways, and a scroll container clips an absolute child in both
-   directions. Fixed and anchored to its item, the list escapes the clip. */
+/* The bar scrolls sideways at every width (clipped, so it never covers the buttons beside it), and a
+   scroll container clips an absolute child in both directions. Fixed and anchored to its item, the
+   list escapes the clip. */
 @supports (anchor-name: --fd-bar) {
 	.fd-bar-item {
 		anchor-name: var(--fd-bar-anchor);
