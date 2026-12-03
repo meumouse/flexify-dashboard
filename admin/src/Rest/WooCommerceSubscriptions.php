@@ -1,0 +1,661 @@
+<?php
+
+namespace MeuMouse\Flexify_Dashboard\Rest;
+
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\Subscriptions;
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\WooCommerce;
+
+use Exception;
+use WC_Data_Store;
+use WC_Subscription;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+
+defined('ABSPATH') || exit;
+
+/**
+ * Class WooCommerceSubscriptions
+ *
+ * Routes of the subscriptions screen that `wc/v3/subscriptions` does not answer: a list filtered and
+ * sorted the way the plugin's own screen does it (by next payment, payment method, product), the
+ * counts per status, and status changes that are checked first.
+ *
+ * `wc/v3` sets a status raw, or through `transition_status`, which throws a plain exception on a
+ * transition the gateway does not allow — WooCommerce's controller does not catch it, and the client
+ * gets a 500. Here every change is asked of `can_be_updated_to()` before it is made, and runs through
+ * the same methods the plugin's bulk actions use.
+ *
+ * @since 2.1.0
+ * @package MeuMouse\Flexify_Dashboard\Rest
+ * @author MeuMouse.com
+ */
+class WooCommerceSubscriptions {
+
+	/**
+	 * REST namespace.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const REST_NAMESPACE = 'flexify-dashboard/v1';
+
+	/**
+	 * Most subscriptions a bulk action changes in one request.
+	 *
+	 * @since 2.1.0
+	 * @var int
+	 */
+	const BULK_LIMIT = 100;
+
+	/**
+	 * Sort keys and the subscription date each one reads.
+	 *
+	 * @since 2.1.0
+	 * @var array
+	 */
+	const DATE_ORDERBY = array(
+		'start' => '_schedule_start',
+		'next_payment' => '_schedule_next_payment',
+		'end' => '_schedule_end',
+	);
+
+	/**
+	 * Actions of the list, by the name the screen sends.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const ACTIONS = array( 'active', 'on-hold', 'cancel', 'cancel-now', 'trash', 'untrash', 'delete' );
+
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function __construct() {
+		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+	}
+
+
+	/**
+	 * Register REST routes.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function register_routes() {
+		if ( ! Subscriptions::is_active() ) {
+			return;
+		}
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions',
+			array(
+				'methods' => 'GET',
+				'callback' => array( $this, 'get_items' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+				'args' => array(
+					'status' => array(
+						'type' => 'string',
+						'default' => 'any',
+						'sanitize_callback' => 'sanitize_key',
+					),
+					'search' => array(
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'product' => array(
+						'type' => 'integer',
+						'sanitize_callback' => 'absint',
+					),
+					'customer' => array(
+						'type' => 'integer',
+						'sanitize_callback' => 'absint',
+					),
+					'payment_method' => array(
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'gifted' => array(
+						'type' => 'string',
+						'enum' => array( '', 'yes', 'no' ),
+						'default' => '',
+					),
+					'next_payment_after' => array(
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'next_payment_before' => array(
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'orderby' => array(
+						'type' => 'string',
+						'enum' => array( 'date', 'id', 'start', 'next_payment', 'end' ),
+						'default' => 'date',
+					),
+					'order' => array(
+						'type' => 'string',
+						'enum' => array( 'asc', 'desc' ),
+						'default' => 'desc',
+					),
+					'page' => array(
+						'type' => 'integer',
+						'default' => 1,
+						'minimum' => 1,
+						'sanitize_callback' => 'absint',
+					),
+					'per_page' => array(
+						'type' => 'integer',
+						'default' => 20,
+						'minimum' => 1,
+						'maximum' => 100,
+						'sanitize_callback' => 'absint',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions/summary',
+			array(
+				'methods' => 'GET',
+				'callback' => array( $this, 'get_summary' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions/bulk',
+			array(
+				'methods' => 'POST',
+				'callback' => array( $this, 'bulk_action' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+				'args' => array(
+					'ids' => array(
+						'required' => true,
+						'type' => 'array',
+						'items' => array( 'type' => 'integer' ),
+					),
+					'action' => array(
+						'required' => true,
+						'type' => 'string',
+						'enum' => self::ACTIONS,
+					),
+				),
+			)
+		);
+	}
+
+
+	/**
+	 * Permission callback: subscriptions are an order type, edited with the order capabilities.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return bool|WP_Error
+	 */
+	public function can_edit( WP_REST_Request $request ) {
+		return RestPermissionChecker::check_permissions( $request, 'edit_shop_orders' );
+	}
+
+
+	/**
+	 * List subscriptions.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function get_items( WP_REST_Request $request ) {
+		$per_page = max( 1, min( 100, (int) $request->get_param( 'per_page' ) ) );
+		$page = max( 1, (int) $request->get_param( 'page' ) );
+		$args = $this->get_query_args( $request );
+
+		if ( null === $args ) {
+			return $this->paged_response( array(), 0, $per_page );
+		}
+
+		$result = wc_get_orders(
+			array_merge(
+				$args,
+				array(
+					'limit' => $per_page,
+					'page' => $page,
+					'paginate' => true,
+				)
+			)
+		);
+
+		$items = array();
+
+		foreach ( $result->orders as $subscription ) {
+			if ( $subscription instanceof WC_Subscription ) {
+				$items[] = $this->prepare_row( $subscription );
+			}
+		}
+
+		return $this->paged_response( $items, (int) $result->total, $per_page );
+	}
+
+
+	/**
+	 * Build the order query of the list from the request.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return array|null Query arguments, or null when a filter already rules every subscription out.
+	 */
+	private function get_query_args( WP_REST_Request $request ) {
+		$args = array(
+			'type' => 'shop_subscription',
+			'status' => $this->get_query_statuses( (string) $request->get_param( 'status' ) ),
+		);
+
+		$meta_query = array();
+		$ids = null;
+
+		$search = trim( (string) $request->get_param( 'search' ) );
+
+		if ( '' !== $search ) {
+			// The plugin's own search: the subscription number, the order key and the addresses.
+			$ids = array_map( 'absint', (array) wcs_subscription_search( $search ) );
+		}
+
+		$product = (int) $request->get_param( 'product' );
+
+		if ( $product > 0 ) {
+			$for_product = array_map( 'absint', (array) wcs_get_subscriptions_for_product( $product ) );
+			$ids = null === $ids ? $for_product : array_values( array_intersect( $ids, $for_product ) );
+		}
+
+		if ( null !== $ids ) {
+			if ( empty( $ids ) ) {
+				return null;
+			}
+
+			$args[ WooCommerce::is_hpos_enabled() ? 'id' : 'post__in' ] = $ids;
+		}
+
+		$customer = (int) $request->get_param( 'customer' );
+
+		if ( $customer > 0 ) {
+			$args['customer_id'] = $customer;
+		}
+
+		$payment_method = (string) $request->get_param( 'payment_method' );
+
+		if ( 'manual' === $payment_method ) {
+			$meta_query[] = array(
+				'key' => '_requires_manual_renewal',
+				'value' => 'true',
+			);
+		} elseif ( '' !== $payment_method ) {
+			$args['payment_method'] = $payment_method;
+		}
+
+		$gifted = (string) $request->get_param( 'gifted' );
+
+		if ( '' !== $gifted ) {
+			$meta_query[] = array(
+				'key' => '_recipient_user',
+				'compare' => 'yes' === $gifted ? 'EXISTS' : 'NOT EXISTS',
+			);
+		}
+
+		$after = $this->parse_day( (string) $request->get_param( 'next_payment_after' ) );
+		$before = $this->parse_day( (string) $request->get_param( 'next_payment_before' ) );
+
+		if ( $after || $before ) {
+			$meta_query[] = array(
+				'key' => '_schedule_next_payment',
+				'value' => array( $after ? $after . ' 00:00:00' : '1970-01-01 00:00:00', $before ? $before . ' 23:59:59' : '9999-12-31 23:59:59' ),
+				'compare' => 'BETWEEN',
+				'type' => 'DATETIME',
+			);
+		}
+
+		$orderby = (string) $request->get_param( 'orderby' );
+		$order = 'asc' === $request->get_param( 'order' ) ? 'ASC' : 'DESC';
+
+		if ( isset( self::DATE_ORDERBY[ $orderby ] ) ) {
+			// A named clause, so the order can follow it; a subscription without the date ("0") sorts first.
+			$meta_query['fd_sort'] = array(
+				'key' => self::DATE_ORDERBY[ $orderby ],
+				'compare' => 'EXISTS',
+			);
+			$args['orderby'] = array( 'fd_sort' => $order, 'ID' => $order );
+		} else {
+			$args['orderby'] = 'id' === $orderby ? 'ID' : 'date';
+			$args['order'] = $order;
+		}
+
+		if ( ! empty( $meta_query ) ) {
+			$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		}
+
+		return $args;
+	}
+
+
+	/**
+	 * The statuses a status filter stands for, with the prefix WooCommerce stores them with.
+	 *
+	 * @since 2.1.0
+	 * @param string $status `any`, `trash` or a subscription status.
+	 * @return string[]
+	 */
+	private function get_query_statuses( $status ) {
+		$statuses = array_keys( wcs_get_subscription_statuses() );
+
+		if ( 'trash' === $status ) {
+			return array( 'trash' );
+		}
+
+		if ( '' !== $status && 'any' !== $status && in_array( 'wc-' . $status, $statuses, true ) ) {
+			return array( 'wc-' . $status );
+		}
+
+		return $statuses;
+	}
+
+
+	/**
+	 * A `Y-m-d` day, or an empty string for anything else.
+	 *
+	 * @since 2.1.0
+	 * @param string $value Value.
+	 * @return string
+	 */
+	private function parse_day( $value ) {
+		return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ? $value : '';
+	}
+
+
+	/**
+	 * A list response with the WordPress pagination headers.
+	 *
+	 * @since 2.1.0
+	 * @param array $items Rows.
+	 * @param int $total Matching subscriptions.
+	 * @param int $per_page Rows per page.
+	 * @return WP_REST_Response
+	 */
+	private function paged_response( array $items, $total, $per_page ) {
+		$response = new WP_REST_Response( $items, 200 );
+		$response->header( 'X-WP-Total', (string) $total );
+		$response->header( 'X-WP-TotalPages', (string) ( $total > 0 ? (int) ceil( $total / $per_page ) : 0 ) );
+
+		return $response;
+	}
+
+
+	/**
+	 * One row of the list: what the columns and the row's actions need, and nothing else.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array
+	 */
+	public function prepare_row( WC_Subscription $subscription ) {
+		$items = array();
+
+		foreach ( $subscription->get_items() as $item ) {
+			$items[] = array(
+				'name' => wp_strip_all_tags( $item->get_name() ),
+				'quantity' => (int) $item->get_quantity(),
+				'product_id' => (int) $item->get_product_id(),
+			);
+		}
+
+		$next_payment = $subscription->get_time( 'next_payment' );
+
+		return array(
+			'id' => $subscription->get_id(),
+			'number' => (string) $subscription->get_order_number(),
+			'status' => $subscription->get_status(),
+			'customer' => $this->get_customer( $subscription ),
+			'items' => $items,
+			'total' => (string) $subscription->get_total(),
+			'currency' => $subscription->get_currency(),
+			// The plugin's own sentence ("R$ 49,90 / month", "every 2 weeks"), translated as it translates it.
+			'recurring' => trim( wp_strip_all_tags( html_entity_decode( $subscription->get_formatted_order_total(), ENT_QUOTES, 'UTF-8' ) ) ),
+			'billing_period' => $subscription->get_billing_period(),
+			'billing_interval' => (int) $subscription->get_billing_interval(),
+			'dates' => array(
+				'start' => $this->get_date( $subscription, 'start' ),
+				'trial_end' => $this->get_date( $subscription, 'trial_end' ),
+				'next_payment' => $this->get_date( $subscription, 'next_payment' ),
+				'last_payment' => $this->get_date( $subscription, 'last_order_date_created' ),
+				'end' => $this->get_date( $subscription, 'end' ),
+			),
+			'overdue' => $next_payment > 0 && $next_payment < time() && $subscription->has_status( 'active' ),
+			'orders' => count( $subscription->get_related_orders( 'ids' ) ),
+			'payment_method' => $subscription->get_payment_method(),
+			'payment_method_title' => wp_strip_all_tags( (string) $subscription->get_payment_method_to_display( 'admin' ) ),
+			'manual' => $subscription->is_manual(),
+			'actions' => $this->get_actions( $subscription ),
+		);
+	}
+
+
+	/**
+	 * A date of the subscription in ISO 8601 UTC, or an empty string when it has none.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @param string $type Date type.
+	 * @return string
+	 */
+	private function get_date( WC_Subscription $subscription, $type ) {
+		$time = $subscription->get_time( $type );
+
+		return $time > 0 ? gmdate( 'Y-m-d\TH:i:s\Z', $time ) : '';
+	}
+
+
+	/**
+	 * Who the subscription is for: the account, or the billing name when the account is gone.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array
+	 */
+	private function get_customer( WC_Subscription $subscription ) {
+		$name = trim( $subscription->get_formatted_billing_full_name() );
+		$user = $subscription->get_user();
+
+		if ( '' === $name && $user ) {
+			$name = $user->display_name;
+		}
+
+		return array(
+			'id' => (int) $subscription->get_customer_id(),
+			'name' => $name,
+			'email' => (string) $subscription->get_billing_email(),
+		);
+	}
+
+
+	/**
+	 * The actions the list offers for a subscription, in the order the plugin's list shows them.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return string[]
+	 */
+	private function get_actions( WC_Subscription $subscription ) {
+		$id = $subscription->get_id();
+
+		if ( $subscription->has_status( 'trash' ) ) {
+			return current_user_can( 'delete_post', $id ) ? array( 'untrash', 'delete' ) : array();
+		}
+
+		$actions = array();
+
+		if ( $subscription->can_be_updated_to( 'active' ) && ! $subscription->has_status( 'pending' ) ) {
+			$actions[] = 'active';
+		}
+
+		if ( $subscription->can_be_updated_to( 'on-hold' ) ) {
+			$actions[] = 'on-hold';
+		}
+
+		if ( $subscription->can_be_updated_to( 'pending-cancel' ) && ! $subscription->has_status( 'pending-cancel' ) ) {
+			$actions[] = 'cancel';
+		}
+
+		if ( $subscription->can_be_updated_to( 'cancelled' ) ) {
+			$actions[] = 'cancel-now';
+		}
+
+		// The plugin's list offers the bin only once a subscription has stopped renewing.
+		if ( current_user_can( 'delete_post', $id ) && $subscription->has_status( array( 'cancelled', 'pending-cancel', 'expired', 'switched', 'on-hold' ) ) ) {
+			$actions[] = 'trash';
+		}
+
+		return $actions;
+	}
+
+
+	/**
+	 * Subscriptions per status, and the total of those not in the bin.
+	 *
+	 * @since 2.1.0
+	 * @return WP_REST_Response
+	 */
+	public function get_summary() {
+		$counts = (array) WC_Data_Store::load( 'subscription' )->get_subscriptions_count_by_status();
+		$summary = array( 'any' => 0 );
+
+		foreach ( array_keys( wcs_get_subscription_statuses() ) as $status ) {
+			$count = isset( $counts[ $status ] ) ? (int) $counts[ $status ] : 0;
+			$summary[ substr( $status, 3 ) ] = $count;
+			$summary['any'] += $count;
+		}
+
+		$summary['trash'] = isset( $counts['trash'] ) ? (int) $counts['trash'] : 0;
+
+		return new WP_REST_Response( $summary, 200 );
+	}
+
+
+	/**
+	 * Change, bin, restore or delete subscriptions, one at a time, reporting each one that failed.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function bulk_action( WP_REST_Request $request ) {
+		$ids = array_slice( array_unique( array_filter( array_map( 'absint', (array) $request->get_param( 'ids' ) ) ) ), 0, self::BULK_LIMIT );
+		$action = (string) $request->get_param( 'action' );
+
+		if ( empty( $ids ) ) {
+			return new WP_Error( 'no_subscriptions', __( 'No subscriptions selected.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+		}
+
+		$updated = array();
+		$failed = array();
+
+		foreach ( $ids as $id ) {
+			$result = $this->apply_action( $id, $action );
+
+			if ( is_wp_error( $result ) ) {
+				$failed[] = array(
+					'id' => $id,
+					'message' => $result->get_error_message(),
+				);
+				continue;
+			}
+
+			$updated[] = $id;
+		}
+
+		return new WP_REST_Response(
+			array(
+				'updated' => $updated,
+				'failed' => $failed,
+			),
+			200
+		);
+	}
+
+
+	/**
+	 * Apply one action to one subscription, as the plugin's bulk actions do.
+	 *
+	 * @since 2.1.0
+	 * @param int $id Subscription id.
+	 * @param string $action Action.
+	 * @return true|WP_Error
+	 */
+	private function apply_action( $id, $action ) {
+		$subscription = wcs_get_subscription( $id );
+
+		if ( ! $subscription instanceof WC_Subscription ) {
+			return new WP_Error( 'invalid_subscription', __( 'Invalid subscription.', 'flexify-dashboard' ) );
+		}
+
+		$capability = in_array( $action, array( 'trash', 'untrash', 'delete' ), true ) ? 'delete_post' : 'edit_post';
+
+		if ( ! current_user_can( $capability, $id ) ) {
+			return new WP_Error( 'forbidden', __( 'You are not allowed to change this subscription.', 'flexify-dashboard' ) );
+		}
+
+		if ( ! in_array( $action, $this->get_actions( $subscription ), true ) ) {
+			return new WP_Error( 'invalid_transition', __( 'This subscription cannot be changed that way.', 'flexify-dashboard' ) );
+		}
+
+		$note = _x( 'Subscription status changed by bulk edit:', 'Used in order note. Reason why status changed.', 'woocommerce-subscriptions' ); // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch
+
+		try {
+			switch ( $action ) {
+				case 'active':
+				case 'on-hold':
+					$subscription->update_status( $action, $note, true );
+					do_action( 'woocommerce_admin_changed_subscription_to_' . $action, $id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+					break;
+
+				case 'cancel':
+					// Until the end of what was paid for: the plugin's "Cancel".
+					$subscription->maybe_cancel( $note, true );
+					do_action( 'woocommerce_admin_changed_subscription_to_cancelled', $id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+					break;
+
+				case 'cancel-now':
+					$subscription->update_status( 'cancelled', $note, true );
+					do_action( 'woocommerce_admin_changed_subscription_to_cancelled', $id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+					break;
+
+				case 'trash':
+					$subscription->delete( false );
+					break;
+
+				case 'untrash':
+					$data_store = WC_Data_Store::load( 'subscription' );
+
+					if ( $data_store->has_callable( 'untrash_order' ) ) {
+						$data_store->untrash_order( $subscription );
+					} else {
+						wp_untrash_post( $id );
+					}
+					break;
+
+				case 'delete':
+					$subscription->delete( true );
+					break;
+			}
+		} catch ( Exception $e ) {
+			return new WP_Error( 'subscription_update_failed', $e->getMessage() );
+		}
+
+		return true;
+	}
+}

@@ -96,6 +96,7 @@ use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommercePayments;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceStatus;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceMarketplace;
+use MeuMouse\Flexify_Dashboard\Rest\WooCommerceSubscriptions as RestWooCommerceSubscriptions;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceProducts;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use MeuMouse\Flexify_Dashboard\Utility\ThemeTokens;
@@ -294,6 +295,9 @@ class Plugin {
         new WooCommerceMarketplace();
         new PostEditorMeta();
         new PostEditorSEO();
+        new WooCommerceSubscriptions();
+        new WooCommerceSubscriptionsPage();
+        new RestWooCommerceSubscriptions();
         new WooCommerceSubscriptions();
         new WooCommerceSubscriptionsPage();
         new Collaboration();

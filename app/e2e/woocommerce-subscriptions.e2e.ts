@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
 import { wooActive, wpSubscriptions } from './support/wp';
 
@@ -11,11 +11,42 @@ import { wooActive, wpSubscriptions } from './support/wp';
 const ROOT = '#fd-subscriptions-page';
 const PATH = 'admin.php?page=wc-orders--shop_subscription';
 
+interface SubscriptionsData {
+	active: boolean;
+	product: number;
+	customer: number;
+	subscriptions: { active: number; on_hold: number; pending_cancel: number };
+	renewal: number;
+}
+
+interface Subscription {
+	status: string;
+	next_payment: string;
+	end: string;
+	billing_interval: number;
+	billing_period: string;
+	orders: number[];
+	payment_method: string;
+	manual: boolean;
+	customer_note: string;
+	billing_city: string;
+}
+
+let data: SubscriptionsData;
+
+const stored = (id: number) => wpSubscriptions<Subscription>('get', String(id));
+const link = (page: Page, id: number) => page.locator(ROOT).getByRole('link', { name: `#${id}`, exact: true });
+
 test.describe('with WooCommerce Subscriptions', () => {
 	test.skip(!wooActive(), 'WooCommerce is off in this pass');
 
 	test.beforeAll(() => {
 		test.skip(!wpSubscriptions<{ active: boolean }>('plugin', 'on').active, 'WooCommerce Subscriptions is not installed');
+		data = wpSubscriptions<SubscriptionsData>('data', 'on');
+	});
+
+	test.afterAll(() => {
+		wpSubscriptions('data', 'off');
 	});
 
 	test('the list takes over the plugin screen, accessible and within the width', async ({ page }) => {
@@ -28,6 +59,52 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await expectNoHorizontalScroll(page);
 		await expectAccessible(page, ROOT);
 		expect(errors).toEqual([]);
+	});
+
+	test('the list filters by status and sorts by the next payment, all in the address', async ({ page }) => {
+		await openAdmin(page, `${PATH}#/?search=e2e-assinante`);
+		await expect(link(page, data.subscriptions.active)).toBeVisible();
+		await expect(link(page, data.subscriptions.on_hold)).toBeVisible();
+		await expect(link(page, data.subscriptions.pending_cancel)).toBeVisible();
+
+		await page.getByRole('tab', { name: /^Active/ }).click();
+		await expect(page).toHaveURL(/status=active/);
+		await expect(link(page, data.subscriptions.active)).toBeVisible();
+		await expect(link(page, data.subscriptions.on_hold)).toHaveCount(0);
+
+		await page.getByRole('tab', { name: /^All/ }).click();
+		await page.locator(ROOT).getByRole('combobox', { name: 'Sort by' }).click();
+		await page.getByRole('option', { name: 'Next payment (soonest)' }).click();
+		await expect(page).toHaveURL(/orderby=next_payment/);
+
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+	});
+
+	test('a subscription is suspended and reactivated from its row', async ({ page }) => {
+		const id = data.subscriptions.active;
+
+		await openAdmin(page, `${PATH}#/?search=e2e-assinante`);
+		await page.getByRole('button', { name: `Actions for subscription #${id}` }).click();
+		await page.getByRole('menuitem', { name: 'Suspend' }).click();
+		await expect(page.getByText('1 subscription updated')).toBeVisible();
+		expect(stored(id).status).toBe('on-hold');
+
+		await page.getByRole('button', { name: `Actions for subscription #${id}` }).click();
+		await page.getByRole('menuitem', { name: 'Reactivate' }).click();
+		await expect(page.getByText('1 subscription updated').last()).toBeVisible();
+		await expect.poll(() => stored(id).status).toBe('active');
+	});
+
+	test('a suspended subscription is cancelled at once, after a confirmation', async ({ page }) => {
+		const id = data.subscriptions.on_hold;
+
+		await openAdmin(page, `${PATH}#/?search=e2e-assinante`);
+		await page.getByRole('button', { name: `Actions for subscription #${id}` }).click();
+		await page.getByRole('menuitem', { name: 'Cancel immediately' }).click();
+		await page.getByRole('dialog').getByRole('button', { name: 'Cancel immediately' }).click();
+
+		await expect.poll(() => stored(id).status).toBe('cancelled');
 	});
 
 	test('the classic screen is one link away', async ({ page }) => {

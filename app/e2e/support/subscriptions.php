@@ -8,6 +8,7 @@
  *   data on       create a subscription product, a subscriber and three subscriptions paid by hand, with
  *                 known dates: one active (with a renewal order), one on hold, one pending cancellation
  *   data off      delete what `data on` created and put the options it changed back
+ *   get <id>      print a subscription: status, dates, period, related orders, payment, note, billing city
  *   plugin on|off activate or deactivate WooCommerce Subscriptions, printing whether it is active
  *
  * Every subscription is manual, so nothing the specs do can charge anyone. Kept apart from
@@ -212,6 +213,27 @@ switch ( $flexify_dashboard_e2e_subs_command ) {
 
 		flexify_dashboard_e2e_subs_delete();
 		flexify_dashboard_e2e_subs_out( $flexify_dashboard_e2e_subs_on ? array_merge( array( 'active' => true ), flexify_dashboard_e2e_subs_data() ) : array( 'active' => true, 'deleted' => true ) );
+		break;
+
+	case 'get':
+		$flexify_dashboard_e2e_subscription = function_exists( 'wcs_get_subscription' ) ? wcs_get_subscription( (int) ( $args[1] ?? 0 ) ) : false;
+
+		flexify_dashboard_e2e_subs_out(
+			$flexify_dashboard_e2e_subscription
+				? array(
+					'status' => $flexify_dashboard_e2e_subscription->get_status(),
+					'next_payment' => $flexify_dashboard_e2e_subscription->get_date( 'next_payment' ),
+					'end' => $flexify_dashboard_e2e_subscription->get_date( 'end' ),
+					'billing_interval' => (int) $flexify_dashboard_e2e_subscription->get_billing_interval(),
+					'billing_period' => $flexify_dashboard_e2e_subscription->get_billing_period(),
+					'orders' => array_values( array_map( 'intval', $flexify_dashboard_e2e_subscription->get_related_orders( 'ids' ) ) ),
+					'payment_method' => $flexify_dashboard_e2e_subscription->get_payment_method(),
+					'manual' => $flexify_dashboard_e2e_subscription->is_manual(),
+					'customer_note' => $flexify_dashboard_e2e_subscription->get_customer_note(),
+					'billing_city' => $flexify_dashboard_e2e_subscription->get_billing_city(),
+				)
+				: array( 'status' => '' )
+		);
 		break;
 
 	case 'plugin':

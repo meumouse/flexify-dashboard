@@ -281,3 +281,11 @@ O Subscriptions não integra com o Analytics; tudo está nos relatórios legados
 - Fixture `app/e2e/support/subscriptions.php` (`wpSubscriptions()` no `wp.ts`): produto de assinatura, assinante e três assinaturas manuais (ativa com pedido de renovação, suspensa, cancelamento pendente).
 - **Achado:** a limpeza do `fixtures.php` apaga todo produto cujo nome começa com "E2E ". O produto do fixture se chama "Assinatura Mensal E2E".
 - **Verificado:** `vue-tsc`, Vitest, `php -l`; o fixture cria e apaga tudo, inclusive as ações agendadas. O e2e (`woocommerce-subscriptions.e2e.ts`) e o build ficaram para quando o site compartilhado liberar — outra sessão estava com o Playwright rodando.
+
+### Fase 2 — Lista ✅
+
+- `Rest/WooCommerceSubscriptions.php`: `GET woocommerce/subscriptions` sobre `wc_get_orders()` com o tipo `shop_subscription` — situação, busca (a do próprio plugin, `wcs_subscription_search()`), produto (`wcs_get_subscriptions_for_product()`), cliente, método de pagamento (`manual` = `_requires_manual_renewal`), presente (`_recipient_user`), próximo pagamento entre datas; ordena por criação, número, início, próximo pagamento e fim (cláusula nomeada de `meta_query`). A linha traz o total recorrente na frase do plugin ("R$ 49,90 / month"), as datas em UTC, se está atrasada, quantos pedidos tem e **as ações que o plugin permite agora** (`can_be_updated_to()`).
+- `GET …/summary` (contagem por situação do data store) e `POST …/bulk` (reativar, suspender, cancelar ao fim do período — o `maybe_cancel()` do plugin —, cancelar agora, lixeira, restaurar, excluir), uma por vez, com erro por item; o que a assinatura não permite volta como erro, não como 500.
+- Tela: abas por situação com contadores, busca, filtros no endereço (próximo pagamento, método, presente, cliente, produto), ordenação, seleção com as ações que ao menos uma linha selecionada permite, menu por linha; cancelar e excluir pedem confirmação. O número leva à tela do plugin até a Fase 3.
+- `shared/woo/subscriptions.ts` (testado): tipos, tom de cada situação, resumo dos itens, ações destrutivas.
+- **Verificado:** a rota contra o fixture (filtros, ordenação, contadores; "Cancelar" de uma ativa vira cancelamento pendente; transição proibida volta como erro do item), `vue-tsc`, Vitest. O e2e da lista está escrito e roda junto com o da Fase 0 quando o site liberar.
