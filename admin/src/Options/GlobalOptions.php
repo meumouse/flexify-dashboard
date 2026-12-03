@@ -297,6 +297,10 @@ class GlobalOptions {
                     'type'    => 'boolean',
                     'default' => true,
                 ),
+                'use_modern_subscriptions_page' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
                 'monthly_revenue_target' => array(
                     'type'    => 'number',
                     'default' => 0,
@@ -442,6 +446,7 @@ class GlobalOptions {
             'use_modern_analytics_page',
             'use_modern_status_page',
             'use_modern_store_home',
+            'use_modern_subscriptions_page',
             'use_modern_post_editor',
             'enable_realtime_collaboration',
             'enable_svg_uploads',

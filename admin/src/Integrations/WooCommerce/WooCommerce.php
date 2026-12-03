@@ -48,6 +48,7 @@ class WooCommerce {
 		'analytics' => 'use_modern_analytics_page',
 		'status' => 'use_modern_status_page',
 		'home' => 'use_modern_store_home',
+		'subscriptions' => 'use_modern_subscriptions_page',
 	);
 
 	/**

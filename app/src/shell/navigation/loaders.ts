@@ -48,6 +48,7 @@ export const SCREEN_LOADERS: Record<string, () => Promise<ScreenModule>> = {
 	'store-home': () => import('@/screens/store-home'),
 	'store-settings': () => import('@/screens/store-settings'),
 	'store-status': () => import('@/screens/store-status'),
+	subscriptions: () => import('@/screens/subscriptions'),
 };
 
 /**

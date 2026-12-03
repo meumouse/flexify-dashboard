@@ -33,13 +33,31 @@ class AnalyticsPage extends WooAdminScreen {
 
 
 	/**
+	 * The legacy report tabs WooCommerce itself draws, the ones Analytics replaced.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const CORE_REPORT_TABS = array( 'orders', 'customers', 'stock', 'taxes' );
+
+
+	/**
 	 * Send the legacy reports to Analytics, when Analytics is on.
+	 *
+	 * Only WooCommerce's own tabs: extensions add theirs to the same page (Subscriptions keeps every
+	 * report it has there), and Analytics has nothing to show in their place.
 	 *
 	 * @since 2.1.0
 	 * @return void
 	 */
 	public function redirect_legacy_reports() {
 		if ( $this->is_classic_requested() || ! WooCommerce::is_page_enabled( 'analytics' ) || empty( WooCommerce::get_enabled_features()['analytics'] ) ) {
+			return;
+		}
+
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'orders'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( ! in_array( $tab, self::CORE_REPORT_TABS, true ) ) {
 			return;
 		}
 

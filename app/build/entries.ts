@@ -40,6 +40,7 @@ export const entries: Record<string, string> = {
 	'store-nav': 'entries/store-nav.ts',
 	'store-settings': 'entries/store-settings.ts',
 	'store-status': 'entries/store-status.ts',
+	subscriptions: 'entries/subscriptions.ts',
 	taxonomies: 'entries/taxonomies.ts',
 	themes: 'entries/themes.ts',
 	tools: 'entries/tools.ts',

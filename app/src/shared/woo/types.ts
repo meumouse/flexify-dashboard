@@ -46,7 +46,7 @@ export type StoreFeature =
 	| 'custom_order_tables';
 
 /** The WooCommerce screens the panel replaces (`WooCommerce::PAGE_OPTIONS`). */
-export type StorePage = 'products' | 'orders' | 'settings' | 'customers' | 'analytics' | 'status' | 'home';
+export type StorePage = 'products' | 'orders' | 'settings' | 'customers' | 'analytics' | 'status' | 'home' | 'subscriptions';
 
 export type StoreUrls = Partial<
 	Record<
@@ -75,7 +75,9 @@ export type StoreUrls = Partial<
 		| 'classic_settings'
 		| 'home'
 		| 'classic_home'
-		| 'user_edit',
+		| 'user_edit'
+		| 'subscriptions'
+		| 'classic_subscriptions',
 		string
 	>
 >;
@@ -112,9 +114,37 @@ export type StoreData = {
 };
 
 /** A custom field of a product or order, as `wc/v3` lists them. */
+	/** WooCommerce Subscriptions, when it is active (`Integrations\WooCommerce\Subscriptions`). */
+	subscriptions?: SubscriptionsData;
 export interface MetaData {
 	id?: number;
 	key: string;
+/** What the subscription screens read when they start. */
+export type SubscriptionsData = {
+	version: string;
+	/** Statuses without the `wc-` prefix, as the REST API speaks them. */
+	statuses: Option[];
+	/** Billing periods: `day`, `week`, `month`, `year`. */
+	periods: Option[];
+	intervals: { value: number; label: string }[];
+	modules: Partial<Record<SubscriptionsModule, boolean>>;
+	/** On a copy of the live store the plugin makes every subscription manual and stops its emails. */
+	site: { duplicate: boolean; live_url: string };
+	/** Enabled gateway id → the subscription features it supports. */
+	gateways: Record<string, string[]>;
+	urls: Partial<Record<'settings' | 'reports', string>>;
+};
+
+export type SubscriptionsModule =
+	| 'retry'
+	| 'gifting'
+	| 'switching'
+	| 'early_renewal'
+	| 'manual_renewals'
+	| 'simple_subscription'
+	| 'variable_subscription'
+	| 'downloads';
+
 	value: unknown;
 }
 

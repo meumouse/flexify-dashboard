@@ -78,6 +78,8 @@ export const HOSTED_SCREENS: ScreenRule[] = [
 	// The store. Products and legacy orders live at edit.php, already above: the server tells them
 	// from posts. One wc-admin address is the home, analytics, customers and more, told apart by `path`.
 	{ name: 'orders', file: 'admin.php', page: 'wc-orders' },
+	// WooCommerce Subscriptions lists its order type at its own page of the orders screen.
+	{ name: 'subscriptions', file: 'admin.php', page: 'wc-orders--shop_subscription' },
 	{ name: 'store-home', file: 'admin.php', page: 'wc-admin' },
 	{ name: 'store-settings', file: 'admin.php', page: 'wc-settings' },
 	{ name: 'store-status', file: 'admin.php', page: 'wc-status' },

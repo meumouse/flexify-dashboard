@@ -52,6 +52,15 @@ export function wpSite<T = Record<string, unknown>>(...args: string[]): T {
 	return run<T>(fixtures.replace(/fixtures\.php$/, 'site.php'), args);
 }
 
+/**
+ * Run a command of the subscription screens' fixtures (`subscriptions.php`): `data on|off`, `plugin on|off`.
+ *
+ * @param args Command and arguments.
+ */
+export function wpSubscriptions<T = Record<string, unknown>>(...args: string[]): T {
+	return run<T>(fixtures.replace(/fixtures\.php$/, 'subscriptions.php'), args);
+}
+
 function run<T>(file: string, args: string[]): T {
 	const cli = process.env.FLEXIFY_DASHBOARD_WP_CLI;
 
