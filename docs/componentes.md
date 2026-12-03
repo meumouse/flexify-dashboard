@@ -42,7 +42,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Button` | `variant`, `size`, `icon`, `iconEnd`, `loading`, `block`, `to` / `href` | `to` vira `RouterLink`, `href` vira `<a>`. |
 | `IconButton` | `icon`, `label`, `variant`, `size`, `round`, `tooltip` | `label` é o nome acessível e o tooltip. |
 | `Link` | `to` / `href`, `target`, `muted` | |
-| `Dropdown` | `items` (`DropdownItem`), `label`, `icon`, `align`, `width`, `sheet` | Menu em `popover` com setas, Home/End. Slot `trigger` para o próprio botão; `sheet` vira painel de baixo no celular. |
+| `Dropdown` | `items` (`DropdownItem`), `label`, `icon`, `align`, `width`, `sheet` | Menu em `popover` com setas, Home/End. Item com `tone` ganha um ponto da cor do status antes do rótulo. Slot `trigger` para o próprio botão; `sheet` vira painel de baixo no celular. |
 | `Popover` | `v-model:open`, `align`, `placement`, `width`, `role`, `label`, `sheet` | Para conteúdo que não é menu. |
 | `Tabs` | `v-model`, `tabs`, `variant`, `stretch`, `label` | Navegação por setas. |
 | `NavMenu`, `NavItem` | `items`, `activeId`, `orientation`, `variant`, `groups` | Usados pela casca. |

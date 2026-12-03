@@ -4,12 +4,15 @@ import { RouterLink } from 'vue-router';
 import Icon from '@/ui/icons/Icon.vue';
 import IconButton from './IconButton.vue';
 import Popover from './Popover.vue';
+import type { BadgeTone } from './Badge.vue';
 import type { IconRef } from '@/ui/icons/types';
 
 export interface DropdownItem {
   id: string;
   label: string;
   icon?: IconRef | string;
+  /** Colored dot before the label, for an item that stands for a status (same tones as `Badge`). */
+  tone?: BadgeTone;
   danger?: boolean;
   disabled?: boolean;
   /** Router path: the item navigates inside the panel. */
@@ -75,6 +78,14 @@ function choose(item: DropdownItem, close: () => void): void {
 
 const countClass = 'ml-auto min-w-6 rounded-full bg-(--fd-ui-nav-count-bg) px-1.5 py-0.5 text-center text-theme-xs tabular-nums text-(--fd-ui-nav-count-text)';
 
+const dotClass: Record<BadgeTone, string> = {
+  neutral: 'bg-ui-muted',
+  success: 'bg-ui-success',
+  info: 'bg-ui-info',
+  warning: 'bg-ui-warning',
+  danger: 'bg-ui-danger',
+};
+
 const itemClass = (item: DropdownItem) => [
   'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-theme-sm max-sm:min-h-11 transition-colors focus-visible:outline-none',
   item.disabled ? 'cursor-not-allowed opacity-50' : '',
@@ -97,16 +108,19 @@ const itemClass = (item: DropdownItem) => [
           <li v-else role="none">
             <RouterLink v-if="item.to" :to="item.to" role="menuitem" :class="itemClass(item)" @click="choose(item, close)">
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
+              <span v-else-if="item.tone" class="flex w-4.5 shrink-0 justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['size-2 rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}
               <span v-if="item.count" :class="countClass">{{ item.count }}</span>
             </RouterLink>
             <a v-else-if="item.href" :href="item.href" role="menuitem" :target="item.newTab ? '_blank' : undefined" :rel="item.newTab ? 'noopener' : undefined" :class="itemClass(item)" @click="choose(item, close)">
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
+              <span v-else-if="item.tone" class="flex w-4.5 shrink-0 justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['size-2 rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}
               <span v-if="item.count" :class="countClass">{{ item.count }}</span>
             </a>
             <button v-else type="button" role="menuitem" :aria-disabled="item.disabled ? 'true' : undefined" :class="itemClass(item)" @click="choose(item, close)">
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
+              <span v-else-if="item.tone" class="flex w-4.5 shrink-0 justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['size-2 rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}
             </button>
           </li>

@@ -15,11 +15,11 @@ export function useOrderHelpers() {
 		price: (value: string | number | null | undefined, order?: Order | null): string => orderPrice(value, order, woo.currency),
 		/** The order in the classic WooCommerce screen. */
 		classicUrl: (id: number): string => classicOrderUrl(id, woo.data, session.urls.admin),
-		/** Statuses an order can be moved to (as menu items keyed by slug), the current one left out. */
+		/** Statuses an order can be moved to (as menu items keyed by slug, with the dot of the status color), the current one left out. */
 		statusItems: (current?: string): DropdownItem[] =>
 			woo.data.order_statuses
 				.filter((status) => !['checkout-draft', 'trash'].includes(status.value) && status.value !== current)
-				.map((status) => ({ id: status.value, label: status.label })),
+				.map((status) => ({ id: status.value, label: status.label, tone: toneOf(status.color) })),
 		/** Label of a status. */
 		statusLabel: (slug: string): string => woo.orderStatus(slug).label,
 		/** Badge tone of a status. */

@@ -93,6 +93,8 @@ test.describe('with WooCommerce', () => {
 		await expectAccessible(page, ROOT);
 
 		await page.getByRole('button', { name: 'Change status' }).click();
+		// Every status in the menu carries the dot of its color.
+		await expect(page.getByRole('menuitem', { name: 'On hold' }).locator('[data-fd-part="dot"]')).toBeVisible();
 		await page.getByRole('menuitem', { name: 'On hold' }).click();
 		await expect(page.getByText('Order marked as On hold')).toBeVisible();
 
