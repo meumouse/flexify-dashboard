@@ -12,7 +12,10 @@
 
 /** A screen the shell can host, and the address it lives at. */
 export interface ScreenRule {
-	/** Name of the screen, as in `build/entries.ts` and `app/src/screens/<name>.ts`. */
+	/**
+	 * Name of the screen, as in `build/entries.ts` and `app/src/screens/<name>.ts`. For a file
+	 * several screens share it is the likeliest one: the server names the screen it answers with.
+	 */
 	name: string;
 	/** File under `wp-admin/`, e.g. `users.php`. */
 	file: string;
@@ -63,6 +66,14 @@ export const HOSTED_SCREENS: ScreenRule[] = [
 	{ name: 'file-editor', file: 'plugin-editor.php' },
 	{ name: 'nav-menus', file: 'nav-menus.php' },
 	{ name: 'plugins', file: 'admin.php', page: 'plugin-manager' },
+	// The panel's own pages.
+	{ name: 'settings', file: 'admin.php', page: 'flexify-dashboard-settings' },
+	{ name: 'menu-creator', file: 'admin.php', page: 'flexify-dashboard-menucreator' },
+	{ name: 'admin-notices', file: 'admin.php', page: 'flexify-dashboard-admin-notices' },
+	{ name: 'activity-log', file: 'admin.php', page: 'flexify-dashboard-activity-log' },
+	{ name: 'database', file: 'admin.php', page: 'flexify-dashboard-database-explorer' },
+	{ name: 'role-editor', file: 'admin.php', page: 'flexify-dashboard-role-editor' },
+	{ name: 'design-system', file: 'admin.php', page: 'flexify-dashboard-design-system' },
 ];
 
 /**

@@ -26,7 +26,7 @@ const reveal = window.setTimeout(showFallback, REVEAL_AFTER);
 
 try {
 	const config = (window as unknown as { flexifyDashboardLoginConfig?: LoginConfig }).flexifyDashboardLoginConfig ?? {};
-	const app = mountScreen('fd-login-app', { render: () => h(LoginScreen, { config }) });
+	const app = mountScreen('fd-login-app', { render: () => h(LoginScreen, { config }) }, { screen: false });
 
 	window.clearTimeout(reveal);
 

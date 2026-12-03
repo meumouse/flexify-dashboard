@@ -54,9 +54,12 @@ export function hasActiveScreen(): boolean {
  *                        it hosts WordPress's own page, which the scoped preflight must not reach, and
  *                        isolates its own parts one by one instead.
  * @param options.pinia The shell's Pinia, when the shell hosts the screen (see {@link ScreenOptions}).
+ * @param options.screen Whether this is the screen of the page (default). Off for what only sits on a
+ *                       page — the shell around it, a bar above somebody else's screen — which the
+ *                       shell must not take for a screen it may swap.
  * @returns The app, or `null` when the mount point is not on the page.
  */
-export function mountScreen(mountId: string, root: Component, options: ScreenOptions & { setup?: (app: App) => void; isolate?: boolean } = {}): App | null {
+export function mountScreen(mountId: string, root: Component, options: ScreenOptions & { setup?: (app: App) => void; isolate?: boolean; screen?: boolean } = {}): App | null {
 	const container = document.getElementById(mountId);
 
 	if (!container) {
@@ -85,8 +88,7 @@ export function mountScreen(mountId: string, root: Component, options: ScreenOpt
 	options.setup?.(app);
 	app.mount(container);
 
-	// The shell mounts through here too, unscoped; it is the frame, not the screen in it.
-	if (options.isolate !== false) {
+	if (options.screen !== false) {
 		activeScreen = app;
 	}
 

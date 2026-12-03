@@ -191,9 +191,10 @@ export async function navigate(address: string, options: { push?: boolean } = {}
 	navigating.value = true;
 
 	try {
-		const rule = resolveScreen(target, adminUrl)!;
-		// The code and the data travel together; neither waits for the other.
-		const [module, answer] = await Promise.all([SCREEN_LOADERS[rule.name]?.().catch(() => null) ?? null, fetchScreen(target, abort.signal)]);
+		// The address only suggests a screen (several share a file); the code of the likely one is
+		// fetched alongside the data, so that in the usual case neither waits for the other.
+		const guess = resolveScreen(target, adminUrl)!.name;
+		const [guessed, answer] = await Promise.all([loadScreen(guess), fetchScreen(target, abort.signal)]);
 
 		if (mine !== run) {
 			return;
@@ -206,8 +207,21 @@ export async function navigate(address: string, options: { push?: boolean } = {}
 			return;
 		}
 
-		// The server names the screen; it must be the one whose code was loaded for the address.
-		if (answer.kind !== 'screen' || !module || screenOfEntry(answer.context.entry) !== rule.name || !show(module, answer.context, target, push)) {
+		if (answer.kind !== 'screen') {
+			loadPage(target);
+
+			return;
+		}
+
+		// The server names the screen. When it is not the one the address suggested, its code is fetched now.
+		const name = screenOfEntry(answer.context.entry);
+		const module = name === guess ? guessed : await loadScreen(name);
+
+		if (mine !== run) {
+			return;
+		}
+
+		if (!module || !show(module, answer.context, target, push)) {
 			loadPage(target);
 
 			return;
@@ -221,6 +235,11 @@ export async function navigate(address: string, options: { push?: boolean } = {}
 			navigating.value = false;
 		}
 	}
+}
+
+/** The code of a screen, or `null` when the shell hosts none by that name or it failed to load. */
+function loadScreen(name: string): Promise<ScreenModule | null> {
+	return SCREEN_LOADERS[name]?.().catch(() => null) ?? Promise.resolve(null);
 }
 
 /** Whether a click should be left to the browser: not a plain left click, or already handled. */

@@ -15,7 +15,7 @@ if (document.getElementById(MENU_SCRIPT_ID)) {
 	container.id = 'flexify-dashboard-app-wrapper';
 	document.body.prepend(container);
 
-	mountScreen(container.id, AppShell, { isolate: false });
+	mountScreen(container.id, AppShell, { isolate: false, screen: false });
 }
 
 // The inline style that hides the page until the shell is ready can go now.

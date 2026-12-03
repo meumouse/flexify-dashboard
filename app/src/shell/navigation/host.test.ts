@@ -190,11 +190,21 @@ describe('the shell as host', () => {
 		expect(content()).toBe('comments');
 	});
 
-	it('loads the page when the server names another screen than the address promised', async () => {
-		answers['upload.php'] = screen('users', 'fd-users-page');
+	it('shows the screen the server names when the address suggested another', async () => {
+		// Several screens share a file (edit.php is posts and products); only the server knows which.
+		answers['upload.php'] = screen('users', 'fd-users-page', { 'fd-users-page-data': { me: 4 } });
+		await navigate(`${ADMIN}upload.php`);
+
+		expect(loaded).toEqual([]);
+		expect(content()).toBe('users 4');
+	});
+
+	it('loads the page when the server names a screen the shell does not host', async () => {
+		answers['upload.php'] = screen('unknown', 'fd-unknown-page');
 		await navigate(`${ADMIN}upload.php`);
 
 		expect(loaded).toEqual([`${ADMIN}upload.php`]);
+		expect(content()).toBe('comments');
 	});
 
 	it('follows a redirect answered as an address, fragment included', async () => {

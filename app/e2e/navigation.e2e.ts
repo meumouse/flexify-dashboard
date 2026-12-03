@@ -68,16 +68,29 @@ const CORE_SCREENS = [
 	{ path: 'options-reading.php', mount: 'fd-site-settings-page' },
 ];
 
-test('every WordPress screen the panel draws is reached without loading a page', async ({ page }) => {
-	test.setTimeout(240_000);
+/** The plugin's own pages. The design system is there on a development site only, which the e2e site is. */
+const OWN_SCREENS = [
+	{ path: 'admin.php?page=flexify-dashboard-settings', mount: 'fd-settings-app' },
+	{ path: 'admin.php?page=flexify-dashboard-menucreator', mount: 'fd-menu-creator-app' },
+	{ path: 'admin.php?page=flexify-dashboard-admin-notices', mount: 'flexify-dashboard-admin-notices-app' },
+	{ path: 'admin.php?page=flexify-dashboard-activity-log', mount: 'fd-activity-log-page' },
+	{ path: 'admin.php?page=flexify-dashboard-database-explorer', mount: 'fd-database-page' },
+	{ path: 'admin.php?page=flexify-dashboard-role-editor', mount: 'fd-role-editor-page' },
+	{ path: 'admin.php?page=flexify-dashboard-design-system', mount: 'fd-design-system-app' },
+];
 
+/**
+ * Go through a list of screens by following links, starting from the users list, and check that each
+ * one is drawn in the document that was loaded first.
+ */
+async function tour(page: Page, screens: { path: string; mount: string }[]): Promise<void> {
 	const errors = collectErrors(page);
 
 	await openAdmin(page, 'users.php');
 	await expect(page.getByRole('heading', { name: 'Users', level: 1 })).toBeVisible();
 	await mark(page);
 
-	for (const screen of CORE_SCREENS) {
+	for (const screen of screens) {
 		await test.step(screen.path, async () => {
 			await follow(page, screen.path);
 
@@ -96,6 +109,16 @@ test('every WordPress screen the panel draws is reached without loading a page',
 	}
 
 	expect(errors).toEqual([]);
+}
+
+test('every WordPress screen the panel draws is reached without loading a page', async ({ page }) => {
+	test.setTimeout(240_000);
+	await tour(page, CORE_SCREENS);
+});
+
+test('every page of the plugin itself is reached without loading a page', async ({ page }) => {
+	test.setTimeout(120_000);
+	await tour(page, OWN_SCREENS);
 });
 
 test('a menu link to another screen of the panel swaps the screen without loading a page', async ({ page }, info) => {

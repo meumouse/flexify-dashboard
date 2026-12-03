@@ -29,6 +29,13 @@ export const SCREEN_LOADERS: Record<string, () => Promise<ScreenModule>> = {
 	'file-editor': () => import('@/screens/file-editor'),
 	'nav-menus': () => import('@/screens/nav-menus'),
 	plugins: () => import('@/screens/plugins'),
+	settings: () => import('@/screens/settings'),
+	'menu-creator': () => import('@/screens/menu-creator'),
+	'admin-notices': () => import('@/screens/admin-notices'),
+	'activity-log': () => import('@/screens/activity-log'),
+	database: () => import('@/screens/database'),
+	'role-editor': () => import('@/screens/role-editor'),
+	'design-system': () => import('@/screens/design-system'),
 };
 
 /**
