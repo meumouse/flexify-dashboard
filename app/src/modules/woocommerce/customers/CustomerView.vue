@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery, useQueryCache } from '@pinia/colada';
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage } from '@/core/errors';
@@ -57,6 +57,9 @@ interface Download {
 	downloads_remaining: string;
 	access_expires: string | null;
 }
+
+// Only fetched on a store with WooCommerce Subscriptions.
+const SubscriptionsCard = defineAsyncComponent(() => import('../subscriptions/SubscriptionsCard.vue'));
 
 const EMPTY_ADDRESS: Address = { first_name: '', last_name: '', company: '', address_1: '', address_2: '', city: '', state: '', postcode: '', country: '', phone: '' };
 
@@ -270,6 +273,8 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 					</li>
 				</ul>
 			</Card>
+
+			<SubscriptionsCard v-if="userId && woo.data.subscriptions" :customer-id="userId" />
 
 			<Card v-if="userId" :title="__('Downloads')">
 				<Skeleton v-if="downloads.isPending.value" height="4rem" />

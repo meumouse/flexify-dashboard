@@ -50,6 +50,7 @@ use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\SettingsPage as WooCommerceSett
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\SubscriptionsPage as WooCommerceSubscriptionsPage;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\Subscriptions as WooCommerceSubscriptions;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\SubscriptionProducts as WooCommerceSubscriptionProducts;
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\SubscriptionOrders as WooCommerceSubscriptionOrders;
 use MeuMouse\Flexify_Dashboard\Pages\Analytics as AnalyticsPage;
 use MeuMouse\Flexify_Dashboard\Rest\Extensions;
 use MeuMouse\Flexify_Dashboard\Rest\LicenseManager;
@@ -298,6 +299,7 @@ class Plugin {
         new WooCommerceSubscriptionsPage();
         new RestWooCommerceSubscriptions();
         new WooCommerceSubscriptionProducts();
+        new WooCommerceSubscriptionOrders();
         new PostEditorMeta();
         new PostEditorSEO();
         new Collaboration();

@@ -116,6 +116,11 @@ class WooCommerceSubscriptions {
 						'type' => 'integer',
 						'sanitize_callback' => 'absint',
 					),
+					'order_id' => array(
+						'description' => __( 'Subscriptions an order started, renewed, switched or resubscribed.', 'flexify-dashboard' ),
+						'type' => 'integer',
+						'sanitize_callback' => 'absint',
+					),
 					'payment_method' => array(
 						'type' => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
@@ -885,6 +890,13 @@ class WooCommerceSubscriptions {
 		if ( $product > 0 ) {
 			$for_product = array_map( 'absint', (array) wcs_get_subscriptions_for_product( $product ) );
 			$ids = null === $ids ? $for_product : array_values( array_intersect( $ids, $for_product ) );
+		}
+
+		$order_id = (int) $request->get_param( 'order_id' );
+
+		if ( $order_id > 0 ) {
+			$for_order = array_map( 'absint', array_keys( (array) wcs_get_subscriptions_for_order( $order_id, array( 'order_type' => 'any' ) ) ) );
+			$ids = null === $ids ? $for_order : array_values( array_intersect( $ids, $for_order ) );
 		}
 
 		if ( null !== $ids ) {

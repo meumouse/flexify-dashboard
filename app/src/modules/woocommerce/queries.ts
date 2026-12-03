@@ -123,6 +123,8 @@ export const ORDER_FIELDS = [
 	'coupon_lines',
 	'refunds',
 	'created_via',
+	// WooCommerce Subscriptions: parent, renewal, switch or resubscribe (`SubscriptionOrders`).
+	'flexify_subscription_relation',
 ].join(',');
 
 /** A page of a list route: its rows and the total from `X-WP-Total`. */

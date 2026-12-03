@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQueryCache } from '@pinia/colada';
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
@@ -35,6 +35,9 @@ import { useOrderHelpers } from './useOrderHelpers';
 import { refreshQueries } from '@/core/queries';
 
 /** Everything about one order: items, totals, refunds, notes, customer, addresses, payment and origin. */
+
+// Only fetched on a store with WooCommerce Subscriptions.
+const SubscriptionsCard = defineAsyncComponent(() => import('../subscriptions/SubscriptionsCard.vue'));
 
 const STATUSES_WITHOUT_REFUND = ['pending', 'failed', 'cancelled', 'checkout-draft', 'trash'];
 const EDITABLE_ITEM_STATUSES = ['pending', 'on-hold', 'checkout-draft'];
@@ -412,6 +415,8 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 							</div>
 						</dl>
 					</Card>
+
+					<SubscriptionsCard v-if="woo.data.subscriptions" :order-id="order.id" />
 
 					<FulfillmentsCard v-if="woo.has('fulfillments') && woo.has('rest-api-v4')" :order-id="order.id" :native-url="context?.native_edit_url ?? ''" />
 

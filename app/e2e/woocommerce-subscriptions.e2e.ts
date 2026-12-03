@@ -242,6 +242,28 @@ test.describe('with WooCommerce Subscriptions', () => {
 		expect(wpSubscriptions<{ type: string; payments: string }>('coupon', 'e2e-assinatura')).toEqual({ type: 'recurring_percent', payments: '3' });
 	});
 
+	test('renewal orders are marked and filtered in the orders list, and show their subscription', async ({ page }) => {
+		await openAdmin(page, 'admin.php?page=wc-orders#/?subscription=renewal');
+		const root = page.locator('#fd-orders-page');
+
+		await expect(root.getByRole('link', { name: `#${data.renewal}`, exact: true })).toBeVisible();
+		await expect(root.getByText('Renewal', { exact: true }).first()).toBeVisible();
+		await expectNoHorizontalScroll(page);
+
+		await root.getByRole('link', { name: `#${data.renewal}`, exact: true }).click();
+		await expect(page.getByRole('list', { name: 'Subscriptions' }).getByRole('link', { name: `#${data.subscriptions.active}` })).toBeVisible();
+	});
+
+	test('a customer lists their subscriptions', async ({ page }) => {
+		await openAdmin(page, `admin.php?page=wc-admin&path=/customers#/user/${data.customer}`);
+		await expect(page.getByRole('list', { name: 'Subscriptions' }).getByRole('link', { name: `#${data.subscriptions.pending_cancel}` })).toBeVisible();
+	});
+
+	test('the e-mails of the plugin are listed with the store e-mails', async ({ page }) => {
+		await openAdmin(page, 'admin.php?page=wc-settings&tab=email');
+		await expect(page.getByText('New Renewal Order').first()).toBeVisible();
+	});
+
 	test('the classic screen is one link away', async ({ page }) => {
 		await openAdmin(page, `${PATH}&fd_classic=1`);
 		await expect(page.locator(ROOT)).toHaveCount(0);

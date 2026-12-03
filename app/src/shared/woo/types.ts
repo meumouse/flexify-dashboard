@@ -450,6 +450,8 @@ export type Order = {
 	coupon_lines?: OrderCouponLine[];
 	refunds?: OrderRefundRef[];
 	created_via?: string;
+	/** WooCommerce Subscriptions: `parent`, `renewal`, `switch`, `resubscribe`, or empty. */
+	flexify_subscription_relation?: string;
 };
 
 export type OrderNote = {

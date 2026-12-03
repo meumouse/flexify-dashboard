@@ -821,8 +821,17 @@ class WooCommerceOrders {
 			'regenerate_download_permissions' => __( 'Regenerate download permissions', 'woocommerce' ),
 		);
 
+		global $theorder;
+
+		// Extensions read the order of the edit screen from `$theorder`, not from the filter's second
+		// argument (Subscriptions offers "Retry renewal payment" that way); here it is this order.
+		$previous = $theorder;
+		$theorder = $order; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
 		/** This filter is documented in woocommerce/includes/admin/meta-boxes/class-wc-meta-box-order-actions.php */
 		$actions = apply_filters( 'woocommerce_order_actions', $actions, $order );
+
+		$theorder = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 
 		$list = array();
 

@@ -43,6 +43,7 @@ const DEFAULT_FILTERS = {
 	payment_method: '',
 	created_via: '',
 	origin: '',
+	subscription: '',
 	customer: '',
 	customer_name: '',
 	period: '30',
@@ -88,6 +89,7 @@ const searchParams = computed(() => ({
 	fd_payment_method: filters.value.payment_method,
 	fd_created_via: filters.value.created_via,
 	fd_origin: filters.value.origin,
+	fd_subscription_relation: filters.value.subscription,
 	...dateRange(filters.value.date),
 }));
 
@@ -112,7 +114,7 @@ const firstLoad = computed(() => orders.isPending.value);
 const hasActiveFilters = computed(() => {
 	const value = filters.value;
 
-	return Boolean(value.search || value.date || value.payment_method || value.created_via || value.origin || value.customer);
+	return Boolean(value.search || value.date || value.payment_method || value.created_via || value.origin || value.subscription || value.customer);
 });
 
 // The counters double as the poll for new orders.
@@ -351,6 +353,16 @@ const createdViaOptions = [
 	{ value: 'admin', label: __('Created in admin') },
 	{ value: 'rest-api', label: __('REST API') },
 ];
+/** What an order is to WooCommerce Subscriptions, when it is active. */
+const subscriptionOptions = woo.data.subscriptions
+	? [
+			{ value: 'parent', label: __('Subscription start') },
+			{ value: 'renewal', label: __('Renewal') },
+			{ value: 'switch', label: __('Subscription switch') },
+			{ value: 'resubscribe', label: __('Resubscription') },
+		]
+	: [];
+
 const originOptions = [
 	{ value: 'organic', label: __('Organic') },
 	{ value: 'referral', label: __('Referral') },
@@ -372,6 +384,7 @@ const activeFilters = computed<ActiveFilter[]>(() => {
 	if (value.payment_method) list.push({ key: 'payment_method', label: sprintf(__('Payment: %s'), labelOf(paymentOptions.value, value.payment_method)) });
 	if (value.created_via) list.push({ key: 'created_via', label: sprintf(__('Channel: %s'), labelOf(createdViaOptions, value.created_via)) });
 	if (value.origin) list.push({ key: 'origin', label: sprintf(__('Origin: %s'), labelOf(originOptions, value.origin)) });
+	if (value.subscription) list.push({ key: 'subscription', label: sprintf(__('Subscription: %s'), labelOf(subscriptionOptions, value.subscription)) });
 	if (value.customer) list.push({ key: 'customer', label: sprintf(__('Customer: %s'), value.customer_name || `#${value.customer}`) });
 
 	return list;
@@ -464,6 +477,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				<FormField :label="__('Origin')">
 					<Select :model-value="filters.origin" :options="originOptions" :placeholder="__('Any origin')" @update:model-value="applyFilters({ origin: $event })" />
 				</FormField>
+				<FormField v-if="subscriptionOptions.length" :label="__('Subscription')">
+					<Select :model-value="filters.subscription" :options="subscriptionOptions" :placeholder="__('Any order')" @update:model-value="applyFilters({ subscription: $event })" />
+				</FormField>
 			</template>
 			<template #notice>
 				<div v-if="newOrders" class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-border bg-ui-primary/10 px-4 py-3 text-theme-sm text-ui-text" role="status">
@@ -509,6 +525,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 						<span class="inline-flex flex-col whitespace-nowrap">
 							<RouterLink :to="`/order/${row.id}`" class="inline-flex min-h-8 items-center font-medium text-ui-text hover:text-ui-primary">#{{ row.number }}</RouterLink>
 							<span class="text-theme-xs text-ui-muted">{{ row.created_via === 'admin' ? __('Created in admin') : __('Online store') }}</span>
+							<Badge v-if="row.flexify_subscription_relation" tone="info" class="mt-1 self-start">{{ labelOf(subscriptionOptions, row.flexify_subscription_relation) }}</Badge>
 						</span>
 					</template>
 					<template #cell-customer="{ row }">
