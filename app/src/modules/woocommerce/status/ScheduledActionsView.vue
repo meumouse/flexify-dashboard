@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useQuery, useQueryCache } from '@pinia/colada';
 import { computed, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { PANEL_NAMESPACE, useNamespace } from '@/core/api';
 import type { Page } from '@/core/api/client';
 import { useToasts } from '@/composables/useToasts';
@@ -41,7 +42,9 @@ const toasts = useToasts();
 const KEY = ['woo', 'scheduled-actions'];
 
 const status = ref('pending');
-const search = ref('');
+// A link may name what to look for (`#/scheduled-actions?search=123`), as a subscription's does.
+const route = useRoute();
+const search = ref(typeof route.query.search === 'string' ? route.query.search : '');
 const page = ref(1);
 
 const actions = useQuery<Page<ScheduledAction>>({

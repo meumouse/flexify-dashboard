@@ -108,6 +108,8 @@ const actionItems = computed<DropdownItem[]>(() => {
 		...actions.map((action) => ({ id: `action:${action.value}`, label: action.label, icon: 'bolt' })),
 		...(actions.length ? [{ id: 'sep-actions', label: '', separator: true }] : []),
 		{ id: 'classic', label: __('Open in classic screen'), icon: 'arrow-up-right', href: context.value?.classic_url ?? '' },
+		// Its renewals, trial end and expiry are scheduled actions with the subscription's id in their arguments.
+		{ id: 'scheduled', label: __('Scheduled actions'), icon: 'clock', href: `${woo.data.urls.status ?? ''}#/scheduled-actions?search=${id.value}` },
 		...(canTrash ? [{ id: 'sep', label: '', separator: true }, { id: 'trash', label: __('Move to trash'), icon: 'trash', danger: true }] : []),
 	];
 });

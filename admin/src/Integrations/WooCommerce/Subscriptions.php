@@ -278,10 +278,28 @@ class Subscriptions {
 	 */
 	public static function get_site_mode() {
 		$duplicate = class_exists( 'WCS_Staging' ) && \WCS_Staging::is_duplicate_site();
+		$actions = array();
+
+		// The plugin's own notice links, answered on any admin page it shows the notice on.
+		if ( $duplicate && current_user_can( 'manage_options' ) ) {
+			$nonce = wp_create_nonce( 'wcs_duplicate_site' );
+
+			// Built with add_query_arg(): wp_nonce_url() escapes "&" for HTML, and these go to a link's href as data.
+			foreach ( array( 'ignore', 'update' ) as $action ) {
+				$actions[ $action ] = add_query_arg(
+					array(
+						'wc_subscription_duplicate_site' => $action,
+						'_wcsnonce' => $nonce,
+					),
+					self::get_list_url()
+				);
+			}
+		}
 
 		return array(
 			'duplicate' => $duplicate,
 			'live_url' => $duplicate && method_exists( 'WCS_Staging', 'get_live_site_url' ) ? esc_url_raw( \WCS_Staging::get_live_site_url() ) : '',
+			'actions' => $actions,
 		);
 	}
 

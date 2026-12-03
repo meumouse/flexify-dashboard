@@ -10,6 +10,7 @@ import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import FormField from '@/ui/FormField.vue';
 import IconButton from '@/ui/IconButton.vue';
+import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Select from '@/ui/Select.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
@@ -249,6 +250,14 @@ const columns = computed<TableColumn[]>(() => [
 				<Button v-if="woo.can('edit_shop_orders')" icon="plus" to="/new">{{ __('Add subscription') }}</Button>
 			</template>
 		</PageHeader>
+
+		<Notice v-if="subscriptions?.site.duplicate" tone="warning" :title="__('This site is a copy of the live store')">
+			<p>{{ sprintf(__('WooCommerce Subscriptions found the store at %s. Here it renews every subscription manually and sends no e-mails, so no customer is charged from this copy.'), subscriptions.site.live_url) }}</p>
+			<div v-if="subscriptions.site.actions?.update" class="mt-3 flex flex-wrap gap-2">
+				<Button size="sm" variant="outline" :href="subscriptions.site.actions.ignore">{{ __('Keep renewals manual') }}</Button>
+				<Button size="sm" :href="subscriptions.site.actions.update">{{ __('This is the live store: renew automatically') }}</Button>
+			</div>
+		</Notice>
 
 		<ListPanel
 			:active-filters="activeFilters"

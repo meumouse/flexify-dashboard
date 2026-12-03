@@ -11,6 +11,7 @@
  *   get <id>      print a subscription: status, dates, period, related orders, payment, note, billing city
  *   coupon <code> print a coupon's discount type and the number of payments a recurring discount lasts
  *   plans         print the storewide subscription plans
+ *   site copy|live make the site look like a copy of another store, or put its address back
  *   plugin on|off activate or deactivate WooCommerce Subscriptions, printing whether it is active
  *
  * Every subscription is manual, so nothing the specs do can charge anyone. Kept apart from
@@ -269,6 +270,24 @@ switch ( $flexify_dashboard_e2e_subs_command ) {
 
 	case 'plans':
 		flexify_dashboard_e2e_subs_out( array( 'plans' => array_values( (array) get_option( 'wcsatt_subscribe_to_cart_schemes', array() ) ) ) );
+		break;
+
+	case 'site':
+		// `site copy` makes this site look like a copy of another store; `site live` puts the address back.
+		$flexify_dashboard_e2e_site_backup = 'flexify_dashboard_e2e_subscriptions_siteurl';
+
+		if ( $flexify_dashboard_e2e_subs_on || 'copy' === ( $args[1] ?? '' ) ) {
+			if ( false === get_option( $flexify_dashboard_e2e_site_backup ) ) {
+				update_option( $flexify_dashboard_e2e_site_backup, (string) get_option( 'wc_subscriptions_siteurl', '' ), false );
+			}
+
+			update_option( 'wc_subscriptions_siteurl', 'https://loja-ao-_[wc_subscriptions_siteurl]_vivo.example' );
+		} elseif ( false !== get_option( $flexify_dashboard_e2e_site_backup ) ) {
+			update_option( 'wc_subscriptions_siteurl', get_option( $flexify_dashboard_e2e_site_backup ) );
+			delete_option( $flexify_dashboard_e2e_site_backup );
+		}
+
+		flexify_dashboard_e2e_subs_out( array( 'duplicate' => class_exists( 'WCS_Staging' ) && WCS_Staging::is_duplicate_site() ) );
 		break;
 
 	case 'plugin':

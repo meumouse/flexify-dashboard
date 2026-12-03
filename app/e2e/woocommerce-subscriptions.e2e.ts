@@ -274,6 +274,25 @@ test.describe('with WooCommerce Subscriptions', () => {
 		expect(errors).toEqual([]);
 	});
 
+	test('on a copy of the live store the list says renewals are manual and offers the plugin’s choices', async ({ page }) => {
+		expect(wpSubscriptions<{ duplicate: boolean }>('site', 'copy').duplicate).toBe(true);
+
+		try {
+			await openAdmin(page, PATH);
+			await expect(page.getByText('This site is a copy of the live store')).toBeVisible();
+			await expect(page.getByRole('link', { name: 'Keep renewals manual' })).toHaveAttribute('href', /wc_subscription_duplicate_site=ignore&_wcsnonce=/);
+			await expectAccessible(page, ROOT);
+		} finally {
+			wpSubscriptions('site', 'live');
+		}
+	});
+
+	test('the system report has a WooCommerce Subscriptions section', async ({ page }) => {
+		await openAdmin(page, 'admin.php?page=wc-status');
+		await expect(page.getByRole('heading', { name: 'WooCommerce Subscriptions' })).toBeVisible();
+		await expect(page.getByText('Report cache', { exact: true })).toBeVisible();
+	});
+
 	test('the classic screen is one link away', async ({ page }) => {
 		await openAdmin(page, `${PATH}&fd_classic=1`);
 		await expect(page.locator(ROOT)).toHaveCount(0);

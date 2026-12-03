@@ -125,7 +125,7 @@ export type SubscriptionsData = {
 	intervals: { value: number; label: string }[];
 	modules: Partial<Record<SubscriptionsModule, boolean>>;
 	/** On a copy of the live store the plugin makes every subscription manual and stops its emails. */
-	site: { duplicate: boolean; live_url: string };
+	site: { duplicate: boolean; live_url: string; actions?: Partial<Record<'ignore' | 'update', string>> };
 	/** Enabled gateway id → the subscription features it supports. */
 	gateways: Record<string, string[]>;
 	urls: Partial<Record<'settings' | 'reports', string>>;

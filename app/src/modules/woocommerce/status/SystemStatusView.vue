@@ -3,7 +3,7 @@ import { useQuery } from '@pinia/colada';
 import { computed } from 'vue';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage } from '@/core/errors';
-import { __ } from '@/core/i18n';
+import { __, sprintf } from '@/core/i18n';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import DescriptionList from '@/ui/DescriptionList.vue';
@@ -21,6 +21,16 @@ interface SystemStatus {
 	theme: Record<string, unknown>;
 	settings: Record<string, unknown>;
 	security: Record<string, unknown>;
+	/** WooCommerce Subscriptions adds its block when it is active. */
+	subscriptions?: {
+		mode?: string;
+		live_url?: string;
+		wcs_debug?: boolean;
+		report_cache_enabled?: boolean;
+		cache_update_failures?: number;
+		statuses?: Record<string, number> | unknown[];
+		subscriptions_by_payment_gateway?: Record<string, Record<string, number>> | unknown[];
+	};
 }
 
 const { wc } = useWooApi();
@@ -85,8 +95,26 @@ const sections = computed<StatusSection[]>(() => {
 			title: __('Active plugins'),
 			rows: data.active_plugins.map((plugin) => ({ label: plugin.name, value: `${plugin.version} — ${plugin.author_name}` })),
 		},
+		...(data.subscriptions ? [subscriptionsSection(data.subscriptions)] : []),
 	];
 });
+
+/** What WooCommerce Subscriptions reports about itself: live or staging mode, counts, report cache. */
+function subscriptionsSection(block: NonNullable<SystemStatus['subscriptions']>): StatusSection {
+	const counts = Array.isArray(block.statuses) ? {} : (block.statuses ?? {});
+
+	return {
+		title: __('WooCommerce Subscriptions'),
+		rows: [
+			{ label: __('Mode'), value: block.mode === 'staging' ? __('Staging (renewals are manual)') : __('Live') },
+			{ label: __('Live address'), value: value(block.live_url) },
+			{ label: __('Debug mode'), value: value(block.wcs_debug) },
+			{ label: __('Report cache'), value: value(block.report_cache_enabled) },
+			{ label: __('Report cache failures'), value: value(block.cache_update_failures ?? 0) },
+			...Object.entries(counts).map(([status, count]) => ({ label: sprintf(__('Subscriptions: %s'), status.replace(/^wc-/, '')), value: String(count) })),
+		],
+	};
+}
 
 async function copy(): Promise<void> {
 	try {

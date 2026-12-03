@@ -342,3 +342,11 @@ O Subscriptions não integra com o Analytics; tudo está nos relatórios legados
 - **Dashboard:** cartão "Assinaturas" na seção e-Commerce (exige o plugin e `view_woocommerce_reports`): receita recorrente mensal, assinaturas ativas, renovações em 7 dias e adesões/cancelamentos do mês.
 - **Fica para depois:** retenção, assinaturas por cliente e novas tentativas de pagamento como relatórios (a tela clássica do plugin continua em `fd_classic=1`).
 - **Verificado:** as quatro rotas contra o fixture (renovação e cancelamento do período, os grupos ativa/cancelamento pendente, a renovação em 5 dias, o produto), `vue-tsc`, Vitest. e2e escritos: relatórios no Analytics e o cartão do dashboard.
+
+### Fase 8 — Status, saúde e site duplicado ✅
+
+- **Relatório do sistema:** seção "WooCommerce Subscriptions" com o bloco que o plugin acrescenta à `wc/v3/system_status` (modo ao vivo ou cópia, endereço ao vivo, depuração, cache dos relatórios e falhas dele, contagem por situação). As ferramentas do plugin (caches de assinaturas e de pedidos relacionados, avisos) já vinham na lista de ferramentas.
+- **Ações agendadas:** a tela de ações agendadas aceita a busca no endereço (`#/scheduled-actions?search=…`), e o menu "Ações" da assinatura leva às dela (renovação, fim do teste, expiração), que levam o id nos argumentos.
+- **Site duplicado:** o `woocommerce-data` traz as duas escolhas do aviso do plugin (manter as renovações manuais; tornar este o site ao vivo) como links com o nonce dele — montados com `add_query_arg()`, porque `wp_nonce_url()` escapa o `&` para HTML. A lista mostra o aviso com elas; o detalhe já avisava desde a Fase 3.
+- **Verificação de saúde:** continua na aba do plugin em Status (decisão A6), com a navegação da loja por cima.
+- **Verificado:** no PHP, a troca da URL gravada liga e desliga o modo cópia e os links saem sem escape; o fixture devolve a URL original. `vue-tsc`. e2e escritos: aviso na lista com os links do plugin; seção no relatório do sistema.
