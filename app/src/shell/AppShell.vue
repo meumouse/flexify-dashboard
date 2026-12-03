@@ -141,8 +141,9 @@ onMounted(() => {
 	window.addEventListener('keydown', onKeydown, { capture: true });
 	fitQueryMonitorPanel();
 
-	if (pinia && !settings.disable_instant_navigation) {
-		stopHosting = installScreenHost({ pinia, adminUrl: session.urls.admin });
+	if (pinia) {
+		// Switched off, links load their pages as ever; the host still draws the bar over the wait.
+		stopHosting = installScreenHost({ pinia, adminUrl: session.urls.admin, inPlace: !settings.disable_instant_navigation });
 	}
 });
 

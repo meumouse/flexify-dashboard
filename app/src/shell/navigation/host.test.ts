@@ -265,6 +265,51 @@ describe('the shell as host', () => {
 		document.body.className = '';
 	});
 
+	it('asks for the screen as the link is pressed, and the click uses that answer', async () => {
+		document.getElementById('to-users')!.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+		expect(fetch).toHaveBeenCalledTimes(1);
+
+		click('to-users');
+		await arrive();
+
+		expect(content()).toBe('users 7');
+		expect(fetch).toHaveBeenCalledTimes(1);
+	});
+
+	it('does not ask on a press of the wrong button, or of a link it would not follow', () => {
+		document.getElementById('to-users')!.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 2 }));
+		document.getElementById('to-native')!.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+		document.getElementById('to-tab')!.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('keeps the bar up while the browser loads a page the shell does not host', () => {
+		expect(click('to-native')).toBe(false);
+		expect(useScreenHost().navigating.value).toBe(true);
+
+		// Coming back to this document from the browser's cache finds the bar down.
+		window.dispatchEvent(new Event('pageshow'));
+		expect(useScreenHost().navigating.value).toBe(false);
+	});
+
+	it('leaves the bar alone for a link that opens elsewhere', () => {
+		click('to-tab');
+		click('to-users', { ctrlKey: true });
+
+		expect(useScreenHost().navigating.value).toBe(false);
+	});
+
+	it('switched off, loads every page and still shows the wait', async () => {
+		stop();
+		stop = installScreenHost({ pinia, adminUrl: ADMIN, inPlace: false, loadPage: (address) => loaded.push(address) });
+
+		expect(click('to-users')).toBe(false);
+		expect(useScreenHost().navigating.value).toBe(true);
+		expect(fetch).not.toHaveBeenCalled();
+		expect(content()).toBe('comments');
+	});
+
 	it('does not touch a page it did not mount a screen on', async () => {
 		unmountActiveScreen();
 		expect(click('to-users')).toBe(false);
