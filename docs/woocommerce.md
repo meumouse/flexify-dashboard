@@ -178,3 +178,43 @@ window.flexifyDashboard.addFilter('flexify-dashboard/orders/detail/sidebar', (ca
 ```
 
 O componente recebe as props `order` (resposta da `wc/v3`) e `context` (endpoint `orders/{id}/context`).
+
+## Assinaturas (WooCommerce Subscriptions)
+
+Tudo o que é de assinaturas só existe com o WooCommerce Subscriptions ativo (`Subscriptions::is_active()`); sem ele nada é registrado, nem o cartão do dashboard nem o grupo do Analytics. O plano e o histórico de cada fase estão em [planejamento-assinaturas.md](planejamento-assinaturas.md).
+
+### Tela (`entries/subscriptions.ts`, montado em `#fd-subscriptions-page`)
+
+Toma `admin.php?page=wc-orders--shop_subscription` (HPOS) e `edit.php?post_type=shop_subscription` (posts); `post.php`/`action=edit` e `post-new.php`/`action=new` do plugin abrem o detalhe e o editor. `fd_classic=1` devolve a tela do plugin. Opção: `use_modern_subscriptions_page`.
+
+| Rota (hash) | O quê |
+|---|---|
+| `#/` | Lista: abas por situação, filtros no endereço (próximo pagamento, método, presente, cliente, produto), ações em massa |
+| `#/subscription/:id` | Detalhe: itens, cronograma, pedidos relacionados, pagamento, notas, menu "Ações" do plugin |
+| `#/subscription/:id/edit`, `#/new` | Editor e criação |
+| `#/plans` | Planos de assinatura da loja toda |
+
+### Rotas (`flexify-dashboard/v1/woocommerce/…`)
+
+| Rota | Por quê a `wc/v3` não basta |
+|---|---|
+| `GET subscriptions`, `GET subscriptions/summary` | filtros por próximo pagamento, método (inclusive manual), produto, pedido (`order_id`) e presente; ordenação por datas; ações permitidas por linha |
+| `POST subscriptions/bulk` | `status` da `wc/v3` grava cru; `transition_status` vira 500 numa transição proibida |
+| `GET subscriptions/{id}/context`, `POST …/action` | menu "Ações" do plugin (`woocommerce_order_actions` com `$theorder`), pedidos relacionados com reassinatura, avisos do plugin devolvidos na resposta |
+| `POST subscriptions/{id}/schedule`, `POST …/payment` | regras de data da tela do plugin (só as datas liberadas, uma hora à frente, UTC `Y-m-d H:i:s`); troca de método como `save_meta()` do plugin |
+| `GET subscriptions/plans`, `GET products/{id}/subscription-plans` | o plugin só tem rotas de escrita dos planos |
+| `GET subscriptions/reports/{summary,recurring,upcoming,products}` | o plugin não integra com o Analytics |
+
+O pedido da `wc/v3` ganha `flexify_subscription_relation` e a lista de pedidos aceita `fd_subscription_relation` (`SubscriptionOrders`).
+
+### Configurações
+
+A aba Assinaturas sai do motor de esquema. Duas peculiaridades do plugin tratadas no motor: o nonce dele (`_wcsnonce`) vai no `$_POST` pelo filtro `flexify-dashboard/woocommerce/settings-save-fields`, e o `relative_date_selector` marcado como não salvo é postado mesmo assim. As regras de visibilidade que o plugin aplica por script estão em `shared/woo/subscriptionSettings.ts`.
+
+### Produtos e cupons
+
+Os campos do produto de assinatura entram no editor pela API de painéis (`flexify-dashboard/woocommerce/product-data-panels`), salvos por `SubscriptionProducts::save_pricing()`. Os tipos de cupom do plugin e o limite de pagamentos (`_wcs_number_payments`) estão no formulário de cupons.
+
+### Testes
+
+`woocommerce-subscriptions.e2e.ts`, com o fixture `support/subscriptions.php` (`wpSubscriptions()`): `data on|off`, `get <id>`, `coupon <code>`, `plans`, `site copy|live`, `plugin on|off`. O produto do fixture não começa com "E2E " de propósito: a limpeza do `fixtures.php` apaga esses.

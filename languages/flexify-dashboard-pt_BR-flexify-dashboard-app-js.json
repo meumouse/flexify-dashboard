@@ -13,8 +13,15 @@
       "%1$d of %2$d tasks done": [
         "%1$d de %2$d tarefas concluídas"
       ],
+      "%1$d renewal, %2$s": [
+        "%1$d renovação, %2$s",
+        "%1$d renovações, %2$s"
+      ],
       "%1$d user(s) have the role %2$s. They keep their account but lose what the role allowed.": [
         "%1$d usuário(s) têm a função %2$s. Eles mantêm a conta, mas perdem o que a função permitia."
+      ],
+      "%1$d-%2$s free trial": [
+        "teste grátis de %1$d (%2$s)"
       ],
       "%1$s columns, %2$s rows.": [
         "%1$s colunas, %2$s linhas."
@@ -30,6 +37,9 @@
       ],
       "%1$s rows · %2$s": [
         "%1$s linhas · %2$s"
+      ],
+      "%1$s subscription #%2$s?": [
+        "%1$s a assinatura #%2$s?"
       ],
       "%1$s ★ (%2$d)": [
         "%1$s ★ (%2$d)"
@@ -57,6 +67,14 @@
       "%d device signed in": [
         "%d dispositivo conectado",
         "%d dispositivos conectados"
+      ],
+      "%d ending at the end of the paid period": [
+        "%d termina ao fim do período pago",
+        "%d terminam ao fim do período pago"
+      ],
+      "%d failed": [
+        "%d falhou",
+        "%d falharam"
       ],
       "%d file(s) will be changed. Fields left empty stay as they are.": [
         "%d arquivo(s) serão alterados. Os campos deixados em branco permanecem como estão."
@@ -139,6 +157,13 @@
       "%d rates imported. Save to keep them.": [
         "%d taxas importadas. Salve para mantê-las."
       ],
+      "%d renewal in 7 days": [
+        "%d renovação em 7 dias",
+        "%d renovações em 7 dias"
+      ],
+      "%d renewals": [
+        "%d renovações"
+      ],
       "%d role(s)": [
         "%d função(ões)"
       ],
@@ -156,6 +181,14 @@
       "%d selected product. Variations of variable products are updated too.": [
         "%d produto selecionado. As variações dos produtos variáveis também são atualizadas.",
         "%d produtos selecionados. As variações dos produtos variáveis também são atualizadas."
+      ],
+      "%d subscription could not be updated": [
+        "%d assinatura não pôde ser atualizada",
+        "%d assinaturas não puderam ser atualizadas"
+      ],
+      "%d subscription updated": [
+        "%d assinatura atualizada",
+        "%d assinaturas atualizadas"
       ],
       "%d tag will be deleted. Products will not be deleted.": [
         "%d tag será excluída. Os produtos não serão excluídos.",
@@ -251,6 +284,9 @@
       "%s of the monthly target": [
         "%s da meta mensal"
       ],
+      "%s off": [
+        "%s de desconto"
+      ],
       "%s on WooCommerce.com": [
         "%s no WooCommerce.com"
       ],
@@ -285,6 +321,9 @@
       "%s setting(s) match": [
         "%s configuração(ões) correspondem"
       ],
+      "%s sign-up fee": [
+        "taxa de adesão de %s"
+      ],
       "%s sold": [
         "%s vendidos"
       ],
@@ -299,6 +338,9 @@
       ],
       "%s will be moved to the trash.": [
         "%s será movido para a lixeira."
+      ],
+      "%s%% off": [
+        "%s%% de desconto"
       ],
       "%s, high to low": [
         "%s, do maior para o menor"
@@ -326,6 +368,9 @@
       ],
       "+%d more": [
         "+%d mais"
+      ],
+      "0 for no trial.": [
+        "0 para nenhum teste."
       ],
       "1 child item": [
         "1 item filho"
@@ -378,6 +423,9 @@
       "A plugin in a .zip file can be installed here. It stays inactive until you turn it on.": [
         "Um plugin em arquivo .zip pode ser instalado aqui. Ele fica inativo até você ativá-lo."
       ],
+      "A renewal order awaiting payment is created and the customer is asked to pay it.": [
+        "Um pedido de renovação aguardando pagamento é criado e o cliente é chamado a pagá-lo."
+      ],
       "A role is a set of things an account may do.": [
         "Uma função é um conjunto de coisas que uma conta pode fazer."
       ],
@@ -395,6 +443,12 @@
       ],
       "A stylesheet of my own": [
         "Uma folha de estilo minha"
+      ],
+      "A subscription created here renews manually: the customer gets a renewal order to pay each period.": [
+        "Uma assinatura criada aqui renova manualmente: o cliente recebe um pedido de renovação para pagar a cada período."
+      ],
+      "A subscription needs a start date.": [
+        "Uma assinatura precisa de data de início."
       ],
       "A table cannot be brought back. Make sure you have a backup.": [
         "Uma tabela não pode ser recuperada. Garanta que você tem um backup."
@@ -468,6 +522,9 @@
       "Actions for order #%s": [
         "Ações do pedido #%s"
       ],
+      "Actions for subscription #%s": [
+        "Ações da assinatura #%s"
+      ],
       "Actions for the comment by %s": [
         "Ações do comentário de %s"
       ],
@@ -489,6 +546,9 @@
       "Active": [
         "Ativo"
       ],
+      "Active for how many payments": [
+        "Válido por quantos pagamentos"
+      ],
       "Active installations": [
         "Instalações ativas"
       ],
@@ -497,6 +557,9 @@
       ],
       "Active sessions": [
         "Sessões ativas"
+      ],
+      "Active subscriptions": [
+        "Assinaturas ativas"
       ],
       "Active users": [
         "Usuários ativos"
@@ -576,6 +639,9 @@
       "Add at least one product to the order.": [
         "Adicione pelo menos um produto ao pedido."
       ],
+      "Add at least one product to the subscription.": [
+        "Adicione ao menos um produto à assinatura."
+      ],
       "Add attribute": [
         "Adicionar atributo"
       ],
@@ -645,6 +711,9 @@
       "Add order in classic screen": [
         "Adicionar pedido na tela clássica"
       ],
+      "Add plan": [
+        "Adicionar plano"
+      ],
       "Add plugin": [
         "Adicionar plugin"
       ],
@@ -662,6 +731,9 @@
       ],
       "Add shipping class": [
         "Adicionar classe de entrega"
+      ],
+      "Add subscription": [
+        "Adicionar assinatura"
       ],
       "Add tag": [
         "Adicionar tag"
@@ -738,6 +810,9 @@
       "Admin notices": [
         "Avisos do painel"
       ],
+      "Admin turned on automatic renewals by changing payment method to \"%s\" in the dashboard.": [
+        "O administrador ligou as renovações automáticas ao trocar o método de pagamento para \"%s\" no painel."
+      ],
       "Administrator": [
         "Administrador"
       ],
@@ -798,6 +873,9 @@
       "All sources": [
         "Todas as origens"
       ],
+      "All subscriptions": [
+        "Todas as assinaturas"
+      ],
       "All tags": [
         "Todas as tags"
       ],
@@ -855,6 +933,9 @@
       "An application password, made on the other site. Not the password you sign in with.": [
         "Uma senha de aplicativo, criada no outro site. Não é a senha com que você entra."
       ],
+      "An e-mail is sent to the customer now.": [
+        "Um e-mail é enviado ao cliente agora."
+      ],
       "An error occurred while sanitizing the SVG file.": [
         "Ocorreu um erro ao higienizar o arquivo SVG."
       ],
@@ -899,6 +980,9 @@
       ],
       "Any date": [
         "Qualquer data"
+      ],
+      "Any order": [
+        "Qualquer pedido"
       ],
       "Any origin": [
         "Qualquer origem"
@@ -1008,6 +1092,9 @@
       "Auto updates enabled": [
         "Atualizações automáticas ativadas"
       ],
+      "Automatic": [
+        "Automática"
+      ],
       "Automatic updates changed": [
         "Atualização automática alterada"
       ],
@@ -1056,6 +1143,9 @@
       "Back to signing in": [
         "Voltar para entrar"
       ],
+      "Back to subscriptions": [
+        "Voltar para assinaturas"
+      ],
       "Back to the log": [
         "Voltar para o registro"
       ],
@@ -1100,6 +1190,12 @@
       ],
       "Billing address updated": [
         "Endereço de cobrança atualizado"
+      ],
+      "Billing interval": [
+        "Intervalo de cobrança"
+      ],
+      "Billing period": [
+        "Período de cobrança"
       ],
       "Biography": [
         "Biografia"
@@ -1209,8 +1305,20 @@
       "Cancel %s": [
         "Cancelar %s"
       ],
+      "Cancel at the end of the paid period": [
+        "Cancelar ao fim do período pago"
+      ],
+      "Cancel immediately": [
+        "Cancelar imediatamente"
+      ],
+      "Cancel now": [
+        "Cancelar agora"
+      ],
       "Canceled": [
         "Canceladas"
+      ],
+      "Cancellations": [
+        "Cancelamentos"
       ],
       "Cancelled": [
         "Cancelado"
@@ -1269,6 +1377,9 @@
       "Category: %s": [
         "Categoria: %s"
       ],
+      "Change customer": [
+        "Trocar cliente"
+      ],
       "Change password": [
         "Alterar senha"
       ],
@@ -1293,11 +1404,17 @@
       "Channels WooCommerce suggests for the store.": [
         "Canais que o WooCommerce sugere para a loja."
       ],
+      "Charge shipping only on the first order; renewals ship for free.": [
+        "Cobra o frete só no primeiro pedido; as renovações têm frete grátis."
+      ],
       "Charts": [
         "Gráficos"
       ],
       "Check now": [
         "Verificar agora"
+      ],
+      "Check the dates of the schedule.": [
+        "Confira as datas do cronograma."
       ],
       "Check the stock": [
         "Conferir o estoque"
@@ -1334,6 +1451,9 @@
       ],
       "Choose a custom font for the admin interface. Select from Google Fonts, enter a custom font URL, or upload your own font files.": [
         "Escolha uma fonte personalizada para a interface administrativa. Selecione uma fonte do Google Fonts, insira um URL de fonte personalizada ou carregue seus próprios arquivos de fonte."
+      ],
+      "Choose a date at least an hour from now.": [
+        "Escolha uma data a pelo menos uma hora de agora."
       ],
       "Choose a file or drag it here": [
         "Escolha um arquivo ou arraste-o para cá"
@@ -1385,6 +1505,9 @@
       ],
       "Choose roles or usersnames to disable the theme for.": [
         "Selecione as funções ou nomes de usuário para os quais deseja desativar o tema."
+      ],
+      "Choose the customer of the subscription.": [
+        "Escolha o cliente da assinatura."
       ],
       "Choose the image of %s": [
         "Escolher a imagem de %s"
@@ -1716,11 +1839,17 @@
       "Coupons give customers a discount at checkout.": [
         "Cupons dão desconto aos clientes na finalização da compra."
       ],
+      "Create a new address": [
+        "Gerar outro endereço"
+      ],
       "Create a new post quickly from here.": [
         "Crie uma nova publicação rapidamente a partir daqui."
       ],
       "Create a page listing the products with each value.": [
         "Cria uma página listando os produtos de cada valor."
+      ],
+      "Create a subscription by hand. It renews manually until a payment method is set.": [
+        "Crie uma assinatura manualmente. Ela renova de forma manual até que um método de pagamento seja definido."
       ],
       "Create an order": [
         "Criar um pedido"
@@ -1748,6 +1877,9 @@
       ],
       "Create order": [
         "Criar pedido"
+      ],
+      "Create subscription": [
+        "Criar assinatura"
       ],
       "Create the zone to add shipping methods to it.": [
         "Crie a zona para adicionar métodos de entrega a ela."
@@ -1839,6 +1971,9 @@
       "Customers": [
         "Clientes"
       ],
+      "Customers can no longer choose it. Subscriptions already made with it keep their schedule.": [
+        "Os clientes não poderão mais escolhê-lo. As assinaturas já feitas com ele mantêm o cronograma."
+      ],
       "Customers in this zone cannot check out until it has one.": [
         "Clientes nesta zona não conseguem finalizar a compra até ela ter um."
       ],
@@ -1899,6 +2034,15 @@
       "Date": [
         "Data"
       ],
+      "Dates must be in the Y-m-d H:i:s format, in UTC.": [
+        "As datas devem estar no formato Y-m-d H:i:s, em UTC."
+      ],
+      "Dates other than the start must be at least an hour from now.": [
+        "As datas, exceto o início, devem estar a pelo menos uma hora de agora."
+      ],
+      "Day": [
+        "Dia"
+      ],
       "Days": [
         "Dias"
       ],
@@ -1950,6 +2094,9 @@
       "Delete permanently?": [
         "Excluir permanentemente?"
       ],
+      "Delete plan": [
+        "Excluir plano"
+      ],
       "Delete table": [
         "Excluir tabela"
       ],
@@ -1988,6 +2135,9 @@
       ],
       "Delete this order?": [
         "Excluir este pedido?"
+      ],
+      "Delete this plan?": [
+        "Excluir este plano?"
       ],
       "Delete this plugin?": [
         "Excluir este plugin?"
@@ -2106,6 +2256,9 @@
       "Discount": [
         "Desconto"
       ],
+      "Discount (%s)": [
+        "Desconto (%s)"
+      ],
       "Discount type": [
         "Tipo de desconto"
       ],
@@ -2123,6 +2276,9 @@
       ],
       "Do not allow": [
         "Não permitir"
+      ],
+      "Do not limit": [
+        "Não limitar"
       ],
       "Documents": [
         "Documentos"
@@ -2202,6 +2358,9 @@
       "E-mail saved": [
         "E-mail salvo"
       ],
+      "Each active subscription’s recurring total spread over the days of its billing cycle.": [
+        "O total recorrente de cada assinatura ativa distribuído pelos dias do seu ciclo de cobrança."
+      ],
       "Earlier lines": [
         "Linhas anteriores"
       ],
@@ -2253,6 +2412,9 @@
       "Edit my profile": [
         "Editar meu perfil"
       ],
+      "Edit plan": [
+        "Editar plano"
+      ],
       "Edit profile": [
         "Editar perfil"
       ],
@@ -2261,6 +2423,9 @@
       ],
       "Edit shipping class": [
         "Editar classe de entrega"
+      ],
+      "Edit subscription #%s": [
+        "Editar assinatura #%s"
       ],
       "Edit tag": [
         "Editar tag"
@@ -2288,6 +2453,9 @@
       ],
       "Empty draws a line. A name turns the line into the heading of the items below it.": [
         "Vazio, desenha uma linha. Com nome, a linha vira o título dos itens abaixo dela."
+      ],
+      "Empty: renews until cancelled.": [
+        "Vazio: renova até ser cancelada."
       ],
       "Enable Activity Logger": [
         "Ativar o Registrador de Atividades"
@@ -2345,6 +2513,12 @@
       ],
       "Enabled": [
         "Ativada"
+      ],
+      "End": [
+        "Fim"
+      ],
+      "End date": [
+        "Data de fim"
       ],
       "End date for analytics (ISO 8601)": [
         "Data final para análises (ISO 8601)"
@@ -2694,6 +2868,9 @@
       "Fixed amount": [
         "Valor fixo"
       ],
+      "Fixed amount off the product price": [
+        "Valor fixo de desconto no preço do produto"
+      ],
       "Fixed cart discount": [
         "Desconto fixo no carrinho"
       ],
@@ -2744,6 +2921,9 @@
       ],
       "Free shipping": [
         "Frete grátis"
+      ],
+      "Free trial": [
+        "Teste grátis"
       ],
       "From": [
         "De"
@@ -2813,6 +2993,15 @@
       ],
       "Ghost": [
         "Fantasma"
+      ],
+      "Gift recipient": [
+        "Destinatário do presente"
+      ],
+      "Gifts": [
+        "Presentes"
+      ],
+      "Gifts or not": [
+        "Presente ou não"
       ],
       "Give every custom attribute a name.": [
         "Dê um nome a cada atributo personalizado."
@@ -3066,6 +3255,12 @@
       "In stock": [
         "Em estoque"
       ],
+      "In the next 30 days": [
+        "Nos próximos 30 dias"
+      ],
+      "In the next 7 days": [
+        "Nos próximos 7 dias"
+      ],
       "In use": [
         "Em uso"
       ],
@@ -3128,6 +3323,12 @@
       ],
       "Invalid authentication credentials.": [
         "Credenciais de autenticação inválidas."
+      ],
+      "Invalid billing interval.": [
+        "Intervalo de cobrança inválido."
+      ],
+      "Invalid billing period.": [
+        "Período de cobrança inválido."
       ],
       "Invalid category.": [
         "Categoria inválida."
@@ -3206,6 +3407,9 @@
       ],
       "Invalid stock status.": [
         "Status de estoque inválido."
+      ],
+      "Invalid subscription.": [
+        "Assinatura inválida."
       ],
       "Invalid table name.": [
         "Nome de tabela inválido."
@@ -3302,6 +3506,9 @@
       ],
       "Keep me signed in": [
         "Manter-me conectado"
+      ],
+      "Keep renewals manual": [
+        "Manter renovações manuais"
       ],
       "Keep the original format": [
         "Manter o formato original"
@@ -3429,6 +3636,9 @@
       "Leave empty for free pickup.": [
         "Deixe vazio para retirada grátis."
       ],
+      "Leave empty to apply the discount to every renewal.": [
+        "Deixe vazio para aplicar o desconto em todas as renovações."
+      ],
       "Leave empty to create a guest order.": [
         "Deixe em branco para criar um pedido de visitante."
       ],
@@ -3489,6 +3699,15 @@
       "Limit purchases to 1 item per order": [
         "Limitar compras a 1 item por pedido"
       ],
+      "Limit subscription": [
+        "Limitar assinatura"
+      ],
+      "Limit to one active subscription": [
+        "Limitar a uma assinatura ativa"
+      ],
+      "Limit to one of any status": [
+        "Limitar a uma de qualquer situação"
+      ],
       "Limit to specific postcodes": [
         "Limitar a CEPs específicos"
       ],
@@ -3509,6 +3728,9 @@
       ],
       "Live": [
         "No ar"
+      ],
+      "Live address": [
+        "Endereço ao vivo"
       ],
       "Load a full page on every click in the menu, instead of swapping only the screen.": [
         "Carrega uma página inteira a cada clique no menu, em vez de trocar só a tela."
@@ -3638,6 +3860,9 @@
       ],
       "Manual refund": [
         "Reembolso manual"
+      ],
+      "Manual renewal": [
+        "Renovação manual"
       ],
       "Map of where the visitors came from": [
         "Mapa de onde vieram os visitantes"
@@ -3774,6 +3999,9 @@
       "Mobile app": [
         "Aplicativo móvel"
       ],
+      "Mode": [
+        "Modo"
+      ],
       "Moderating comments": [
         "Moderar comentários"
       ],
@@ -3827,6 +4055,9 @@
       ],
       "Month to date": [
         "Mês até hoje"
+      ],
+      "Monthly recurring revenue": [
+        "Receita recorrente mensal"
       ],
       "Monthly revenue target": [
         "Meta de receita mensal"
@@ -4029,6 +4260,18 @@
       "Next page": [
         "Próxima página"
       ],
+      "Next payment": [
+        "Próximo pagamento"
+      ],
+      "Next payment (latest)": [
+        "Próximo pagamento (mais distante)"
+      ],
+      "Next payment (soonest)": [
+        "Próximo pagamento (mais próximo)"
+      ],
+      "Next payment: %s": [
+        "Próximo pagamento: %s"
+      ],
       "No": [
         "Não"
       ],
@@ -4109,6 +4352,9 @@
       ],
       "No customers yet": [
         "Nenhum cliente ainda"
+      ],
+      "No discount": [
+        "Sem desconto"
       ],
       "No downloads.": [
         "Nenhum download."
@@ -4239,6 +4485,9 @@
       "No regions yet": [
         "Nenhuma região ainda"
       ],
+      "No renewals due in the next 30 days": [
+        "Nenhuma renovação nos próximos 30 dias"
+      ],
       "No reviews here": [
         "Nenhuma avaliação aqui"
       ],
@@ -4274,6 +4523,18 @@
       ],
       "No shipping zones yet": [
         "Nenhuma zona de entrega ainda"
+      ],
+      "No storewide plans yet": [
+        "Nenhum plano da loja ainda"
+      ],
+      "No subscriptions match your filters": [
+        "Nenhuma assinatura corresponde aos filtros"
+      ],
+      "No subscriptions selected.": [
+        "Nenhuma assinatura selecionada."
+      ],
+      "No subscriptions yet": [
+        "Nenhuma assinatura ainda"
       ],
       "No tags found": [
         "Nenhuma etiqueta encontrada"
@@ -4328,6 +4589,9 @@
       ],
       "Not connected to Google Analytics": [
         "Não está conectado ao Google Analytics."
+      ],
+      "Not gifts": [
+        "Não são presentes"
       ],
       "Not installed": [
         "Não instalado"
@@ -4446,6 +4710,9 @@
       "Number of Months": [
         "Número de meses"
       ],
+      "Number of billing periods; 0 renews until cancelled.": [
+        "Número de períodos de cobrança; 0 renova até ser cancelada."
+      ],
       "Numbered list": [
         "Lista numerada"
       ],
@@ -4467,6 +4734,9 @@
       "Older order #%s": [
         "Pedido mais antigo #%s"
       ],
+      "Oldest": [
+        "Mais antigas"
+      ],
       "Oldest first": [
         "Mais antigos primeiro"
       ],
@@ -4485,6 +4755,9 @@
       "One per line. Use * as a wildcard (80000*) and ... for a range (80000...82999).": [
         "Um por linha. Use * como curinga (80000*) e ... para uma faixa (80000...82999)."
       ],
+      "One time shipping": [
+        "Frete único"
+      ],
       "Online store": [
         "Loja virtual"
       ],
@@ -4497,6 +4770,9 @@
       "Only SELECT runs here, and the server caps how many rows come back.": [
         "Apenas SELECT roda aqui, e o servidor limita quantas linhas voltam."
       ],
+      "Only allow a customer to have one subscription to this product.": [
+        "Permite que cada cliente tenha só uma assinatura deste produto."
+      ],
       "Only paid orders": [
         "Somente pedidos pagos"
       ],
@@ -4505,6 +4781,9 @@
       ],
       "Only the first %d variations will be created.": [
         "Somente as primeiras %d variações serão criadas."
+      ],
+      "Only the methods whose gateway lets an admin change it are listed.": [
+        "Só aparecem os métodos cujo gateway permite a troca pelo administrador."
       ],
       "Only you see it, e.g. “South region” or “Local delivery”.": [
         "Só você vê, por exemplo “Região Sul” ou “Entrega local”."
@@ -4538,6 +4817,9 @@
       ],
       "Open in classic editor": [
         "Abrir no editor clássico"
+      ],
+      "Open in classic screen": [
+        "Abrir na tela clássica"
       ],
       "Open modal": [
         "Abrir modal"
@@ -4713,6 +4995,9 @@
       "Outside services and their keys": [
         "Serviços externos e suas chaves"
       ],
+      "Overdue": [
+        "Atrasado"
+      ],
       "Overlays": [
         "Sobreposições"
       ],
@@ -4776,6 +5061,9 @@
       "Parent category": [
         "Categoria ascendente"
       ],
+      "Parent order": [
+        "Pedido inicial"
+      ],
       "Part of its setup happens on its own screen.": [
         "Parte da configuração acontece na tela própria dele."
       ],
@@ -4818,11 +5106,17 @@
       "Payment providers": [
         "Provedores de pagamento"
       ],
+      "Payment retries": [
+        "Novas tentativas de pagamento"
+      ],
       "Payment via %s": [
         "Pagamento via %s"
       ],
       "Payment: %s": [
         "Pagamento: %s"
+      ],
+      "Payments": [
+        "Pagamentos"
       ],
       "Pending": [
         "Pendente"
@@ -4853,6 +5147,9 @@
       ],
       "Percentage discount": [
         "Desconto percentual"
+      ],
+      "Percentage off the product price": [
+        "Porcentagem de desconto no preço do produto"
       ],
       "Performance": [
         "Desempenho"
@@ -4892,6 +5189,21 @@
       ],
       "Plan": [
         "Plano"
+      ],
+      "Plan added": [
+        "Plano adicionado"
+      ],
+      "Plan deleted": [
+        "Plano excluído"
+      ],
+      "Plan updated": [
+        "Plano atualizado"
+      ],
+      "Plans": [
+        "Planos"
+      ],
+      "Plans customers can subscribe any product with, in the order the store shows them.": [
+        "Planos com que os clientes podem assinar qualquer produto, na ordem em que a loja os mostra."
       ],
       "Please complete the Turnstile challenge.": [
         "Por favor, complete o desafio da catraca."
@@ -5019,6 +5331,9 @@
       "Price": [
         "Preço"
       ],
+      "Price and billing": [
+        "Preço e cobrança"
+      ],
       "Price for all (%s)": [
         "Preço para todos (%s)"
       ],
@@ -5100,6 +5415,9 @@
       "Product not found": [
         "Produto não encontrado"
       ],
+      "Product price": [
+        "Preço do produto"
+      ],
       "Product restored": [
         "Produto restaurado"
       ],
@@ -5124,11 +5442,17 @@
       "Product updated": [
         "Produto atualizado"
       ],
+      "Product: %s": [
+        "Produto: %s"
+      ],
       "Products": [
         "Produtos"
       ],
       "Products are taxed by the rates of their class. The standard class always exists.": [
         "Os produtos são tributados pelas taxas da classe deles. A classe padrão sempre existe."
+      ],
+      "Products can still have plans of their own, set in the product editor.": [
+        "Os produtos ainda podem ter planos próprios, definidos no editor de produto."
       ],
       "Products in the file that match one in the store by ID or SKU are updated; otherwise they are skipped.": [
         "Produtos do arquivo que correspondem a um da loja por ID ou SKU são atualizados; os outros são ignorados."
@@ -5256,6 +5580,9 @@
       "Rates": [
         "Taxas"
       ],
+      "Reactivate": [
+        "Reativar"
+      ],
       "Read": [
         "Lido"
       ],
@@ -5321,6 +5648,15 @@
       ],
       "Recovery rate": [
         "Taxa de recuperação"
+      ],
+      "Recurring purchases, their schedule and their renewals.": [
+        "Compras recorrentes, seu cronograma e suas renovações."
+      ],
+      "Recurring revenue": [
+        "Receita recorrente"
+      ],
+      "Recurring total": [
+        "Total recorrente"
       ],
       "Redirection Count": [
         "Contagem de redirecionamentos"
@@ -5396,6 +5732,9 @@
       ],
       "Rejected": [
         "Rejeitado"
+      ],
+      "Related orders": [
+        "Pedidos relacionados"
       ],
       "Reload": [
         "Recarregar"
@@ -5490,6 +5829,21 @@
       "Renew the licence": [
         "Renovar a licença"
       ],
+      "Renewal": [
+        "Renovação"
+      ],
+      "Renewal order": [
+        "Pedido de renovação"
+      ],
+      "Renewal revenue": [
+        "Receita de renovações"
+      ],
+      "Renewals": [
+        "Renovações"
+      ],
+      "Renewals in the next 30 days": [
+        "Renovações nos próximos 30 dias"
+      ],
       "Replace": [
         "Substituir"
       ],
@@ -5553,6 +5907,12 @@
       "Reply to %s": [
         "Responder a %s"
       ],
+      "Report cache": [
+        "Cache dos relatórios"
+      ],
+      "Report cache failures": [
+        "Falhas do cache dos relatórios"
+      ],
       "Reports": [
         "Relatórios"
       ],
@@ -5609,6 +5969,12 @@
       ],
       "Restrict to store pages only": [
         "Restringir às páginas da loja"
+      ],
+      "Resubscribe order": [
+        "Pedido de reassinatura"
+      ],
+      "Resubscription": [
+        "Reassinatura"
       ],
       "Results come from WordPress.org. Only what you type is sent there.": [
         "Os resultados vêm do WordPress.org. Só o que você digita é enviado para lá."
@@ -5823,8 +6189,14 @@
       "Save password": [
         "Salvar senha"
       ],
+      "Save plan": [
+        "Salvar plano"
+      ],
       "Save rates": [
         "Salvar taxas"
+      ],
+      "Save subscription": [
+        "Salvar assinatura"
       ],
       "Save the keys": [
         "Salvar as chaves"
@@ -5838,6 +6210,9 @@
       "Save the quantity of %s": [
         "Salvar a quantidade de %s"
       ],
+      "Save the settings to create the address.": [
+        "Salve as configurações para gerar o endereço."
+      ],
       "Save zone": [
         "Salvar zona"
       ],
@@ -5846,6 +6221,9 @@
       ],
       "Saving": [
         "Salvando"
+      ],
+      "Schedule": [
+        "Cronograma"
       ],
       "Schedule sale": [
         "Agendar promoção"
@@ -5928,6 +6306,9 @@
       "Search for products above to add them to the order.": [
         "Busque produtos acima para adicioná-los ao pedido."
       ],
+      "Search for products above to add them to the subscription.": [
+        "Busque produtos acima para adicioná-los à assinatura."
+      ],
       "Search icons": [
         "Buscar ícones"
       ],
@@ -5939,6 +6320,9 @@
       ],
       "Search notices": [
         "Pesquisar avisos"
+      ],
+      "Search number, customer or e-mail": [
+        "Buscar número, cliente ou e-mail"
       ],
       "Search options": [
         "Buscar opções"
@@ -5984,6 +6368,9 @@
       ],
       "Search settings": [
         "Pesquisar configurações"
+      ],
+      "Search subscriptions": [
+        "Buscar assinaturas"
       ],
       "Search tables": [
         "Pesquisar tabelas"
@@ -6045,6 +6432,9 @@
       "Security check failed. Please try again or contact the site administrator.": [
         "A verificação de segurança falhou. Tente novamente ou entre em contato com o administrador do site."
       ],
+      "See subscriptions": [
+        "Ver assinaturas"
+      ],
       "See the products": [
         "Ver os produtos"
       ],
@@ -6083,6 +6473,9 @@
       ],
       "Select order #%s": [
         "Selecionar o pedido #%s"
+      ],
+      "Select subscription #%s": [
+        "Selecionar assinatura #%s"
       ],
       "Select the comment by %s": [
         "Selecionar o comentário de %s"
@@ -6360,6 +6753,21 @@
       "Sign out of every device?": [
         "Sair de todos os dispositivos?"
       ],
+      "Sign-up fee": [
+        "Taxa de adesão"
+      ],
+      "Sign-up fee (%s)": [
+        "Taxa de adesão (%s)"
+      ],
+      "Sign-up revenue": [
+        "Receita de adesões"
+      ],
+      "Sign-ups": [
+        "Adesões"
+      ],
+      "Sign-ups / cancellations this month": [
+        "Adesões / cancelamentos no mês"
+      ],
       "Signed in as": [
         "Conectado como"
       ],
@@ -6371,6 +6779,9 @@
       ],
       "Simple product": [
         "Produto simples"
+      ],
+      "Since %s": [
+        "Desde %s"
       ],
       "Site address": [
         "Endereço do site"
@@ -6429,6 +6840,9 @@
       "Something went wrong. Try again.": [
         "Algo deu errado. Tente novamente."
       ],
+      "Sorry, you are not allowed to edit this product.": [
+        "Você não tem permissão para editar este produto."
+      ],
       "Sorry, you are not allowed to manage this user.": [
         "Você não tem permissão para gerenciar este usuário."
       ],
@@ -6453,11 +6867,20 @@
       "Specific version to install (optional)": [
         "Versão específica para instalar (opcional)"
       ],
+      "Staging (renewals are manual)": [
+        "Cópia de testes (renovações manuais)"
+      ],
       "Standard": [
         "Padrão"
       ],
+      "Start": [
+        "Início"
+      ],
       "Start a navigation": [
         "Iniciar uma navegação"
+      ],
+      "Start date": [
+        "Data de início"
       ],
       "Start date for analytics (ISO 8601)": [
         "Data de início para análises (ISO 8601)"
@@ -6507,6 +6930,9 @@
       "Stock: %s": [
         "Estoque: %s"
       ],
+      "Stop renewing after": [
+        "Parar de renovar após"
+      ],
       "Storage": [
         "Armazenamento"
       ],
@@ -6555,6 +6981,72 @@
       "Submenu style": [
         "Estilo de submenu"
       ],
+      "Subscription": [
+        "Assinatura"
+      ],
+      "Subscription #%s": [
+        "Assinatura #%s"
+      ],
+      "Subscription #%s created": [
+        "Assinatura #%s criada"
+      ],
+      "Subscription action applied": [
+        "Ação da assinatura aplicada"
+      ],
+      "Subscription items": [
+        "Itens da assinatura"
+      ],
+      "Subscription not found": [
+        "Assinatura não encontrada"
+      ],
+      "Subscription options": [
+        "Opções da assinatura"
+      ],
+      "Subscription plans": [
+        "Planos de assinatura"
+      ],
+      "Subscription price": [
+        "Preço da assinatura"
+      ],
+      "Subscription start": [
+        "Início de assinatura"
+      ],
+      "Subscription status": [
+        "Situação da assinatura"
+      ],
+      "Subscription switch": [
+        "Troca de assinatura"
+      ],
+      "Subscription updated": [
+        "Assinatura atualizada"
+      ],
+      "Subscription: %s": [
+        "Assinatura: %s"
+      ],
+      "Subscriptions": [
+        "Assinaturas"
+      ],
+      "Subscriptions an order started, renewed, switched or resubscribed.": [
+        "Assinaturas que um pedido iniciou, renovou, trocou ou reassinou."
+      ],
+      "Subscriptions by product": [
+        "Assinaturas por produto"
+      ],
+      "Subscriptions in the period": [
+        "Assinaturas no período"
+      ],
+      "Subscriptions of this customer": [
+        "Assinaturas deste cliente"
+      ],
+      "Subscriptions show up here when a customer buys a subscription product.": [
+        "As assinaturas aparecem aqui quando um cliente compra um produto de assinatura."
+      ],
+      "Subscriptions to %s": [
+        "Assinaturas de %s"
+      ],
+      "Subscriptions: %s": [
+        "Assinaturas: %s"
+      ],
       "Subtotal": [
         "Subtotal"
       ],
@@ -6563,6 +7055,15 @@
       ],
       "Summary": [
         "Resumo"
+      ],
+      "Suspend": [
+        "Suspender"
+      ],
+      "Suspensions": [
+        "Suspensões"
+      ],
+      "Switch order": [
+        "Pedido de troca"
       ],
       "System": [
         "Sistema"
@@ -6711,6 +7212,9 @@
       "That site is already on the list.": [
         "Esse site já está na lista."
       ],
+      "The %s date of this subscription cannot be changed now.": [
+        "A data %s desta assinatura não pode ser alterada agora."
+      ],
       "The MeuMouse.com catalog could not be reached.": [
         "Não foi possível acessar o catálogo da MeuMouse.com."
       ],
@@ -6792,6 +7296,9 @@
       "The custom dashboard and the admin interface": [
         "O painel personalizado e a interface do admin"
       ],
+      "The customer is charged %1$s now, %2$s.": [
+        "O cliente é cobrado em %1$s agora, %2$s."
+      ],
       "The database explorer": [
         "O explorador do banco de dados"
       ],
@@ -6803,6 +7310,9 @@
       ],
       "The end date must be after the start date.": [
         "A data final deve ser posterior à data inicial."
+      ],
+      "The end must be after the next payment.": [
+        "O fim deve ser depois do próximo pagamento."
       ],
       "The extension could not be installed.": [
         "Não foi possível instalar a extensão."
@@ -6873,6 +7383,9 @@
       "The payment method does not support automatic refunds. Remember to return the money to the customer manually.": [
         "O método de pagamento não suporta reembolsos automáticos. Lembre-se de devolver o valor ao cliente manualmente."
       ],
+      "The payment method or the status of the subscription does not allow changing this date.": [
+        "O método de pagamento ou a situação da assinatura não permite alterar esta data."
+      ],
       "The people it applied to go back to the menu WordPress builds.": [
         "As pessoas a quem ele se aplicava voltam ao menu que o WordPress monta."
       ],
@@ -6902,6 +7415,9 @@
       ],
       "The reCAPTCHA could not be loaded.": [
         "Não foi possível carregar o reCAPTCHA."
+      ],
+      "The recurring total is recalculated when the subscription is saved.": [
+        "O total recorrente é recalculado quando a assinatura é salva."
       ],
       "The refund amount cannot exceed %s.": [
         "O valor do reembolso não pode ultrapassar %s."
@@ -6954,6 +7470,24 @@
       "The stored credentials are removed from this site. The data stays with Google.": [
         "As credenciais guardadas são removidas deste site. Os dados continuam no Google."
       ],
+      "The subscription could not be loaded.": [
+        "Não foi possível carregar a assinatura."
+      ],
+      "The subscription ends now and will not renew.": [
+        "A assinatura termina agora e não será renovada.",
+        "%d assinaturas terminam agora e não serão renovadas."
+      ],
+      "The subscription may have been deleted or you do not have permission to view it.": [
+        "A assinatura pode ter sido excluída ou você não tem permissão para vê-la."
+      ],
+      "The subscription stops renewing and ends when the period already paid for is over.": [
+        "A assinatura deixa de renovar e termina quando acabar o período já pago.",
+        "%d assinaturas deixam de renovar e terminam quando acabar o período já pago."
+      ],
+      "The subscription will be permanently deleted. This cannot be undone.": [
+        "A assinatura será excluída permanentemente. Isso não pode ser desfeito.",
+        "%d assinaturas serão excluídas permanentemente. Isso não pode ser desfeito."
+      ],
       "The tag name is required.": [
         "O nome da tag é obrigatório."
       ],
@@ -6990,6 +7524,9 @@
       "They will have to sign in again wherever they were.": [
         "A pessoa vai precisar entrar de novo em todos os lugares."
       ],
+      "This action is not available for this subscription.": [
+        "Esta ação não está disponível para esta assinatura."
+      ],
       "This attribute has no values yet.": [
         "Este atributo ainda não tem valores."
       ],
@@ -6998,6 +7535,12 @@
       ],
       "This comment will be deleted for good. There is no undo.": [
         "Este comentário será excluído definitivamente. Não há como desfazer."
+      ],
+      "This date must be after the start.": [
+        "Esta data deve ser depois do início."
+      ],
+      "This date must not be before the end of the trial.": [
+        "Esta data não pode ser antes do fim do teste."
       ],
       "This entry could not be loaded.": [
         "Não foi possível carregar esta entrada."
@@ -7025,6 +7568,9 @@
       ],
       "This is the key from the previous licence server. Activate it to move it to the new one.": [
         "Esta é a chave do servidor de licenças anterior. Ative-a para transferi-la para o novo."
+      ],
+      "This is the live store: renew automatically": [
+        "Esta é a loja ao vivo: renovar automaticamente"
       ],
       "This is the number of pageviews carried out by visitors from Search Engines.": [
         "Este é o número de visualizações de página realizadas por visitantes provenientes de mecanismos de busca."
@@ -7071,6 +7617,9 @@
       "This order can no longer be edited": [
         "Este pedido não pode mais ser editado"
       ],
+      "This payment method cannot be used for this subscription.": [
+        "Este método de pagamento não pode ser usado nesta assinatura."
+      ],
       "This payment method needs setup": [
         "Este método de pagamento precisa ser configurado"
       ],
@@ -7095,8 +7644,14 @@
       "This site does not need a licence.": [
         "Este site não precisa de licença."
       ],
+      "This site is a copy of the live store": [
+        "Este site é uma cópia da loja ao vivo"
+      ],
       "This site stops being reachable from here. Nothing on the other site changes.": [
         "Este site deixa de ser acessível daqui. Nada muda no outro site."
+      ],
+      "This subscription cannot be changed that way.": [
+        "Esta assinatura não pode ser alterada desse jeito."
       ],
       "This tool will generate realistic dummy analytics data for the last 2 months to help you test the analytics features.": [
         "Esta ferramenta irá gerar dados analíticos fictícios realistas para os últimos 2 meses, para ajudar você a testar os recursos analíticos."
@@ -7238,6 +7793,15 @@
       ],
       "Trend": [
         "Tendência"
+      ],
+      "Trial end": [
+        "Fim do teste"
+      ],
+      "Trial length": [
+        "Duração do teste"
+      ],
+      "Trial period": [
+        "Período do teste"
       ],
       "Try adjusting the search or date range.": [
         "Tente ajustar a busca ou o período."
@@ -7554,6 +8118,9 @@
       "Values of %s": [
         "Valores de %s"
       ],
+      "Values of the product data panels extensions describe to the plugin product editor, by panel and field.": [
+        "Valores dos painéis de dados do produto que as extensões descrevem ao editor de produtos do plugin, por painel e campo."
+      ],
       "Variable product": [
         "Produto variável"
       ],
@@ -7788,6 +8355,9 @@
       "What the image shows, for people who cannot see it.": [
         "O que a imagem mostra, para quem não pode vê-la."
       ],
+      "What the order is to WooCommerce Subscriptions: parent, renewal, switch, resubscribe, or empty.": [
+        "O que o pedido é para o WooCommerce Subscriptions: inicial, renovação, troca, reassinatura ou vazio."
+      ],
       "What the store aims to earn each calendar month. The dashboard measures the month against it; leave it at 0 to hide the target.": [
         "Quanto a loja pretende faturar em cada mês do calendário. O painel compara o mês com esse valor; deixe 0 para esconder a meta."
       ],
@@ -7805,6 +8375,9 @@
       ],
       "When": [
         "Quando"
+      ],
+      "When cancelled": [
+        "Quando cancelada"
       ],
       "When enabled, Flexify Dashboard will modernise the default login page.": [
         "Quando ativado, o Painel de Controle do Flexify modernizará a página de login padrão."
@@ -7865,6 +8438,18 @@
       ],
       "WooCommerce": [
         "WooCommerce"
+      ],
+      "WooCommerce Subscriptions": [
+        "WooCommerce Subscriptions"
+      ],
+      "WooCommerce Subscriptions found the store at %s. Here it renews every subscription manually and sends no e-mails, so no customer is charged from this copy.": [
+        "O WooCommerce Subscriptions encontrou a loja em %s. Aqui ele renova todas as assinaturas manualmente e não envia e-mails, então nenhum cliente é cobrado a partir desta cópia."
+      ],
+      "WooCommerce Subscriptions renews every subscription manually here and sends no e-mails, so no customer is charged from this copy.": [
+        "O WooCommerce Subscriptions renova todas as assinaturas manualmente aqui e não envia e-mails, então nenhum cliente é cobrado a partir desta cópia."
+      ],
+      "WooCommerce Subscriptions reports are not available.": [
+        "Os relatórios do WooCommerce Subscriptions não estão disponíveis."
       ],
       "WooCommerce database version": [
         "Versão do banco de dados do WooCommerce"
@@ -7929,6 +8514,9 @@
       "You are not allowed to change the store settings.": [
         "Você não tem permissão para alterar as configurações da loja."
       ],
+      "You are not allowed to change this subscription.": [
+        "Você não tem permissão para alterar esta assinatura."
+      ],
       "You are not allowed to delete this order.": [
         "Você não tem permissão para excluir este pedido."
       ],
@@ -7982,6 +8570,9 @@
       ],
       "Your changes to this product have not been saved.": [
         "As alterações neste produto não foram salvas."
+      ],
+      "Your changes to this subscription have not been saved.": [
+        "As alterações desta assinatura não foram salvas."
       ],
       "Your licence key": [
         "Sua chave de licença"

@@ -12475,6 +12475,982 @@ msgstr "Nome da zona"
 msgid "Zone saved"
 msgstr "Zona salva"
 
+#, javascript-format
+msgid "Uploading… %s"
+msgstr "Enviando… %s"
+
+msgid "Installing…"
+msgstr "Instalando…"
+
+msgid "Ready to install"
+msgstr "Pronto para instalar"
+
+msgid "Upload progress"
+msgstr "Progresso do envio"
+
+msgid "Upload another"
+msgstr "Enviar outro"
+
+#, javascript-format
+msgid "Deleting %s…"
+msgstr "Excluindo %s…"
+
+msgid "Convert Uploaded Images"
+msgstr "Converter imagens enviadas"
+
+msgid ""
+"JPG and PNG images uploaded to the media library are converted to this "
+"format, rotated as the camera took them and without their metadata. If the "
+"server can't create the chosen format, the other one is used; if it can "
+"create neither, or the converted file would be larger, the original is "
+"kept. GIFs keep their format."
+msgstr ""
+"Imagens JPG e PNG enviadas à biblioteca de mídia são convertidas para este "
+"formato, giradas como a câmera as registrou e sem os metadados. Se o "
+"servidor não conseguir criar o formato escolhido, o outro é usado; se não "
+"conseguir criar nenhum dos dois, ou se o arquivo convertido ficar maior, o "
+"original é mantido. GIFs mantêm o formato."
+
+msgid "Keep the original format"
+msgstr "Manter o formato original"
+
+msgid "AVIF (smallest files)"
+msgstr "AVIF (arquivos menores)"
+
+msgid "WebP"
+msgstr "WebP"
+
+msgid "Loading the screen"
+msgstr "Carregando a tela"
+
+msgid "Disable instant navigation"
+msgstr "Desativar navegação instantânea"
+
+msgid ""
+"Load a full page on every click in the menu, instead of swapping only the "
+"screen."
+msgstr ""
+"Carrega uma página inteira a cada clique no menu, em vez de trocar só a "
+"tela."
+
+msgid "Start a navigation"
+msgstr "Iniciar uma navegação"
+
+msgid "Finish the navigation"
+msgstr "Concluir a navegação"
+
+msgid "Product #%d"
+msgstr "Produto #%d"
+
+#: admin/src/Integrations/WooCommerce/ProductDataPanels.php
+msgid ""
+"Values of the product data panels extensions describe to the plugin product "
+"editor, by panel and field."
+msgstr ""
+"Valores dos painéis de dados do produto que as extensões descrevem ao "
+"editor de produtos do plugin, por painel e campo."
+
+#: admin/src/Integrations/WooCommerce/ProductDataPanels.php
+msgid "Sorry, you are not allowed to edit this product."
+msgstr "Você não tem permissão para editar este produto."
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:119
+msgid "%1$d renewal, %2$s"
+msgid_plural "%1$d renewals, %2$s"
+msgstr[0] "%1$d renovação, %2$s"
+msgstr[1] "%1$d renovações, %2$s"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:71
+msgid "%1$d-%2$s free trial"
+msgstr "teste grátis de %1$d (%2$s)"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:70
+msgid "%1$s subscription #%2$s?"
+msgstr "%1$s a assinatura #%2$s?"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:104
+msgid "%d ending at the end of the paid period"
+msgid_plural "%d ending at the end of the paid period"
+msgstr[0] "%d termina ao fim do período pago"
+msgstr[1] "%d terminam ao fim do período pago"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:313
+msgid "%d failed"
+msgid_plural "%d failed"
+msgstr[0] "%d falhou"
+msgstr[1] "%d falharam"
+
+#: app/src/modules/dashboard/cards/StoreSubscriptionsCard.vue:41
+msgid "%d renewal in 7 days"
+msgid_plural "%d renewals in 7 days"
+msgstr[0] "%d renovação em 7 dias"
+msgstr[1] "%d renovações em 7 dias"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:70
+msgid "%d renewals"
+msgstr "%d renovações"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:94
+msgid "%d subscription could not be updated"
+msgid_plural "%d subscriptions could not be updated"
+msgstr[0] "%d assinatura não pôde ser atualizada"
+msgstr[1] "%d assinaturas não puderam ser atualizadas"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:90
+msgid "%d subscription updated"
+msgid_plural "%d subscriptions updated"
+msgstr[0] "%d assinatura atualizada"
+msgstr[1] "%d assinaturas atualizadas"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:80
+msgid "%s off"
+msgstr "%s de desconto"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:181
+msgid "%s sign-up fee"
+msgstr "taxa de adesão de %s"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:80
+msgid "%s%% off"
+msgstr "%s%% de desconto"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:115
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:203
+msgid "0 for no trial."
+msgstr "0 para nenhum teste."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:134
+msgid ""
+"A renewal order awaiting payment is created and the customer is asked to "
+"pay it."
+msgstr ""
+"Um pedido de renovação aguardando pagamento é criado e o cliente é chamado "
+"a pagá-lo."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:547
+msgid ""
+"A subscription created here renews manually: the customer gets a renewal "
+"order to pay each period."
+msgstr ""
+"Uma assinatura criada aqui renova manualmente: o cliente recebe um pedido "
+"de renovação para pagar a cada período."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:340
+msgid "A subscription needs a start date."
+msgstr "Uma assinatura precisa de data de início."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:360
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:362
+msgid "Actions for subscription #%s"
+msgstr "Ações da assinatura #%s"
+
+#: app/src/modules/woocommerce/products/CouponsView.vue:221
+msgid "Active for how many payments"
+msgstr "Válido por quantos pagamentos"
+
+#: app/src/modules/dashboard/cards/StoreSubscriptionsCard.vue:39
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:101
+msgid "Active subscriptions"
+msgstr "Assinaturas ativas"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:377
+msgid "Add at least one product to the subscription."
+msgstr "Adicione ao menos um produto à assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:168
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:195
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:212
+msgid "Add plan"
+msgstr "Adicionar plano"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:411
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:250
+msgid "Add subscription"
+msgstr "Adicionar assinatura"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:482
+msgid ""
+"Admin turned on automatic renewals by changing payment method to \"%s\" in "
+"the dashboard."
+msgstr ""
+"O administrador ligou as renovações automáticas ao trocar o método de "
+"pagamento para \"%s\" no painel."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsCard.vue:35
+msgid "All subscriptions"
+msgstr "Todas as assinaturas"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:136
+msgid "An e-mail is sent to the customer now."
+msgstr "Um e-mail é enviado ao cliente agora."
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:481
+msgid "Any order"
+msgstr "Qualquer pedido"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:307
+msgid "Automatic"
+msgstr "Automática"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:195
+msgid "Back to subscriptions"
+msgstr "Voltar para assinaturas"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:98
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:197
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:426
+msgid "Billing interval"
+msgstr "Intervalo de cobrança"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:99
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:198
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:429
+msgid "Billing period"
+msgstr "Período de cobrança"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:32
+msgid "Cancel at the end of the paid period"
+msgstr "Cancelar ao fim do período pago"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:34
+msgid "Cancel immediately"
+msgstr "Cancelar imediatamente"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:34
+msgid "Cancel now"
+msgstr "Cancelar agora"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:58
+msgid "Cancellations"
+msgstr "Cancelamentos"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:519
+msgid "Change customer"
+msgstr "Trocar cliente"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:145
+msgid "Charge shipping only on the first order; renewals ship for free."
+msgstr "Cobra o frete só no primeiro pedido; as renovações têm frete grátis."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:382
+msgid "Check the dates of the schedule."
+msgstr "Confira as datas do cronograma."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:190
+msgid "Choose a date at least an hour from now."
+msgstr "Escolha uma data a pelo menos uma hora de agora."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:372
+msgid "Choose the customer of the subscription."
+msgstr "Escolha o cliente da assinatura."
+
+#: app/src/modules/settings-schema/fields/CopyUrlControl.vue:23
+msgid "Create a new address"
+msgstr "Gerar outro endereço"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:412
+msgid ""
+"Create a subscription by hand. It renews manually until a payment method is "
+"set."
+msgstr ""
+"Crie uma assinatura manualmente. Ela renova de forma manual até que um "
+"método de pagamento seja definido."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:418
+msgid "Create subscription"
+msgstr "Criar assinatura"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:131
+msgid ""
+"Customers can no longer choose it. Subscriptions already made with it keep "
+"their schedule."
+msgstr ""
+"Os clientes não poderão mais escolhê-lo. As assinaturas já feitas com ele "
+"mantêm o cronograma."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:350
+msgid "Dates must be in the Y-m-d H:i:s format, in UTC."
+msgstr "As datas devem estar no formato Y-m-d H:i:s, em UTC."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:355
+msgid "Dates other than the start must be at least an hour from now."
+msgstr "As datas, exceto o início, devem estar a pelo menos uma hora de agora."
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:125
+msgid "Day"
+msgstr "Dia"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:132
+msgid "Delete plan"
+msgstr "Excluir plano"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:130
+msgid "Delete this plan?"
+msgstr "Excluir este plano?"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:206
+msgid "Discount (%s)"
+msgstr "Desconto (%s)"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:135
+msgid "Do not limit"
+msgstr "Não limitar"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:108
+msgid ""
+"Each active subscription’s recurring total spread over the days of its "
+"billing cycle."
+msgstr ""
+"O total recorrente de cada assinatura ativa distribuído pelos dias do seu "
+"ciclo de cobrança."
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:195
+msgid "Edit plan"
+msgstr "Editar plano"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:411
+msgid "Edit subscription #%s"
+msgstr "Editar assinatura #%s"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:437
+msgid "Empty: renews until cancelled."
+msgstr "Vazio: renova até ser cancelada."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:95
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:180
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:237
+msgid "End"
+msgstr "Fim"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:123
+msgid "End date"
+msgstr "Data de fim"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:59
+msgid "Fixed amount off the product price"
+msgstr "Valor fixo de desconto no preço do produto"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:113
+msgid "Free trial"
+msgstr "Teste grátis"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:346
+msgid "Gift recipient"
+msgstr "Destinatário do presente"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:143
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:297
+msgid "Gifts"
+msgstr "Presentes"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:298
+msgid "Gifts or not"
+msgstr "Presente ou não"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:139
+msgid "In the next 30 days"
+msgstr "Nos próximos 30 dias"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:138
+msgid "In the next 7 days"
+msgstr "Nos próximos 7 dias"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:314
+msgid "Invalid billing interval."
+msgstr "Intervalo de cobrança inválido."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:310
+msgid "Invalid billing period."
+msgstr "Período de cobrança inválido."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:510
+#: admin/src/Rest/WooCommerceSubscriptions.php:1227
+msgid "Invalid subscription."
+msgstr "Assinatura inválida."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:257
+msgid "Keep renewals manual"
+msgstr "Manter renovações manuais"
+
+#: app/src/modules/woocommerce/products/CouponsView.vue:221
+msgid "Leave empty to apply the discount to every renewal."
+msgstr "Deixe vazio para aplicar o desconto em todas as renovações."
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:132
+msgid "Limit subscription"
+msgstr "Limitar assinatura"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:136
+msgid "Limit to one active subscription"
+msgstr "Limitar a uma assinatura ativa"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:137
+msgid "Limit to one of any status"
+msgstr "Limitar a uma de qualquer situação"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:110
+msgid "Live address"
+msgstr "Endereço ao vivo"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:134
+msgid "Manual renewal"
+msgstr "Renovação manual"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:109
+msgid "Mode"
+msgstr "Modo"
+
+#: app/src/modules/dashboard/cards/StoreSubscriptionsCard.vue:38
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:97
+msgid "Monthly recurring revenue"
+msgstr "Receita recorrente mensal"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:93
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:179
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:236
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:291
+msgid "Next payment"
+msgstr "Próximo pagamento"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:121
+msgid "Next payment (latest)"
+msgstr "Próximo pagamento (mais distante)"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:120
+msgid "Next payment (soonest)"
+msgstr "Próximo pagamento (mais próximo)"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:155
+msgid "Next payment: %s"
+msgstr "Próximo pagamento: %s"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:207
+msgid "No discount"
+msgstr "Sem desconto"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:116
+msgid "No renewals due in the next 30 days"
+msgstr "Nenhuma renovação nos próximos 30 dias"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:174
+msgid "No storewide plans yet"
+msgstr "Nenhum plano da loja ainda"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:369
+msgid "No subscriptions match your filters"
+msgstr "Nenhuma assinatura corresponde aos filtros"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:1185
+msgid "No subscriptions selected."
+msgstr "Nenhuma assinatura selecionada."
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:144
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:369
+msgid "No subscriptions yet"
+msgstr "Nenhuma assinatura ainda"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:144
+msgid "Not gifts"
+msgstr "Não são presentes"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:104
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:199
+msgid "Number of billing periods; 0 renews until cancelled."
+msgstr "Número de períodos de cobrança; 0 renova até ser cancelada."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:119
+msgid "Oldest"
+msgstr "Mais antigas"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:144
+msgid "One time shipping"
+msgstr "Frete único"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:133
+msgid "Only allow a customer to have one subscription to this product."
+msgstr "Permite que cada cliente tenha só uma assinatura deste produto."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:545
+msgid "Only the methods whose gateway lets an admin change it are listed."
+msgstr "Só aparecem os métodos cujo gateway permite a troca pelo administrador."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:110
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:186
+msgid "Open in classic screen"
+msgstr "Abrir na tela clássica"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:293
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:137
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:350
+msgid "Overdue"
+msgstr "Atrasado"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:58
+msgid "Parent order"
+msgstr "Pedido inicial"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:322
+msgid "Payment retries"
+msgstr "Novas tentativas de pagamento"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:310
+msgid "Payments"
+msgstr "Pagamentos"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:58
+msgid "Percentage off the product price"
+msgstr "Porcentagem de desconto no preço do produto"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:118
+msgid "Plan added"
+msgstr "Plano adicionado"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:142
+msgid "Plan deleted"
+msgstr "Plano excluído"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:118
+msgid "Plan updated"
+msgstr "Plano atualizado"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:248
+msgid "Plans"
+msgstr "Planos"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:166
+msgid ""
+"Plans customers can subscribe any product with, in the order the store "
+"shows them."
+msgstr ""
+"Planos com que os clientes podem assinar qualquer produto, na ordem em que "
+"a loja os mostra."
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:95
+msgid "Price and billing"
+msgstr "Preço e cobrança"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:77
+msgid "Product price"
+msgstr "Preço do produto"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:158
+msgid "Product: %s"
+msgstr "Produto: %s"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:174
+msgid "Products can still have plans of their own, set in the product editor."
+msgstr "Os produtos ainda podem ter planos próprios, definidos no editor de produto."
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:28
+msgid "Reactivate"
+msgstr "Reativar"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:245
+msgid "Recurring purchases, their schedule and their renewals."
+msgstr "Compras recorrentes, seu cronograma e suas renovações."
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:93
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:95
+msgid "Recurring revenue"
+msgstr "Receita recorrente"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:151
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:260
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:234
+msgid "Recurring total"
+msgstr "Total recorrente"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:266
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:267
+msgid "Related orders"
+msgstr "Pedidos relacionados"
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:360
+msgid "Renewal"
+msgstr "Renovação"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:59
+msgid "Renewal order"
+msgstr "Pedido de renovação"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:57
+msgid "Renewal revenue"
+msgstr "Receita de renovações"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:56
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:126
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:306
+msgid "Renewals"
+msgstr "Renovações"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:111
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:122
+msgid "Renewals in the next 30 days"
+msgstr "Renovações nos próximos 30 dias"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:112
+msgid "Report cache"
+msgstr "Cache dos relatórios"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:113
+msgid "Report cache failures"
+msgstr "Falhas do cache dos relatórios"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:61
+msgid "Resubscribe order"
+msgstr "Pedido de reassinatura"
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:362
+msgid "Resubscription"
+msgstr "Reassinatura"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:212
+msgid "Save plan"
+msgstr "Salvar plano"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:418
+msgid "Save subscription"
+msgstr "Salvar assinatura"
+
+#: app/src/modules/settings-schema/fields/CopyUrlControl.vue:22
+msgid "Save the settings to create the address."
+msgstr "Salve as configurações para gerar o endereço."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:287
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:424
+msgid "Schedule"
+msgstr "Cronograma"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:477
+msgid "Search for products above to add them to the subscription."
+msgstr "Busque produtos acima para adicioná-los à assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:283
+msgid "Search number, customer or e-mail"
+msgstr "Buscar número, cliente ou e-mail"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:282
+msgid "Search subscriptions"
+msgstr "Buscar assinaturas"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:113
+msgid "See subscriptions"
+msgstr "Ver assinaturas"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:323
+msgid "Select subscription #%s"
+msgstr "Selecionar assinatura #%s"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:108
+msgid "Sign-up fee"
+msgstr "Taxa de adesão"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:202
+msgid "Sign-up fee (%s)"
+msgstr "Taxa de adesão (%s)"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:55
+msgid "Sign-up revenue"
+msgstr "Receita de adesões"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:54
+msgid "Sign-ups"
+msgstr "Adesões"
+
+#: app/src/modules/dashboard/cards/StoreSubscriptionsCard.vue:49
+msgid "Sign-ups / cancellations this month"
+msgstr "Adesões / cancelamentos no mês"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:225
+msgid "Since %s"
+msgstr "Desde %s"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:109
+msgid "Staging (renewals are manual)"
+msgstr "Cópia de testes (renovações manuais)"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:91
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:177
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:235
+msgid "Start"
+msgstr "Início"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:122
+msgid "Start date"
+msgstr "Data de início"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:103
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:199
+msgid "Stop renewing after"
+msgstr "Parar de renovar após"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:89
+#: app/src/modules/woocommerce/orders/OrdersList.vue:480
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:184
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:231
+msgid "Subscription"
+msgstr "Assinatura"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:55
+msgid "Subscription #%s"
+msgstr "Assinatura #%s"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:334
+msgid "Subscription #%s created"
+msgstr "Assinatura #%s criada"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:167
+msgid "Subscription action applied"
+msgstr "Ação da assinatura aplicada"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:478
+msgid "Subscription items"
+msgstr "Itens da assinatura"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:192
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:194
+msgid "Subscription not found"
+msgstr "Assinatura não encontrada"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:123
+msgid "Subscription options"
+msgstr "Opções da assinatura"
+
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:166
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:175
+msgid "Subscription plans"
+msgstr "Planos de assinatura"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:97
+msgid "Subscription price"
+msgstr "Preço da assinatura"
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:359
+msgid "Subscription start"
+msgstr "Início de assinatura"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:277
+msgid "Subscription status"
+msgstr "Situação da assinatura"
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:361
+msgid "Subscription switch"
+msgstr "Troca de assinatura"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:365
+msgid "Subscription updated"
+msgstr "Assinatura atualizada"
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:387
+msgid "Subscription: %s"
+msgstr "Assinatura: %s"
+
+#: app/src/modules/dashboard/register.ts:79
+#: app/src/modules/woocommerce/analytics/AnalyticsApp.vue:33
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:150
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsCard.vue:33
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsCard.vue:38
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:245
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:320
+msgid "Subscriptions"
+msgstr "Assinaturas"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:120
+msgid "Subscriptions an order started, renewed, switched or resubscribed."
+msgstr "Assinaturas que um pedido iniciou, renovou, trocou ou reassinou."
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:142
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:146
+msgid "Subscriptions by product"
+msgstr "Assinaturas por produto"
+
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:81
+#: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:83
+msgid "Subscriptions in the period"
+msgstr "Assinaturas no período"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:342
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:180
+msgid "Subscriptions of this customer"
+msgstr "Assinaturas deste cliente"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:370
+msgid "Subscriptions show up here when a customer buys a subscription product."
+msgstr ""
+"As assinaturas aparecem aqui quando um cliente compra um produto de "
+"assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:181
+msgid "Subscriptions to %s"
+msgstr "Assinaturas de %s"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:114
+msgid "Subscriptions: %s"
+msgstr "Assinaturas: %s"
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:30
+msgid "Suspend"
+msgstr "Suspender"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:317
+msgid "Suspensions"
+msgstr "Suspensões"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:60
+msgid "Switch order"
+msgstr "Pedido de troca"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:335
+msgid "The %s date of this subscription cannot be changed now."
+msgstr "A data %s desta assinatura não pode ser alterada agora."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:135
+msgid "The customer is charged %1$s now, %2$s."
+msgstr "O cliente é cobrado em %1$s agora, %2$s."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:193
+msgid "The end must be after the next payment."
+msgstr "O fim deve ser depois do próximo pagamento."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:437
+msgid ""
+"The payment method or the status of the subscription does not allow "
+"changing this date."
+msgstr ""
+"O método de pagamento ou a situação da assinatura não permite alterar esta "
+"data."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:491
+msgid "The recurring total is recalculated when the subscription is saved."
+msgstr "O total recorrente é recalculado quando a assinatura é salva."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:185
+msgid "The subscription could not be loaded."
+msgstr "Não foi possível carregar a assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:65
+msgid "The subscription ends now and will not renew."
+msgid_plural "%d subscriptions end now and will not renew."
+msgstr[0] "A assinatura termina agora e não será renovada."
+msgstr[1] "%d assinaturas terminam agora e não serão renovadas."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:194
+msgid ""
+"The subscription may have been deleted or you do not have permission to "
+"view it."
+msgstr "A assinatura pode ter sido excluída ou você não tem permissão para vê-la."
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:60
+msgid ""
+"The subscription stops renewing and ends when the period already paid for "
+"is over."
+msgid_plural ""
+"%d subscriptions stop renewing and end when the period already paid for is "
+"over."
+msgstr[0] "A assinatura deixa de renovar e termina quando acabar o período já pago."
+msgstr[1] "%d assinaturas deixam de renovar e terminam quando acabar o período já pago."
+
+#: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:66
+msgid "The subscription will be permanently deleted. This cannot be undone."
+msgid_plural "%d subscriptions will be permanently deleted. This cannot be undone."
+msgstr[0] "A assinatura será excluída permanentemente. Isso não pode ser desfeito."
+msgstr[1] "%d assinaturas serão excluídas permanentemente. Isso não pode ser desfeito."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:751
+msgid "This action is not available for this subscription."
+msgstr "Esta ação não está disponível para esta assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:191
+msgid "This date must be after the start."
+msgstr "Esta data deve ser depois do início."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:192
+msgid "This date must not be before the end of the trial."
+msgstr "Esta data não pode ser antes do fim do teste."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:258
+msgid "This is the live store: renew automatically"
+msgstr "Esta é a loja ao vivo: renovar automaticamente"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:453
+msgid "This payment method cannot be used for this subscription."
+msgstr "Este método de pagamento não pode ser usado nesta assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:218
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:254
+msgid "This site is a copy of the live store"
+msgstr "Este site é uma cópia da loja ao vivo"
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:1237
+msgid "This subscription cannot be changed that way."
+msgstr "Esta assinatura não pode ser alterada desse jeito."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:92
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:178
+msgid "Trial end"
+msgstr "Fim do teste"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:115
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:203
+msgid "Trial length"
+msgstr "Duração do teste"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:116
+#: app/src/modules/woocommerce/subscriptions/PlansView.vue:204
+msgid "Trial period"
+msgstr "Período do teste"
+
+#: admin/src/Integrations/WooCommerce/SubscriptionOrders.php:76
+msgid ""
+"What the order is to WooCommerce Subscriptions: parent, renewal, switch, "
+"resubscribe, or empty."
+msgstr ""
+"O que o pedido é para o WooCommerce Subscriptions: inicial, renovação, "
+"troca, reassinatura ou vazio."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:95
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:354
+msgid "When cancelled"
+msgstr "Quando cancelada"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue:107
+msgid "WooCommerce Subscriptions"
+msgstr "WooCommerce Subscriptions"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:255
+msgid ""
+"WooCommerce Subscriptions found the store at %s. Here it renews every "
+"subscription manually and sends no e-mails, so no customer is charged from "
+"this copy."
+msgstr ""
+"O WooCommerce Subscriptions encontrou a loja em %s. Aqui ele renova todas "
+"as assinaturas manualmente e não envia e-mails, então nenhum cliente é "
+"cobrado a partir desta cópia."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:219
+msgid ""
+"WooCommerce Subscriptions renews every subscription manually here and sends "
+"no e-mails, so no customer is charged from this copy."
+msgstr ""
+"O WooCommerce Subscriptions renova todas as assinaturas manualmente aqui e "
+"não envia e-mails, então nenhum cliente é cobrado a partir desta cópia."
+
+#: admin/src/Rest/WooCommerceSubscriptionReports.php:144
+#: admin/src/Rest/WooCommerceSubscriptionReports.php:296
+msgid "WooCommerce Subscriptions reports are not available."
+msgstr "Os relatórios do WooCommerce Subscriptions não estão disponíveis."
+
+#: admin/src/Rest/WooCommerceSubscriptions.php:303
+#: admin/src/Rest/WooCommerceSubscriptions.php:446
+#: admin/src/Rest/WooCommerceSubscriptions.php:747
+#: admin/src/Rest/WooCommerceSubscriptions.php:1233
+msgid "You are not allowed to change this subscription."
+msgstr "Você não tem permissão para alterar esta assinatura."
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:95
+msgid "Your changes to this subscription have not been saved."
+msgstr "As alterações desta assinatura não foram salvas."
+
 #: admin/src/Rest/AdminNotices.php:70
 msgctxt "notice"
 msgid "Add New"
@@ -12519,56 +13495,3 @@ msgstr "Menus do admin"
 msgctxt "admin menu"
 msgid "Admin Notices"
 msgstr "Avisos do admin"
-
-#, javascript-format
-msgid "Uploading… %s"
-msgstr "Enviando… %s"
-
-msgid "Installing…"
-msgstr "Instalando…"
-
-msgid "Ready to install"
-msgstr "Pronto para instalar"
-
-msgid "Upload progress"
-msgstr "Progresso do envio"
-
-msgid "Upload another"
-msgstr "Enviar outro"
-
-#, javascript-format
-msgid "Deleting %s…"
-msgstr "Excluindo %s…"
-
-msgid "Convert Uploaded Images"
-msgstr "Converter imagens enviadas"
-
-msgid "JPG and PNG images uploaded to the media library are converted to this format, rotated as the camera took them and without their metadata. If the server can't create the chosen format, the other one is used; if it can create neither, or the converted file would be larger, the original is kept. GIFs keep their format."
-msgstr "Imagens JPG e PNG enviadas à biblioteca de mídia são convertidas para este formato, giradas como a câmera as registrou e sem os metadados. Se o servidor não conseguir criar o formato escolhido, o outro é usado; se não conseguir criar nenhum dos dois, ou se o arquivo convertido ficar maior, o original é mantido. GIFs mantêm o formato."
-
-msgid "Keep the original format"
-msgstr "Manter o formato original"
-
-msgid "AVIF (smallest files)"
-msgstr "AVIF (arquivos menores)"
-
-msgid "WebP"
-msgstr "WebP"
-
-msgid "Loading the screen"
-msgstr "Carregando a tela"
-
-msgid "Disable instant navigation"
-msgstr "Desativar navegação instantânea"
-
-msgid "Load a full page on every click in the menu, instead of swapping only the screen."
-msgstr "Carrega uma página inteira a cada clique no menu, em vez de trocar só a tela."
-
-msgid "Start a navigation"
-msgstr "Iniciar uma navegação"
-
-msgid "Finish the navigation"
-msgstr "Concluir a navegação"
-
-msgid "Product #%d"
-msgstr "Produto #%d"

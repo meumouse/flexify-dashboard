@@ -350,3 +350,9 @@ O Subscriptions não integra com o Analytics; tudo está nos relatórios legados
 - **Site duplicado:** o `woocommerce-data` traz as duas escolhas do aviso do plugin (manter as renovações manuais; tornar este o site ao vivo) como links com o nonce dele — montados com `add_query_arg()`, porque `wp_nonce_url()` escapa o `&` para HTML. A lista mostra o aviso com elas; o detalhe já avisava desde a Fase 3.
 - **Verificação de saúde:** continua na aba do plugin em Status (decisão A6), com a navegação da loja por cima.
 - **Verificado:** no PHP, a troca da URL gravada liga e desliga o modo cópia e os links saem sem escape; o fixture devolve a URL original. `vue-tsc`. e2e escritos: aviso na lista com os links do plugin; seção no relatório do sistema.
+
+### Fase 9 — Encerramento (em andamento)
+
+- `docs/woocommerce.md` ganhou a seção "Assinaturas": tela, rotas e por que cada uma existe, configurações, produtos e cupons, testes.
+- POT regenerado (estava atrasado em relação a trabalhos anteriores) e as 192 strings desta frente traduzidas para pt_BR à mão; `.mo` e JSON compilados. O passo de tradução automática do projeto (serviço externo) não foi usado.
+- **Falta:** `vite build`, `npm run check` (o teste de orçamento precisa da entrada `subscriptions` no manifesto) e o e2e completo (`e2e/woocommerce-subscriptions`) com e sem WooCommerce — esperando o Playwright de outra sessão liberar o site. O que ele apontar entra num commit de correção.
