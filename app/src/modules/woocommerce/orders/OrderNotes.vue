@@ -16,21 +16,24 @@ import { useWooApi } from '../api';
 import { orderKeys, useOrderNotes, useWooMutation } from '../queries';
 import { formatDate, relativeDate, safeHtml } from './orderFormat';
 
-/** The notes of an order: private notes, notes sent to the customer and system entries, newest first. */
-const props = defineProps<{ orderId: number }>();
+/**
+ * The notes of an order: private notes, notes sent to the customer and system entries, newest first.
+ * A subscription is an order with its own notes route, named by `resource`.
+ */
+const props = withDefaults(defineProps<{ orderId: number; resource?: 'orders' | 'subscriptions' }>(), { resource: 'orders' });
 
 const { wc } = useWooApi();
 const confirm = useConfirm();
 const toasts = useToasts();
-const notesQuery = useOrderNotes(() => props.orderId);
+const notesQuery = useOrderNotes(() => props.orderId, props.resource);
 const content = ref('');
 const toCustomer = ref(false);
 
 const addNote = useWooMutation<OrderNote, { note: string; customer_note: boolean }>(
-	(data) => wc.request<OrderNote>('POST', `orders/${props.orderId}/notes`, { ...data, added_by_user: true }),
+	(data) => wc.request<OrderNote>('POST', `${props.resource}/${props.orderId}/notes`, { ...data, added_by_user: true }),
 	() => [orderKeys.notes(props.orderId)],
 );
-const deleteNote = useWooMutation<unknown, number>((id) => wc.request('DELETE', `orders/${props.orderId}/notes/${id}?force=true`), () => [orderKeys.notes(props.orderId)]);
+const deleteNote = useWooMutation<unknown, number>((id) => wc.request('DELETE', `${props.resource}/${props.orderId}/notes/${id}?force=true`), () => [orderKeys.notes(props.orderId)]);
 
 const notes = computed(() => notesQuery.data.value ?? []);
 

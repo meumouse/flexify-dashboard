@@ -107,6 +107,35 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await expect.poll(() => stored(id).status).toBe('cancelled');
 	});
 
+	test('a subscription opens with its schedule and orders, and a pending renewal order is created', async ({ page }) => {
+		const errors = collectErrors(page);
+		const id = data.subscriptions.active;
+
+		await openAdmin(page, `${PATH}#/?search=e2e-assinante`);
+		await link(page, id).click();
+
+		await expect(page).toHaveURL(new RegExp(`#/subscription/${id}$`));
+		await expect(page.getByRole('heading', { name: `Subscription #${id}`, level: 1 })).toBeVisible();
+		await expect(page.getByRole('list', { name: 'Related orders' }).getByRole('link', { name: `#${data.renewal}` })).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+
+		const before = stored(id).orders.length;
+
+		await page.getByRole('button', { name: 'Actions' }).click();
+		await page.getByRole('menuitem', { name: 'Create pending renewal order' }).click();
+
+		await expect(page.getByText(/Order #\d+ created/)).toBeVisible();
+		expect(stored(id).orders.length).toBe(before + 1);
+		expect(errors).toEqual([]);
+	});
+
+	test('the plugin edit address opens the subscription here', async ({ page }) => {
+		await openAdmin(page, `${PATH}&action=edit&id=${data.subscriptions.pending_cancel}`);
+		await expect(page).toHaveURL(new RegExp(`#/subscription/${data.subscriptions.pending_cancel}$`));
+		await expect(page.getByRole('heading', { name: `Subscription #${data.subscriptions.pending_cancel}`, level: 1 })).toBeVisible();
+	});
+
 	test('the classic screen is one link away', async ({ page }) => {
 		await openAdmin(page, `${PATH}&fd_classic=1`);
 		await expect(page.locator(ROOT)).toHaveCount(0);

@@ -1,3 +1,5 @@
+import type { Order } from './types';
+
 /**
  * Rules of the subscription screens that need no framework: what a row of the list carries, the
  * tone of each status, what each action is called and how a subscription's items read in one line.
@@ -85,3 +87,70 @@ export function itemsSummary(items: SubscriptionRow['items'], more: string): str
 export function isDestructiveAction(action: SubscriptionAction): boolean {
 	return action === 'cancel' || action === 'cancel-now' || action === 'delete';
 }
+
+/** How an order relates to a subscription. */
+export type SubscriptionRelation = 'parent' | 'renewal' | 'switch' | 'resubscribe';
+
+/** An order of a subscription, as `subscriptions/{id}/context` lists them. */
+export interface RelatedOrder {
+	id: number;
+	number: string;
+	relation: SubscriptionRelation | string;
+	status: string;
+	status_label: string;
+	total: string;
+	currency: string;
+	date: string;
+}
+
+/** What `flexify-dashboard/v1/woocommerce/subscriptions/{id}/context` answers. */
+export interface SubscriptionContext {
+	row: SubscriptionRow;
+	/** The "Actions" menu of the plugin's edit screen: its own and those of extensions. */
+	order_actions: { value: string; label: string }[];
+	related_orders: RelatedOrder[];
+	/** Which dates the plugin lets change now (the gateway, the status and the payments decide). */
+	editable_dates: Record<'start' | 'trial_end' | 'next_payment' | 'end', boolean>;
+	payment: {
+		count: number;
+		failed: number;
+		suspensions: number;
+		supports: string[];
+		change_url: string;
+		retries: { id: number; order_id: number; status: string; date: string }[];
+	};
+	recipient: { id: number; name: string; email: string } | null;
+	customer: { avatar: string; profile_url: string };
+	classic_url: string;
+}
+
+/** What running an action of the "Actions" menu answers. */
+export interface SubscriptionActionResult {
+	messages: { type: 'success' | 'error'; text: string }[];
+	/** Orders the action created: a renewal, a parent order. */
+	orders: number[];
+	status: string;
+}
+
+/**
+ * Actions that take money or reach the customer, which the screen confirms first. "Process renewal"
+ * charges the payment method on file when the gateway renews automatically.
+ */
+export function actionNeedsConfirmation(action: string): boolean {
+	return action === 'wcs_process_renewal' || action.startsWith('wcs_customer_notification');
+}
+
+/** A subscription as `wc/v3/subscriptions/{id}` answers it: an order with a schedule. */
+export type Subscription = Order & {
+	parent_id: number;
+	billing_period: string;
+	billing_interval: number | string;
+	requires_manual_renewal?: boolean;
+	/** Dates in UTC (`2026-12-08T19:15:33`), empty when the subscription has none. */
+	start_date_gmt?: string;
+	trial_end_date_gmt?: string;
+	next_payment_date_gmt?: string;
+	last_payment_date_gmt?: string;
+	cancelled_date_gmt?: string;
+	end_date_gmt?: string;
+};

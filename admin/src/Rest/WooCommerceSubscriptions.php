@@ -191,6 +191,347 @@ class WooCommerceSubscriptions {
 				),
 			)
 		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions/(?P<id>\d+)/context',
+			array(
+				'methods' => 'GET',
+				'callback' => array( $this, 'get_context' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/woocommerce/subscriptions/(?P<id>\d+)/action',
+			array(
+				'methods' => 'POST',
+				'callback' => array( $this, 'run_subscription_action' ),
+				'permission_callback' => array( $this, 'can_edit' ),
+				'args' => array(
+					'action' => array(
+						'required' => true,
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_key',
+					),
+				),
+			)
+		);
+	}
+
+
+	/**
+	 * A subscription by the id in the route, or the error to answer with.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WC_Subscription|WP_Error
+	 */
+	private function get_subscription( WP_REST_Request $request ) {
+		$subscription = wcs_get_subscription( (int) $request->get_param( 'id' ) );
+
+		if ( ! $subscription instanceof WC_Subscription ) {
+			return new WP_Error( 'invalid_subscription', __( 'Invalid subscription.', 'flexify-dashboard' ), array( 'status' => 404 ) );
+		}
+
+		return $subscription;
+	}
+
+
+	/**
+	 * What the subscription screen needs beyond `wc/v3/subscriptions/{id}`: the row of the list (its
+	 * actions included), the actions of the plugin and of extensions, the related orders with what
+	 * each one is to the subscription, the payment counts and retries, and the gift recipient.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_context( WP_REST_Request $request ) {
+		$subscription = $this->get_subscription( $request );
+
+		if ( is_wp_error( $subscription ) ) {
+			return $subscription;
+		}
+
+		$editable_dates = array();
+
+		foreach ( array( 'start', 'trial_end', 'next_payment', 'end' ) as $type ) {
+			$editable_dates[ $type ] = (bool) $subscription->can_date_be_updated( $type );
+		}
+
+		return new WP_REST_Response(
+			array(
+				'row' => $this->prepare_row( $subscription ),
+				'order_actions' => $this->get_order_actions( $subscription ),
+				'related_orders' => $this->get_related_orders( $subscription ),
+				'editable_dates' => $editable_dates,
+				'payment' => array(
+					'count' => (int) $subscription->get_payment_count(),
+					'failed' => (int) $subscription->get_failed_payment_count(),
+					'suspensions' => (int) $subscription->get_suspension_count(),
+					'supports' => $this->get_payment_support( $subscription ),
+					'change_url' => $subscription->get_change_payment_method_url(),
+					'retries' => $this->get_retries( $subscription ),
+				),
+				'recipient' => $this->get_recipient( $subscription ),
+				'customer' => array(
+					'avatar' => $subscription->get_customer_id() ? get_avatar_url( $subscription->get_customer_id(), array( 'size' => 96 ) ) : '',
+					'profile_url' => $subscription->get_customer_id() ? admin_url( 'admin.php?page=wc-admin&path=/customers#/user/' . $subscription->get_customer_id() ) : '',
+				),
+				'classic_url' => $this->get_classic_url( $subscription ),
+			),
+			200
+		);
+	}
+
+
+	/**
+	 * The plugin's own edit screen for a subscription.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return string
+	 */
+	private function get_classic_url( WC_Subscription $subscription ) {
+		return add_query_arg( 'fd_classic', '1', $subscription->get_edit_order_url() );
+	}
+
+
+	/**
+	 * The actions of the subscription's "Actions" menu, as the plugin's edit screen builds it: its own
+	 * (process a renewal, create a pending renewal or parent order, send a reminder) and those other
+	 * extensions add for a subscription. WooCommerce's "send order details" are for orders, not here.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array List of value/label pairs.
+	 */
+	private function get_order_actions( WC_Subscription $subscription ) {
+		global $theorder;
+
+		$previous = $theorder;
+		$theorder = $subscription; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the filter's callbacks read it, as on the edit screen.
+
+		$actions = (array) apply_filters( 'woocommerce_order_actions', array(), $subscription ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+
+		$theorder = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
+		unset( $actions['send_order_details'], $actions['send_order_details_admin'], $actions['regenerate_download_permissions'] );
+
+		$list = array();
+
+		foreach ( $actions as $value => $label ) {
+			$list[] = array(
+				'value' => sanitize_key( $value ),
+				'label' => wp_strip_all_tags( html_entity_decode( (string) $label, ENT_QUOTES, 'UTF-8' ) ),
+			);
+		}
+
+		return $list;
+	}
+
+
+	/**
+	 * Orders of the subscription, newest first, each with what it is to it.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array
+	 */
+	private function get_related_orders( WC_Subscription $subscription ) {
+		$orders = array();
+
+		foreach ( array( 'parent', 'renewal', 'switch', 'resubscribe' ) as $type ) {
+			foreach ( $subscription->get_related_orders( 'ids', $type ) as $order_id ) {
+				$order = wc_get_order( $order_id );
+
+				if ( ! $order || $order instanceof WC_Subscription ) {
+					continue;
+				}
+
+				$created = $order->get_date_created();
+
+				$orders[] = array(
+					'id' => $order->get_id(),
+					'number' => (string) $order->get_order_number(),
+					'relation' => $type,
+					'status' => $order->get_status(),
+					'status_label' => wc_get_order_status_name( $order->get_status() ),
+					'total' => (string) $order->get_total(),
+					'currency' => $order->get_currency(),
+					'date' => $created ? $created->date( 'c' ) : '',
+				);
+			}
+		}
+
+		usort(
+			$orders,
+			static function ( $a, $b ) {
+				return strcmp( $b['date'], $a['date'] );
+			}
+		);
+
+		return $orders;
+	}
+
+
+	/**
+	 * Gateway features the subscription's payment method supports (all of them, when it is manual).
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return string[]
+	 */
+	private function get_payment_support( WC_Subscription $subscription ) {
+		// A manual subscription "supports" everything, scheduling by the gateway included, which it never does.
+		$features = $subscription->is_manual() ? array_diff( Subscriptions::GATEWAY_FEATURES, array( 'gateway_scheduled_payments' ) ) : Subscriptions::GATEWAY_FEATURES;
+
+		return array_values( array_filter( $features, array( $subscription, 'payment_method_supports' ) ) );
+	}
+
+
+	/**
+	 * Automatic retries of the last renewal order's payment, when the plugin retries failed payments.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array
+	 */
+	private function get_retries( WC_Subscription $subscription ) {
+		if ( ! class_exists( 'WCS_Retry_Manager' ) || ! \WCS_Retry_Manager::is_retry_enabled() ) {
+			return array();
+		}
+
+		$last = $subscription->get_last_order( 'ids', 'renewal' );
+
+		if ( ! $last ) {
+			return array();
+		}
+
+		$retries = array();
+
+		foreach ( (array) \WCS_Retry_Manager::store()->get_retries_for_order( $last ) as $retry ) {
+			$retries[] = array(
+				'id' => (int) $retry->get_id(),
+				'order_id' => (int) $retry->get_order_id(),
+				'status' => (string) $retry->get_status(),
+				'date' => gmdate( 'Y-m-d\TH:i:s\Z', (int) $retry->get_time() ),
+			);
+		}
+
+		return $retries;
+	}
+
+
+	/**
+	 * Who received the subscription as a gift, when it was one.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Subscription $subscription Subscription.
+	 * @return array|null
+	 */
+	private function get_recipient( WC_Subscription $subscription ) {
+		$user_id = (int) $subscription->get_meta( '_recipient_user' );
+
+		if ( ! $user_id ) {
+			return null;
+		}
+
+		$user = get_userdata( $user_id );
+
+		return array(
+			'id' => $user_id,
+			'name' => $user ? $user->display_name : '',
+			'email' => $user ? $user->user_email : '',
+		);
+	}
+
+
+	/**
+	 * Run one of the actions of the subscription's "Actions" menu, the way its edit screen runs them,
+	 * and answer with what came of it: the messages the plugin left for the admin, and the orders
+	 * created on the way (a renewal, a parent order).
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function run_subscription_action( WP_REST_Request $request ) {
+		$subscription = $this->get_subscription( $request );
+
+		if ( is_wp_error( $subscription ) ) {
+			return $subscription;
+		}
+
+		$action = (string) $request->get_param( 'action' );
+
+		if ( ! current_user_can( 'edit_post', $subscription->get_id() ) ) {
+			return new WP_Error( 'forbidden', __( 'You are not allowed to change this subscription.', 'flexify-dashboard' ), array( 'status' => 403 ) );
+		}
+
+		if ( ! in_array( $action, wp_list_pluck( $this->get_order_actions( $subscription ), 'value' ), true ) ) {
+			return new WP_Error( 'invalid_action', __( 'This action is not available for this subscription.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+		}
+
+		$orders_before = $subscription->get_related_orders( 'ids', 'any' );
+		$notices_key = '_wcs_admin_notices_' . get_current_user_id();
+		$notices_before = get_transient( $notices_key );
+
+		try {
+			do_action( 'woocommerce_order_action_' . $action, $subscription ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+		} catch ( Exception $e ) {
+			return new WP_Error( 'subscription_action_failed', $e->getMessage(), array( 'status' => 400 ) );
+		}
+
+		// The plugin leaves its messages for the next admin page; this answer is where they belong.
+		$messages = $this->take_new_notices( $notices_key, $notices_before );
+		$subscription = wcs_get_subscription( $subscription->get_id() );
+		$created = array_values( array_diff( $subscription->get_related_orders( 'ids', 'any' ), $orders_before ) );
+
+		return new WP_REST_Response(
+			array(
+				'messages' => $messages,
+				'orders' => array_map( 'intval', $created ),
+				'status' => $subscription->get_status(),
+			),
+			200
+		);
+	}
+
+
+	/**
+	 * The admin notices the plugin queued since `$before`, removed from its queue.
+	 *
+	 * @since 2.1.0
+	 * @param string $key Transient of the user's notices.
+	 * @param mixed $before The transient before the action ran.
+	 * @return array List of type/text pairs.
+	 */
+	private function take_new_notices( $key, $before ) {
+		$after = get_transient( $key );
+		$before = is_array( $before ) ? $before : array();
+		$messages = array();
+
+		if ( ! is_array( $after ) ) {
+			return $messages;
+		}
+
+		foreach ( $after as $type => $notices ) {
+			$known = isset( $before[ $type ] ) ? count( (array) $before[ $type ] ) : 0;
+
+			foreach ( array_slice( (array) $notices, $known ) as $notice ) {
+				$messages[] = array(
+					'type' => 'error' === $type ? 'error' : 'success',
+					'text' => trim( wp_strip_all_tags( html_entity_decode( (string) ( $notice['message'] ?? '' ), ENT_QUOTES, 'UTF-8' ) ) ),
+				);
+			}
+		}
+
+		$before ? set_transient( $key, $before, HOUR_IN_SECONDS ) : delete_transient( $key );
+
+		return $messages;
 	}
 
 

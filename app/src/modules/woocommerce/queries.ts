@@ -410,13 +410,19 @@ export function useOrderContext(id: MaybeRefOrGetter<number>) {
 	});
 }
 
-export function useOrderNotes(id: MaybeRefOrGetter<number>) {
+/**
+ * The notes of an order, or of another order type `wc/v3` gives a notes route (`subscriptions`).
+ *
+ * @param id Order id.
+ * @param resource The `wc/v3` collection the order is in.
+ */
+export function useOrderNotes(id: MaybeRefOrGetter<number>, resource: 'orders' | 'subscriptions' = 'orders') {
 	const { wc } = useWooApi();
 
 	return useQuery<OrderNote[]>({
 		key: () => orderKeys.notes(toValue(id)),
 		enabled: () => toValue(id) > 0,
-		query: ({ signal }) => wc.request<OrderNote[]>('GET', withQuery(`orders/${toValue(id)}/notes`, { type: 'any' }), undefined, { signal }),
+		query: ({ signal }) => wc.request<OrderNote[]>('GET', withQuery(`${resource}/${toValue(id)}/notes`, { type: 'any' }), undefined, { signal }),
 	});
 }
 

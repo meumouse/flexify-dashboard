@@ -32,6 +32,44 @@ class SubscriptionsPage extends ModernScreen {
 	public function __construct() {
 		add_action( 'load-woocommerce_page_wc-orders--shop_subscription', array( $this, 'maybe_take_over_hpos' ), 5 );
 		add_action( 'load-edit.php', array( $this, 'maybe_take_over_legacy' ) );
+		add_action( 'load-post.php', array( $this, 'maybe_redirect_legacy_edit' ) );
+	}
+
+
+	/**
+	 * The screen's address, with a route of its own in the hash.
+	 *
+	 * @since 2.1.0
+	 * @param string $route Hash route, e.g. `/subscription/12`.
+	 * @return string
+	 */
+	private function get_modern_url( $route = '/' ) {
+		return Subscriptions::get_list_url() . '#' . $route;
+	}
+
+
+	/**
+	 * Legacy subscription edit screen (post.php?post=12&action=edit): the subscription opens here.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function maybe_redirect_legacy_edit() {
+		if ( WooCommerce::is_hpos_enabled() || ! $this->can_take_over() ) {
+			return;
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+		// phpcs:enable
+
+		if ( ! $post_id || 'edit' !== $action || 'shop_subscription' !== get_post_type( $post_id ) ) {
+			return;
+		}
+
+		wp_safe_redirect( $this->get_modern_url( '/subscription/' . $post_id ) );
+		exit;
 	}
 
 
@@ -62,10 +100,18 @@ class SubscriptionsPage extends ModernScreen {
 			return;
 		}
 
-		// Adding and editing a subscription, and the list's own bulk actions and filters submitted as
-		// a form, stay with the plugin until the screen has its own.
-		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+		$subscription_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		// phpcs:enable
 
+		if ( 'edit' === $action && $subscription_id && 'GET' === $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			wp_safe_redirect( $this->get_modern_url( '/subscription/' . $subscription_id ) );
+			exit;
+		}
+
+		// Adding a subscription, and the list's own bulk actions and filters submitted as a form, stay
+		// with the plugin until the screen has its own.
 		if ( '' !== $action && '-1' !== $action ) {
 			return;
 		}

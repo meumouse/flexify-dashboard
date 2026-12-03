@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useConfirm } from '@/composables/useConfirm';
+import { RouterLink } from 'vue-router';
 import { useSelection } from '@/composables/useSelection';
-import { useToasts } from '@/composables/useToasts';
-import { __, _n, sprintf } from '@/core/i18n';
+import { __, sprintf } from '@/core/i18n';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -21,7 +20,8 @@ import SearchField from '../components/SearchField.vue';
 import { formatDate } from '../orders/orderFormat';
 import { useRouteFilters } from '../shared/routeFilters';
 import { useWooStore } from '../store';
-import { useSubscriptions, useSubscriptionsBulk, useSubscriptionsSummary } from './queries';
+import { useSubscriptions, useSubscriptionsSummary } from './queries';
+import { ACTION_ICONS, actionLabel, useSubscriptionStatusActions } from './useSubscriptionActions';
 
 /**
  * The store's subscriptions: status tabs with their counts, search, filters kept in the address,
@@ -45,8 +45,6 @@ const DEFAULT_FILTERS = {
 };
 
 const woo = useWooStore();
-const confirm = useConfirm();
-const toasts = useToasts();
 const { filters, setFilters } = useRouteFilters(DEFAULT_FILTERS);
 const subscriptions = woo.data.subscriptions;
 
@@ -91,7 +89,7 @@ const listParams = computed(() => ({
 
 const list = useSubscriptions(() => listParams.value);
 const summary = useSubscriptionsSummary();
-const bulk = useSubscriptionsBulk();
+const statusActions = useSubscriptionStatusActions();
 
 const rows = computed(() => list.data.value?.items ?? []);
 const firstLoad = computed(() => list.isPending.value);
@@ -176,36 +174,6 @@ function clearFilters(): void {
 
 const hasActiveFilters = computed(() => activeFilters.value.length > 0);
 
-/** What each action is called, on a row and in the selection bar. */
-function actionLabel(action: SubscriptionAction, row?: SubscriptionRow): string {
-	switch (action) {
-		case 'active':
-			return __('Reactivate');
-		case 'on-hold':
-			return __('Suspend');
-		case 'cancel':
-			return __('Cancel at the end of the paid period');
-		case 'cancel-now':
-			return row?.status === 'pending-cancel' ? __('Cancel now') : __('Cancel immediately');
-		case 'trash':
-			return __('Move to trash');
-		case 'untrash':
-			return __('Restore');
-		case 'delete':
-			return __('Delete permanently');
-	}
-}
-
-const ACTION_ICONS: Record<SubscriptionAction, string> = {
-	active: 'check-circle',
-	'on-hold': 'clock',
-	cancel: 'calendar',
-	'cancel-now': 'x-circle',
-	trash: 'trash',
-	untrash: 'undo',
-	delete: 'trash',
-};
-
 function rowActions(row: SubscriptionRow): DropdownItem[] {
 	const filtersOf: DropdownItem[] = [
 		...(row.customer.id ? [{ id: 'customer', label: __('Subscriptions of this customer'), icon: 'user' }] : []),
@@ -213,6 +181,7 @@ function rowActions(row: SubscriptionRow): DropdownItem[] {
 	];
 
 	return [
+		{ id: 'details', label: __('View details'), icon: 'receipt', to: `/subscription/${row.id}` },
 		{ id: 'classic', label: __('Open in classic screen'), icon: 'arrow-up-right', href: classicEditUrl(row.id) },
 		...filtersOf,
 		...(row.actions.length ? [{ id: 'sep', label: '', separator: true }] : []),
@@ -242,46 +211,10 @@ function onRowAction(row: SubscriptionRow, id: string): void {
 	}
 }
 
-/** Ask before what cannot be undone with one click: cancelling and deleting. */
-async function confirmAction(action: SubscriptionAction, count: number, row?: SubscriptionRow): Promise<boolean> {
-	if (!isDestructiveAction(action)) {
-		return true;
-	}
-
-	const messages: Partial<Record<SubscriptionAction, string>> = {
-		cancel: _n(
-			'The subscription stops renewing and ends when the period already paid for is over.',
-			'%d subscriptions stop renewing and end when the period already paid for is over.',
-			count,
-		),
-		'cancel-now': _n('The subscription ends now and will not renew.', '%d subscriptions end now and will not renew.', count),
-		delete: _n('The subscription will be permanently deleted. This cannot be undone.', '%d subscriptions will be permanently deleted. This cannot be undone.', count),
-	};
-
-	return confirm({
-		title: row ? sprintf(__('%1$s subscription #%2$s?'), actionLabel(action, row), row.number) : `${actionLabel(action)}?`,
-		message: sprintf(messages[action] ?? '', count),
-		confirmLabel: actionLabel(action, row),
-		danger: true,
-	});
-}
-
 async function runAction(action: SubscriptionAction, ids: number[] = selected.value, row?: SubscriptionRow): Promise<void> {
-	if (!ids.length || !(await confirmAction(action, ids.length, row))) {
-		return;
+	if ((await statusActions.run(action, ids, row)).length) {
+		clearSelection();
 	}
-
-	const { updated = [], failed = [] } = (await bulk.mutateAsync({ ids, action })) ?? {};
-
-	if (updated.length) {
-		toasts.success(sprintf(_n('%d subscription updated', '%d subscriptions updated', updated.length), updated.length));
-	}
-
-	if (failed.length) {
-		toasts.error(failed[0]?.message || '', { title: sprintf(_n('%d subscription could not be updated', '%d subscriptions could not be updated', failed.length), failed.length) });
-	}
-
-	clearSelection();
 }
 
 /** Actions for the selection: the ones at least one selected row allows (the server says which failed). */
@@ -362,7 +295,7 @@ const columns = computed<TableColumn[]>(() => [
 					size="sm"
 					:variant="isDestructiveAction(action) || action === 'trash' ? 'danger' : 'outline'"
 					:icon="ACTION_ICONS[action]"
-					:loading="bulk.isLoading.value"
+					:loading="statusActions.busy.value"
 					@click="runAction(action)"
 				>
 					{{ actionLabel(action) }}
@@ -381,7 +314,7 @@ const columns = computed<TableColumn[]>(() => [
 				</template>
 				<template #cell-subscription="{ row }">
 					<span class="flex min-w-0 flex-col">
-						<a :href="classicEditUrl(row.id)" class="inline-flex min-h-8 items-center font-medium text-ui-text hover:text-ui-primary">#{{ row.number }}</a>
+						<RouterLink :to="`/subscription/${row.id}`" class="inline-flex min-h-8 items-center font-medium text-ui-text hover:text-ui-primary">#{{ row.number }}</RouterLink>
 						<span class="truncate text-theme-xs text-ui-muted">{{ row.customer.name || row.customer.email || __('Guest') }}</span>
 					</span>
 				</template>

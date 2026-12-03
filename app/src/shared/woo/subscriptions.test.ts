@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isDestructiveAction, itemsSummary, subscriptionStatusTone } from './subscriptions';
+import { actionNeedsConfirmation, isDestructiveAction, itemsSummary, subscriptionStatusTone } from './subscriptions';
 
 describe('subscriptionStatusTone', () => {
 	it('is green while the subscription renews and red once it was cancelled', () => {
@@ -35,5 +35,13 @@ describe('isDestructiveAction', () => {
 		expect(isDestructiveAction('delete')).toBe(true);
 		expect(isDestructiveAction('on-hold')).toBe(false);
 		expect(isDestructiveAction('trash')).toBe(false);
+	});
+});
+
+describe('actionNeedsConfirmation', () => {
+	it('asks before charging or writing to the customer, not before creating a pending order', () => {
+		expect(actionNeedsConfirmation('wcs_process_renewal')).toBe(true);
+		expect(actionNeedsConfirmation('wcs_customer_notification_renewal')).toBe(true);
+		expect(actionNeedsConfirmation('wcs_create_pending_renewal')).toBe(false);
 	});
 });
