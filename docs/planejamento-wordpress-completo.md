@@ -55,7 +55,7 @@ Três achados da análise que entram na Fase 0:
 | Ferramentas → Saúde do site | `site-health.php`, aba Informações | PHP + JS | `wp-site-health/v1/tests/*` só para os testes assíncronos; testes diretos e `WP_Debug_Data` **sem rota** |
 | Ferramentas → Exportar / Apagar dados pessoais | `export-personal-data.php`, `erase-personal-data.php` | PHP (`WP_Privacy_Requests_Table`) + admin-ajax | pedidos são posts `user_request`; **sem rota**. O processamento por página já é JSON em `admin-ajax` |
 | Configurações → Geral, Escrita, Leitura, Discussão, Mídia, Links permanentes, Privacidade | `options-*.php` | PHP escrito à mão, gravado por `options.php` | `wp/v2/settings` cobre **cerca de 20 opções**; o resto **sem rota** (seção 2.2) |
-| Configurações → Conectores | `options-connectors.php` (novo na 7.0) | React do núcleo (cliente de IA) | fica nativo (WP3) |
+| Configurações → Conectores | `options-connectors.php` (novo na 7.0) | React do núcleo (cliente de IA) | ~~fica nativo (WP3)~~ — substituída em 03/12/2026, a pedido; ver "Conectores" na seção 8 |
 | Painel → Atualizações | `update-core.php` | PHP | **sem rota**; plugins e temas têm ações JSON em `admin-ajax` (`update-plugin`, `update-theme`) |
 | Links | `link-manager.php` | PHP; desligado por padrão desde a 3.5 | fica nativo (WP8) |
 | Rede (multisite) | `network/*`, `my-sites.php` | PHP | fora deste plano (WP6) |
@@ -505,6 +505,16 @@ Aprovadas em 02/12/2026 com as recomendações abaixo.
 - **Conferir as telas nativas por decisão dentro da casca** nas três larguras (Editor do site, Personalizar, Widgets, Fontes, Conectores): depende do e2e.
 - **Paridade da tela de plugins:** ações em massa de ativar, desativar e excluir, visões de obrigatórios e drop-ins, e as abas do WordPress.org além de "em destaque".
 - **Colunas de plugins nas taxonomias** (Fase 3) e **contagem antes de exportar** (Fase 8), registradas nas fases delas.
+
+### Conectores (depois do plano) ✅
+
+Pedido em 03/12/2026: a decisão WP3 deixava *Configurações → Conectores* nativa; ela passou a ser substituída. Editor do site, Personalizar, Widgets e Fontes continuam nativos.
+
+- **PHP:** `Pages\ConnectorsPage` (toma `options-connectors.php` e tira da página o app React do núcleo) e `Rest\Connectors` (só leitura). Os dados vêm do filtro que o núcleo usa para a tela dele; chave e senha nunca saem do servidor.
+- **Vue:** `modules/connectors` e as regras em `shared/wp/connectors.ts`. Credenciais gravadas por `wp/v2/settings`; plugin do provedor instalado e ativado pelas rotas de plugins do painel.
+- **Testes:** unidade (`connectors.test.ts` nos dois lugares), integração (`tests/integration/connectors.php`), e2e (`connectors.e2e.ts`).
+- **Não verificado de verdade:** instalar o plugin de um provedor e conectar com uma chave real de IA — o site de testes não tem conta em provedor nenhum. Os dois caminhos estão cobertos por testes de unidade com as respostas simuladas.
+- A matriz de cobertura passa a 36 telas substituídas e 24 nativas por decisão. A opção `use_modern_connectors` entra na lista das que ainda não têm interruptor na tela de configurações do plugin.
 
 ### Estado da verificação
 

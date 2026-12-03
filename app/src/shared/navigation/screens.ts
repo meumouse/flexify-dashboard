@@ -52,6 +52,7 @@ export const HOSTED_SCREENS: ScreenRule[] = [
 	{ name: 'site-settings', file: 'options-permalink.php' },
 	{ name: 'site-settings', file: 'options-privacy.php' },
 	{ name: 'site-settings', file: 'privacy-policy-guide.php' },
+	{ name: 'connectors', file: 'options-connectors.php' },
 	{ name: 'tools', file: 'tools.php' },
 	{ name: 'tools', file: 'import.php' },
 	{ name: 'tools', file: 'export.php' },

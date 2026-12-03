@@ -39,6 +39,8 @@ $taken = array(
 	'options-privacy.php'      => $pages . 'SiteSettingsPage',
 	'privacy-policy-guide.php' => $pages . 'SiteSettingsPage',
 
+	'options-connectors.php' => $pages . 'ConnectorsPage',
+
 	'edit-tags.php' => $pages . 'TaxonomiesPage',
 	'term.php'      => $pages . 'TaxonomiesPage',
 
@@ -75,7 +77,6 @@ $native = array(
 	'post-new.php'              => 'WP2: the block editor stays',
 	'site-editor.php'           => 'WP3: an editor',
 	'font-library.php'          => 'WP3: core React screen',
-	'options-connectors.php'    => 'WP3: core React screen',
 	'customize.php'             => 'WP3: an editor',
 	'custom-header.php'         => 'WP3: opens the Customizer',
 	'custom-background.php'     => 'WP3: opens the Customizer',

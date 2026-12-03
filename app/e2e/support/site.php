@@ -12,6 +12,9 @@
  *   post-url       print the address of the newest published post
  *   taxonomy on    register a taxonomy without a REST route (a mu-plugin), the way an older plugin would
  *   taxonomy off   delete the terms the specs created and remove the mu-plugin
+ *   connectors on  register three connectors the way a plugin would (a mu-plugin): one with an API key,
+ *                  one with an application password, one whose key is a constant
+ *   connectors off delete what the specs stored and remove the mu-plugin
  *   content on     create a post with three versions and a post type of the specs' own with a trashed item
  *   content off    delete both
  *   post <id>      print whether a post exists, its content, status and whether it is sticky
@@ -114,6 +117,60 @@ function flexify_dashboard_e2e_site_settings( bool $on ): void {
 		"\tadd_settings_field( 'fd_e2e_field', 'E2E plugin field', function () { echo '<input name=\"fd_e2e_field\">'; }, 'general' );\n" .
 		"} );\n"
 	);
+}
+
+/**
+ * Register the test connectors, or remove them and the credentials the specs stored.
+ *
+ * None is an AI provider: WordPress checks an AI key with the provider before keeping it, and the
+ * specs must not depend on somebody's account.
+ *
+ * @param bool $on Whether the specs are about to run.
+ */
+function flexify_dashboard_e2e_site_connectors( bool $on ): void {
+	$file = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-connectors.php';
+
+	delete_option( 'fd_e2e_service_api_key' );
+	delete_option( 'fd_e2e_site_credentials' );
+
+	if ( file_exists( $file ) ) {
+		unlink( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+	}
+
+	if ( ! $on ) {
+		return;
+	}
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+
+	$code = <<<'PHP'
+<?php
+// Written by the Flexify Dashboard end-to-end tests; removed when they finish.
+define( 'FD_E2E_FIXED_KEY', 'fixed-key-0000' );
+add_action( 'wp_connectors_init', function ( $registry ) {
+	$registry->register( 'fd-e2e-service', array(
+		'name'           => 'E2E Service',
+		'description'    => 'A service with an API key.',
+		'type'           => 'e2e_service',
+		'authentication' => array( 'method' => 'api_key', 'setting_name' => 'fd_e2e_service_api_key', 'credentials_url' => 'https://example.com/keys' ),
+	) );
+	$registry->register( 'fd-e2e-site', array(
+		'name'           => 'E2E Site',
+		'description'    => 'Another site, reached with an application password.',
+		'type'           => 'e2e_service',
+		'authentication' => array( 'method' => 'application_password', 'setting_name' => 'fd_e2e_site_credentials' ),
+	) );
+	$registry->register( 'fd-e2e-fixed', array(
+		'name'           => 'E2E Fixed',
+		'description'    => 'A service whose key is set in wp-config.php.',
+		'type'           => 'e2e_service',
+		'authentication' => array( 'method' => 'api_key', 'setting_name' => 'fd_e2e_fixed_api_key', 'constant_name' => 'FD_E2E_FIXED_KEY' ),
+	) );
+} );
+PHP;
+
+	file_put_contents( $file, $code . "
+" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 }
 
 /**
@@ -303,6 +360,11 @@ switch ( $flexify_dashboard_e2e_site_command ) {
 
 	case 'taxonomy':
 		flexify_dashboard_e2e_site_taxonomy( 'on' === ( $args[1] ?? '' ) );
+		flexify_dashboard_e2e_site_out( array( 'ok' => true ) );
+		break;
+
+	case 'connectors':
+		flexify_dashboard_e2e_site_connectors( 'on' === ( $args[1] ?? '' ) );
 		flexify_dashboard_e2e_site_out( array( 'ok' => true ) );
 		break;
 

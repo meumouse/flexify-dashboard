@@ -67,6 +67,7 @@ const CORE_SCREENS = [
 	{ path: 'update-core.php', mount: 'fd-updates-page' },
 	{ path: 'options-general.php', mount: 'fd-site-settings-page' },
 	{ path: 'options-reading.php', mount: 'fd-site-settings-page' },
+	{ path: 'options-connectors.php', mount: 'fd-connectors-page' },
 ];
 
 /** The plugin's own pages. The design system is there on a development site only, which the e2e site is. */

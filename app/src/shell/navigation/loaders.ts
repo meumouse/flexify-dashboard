@@ -25,6 +25,7 @@ export const SCREEN_LOADERS: Record<string, () => Promise<ScreenModule>> = {
 	posts: () => import('@/screens/posts'),
 	taxonomies: () => import('@/screens/taxonomies'),
 	'site-settings': () => import('@/screens/site-settings'),
+	connectors: () => import('@/screens/connectors'),
 	tools: () => import('@/screens/tools'),
 	'site-health': () => import('@/screens/site-health'),
 	privacy: () => import('@/screens/privacy'),
