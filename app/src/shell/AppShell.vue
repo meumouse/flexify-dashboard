@@ -223,7 +223,7 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 			</div>
 
 			<div class="fd-right-column">
-				<div class="flexify-dashboard-isolation fd-topbar sticky top-0 z-[9]">
+				<div class="flexify-dashboard-isolation fd-topbar">
 					<AppTopbar
 						ref="topbar"
 						:collapsed="collapsed"

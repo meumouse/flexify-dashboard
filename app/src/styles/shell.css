@@ -17,6 +17,24 @@
 }
 
 /*
+ * On desktop the top bar stays in view while the page scrolls. For the same reason as the z-index
+ * above, `sticky top-0` on the wrapper never applied, and the header inside it is sticky within a
+ * parent of its own height, which holds nothing. Below desktop the bar scrolls away: a phone already
+ * gives up its bottom edge to the tab bar.
+ */
+@media (width >= 64rem) {
+	.fd-topbar {
+		position: sticky;
+		top: 0;
+	}
+
+	/* What is scrolled into view or focused lands below the bar, not under it (WCAG 2.4.11). */
+	html:has(.fd-topbar) {
+		scroll-padding-top: 5.5rem;
+	}
+}
+
+/*
  * wp-admin moves between screens with full page loads. A cross-document view transition keeps the
  * sidebar and the top bar still while only the content changes, which is most of what makes a set
  * of pages feel like one app (modern-web-guidance, cross-document-transitions). Only for people who
