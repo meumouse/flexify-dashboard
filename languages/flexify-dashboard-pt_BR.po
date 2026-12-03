@@ -6892,8 +6892,8 @@ msgid "Notifications"
 msgstr "Notificações"
 
 #: app/src/shell/AppTopbar.vue:84
-msgid "Notifications (%d)"
-msgstr "Notificações (%d)"
+msgid "Notifications: %s"
+msgstr "Notificações: %s"
 
 #: admin/src/Pages/DummyDataPage.php:101
 msgid "Number of Months"

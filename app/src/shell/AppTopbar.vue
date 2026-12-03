@@ -20,12 +20,22 @@ import WpToolbar from './WpToolbar.vue';
  * On a phone it keeps only what fits a thumb's reach — search, notifications, the avatar — and the
  * WordPress toolbar scrolls sideways inside its own strip instead of widening the page.
  */
-defineProps<{
+const props = defineProps<{
 	collapsed: boolean;
 	searchEnabled: boolean;
 	notificationsCount: number;
 	notificationsOpen?: boolean;
 }>();
+
+/** What the bell's badge shows: the count, capped so it fits the dot. */
+const badge = computed(() => (props.notificationsCount > 9 ? '9+' : String(props.notificationsCount)));
+
+/**
+ * The bell's name carries the badge's own text, outside parentheses: a voice user says what they
+ * see ("Notifications 9"), and a name in parentheses is dropped when matched against the visible text
+ * (WCAG 2.5.3, the rule axe checks).
+ */
+const bellLabel = computed(() => (props.notificationsCount ? sprintf(__('Notifications: %s'), badge.value) : __('Notifications')));
 
 const emit = defineEmits<{ toggleSidebar: []; openDrawer: []; openSearch: []; openNotifications: [] }>();
 
@@ -94,13 +104,13 @@ const userLinks = computed<DropdownItem[]>(() => [
 			:aria-expanded="notificationsOpen"
 			aria-haspopup="dialog"
 			class="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
-			:aria-label="notificationsCount ? sprintf(__('Notifications (%d)'), notificationsCount) : __('Notifications')"
+			:aria-label="bellLabel"
 			data-testid="notifications-button"
 			@click="emit('openNotifications')"
 		>
 			<Icon icon="bell" :size="20" />
 			<span v-if="notificationsCount" class="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error-500 px-1 text-theme-2xs font-medium leading-none text-white" aria-hidden="true">
-				{{ notificationsCount > 9 ? '9+' : notificationsCount }}
+				{{ badge }}
 			</span>
 		</button>
 

@@ -6779,7 +6779,7 @@ msgid "Notifications"
 msgstr ""
 
 #: app/src/shell/AppTopbar.vue:84
-msgid "Notifications (%d)"
+msgid "Notifications: %s"
 msgstr ""
 
 #: admin/src/Pages/DummyDataPage.php:101

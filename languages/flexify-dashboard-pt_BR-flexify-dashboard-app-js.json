@@ -4428,8 +4428,8 @@
       "Notifications": [
         "Notificações"
       ],
-      "Notifications (%d)": [
-        "Notificações (%d)"
+      "Notifications: %s": [
+        "Notificações: %s"
       ],
       "Number of Months": [
         "Número de meses"
