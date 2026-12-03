@@ -59,6 +59,8 @@ class DatabaseExplorerPage {
             return;
         }
 
+        ScreenContext::own_page( $hook_suffix, array( 'entry' => $this->get_entry(), 'mount' => 'fd-database-page' ) );
+
         add_action( 'admin_head-' . $hook_suffix, array( $this, 'load_styles_and_scripts' ) );
     }
 

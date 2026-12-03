@@ -104,6 +104,16 @@ abstract class ModernScreen {
 		self::$taken_over = true;
 
 		add_filter( 'admin_body_class', array( $this, 'add_body_class' ) );
+
+		// The shell asked for the screen's data, not its page (see ScreenContext): the page still
+		// runs, all of it into a buffer, and the data is the whole answer.
+		if ( ScreenContext::is_requested() ) {
+			ScreenContext::begin();
+			add_action( 'admin_footer', array( $this, 'send_context' ), 0 );
+
+			return;
+		}
+
 		add_action( 'in_admin_header', array( $this, 'start_output_buffer' ), 999 );
 		add_action( 'admin_footer', array( $this, 'render_mount' ), 0 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
@@ -186,6 +196,50 @@ abstract class ModernScreen {
 		if ( null !== $boot ) {
 			self::print_json( $this->get_mount_id() . '-data', $boot );
 		}
+	}
+
+
+	/**
+	 * Answer with what {@see self::render_mount()} and {@see self::enqueue_assets()} would have put
+	 * on the page, as data.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function send_context() {
+		$json = array(
+			self::SCREEN_SCRIPT_ID => array(
+				'classic_url' => self::get_classic_url(),
+				'help'        => self::get_help(),
+			),
+		);
+
+		$boot = $this->get_boot_json();
+
+		if ( null !== $boot ) {
+			$json[ $this->get_mount_id() . '-data' ] = $boot;
+		}
+
+		ScreenContext::send(
+			array(
+				'entry' => $this->get_entry(),
+				'mount' => $this->get_mount_id(),
+				'attrs' => $this->get_script_attributes(),
+				'json'  => array_merge( $json, $this->get_extra_json() ),
+			)
+		);
+	}
+
+
+	/**
+	 * JSON blocks the screen prints besides its own (see {@see self::before_script()}), by element
+	 * id, for the answer that carries the screen as data.
+	 *
+	 * @since 2.1.0
+	 * @return array
+	 */
+	protected function get_extra_json() {
+		return array();
 	}
 
 

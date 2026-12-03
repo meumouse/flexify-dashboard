@@ -123,6 +123,17 @@ class CustomDashboardPage extends ModernScreen {
 
 
     /**
+     * The same widgets, for the answer that carries the screen as data.
+     *
+     * @since 2.1.0
+     * @return array
+     */
+    protected function get_extra_json() {
+        return array( Widgets::SCRIPT_ID => Widgets::get_widgets() );
+    }
+
+
+    /**
      * Gets dashboard data including widgets and styles.
      *
      * @since 2.0.0

@@ -270,6 +270,8 @@ class AdminNotices {
 			return;
 		}
 
+		\MeuMouse\Flexify_Dashboard\Pages\ScreenContext::own_page( $hook_suffix, array( 'entry' => self::get_entry(), 'mount' => 'flexify-dashboard-admin-notices-app' ) );
+
 		// WordPress fires `admin_head-{$hook_suffix}`, with a hyphen: with an underscore the screen
 		// loaded neither its script nor its stylesheet and stayed an empty mount point.
 		add_action( "admin_head-{$hook_suffix}", array( __CLASS__, 'load_styles' ) );

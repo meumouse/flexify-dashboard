@@ -82,6 +82,8 @@ class DesignSystemPage {
 			return;
 		}
 
+		ScreenContext::own_page( $hook_suffix, array( 'entry' => 'entries/design-system.ts', 'mount' => 'fd-design-system-app' ) );
+
 		add_action( "admin_head-{$hook_suffix}", array( __CLASS__, 'load_assets' ) );
 	}
 

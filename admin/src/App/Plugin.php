@@ -25,6 +25,7 @@ use MeuMouse\Flexify_Dashboard\Pages\ToolsPage;
 use MeuMouse\Flexify_Dashboard\Pages\SiteHealthPage;
 use MeuMouse\Flexify_Dashboard\Pages\ThemesPage;
 use MeuMouse\Flexify_Dashboard\Pages\ContentRedirects;
+use MeuMouse\Flexify_Dashboard\Pages\ScreenContext;
 use MeuMouse\Flexify_Dashboard\Pages\TaxonomiesPage;
 use MeuMouse\Flexify_Dashboard\Pages\SiteSettingsPage;
 use MeuMouse\Flexify_Dashboard\Pages\DatabaseExplorerPage;
@@ -255,6 +256,7 @@ class Plugin {
         new SiteHealthPage();
         new ThemesPage();
         new ContentRedirects();
+        new ScreenContext();
         new TaxonomiesPage();
         new SiteSettingsPage();
         new CustomCommentsPage();

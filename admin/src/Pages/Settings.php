@@ -74,6 +74,8 @@ class Settings {
 			return;
 		}
 
+		ScreenContext::own_page( self::$screen, array( 'entry' => self::get_entry(), 'mount' => 'fd-settings-app' ) );
+
 		add_action( 'admin_head-' . self::$screen, array( __CLASS__, 'load_styles' ) );
 		add_action( 'admin_head-' . self::$screen, array( __CLASS__, 'load_scripts' ) );
 	}

@@ -77,6 +77,8 @@ class CustomPluginsPage {
             return;
         }
 
+        ScreenContext::own_page( $hook_suffix, array( $this, 'get_screen_context' ) );
+
         add_action( 'admin_head-' . $hook_suffix, array( $this, 'load_styles' ) );
         add_action( 'admin_head-' . $hook_suffix, array( $this, 'load_scripts' ) );
     }
@@ -142,6 +144,28 @@ class CustomPluginsPage {
             'src'     => esc_url_raw( $base_url . 'app/dist/' . $script_name ),
             'type'    => 'module',
         ) );
+    }
+
+
+    /**
+     * The screen as data, for the shell to show it without a page load: what
+     * {@see self::load_scripts()} and {@see self::render_page()} print.
+     *
+     * @since 2.1.0
+     * @return array
+     */
+    public function get_screen_context() {
+        return array(
+            'entry' => $this->get_entry(),
+            'mount' => 'fd-plugins-page',
+            'json'  => array(
+                InstalledPlugins::SCRIPT_ID    => InstalledPlugins::all(),
+                ModernScreen::SCREEN_SCRIPT_ID => array(
+                    'classic_url' => admin_url( 'plugins.php' ),
+                    'help'        => ModernScreen::get_help(),
+                ),
+            ),
+        );
     }
 
 

@@ -55,6 +55,8 @@ class CustomActivityLogPage {
             return;
         }
 
+        ScreenContext::own_page( $hook_suffix, array( 'entry' => self::get_entry(), 'mount' => 'fd-activity-log-page' ) );
+
         add_action( 'admin_head-' . $hook_suffix, array( __CLASS__, 'load_styles' ) );
         add_action( 'admin_head-' . $hook_suffix, array( __CLASS__, 'load_scripts' ) );
     }

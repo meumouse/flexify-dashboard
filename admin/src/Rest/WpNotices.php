@@ -3,6 +3,7 @@
 namespace MeuMouse\Flexify_Dashboard\Rest;
 
 use MeuMouse\Flexify_Dashboard\App\Plugin;
+use MeuMouse\Flexify_Dashboard\Pages\ScreenContext;
 
 use DOMDocument;
 use DOMElement;
@@ -76,6 +77,23 @@ class WpNotices {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_action( 'in_admin_header', array( $this, 'capture_notices' ), -1 );
 		add_action( 'admin_print_footer_scripts', array( $this, 'print_notices' ), 1 );
+		add_filter( ScreenContext::JSON_FILTER, array( $this, 'add_to_screen_context' ) );
+	}
+
+
+	/**
+	 * Add the notices to the data answered for a screen the shell shows without a page load.
+	 *
+	 * @since 2.1.0
+	 * @param array $json JSON blocks, by element id.
+	 * @return array
+	 */
+	public function add_to_screen_context( $json ) {
+		if ( Plugin::is_shell_active() ) {
+			$json[ self::SCRIPT_ID ] = $this->get_notices();
+		}
+
+		return $json;
 	}
 
 
