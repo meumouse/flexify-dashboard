@@ -35,6 +35,15 @@ test('the connectors render in their groups, accessible and within the width', a
 	await expect(page.getByTestId('connectors-ai').locator('[data-connector="anthropic"]')).toBeVisible();
 	await expect(page.getByTestId('connectors-other').locator('[data-connector]')).toHaveCount(3);
 
+	// The providers WordPress registers carry their logo before their plugin is installed; a service
+	// that registered none gets the plug.
+	for (const provider of ['anthropic', 'google', 'openai']) {
+		await expect(card(page, provider).getByTestId('connector-logo')).toHaveAttribute('data-logo', provider);
+		await expect(card(page, provider).locator('[data-testid="connector-logo"] svg')).toBeVisible();
+	}
+
+	await expect(card(page, 'fd-e2e-service').getByTestId('connector-logo')).toHaveAttribute('data-logo', 'default');
+
 	// A key set in wp-config.php is said to be there, and offers nothing to change.
 	const fixed = card(page, 'fd-e2e-fixed');
 

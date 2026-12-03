@@ -128,6 +128,24 @@ describe('connectors screen', () => {
 		await vi.waitFor(() => expect(card('openai').querySelector('form')).not.toBeNull());
 	});
 
+	it('draws the logo the plugin registered, the one WordPress has for its own providers, or a plug', async () => {
+		const printed = answer({
+			connectors: [connector(), connector({ id: 'mistral', name: 'Mistral', logo_url: 'https://site.test/wp-content/plugins/mistral/logo.svg' }), connector({ id: 'acme', name: 'Acme', type: 'crm' })],
+		});
+
+		await show(printed, () => printed);
+
+		const logo = (id: string) => card(id).querySelector<HTMLElement>('[data-testid="connector-logo"]')!;
+
+		expect(logo('openai').dataset.logo).toBe('openai');
+		expect(logo('openai').querySelector('svg path')).not.toBeNull();
+		expect(logo('mistral').dataset.logo).toBe('registered');
+		expect(logo('mistral').querySelector('img')?.getAttribute('src')).toBe('https://site.test/wp-content/plugins/mistral/logo.svg');
+		expect(logo('acme').dataset.logo).toBe('default');
+		// Decorative: the name is beside it.
+		expect(logo('openai').getAttribute('aria-hidden')).toBe('true');
+	});
+
 	it('offers no write where the credentials are set on the server', async () => {
 		await show(answer({ connectors: [connector({ source: 'constant', connected: true })] }), () => answer({ connectors: [connector({ source: 'constant', connected: true })] }));
 

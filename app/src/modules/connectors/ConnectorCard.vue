@@ -4,7 +4,6 @@ import { useConfirm } from '@/composables/useConfirm';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import { canSubmit, connectorStep, humanizeType, isAiProvider, type Connector, type ConnectorsAnswer, type Credentials } from '@/shared/wp/connectors';
-import Avatar from '@/ui/Avatar.vue';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import FormField from '@/ui/FormField.vue';
@@ -12,6 +11,7 @@ import Input from '@/ui/Input.vue';
 import Link from '@/ui/Link.vue';
 import PasswordInput from '@/ui/PasswordInput.vue';
 import { useConnectorActions } from './api';
+import ConnectorLogo from './ConnectorLogo.vue';
 
 /**
  * One connector: what it is, where it stands, and the next step — its plugin first, then its
@@ -87,7 +87,7 @@ async function askThenDisconnect(): Promise<void> {
 <template>
 	<li class="flex flex-col gap-4 p-4 md:p-5" :data-connector="connector.id" :data-step="step">
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-3">
-			<Avatar :src="connector.logo_url" :name="connector.name" :size="40" />
+			<ConnectorLogo :id="connector.id" :url="connector.logo_url" />
 
 			<div class="min-w-0 flex-1 basis-56">
 				<h3 class="flex flex-wrap items-center gap-2 text-theme-sm font-medium text-ui-text">

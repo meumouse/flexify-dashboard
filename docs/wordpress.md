@@ -69,6 +69,7 @@ O formulário que desenha uma seção de configurações a partir de dados mora 
 - **Plugin do provedor:** instalar e ativar usam as rotas de plugins do painel (`plugin/install-repo`, `plugin/activate`). Quem não pode instalar vê quais plugins pedir a um administrador; com `DISALLOW_FILE_MODS`, a tela diz que eles entram pelo deploy.
 - **Plugin de IA** (`ai`): a faixa no topo dos provedores oferece instalar ou ativar e, ativo, leva às funções dele.
 - **Credencial fora do banco** (constante no `wp-config.php` ou variável de ambiente) é mostrada como tal e não pode ser alterada aqui.
+- **Logo** (`ConnectorLogo.vue`): a que o plugin registrou (`logo_url`); sem ela, para os serviços que o próprio WordPress registra (Anthropic, Google, OpenAI, Akismet), o desenho que o núcleo usa na tela dele, copiado como está — o plugin do provedor pode nem estar instalado ainda; para qualquer outro, um ícone genérico. É decorativa: o nome vem escrito ao lado.
 - **Akismet** só aparece depois de instalado, como na tela nativa.
 - **O que fica com a tela nativa:** um plugin pode dar ao seu conector uma interface própria em JavaScript (`registerConnector()` com `render`), que esta tela não hospeda. O conector aparece aqui com o que o registro diz dele; o resto está em `?fd_classic=1`.
 - **Opção:** `use_modern_connectors`, ligada por padrão. Em WordPress anterior ao 7.0 a tela não existe e nada é tomado.
