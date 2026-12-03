@@ -112,7 +112,7 @@ const open = computed({
 
 			<template v-else>
 				<img v-if="banner" :src="banner" alt="" class="aspect-[772/250] w-full rounded-xl object-cover" />
-				<PluginIcon v-else :src="current.icon" :size="64" />
+				<PluginIcon v-else :src="current.icon" :dark-src="current.plugin?.icon_dark" :size="64" />
 
 				<div class="rounded-xl border border-ui-border p-4">
 					<DescriptionList :items="facts" :columns="2" />

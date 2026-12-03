@@ -39,6 +39,9 @@
 	--color-gray-900: rgb(var(--fd-base-900) / 1);
 	--color-gray-950: rgb(var(--fd-base-950) / 1);
 
+	/* The Flexify Dashboard logo on a light surface; on a dark one it is white. Not customizable. */
+	--color-logo: #212529;
+
 	/* Legacy alias: zinc follows the neutral palette */
 	--color-zinc-0: rgb(var(--fd-base-0) / 1);
 	--color-zinc-25: rgb(var(--fd-base-25) / 1);

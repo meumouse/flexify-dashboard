@@ -31,6 +31,8 @@ export interface Plugin {
 	auto_update_enabled: boolean;
 	/** The sharpest icon the update check knows of; empty when the plugin has none. */
 	icon?: string;
+	/** The icon for the dark theme, when it differs; empty for almost every plugin. */
+	icon_dark?: string;
 	/** What "View details" opens; null when the plugin has no directory card. */
 	details_slug?: string | null;
 	/** Links the plugin adds next to "Deactivate", such as Settings. */

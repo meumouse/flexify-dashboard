@@ -118,7 +118,7 @@ function resizeByKey(event: KeyboardEvent): void {
 	>
 		<a :href="session.urls.admin" :class="['flex h-16 shrink-0 items-center gap-2 px-5', minified ? 'justify-center px-0' : '']" :aria-label="__('Dashboard')">
 			<img v-if="logo && !minified" :src="logo" alt="" class="h-6" />
-			<AssetIcon v-else name="flexify-dashboard" size="1.75rem" class="text-brand-500" />
+			<AssetIcon v-else name="flexify-dashboard" size="1.75rem" class="text-logo dark:text-white" />
 		</a>
 
 		<div v-if="favorites.length && !minified" class="mt-2 px-3">

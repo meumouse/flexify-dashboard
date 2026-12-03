@@ -81,6 +81,7 @@ class InstalledPlugins {
 				'deleted' => false,
 				'auto_update_enabled' => in_array( $plugin_file, $auto_updates, true ),
 				'icon' => self::pick_icon( $listing, $plugin_file ),
+				'icon_dark' => self::pick_dark_icon( $listing, $plugin_file ),
 				'details_slug' => $details_slug,
 				'action_links' => self::get_action_links( $plugin_file, $plugin_data ),
 				// The details link becomes our own button, so it is not listed twice.
@@ -179,6 +180,28 @@ class InstalledPlugins {
 		}
 
 		return '';
+	}
+
+
+	/**
+	 * The icon to draw on a dark interface, when it differs from the light one.
+	 *
+	 * Only this plugin's own icon has a dark counterpart; an icon from the listing is drawn as it is.
+	 *
+	 * @since 4.2.0
+	 * @param object|array|null $listing Update listing of the plugin.
+	 * @param string            $plugin_file Plugin file.
+	 * @return string
+	 */
+	private static function pick_dark_icon( $listing, $plugin_file ) {
+		$own_file = FLEXIFY_DASHBOARD_PLUGIN_PATH . 'flexify-dashboard.php';
+		$own_icon = esc_url_raw( plugins_url( 'assets/icons/flexify-dashboard-icon.svg', $own_file ) );
+
+		if ( self::pick_icon( $listing, $plugin_file ) !== $own_icon ) {
+			return '';
+		}
+
+		return esc_url_raw( plugins_url( 'assets/icons/flexify-dashboard-icon-dark.svg', $own_file ) );
 	}
 
 

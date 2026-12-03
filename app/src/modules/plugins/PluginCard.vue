@@ -109,7 +109,7 @@ function setActive(active: boolean): void {
 	>
 		<div :class="['flex flex-1 flex-col gap-3 p-5 transition-opacity', deleting ? 'opacity-40 grayscale' : '']" :inert="deleting">
 			<div class="flex items-start justify-between gap-3">
-				<PluginIcon :src="plugin.icon" />
+				<PluginIcon :src="plugin.icon" :dark-src="plugin.icon_dark" />
 				<Link v-if="host" :href="site" target="_blank" muted class="inline-flex min-w-0 items-center gap-1 text-theme-xs">
 					<span class="truncate">{{ host }}</span>
 					<Icon icon="arrow-up-right" :size="14" />
