@@ -17,6 +17,18 @@ export const SCREEN_LOADERS: Record<string, () => Promise<ScreenModule>> = {
 	users: () => import('@/screens/users'),
 	media: () => import('@/screens/media'),
 	comments: () => import('@/screens/comments'),
+	dashboard: () => import('@/screens/dashboard'),
+	posts: () => import('@/screens/posts'),
+	taxonomies: () => import('@/screens/taxonomies'),
+	'site-settings': () => import('@/screens/site-settings'),
+	tools: () => import('@/screens/tools'),
+	'site-health': () => import('@/screens/site-health'),
+	privacy: () => import('@/screens/privacy'),
+	updates: () => import('@/screens/updates'),
+	themes: () => import('@/screens/themes'),
+	'file-editor': () => import('@/screens/file-editor'),
+	'nav-menus': () => import('@/screens/nav-menus'),
+	plugins: () => import('@/screens/plugins'),
 };
 
 /**

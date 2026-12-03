@@ -24,15 +24,45 @@ export interface ScreenRule {
  * Arguments that mean the request is something else than showing a screen: the native screen asked
  * for by name, an action on a row, a signed link, a file download.
  */
-const NOT_A_SCREEN = ['fd_classic', 'action', 'action2', '_wpnonce', 'download', 'noheader'];
+const NOT_A_SCREEN = ['fd_classic', 'action', 'action2', '_wpnonce', 'download', 'noheader', 'import'];
 
 /** The screens hosted so far. A screen joins when its module reads everything it starts from at mount. */
 export const HOSTED_SCREENS: ScreenRule[] = [
 	{ name: 'users', file: 'users.php' },
 	// WordPress's own "Add user" address, which the server answers with the list and its dialog open.
 	{ name: 'users', file: 'user-new.php' },
+	{ name: 'users', file: 'profile.php' },
+	{ name: 'users', file: 'user-edit.php' },
 	{ name: 'media', file: 'upload.php' },
 	{ name: 'comments', file: 'edit-comments.php' },
+	{ name: 'dashboard', file: 'index.php' },
+	// Every post type but the store's; the server names the screen, and a product list is not this one.
+	{ name: 'posts', file: 'edit.php' },
+	{ name: 'taxonomies', file: 'edit-tags.php' },
+	// WordPress's own "Edit term" address, answered with the list and the term open.
+	{ name: 'taxonomies', file: 'term.php' },
+	{ name: 'site-settings', file: 'options-general.php' },
+	{ name: 'site-settings', file: 'options-writing.php' },
+	{ name: 'site-settings', file: 'options-reading.php' },
+	{ name: 'site-settings', file: 'options-discussion.php' },
+	{ name: 'site-settings', file: 'options-media.php' },
+	{ name: 'site-settings', file: 'options-permalink.php' },
+	{ name: 'site-settings', file: 'options-privacy.php' },
+	{ name: 'site-settings', file: 'privacy-policy-guide.php' },
+	{ name: 'tools', file: 'tools.php' },
+	{ name: 'tools', file: 'import.php' },
+	{ name: 'tools', file: 'export.php' },
+	{ name: 'site-health', file: 'site-health.php' },
+	{ name: 'privacy', file: 'export-personal-data.php' },
+	{ name: 'privacy', file: 'erase-personal-data.php' },
+	{ name: 'updates', file: 'update-core.php' },
+	{ name: 'themes', file: 'themes.php' },
+	// WordPress's own "Add theme" address, answered with the list and the search open.
+	{ name: 'themes', file: 'theme-install.php' },
+	{ name: 'file-editor', file: 'theme-editor.php' },
+	{ name: 'file-editor', file: 'plugin-editor.php' },
+	{ name: 'nav-menus', file: 'nav-menus.php' },
+	{ name: 'plugins', file: 'admin.php', page: 'plugin-manager' },
 ];
 
 /**

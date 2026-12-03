@@ -26,6 +26,78 @@ async function followMenu(page: Page, info: TestInfo, name: string): Promise<voi
 	}
 }
 
+/**
+ * Follow a link to an address, as a link anywhere on the page would be followed. The link is put on
+ * the page for the click: the menu does not reach every address, and where it sits depends on the width.
+ */
+async function follow(page: Page, path: string): Promise<void> {
+	await page.evaluate((href) => {
+		document.getElementById('fd-e2e-link')?.remove();
+
+		const link = document.createElement('a');
+
+		link.id = 'fd-e2e-link';
+		link.href = href;
+		link.textContent = 'e2e';
+		link.style.cssText = 'position:fixed;inset:0 auto auto 0;z-index:2147483647';
+		document.body.append(link);
+	}, `/wp-admin/${path}`);
+	await page.locator('#fd-e2e-link').click();
+}
+
+/** Every screen of WordPress itself the shell hosts, by an address of it and where it mounts. */
+const CORE_SCREENS = [
+	{ path: 'index.php', mount: 'fd-dashboard-page' },
+	{ path: 'edit.php', mount: 'fd-posts-page' },
+	{ path: 'edit.php?post_type=page', mount: 'fd-posts-page' },
+	{ path: 'edit-tags.php?taxonomy=category', mount: 'fd-taxonomies-page' },
+	{ path: 'upload.php', mount: 'fd-media-page' },
+	{ path: 'edit-comments.php', mount: 'fd-comments-page' },
+	{ path: 'themes.php', mount: 'fd-themes-page' },
+	// Not nav-menus.php: it only exists under a theme with menus, which the site's theme may not be.
+	// WordPress then answers with an error page, and the shell loads it as one.
+	{ path: 'admin.php?page=plugin-manager', mount: 'fd-plugins-page' },
+	{ path: 'users.php', mount: 'fd-users-page' },
+	{ path: 'profile.php', mount: 'fd-users-page' },
+	{ path: 'tools.php', mount: 'fd-tools-page' },
+	{ path: 'export.php', mount: 'fd-tools-page' },
+	{ path: 'site-health.php', mount: 'fd-site-health-page' },
+	{ path: 'export-personal-data.php', mount: 'fd-privacy-page' },
+	{ path: 'update-core.php', mount: 'fd-updates-page' },
+	{ path: 'options-general.php', mount: 'fd-site-settings-page' },
+	{ path: 'options-reading.php', mount: 'fd-site-settings-page' },
+];
+
+test('every WordPress screen the panel draws is reached without loading a page', async ({ page }) => {
+	test.setTimeout(240_000);
+
+	const errors = collectErrors(page);
+
+	await openAdmin(page, 'users.php');
+	await expect(page.getByRole('heading', { name: 'Users', level: 1 })).toBeVisible();
+	await mark(page);
+
+	for (const screen of CORE_SCREENS) {
+		await test.step(screen.path, async () => {
+			await follow(page, screen.path);
+
+			// The address first: it changes when the swap happens, and two screens in a row may share a
+			// mount point. It is the screen's own, plus whatever filters the screen adds (the dashboard does).
+			const wanted = new URL(`/wp-admin/${screen.path}`, page.url());
+
+			// Given time: Site Health runs its tests on the server before it answers, page load or not.
+			await expect(page).toHaveURL((shown) => shown.pathname === wanted.pathname && [...wanted.searchParams].every(([name, value]) => shown.searchParams.get(name) === value), { timeout: 40_000 });
+			await expect(page.locator(`#${screen.mount} h1`).first()).toBeVisible();
+			expect(await sameDocument(page), 'still the document that was loaded').toBe(true);
+			// One screen on the page: the previous one is gone, mount point and all.
+			expect(await page.locator('#wpcontent > *').count()).toBe(1);
+			await expectNoHorizontalScroll(page);
+		});
+	}
+
+	expect(errors).toEqual([]);
+});
+
 test('a menu link to another screen of the panel swaps the screen without loading a page', async ({ page }, info) => {
 	const errors = collectErrors(page);
 	const documents: string[] = [];
@@ -118,13 +190,14 @@ test('the bar at the top shows while the next screen is on its way', async ({ pa
 	await expect(bar).toBeHidden();
 });
 
-test('a screen the panel does not host still loads as a page', async ({ page }, info) => {
+test('a screen the panel does not host still loads as a page', async ({ page }) => {
 	await openAdmin(page, 'edit-comments.php');
 	await mark(page);
 
-	await followMenu(page, info, 'Posts');
+	// The post editor is WordPress's own page, scripts and all.
+	await follow(page, 'post-new.php');
 
-	await expect(page).toHaveURL(/edit\.php/);
+	await expect(page).toHaveURL(/post-new\.php/);
 	expect(await sameDocument(page)).toBe(false);
 });
 

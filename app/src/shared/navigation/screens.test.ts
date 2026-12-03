@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { entries } from '../../../build/entries';
+import { SCREEN_LOADERS } from '@/shell/navigation/loaders';
 import { HOSTED_SCREENS, resolveScreen, screenKey, type ScreenRule } from './screens';
 
 const ADMIN = 'https://site.test/wp-admin/';
@@ -28,6 +30,7 @@ describe('resolveScreen', () => {
 	});
 
 	it('tells menu pages apart by their page argument, and reads wp-admin/ as the dashboard', () => {
+		// Rules of the test's own, so it says what the resolver does and not what happens to be hosted.
 		const rules: ScreenRule[] = [
 			{ name: 'settings', file: 'admin.php', page: 'flexify-dashboard-settings' },
 			{ name: 'dashboard', file: 'index.php' },
@@ -48,8 +51,12 @@ describe('resolveScreen', () => {
 		expect(resolveScreen('https://site.test/wp-admin/users.php', 'https://site.test/blog/wp-admin/')).toBeNull();
 	});
 
-	it('hosts every screen under a name the build knows', () => {
-		expect(HOSTED_SCREENS.every((rule) => /^[a-z-]+$/.test(rule.name) && rule.file.endsWith('.php'))).toBe(true);
+	it('hosts every screen under a name the build has an entry and a loader for', () => {
+		const hosted = [...new Set(HOSTED_SCREENS.map((rule) => rule.name))].sort();
+
+		expect(hosted.filter((screen) => !(screen in entries))).toEqual([]);
+		expect(hosted).toEqual(Object.keys(SCREEN_LOADERS).sort());
+		expect(HOSTED_SCREENS.every((rule) => rule.file.endsWith('.php'))).toBe(true);
 	});
 });
 

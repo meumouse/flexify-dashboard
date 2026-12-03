@@ -9,6 +9,10 @@ import DashboardPage from '@/modules/dashboard/DashboardPage.vue';
 import { registerNativeCards } from '@/modules/dashboard/register';
 import { registerDeclarativeWidgets } from '@/widgets/register';
 
+// The card registry belongs to the document and refuses an id it already has, so the cards are
+// registered on the first visit only; later visits find them there.
+let registered = false;
+
 /**
  * Mount the screen on the element the PHP page printed, or the one the shell made for it.
  *
@@ -16,8 +20,11 @@ import { registerDeclarativeWidgets } from '@/widgets/register';
  * @returns The app, or `null` when the mount point is not on the page.
  */
 export function mount(options: ScreenOptions = {}) {
-	registerNativeCards();
-	registerDeclarativeWidgets();
+	if (!registered) {
+		registered = true;
+		registerNativeCards();
+		registerDeclarativeWidgets();
+	}
 
 	return mountScreen('fd-dashboard-page', DashboardPage, options);
 }
