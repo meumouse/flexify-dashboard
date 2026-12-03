@@ -517,4 +517,9 @@ Usuários (sessões), funções, plugins, construtor de menu, configurações (a
   - os contadores da lista de pedidos escondiam a dica enquanto carregavam, e a linha "Selecionar todos" só aparecia com as linhas: as duas coisas empurravam a lista. O esqueleto agora tem a altura de linha da escala, e a linha fica no lugar desde o início. O deslocamento caiu de 0,16 para perto de zero.
 - **Listas longas:** `defer-offscreen` (`content-visibility: auto` do 13º item em diante, com `contain-intrinsic-size`) nos cartões de plugins, na mídia e na lista do `Table` no celular.
 - **Documentação:** `componentes.md` reescrito para o kit Vue, `design-system.md`, `desenvolvimento.md` e AGENTS.md atualizados (seção de desempenho nova), `planejamento-frontend-react.md` marcado como substituído, changelog da 2.1.0.
+- **Achados pelo e2e de fechamento:**
+  - o nome do sino era "Notifications (1)", e o axe descarta o que está entre parênteses ao comparar o nome com o texto visível: toda tela com uma notificação falhava o WCAG 2.5.3. Agora é "Notifications: 1" (ou "9+", como o selo), com teste em `AppTopbar.test.ts`;
+  - comentários, mídia e usuários pediam uma folha de estilo com o nome da tela que o build nunca escreve (404), porque o Vite pendura o CSS no pedaço que elas compartilham. `Scripts` agora procura a folha nos imports estáticos quando a entrada não tem a sua;
+  - no desktop, uma barra do WordPress comprida (os tempos do Query Monitor) cobria o sino e o botão do modo escuro e tomava o clique. A faixa da barra agora é recortada em toda largura.
+- **e2e:** os specs da fase (casca, comentários, plugins, desempenho e os da loja), com e sem WooCommerce, passam, exceto o diálogo de enviar plugin, que não fecha com Esc, e um link sem nome no relatório de estoque. São de outras frentes e ficaram com elas.
 - **Ficou de fora:** o manifesto PWA (D4) não foi feito.
