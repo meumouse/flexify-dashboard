@@ -5,6 +5,7 @@ import SubscriptionsList from './SubscriptionsList.vue';
 export const routes: RouteRecordRaw[] = [
 	{ path: '/', component: SubscriptionsList },
 	{ path: '/new', component: () => import('./SubscriptionEditor.vue') },
+	{ path: '/plans', component: () => import('./PlansView.vue') },
 	// The backslash is doubled: in a plain string "\d" is just "d", and no numeric id would match.
 	{ path: '/subscription/:id(\\d+)', component: () => import('./SubscriptionDetails.vue') },
 	{ path: '/subscription/:id(\\d+)/edit', component: () => import('./SubscriptionEditor.vue') },

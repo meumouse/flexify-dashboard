@@ -211,6 +211,37 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await expectAccessible(page, '#fd-store-settings-page');
 	});
 
+	test('a storewide plan is added through the plugin and listed', async ({ page }) => {
+		await openAdmin(page, `${PATH}#/plans`);
+		await expect(page.getByRole('heading', { name: 'Subscription plans', level: 1 })).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+
+		const before = wpSubscriptions<{ plans: unknown[] }>('plans').plans.length;
+
+		await page.locator(ROOT).getByRole('button', { name: 'Add plan' }).first().click();
+		await page.getByLabel('Discount (%)').fill('10');
+		await page.getByRole('dialog').getByRole('button', { name: 'Add plan' }).click();
+
+		await expect(page.getByText('Plan added')).toBeVisible();
+		expect(wpSubscriptions<{ plans: unknown[] }>('plans').plans.length).toBe(before + 1);
+		await expect(page.getByRole('list', { name: 'Subscription plans' })).toContainText('10% off');
+	});
+
+	test('a recurring coupon lasts a number of payments', async ({ page }) => {
+		await openAdmin(page, 'edit.php?post_type=product#/coupons');
+		await page.getByRole('button', { name: 'Add coupon' }).first().click();
+		await page.getByLabel('Coupon code').fill('e2e-assinatura');
+		await page.getByRole('dialog').getByRole('combobox', { name: 'Discount type' }).click();
+		await page.getByRole('option', { name: 'Recurring Product % Discount' }).click();
+		await page.getByLabel(/^Amount/).fill('15');
+		await page.getByLabel('Active for how many payments').fill('3');
+		await page.getByRole('dialog').getByRole('button', { name: /Create coupon|Save coupon/ }).click();
+
+		await expect(page.getByText('Coupon created')).toBeVisible();
+		expect(wpSubscriptions<{ type: string; payments: string }>('coupon', 'e2e-assinatura')).toEqual({ type: 'recurring_percent', payments: '3' });
+	});
+
 	test('the classic screen is one link away', async ({ page }) => {
 		await openAdmin(page, `${PATH}&fd_classic=1`);
 		await expect(page.locator(ROOT)).toHaveCount(0);

@@ -9,6 +9,8 @@
  *                 known dates: one active (with a renewal order), one on hold, one pending cancellation
  *   data off      delete what `data on` created and put the options it changed back
  *   get <id>      print a subscription: status, dates, period, related orders, payment, note, billing city
+ *   coupon <code> print a coupon's discount type and the number of payments a recurring discount lasts
+ *   plans         print the storewide subscription plans
  *   plugin on|off activate or deactivate WooCommerce Subscriptions, printing whether it is active
  *
  * Every subscription is manual, so nothing the specs do can charge anyone. Kept apart from
@@ -41,6 +43,8 @@ function flexify_dashboard_e2e_subs_options(): array {
 		'woocommerce_subscriptions_enable_simple_subscription',
 		// The settings spec turns suspensions on.
 		'woocommerce_subscriptions_max_customer_suspensions',
+		// The plans spec adds a storewide plan.
+		'wcsatt_subscribe_to_cart_schemes',
 	);
 }
 
@@ -73,6 +77,13 @@ function flexify_dashboard_e2e_subs_delete(): void {
 
 	foreach ( $products as $product_id ) {
 		wp_delete_post( $product_id, true );
+	}
+
+	// The coupon the coupons spec creates.
+	$coupon_id = wc_get_coupon_id_by_code( 'e2e-assinatura' );
+
+	if ( $coupon_id ) {
+		wp_delete_post( $coupon_id, true );
 	}
 
 	$user = get_user_by( 'email', FLEXIFY_DASHBOARD_E2E_SUBS_EMAIL );
@@ -243,6 +254,21 @@ switch ( $flexify_dashboard_e2e_subs_command ) {
 				)
 				: array( 'status' => '' )
 		);
+		break;
+
+	case 'coupon':
+		$flexify_dashboard_e2e_coupon = new WC_Coupon( wc_get_coupon_id_by_code( (string) ( $args[1] ?? '' ) ) );
+
+		flexify_dashboard_e2e_subs_out(
+			array(
+				'type' => $flexify_dashboard_e2e_coupon->get_id() ? $flexify_dashboard_e2e_coupon->get_discount_type() : '',
+				'payments' => $flexify_dashboard_e2e_coupon->get_meta( '_wcs_number_payments' ),
+			)
+		);
+		break;
+
+	case 'plans':
+		flexify_dashboard_e2e_subs_out( array( 'plans' => array_values( (array) get_option( 'wcsatt_subscribe_to_cart_schemes', array() ) ) ) );
 		break;
 
 	case 'plugin':

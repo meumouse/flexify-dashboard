@@ -12,6 +12,7 @@ export const subscriptionKeys = {
 	summary: ['woo', 'subscriptions', 'summary'],
 	subscription: (id: number) => ['woo', 'subscriptions', 'item', id],
 	context: (id: number) => ['woo', 'subscriptions', 'context', id],
+	plans: ['woo', 'subscriptions', 'plans'],
 } satisfies Record<string, EntryKey | ((...args: never[]) => EntryKey)>;
 
 /**

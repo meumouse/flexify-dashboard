@@ -47,9 +47,10 @@ use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\ProductTransfer as WooCo
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\OrdersPage as WooCommerceOrdersPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\ProductsPage as WooCommerceProductsPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\SettingsPage as WooCommerceSettingsPage;
-use MeuMouse\Flexify_Dashboard\Pages\Analytics as AnalyticsPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\SubscriptionsPage as WooCommerceSubscriptionsPage;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\Subscriptions as WooCommerceSubscriptions;
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\SubscriptionProducts as WooCommerceSubscriptionProducts;
+use MeuMouse\Flexify_Dashboard\Pages\Analytics as AnalyticsPage;
 use MeuMouse\Flexify_Dashboard\Rest\Extensions;
 use MeuMouse\Flexify_Dashboard\Rest\LicenseManager;
 use MeuMouse\Flexify_Dashboard\Rest\ActivityLog as RestActivityLog;
@@ -95,8 +96,8 @@ use MeuMouse\Flexify_Dashboard\Rest\WooCommerceDashboard;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommercePayments;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceStatus;
-use MeuMouse\Flexify_Dashboard\Rest\WooCommerceMarketplace;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceSubscriptions as RestWooCommerceSubscriptions;
+use MeuMouse\Flexify_Dashboard\Rest\WooCommerceMarketplace;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceProducts;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use MeuMouse\Flexify_Dashboard\Utility\ThemeTokens;
@@ -293,13 +294,12 @@ class Plugin {
         new WooCommercePayments();
         new WooCommerceStatus();
         new WooCommerceMarketplace();
-        new PostEditorMeta();
-        new PostEditorSEO();
         new WooCommerceSubscriptions();
         new WooCommerceSubscriptionsPage();
         new RestWooCommerceSubscriptions();
-        new WooCommerceSubscriptions();
-        new WooCommerceSubscriptionsPage();
+        new WooCommerceSubscriptionProducts();
+        new PostEditorMeta();
+        new PostEditorSEO();
         new Collaboration();
         new RankMathDashboardWidget();
     }

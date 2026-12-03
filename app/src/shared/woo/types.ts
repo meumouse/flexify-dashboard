@@ -110,15 +110,11 @@ export type StoreData = {
 	capabilities: Partial<Record<StoreCapability, boolean>>;
 	/** The shop itself, for what goes out with its name on it: a printed order */
 	store?: { name: string; address: string[]; email: string };
+	/** WooCommerce Subscriptions, when it is active (`Integrations\WooCommerce\Subscriptions`). */
+	subscriptions?: SubscriptionsData;
 	urls: StoreUrls;
 };
 
-/** A custom field of a product or order, as `wc/v3` lists them. */
-	/** WooCommerce Subscriptions, when it is active (`Integrations\WooCommerce\Subscriptions`). */
-	subscriptions?: SubscriptionsData;
-export interface MetaData {
-	id?: number;
-	key: string;
 /** What the subscription screens read when they start. */
 export type SubscriptionsData = {
 	version: string;
@@ -133,6 +129,8 @@ export type SubscriptionsData = {
 	/** Enabled gateway id → the subscription features it supports. */
 	gateways: Record<string, string[]>;
 	urls: Partial<Record<'settings' | 'reports', string>>;
+	/** The plugin's coupon types: sign-up fee and recurring discounts. */
+	coupon_types?: Option[];
 };
 
 export type SubscriptionsModule =
@@ -145,6 +143,10 @@ export type SubscriptionsModule =
 	| 'variable_subscription'
 	| 'downloads';
 
+/** A custom field of a product or order, as `wc/v3` lists them. */
+export interface MetaData {
+	id?: number;
+	key: string;
 	value: unknown;
 }
 
@@ -313,7 +315,8 @@ export type Attribute = {
 	has_archives: boolean;
 };
 
-export type CouponType = 'percent' | 'fixed_cart' | 'fixed_product';
+/** WooCommerce's types, and WooCommerce Subscriptions' when it is active. */
+export type CouponType = 'percent' | 'fixed_cart' | 'fixed_product' | 'sign_up_fee' | 'sign_up_fee_percent' | 'recurring_fee' | 'recurring_percent';
 
 export type Coupon = {
 	id: number;
@@ -337,6 +340,7 @@ export type Coupon = {
 	excluded_product_categories?: number[];
 	email_restrictions?: string[];
 	status?: string;
+	meta_data?: MetaData[];
 };
 
 export type BulkResult = {

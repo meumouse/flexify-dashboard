@@ -20,6 +20,21 @@ export interface CouponForm {
 	usage_limit: string;
 	usage_limit_per_user: string;
 	email_restrictions: string;
+	/** WooCommerce Subscriptions: how many renewals a recurring discount lasts; empty for all of them. */
+	number_payments: string;
+}
+
+/** The meta key WooCommerce Subscriptions keeps a recurring coupon's number of payments in. */
+export const NUMBER_PAYMENTS_KEY = '_wcs_number_payments';
+
+/** Whether the amount of a discount type is a percentage (WooCommerce's and Subscriptions' `*_percent`). */
+export function isPercentType(type: string): boolean {
+	return type === 'percent' || type.endsWith('_percent');
+}
+
+/** Whether a discount type applies to renewals, where Subscriptions lets it last a number of payments. */
+export function isRecurringType(type: string): boolean {
+	return type === 'recurring_fee' || type === 'recurring_percent';
 }
 
 export const emptyCouponForm = (): CouponForm => ({
@@ -37,6 +52,7 @@ export const emptyCouponForm = (): CouponForm => ({
 	usage_limit: '',
 	usage_limit_per_user: '',
 	email_restrictions: '',
+	number_payments: '',
 });
 
 const optional = (value: number | null | undefined): string => (value === null || value === undefined ? '' : String(value));
@@ -61,6 +77,7 @@ export function couponForm(coupon: Coupon, localize: (value: string) => string):
 		usage_limit: optional(coupon.usage_limit),
 		usage_limit_per_user: optional(coupon.usage_limit_per_user),
 		email_restrictions: (coupon.email_restrictions ?? []).join(', '),
+		number_payments: String(coupon.meta_data?.find((entry) => entry.key === NUMBER_PAYMENTS_KEY)?.value ?? ''),
 	};
 }
 
@@ -83,6 +100,10 @@ export function couponPayload(form: CouponForm, toDecimal: (value: string) => st
 			.split(',')
 			.map((email) => email.trim())
 			.filter(Boolean),
+		// Only a recurring discount lasts a number of payments; any other type clears it.
+		...(isRecurringType(form.discount_type) || form.number_payments !== ''
+			? { meta_data: [{ key: NUMBER_PAYMENTS_KEY, value: isRecurringType(form.discount_type) ? form.number_payments.trim() : '' }] }
+			: {}),
 	};
 }
 

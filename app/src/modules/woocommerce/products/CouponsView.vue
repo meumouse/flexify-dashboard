@@ -23,7 +23,7 @@ import { useWooApi } from '../api';
 import { useCoupons, useWooMutation, wooKeys } from '../queries';
 import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
-import { couponCode, couponForm, couponPayload, couponState, emptyCouponForm, type CouponForm } from './couponForm';
+import { couponCode, couponForm, couponPayload, couponState, emptyCouponForm, isPercentType, isRecurringType, type CouponForm } from './couponForm';
 
 /** Discount codes: the list, and an editor with a code generator, restrictions and usage limits. */
 
@@ -53,10 +53,12 @@ const typeOptions = [
 	{ value: 'percent', label: __('Percentage discount') },
 	{ value: 'fixed_cart', label: __('Fixed cart discount') },
 	{ value: 'fixed_product', label: __('Fixed product discount') },
+	// Sign-up fee and recurring discounts, when WooCommerce Subscriptions is active.
+	...(woo.data.subscriptions?.coupon_types ?? []),
 ];
 
 const typeLabel = (type: string): string => typeOptions.find((option) => option.value === type)?.label ?? type;
-const discountLabel = (coupon: Coupon): string => (coupon.discount_type === 'percent' ? `${Number(coupon.amount).toLocaleString()}%` : woo.price(coupon.amount));
+const discountLabel = (coupon: Coupon): string => (isPercentType(coupon.discount_type) ? `${Number(coupon.amount).toLocaleString()}%` : woo.price(coupon.amount));
 const formatDate = (value?: string | null): string => (value ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value)) : '—');
 const stateTone: Record<string, BadgeTone> = { draft: 'neutral', expired: 'danger', 'used-up': 'warning', active: 'success' };
 const stateLabel = (coupon: Coupon): string => ({ draft: __('Draft'), expired: __('Expired'), 'used-up': __('Used up'), active: __('Active') })[couponState(coupon)];
@@ -83,7 +85,7 @@ async function save(): Promise<void> {
 		next.code = __('The coupon code is required.');
 	}
 
-	if (form.discount_type === 'percent' && Number(woo.toDecimal(form.amount)) > 100) {
+	if (isPercentType(form.discount_type) && Number(woo.toDecimal(form.amount)) > 100) {
 		next.amount = __('A percentage discount cannot be higher than 100.');
 	}
 
@@ -212,10 +214,13 @@ function setSearch(value: string): void {
 					<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Discount') }}</h2>
 					<div class="grid gap-4 sm:grid-cols-2">
 						<FormField :label="__('Discount type')"><Select v-model="form.discount_type" :options="typeOptions" /></FormField>
-						<FormField :label="form.discount_type === 'percent' ? sprintf(__('Amount (%s)'), '%') : sprintf(__('Amount (%s)'), woo.currency.symbol)" :error="errors.amount">
+						<FormField :label="isPercentType(form.discount_type) ? sprintf(__('Amount (%s)'), '%') : sprintf(__('Amount (%s)'), woo.currency.symbol)" :error="errors.amount">
 							<Input v-model="form.amount" inputmode="decimal" />
 						</FormField>
 						<FormField :label="__('Expiry date')" :hint="__('Leave empty for a coupon that never expires.')"><Input v-model="form.date_expires" type="date" /></FormField>
+						<FormField v-if="isRecurringType(form.discount_type)" :label="__('Active for how many payments')" :hint="__('Leave empty to apply the discount to every renewal.')">
+							<Input v-model="form.number_payments" type="number" min="1" step="1" :placeholder="__('Unlimited')" />
+						</FormField>
 					</div>
 					<Checkbox v-model="form.free_shipping" :label="__('Allow free shipping')" :description="__('Requires a free shipping method that accepts coupons.')" />
 				</section>

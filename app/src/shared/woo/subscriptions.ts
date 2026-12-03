@@ -235,3 +235,43 @@ export function scheduleErrors(
 
 	return errors;
 }
+
+/** A subscription plan, as the plugin's plan routes take and answer it. */
+export interface SubscriptionPlan {
+	id: string;
+	subscription_period: string;
+	subscription_period_interval: number;
+	subscription_length: number;
+	subscription_trial_period: string;
+	subscription_trial_length: number;
+	subscription_signup_fee: string;
+	/** `inherit` (a percentage off the product price) or `fixed_discount`; products also have `override`. */
+	subscription_pricing_method: string;
+	subscription_discount: string;
+	subscription_payment_sync_date: { day: number; month: number };
+}
+
+/**
+ * A plan in one line, in the plugin's words where it has them: "every 2nd month, 12 renewals, 7-day
+ * free trial".
+ *
+ * @param plan The plan.
+ * @param labels The plugin's interval ("every 2nd") and period ("month") names, and the texts of the
+ *               length and the trial (translated by the caller).
+ */
+export function describePlan(
+	plan: Pick<SubscriptionPlan, 'subscription_period' | 'subscription_period_interval' | 'subscription_length' | 'subscription_trial_length' | 'subscription_trial_period'>,
+	labels: { interval: (value: number) => string; period: (value: string) => string; length: (count: number) => string; trial: (count: number, period: string) => string },
+): string {
+	const parts = [`${labels.interval(plan.subscription_period_interval || 1)} ${labels.period(plan.subscription_period)}`];
+
+	if (plan.subscription_length > 0) {
+		parts.push(labels.length(plan.subscription_length));
+	}
+
+	if (plan.subscription_trial_length > 0) {
+		parts.push(labels.trial(plan.subscription_trial_length, labels.period(plan.subscription_trial_period || 'day')));
+	}
+
+	return parts.join(', ');
+}

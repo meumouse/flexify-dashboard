@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actionNeedsConfirmation, isDestructiveAction, itemsSummary, scheduleErrors, subscriptionStatusTone, toLocalInput, toSubscriptionDate } from './subscriptions';
+import { actionNeedsConfirmation, describePlan, isDestructiveAction, itemsSummary, scheduleErrors, subscriptionStatusTone, toLocalInput, toSubscriptionDate } from './subscriptions';
 
 describe('subscriptionStatusTone', () => {
 	it('is green while the subscription renews and red once it was cancelled', () => {
@@ -76,5 +76,20 @@ describe('scheduleErrors', () => {
 	it('wants the end after the next payment, and the next payment after the trial', () => {
 		expect(scheduleErrors({ start: '2026-11-01T10:00', next_payment: '2026-12-10T10:00', end: '2026-12-09T10:00' }, ['end'], messages, now)).toEqual({ end: 'after next' });
 		expect(scheduleErrors({ start: '2026-11-01T10:00', trial_end: '2026-12-20T10:00', next_payment: '2026-12-10T10:00' }, [], messages, now)).toEqual({ next_payment: 'after trial' });
+	});
+});
+
+describe('describePlan', () => {
+	const labels = {
+		interval: (value: number) => (value === 1 ? 'every' : `every ${value}nd`),
+		period: (value: string) => value,
+		length: (count: number) => `${count} renewals`,
+		trial: (count: number, period: string) => `${count}-${period} free trial`,
+	};
+	const plan = { subscription_period: 'month', subscription_period_interval: 2, subscription_length: 0, subscription_trial_length: 0, subscription_trial_period: '' };
+
+	it('names the period, then the length and the trial when there are any', () => {
+		expect(describePlan(plan, labels)).toBe('every 2nd month');
+		expect(describePlan({ ...plan, subscription_length: 12, subscription_trial_length: 7, subscription_trial_period: 'day' }, labels)).toBe('every 2nd month, 12 renewals, 7-day free trial');
 	});
 });
