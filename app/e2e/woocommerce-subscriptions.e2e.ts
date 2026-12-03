@@ -264,15 +264,33 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await expect(page.getByText('New Renewal Order').first()).toBeVisible();
 	});
 
+	test('the dashboard shows the recurring revenue and the renewals due', async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, 'index.php?dashboard_category=ecommerce');
+		await expect(page.getByRole('heading', { name: 'Subscriptions', exact: true })).toBeVisible();
+		await expect(page.getByText('Monthly recurring revenue')).toBeVisible();
+		await expect(page.getByText('Could not load this card.')).toHaveCount(0);
+		expect(errors).toEqual([]);
+	});
+
 	test('the classic screen is one link away', async ({ page }) => {
 		await openAdmin(page, `${PATH}&fd_classic=1`);
 		await expect(page.locator(ROOT)).toHaveCount(0);
 		await expect(page.locator('.wp-list-table')).toHaveCount(1);
 	});
 
-	test('the subscription reports stay where the plugin draws them', async ({ page }) => {
+	test('the plugin reports open in Analytics, with the period, renewals due and recurring revenue', async ({ page }) => {
+		const errors = collectErrors(page);
+
 		await openAdmin(page, 'admin.php?page=wc-reports&tab=subscriptions');
-		await expect(page).toHaveURL(/page=wc-reports&tab=subscriptions/);
+		await expect(page).toHaveURL(/path=\/analytics\/overview#\/subscriptions/);
+		await expect(page.getByRole('heading', { name: 'Subscriptions', level: 1 })).toBeVisible();
+		await expect(page.getByRole('list', { name: 'Subscriptions in the period' })).toContainText('Renewals');
+		await expect(page.getByText('Monthly recurring revenue')).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-analytics-page');
+		expect(errors).toEqual([]);
 	});
 
 	test('without the plugin the address is left alone', async ({ page }) => {

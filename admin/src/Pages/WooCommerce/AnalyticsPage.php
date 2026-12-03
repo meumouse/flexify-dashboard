@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Flexify_Dashboard\Pages\WooCommerce;
 
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\Subscriptions;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\WooCommerce;
 
 defined('ABSPATH') || exit;
@@ -56,6 +57,12 @@ class AnalyticsPage extends WooAdminScreen {
 		}
 
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'orders'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		// Subscriptions keeps all its reports on this page; the panel has them in Analytics.
+		if ( 'subscriptions' === $tab && Subscriptions::is_active() ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=wc-admin&path=/analytics/overview' ) . '#/subscriptions' );
+			exit;
+		}
 
 		if ( ! in_array( $tab, self::CORE_REPORT_TABS, true ) ) {
 			return;

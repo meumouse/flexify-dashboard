@@ -30,10 +30,11 @@ const items = computed<NavMenuItem[]>(() => [
 	...reports.map((report) => ({ id: report.key, label: report.label, to: withPeriod(`/report/${report.key}`) })),
 	{ id: 'stock', label: __('Stock'), href: boot.stock_url },
 	{ id: 'customers', label: __('Customers'), href: boot.customers_url },
+	...(woo.data.subscriptions ? [{ id: 'subscriptions', label: __('Subscriptions'), to: withPeriod('/subscriptions') }] : []),
 	{ id: 'settings', label: __('Settings'), to: '/settings' },
 ]);
 
-const active = computed(() => (route.path === '/' ? 'overview' : route.path === '/settings' ? 'settings' : String(route.params.report ?? '')));
+const active = computed(() => (route.path === '/' ? 'overview' : ['/settings', '/subscriptions'].includes(route.path) ? route.path.slice(1) : String(route.params.report ?? '')));
 const title = computed(() => items.value.find((item) => item.id === active.value)?.label ?? __('Analytics'));
 </script>
 

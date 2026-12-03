@@ -275,3 +275,55 @@ export function describePlan(
 
 	return parts.join(', ');
 }
+
+/** Active (or pending cancellation) subscriptions of one billing period, from `reports/recurring`. */
+export interface RecurringGroup {
+	period: string;
+	interval: number;
+	status: 'active' | 'pending-cancel';
+	subscriptions: number;
+	total: number;
+}
+
+/** Sign-ups, renewals and cancellations of a period, from `reports/summary`. */
+export interface SubscriptionsSummaryReport {
+	signup_count: number;
+	signup_revenue: number;
+	renewal_count: number;
+	renewal_revenue: number;
+	cancel_count: number;
+	currency: string;
+}
+
+/** Renewals due on one day, from `reports/upcoming`. */
+export interface UpcomingRenewals {
+	day: string;
+	renewals: number;
+	total: number;
+}
+
+/** Average days of each billing period, the year spread over its months. */
+const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7, month: 365.25 / 12, year: 365.25 };
+
+/**
+ * Monthly recurring revenue: what the active subscriptions bring in a month, each recurring total
+ * spread over the days of its cycle ("R$ 120 every 3 months" is R$ 40 a month). Subscriptions waiting
+ * for the end of their paid period are left out: they will not renew.
+ */
+export function monthlyRecurring(groups: RecurringGroup[]): number {
+	return groups
+		.filter((group) => group.status === 'active')
+		.reduce((sum, group) => {
+			const cycle = (PERIOD_DAYS[group.period] ?? PERIOD_DAYS.month!) * Math.max(1, group.interval);
+
+			return sum + (group.total * PERIOD_DAYS.month!) / cycle;
+		}, 0);
+}
+
+/** Subscribers counted by `monthlyRecurring()`'s groups: active ones, and those still paid until their end. */
+export function subscriberCount(groups: RecurringGroup[]): { active: number; pendingCancel: number } {
+	return groups.reduce(
+		(count, group) => (group.status === 'active' ? { ...count, active: count.active + group.subscriptions } : { ...count, pendingCancel: count.pendingCancel + group.subscriptions }),
+		{ active: 0, pendingCancel: 0 },
+	);
+}

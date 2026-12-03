@@ -333,3 +333,12 @@ O Subscriptions não integra com o Analytics; tudo está nos relatórios legados
 - Cartão "Assinaturas" (`SubscriptionsCard.vue`, carregado só com o plugin ativo) no detalhe do pedido — as assinaturas que ele criou ou renovou — e no cliente registrado. A rota da lista ganhou o filtro `order_id` (`wcs_get_subscriptions_for_order()`).
 - E-mails: os do plugin já aparecem na aba de e-mails (são `WC_Email` comuns).
 - **Verificado:** no PHP, o pedido de renovação do fixture vem marcado e é o único no filtro de renovação; o filtro por pedido devolve a assinatura dele; os e-mails do plugin estão no mailer. `vue-tsc`. e2e escritos: filtro e selo na lista, cartão no pedido e no cliente, e-mails.
+
+### Fase 7 — Relatórios e dashboard ✅
+
+- `Rest/WooCommerceSubscriptionReports.php` (`view_woocommerce_reports`): `reports/summary` (adesões, receita de adesão, renovações, receita de renovação e cancelamentos do período, pelo `WCS_Report_Dashboard` do próprio plugin e o cache dele), `reports/recurring` (assinaturas ativas e com cancelamento pendente por período e intervalo de cobrança, com o total recorrente), `reports/upcoming` (renovações das ativas nos próximos N dias, por dia) e `reports/products` (o relatório "por produto" do plugin, que é uma `WP_List_Table` e precisa da classe-mãe carregada). As duas consultas agrupadas têm versão HPOS e posts.
+- Receita recorrente mensal em `monthlyRecurring()` (`shared/woo/subscriptions.ts`, testada): cada total recorrente espalhado pelos dias do ciclo; cancelamento pendente fica de fora (não renova).
+- **Analytics:** item "Assinaturas" na navegação (só com o plugin ativo), `#/subscriptions`: indicadores do período contra o comparado (com o mesmo período do endereço), receita recorrente mensal e assinantes, renovações dos próximos 30 dias e assinaturas por produto, com links para a lista filtrada. `wc-reports&tab=subscriptions` passa a levar para lá (com o Analytics ligado).
+- **Dashboard:** cartão "Assinaturas" na seção e-Commerce (exige o plugin e `view_woocommerce_reports`): receita recorrente mensal, assinaturas ativas, renovações em 7 dias e adesões/cancelamentos do mês.
+- **Fica para depois:** retenção, assinaturas por cliente e novas tentativas de pagamento como relatórios (a tela clássica do plugin continua em `fd_classic=1`).
+- **Verificado:** as quatro rotas contra o fixture (renovação e cancelamento do período, os grupos ativa/cancelamento pendente, a renovação em 5 dias, o produto), `vue-tsc`, Vitest. e2e escritos: relatórios no Analytics e o cartão do dashboard.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actionNeedsConfirmation, describePlan, isDestructiveAction, itemsSummary, scheduleErrors, subscriptionStatusTone, toLocalInput, toSubscriptionDate } from './subscriptions';
+import { actionNeedsConfirmation, describePlan, monthlyRecurring, subscriberCount, isDestructiveAction, itemsSummary, scheduleErrors, subscriptionStatusTone, toLocalInput, toSubscriptionDate } from './subscriptions';
 
 describe('subscriptionStatusTone', () => {
 	it('is green while the subscription renews and red once it was cancelled', () => {
@@ -91,5 +91,21 @@ describe('describePlan', () => {
 	it('names the period, then the length and the trial when there are any', () => {
 		expect(describePlan(plan, labels)).toBe('every 2nd month');
 		expect(describePlan({ ...plan, subscription_length: 12, subscription_trial_length: 7, subscription_trial_period: 'day' }, labels)).toBe('every 2nd month, 12 renewals, 7-day free trial');
+	});
+});
+
+describe('monthlyRecurring', () => {
+	const group = (period: string, interval: number, total: number, status: 'active' | 'pending-cancel' = 'active') => ({ period, interval, total, status, subscriptions: 1 });
+
+	it('spreads each recurring total over its cycle', () => {
+		expect(monthlyRecurring([group('month', 1, 50)])).toBeCloseTo(50);
+		expect(monthlyRecurring([group('month', 3, 120)])).toBeCloseTo(40);
+		expect(monthlyRecurring([group('year', 1, 1200)])).toBeCloseTo(100);
+		expect(monthlyRecurring([group('week', 1, 10)])).toBeCloseTo(43.48, 1);
+	});
+
+	it('leaves out subscriptions that will not renew', () => {
+		expect(monthlyRecurring([group('month', 1, 50), group('month', 1, 30, 'pending-cancel')])).toBeCloseTo(50);
+		expect(subscriberCount([group('month', 1, 50), group('month', 1, 30, 'pending-cancel')])).toEqual({ active: 1, pendingCancel: 1 });
 	});
 });

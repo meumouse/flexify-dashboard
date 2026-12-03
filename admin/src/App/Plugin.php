@@ -98,6 +98,7 @@ use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommercePayments;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceStatus;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceSubscriptions as RestWooCommerceSubscriptions;
+use MeuMouse\Flexify_Dashboard\Rest\WooCommerceSubscriptionReports;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceMarketplace;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceProducts;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
@@ -300,6 +301,7 @@ class Plugin {
         new RestWooCommerceSubscriptions();
         new WooCommerceSubscriptionProducts();
         new WooCommerceSubscriptionOrders();
+        new WooCommerceSubscriptionReports();
         new PostEditorMeta();
         new PostEditorSEO();
         new Collaboration();

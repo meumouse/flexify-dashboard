@@ -18,6 +18,7 @@ import StoreMetricsCard from './cards/StoreMetricsCard.vue';
 import StoreRecentOrdersCard from './cards/StoreRecentOrdersCard.vue';
 import StoreRevenueCard from './cards/StoreRevenueCard.vue';
 import StoreSetupCard from './cards/StoreSetupCard.vue';
+import StoreSubscriptionsCard from './cards/StoreSubscriptionsCard.vue';
 import StoreTargetCard from './cards/StoreTargetCard.vue';
 import StoreTopProductsCard from './cards/StoreTopProductsCard.vue';
 import TrafficCard from './cards/TrafficCard.vue';
@@ -31,6 +32,7 @@ import UsersChartCard from './cards/UsersChartCard.vue';
  */
 
 const WOO = ['woocommerce/woocommerce.php'];
+const SUBSCRIPTIONS = [...WOO, 'woocommerce-subscriptions/woocommerce-subscriptions.php'];
 
 type Native = { id: string; title: string; category: 'overview' | 'analytics' | 'ecommerce'; width: number; component: Component; props?: Record<string, unknown>; priority?: number; capabilities?: string[]; plugins?: string[] };
 
@@ -74,6 +76,7 @@ const NATIVE: Native[] = [
 	{ id: 'woo-recent-orders', title: __('Recent orders'), category: 'ecommerce', width: 12, priority: 60, component: StoreRecentOrdersCard, plugins: WOO },
 	{ id: 'woo-setup-tasks', title: __('Store setup'), category: 'ecommerce', width: 4, priority: 70, component: StoreSetupCard, plugins: WOO, capabilities: ['manage_woocommerce'] },
 	{ id: 'woo-inbox', title: __('Store inbox'), category: 'ecommerce', width: 8, priority: 80, component: StoreInboxCard, plugins: WOO, capabilities: ['manage_woocommerce'] },
+	{ id: 'woo-subscriptions', title: __('Subscriptions'), category: 'ecommerce', width: 12, priority: 15, component: StoreSubscriptionsCard, plugins: SUBSCRIPTIONS, capabilities: ['view_woocommerce_reports'] },
 ];
 
 export function registerNativeCards(): void {
