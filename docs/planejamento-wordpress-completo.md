@@ -526,7 +526,7 @@ Depois das correções, a reexecução dos seis specs afetados deu 90 de 96, com
 
 **Não verificado:**
 
-- **Passada sem WooCommerce.** Foi iniciada duas vezes e nas duas outra execução do Playwright começou no mesmo site, apagando o estado de login e misturando os resultados. Não há resultado válido dela.
+- **Passada sem WooCommerce:** rodou inteira na terceira tentativa, sozinha no site: **171 de 174**. As duas falhas eram o mesmo caso, e erro do spec: "salvar o próprio perfil" digitava sempre o mesmo sobrenome, e as três larguras compartilham o usuário — depois do celular, tablet e desktop digitavam o que já estava gravado, o formulário ficava limpo e o botão desativado (por isso a falha de tablet na primeira passada, que atribuí à carga de outra sessão, era esta). O spec passou a usar um valor por largura, e a reexecução dos specs de perfil e de pedidos de privacidade passou nas três larguras (27 de 27). O teste instável tinha sido o pedido de exportação de dados pessoais no celular (o aviso "Request added" não apareceu na primeira tentativa); não se repetiu na reexecução e a causa não foi investigada.
 - A correção de contraste das revisões e a do diálogo foram conferidas isoladamente (a segunda, medindo no navegador: o diálogo volta a ser `:modal` e o POST acontece), não numa passada completa.
 - O que já estava listado: atualizar o WordPress e as traduções, e instalar, atualizar ou excluir um tema.
 

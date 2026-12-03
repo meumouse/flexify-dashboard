@@ -39,14 +39,18 @@ test('the profile page is the current user, without what is not theirs to change
 	expect(errors).toEqual([]);
 });
 
-test('a change to the own profile is saved', async ({ page }) => {
+test('a change to the own profile is saved', async ({ page }, testInfo) => {
+	// One value per width: the three projects share the user, and typing what is already stored
+	// changes nothing — the form stays clean and its save button disabled.
+	const lastName = `Profile ${testInfo.project.name}`;
+
 	await openAdmin(page, 'profile.php');
 
-	await root(page).getByLabel('Last name').fill('Profile');
+	await root(page).getByLabel('Last name').fill(lastName);
 	await root(page).getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByText('User updated')).toBeVisible();
 
-	expect(wpSite<{ value: string }>('user-meta', String(fixture().user.id), 'last_name').value).toBe('Profile');
+	expect(wpSite<{ value: string }>('user-meta', String(fixture().user.id), 'last_name').value).toBe(lastName);
 });
 
 test('an application password is shown once, listed, and revoked', async ({ page }) => {
