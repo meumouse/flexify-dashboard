@@ -3,8 +3,9 @@ import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } 
 import { wpSite } from './support/wp';
 
 /**
- * The theme and plugin file editors. A comment is added to the stylesheet of a theme that is not in
- * use, checked on disk, and taken out again; `file-clean` removes it if a spec died in between.
+ * The theme and plugin file editors. A comment is added to the stylesheet of the specs' own theme
+ * (`theme on`, installed beside the site's and removed after), checked on disk, and taken out again;
+ * `file-clean` removes it if a spec died in between.
  */
 
 const ROOT = '#fd-file-editor-page';
@@ -13,13 +14,12 @@ const MARK = '/* fd-e2e-file-editor */';
 let theme = '';
 
 test.beforeAll(() => {
-	const active = String(wpSite<{ value: string }>('option', 'stylesheet').value);
-
-	theme = active === 'twentytwentythree' ? 'twentytwentyfour' : 'twentytwentythree';
+	theme = wpSite<{ theme: string }>('theme', 'on').theme;
 });
 
 test.afterAll(() => {
 	wpSite('file-clean', theme);
+	wpSite('theme', 'off');
 });
 
 const onDisk = () => wpSite<{ marked: boolean }>('file-clean', theme, 'check').marked;

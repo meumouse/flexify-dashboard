@@ -36,6 +36,10 @@ const postInfo = (id: number) => wpSite<PostInfo>('post', String(id));
 
 async function openRowMenu(page: Page, title: string): Promise<void> {
 	await root(page).getByRole('searchbox').fill(title);
+	// The search is written a moment after typing stops, and the list it brings is drawn again. The
+	// row was there before that (the list shows every post), so a menu opened too early closed under
+	// the click that was meant for it.
+	await expect(page).toHaveURL(/search=/);
 	await expect(row(page, title)).toBeVisible();
 	await row(page, title).getByRole('button', { name: `Actions for “${title}”` }).click();
 }
@@ -92,7 +96,13 @@ test('a post is stuck to the top from the quick edit', async ({ page }) => {
 
 test('the trash of a post type is emptied', async ({ page }) => {
 	await openAdmin(page, 'edit.php?post_type=fd_e2e_note');
-	await root(page).getByRole('tab', { name: /Trash/ }).click();
+
+	const trash = root(page).getByRole('tab', { name: /Trash/ });
+
+	await trash.click();
+	// Each step said apart, so that a failure names the one that did not happen.
+	await expect(trash).toHaveAttribute('aria-selected', 'true');
+	await expect(page).toHaveURL(/view=trash/);
 	await expect(row(page, 'E2E content trashed note')).toBeVisible();
 
 	await root(page).getByRole('button', { name: 'Empty trash' }).click();

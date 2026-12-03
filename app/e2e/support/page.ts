@@ -58,6 +58,18 @@ export async function expectNoHorizontalScroll(page: Page): Promise<void> {
  *                 analysis is limited to our mount point.
  */
 export async function expectAccessible(page: Page, selector: string): Promise<void> {
+	// A dialog or a drawer fades in: checked while its opacity is still on the way up, its text is a
+	// blend of its colour and the backdrop's, and the contrast check fails on what nobody ever sees.
+	// Animations that never end (a spinner) are not waited for.
+	await page.evaluate(() =>
+		Promise.all(
+			document
+				.getAnimations()
+				.filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+				.map((animation) => animation.finished.catch(() => undefined)),
+		),
+	);
+
 	const results = await new AxeBuilder({ page }).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 
 	expect(

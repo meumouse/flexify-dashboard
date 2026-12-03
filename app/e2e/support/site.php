@@ -19,6 +19,9 @@
  *   content off    delete both
  *   post <id>      print whether a post exists, its content, status and whether it is sticky
  *   switch-theme <stylesheet>  put the site back on a theme
+ *   theme on       install a theme of the specs' own beside the site's, not active: the themes and file
+ *                  editor specs need a theme to activate, update and edit that is not the site's
+ *   theme off      remove it, putting the site back on its own theme first if the specs left it active
  *   menus on       activate a classic theme of the specs' own and create the menu "E2E Main"
  *   menus off      put the site's theme back, remove that theme and the "E2E " menus
  *   menu-items <id>  print the items of a menu, in order, and the theme's locations
@@ -346,6 +349,58 @@ function flexify_dashboard_e2e_site_menus( bool $on ): array {
 	return array( 'theme' => $slug, 'menu' => is_wp_error( $menu_id ) ? 0 : $menu_id );
 }
 
+/** Folder name of the spare theme the themes and file editor specs work on. */
+const FLEXIFY_DASHBOARD_E2E_SPARE_THEME = 'fd-e2e-spare';
+
+/**
+ * Install the spare theme, or remove it.
+ *
+ * The specs used to borrow a second default theme, and failed on every site that had deleted them.
+ * A theme of their own is there whatever the site has, and nothing of the site is edited.
+ *
+ * @param bool $on Whether the specs are about to run.
+ * @return array The spare theme's stylesheet, and the theme the site is on.
+ */
+function flexify_dashboard_e2e_site_theme( bool $on ): array {
+	$slug = FLEXIFY_DASHBOARD_E2E_SPARE_THEME;
+	$dir = trailingslashit( get_theme_root() ) . $slug;
+	$option = 'flexify_dashboard_e2e_spare_previous_theme';
+	$previous = (string) get_option( $option, '' );
+
+	if ( get_stylesheet() === $slug && '' !== $previous && wp_get_theme( $previous )->exists() ) {
+		switch_theme( $previous );
+	}
+
+	delete_option( $option );
+	update_site_option( 'auto_update_themes', array_values( array_diff( (array) get_site_option( 'auto_update_themes', array() ), array( $slug ) ) ) );
+
+	if ( is_dir( $dir ) ) {
+		foreach ( array( 'style.css', 'index.php' ) as $file ) {
+			if ( file_exists( "{$dir}/{$file}" ) ) {
+				unlink( "{$dir}/{$file}" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+			}
+		}
+
+		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+	}
+
+	wp_clean_themes_cache();
+
+	if ( $on ) {
+		wp_mkdir_p( $dir );
+
+		// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( "{$dir}/style.css", "/*\nTheme Name: FD E2E Spare\nDescription: Written by the Flexify Dashboard end-to-end tests; removed when they finish.\nVersion: 1.0\n*/\n" );
+		file_put_contents( "{$dir}/index.php", "<?php\nwp_head();\nwp_footer();\n" );
+		// phpcs:enable
+
+		wp_clean_themes_cache();
+		update_option( $option, get_stylesheet(), false );
+	}
+
+	return array( 'theme' => $on ? $slug : '', 'active' => get_stylesheet() );
+}
+
 $flexify_dashboard_e2e_site_command = $args[0] ?? '';
 
 switch ( $flexify_dashboard_e2e_site_command ) {
@@ -394,8 +449,12 @@ switch ( $flexify_dashboard_e2e_site_command ) {
 		}
 
 		// Automatic updates the specs turned on do not outlive them.
-		update_site_option( 'auto_update_themes', array_values( array_diff( (array) get_site_option( 'auto_update_themes', array() ), array( 'twentytwentythree', 'twentytwentyfour' ) ) ) );
+		update_site_option( 'auto_update_themes', array_values( array_diff( (array) get_site_option( 'auto_update_themes', array() ), array( 'twentytwentythree', 'twentytwentyfour', FLEXIFY_DASHBOARD_E2E_SPARE_THEME ) ) ) );
 		flexify_dashboard_e2e_site_out( array( 'stylesheet' => get_stylesheet() ) );
+		break;
+
+	case 'theme':
+		flexify_dashboard_e2e_site_out( flexify_dashboard_e2e_site_theme( 'on' === ( $args[1] ?? '' ) ) );
 		break;
 
 	case 'transient':
@@ -440,12 +499,12 @@ switch ( $flexify_dashboard_e2e_site_command ) {
 		break;
 
 	case 'file-clean':
-		// Only a default theme the specs name, looked up among the installed ones.
+		// Only a theme the specs name, looked up among the installed ones.
 		$installed = wp_get_themes();
 		$stylesheet = sanitize_key( $args[1] ?? '' );
 		$marked = false;
 
-		if ( isset( $installed[ $stylesheet ] ) && in_array( $stylesheet, array( 'twentytwentythree', 'twentytwentyfour' ), true ) ) {
+		if ( isset( $installed[ $stylesheet ] ) && in_array( $stylesheet, array( 'twentytwentythree', 'twentytwentyfour', FLEXIFY_DASHBOARD_E2E_SPARE_THEME ), true ) ) {
 			$path = $installed[ $stylesheet ]->get_stylesheet_directory() . '/style.css';
 			$css = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			$marked = str_contains( $css, '/* fd-e2e-file-editor */' );

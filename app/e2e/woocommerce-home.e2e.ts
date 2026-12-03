@@ -56,11 +56,21 @@ test.describe('with WooCommerce', () => {
 	});
 
 	test('local pickup saves a location', async ({ page }) => {
-		await openAdmin(page, 'admin.php?page=wc-settings&tab=shipping&section=pickup_location');
-		await page.getByRole('button', { name: 'Add location' }).click();
-		await page.getByRole('list', { name: 'Pickup locations' }).getByRole('group').last().getByLabel('Location name').fill('E2E Loja');
-		await page.getByRole('button', { name: 'Save changes' }).click();
-		await expect(page.getByText('Local pickup saved')).toBeVisible();
+		// The store settings are the heaviest answer of the admin (the whole settings schema), and on a
+		// local server that recycles its PHP workers one load took most of the default 45 seconds.
+		test.setTimeout(90_000);
+
+		await test.step('open the pickup locations', async () => {
+			await openAdmin(page, 'admin.php?page=wc-settings&tab=shipping&section=pickup_location');
+			await page.getByRole('button', { name: 'Add location' }).click();
+		});
+
+		await test.step('name and save a location', async () => {
+			await page.getByRole('list', { name: 'Pickup locations' }).getByRole('group').last().getByLabel('Location name').fill('E2E Loja');
+			await page.getByRole('button', { name: 'Save changes' }).click();
+			await expect(page.getByText('Local pickup saved')).toBeVisible({ timeout: 30_000 });
+		});
+
 		expect(wp<{ locations: string[] }>('woo-settings', 'pickup').locations).toContain('E2E Loja');
 		await expectAccessible(page, '#fd-store-settings-page');
 	});

@@ -1,43 +1,35 @@
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { pluginRoot, wpSite } from './support/wp';
+import { wpSite } from './support/wp';
 
 /**
  * Appearance → Themes: the installed themes, activating one, automatic updates, and the search of
  * WordPress.org (answered by a stub: the specs install nothing).
  *
- * The site's theme is read before the specs and put back after them.
+ * The site's theme is read before the specs and put back after them. The theme they activate, update
+ * and pretend to delete is one of their own (`theme on`), installed beside the site's and removed after.
  */
 
 const ROOT = '#fd-themes-page';
 
 let original = '';
+let spare = '';
 
 test.beforeAll(() => {
+	// First, so that a run that died with the spare theme active is put back before the site's is read.
+	spare = wpSite<{ theme: string }>('theme', 'on').theme;
 	original = String(wpSite<{ value: string }>('option', 'stylesheet').value);
 });
 
 test.afterAll(() => {
 	wpSite('switch-theme', original);
+	wpSite('theme', 'off');
 });
 
 const root = (page: Page) => page.locator(ROOT);
 const card = (page: Page, stylesheet: string) => root(page).locator(`[data-theme="${stylesheet}"]`);
-/**
- * A default theme that is not the active one. Local ships three, but a site that has been worked on
- * may have lost one, so it is whichever of them is still in the themes folder.
- */
-const another = () => {
-	const found = ['twentytwentyfour', 'twentytwentythree', 'twentytwentyfive'].find((theme) => theme !== original && existsSync(resolve(pluginRoot, '../../themes', theme)));
-
-	if (!found) {
-		throw new Error('The themes specs need a second default theme installed (Twenty Twenty-Three, -Four or -Five).');
-	}
-
-	return found;
-};
+/** The theme that is not the site's: the specs' own. */
+const another = () => spare;
 
 test('the installed themes render, accessible and within the width', async ({ page }) => {
 	const errors = collectErrors(page);
@@ -53,6 +45,8 @@ test('the installed themes render, accessible and within the width', async ({ pa
 });
 
 test('a theme is activated after a confirmation', async ({ page }) => {
+	// From the site's theme, so that a retry after an attempt that did activate starts the same way.
+	wpSite('switch-theme', original);
 	await openAdmin(page, 'themes.php');
 
 	await card(page, another()).getByRole('button', { name: 'Activate' }).click();
@@ -87,22 +81,30 @@ test('automatic updates are switched from the details of a theme', async ({ page
 });
 
 test('a theme being deleted says so on its card, which a failed delete gives back', async ({ page }) => {
+	// The spare theme, inactive again: only a theme that is not in use can be deleted.
+	wpSite('switch-theme', original);
+
 	let answer = () => {};
 	const held = new Promise<void>((resolve) => (answer = resolve));
 
-	// Nothing is deleted from the site: the request waits, then fails.
-	await page.route('**/flexify-dashboard/v1/themes/*', async (route) => {
-		if (route.request().method() === 'GET') {
-			return route.fallback();
-		}
+	// Nothing is deleted from the site: the request waits, then fails. Matched on the route whatever
+	// form the REST address takes (`/wp-json/…`, or `?rest_route=…` on a site without pretty links),
+	// so a delete can never get through to the server.
+	await page.route(
+		(url) => `${url.pathname}${decodeURIComponent(url.search)}`.includes('flexify-dashboard/v1/themes/'),
+		async (route) => {
+			if (route.request().method() === 'GET') {
+				return route.fallback();
+			}
 
-		await held;
-		await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ code: 'fd_e2e', message: 'The delete was refused.' }) });
-	});
+			await held;
+			await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ code: 'fd_e2e', message: 'The delete was refused.' }) });
+		},
+	);
 
 	await openAdmin(page, 'themes.php');
 
-	const inactive = root(page).locator('[data-theme]').filter({ has: page.getByRole('button', { name: 'Activate' }) }).first();
+	const inactive = card(page, another());
 
 	await inactive.getByRole('button', { name: /^Actions for/ }).click();
 	await page.getByRole('menuitem', { name: 'Delete' }).click();
