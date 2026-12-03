@@ -42,7 +42,7 @@ const date = (value: string) => new Intl.DateTimeFormat(document.documentElement
 			<Skeleton height="5rem" rounded="card" />
 		</template>
 
-		<Notice v-for="notice in notices" :key="notice.id" :tone="tone(notice)" :title="htmlToText(notice.title?.rendered ?? '')">
+		<Notice v-for="notice in notices" :key="notice.id" plain :tone="tone(notice)" :title="htmlToText(notice.title?.rendered ?? '')">
 			<p v-if="notice.date" class="mb-1 text-theme-xs text-ui-muted"><time :datetime="notice.date">{{ date(notice.date) }}</time></p>
 			<div v-if="expanded.includes(notice.id) || !isLong(notice)" class="fd-notice-content" v-html="notice.content?.rendered ?? ''" />
 			<p v-else>{{ preview(notice) }}</p>
@@ -62,6 +62,7 @@ const date = (value: string) => new Intl.DateTimeFormat(document.documentElement
 				v-for="notice in wpNotices"
 				:key="notice.id"
 				:tone="notice.type"
+				plain
 				:dismissible="notice.dismissible"
 				class="wp-notifications-container"
 				@dismiss="emit('dismissWpNotice', notice.id)"

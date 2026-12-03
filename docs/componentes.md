@@ -83,7 +83,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Drawer` | `v-model:open`, `title`, `side`, `width`; slot `footer` | Painel lateral, também `<dialog>`. |
 | `ConfirmDialog` | `v-model:open`, `title`, `message`, `confirmLabel`, `danger`, `loading`; evento `confirm` | Para confirmação no meio de um formulário; no resto, `useConfirm`. |
 | `Tooltip` | `text`, `placement`, `describe` | Envolve o elemento. Com `describe` falso não vira descrição acessível (quando repete o nome). |
-| `Notice` | `tone`, `title`, `dismissible` | Aviso dentro da tela. |
+| `Notice` | `tone`, `title`, `dismissible`, `plain` | Aviso dentro da tela. Com `plain` é desenhado como um toast (cartão neutro, só o ícone leva a cor do tom): para listas de mensagens, como as notificações. |
 | `Banner` | `text`, `tone`, `actionLabel`, `actionUrl`, `dismissible` | Faixa no topo. |
 | `ToastStack` | — | Pilha no canto inferior direito, no modelo do Sonner: o mais novo na frente, abre em lista sob o ponteiro ou o foco (e pausa a contagem), fecha deslizando no toque. Desenhado pela casca; telas usam `useToasts`. |
 

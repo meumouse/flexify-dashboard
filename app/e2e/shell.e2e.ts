@@ -157,6 +157,8 @@ test('notifications open under the bell, or in a side panel on a phone', async (
 	await expect(panel).toBeVisible();
 	await expect(bell).toHaveAttribute('aria-expanded', 'true');
 	await expectAccessible(page, '[data-fd-component="notifications"]');
+	// A list of messages: each one is a neutral card like a toast, not a tinted box.
+	await expect(panel.locator('[data-fd-component="notice"]:not([data-fd-plain])')).toHaveCount(0);
 
 	if (info.project.name === 'phone') {
 		expect(await panel.evaluate((element) => element.matches(':modal'))).toBe(true);
