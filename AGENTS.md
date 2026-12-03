@@ -34,7 +34,7 @@ Referências: [WordPress REST API](https://developer.wordpress.org/rest-api/refe
 
 ## 2. Componentes
 
-**Todo controle de interface é componente Vue do kit.** Código de tela não escreve controle HTML cru.
+**Todo controle de interface é componente Vue do kit. Nunca se usa componente HTML legado** — nem controle nativo do navegador com estilo padrão, nem markup/classe de formulário do WordPress (`.button`, `.regular-text`, `.form-table`, `.wp-list-table`, `.check-column`…). Se o kit não tem o componente, ele é criado em `app/src/ui`; não se cai no HTML nativo "só desta vez". Código de tela não escreve controle HTML cru.
 
 Proibido fora de `app/src/ui`:
 
@@ -58,6 +58,8 @@ O lugar de um controle nativo é dentro do kit, em `app/src/ui`, embrulhado num 
 | Texto longo | `Textarea` |
 | Texto formatado | `RichText` |
 | Arquivo do disco | `FileUpload` |
+
+**O `Checkbox` tem um desenho só:** quadrado `size-5` com `rounded-lg`; desmarcado, borda e fundo de campo; marcado, preenchido com a cor primária (`ui-primary`) e um tique branco de traço grosso e pontas arredondadas, centralizado. Seleção de linha em tabela, consentimento e lista de opções usam o mesmo componente — não existe segunda versão de checkbox.
 
 **Sobreposições usam a plataforma.** Modal e sheet são `<dialog>` aberto com `showModal()`; menu, filtro e tooltip são `popover` posicionados por CSS anchor positioning. Nada de biblioteca headless, focus trap manual, `role="dialog"` em `<dialog>` ou trava de rolagem com `overflow: hidden` no `body`. Os detalhes de cada padrão estão nos guias do [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (`dialog`, `navigation-drawer`, `viewport-aware-dropdowns`), consultados antes de escrever o componente.
 

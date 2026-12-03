@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useId } from 'vue';
-import Icon from '@/ui/icons/Icon.vue';
 import { useFieldContext } from './form';
 
 const model = defineModel<boolean>({ default: false });
@@ -23,9 +22,12 @@ const field = useFieldContext();
         :required="field?.required.value || undefined"
         :aria-invalid="field?.invalid.value || undefined"
         :aria-describedby="field?.describedBy.value"
-        class="peer m-0 size-5 cursor-pointer appearance-none shadow-none before:hidden rounded-sm border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) transition-colors aria-invalid:border-ui-danger checked:border-ui-primary checked:bg-ui-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary"
+        class="peer m-0 size-5 cursor-pointer appearance-none shadow-none before:hidden rounded-lg border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) transition-colors aria-invalid:border-ui-danger checked:border-ui-primary checked:bg-ui-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary"
       />
-      <Icon icon="check" :size="16" class="pointer-events-none absolute left-0.5 top-0.5 hidden text-ui-primary-contrast peer-checked:block" />
+      <!-- A stroked tick, not the filled icon: the bold rounded mark is what reads at 20px. -->
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="pointer-events-none absolute inset-0 m-auto hidden size-3.5 text-ui-primary-contrast peer-checked:block">
+        <path d="M4 10.5l4 4L16 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
     </span>
     <span v-if="label || description || $slots.default" class="flex flex-col">
       <span class="text-theme-sm text-ui-text"><slot>{{ label }}</slot></span>
