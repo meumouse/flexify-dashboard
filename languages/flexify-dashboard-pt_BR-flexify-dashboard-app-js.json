@@ -2076,6 +2076,9 @@
       "Disable global search for all users.": [
         "Desativar a pesquisa global para todos os usuários."
       ],
+      "Disable instant navigation": [
+        "Desativar navegação instantânea"
+      ],
       "Disable theme": [
         "Desativar tema"
       ],
@@ -2681,6 +2684,9 @@
       ],
       "Find, replacement %d": [
         "Procurar, substituição %d"
+      ],
+      "Finish the navigation": [
+        "Concluir a navegação"
       ],
       "First name": [
         "Nome"
@@ -3504,6 +3510,9 @@
       "Live": [
         "No ar"
       ],
+      "Load a full page on every click in the menu, instead of swapping only the screen.": [
+        "Carrega uma página inteira a cada clique no menu, em vez de trocar só a tela."
+      ],
       "Load more": [
         "Carregar mais"
       ],
@@ -3515,6 +3524,9 @@
       ],
       "Loading the menu": [
         "Carregando o menu"
+      ],
+      "Loading the screen": [
+        "Carregando a tela"
       ],
       "Loading the settings": [
         "Carregando as configurações"
@@ -6440,6 +6452,9 @@
       ],
       "Standard": [
         "Padrão"
+      ],
+      "Start a navigation": [
+        "Iniciar uma navegação"
       ],
       "Start date for analytics (ISO 8601)": [
         "Data de início para análises (ISO 8601)"

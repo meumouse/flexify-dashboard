@@ -123,6 +123,18 @@ Toda lista usa as mesmas peças: filtros no endereço com `useRouteFilters`, vol
 
 **WooCommerce é opcional.** Tudo o que depende dele mora em `modules/woocommerce` (e no PHP, atrás de `class_exists( 'WooCommerce' )`): rotas, entradas, itens de menu e widgets. Sem o WooCommerce nada disso é registrado nem baixado, e o resto do painel funciona igual.
 
+### Navegação entre telas
+
+Ir de uma tela nossa para outra **não carrega um documento**: a casca troca a tela dentro de `#wpcontent` e mostra uma barra de progresso no topo (`shell/navigation/host.ts`). O plano está em [docs/planejamento-spa.md](docs/planejamento-spa.md). O que isso exige de quem escreve uma tela:
+
+- **A tela é montável.** `app/src/screens/<tela>.ts` exporta `mount(options)`; a entrada só o chama. Tudo o que a tela lê para começar (`bootData`, `bootJson`, o endereço) é lido **dentro do `mount` ou de um componente**, nunca no escopo do módulo: o módulo é avaliado uma vez por documento, e a tela é montada a cada visita.
+- **Nada de estado em nível de módulo** numa tela. Store do Pinia sim: a casca descarta as stores da tela quando ela sai e mantém o cache do Pinia Colada, que é o que faz uma lista reaberta desenhar na hora.
+- **Todo endereço continua sendo um endereço real do wp-admin.** Recarregar, abrir em outra aba ou colar o link tem que funcionar; a rota de dentro da tela vai no hash.
+- **O que a tela precisa do PHP viaja com ela.** O que a página imprime (atributos da tag da tela, blocos JSON) é o mesmo que o endereço responde quando a casca pede com o cabeçalho `X-Flexify-Screen` (`Pages\ScreenContext`). Bloco novo entra por `get_boot_json()` ou `get_extra_json()`, nunca por `echo` solto: o que só é ecoado não chega na troca sem recarga.
+- **Tela nova entra em dois lugares:** uma regra em `shared/navigation/screens.ts` (o endereço) e um carregador em `shell/navigation/loaders.ts` (o código). Sem isso ela funciona, com carga de página.
+- **Navegar por código** para outra tela: um `<a href>` basta, a casca intercepta o clique. `location.assign` fica para o que é mesmo sair do documento: login, download, recarga proposital.
+- **Na dúvida, carga completa.** Tela nativa, de outro plugin, endereço com `action`, resposta inesperada do servidor: a casca manda o navegador para o endereço, como era antes. Não se busca o HTML de outra página para trocar o conteúdo — é leitura de markup (seção 1).
+
 ---
 
 ## 5. Visual
@@ -272,7 +284,8 @@ Alguns padrões aqui são verificados por teste, porque comentário não segura 
 - raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
 - sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`, ids `ag-`);
 - variável `--fd-ui-*` lida e não declarada (`css-variables.test.ts`);
-- leitura de markup do WordPress (`DOMParser`, `#adminmenu`, `#wpadminbar`, `.notice`…).
+- leitura de markup do WordPress (`DOMParser`, `#adminmenu`, `#wpadminbar`, `.notice`…);
+- tela montada pela própria entrada (`mountScreen` ou `createApp` em `app/src/entries`), que a casca não consegue trocar sem recarregar.
 
 Cada regra é uma função pura que roda duas vezes: sobre violações escritas no próprio teste, para **provar que pega alguma coisa**, e sobre a árvore real, onde não pode achar nada. Regra nova segue o mesmo formato. Um teste que varre a árvore errada passa sem olhar nada — por isso há também um teste que confere que o leitor achou arquivos.
 
@@ -290,4 +303,5 @@ Cada regra é uma função pura que roda duas vezes: sobre violações escritas 
 | WooCommerce | [docs/woocommerce.md](docs/woocommerce.md) |
 | WordPress (telas do núcleo) | [docs/wordpress.md](docs/wordpress.md) |
 | Plano de padronização | [docs/planejamento-padronizacao-ui-api.md](docs/planejamento-padronizacao-ui-api.md) |
+| Navegação sem recarregar (concluído) | [docs/planejamento-spa.md](docs/planejamento-spa.md) |
 | Plano da 2.1.0 em Vue (concluído) | [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md) |

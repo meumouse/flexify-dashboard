@@ -1,6 +1,42 @@
 # Plano: navegação sem recarregar a página (SPA)
 
-Status: **aprovado em 2026-12-02. Fase 0 concluída** (resultados no fim deste arquivo). Nenhum código de produção foi alterado ainda.
+Status: **concluído em 2026-12-03**, fases 0 a 9. O que mudou em relação ao plano está em [Como ficou](#como-ficou), logo abaixo; o resto do arquivo é o plano como foi aprovado.
+
+## Como ficou
+
+**O que funciona.** Toda tela nossa troca sem recarregar: as do núcleo do WordPress, as páginas próprias do plugin e as da loja. A barra de progresso aparece no topo durante a troca e também durante uma carga de página. Telas nativas e de outros plugins continuam com carga completa.
+
+| Fase | Commit | O que entrou |
+|---|---|---|
+| 0 | `f56aed1` | Plano, auditoria e prova do cache compartilhado |
+| 1 | `d6dc6f7` | `app/src/screens/*` com `mount()`; `boot.ts` e `mountScreen` sem depender de ordem |
+| 2 | `7d88068` | `Pages\ScreenContext`: o endereço responde a tela como JSON com o cabeçalho `X-Flexify-Screen` |
+| 3 | `b0b7e18` | Hospedeira (`shell/navigation/host.ts`), `NavigationProgress`, opção para desligar; usuários, mídia e comentários |
+| 4 | `3b34e57` | Barra do WordPress, avisos, ajuda e classes do `body` acompanham a tela |
+| 5 | `c12a06e` | Telas do núcleo |
+| 6 | `4ec1b9f` | Páginas próprias; o servidor passa a nomear a tela |
+| 7 | `754d537` | Loja |
+| 8 | `24e4314` | Pré-carga, transição e barra nas cargas de página |
+| 9 | o commit deste arquivo | Convenção, AGENTS.md, traduções |
+
+**Desvios do plano, e por quê.**
+
+- **O servidor nomeia a tela; o cliente só sugere.** O plano previa um resolvedor que espelhasse as regras do PHP. Vários endereços dividem um arquivo (`edit.php` é posts e produtos; um `admin.php?page=wc-admin` é início, análises e clientes), então o resolvedor só diz "pode ser nossa" e carrega o código provável em paralelo; a resposta do servidor decide.
+- **O menu, a barra e os avisos viajam como blocos JSON pelo id**, os mesmos que a página imprime, em vez de campos próprios. A casca lê com `liveBootJson()`, que se refaz a cada troca.
+- **A pré-carga dos dados é no pressionar do link, não no hover.** O servidor desenha uma página inteira para responder, e o ponteiro cruza muitos itens do menu até chegar a um. No hover só o código é baixado.
+- **A transição entre documentos já existia** (`styles/shell.css`). A fase 8 só acrescentou a transição na troca em linha, que reaproveita os mesmos nomes.
+- **O teste de convenção barra tela montada pela própria entrada**, e não `location.href =`. Um link que escapa da hospedeira só custa a carga de página de antes; uma tela que a casca não consegue montar custa a funcionalidade.
+- **Sem e2e do contador do menu** (aprovar um comentário e ver o número mudar). O menu novo chega com cada tela e o item atual é testado; o contador em si não.
+- **`nav-menus.php` ficou fora do passeio do e2e:** só existe com um tema que tenha menus. Sem isso o WordPress responde uma página de erro, e a casca a carrega como página, que é o comportamento certo.
+
+**O que não foi feito.**
+
+- O `wp_enqueue_media()` das telas da loja e de Configurações continua lá. Nada no front usa `wp.media`, mas remover é uma mudança à parte.
+- O tempo de servidor não caiu: a página nativa ainda roda no PHP a cada troca. A Saúde do site, que executa testes ao responder, leva vários segundos com ou sem recarga.
+- As classes que o próprio WordPress escreve no `body` (id da tela, esquema de cores) ficam as da primeira página. Só as que plugins acrescentam pelo filtro são trocadas.
+- O POT não foi regenerado: ele está defasado em milhares de strings do plano WordPress, que pedem uma passada de tradução própria. As cinco strings novas daqui foram acrescentadas ao `pt_BR` à mão.
+
+**Verificação.** `vue-tsc`, build e Vitest passam, fora um teste que já falhava antes (`menus.test.ts`, um ícone fora do catálogo). No e2e, `navigation.e2e.ts`, `screen-context.e2e.ts` e `shell.e2e.ts` passam nas três larguras com WooCommerce. A suíte inteira e a passada sem WooCommerce não foram rodadas: outras sessões usavam o mesmo site.
 
 ## Objetivo
 

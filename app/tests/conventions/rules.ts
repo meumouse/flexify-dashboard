@@ -174,5 +174,23 @@ export const accountGeniusLeftovers = (files: SourceFile[]): Offenders =>
  */
 const WP_MARKUP = /\bDOMParser\b|#adminmenu\b|#wpadminbar\b|['"`]\.(?:notice|update-nag|wrap)\b/g;
 
+/**
+ * Entries that are not a screen: the shell around every page, the login (no shell, nobody signed in),
+ * the bar on the public site, and the store bar that sits above somebody else's screen.
+ */
+const NOT_SCREEN_ENTRIES = ['entries/app.ts', 'entries/login.ts', 'entries/frontend.ts', 'entries/store-nav.ts'];
+
+const MOUNTS_ITSELF = /\b(?:mountScreen|createApp)\s*\(/;
+
+/**
+ * A screen mounted by its entry. The shell shows a screen without a page load by calling the
+ * `mount()` its module exports (`app/src/screens/<name>.ts`); a screen that only its entry can
+ * mount is one the shell has to load a page for.
+ */
+export const screensOnlyAnEntryMounts = (files: SourceFile[]): Offenders =>
+	collect(files, ({ path, contents }) =>
+		path.startsWith('entries/') && !NOT_SCREEN_ENTRIES.includes(path) && MOUNTS_ITSELF.test(contents) ? ['mounted in the entry (export mount() from app/src/screens and call it)'] : [],
+	);
+
 export const wordpressMarkupReads = (files: SourceFile[]): Offenders =>
 	collect(files, ({ contents }) => [...contents.matchAll(WP_MARKUP)].map(([token]) => token.replace(/^['"`]/, '')));

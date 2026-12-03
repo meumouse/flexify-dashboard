@@ -5,6 +5,7 @@ import {
 	offScaleRadii,
 	rawControls,
 	rawTypeScale,
+	screensOnlyAnEntryMounts,
 	sourceFiles,
 	wordpressMarkupReads,
 	type SourceFile,
@@ -25,6 +26,27 @@ describe('the source walker', () => {
 
 		expect(paths.some((path) => path.endsWith('.vue'))).toBe(true);
 		expect(paths.some((path) => path.startsWith('assets/'))).toBe(false);
+	});
+});
+
+describe('screens only their entry can mount', () => {
+	it('are caught, and the entries that are not a screen are left alone', () => {
+		const violations: SourceFile[] = [
+			{ path: 'entries/reports.ts', contents: `mountScreen('fd-reports-page', ReportsApp);` },
+			{ path: 'entries/widget.ts', contents: 'createApp(Widget).mount(container);' },
+			{ path: 'entries/users.ts', contents: `import { mount } from '@/screens/users';\n\nmount();` },
+			{ path: 'entries/app.ts', contents: `mountScreen(container.id, AppShell, { isolate: false, screen: false });` },
+			{ path: 'screens/users.ts', contents: `return mountScreen('fd-users-page', UsersApp, options);` },
+		];
+
+		expect(screensOnlyAnEntryMounts(violations)).toEqual({
+			'mounted in the entry (export mount() from app/src/screens and call it)': ['entries/reports.ts', 'entries/widget.ts'],
+		});
+	});
+
+	it('do not appear in the application', () => {
+		expect(tree.some(({ path }) => path.startsWith('entries/'))).toBe(true);
+		expect(screensOnlyAnEntryMounts(tree)).toEqual({});
 	});
 });
 

@@ -12554,3 +12554,18 @@ msgstr "AVIF (arquivos menores)"
 
 msgid "WebP"
 msgstr "WebP"
+
+msgid "Loading the screen"
+msgstr "Carregando a tela"
+
+msgid "Disable instant navigation"
+msgstr "Desativar navegação instantânea"
+
+msgid "Load a full page on every click in the menu, instead of swapping only the screen."
+msgstr "Carrega uma página inteira a cada clique no menu, em vez de trocar só a tela."
+
+msgid "Start a navigation"
+msgstr "Iniciar uma navegação"
+
+msgid "Finish the navigation"
+msgstr "Concluir a navegação"
