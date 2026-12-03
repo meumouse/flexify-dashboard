@@ -74,6 +74,10 @@ class ScreenContext {
 	 * @return void
 	 */
 	public function __construct() {
+		// Kept on every admin page, not only on these answers: the page prints its own classes too
+		// (ModernScreen::print_screen_data), so the shell knows which to take away on the first swap.
+		add_filter( 'admin_body_class', array( __CLASS__, 'keep_body_class' ), PHP_INT_MAX );
+
 		if ( ! self::is_requested() ) {
 			return;
 		}
@@ -117,7 +121,20 @@ class ScreenContext {
 		ob_start();
 
 		add_filter( 'admin_title', array( __CLASS__, 'keep_title' ), PHP_INT_MAX );
-		add_filter( 'admin_body_class', array( __CLASS__, 'keep_body_class' ), PHP_INT_MAX );
+	}
+
+
+	/**
+	 * The body classes plugins added for the screen, each one once.
+	 *
+	 * WordPress's own classes (the screen id, the locale, the colour scheme) are not in here: they
+	 * are written by the admin header itself, outside the filter this is collected from.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	public static function get_body_class() {
+		return implode( ' ', array_unique( preg_split( '/[ ]+/', trim( self::$body_class ), -1, PREG_SPLIT_NO_EMPTY ) ) );
 	}
 
 
@@ -199,6 +216,7 @@ class ScreenContext {
 			$json[ ModernScreen::SCREEN_SCRIPT_ID ] = array(
 				'classic_url' => '',
 				'help'        => ModernScreen::get_help(),
+				'body_class'  => self::get_body_class(),
 			);
 		}
 
@@ -219,7 +237,7 @@ class ScreenContext {
 				'attrs'      => (object) array_map( 'strval', isset( $screen['attrs'] ) ? (array) $screen['attrs'] : array() ),
 				'json'       => (object) $json,
 				'title'      => html_entity_decode( self::$title, ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
-				'body_class' => implode( ' ', array_unique( preg_split( '/[ ]+/', trim( self::$body_class ), -1, PREG_SPLIT_NO_EMPTY ) ) ),
+				'body_class' => self::get_body_class(),
 				'rest_nonce' => wp_create_nonce( 'wp_rest' ),
 			)
 		);

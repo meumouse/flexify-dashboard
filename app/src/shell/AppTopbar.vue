@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { bootJson } from '@/core/boot';
+import { liveBootJson } from '@/core/boot';
 import { __, sprintf } from '@/core/i18n';
 import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { useSessionStore } from '@/stores/session';
@@ -50,20 +50,24 @@ const { isDark, forced, setColorScheme } = useColorScheme();
 /** Macs show the command key, everything else shows Ctrl. */
 const shortcut = /mac/i.test(navigator.platform) ? '⌘K' : 'Ctrl K';
 
-/** The wp-admin screen this page replaced, when it replaced one: its help and the way back to it. */
-const screen = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null));
+/**
+ * The wp-admin screen on the page, when the panel replaced one: its help and the way back to it.
+ * Live, because the shell swaps the screen without the top bar going anywhere.
+ */
+const screenData = liveBootJson<unknown>(SCREEN_SCRIPT_ID, null);
+const screen = computed(() => parseScreen(screenData.value));
 const helpOpen = ref(false);
 
-const screenLinks: DropdownItem[] = [
-	...(screen.help.tabs.length ? [{ id: 'help', label: __('Help for this screen'), icon: 'help-circle' }] : []),
-	...(screen.classicUrl ? [{ id: 'classic', label: __('Open the classic screen'), icon: 'history', href: screen.classicUrl }] : []),
-];
+const screenLinks = computed<DropdownItem[]>(() => [
+	...(screen.value.help.tabs.length ? [{ id: 'help', label: __('Help for this screen'), icon: 'help-circle' }] : []),
+	...(screen.value.classicUrl ? [{ id: 'classic', label: __('Open the classic screen'), icon: 'history', href: screen.value.classicUrl }] : []),
+]);
 
 const userLinks = computed<DropdownItem[]>(() => [
 	{ id: 'profile', label: __('Edit profile'), icon: 'user', href: `${session.urls.admin}profile.php` },
 	{ id: 'site', label: __('Visit site'), icon: 'globe', href: session.urls.site },
 	...(session.can('manage_options') ? [{ id: 'settings', label: __('Site settings'), icon: 'cog', href: `${session.urls.admin}options-general.php` }] : []),
-	...(screenLinks.length ? [{ id: 'screen-separator', label: '', separator: true }, ...screenLinks] : []),
+	...(screenLinks.value.length ? [{ id: 'screen-separator', label: '', separator: true }, ...screenLinks.value] : []),
 	{ id: 'separator', label: '', separator: true },
 	{ id: 'logout', label: __('Log out'), icon: 'arrow-out-right-square-half', href: session.urls.login || `${session.urls.admin}../wp-login.php?action=logout` },
 ]);
@@ -92,8 +96,9 @@ const userLinks = computed<DropdownItem[]>(() => [
 			<kbd class="hidden shrink-0 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-theme-xs text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 lg:block">{{ shortcut }}</kbd>
 		</button>
 
-		<div class="relative flex min-w-0 grow flex-row items-center max-sm:invisible max-lg:overflow-hidden">
-			<div class="no-scrollbar flex w-full flex-row items-center gap-4 max-lg:overflow-x-auto">
+		<!-- Clipped at every width: a long toolbar (Query Monitor's timings) spilled over the bell and the colour toggle and took their clicks. Menus open in the top layer, so the clip doesn't cut them. -->
+		<div class="relative flex min-w-0 grow flex-row items-center overflow-hidden max-sm:invisible">
+			<div class="no-scrollbar flex w-full flex-row items-center gap-4 overflow-x-auto">
 				<WpToolbar />
 			</div>
 		</div>

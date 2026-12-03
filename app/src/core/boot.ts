@@ -1,3 +1,4 @@
+import { computed, ref, type ComputedRef } from 'vue';
 import { readMainData, readPageData, type WpMainData } from '@/shared/wp/script-data';
 import type { WpData } from '@/shared/wp/types';
 
@@ -32,6 +33,8 @@ let wpData: WpData | null = null;
 let pageSelector: string | undefined;
 let screen: ScreenBoot | null = null;
 const jsonBlocks = new Map<string, unknown>();
+/** Bumped whenever the screen's data changes, for {@link liveBootJson}. */
+const revision = ref(0);
 
 /** The screen's own tag: the one the shell was given, or the one in the document. */
 function pageTag(): Element | null {
@@ -101,6 +104,26 @@ export function bootJson<T>(id: string, fallback: T): T {
 }
 
 /**
+ * A JSON block that follows the screen on show: {@link bootJson}, read again whenever the shell swaps
+ * the screen.
+ *
+ * For what outlives a screen — the shell's own parts, which draw the toolbar, the notices and the
+ * help of whichever screen is on the page. A screen reads its blocks once, with `bootJson()`: it is
+ * mounted anew for each visit.
+ *
+ * @param id Id of the `<script type="application/json">` element.
+ * @param fallback Value when the block is missing.
+ */
+export function liveBootJson<T>(id: string, fallback: T): ComputedRef<T> {
+	return computed(() => {
+		// Read for the dependency: the blocks themselves are not reactive.
+		void revision.value;
+
+		return bootJson(id, fallback);
+	});
+}
+
+/**
  * Start a screen from data the shell fetched instead of from the document.
  *
  * Called by the shell right before it mounts a screen it navigated to. The previous screen's tag and
@@ -113,6 +136,7 @@ export function setScreenBoot(next: ScreenBoot | null): void {
 	wpData = null;
 	pageSelector = undefined;
 	jsonBlocks.clear();
+	revision.value++;
 }
 
 /** Forget what was read, so a test can print a different page. */

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { bootJson } from '@/core/boot';
+import { computed } from 'vue';
+import { liveBootJson } from '@/core/boot';
 import { __ } from '@/core/i18n';
 import { BAR_BOXICONS, BAR_SCRIPT_ID, parseBar, type Bar, type BarItem } from '@/shared/menu/bar';
 import Dropdown from '@/ui/Dropdown.vue';
@@ -19,8 +20,13 @@ import Icon from '@/ui/icons/Icon.vue';
  * Each wrapper names its own anchor (`--fd-bar-anchor`), so a redrawn submenu can be placed below its
  * item with `position: fixed` instead of being clipped by the bar's horizontal scroll.
  */
-const bar = parseBar(bootJson<Bar | null>(BAR_SCRIPT_ID, null));
-const items = [...bar.primary, ...bar.secondary];
+// The toolbar is the request's: "Edit", "View" and the counters follow the screen the shell shows.
+const payload = liveBootJson<Bar | null>(BAR_SCRIPT_ID, null);
+const items = computed(() => {
+	const bar = parseBar(payload.value);
+
+	return [...bar.primary, ...bar.secondary];
+});
 
 const itemClass = 'flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-theme-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-200';
 

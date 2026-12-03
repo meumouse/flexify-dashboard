@@ -163,6 +163,7 @@ class CustomPluginsPage {
                 ModernScreen::SCREEN_SCRIPT_ID => array(
                     'classic_url' => admin_url( 'plugins.php' ),
                     'help'        => ModernScreen::get_help(),
+                    'body_class'  => ScreenContext::get_body_class(),
                 ),
             ),
         );

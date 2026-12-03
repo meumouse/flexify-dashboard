@@ -211,6 +211,7 @@ abstract class ModernScreen {
 			self::SCREEN_SCRIPT_ID => array(
 				'classic_url' => self::get_classic_url(),
 				'help'        => self::get_help(),
+				'body_class'  => ScreenContext::get_body_class(),
 			),
 		);
 
@@ -277,6 +278,7 @@ abstract class ModernScreen {
 			array(
 				'classic_url' => $classic_url,
 				'help'        => self::get_help(),
+				'body_class'  => ScreenContext::get_body_class(),
 			)
 		);
 	}

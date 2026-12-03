@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryCache } from '@pinia/colada';
-import { computed, ref } from 'vue';
-import { bootJson } from '@/core/boot';
+import { computed, ref, watch } from 'vue';
+import { liveBootJson } from '@/core/boot';
 import { useApi } from '@/core/api';
 import { useSessionStore } from '@/stores/session';
 
@@ -36,11 +36,18 @@ export type AdminNotice = {
 
 export const NOTICES_SCRIPT_ID = 'fd-admin-notices';
 
-/** The WordPress notices, minus the empty ones some plugins print. Dismissals last for this page view. */
+/**
+ * The WordPress notices of the screen on the page, minus the empty ones some plugins print.
+ * Dismissals last for this view of the screen: another screen brings its own notices.
+ */
 export function useWpNotices() {
-	const all = bootJson<WpNotice[]>(NOTICES_SCRIPT_ID, []).filter((notice) => notice.html.replace(/<[^>]*>/g, '').trim() !== '');
+	const printed = liveBootJson<WpNotice[]>(NOTICES_SCRIPT_ID, []);
+	const all = computed(() => printed.value.filter((notice) => notice.html.replace(/<[^>]*>/g, '').trim() !== ''));
 	const dismissed = ref<string[]>([]);
-	const notices = computed(() => all.filter((notice) => !dismissed.value.includes(notice.id)));
+	const notices = computed(() => all.value.filter((notice) => !dismissed.value.includes(notice.id)));
+
+	// Ids are positions in the request that printed them, so they mean nothing on the next screen.
+	watch(printed, () => (dismissed.value = []));
 
 	return { notices, dismiss: (id: string) => (dismissed.value = [...dismissed.value, id]) };
 }
