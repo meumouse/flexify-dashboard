@@ -5064,6 +5064,9 @@
       "Product": [
         "Produto"
       ],
+      "Product #%d": [
+        "Produto #%d"
+      ],
       "Product URL": [
         "URL do produto"
       ],

@@ -31,7 +31,7 @@ import BulkCategoryModal from './BulkCategoryModal.vue';
 import BulkPriceModal from './BulkPriceModal.vue';
 import ProductQuickEdit from './ProductQuickEdit.vue';
 import ProductVariations from './ProductVariations.vue';
-import { categoryOptions, formatDate, labelOf, statusBadges, stockBadge } from './productFormat';
+import { categoryOptions, formatDate, labelOf, productName, statusBadges, stockBadge } from './productFormat';
 
 /**
  * The catalog: counters, status tabs, search and filters (kept in the address), quick edit, the
@@ -477,7 +477,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="firstLoad" :error="products.error.value" :caption="__('Products')">
 				<template #cell-select="{ row }">
 					<Checkbox :model-value="selected.includes(row.id)" @update:model-value="toggleRow(row.id, $event)">
-						<span class="sr-only">{{ sprintf(__('Select %s'), htmlToText(row.name)) }}</span>
+						<span class="sr-only">{{ sprintf(__('Select %s'), productName(row)) }}</span>
 					</Checkbox>
 				</template>
 				<template #cell-name="{ row }">
@@ -485,7 +485,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 						<Thumb :src="row.images?.[0]?.src" />
 						<div class="min-w-0">
 							<div class="flex items-center gap-1">
-								<a :href="editUrl(row)" class="truncate font-medium text-ui-text hover:text-ui-primary">{{ htmlToText(row.name) || __('(no title)') }}</a>
+								<a :href="editUrl(row)" class="truncate font-medium text-ui-text hover:text-ui-primary">{{ productName(row) }}</a>
 								<IconButton
 									v-if="row.status !== 'trash'"
 									:icon="{ source: 'boxicons', name: 'star', pack: row.featured ? 'filled' : 'basic' }"
@@ -526,9 +526,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				<template #cell-actions="{ row }">
 					<div class="flex justify-end gap-1">
 						<Button v-if="row.type === 'variable' && row.status !== 'trash'" variant="ghost" size="sm" icon="layers" class="@3xl:hidden" @click="openVariations(row)">{{ __('Variations') }}</Button>
-						<Dropdown :items="rowActions(row)" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" sheet @select="onRowAction(row, $event)">
+						<Dropdown :items="rowActions(row)" :label="sprintf(__('Actions for %s'), productName(row))" sheet @select="onRowAction(row, $event)">
 							<template #trigger="{ toggle: open, attrs }">
-								<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" v-bind="attrs" @click="open" />
+								<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), productName(row))" v-bind="attrs" @click="open" />
 							</template>
 						</Dropdown>
 					</div>

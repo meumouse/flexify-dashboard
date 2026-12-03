@@ -623,6 +623,21 @@ function flexify_dashboard_e2e_woo_data_delete(): void {
 		}
 	}
 
+	/*
+	 * Variations whose product is gone. WooCommerce takes the variations with a product it deletes,
+	 * but only while it is active: a product deleted with it switched off leaves them behind, nameless,
+	 * and the stock report lists them as links with no text. Nothing can reach them any more, so they
+	 * go whoever made them.
+	 */
+	global $wpdb;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture, one read.
+	$orphans = $wpdb->get_col( "SELECT v.ID FROM {$wpdb->posts} v LEFT JOIN {$wpdb->posts} p ON p.ID = v.post_parent WHERE v.post_type = 'product_variation' AND p.ID IS NULL" );
+
+	foreach ( array_map( 'intval', $orphans ) as $variation_id ) {
+		wp_delete_post( $variation_id, true );
+	}
+
 	$orders = wc_get_orders(
 		array(
 			'billing_email' => FLEXIFY_DASHBOARD_E2E_CUSTOMER,

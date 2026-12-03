@@ -1,5 +1,5 @@
 import { htmlToText } from '@/core/html';
-import { __ } from '@/core/i18n';
+import { __, sprintf } from '@/core/i18n';
 import type { BadgeTone } from '@/ui/Badge.vue';
 import type { Category, Option, Product } from '@/shared/woo/types';
 
@@ -11,6 +11,17 @@ import type { Category, Option, Product } from '@/shared/woo/types';
 export interface Labelled {
 	tone: BadgeTone;
 	label: string;
+}
+
+/**
+ * The name a product is shown and announced by. A product can be saved without one (a variation whose
+ * product is gone, an import that missed the column), and an empty name is a link with no text and a
+ * field labelled "Quantity of": its number keeps it apart from the others.
+ *
+ * @param product The product, or a row of a report about one.
+ */
+export function productName(product: { id: number; name?: string | null }): string {
+	return htmlToText(product.name ?? '').trim() || sprintf(__('Product #%d'), product.id);
 }
 
 /** Badge of each product status. */

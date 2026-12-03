@@ -12569,3 +12569,6 @@ msgstr "Iniciar uma navegação"
 
 msgid "Finish the navigation"
 msgstr "Concluir a navegação"
+
+msgid "Product #%d"
+msgstr "Produto #%d"

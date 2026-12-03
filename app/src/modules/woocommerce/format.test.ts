@@ -3,7 +3,7 @@ import { parsePrice } from '@/shared/woo/price';
 import type { Address, Coupon, Order, Product } from '@/shared/woo/types';
 import { couponPayload, couponState, emptyCouponForm } from './products/couponForm';
 import { emptyProductForm, productPayload, productToForm, validateProductForm } from './products/editor/productForm';
-import { categoryOptions, stockBadge, tagsPayload } from './products/productFormat';
+import { categoryOptions, productName, stockBadge, tagsPayload } from './products/productFormat';
 import { customerName, dateRange, formatAddress, itemsCount, ordersCsv, safeHtml, totalRefunded } from './orders/orderFormat';
 import { addItem, linesFromOrder, orderLinesPayload, refundLineItems, removeLine } from './orders/orderLines';
 import { filtersToQuery, readFilters } from './shared/routeFilters';
@@ -85,6 +85,13 @@ describe('product format', () => {
 		expect(stockBadge({ manage_stock: true, stock_quantity: 4, stock_status: 'instock' }, 5)).toEqual({ tone: 'warning', label: 'Low stock' });
 		expect(stockBadge({ manage_stock: true, stock_quantity: 40, stock_status: 'instock' }, 5)).toEqual({ tone: 'success', label: 'In stock' });
 		expect(stockBadge({ manage_stock: false, stock_quantity: null, stock_status: 'outofstock' }, 5)).toEqual({ tone: 'danger', label: 'Out of stock' });
+	});
+
+	it('names a product by its number when it has no name, so a link to it is never empty', () => {
+		expect(productName({ id: 8, name: 'Camiseta &amp; Boné' })).toBe('Camiseta & Boné');
+		expect(productName({ id: 8168, name: '' })).toBe('Product #8168');
+		expect(productName({ id: 9, name: ' <b> </b> ' })).toBe('Product #9');
+		expect(productName({ id: 10 })).toBe('Product #10');
 	});
 
 	it('sends the tags the product had by id and new ones by name', () => {

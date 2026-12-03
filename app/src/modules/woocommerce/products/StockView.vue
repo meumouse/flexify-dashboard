@@ -3,7 +3,6 @@ import { useQuery, useQueryCache } from '@pinia/colada';
 import { computed, reactive } from 'vue';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage } from '@/core/errors';
-import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
 import { refreshQueries } from '@/core/queries';
 import Badge from '@/ui/Badge.vue';
@@ -17,6 +16,7 @@ import Tabs from '@/ui/Tabs.vue';
 import type { StockRow } from '@/shared/woo/types';
 import ListPanel from '../components/ListPanel.vue';
 import { useWooApi, withQuery } from '../api';
+import { productName } from './productFormat';
 import { wooKeys, type ListPage } from '../queries';
 import { useGoBack, useRouteFilters } from '../shared/routeFilters';
 import { useWooStore } from '../store';
@@ -86,7 +86,7 @@ async function saveQuantity(row: StockRow): Promise<void> {
 		await wc.request('PUT', path, { manage_stock: true, stock_quantity: Number(value) });
 		delete drafts[row.id];
 		refreshQueries(cache, wooKeys.stockRoot, wooKeys.productsRoot, wooKeys.summary);
-		toasts.success(sprintf(__('Stock of %s saved'), htmlToText(row.name)));
+		toasts.success(sprintf(__('Stock of %s saved'), productName(row)));
 	} catch (error) {
 		toasts.error(errorMessage(error));
 	} finally {
@@ -116,7 +116,7 @@ const editUrl = (row: StockRow) => `#/product/${row.parent_id || row.id}`;
 
 			<Table :columns="columns" :rows="report.data.value?.items ?? []" row-key="id" :loading="report.isPending.value" :error="report.error.value" :caption="__('Stock')">
 				<template #cell-name="{ row }">
-					<Link :href="editUrl(row)" class="font-medium">{{ htmlToText(row.name) }}</Link>
+					<Link :href="editUrl(row)" class="font-medium">{{ productName(row) }}</Link>
 				</template>
 				<template #cell-sku="{ row }">{{ row.sku || '—' }}</template>
 				<template #cell-stock_status="{ row }">
@@ -129,10 +129,10 @@ const editUrl = (row: StockRow) => `#/product/${row.parent_id || row.id}`;
 							type="number"
 							step="1"
 							size="sm"
-							:aria-label="sprintf(__('Quantity of %s'), htmlToText(row.name))"
+							:aria-label="sprintf(__('Quantity of %s'), productName(row))"
 							@update:model-value="drafts[row.id] = String($event)"
 						/>
-						<IconButton icon="check" type="submit" size="sm" variant="outline" :disabled="drafts[row.id] === undefined" :loading="saving[row.id]" :label="sprintf(__('Save the quantity of %s'), htmlToText(row.name))" />
+						<IconButton icon="check" type="submit" size="sm" variant="outline" :disabled="drafts[row.id] === undefined" :loading="saving[row.id]" :label="sprintf(__('Save the quantity of %s'), productName(row))" />
 					</form>
 				</template>
 				<template #empty>
