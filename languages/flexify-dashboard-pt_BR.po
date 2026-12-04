@@ -6260,6 +6260,10 @@ msgstr "Nova senha"
 msgid "New Post"
 msgstr "Nova publicação"
 
+#: app/src/shell/useGlobalSearch.ts:84
+msgid "New Product"
+msgstr "Novo produto"
+
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:209
 msgid "New shipping zone"
 msgstr "Nova zona de entrega"

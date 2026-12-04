@@ -78,8 +78,13 @@ export function useGlobalSearch(menu: Ref<MenuItem[]>) {
 		const list: CommandItem[] = [
 			{ id: 'new-post', label: __('New Post'), icon: 'plus', href: `${admin}post-new.php` },
 			{ id: 'new-page', label: __('New Page'), icon: 'plus', href: `${admin}post-new.php?post_type=page` },
-			{ id: 'view-site', label: __('View site'), icon: 'globe', href: session.urls.site },
 		];
+
+		if (session.isPluginActive('woocommerce/woocommerce.php') && session.can('edit_products')) {
+			list.push({ id: 'new-product', label: __('New Product'), icon: 'plus', href: `${admin}post-new.php?post_type=product` });
+		}
+
+		list.push({ id: 'view-site', label: __('View site'), icon: 'globe', href: session.urls.site });
 
 		if (session.can('manage_options')) {
 			list.push({ id: 'site-settings', label: __('Site settings'), icon: 'cog', href: `${admin}options-general.php` });
