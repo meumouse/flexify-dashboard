@@ -50,6 +50,12 @@ test('the store section exists only with WooCommerce', async ({ page }) => {
 	await expect(sections.getByRole('tab', { name: 'e-Commerce' })).toHaveCount(wooActive() ? 1 : 0);
 
 	if (wooActive()) {
+		// With a store, the store section leads and is the one that opens.
+		await expect(sections.getByRole('tab')).toHaveText(['e-Commerce', 'Analytics', 'Overview']);
+		await expect(sections.getByRole('tab', { name: 'e-Commerce' })).toHaveAttribute('aria-selected', 'true');
+		await expect(page.getByRole('heading', { name: 'Store overview' })).toBeVisible();
+
+		await sections.getByRole('tab', { name: 'Overview' }).click();
 		await sections.getByRole('tab', { name: 'e-Commerce' }).click();
 		await expect(page).toHaveURL(/dashboard_category=ecommerce/);
 		await expect(page.getByRole('heading', { name: 'Store overview' })).toBeVisible();

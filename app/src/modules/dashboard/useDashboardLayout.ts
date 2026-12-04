@@ -13,6 +13,9 @@ import {
 	type StoredLayout,
 } from '@/shared/dashboard/layout';
 
+/** The order of the built-in sections on a site with a store; any other section follows them. */
+const STORE_FIRST = ['ecommerce', 'analytics', 'overview'];
+
 /**
  * The cards the dashboard shows, in the order and at the widths this user arranged them.
  *
@@ -41,7 +44,18 @@ export function useDashboardLayout() {
 	 * Only the sections with something this user can see: the built-in e-commerce section of a site
 	 * without a store would otherwise be a tab that leads to an empty page.
 	 */
-	const categories = computed(() => snapshot.value.categories.filter((entry) => (layout.value[entry.id] ?? []).some(canRender)));
+	const categories = computed(() => {
+		const shown = snapshot.value.categories.filter((entry) => (layout.value[entry.id] ?? []).some(canRender));
+
+		if (!shown.some((entry) => entry.id === 'ecommerce')) {
+			return shown;
+		}
+
+		// A store owner opens the dashboard for the store: it leads, then analytics, then the site overview.
+		const rank = (id: string) => (STORE_FIRST.includes(id) ? STORE_FIRST.indexOf(id) : STORE_FIRST.length);
+
+		return [...shown].sort((left, right) => rank(left.id) - rank(right.id));
+	});
 
 	/** The section on screen: the one asked for in the address, else the first. */
 	const category = computed<string | null>({
