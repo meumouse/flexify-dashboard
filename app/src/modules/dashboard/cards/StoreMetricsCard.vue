@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import Sparkline from '@/charts/Sparkline.vue';
 import { __ } from '@/core/i18n';
 import Skeleton from '@/ui/Skeleton.vue';
 import TrendBadge from '@/ui/TrendBadge.vue';
@@ -18,7 +17,6 @@ const figures = computed(() => [
 		label: __('Net revenue'),
 		value: money(metrics.value.revenue?.net, currency.value),
 		change: metrics.value.comparison?.revenue,
-		trend: metrics.value.revenue?.chart_data?.datasets?.find((dataset) => dataset.data.length)?.data,
 	},
 	{ label: __('Orders'), value: (metrics.value.orders_received ?? 0).toLocaleString(), change: metrics.value.comparison?.orders },
 	{ label: __('Customers'), value: (metrics.value.customers?.total ?? 0).toLocaleString(), change: metrics.value.customers?.change_percentage },
@@ -40,7 +38,6 @@ const figures = computed(() => [
 					{{ __('vs previous period') }}
 				</p>
 			</div>
-			<Sparkline v-if="!loading && figure.trend" :values="figure.trend" :width="96" :height="36" :class="['shrink-0', (figure.change ?? 0) >= 0 ? 'text-ui-success' : 'text-ui-danger']" />
 		</div>
 	</div>
 </template>
