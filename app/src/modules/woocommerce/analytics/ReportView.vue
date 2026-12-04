@@ -47,13 +47,15 @@ watch(report, (value) => (metric.value = value.metrics[0].key), { immediate: tru
 
 const statsParams = (window: typeof range.value) => ({ ...rangeParams(window), interval: interval.value, per_page: 100 });
 
+const statsEndpoint = computed(() => report.value.statsEndpoint ?? report.value.endpoint);
+
 const current = useQuery<Stats>({
-	key: () => ['woo', 'analytics', report.value.endpoint, 'stats', statsParams(range.value)],
-	query: () => analytics.request('GET', withQuery(`reports/${report.value.endpoint}/stats`, statsParams(range.value))),
+	key: () => ['woo', 'analytics', statsEndpoint.value, 'stats', statsParams(range.value)],
+	query: () => analytics.request('GET', withQuery(`reports/${statsEndpoint.value}/stats`, statsParams(range.value))),
 });
 const compared = useQuery<Stats>({
-	key: () => ['woo', 'analytics', report.value.endpoint, 'stats', statsParams(previous.value)],
-	query: () => analytics.request('GET', withQuery(`reports/${report.value.endpoint}/stats`, statsParams(previous.value))),
+	key: () => ['woo', 'analytics', statsEndpoint.value, 'stats', statsParams(previous.value)],
+	query: () => analytics.request('GET', withQuery(`reports/${statsEndpoint.value}/stats`, statsParams(previous.value))),
 });
 
 const tiles = computed(() =>

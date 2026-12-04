@@ -31,6 +31,8 @@ export interface ReportDefinition {
 	label: string;
 	/** `reports/{endpoint}` for the table and `reports/{endpoint}/stats` for totals and chart. */
 	endpoint: string;
+	/** The report whose `/stats` gives totals and chart, when this one has no stats route of its own. */
+	statsEndpoint?: string;
 	metrics: ReportMetric[];
 	/** The table: rows of the report route, or the chart's intervals when `fromIntervals`. */
 	columns: ReportColumn[];
@@ -135,6 +137,8 @@ export function reportDefinitions(t: (text: string) => string): ReportDefinition
 			key: 'categories',
 			label: t('Categories'),
 			endpoint: 'categories',
+			// WooCommerce has no `reports/categories/stats`: its own Categories report reads the products' totals.
+			statsEndpoint: 'products',
 			extended: true,
 			orderby: 'items_sold',
 			metrics: [

@@ -13,6 +13,15 @@ describe('report definitions', () => {
 		}
 	});
 
+	it('reads totals only from a stats route WooCommerce registers', () => {
+		// `wc-analytics` has no `reports/categories/stats`: asking for it answers 404 and the screen shows the error.
+		const withStats = ['revenue', 'orders', 'products', 'variations', 'coupons', 'taxes', 'downloads'];
+
+		for (const report of reports) {
+			expect(withStats, report.key).toContain(report.statsEndpoint ?? report.endpoint);
+		}
+	});
+
 	it('sorts only by keys a column declares', () => {
 		for (const report of reports.filter((item) => item.orderby)) {
 			expect(report.columns.some((column) => column.orderby === report.orderby), report.key).toBe(true);
