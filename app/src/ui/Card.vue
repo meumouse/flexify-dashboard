@@ -6,8 +6,14 @@ withDefaults(
     /** Remove the inner padding (tables, lists that run edge to edge). */
     flush?: boolean;
     tag?: string;
+    /**
+     * Classes for the wrapper around the default slot. A card that is a flex column with a part
+     * that scrolls needs it: the wrapper sits between the card and that part, and unless it takes
+     * the card's height too, `flex-1` and `h-full` below it measure against nothing and never scroll.
+     */
+    bodyClass?: string;
   }>(),
-  { title: '', description: '', flush: false, tag: 'section' },
+  { title: '', description: '', flush: false, tag: 'section', bodyClass: '' },
 );
 </script>
 
@@ -27,7 +33,7 @@ withDefaults(
       </div>
       <div v-if="$slots.actions" class="flex shrink-0 items-center gap-2"><slot name="actions" /></div>
     </header>
-    <div :class="flush ? '' : title || description || $slots.actions ? 'px-(--fd-ui-card-padding) pb-(--fd-ui-card-padding)' : 'p-(--fd-ui-card-padding)'">
+    <div :class="[flush ? '' : title || description || $slots.actions ? 'px-(--fd-ui-card-padding) pb-(--fd-ui-card-padding)' : 'p-(--fd-ui-card-padding)', bodyClass]">
       <slot />
     </div>
     <footer v-if="$slots.footer" class="flex flex-wrap items-center justify-end gap-2 border-t border-(--fd-ui-card-border) px-(--fd-ui-card-padding) py-4">

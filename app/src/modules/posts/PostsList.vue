@@ -207,8 +207,15 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 
 		<PostsCalendar v-if="mode === 'calendar'" :rest-base="screen.postType.rest_base" />
 
-		<div v-else-if="mode === 'sidebar'" class="flex h-[calc(var(--fd-body-height,100dvh)-12rem)] min-h-[32rem] gap-6">
-			<Card flush class="flex w-96 shrink-0 flex-col overflow-hidden">
+		<!--
+			The reading layout fills the window below the top bar and the page header (13.5rem with the
+			main padding), so the list and the preview scroll inside their cards and the page does not.
+			Both cards are `relative` because each list row has an `sr-only` label, which is absolutely
+			positioned: without a positioned ancestor inside the card, `overflow-hidden` does not clip
+			it, and the labels of the rows below the fold stretch the page past the shell.
+		-->
+		<div v-else-if="mode === 'sidebar'" class="flex h-[calc(100dvh-13.5rem)] min-h-[32rem] gap-6">
+			<Card flush class="relative flex w-96 shrink-0 flex-col overflow-hidden" body-class="flex min-h-0 flex-1 flex-col">
 				<div class="flex flex-col gap-3 p-4">
 					<Input v-model="search" type="search" icon="search" :placeholder="searchLabel" :aria-label="searchLabel" />
 					<Tabs v-model="view" :tabs="tabs" variant="pills" :label="__('Views')">
@@ -244,7 +251,7 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 					</ul>
 				</div>
 			</Card>
-			<Card flush class="min-w-0 flex-1 overflow-hidden">
+			<Card flush class="relative min-w-0 flex-1 overflow-hidden" body-class="h-full">
 				<PostPreview :post="current" :statuses="screen.statuses" @status="(status) => current && changeStatus(current, status)" @action="(action) => current && onRowAction(current, action)" />
 			</Card>
 		</div>
