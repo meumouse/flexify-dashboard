@@ -41,5 +41,5 @@ As cores são variáveis RGB definidas em `:root` e sobrescritas pelas configura
 ## Build
 
 ```bash
-npm run build --prefix app
+npm run build:app
 ```

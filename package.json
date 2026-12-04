@@ -2,14 +2,27 @@
 	"name": "flexify-dashboard-plugin",
 	"private": true,
 	"version": "2.1.0",
+	"license": "GPL-2.0-or-later",
+	"workspaces": [
+		"app",
+		"languages"
+	],
 	"scripts": {
-		"build:app": "npm run build --prefix app",
-		"build:zip": "powershell -ExecutionPolicy Bypass -File scripts/build-plugin-zip.ps1",
-		"release": "npm run build:app && npm run build:zip",
-		"typecheck": "npm run typecheck --prefix app",
-		"test": "npm test --prefix app",
-		"test:e2e": "npm run test:e2e --prefix app",
+		"build": "node scripts/build.mjs",
+		"build:fast": "node scripts/build.mjs --skip-app --skip-composer --skip-translations --no-install",
+		"build:app": "npm run build -w app",
+		"dev": "npm run dev -w app",
+		"typecheck": "npm run typecheck -w app",
+		"test": "npm test -w app",
+		"test:e2e": "npm run test:e2e -w app",
+		"check": "npm run check -w app",
 		"seed": "node scripts/seed.mjs",
-		"check": "npm run check --prefix app"
+		"pot": "npm run pot -w languages",
+		"translate": "npm run translate -w languages",
+		"translate:lang": "npm run translate:lang -w languages --",
+		"i18n:compile": "npm run compile -w languages"
+	},
+	"devDependencies": {
+		"archiver": "^8.0.0"
 	}
 }

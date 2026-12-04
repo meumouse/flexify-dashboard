@@ -46,29 +46,31 @@ Compativel com WordPress 6.0+ e PHP 7.4+.
 
 ### Build de distribuição
 
-Para rodar a versão compilada do plugin, use o pacote gerado em `release/flexify-dashboard.zip`.
+Para rodar a versão compilada do plugin, use o pacote gerado em `release/flexify-dashboard-<versão>.zip`.
 
 #### Gerar o arquivo ZIP de distribuição
 
 Na raiz do plugin, execute:
 
 ```bash
-npm run release
+npm run build
 ```
 
-Esse comando:
+Esse comando (`scripts/build.mjs`):
 
-* Recompila os arquivos do frontend em `app/dist`
-* Monta um pacote de distribuicao somente com os arquivos necessarios do plugin
-* Gera o arquivo `release/flexify-dashboard.zip`
+* Confere que a versão é a mesma no cabeçalho do plugin, em `FLEXIFY_DASHBOARD_VERSION`, no `package.json` e no `app/package.json` — se não for, para antes de gerar qualquer coisa
+* Instala as dependências (`npm ci` na raiz) e recompila o frontend em `app/dist`
+* Instala as dependências PHP de produção em `admin/vendor` (`composer install --no-dev`)
+* Regenera o `.pot` e compila as traduções
+* Monta o pacote em `release/flexify-dashboard/` somente com os arquivos de execução e gera `release/flexify-dashboard-<versão>.zip`
 
-Se o frontend já estiver compilado e você quiser apenas recriar o pacote final, execute:
+Cada etapa pode ser pulada: `--skip-app`, `--skip-composer`, `--skip-translations`, `--no-install` e `--no-zip`. Para só remontar o pacote com o que já está compilado:
 
 ```bash
-npm run build:zip
+npm run build:fast
 ```
 
 Importante:
 
-* O arquivo ZIP de distribuição exclui arquivos de desenvolvimento como `node_modules`, `app/src`, `docs`, `examples` e scripts auxiliares
+* O arquivo ZIP de distribuição exclui arquivos de desenvolvimento como `node_modules`, `app/src`, os mapas de código (`.map`), `docs`, `examples` e scripts auxiliares
 * Para a versão compilada funcionar corretamente, instale o plugin a partir desse pacote final ou da pasta extraida dele

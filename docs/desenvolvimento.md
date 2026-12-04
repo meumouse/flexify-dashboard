@@ -6,12 +6,16 @@ Passos para trabalhar no plugin a partir de um clone.
 
 ```bash
 composer install --working-dir=admin
-npm install --prefix app
+npm install
 ```
 
+O npm é gerido **só na raiz**: `app/` e `languages/` são workspaces do `package.json` da raiz, com um
+`node_modules` e um `package-lock.json` só, os dois na raiz. Não rode `npm install` dentro de
+`app/` ou `languages/` — isso cria uma segunda árvore e um segundo lockfile que ninguém atualiza.
+Dependência nova entra pelo workspace dela: `npm install <pacote> -w app`.
+
 `admin/vendor/` **não é versionado** — o `composer.lock` fixa as versões, e o diretório é recriado
-pelo comando acima. Ele precisa existir antes de gerar o ZIP de release, porque o script copia a
-pasta `admin` inteira do diretório de trabalho.
+pelo comando acima.
 
 O autoload usa `classmap-authoritative`: **toda classe nova exige `composer dump-autoload -o`**
 dentro de `admin/`, senão ela não é encontrada.
@@ -19,14 +23,23 @@ dentro de `admin/`, senão ela não é encontrada.
 ## Build
 
 ```bash
-npm run build --prefix app
+npm run build:app   # só o frontend (app/dist)
+npm run dev         # Vite em modo de desenvolvimento
+npm run build       # pacote de release completo (scripts/build.mjs)
 ```
+
+O `build` confere a versão (cabeçalho do plugin, `FLEXIFY_DASHBOARD_VERSION`, `package.json` e
+`app/package.json` precisam concordar), roda `npm ci`, compila o app, instala o `admin/vendor` de
+produção, regenera o `.pot`, compila as traduções e gera `release/flexify-dashboard-<versão>.zip`.
+Cada etapa pode ser pulada com `--skip-app`, `--skip-composer`, `--skip-translations`,
+`--no-install` ou `--no-zip` (`npm run build -- --skip-app`); `npm run build:fast` pula todas e só
+remonta o pacote.
 
 ## Testes
 
 ```bash
-npm run check --prefix app     # vue-tsc, build e Vitest, nessa ordem
-npm run test:e2e --prefix app  # Playwright no site Local, com e sem WooCommerce
+npm run check      # vue-tsc, build e Vitest, nessa ordem
+npm run test:e2e   # Playwright no site Local, com e sem WooCommerce
 ```
 
 O `check` constrói antes de testar porque o Vitest também lê o build: `app/build/budget.test.ts`
@@ -74,12 +87,15 @@ Não rode junto com o Playwright: os dois escrevem no mesmo site.
 
 ## Traduções
 
-Dentro de `languages/`:
+Na raiz:
 
 ```bash
 npm run pot
-npm run compile
+npm run i18n:compile
+npm run translate                  # regenera o .pot e traduz o que falta
+npm run translate:lang -- pt_BR    # só um idioma
 ```
 
-`pot` extrai as strings de `.php`, `.js`, `.ts` e `.vue`; `compile` gera o `.mo` e os JSON
-que o `wp_set_script_translations()` carrega.
+`pot` extrai as strings de `.php`, `.js`, `.ts` e `.vue`; `i18n:compile` gera o `.mo` e os JSON
+que o `wp_set_script_translations()` carrega. Os scripts moram no workspace `languages/`; os da
+raiz só os chamam.

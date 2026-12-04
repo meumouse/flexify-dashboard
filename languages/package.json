@@ -1,5 +1,6 @@
 {
 	"name": "flexify-dashboard-translations",
+	"private": true,
 	"version": "1.0.0",
 	"description": "AI-powered translation workflow for Flexify Dashboard WordPress plugin",
 	"type": "module",
