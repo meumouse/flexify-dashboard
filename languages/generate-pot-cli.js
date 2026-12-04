@@ -18,6 +18,7 @@ const IGNORED_DIRECTORIES = new Set([
   "node_modules",
   "vendor",
   "languages",
+  "release",
 ]);
 
 const SUPPORTED_FUNCTIONS = new Set([
