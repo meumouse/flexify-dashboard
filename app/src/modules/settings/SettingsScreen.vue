@@ -90,7 +90,7 @@ function discard(): void {
 <template>
 	<PageHeader :title="__('Settings')" :description="search ? sprintf(__('%s setting(s) match'), String(shown.length)) : current.description" />
 
-	<div class="mt-6 grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+	<div class="mt-6 grid gap-6 lg:grid-cols-[20vw_minmax(0,1fr)]">
 		<div class="flex flex-col gap-3 sm:flex-row lg:hidden">
 			<Select
 				:model-value="current.value"

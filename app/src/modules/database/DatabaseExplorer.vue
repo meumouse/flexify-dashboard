@@ -83,7 +83,7 @@ const tableLink = (name: string) => ({ path: route.path, query: { table: name } 
 		</template>
 	</PageHeader>
 
-	<div class="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
+	<div class="mt-6 grid gap-6 lg:grid-cols-[20vw_minmax(0,1fr)]">
 		<Card flush :class="['flex flex-col lg:max-h-[40rem]', table ? 'max-lg:hidden' : '']" body-class="flex min-h-0 flex-1 flex-col">
 			<div class="border-b border-ui-border p-3">
 				<SearchBox v-model="tableSearch" :label="__('Search tables')" :delay="0" />
