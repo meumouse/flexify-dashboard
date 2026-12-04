@@ -12,7 +12,9 @@
 @import '../../styles/app.css';
 
 @layer base {
+	/* WordPress's login styles are dequeued, and with them went the reset of the browser's 8px margin. */
 	body.login {
+		margin: 0;
 		min-height: 100dvh;
 		background:
 			radial-gradient(circle at top left, rgb(var(--fd-base-500) / 0.1), transparent 28%),
