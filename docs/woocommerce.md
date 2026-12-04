@@ -43,7 +43,7 @@ Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL s�
 | Rota | Tela |
 |---|---|
 | `#/` | Lista com contadores por status, receita líquida do período (7/30/90 dias), filtros (período, método de pagamento, canal, origem e cliente), aviso de novos pedidos, pré-visualização rápida, ações em massa e exportação CSV. |
-| `#/order/:id` | Detalhes: itens, totais, reembolsos, linha do tempo de notas, cliente, endereços editáveis, pagamento, origem, ações do pedido, navegação para o pedido mais recente/antigo. |
+| `#/order/:id` | Detalhes: itens, totais, reembolsos, linha do tempo de notas, cliente, histórico do cliente, endereços editáveis, pagamento, atribuição do pedido, ações do pedido, painéis de extensões, navegação para o pedido mais recente/antigo. |
 | `#/new` | Criação manual: busca de produtos e variações, cliente (ou visitante), entrega, taxas, cupons, endereços, status e pagamento. |
 | `#/order/:id/edit` | Edição de itens, entrega, taxas e cupons de pedidos pendentes ou aguardando. O WooCommerce recalcula os totais ao salvar. |
 
@@ -124,7 +124,7 @@ As páginas usam a API `wc/v3` para CRUD e endpoints próprios em `flexify-dashb
 | `POST products/{id}/duplicate` | Duplica um produto como rascunho. |
 | `GET orders/summary` | Contagens por status e receita do período (WooCommerce Analytics, com fallback). |
 | `POST orders/bulk` | Status, lixeira, restauração e exclusão em massa. |
-| `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: estatísticas do cliente, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens, quantidades reembolsadas, campos adicionais do checkout em blocos e, com o recurso ligado, custo dos produtos e margem. |
+| `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: histórico do cliente e atribuição do pedido (os mesmos números e campos dos boxes nativos), painéis de extensões, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens, quantidades reembolsadas, campos adicionais do checkout em blocos e, com o recurso ligado, custo dos produtos e margem. |
 | `POST orders/{id}/action` | Executa ações do pedido (reenviar e-mails, regenerar permissões, ações de extensões). |
 | `GET logs`, `GET logs/sources`, `GET`/`DELETE logs/{arquivo}` | Logs em arquivo do WooCommerce. |
 | `GET scheduled-actions`, `GET scheduled-actions/counts`, `POST scheduled-actions/{id}/run\|cancel` | Ações agendadas (Action Scheduler). |
@@ -155,7 +155,42 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 | `flexify-dashboard/woocommerce/order-statuses` | Lista de status (`value`, `label`, `color`) usada nos badges. Use para definir cores de status personalizados. |
 | `flexify-dashboard/woocommerce/js-data` | Dados da loja enviados ao Vue. |
 | `flexify-dashboard/woocommerce/order-context` | `( array $context, WC_Order $order )` — dados extras exibidos no detalhe do pedido. |
+| `flexify-dashboard/woocommerce/order-panels` | `( array $panels, WC_Order $order )` — boxes de extensões no pedido descritos como dados, que o detalhe do pedido desenha na lateral. Veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-custom-fields` | `( array $fields, WC_Order $order )` — campos personalizados (meta sem `_`) exibidos somente leitura no detalhe do pedido. |
+
+#### Boxes de extensões no pedido
+
+O que uma extensão põe na tela de edição do pedido é um metabox (`add_meta_boxes`) com botões ligados por um script dela. O detalhe do pedido lê tudo pela API, e levar aquele markup para dentro dele é o que a seção 1 do AGENTS.md proíbe. Por isso a extensão **descreve** o box, pedido a pedido:
+
+```php
+add_filter( 'flexify-dashboard/woocommerce/order-panels', function ( $panels, $order ) {
+	$panels[] = array(
+		'id' => 'meu-gateway',
+		'title' => 'Meu gateway',
+		'priority' => 10,
+		'badges' => array( array( 'label' => 'Autorizado', 'tone' => 'success' ) ),
+		'rows' => array( array( 'label' => 'Transação', 'value' => $order->get_transaction_id(), 'copy' => true ) ),
+		'actions' => array(
+			array(
+				'id' => 'capture',
+				'label' => 'Capturar',
+				'variant' => 'primary',
+				'confirm' => 'Capturar este pagamento?',
+				'prompt' => array( 'name' => 'amount', 'label' => 'Valor', 'type' => 'number' ),
+				'request' => array( 'namespace' => 'meu-gateway/v1', 'route' => 'orders/' . $order->get_id() . '/capture' ),
+			),
+		),
+	);
+
+	return $panels;
+}, 10, 2 );
+```
+
+- **O que um painel tem:** `badges`, `stats` (blocos de número), `rows` (rótulo e valor, com `url` ou `copy`), `notices` (mesmo formato dos painéis de produto), `items` (lista com ações próprias, como códigos de rastreio), `actions` e `form`. `description` vai sob o título e `empty` aparece quando não há mais nada. Tudo é texto puro: HTML é removido.
+- **Ações:** um link (`url`, `new_tab`) ou uma chamada REST à rota da própria extensão (`request`: `namespace`, `route`, `method` = `POST`, `body`), feita pelo navegador com o nonce do usuário. `confirm` pergunta antes; `prompt` pede um valor e o manda no corpo, sob `name`. Se a resposta tiver `message`, ela vira o aviso de sucesso; depois de qualquer chamada o pedido, o contexto e as notas são lidos de novo.
+- **Formulário:** `form` = `{ label, fields, submit }`. Os campos têm o mesmo formato dos painéis de produto (inclusive `depends_on`) e `submit` é uma ação com `request`, que recebe os valores no corpo pelo `id` de cada campo (checkbox como `yes`/`no`).
+- O filtro roda dentro do `GET orders/{id}/context`, que já confere `edit_shop_order`; a extensão confere as permissões dela e não devolve painel quando o box não se aplica ao pedido.
+- Descrevem os boxes deles por aqui: Headpress, HubGo, Inter Empresas, Cielo e Bling ERP (`Integrations\Flexify_Dashboard` em cada um).
 
 #### Abas de extensões no editor de produto
 

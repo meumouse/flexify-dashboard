@@ -1,3 +1,4 @@
+import type { OrderPanel } from './orderPanels';
 import type { ProductDataPanel } from './productPanels';
 
 /**
@@ -497,8 +498,6 @@ export type OrderContext = {
 	native_edit_url: string;
 	customer: {
 		id: number;
-		orders_count: number;
-		total_spent: number | null;
 		avatar: string;
 		profile_url: string;
 		ip_address: string;
@@ -511,7 +510,20 @@ export type OrderContext = {
 		supports_refunds: boolean;
 		date_paid: string | null;
 	};
-	attribution?: { label: string; source?: string; device?: string } | null;
+	/** WooCommerce's "Customer history" box; null where it shows none (Analytics off). */
+	customer_history: { orders_count: number; total_spend: number; avg_order_value: number; description: string } | null;
+	/** WooCommerce's "Order attribution" box; null with the feature off. */
+	attribution: {
+		/** The origin label WooCommerce shows ("Source: Google", "Direct"). */
+		origin: string;
+		source_type: string;
+		/** Translated device name, and its raw type for the icon. */
+		device: string;
+		device_type: string;
+		session_pages: number | null;
+		/** The fields behind "Show details": source type and UTM parameters. */
+		details: { label: string; value: string }[];
+	} | null;
 	created_via?: string;
 	actions: OrderAction[];
 	items: Record<number, OrderContextItem>;
@@ -520,6 +532,8 @@ export type OrderContext = {
 	checkout_fields?: { label: string; value: string; group: 'contact' | 'order' | 'billing' | 'shipping' }[];
 	/** Cost of goods and margin, with the feature on. */
 	cogs?: { cost: number; margin: number } | null;
+	/** Boxes extensions describe for the order (`flexify-dashboard/woocommerce/order-panels`). */
+	panels: OrderPanel[];
 };
 
 export type Country = {

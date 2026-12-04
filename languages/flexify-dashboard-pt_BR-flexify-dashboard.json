@@ -1113,6 +1113,9 @@
       "Average order": [
         "Ticket médio"
       ],
+      "Average order value": [
+        "Valor médio do pedido"
+      ],
       "Average position of all the keywords ranking within top 100 positions.": [
         "Posição média de todas as palavras-chave classificadas entre as 100 primeiras posições."
       ],
@@ -1947,6 +1950,9 @@
       "Customer deleted": [
         "Cliente excluído"
       ],
+      "Customer history": [
+        "Histórico do cliente"
+      ],
       "Customer note": [
         "Nota do cliente"
       ],
@@ -2207,6 +2213,9 @@
       ],
       "Device": [
         "Dispositivo"
+      ],
+      "Device type": [
+        "Tipo de dispositivo"
       ],
       "Devices": [
         "Dispositivos"
@@ -3107,6 +3116,9 @@
       ],
       "Hidden": [
         "Escondido"
+      ],
+      "Hide details": [
+        "Ocultar detalhes"
       ],
       "Hide help toggle": [
         "Ocultar ou alternar a ajuda"
@@ -6555,6 +6567,9 @@
       "Session and data": [
         "Sessão e dados"
       ],
+      "Session page views": [
+        "Páginas vistas na sessão"
+      ],
       "Session tracking and unique visitor data": [
         "Rastreamento de sessão e dados de visitantes únicos"
       ],
@@ -6704,6 +6719,9 @@
       ],
       "Show child items": [
         "Mostrar itens filhos"
+      ],
+      "Show details": [
+        "Mostrar detalhes"
       ],
       "Show less": [
         "Mostrar menos"
@@ -7758,8 +7776,14 @@
       "Total number visits received on all the 404 pages.": [
         "Número total de visitas recebidas em todas as páginas 404."
       ],
+      "Total orders": [
+        "Total de pedidos"
+      ],
       "Total products": [
         "Total de produtos"
+      ],
+      "Total revenue": [
+        "Receita total"
       ],
       "Total spend": [
         "Gasto total"

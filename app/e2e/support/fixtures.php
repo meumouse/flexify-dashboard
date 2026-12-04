@@ -1022,8 +1022,10 @@ PHP;
 
 /**
  * Extras of an order the order specs read: an additional checkout field (registered by a must-use
- * plugin, as an extension would) filled in on the processing order, and cost of goods turned on with
- * a cost on the simple product. `off` removes the plugin and puts the feature back as it was.
+ * plugin, as an extension would) filled in on the processing order, cost of goods turned on with a
+ * cost on the simple product, an order attribution from a campaign, and an extension's order panel
+ * (`flexify-dashboard/woocommerce/order-panels`) whose buttons call a route of the same plugin.
+ * `off` removes the plugin and puts the feature back as it was.
  *
  * @param string $mode `on` or `off`.
  * @param int    $order_id The fixture's processing order (with `on`).
@@ -1065,6 +1067,45 @@ add_action( 'woocommerce_init', function () {
 		woocommerce_register_additional_checkout_field( array( 'id' => 'e2e/gift-message', 'label' => 'E2E Gift message', 'location' => 'order', 'type' => 'text' ) );
 	}
 } );
+
+// An extension's route: what the panel's buttons call. It answers with the values it got.
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'flexify-e2e/v1', '/orders/(?P<id>\d+)/ping', array(
+		'methods' => 'POST',
+		'permission_callback' => fn() => current_user_can( 'edit_shop_orders' ),
+		'callback' => function ( WP_REST_Request $request ) {
+			$received = (string) ( $request->get_param( 'amount' ) ?? $request->get_param( 'code' ) ?? '' );
+
+			return array( 'message' => 'E2E received ' . $received );
+		},
+	) );
+} );
+
+add_filter( 'flexify-dashboard/woocommerce/order-panels', function ( $panels, $order ) {
+	$request = array( 'namespace' => 'flexify-e2e/v1', 'route' => 'orders/' . $order->get_id() . '/ping' );
+
+	$panels[] = array(
+		'id' => 'e2e-gateway',
+		'title' => 'E2E Gateway',
+		'badges' => array( array( 'label' => 'Authorized', 'tone' => 'success' ) ),
+		'rows' => array(
+			array( 'label' => 'Payment ID', 'value' => 'e2e-pay-123', 'copy' => true ),
+			array( 'label' => 'Empty', 'value' => '' ),
+		),
+		'items' => array( array( 'id' => 'track-1', 'title' => 'E2E Carrier', 'description' => 'BR123456789', 'meta' => '01/12/2026' ) ),
+		'actions' => array(
+			array( 'id' => 'capture', 'label' => 'Capture payment', 'variant' => 'primary', 'confirm' => 'Capture at E2E Gateway?', 'prompt' => array( 'name' => 'amount', 'label' => 'Amount', 'type' => 'number' ), 'request' => $request ),
+			array( 'id' => 'nowhere', 'label' => 'Dropped: no link, no request' ),
+		),
+		'form' => array(
+			'label' => 'Add tracking code',
+			'fields' => array( array( 'id' => 'code', 'type' => 'text', 'label' => 'Tracking code' ) ),
+			'submit' => array( 'label' => 'Save tracking', 'request' => $request ),
+		),
+	);
+
+	return $panels;
+}, 10, 2 );
 PHP;
 	file_put_contents( $file, $code ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
 
@@ -1081,6 +1122,14 @@ PHP;
 		}
 
 		$order->update_meta_data( '_wc_other/e2e/gift-message', 'Feliz aniversário' );
+
+		// What WooCommerce's attribution script stores for a visit from a campaign.
+		$order->update_meta_data( '_wc_order_attribution_source_type', 'utm' );
+		$order->update_meta_data( '_wc_order_attribution_utm_source', 'google' );
+		$order->update_meta_data( '_wc_order_attribution_utm_medium', 'cpc' );
+		$order->update_meta_data( '_wc_order_attribution_utm_campaign', 'e2e-campaign' );
+		$order->update_meta_data( '_wc_order_attribution_device_type', 'Mobile' );
+		$order->update_meta_data( '_wc_order_attribution_session_pages', '4' );
 		$order->calculate_cogs_total_value();
 		$order->save();
 	}

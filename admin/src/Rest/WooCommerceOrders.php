@@ -2,6 +2,9 @@
 
 namespace MeuMouse\Flexify_Dashboard\Rest;
 
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\OrderAttributionDetails;
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\OrderCustomerHistory;
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\OrderPanels;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\WooCommerce;
 
 use WC_Order;
@@ -556,8 +559,6 @@ class WooCommerceOrders {
 			'native_edit_url' => WooCommerce::get_native_order_edit_url( $order->get_id() ),
 			'customer' => array(
 				'id' => $customer_id,
-				'orders_count' => $customer_id ? wc_get_customer_order_count( $customer_id ) : $this->count_guest_orders( $order->get_billing_email() ),
-				'total_spent' => $customer_id ? (float) wc_get_customer_total_spent( $customer_id ) : null,
 				'avatar' => get_avatar_url( $customer_id ? $customer_id : $order->get_billing_email(), array( 'size' => 96 ) ),
 				'profile_url' => $customer_id ? get_edit_user_link( $customer_id ) : '',
 				'ip_address' => $order->get_customer_ip_address(),
@@ -570,7 +571,8 @@ class WooCommerceOrders {
 				'supports_refunds' => $gateway ? $gateway->supports( 'refunds' ) : false,
 				'date_paid' => $order->get_date_paid() ? $order->get_date_paid()->date( 'c' ) : null,
 			),
-			'attribution' => $this->get_attribution( $order ),
+			'customer_history' => OrderCustomerHistory::get( $order ),
+			'attribution' => OrderAttributionDetails::get( $order ),
 			'created_via' => $order->get_created_via(),
 			'actions' => $this->get_order_actions( $order ),
 			'items' => $items,
@@ -590,6 +592,7 @@ class WooCommerceOrders {
 			'custom_fields' => $this->get_custom_fields( $order ),
 			'checkout_fields' => $this->get_checkout_fields( $order ),
 			'cogs' => $this->get_cogs( $order ),
+			'panels' => OrderPanels::get( $order ),
 		);
 
 		/**
@@ -677,31 +680,6 @@ class WooCommerceOrders {
 
 
 	/**
-	 * Count previous orders placed with the same billing email.
-	 *
-	 * @since 3.0.0
-	 * @param string $email Billing email.
-	 * @return int
-	 */
-	private function count_guest_orders( $email ) {
-		if ( empty( $email ) ) {
-			return 0;
-		}
-
-		$result = wc_get_orders(
-			array(
-				'billing_email' => $email,
-				'limit' => 1,
-				'paginate' => true,
-				'return' => 'ids',
-			)
-		);
-
-		return is_object( $result ) && isset( $result->total ) ? (int) $result->total : 0;
-	}
-
-
-	/**
 	 * Get visible meta of an order item.
 	 *
 	 * @since 3.0.0
@@ -765,45 +743,6 @@ class WooCommerceOrders {
 		 * @param WC_Order $order Order.
 		 */
 		return apply_filters( 'flexify-dashboard/woocommerce/order-custom-fields', $fields, $order );
-	}
-
-
-	/**
-	 * Get order attribution (origin) information.
-	 *
-	 * @since 3.0.0
-	 * @param WC_Order $order Order.
-	 * @return array
-	 */
-	private function get_attribution( WC_Order $order ) {
-		$source_type = (string) $order->get_meta( '_wc_order_attribution_source_type' );
-		$utm_source = (string) $order->get_meta( '_wc_order_attribution_utm_source' );
-		$referrer = (string) $order->get_meta( '_wc_order_attribution_referrer' );
-		$device = (string) $order->get_meta( '_wc_order_attribution_device_type' );
-
-		$labels = array(
-			'utm' => __( 'Campaign', 'flexify-dashboard' ),
-			'organic' => __( 'Organic', 'flexify-dashboard' ),
-			'referral' => __( 'Referral', 'flexify-dashboard' ),
-			'typein' => __( 'Direct', 'flexify-dashboard' ),
-			'admin' => __( 'Web admin', 'flexify-dashboard' ),
-			'mobile_app' => __( 'Mobile app', 'flexify-dashboard' ),
-			'pos' => __( 'Point of sale', 'flexify-dashboard' ),
-		);
-
-		$source = $utm_source;
-
-		if ( 'referral' === $source_type && $referrer ) {
-			$host = wp_parse_url( $referrer, PHP_URL_HOST );
-			$source = $host ? $host : $referrer;
-		}
-
-		return array(
-			'type' => $source_type ? $source_type : 'unknown',
-			'label' => isset( $labels[ $source_type ] ) ? $labels[ $source_type ] : __( 'Unknown', 'flexify-dashboard' ),
-			'source' => trim( $source, '()' ),
-			'device' => $device,
-		);
 	}
 
 

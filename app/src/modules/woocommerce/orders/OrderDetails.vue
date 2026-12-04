@@ -26,9 +26,12 @@ import { orderKeys, useCountries, useOrder, useOrderAction, useOrderContext, use
 import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 import AddressModal from './AddressModal.vue';
+import AttributionCard from './AttributionCard.vue';
+import CustomerHistoryCard from './CustomerHistoryCard.vue';
 import ExtensionCard from './ExtensionCard.vue';
 import FulfillmentsCard from './FulfillmentsCard.vue';
 import OrderNotes from './OrderNotes.vue';
+import OrderPanelCard from './OrderPanelCard.vue';
 import RefundModal from './RefundModal.vue';
 import { customerName, formatDate, hasShippingAddress, itemsCount, itemsSubtotal, orderTitle, totalRefunded } from './orderFormat';
 import { useOrderHelpers } from './useOrderHelpers';
@@ -163,8 +166,6 @@ async function onAction(itemId: string): Promise<void> {
 }
 
 const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
-const device = computed(() => String(context.value?.attribution?.device ?? '').toLowerCase());
-const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : device.value.includes('tablet') ? 'tablet' : 'desktop'));
 </script>
 
 <template>
@@ -326,16 +327,6 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 								<p class="text-theme-xs text-ui-muted">{{ order.customer_id ? __('Registered customer') : __('Guest') }}</p>
 							</div>
 						</div>
-						<div v-if="context?.customer" class="mt-4 grid grid-cols-2 gap-3">
-							<div class="rounded-xl bg-ui-surface-muted px-3 py-2.5">
-								<p class="text-theme-xs text-ui-muted">{{ __('Orders') }}</p>
-								<p class="font-semibold text-ui-text">{{ Number(context.customer.orders_count || 0).toLocaleString() }}</p>
-							</div>
-							<div v-if="context.customer.total_spent !== null" class="rounded-xl bg-ui-surface-muted px-3 py-2.5">
-								<p class="text-theme-xs text-ui-muted">{{ __('Total spent') }}</p>
-								<p class="truncate font-semibold text-ui-text">{{ price(context.customer.total_spent, order) }}</p>
-							</div>
-						</div>
 						<ul class="mt-4 flex flex-col gap-2 text-theme-sm">
 							<li v-if="order.billing?.email" class="flex items-center gap-2">
 								<Icon icon="envelope" :size="16" class="shrink-0 text-ui-muted" />
@@ -347,6 +338,8 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 							</li>
 						</ul>
 					</Card>
+
+					<CustomerHistoryCard v-if="context?.customer_history" :history="context.customer_history" :order="order" />
 
 					<Card :title="__('Billing address')">
 						<template #actions>
@@ -390,22 +383,7 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 						</dl>
 					</Card>
 
-					<Card v-if="context?.attribution || context?.customer?.ip_address" :title="__('Order attribution')">
-						<dl class="flex flex-col gap-3 text-theme-sm">
-							<div v-if="context.attribution" class="flex justify-between gap-4">
-								<dt class="text-ui-muted">{{ __('Origin') }}</dt>
-								<dd class="text-right text-ui-text">{{ context.attribution.label }}<template v-if="context.attribution.source"> · {{ context.attribution.source }}</template></dd>
-							</div>
-							<div v-if="context.attribution?.device" class="flex justify-between gap-4">
-								<dt class="text-ui-muted">{{ __('Device') }}</dt>
-								<dd class="flex items-center gap-1.5 text-ui-text"><Icon :icon="deviceIcon" :size="16" class="text-ui-muted" />{{ context.attribution.device }}</dd>
-							</div>
-							<div v-if="context.customer?.ip_address" class="flex justify-between gap-4">
-								<dt class="text-ui-muted">{{ __('IP address') }}</dt>
-								<dd class="text-right text-ui-text">{{ context.customer.ip_address }}</dd>
-							</div>
-						</dl>
-					</Card>
+					<AttributionCard v-if="context?.attribution || context?.customer?.ip_address" :attribution="context.attribution" :ip-address="context.customer?.ip_address" />
 
 					<Card v-if="context?.checkout_fields?.length" :title="__('Checkout fields')">
 						<dl class="flex flex-col gap-3 text-theme-sm">
@@ -415,6 +393,8 @@ const deviceIcon = computed(() => (device.value.includes('mobile') ? 'mobile' : 
 							</div>
 						</dl>
 					</Card>
+
+					<OrderPanelCard v-for="panel in context?.panels ?? []" :key="panel.id" :panel="panel" :order-id="order.id" :classic-url="context?.native_edit_url || classicUrl(id)" />
 
 					<SubscriptionsCard v-if="woo.data.subscriptions" :order-id="order.id" />
 

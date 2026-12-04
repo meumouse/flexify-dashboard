@@ -13503,3 +13503,27 @@ msgstr "Menus do admin"
 msgctxt "admin menu"
 msgid "Admin Notices"
 msgstr "Avisos do admin"
+
+msgid "Customer history"
+msgstr "Histórico do cliente"
+
+msgid "Total orders"
+msgstr "Total de pedidos"
+
+msgid "Average order value"
+msgstr "Valor médio do pedido"
+
+msgid "Total revenue"
+msgstr "Receita total"
+
+msgid "Device type"
+msgstr "Tipo de dispositivo"
+
+msgid "Session page views"
+msgstr "Páginas vistas na sessão"
+
+msgid "Show details"
+msgstr "Mostrar detalhes"
+
+msgid "Hide details"
+msgstr "Ocultar detalhes"

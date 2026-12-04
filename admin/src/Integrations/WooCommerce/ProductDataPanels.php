@@ -273,7 +273,7 @@ class ProductDataPanels {
 	 * @param mixed $field What the extension declared.
 	 * @return array|null Null for a field without an id.
 	 */
-	private static function normalize_field( $field ) {
+	public static function normalize_field( $field ) {
 		if ( ! is_array( $field ) || empty( $field['id'] ) || ! is_string( $field['id'] ) ) {
 			return null;
 		}
@@ -324,7 +324,7 @@ class ProductDataPanels {
 	 * @param mixed $notices Declared notices.
 	 * @return array
 	 */
-	private static function normalize_notices( $notices ) {
+	public static function normalize_notices( $notices ) {
 		$list = array();
 
 		foreach ( (array) $notices as $notice ) {
