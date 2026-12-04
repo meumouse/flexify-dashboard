@@ -496,9 +496,11 @@ class WooCommerce {
 		// Extra tabs in the "Product data" box are added through a filter, so they can be read at any time.
 		$core_tabs = array_fill_keys( self::CORE_PRODUCT_DATA_TABS, array( 'label' => '' ) );
 		$tabs = apply_filters( 'woocommerce_product_data_tabs', $core_tabs ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$drawn = ProductDataPanels::get_panels();
 
 		foreach ( (array) $tabs as $key => $tab ) {
-			if ( in_array( $key, self::CORE_PRODUCT_DATA_TABS, true ) ) {
+			// A tab whose extension describes its panel is drawn by the editor, not only on the classic screen.
+			if ( in_array( $key, self::CORE_PRODUCT_DATA_TABS, true ) || isset( $drawn[ sanitize_key( $key ) ] ) ) {
 				continue;
 			}
 

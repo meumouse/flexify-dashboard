@@ -125,6 +125,49 @@ test.describe('with WooCommerce', () => {
 		await expectNoHorizontalScroll(page);
 	});
 
+	test('the editor draws the product data tab an extension describes, and saves only what changed', async ({ page }) => {
+		const product = String(data.products.simple);
+
+		wp('product-panel', 'on');
+
+		try {
+			const errors = collectErrors(page);
+
+			await openAdmin(page, `${data.paths.products}#/product/${product}`);
+
+			const panel = page.locator('[data-product-panel="e2e_panel"]');
+
+			await expect(panel.getByRole('heading', { name: 'E2E Panel', level: 3 })).toBeVisible();
+			await expect(panel.getByText('E2E panel notice.')).toBeVisible();
+			await expect(panel.getByRole('heading', { name: 'E2E group', level: 4 })).toBeVisible();
+			await expect(panel.getByRole('textbox', { name: 'E2E locked' })).toBeDisabled();
+
+			// The tab the extension does not describe is still only on the classic screen, and says so.
+			await expect(page.getByText(/E2E Legacy/)).toBeVisible();
+			await expect(page.getByText(/E2E Panel,|, E2E Panel/)).toHaveCount(0);
+
+			// A field that depends on a checkbox shows once the box is ticked.
+			await expect(panel.getByRole('spinbutton', { name: 'E2E amount' })).toHaveCount(0);
+			await panel.getByRole('checkbox', { name: 'E2E enabled' }).check();
+			await panel.getByRole('spinbutton', { name: 'E2E amount' }).fill('12.5');
+
+			await expectNoHorizontalScroll(page);
+			await expectAccessible(page, ROOT);
+
+			await page.getByRole('button', { name: 'Update' }).click();
+			await expect(page.getByText(/^Product saved/)).toBeVisible();
+
+			// The select nobody touched and the disabled field are not written.
+			expect(wp('product-panel', 'check', product)).toEqual({ enabled: 'yes', amount: '12.5', mode: '', locked: '' });
+
+			await page.reload();
+			await expect(page.locator('[data-product-panel="e2e_panel"]').getByRole('spinbutton', { name: 'E2E amount' })).toHaveValue('12.5');
+			expect(errors).toEqual([]);
+		} finally {
+			wp('product-panel', 'off', product);
+		}
+	});
+
 	test('back from a catalog view returns to the list with its filters', async ({ page }) => {
 		await openList(page, 'search=E2E&status=publish');
 		await page.locator(ROOT).getByRole('button', { name: 'More' }).click();

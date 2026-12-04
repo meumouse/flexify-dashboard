@@ -44,6 +44,7 @@ use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\HomePage as WooCommerceHomePage
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\StoreNavigation as WooCommerceStoreNavigation;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\StatusPage as WooCommerceStatusPage;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\ProductTransfer as WooCommerceProductTransfer;
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\ProductDataPanels as WooCommerceProductDataPanels;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\OrdersPage as WooCommerceOrdersPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\ProductsPage as WooCommerceProductsPage;
 use MeuMouse\Flexify_Dashboard\Pages\WooCommerce\SettingsPage as WooCommerceSettingsPage;
@@ -292,6 +293,7 @@ class Plugin {
         new WooCommerceStoreNavigation();
         new WooCommerceSettingsPage();
         new WooCommerceProductTransfer();
+        new WooCommerceProductDataPanels();
         new WooCommerceOrders();
         new WooCommercePayments();
         new WooCommerceStatus();

@@ -35,9 +35,11 @@ import { useUnsavedChanges } from '../../shared/useUnsavedChanges';
 import { useWooStore } from '../../store';
 import CategoryChecklist from '../CategoryChecklist.vue';
 import ProductAttributes from './ProductAttributes.vue';
+import ProductDataPanels from './ProductDataPanels.vue';
 import ProductPicker from './ProductPicker.vue';
 import ProductVariationsEditor from './ProductVariationsEditor.vue';
 import { customFields, emptyProductForm, productPayload, productShape, productToForm, validateProductForm, type ProductForm, type ProductFormErrors } from './productForm';
+import { panelMetaKeys, panelShowsFor, panelValues } from '@/shared/woo/productPanels';
 import { refreshQueries } from '@/core/queries';
 
 /**
@@ -69,9 +71,10 @@ const notFound = ref(false);
 const loadError = ref<unknown>(null);
 const saving = ref(false);
 const product = ref<Product | null>(null);
-const form = reactive<ProductForm>(emptyProductForm());
+const panels = computed(() => woo.data.product_data_panels ?? []);
+const form = reactive<ProductForm>(emptyProductForm(panels.value));
 const errors = ref<ProductFormErrors>({});
-const savedSnapshot = ref(JSON.stringify(emptyProductForm()));
+const savedSnapshot = ref(JSON.stringify(form));
 const variationsDirty = ref(false);
 const newCategory = ref('');
 const descriptionTab = ref('description');
@@ -95,7 +98,7 @@ useUnsavedChanges(() => isDirty.value && !saving.value, __('Your changes to this
 
 function fill(data: Product): void {
 	product.value = data;
-	Object.assign(form, productToForm(data, woo.localize));
+	Object.assign(form, productToForm(data, woo.localize, panels.value));
 	savedSnapshot.value = JSON.stringify(form);
 }
 
@@ -106,7 +109,7 @@ async function load(routeId: number): Promise<void> {
 	product.value = null;
 
 	if (!routeId) {
-		Object.assign(form, emptyProductForm());
+		Object.assign(form, emptyProductForm(panels.value));
 		savedSnapshot.value = JSON.stringify(form);
 		return;
 	}
@@ -157,7 +160,9 @@ async function save(status = form.status): Promise<void> {
 			existingTags: product.value?.tags ?? [],
 			toDecimal: woo.toDecimal,
 			cogs: woo.has('cost_of_goods_sold'),
-			existingFields: product.value ? customFields(product.value) : [],
+			existingFields: product.value ? customFields(product.value, panelMetaKeys(panels.value)) : [],
+			panels: panels.value,
+			existingPanels: product.value ? panelValues(panels.value, product.value.flexify_product_data) : panelValues(panels.value),
 		});
 		const data = isNew.value ? await wc.request<Product>('POST', 'products', payload) : await wc.request<Product>('PUT', `products/${id.value}`, payload);
 		const created = isNew.value;
@@ -300,6 +305,7 @@ const lastModified = computed(() =>
 );
 const isExtensionType = computed(() => !isNew.value && Boolean(product.value?.type) && !['simple', 'variable', 'grouped', 'external'].includes(product.value?.type ?? ''));
 const excludeSelf = computed(() => (id.value ? [id.value] : []));
+const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(panel, form.type)));
 </script>
 
 <template>
@@ -508,6 +514,8 @@ const excludeSelf = computed(() => (id.value ? [id.value] : []));
 							</fieldset>
 						</div>
 					</Card>
+
+					<ProductDataPanels v-model="form.panels" :panels="typePanels" :classic-url="classicUrl" />
 				</div>
 
 				<div class="flex min-w-0 flex-col gap-6">

@@ -1128,6 +1128,73 @@ function flexify_dashboard_e2e_status_data( bool $on ): array {
 	return array( 'on' => true );
 }
 
+/**
+ * Install or remove a must-use plugin that adds two tabs to "Product data" the way an extension does:
+ * one it describes to the product editor (`flexify-dashboard/woocommerce/product-data-panels`) and one
+ * it does not, which stays in the "classic editor only" notice.
+ *
+ * @param string $mode `on`, `off` (also clears what the editor stored on the product) or `check`.
+ * @param int    $product_id The product the spec edits (with `off` and `check`).
+ * @return array
+ */
+function flexify_dashboard_e2e_product_panel( string $mode, int $product_id = 0 ): array {
+	$file = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-product-panel.php';
+	$keys = array( 'enabled' => 'e2e_panel_enabled', 'amount' => 'e2e_panel_amount', 'mode' => 'e2e_panel_mode', 'locked' => 'e2e_panel_locked' );
+
+	if ( 'check' === $mode ) {
+		return array_map( fn( $key ) => (string) get_post_meta( $product_id, $key, true ), $keys );
+	}
+
+	if ( 'off' === $mode ) {
+		if ( file_exists( $file ) ) {
+			wp_delete_file( $file );
+		}
+
+		foreach ( $keys as $key ) {
+			delete_post_meta( $product_id, $key );
+		}
+
+		return array( 'off' => true );
+	}
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+
+	$code = <<<'PHP'
+<?php
+// Written by the Flexify Dashboard end-to-end tests and removed by their teardown.
+add_filter( 'woocommerce_product_data_tabs', function ( $tabs ) {
+	$tabs['e2e_panel'] = array( 'label' => 'E2E Panel', 'target' => 'e2e_panel_data', 'class' => array( 'hide_if_grouped' ), 'priority' => 80 );
+	$tabs['e2e_legacy'] = array( 'label' => 'E2E Legacy', 'target' => 'e2e_legacy_data', 'class' => array(), 'priority' => 81 );
+
+	return $tabs;
+} );
+
+add_filter( 'flexify-dashboard/woocommerce/product-data-panels', function ( $panels ) {
+	$panels['e2e_panel'] = array(
+		'notices' => array( array( 'type' => 'info', 'message' => 'E2E panel notice.' ) ),
+		'groups' => array(
+			array(
+				'id' => 'main',
+				'title' => 'E2E group',
+				'fields' => array(
+					array( 'id' => 'e2e_panel_enabled', 'type' => 'checkbox', 'label' => 'E2E enabled' ),
+					array( 'id' => 'e2e_panel_amount', 'type' => 'number', 'label' => 'E2E amount', 'step' => '0.01', 'depends_on' => array( 'e2e_panel_enabled' => 'yes' ) ),
+					array( 'id' => 'e2e_panel_mode', 'type' => 'select', 'label' => 'E2E mode', 'options' => array( 'fixed' => 'Fixed', 'percent' => 'Percent' ) ),
+					array( 'id' => 'e2e_panel_locked', 'type' => 'text', 'label' => 'E2E locked', 'disabled' => true ),
+				),
+			),
+		),
+	);
+
+	return $panels;
+} );
+PHP;
+
+	file_put_contents( $file, $code ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
+
+	return array( 'on' => file_exists( $file ) );
+}
+
 $flexify_dashboard_e2e_command = $args[0] ?? '';
 
 switch ( $flexify_dashboard_e2e_command ) {
@@ -1226,6 +1293,10 @@ switch ( $flexify_dashboard_e2e_command ) {
 				'stock'  => $product->get_stock_quantity(),
 			) : array()
 		);
+		break;
+
+	case 'product-panel':
+		flexify_dashboard_e2e_out( flexify_dashboard_e2e_product_panel( (string) ( $args[1] ?? 'off' ), absint( $args[2] ?? 0 ) ) );
 		break;
 
 	case 'status-data':

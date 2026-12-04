@@ -1,5 +1,6 @@
 import { htmlToText } from '@/core/html';
 import { __ } from '@/core/i18n';
+import { panelMetaKeys, panelsPayload, panelValues, type PanelValues, type ProductDataPanel } from '@/shared/woo/productPanels';
 import type { Product, ProductAttributeValue } from '@/shared/woo/types';
 import { tagsPayload } from '../productFormat';
 
@@ -65,12 +66,18 @@ export interface ProductForm {
 	/** Cost of goods, as the user types it; used only with the feature on. */
 	cost: string;
 	custom_fields: CustomField[];
+	/** Values of the extension panels, by panel and field. */
+	panels: PanelValues;
 }
 
 export type ProductFormErrors = Partial<Record<'name' | 'sale_price' | 'date_on_sale_to' | 'external_url' | 'attributes', string>>;
 
-/** A new product: a simple product, saved as a draft. */
-export const emptyProductForm = (): ProductForm => ({
+/**
+ * A new product: a simple product, saved as a draft.
+ *
+ * @param panels The extension panels, whose fields start with their own values.
+ */
+export const emptyProductForm = (panels: ProductDataPanel[] = []): ProductForm => ({
 	name: '',
 	slug: '',
 	type: 'simple',
@@ -119,6 +126,7 @@ export const emptyProductForm = (): ProductForm => ({
 	brands: [],
 	cost: '',
 	custom_fields: [],
+	panels: panelValues(panels),
 });
 
 const optionalNumber = (value: number | null | undefined): string => (value === null || value === undefined ? '' : String(value));
@@ -131,8 +139,10 @@ const limit = (value: number | undefined): string => (value === -1 || value === 
  *
  * @param product The product as `wc/v3` returns it.
  * @param localize Turns an API decimal into what the user types in this store (`59.90` → `59,90`).
+ * @param panels The extension panels: their values come from the product, and their meta keys stay
+ *               out of the custom fields.
  */
-export function productToForm(product: Product, localize: (value: string) => string): ProductForm {
+export function productToForm(product: Product, localize: (value: string) => string, panels: ProductDataPanel[] = []): ProductForm {
 	return {
 		name: htmlToText(product.name),
 		slug: product.slug || '',
@@ -181,7 +191,8 @@ export function productToForm(product: Product, localize: (value: string) => str
 		global_unique_id: product.global_unique_id || '',
 		brands: (product.brands ?? []).map((brand) => brand.id),
 		cost: localize(String(product.cost_of_goods_sold?.values?.[0]?.defined_value ?? '')),
-		custom_fields: customFields(product),
+		custom_fields: customFields(product, panelMetaKeys(panels)),
+		panels: panelValues(panels, product.flexify_product_data),
 	};
 }
 
@@ -189,10 +200,14 @@ export function productToForm(product: Product, localize: (value: string) => str
  * The custom fields a person can edit: meta without the leading underscore WordPress uses for
  * hidden ones, with a value that is text. Arrays and objects belong to extensions and stay as
  * they are.
+ *
+ * @param product The product.
+ * @param owned Meta keys an extension panel edits, left out here. The same set goes to every call
+ *              for a product: a key missing from the form but present before reads as removed.
  */
-export function customFields(product: Pick<Product, 'meta_data'>): CustomField[] {
+export function customFields(product: Pick<Product, 'meta_data'>, owned: ReadonlySet<string> = new Set()): CustomField[] {
 	return (product.meta_data ?? [])
-		.filter((meta) => !meta.key.startsWith('_') && (typeof meta.value === 'string' || typeof meta.value === 'number'))
+		.filter((meta) => !meta.key.startsWith('_') && !owned.has(meta.key) && (typeof meta.value === 'string' || typeof meta.value === 'number'))
 		.map((meta) => ({ id: meta.id, key: meta.key, value: String(meta.value) }));
 }
 
@@ -296,6 +311,9 @@ export function productPayload(
 		cogs?: boolean;
 		/** The custom fields the product had, to tell what was removed. */
 		existingFields?: CustomField[];
+		/** The extension panels and their values when the form was filled, to send only what changed. */
+		panels?: ProductDataPanel[];
+		existingPanels?: PanelValues;
 	},
 ): Record<string, unknown> {
 	const { isVariable, isExternal, isGrouped, hasPrice, hasInventory, hasDownloads } = productShape(form);
@@ -338,6 +356,12 @@ export function productPayload(
 		brands: form.brands.map((id) => ({ id })),
 		meta_data: customFieldsPayload(context.existingFields ?? [], form.custom_fields),
 	};
+
+	const panels = panelsPayload(context.panels ?? [], context.existingPanels ?? {}, form.panels);
+
+	if (panels) {
+		payload.flexify_product_data = panels;
+	}
 
 	if (context.cogs && hasPrice) {
 		payload.cost_of_goods_sold = { values: form.cost.trim() === '' ? [] : [{ defined_value: Number(toDecimal(form.cost)) || 0 }] };

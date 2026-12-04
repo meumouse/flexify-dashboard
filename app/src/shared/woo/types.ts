@@ -1,3 +1,5 @@
+import type { ProductDataPanel } from './productPanels';
+
 /**
  * Shapes of the WooCommerce payloads used by the WooCommerce screens.
  *
@@ -99,6 +101,8 @@ export type StoreData = {
 	low_stock_amount: number;
 	product_editor: boolean;
 	product_editor_extensions: { id: string; label: string; type: string }[];
+	/** Product data tabs of extensions that describe their panel, drawn by the editor. */
+	product_data_panels?: ProductDataPanel[];
 	tax_classes: Option[];
 	taxes_enabled: boolean;
 	coupons_enabled: boolean;
@@ -214,6 +218,8 @@ export type Product = {
 	brands?: TermRef[];
 	/** Cost of goods, when the feature is on. */
 	cost_of_goods_sold?: { values?: { defined_value: number | null; effective_value?: number }[]; total_value?: number };
+	/** Values of the extension panels (`product_data_panels`), by panel and field; null without any. */
+	flexify_product_data?: Record<string, Record<string, unknown>> | null;
 	meta_data?: MetaData[];
 	sold_individually?: boolean;
 	virtual?: boolean;

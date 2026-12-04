@@ -28,7 +28,7 @@ Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL s�
 | Rota | Tela |
 |---|---|
 | `#/` | Lista com contadores, abas de status, filtros na URL (categoria, tipo, estoque, destaque, tag e faixa de preço), colunas visíveis, variações expansíveis, edição rápida e ações em massa (status, estoque, preço, categorias, destaque, lixeira). |
-| `#/new`, `#/product/:id` | Editor de produto: geral, preços (com agendamento e custo, quando ligado), estoque (com GTIN), entrega, arquivos para download, atributos, variações, produtos vinculados (upsell, cross-sell e agrupados), avançado, imagens (biblioteca de mídia do WordPress), categorias, marcas, tags e campos personalizados. Avisa sobre alterações não salvas. |
+| `#/new`, `#/product/:id` | Editor de produto: geral, preços (com agendamento e custo, quando ligado), estoque (com GTIN), entrega, arquivos para download, atributos, variações, produtos vinculados (upsell, cross-sell e agrupados), avançado, imagens (biblioteca de mídia do WordPress), categorias, marcas, tags, campos personalizados e as abas de *Dados do produto* que extensões descrevem (veja [Abas de extensões no editor de produto](#abas-de-extensões-no-editor-de-produto)). Avisa sobre alterações não salvas. |
 | `#/categories` | Categorias hierárquicas. |
 | `#/tags` | Tags de produtos com exclusão em massa. |
 | `#/attributes` | Atributos globais e seus valores. |
@@ -150,11 +150,46 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 | `flexify-dashboard/woocommerce/settings-native` | `( array $native )` — abas e seções de configuração que ficam na tela do WooCommerce (`aba => [seções]`, `'*'` para a aba inteira). |
 | `flexify-dashboard/woocommerce/settings-drawn-types` | `( string[] $types )` — tipos de campo de configuração que o painel desenha. |
 | `flexify-dashboard/woocommerce/product-editor-enabled` | `( bool $enabled )` — liga/desliga o editor Vue de produtos. |
-| `flexify-dashboard/woocommerce/product-editor-extensions` | `( array $extensions )` — campos de extensões (`id`, `label`, `type`) sobre os quais o editor Vue avisa. Os metaboxes são registrados sempre que o editor clássico é aberto; as abas extras vêm do filtro `woocommerce_product_data_tabs`. |
+| `flexify-dashboard/woocommerce/product-editor-extensions` | `( array $extensions )` — campos de extensões (`id`, `label`, `type`) sobre os quais o editor Vue avisa. Os metaboxes são registrados sempre que o editor clássico é aberto; as abas extras vêm do filtro `woocommerce_product_data_tabs`, menos as que a extensão descreve em `product-data-panels`. |
+| `flexify-dashboard/woocommerce/product-data-panels` | `( array $panels )` — abas de *Dados do produto* descritas como dados, que o editor Vue desenha. Veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-statuses` | Lista de status (`value`, `label`, `color`) usada nos badges. Use para definir cores de status personalizados. |
 | `flexify-dashboard/woocommerce/js-data` | Dados da loja enviados ao Vue. |
 | `flexify-dashboard/woocommerce/order-context` | `( array $context, WC_Order $order )` — dados extras exibidos no detalhe do pedido. |
 | `flexify-dashboard/woocommerce/order-custom-fields` | `( array $fields, WC_Order $order )` — campos personalizados (meta sem `_`) exibidos somente leitura no detalhe do pedido. |
+
+#### Abas de extensões no editor de produto
+
+Uma extensão que acrescenta uma aba em *Dados do produto* imprime o painel com `woocommerce_product_data_panels` e grava de `$_POST` em `woocommerce_process_product_meta`. Nada disso chega ao editor Vue, que lê o produto pela API — e levar aquele markup para dentro dele é o que a seção 1 do AGENTS.md proíbe. Por isso a extensão **descreve** o painel, pela chave da própria aba:
+
+```php
+add_filter( 'flexify-dashboard/woocommerce/product-data-panels', function ( $panels ) {
+	$panels['minha_aba'] = array( // a mesma chave do woocommerce_product_data_tabs
+		'notices' => array(
+			array( 'type' => 'info', 'message' => 'Texto puro.', 'link' => array( 'url' => '…', 'label' => 'Saiba mais', 'new_tab' => true ) ),
+		),
+		'groups' => array(
+			array(
+				'id' => 'principal',
+				'title' => 'Opções',
+				'fields' => array(
+					array( 'id' => 'minha_meta', 'type' => 'checkbox', 'label' => 'Ativar', 'description' => '…' ),
+					array( 'id' => 'meu_valor', 'type' => 'number', 'label' => 'Valor', 'min' => '0', 'step' => '0.01', 'depends_on' => array( 'minha_meta' => 'yes' ) ),
+					array( 'id' => 'meu_tipo', 'type' => 'select', 'label' => 'Tipo', 'options' => array( 'a' => 'A', 'b' => 'B' ) ),
+				),
+			),
+		),
+	);
+
+	return $panels;
+} );
+```
+
+- **Título e tipos de produto vêm da aba**: o `label` dela e as classes `show_if_*` / `hide_if_*`. Declarados uma vez só. Campos que a extensão imprime dentro de uma aba do núcleo (a *Geral*, por exemplo) não têm aba própria: o painel usa uma chave qualquer que não seja de aba do núcleo e declara `title` e `types` (os tipos de produto em que aparece).
+- **O `id` do campo é a chave da meta do produto.** Fora isso: `type` (`text`, `email`, `url`, `tel`, `number`, `integer`, `date`, `textarea`, `checkbox`, `radio`, `select`; outro tipo aparece com um link para o editor clássico e nunca é gravado), `label`, `description`, `options` (`valor => rótulo`), `placeholder`, `default`, `min`, `max`, `step`, `disabled` (aparece e nunca é gravado — é como um campo bloqueado se apresenta) e `depends_on` (`campo => valor`, um campo; um checkbox vale `yes` ou `no`).
+- **Os valores viajam com o produto**, no campo `flexify_product_data` de `wc/v3/products` (`{ aba: { campo: valor } }`): lidos no mesmo `GET` e gravados no mesmo `POST`/`PUT` que o resto, só para quem pode editar o produto. O editor só envia os campos que mudaram.
+- **Gravação**: cada valor é conferido contra o campo — checkbox vira `yes`/`no`, select só aceita uma das opções, número só número ou vazio, texto passa por `sanitize_text_field` — e vai para a meta com o mesmo nome. Uma extensão que precisa gravar do seu jeito passa `save_callback( WC_Product $product, array $values )` no painel. `woocommerce_process_product_meta` **não** é disparado: os handlers das extensões leem `$_POST`, que está vazio numa requisição REST, e apagariam o que não encontram.
+- Uma aba descrita sai do aviso "só no editor clássico"; as que não são descritas continuam nele. Campos das variações ficam de fora.
+- O [Parcelas Customizadas](https://wordpress.org/plugins/wc-custom-installments/) descreve a aba dele assim (`Integrations\Flexify_Dashboard`, a partir da 6.3.0).
 
 Os filtros extras da lista de pedidos são enviados à `wc/v3/orders` como `fd_payment_method`, `fd_created_via` e `fd_origin` e aplicados pelo filtro `woocommerce_rest_shop_order_object_query` (colunas do HPOS ou meta no armazenamento legado).
 | `woocommerce_order_actions` | As ações registradas por extensões aparecem no menu **Ações** do pedido. |
