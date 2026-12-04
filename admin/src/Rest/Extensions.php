@@ -13,7 +13,8 @@ use WP_REST_Response;
 defined('ABSPATH') || exit;
 
 /**
- * The MeuMouse.com extensions, read from the public catalog of MDS (`GET /v1/products`).
+ * The MeuMouse.com extensions: the public catalog of MDS (`GET /v1/products`), plus the plugins
+ * MeuMouse.com publishes on the WordPress.org directory, which MDS does not list.
  *
  * The catalog is asked for only when the plugins screen opens its MeuMouse tab, never while a page
  * loads, and kept for six hours. The last copy that arrived is also kept apart, so a catalog that is
@@ -60,6 +61,14 @@ class Extensions {
 	 * @var int
 	 */
 	private const CACHE_TTL = 6 * HOUR_IN_SECONDS;
+
+	/**
+	 * The WordPress.org account MeuMouse.com publishes its plugins under.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	private const DIRECTORY_AUTHOR = 'meumouse';
 
 
 	/**
@@ -126,6 +135,9 @@ class Extensions {
 		$items = array_map(
 			function( $product ) use ( $installed ) {
 				$plugin = $installed[ $product['slug'] ] ?? null;
+
+				// Where the item came from only matters to the fetch.
+				unset( $product['source'] );
 
 				return array_merge(
 					$product,
@@ -260,10 +272,13 @@ class Extensions {
 
 
 	/**
-	 * Ask MDS for its public products, keeping the plugins.
+	 * Ask MDS for its public products, keeping the plugins, and add the ones on WordPress.org.
+	 *
+	 * MDS is what decides whether the catalog arrived. The directory failing alone does not make the
+	 * catalog stale: its plugins are taken from the last copy instead.
 	 *
 	 * @since 2.1.0
-	 * @return array[]|null The products, or null when the catalog did not answer as expected.
+	 * @return array[]|null The products, or null when MDS did not answer as expected.
 	 */
 	private static function fetch() {
 		$config = Mds::config();
@@ -293,10 +308,112 @@ class Extensions {
 				continue;
 			}
 
-			$plugins[] = self::normalize( $product );
+			$item = self::normalize( $product );
+			$plugins[ $item['slug'] ] = $item;
+		}
+
+		foreach ( self::fetch_directory() ?? self::last_directory_items() as $item ) {
+			$slug = $item['slug'];
+
+			// A plugin both list is the MDS product; the directory only fills what MDS left empty.
+			$plugins[ $slug ] = isset( $plugins[ $slug ] ) ? array_merge( $item, array_filter( $plugins[ $slug ] ) ) : $item;
+		}
+
+		return array_values( $plugins );
+	}
+
+
+	/**
+	 * The plugins MeuMouse.com publishes on the WordPress.org directory, as catalog items. All of them
+	 * are free and install from the directory's own package.
+	 *
+	 * @since 2.1.0
+	 * @return array[]|null The plugins, or null when the directory did not answer as expected.
+	 */
+	private static function fetch_directory() {
+		if ( ! function_exists( 'plugins_api' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		}
+
+		$result = plugins_api(
+			'query_plugins',
+			array(
+				'author'   => self::DIRECTORY_AUTHOR,
+				'per_page' => 100,
+				'fields'   => array(
+					'short_description' => true,
+					'icons'             => true,
+				),
+			)
+		);
+
+		if ( is_wp_error( $result ) || ! isset( $result->plugins ) || ! is_array( $result->plugins ) ) {
+			return null;
+		}
+
+		$plugins = array();
+
+		foreach ( $result->plugins as $plugin ) {
+			$plugin = (array) $plugin;
+
+			if ( empty( $plugin['slug'] ) || ! is_string( $plugin['slug'] ) ) {
+				continue;
+			}
+
+			$slug = sanitize_key( $plugin['slug'] );
+
+			// The directory writes names and descriptions as HTML text ("Notifications &amp; Marketing").
+			$text = function( $key ) use ( $plugin ) {
+				return isset( $plugin[ $key ] ) && is_scalar( $plugin[ $key ] ) ? sanitize_text_field( html_entity_decode( (string) $plugin[ $key ], ENT_QUOTES, 'UTF-8' ) ) : '';
+			};
+
+			$icons = isset( $plugin['icons'] ) ? (array) $plugin['icons'] : array();
+			$logo = '';
+
+			foreach ( array( 'svg', '2x', '1x', 'default' ) as $size ) {
+				if ( ! empty( $icons[ $size ] ) && is_string( $icons[ $size ] ) ) {
+					$logo = esc_url_raw( $icons[ $size ] );
+					break;
+				}
+			}
+
+			$plugins[] = array(
+				'slug'         => $slug,
+				'name'         => $text( 'name' ),
+				'description'  => $text( 'short_description' ),
+				'category'     => '',
+				'distribution' => 'free',
+				'version'      => $text( 'version' ),
+				'requires'     => $text( 'requires' ),
+				'requires_php' => $text( 'requires_php' ),
+				'homepage'     => ! empty( $plugin['homepage'] ) && is_string( $plugin['homepage'] ) ? esc_url_raw( $plugin['homepage'] ) : 'https://wordpress.org/plugins/' . $slug . '/',
+				'purchase_url' => '',
+				'logo_url'     => $logo,
+				'download_url' => ! empty( $plugin['download_link'] ) && is_string( $plugin['download_link'] ) ? esc_url_raw( $plugin['download_link'] ) : '',
+				'source'       => 'wporg',
+			);
 		}
 
 		return $plugins;
+	}
+
+
+	/**
+	 * The directory plugins of the last catalog that arrived, for when the directory does not answer.
+	 *
+	 * @since 2.1.0
+	 * @return array[]
+	 */
+	private static function last_directory_items() {
+		$last = get_option( self::LAST_GOOD_OPTION );
+		$items = is_array( $last ) && isset( $last['items'] ) && is_array( $last['items'] ) ? $last['items'] : array();
+
+		return array_filter(
+			$items,
+			function( $item ) {
+				return 'wporg' === ( $item['source'] ?? '' );
+			}
+		);
 	}
 
 
@@ -330,6 +447,7 @@ class Extensions {
 			'purchase_url' => $url( 'purchase_url' ),
 			'logo_url'     => $url( 'logo_url' ),
 			'download_url' => $url( 'download_url' ),
+			'source'       => 'mds',
 		);
 	}
 
