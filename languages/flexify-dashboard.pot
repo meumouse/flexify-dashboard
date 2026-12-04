@@ -169,7 +169,7 @@ msgid_plural "%d ending at the end of the paid period"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:313
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:321
 msgid "%d failed"
 msgid_plural "%d failed"
 msgstr[0] ""
@@ -972,8 +972,8 @@ msgstr ""
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:54
 #: app/src/modules/woocommerce/status/LogsView.vue:59
 #: app/src/modules/woocommerce/status/ScheduledActionsView.vue:73
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:204
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:206
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:212
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:214
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:239
 msgid "Actions"
 msgstr ""
@@ -2085,7 +2085,7 @@ msgstr ""
 msgid "Auto updates enabled"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:307
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:315
 msgid "Automatic"
 msgstr ""
 
@@ -2179,7 +2179,7 @@ msgstr ""
 msgid "Back to signing in"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:195
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:203
 msgid "Back to subscriptions"
 msgstr ""
 
@@ -2250,7 +2250,7 @@ msgstr ""
 #: app/src/modules/users/UserCommercePanel.vue:98
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:351
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:450
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:351
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:359
 msgid "Billing address"
 msgstr ""
 
@@ -2640,8 +2640,8 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:128
 #: app/src/modules/woocommerce/orders/OrdersList.vue:500
 #: app/src/modules/woocommerce/orders/OrdersList.vue:502
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:210
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:212
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:218
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:220
 msgid "Change status"
 msgstr ""
 
@@ -3441,7 +3441,7 @@ msgstr ""
 #: app/src/modules/woocommerce/products/CouponsView.vue:140
 #: app/src/modules/woocommerce/products/CouponsView.vue:160
 #: app/src/modules/woocommerce/products/ProductsList.vue:310
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:248
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:256
 msgid "Coupons"
 msgstr ""
 
@@ -3672,7 +3672,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:461
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 #: app/src/modules/woocommerce/orders/OrdersList.vue:306
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:332
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:340
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:510
 msgid "Customer"
 msgstr ""
@@ -3690,7 +3690,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:496
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:121
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:175
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:279
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:287
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:549
 msgid "Customer note"
 msgstr ""
@@ -4559,7 +4559,7 @@ msgstr ""
 #: app/src/modules/woocommerce/products/TagsView.vue:97
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:92
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:259
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:209
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:217
 msgid "Edit"
 msgstr ""
 
@@ -5607,7 +5607,7 @@ msgstr ""
 msgid "Ghost"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:346
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:354
 msgid "Gift recipient"
 msgstr ""
 
@@ -6387,8 +6387,8 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:68
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:143
 #: app/src/modules/woocommerce/orders/OrdersList.vue:308
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:230
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:231
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:238
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:239
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:444
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:233
 msgid "Items"
@@ -6900,7 +6900,7 @@ msgstr ""
 
 #: app/src/modules/posts/PostsList.vue:258
 #: app/src/modules/posts/QuickEditModal.vue:120
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:276
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:284
 msgid "Loading…"
 msgstr ""
 
@@ -7058,7 +7058,7 @@ msgid "Managing the people with an account"
 msgstr ""
 
 #: app/src/modules/woocommerce/settings/emails/EmailsView.vue:43
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:307
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:315
 msgid "Manual"
 msgstr ""
 
@@ -7267,7 +7267,7 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:378
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:282
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:302
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:310
 msgid "Method"
 msgstr ""
 
@@ -7865,7 +7865,7 @@ msgid "No billing address on file."
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:358
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:355
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:363
 msgid "No billing address."
 msgstr ""
 
@@ -8059,7 +8059,7 @@ msgid "No orders yet"
 msgstr ""
 
 #: app/src/modules/users/UserCommercePanel.vue:85
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:276
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:284
 msgid "No orders yet."
 msgstr ""
 
@@ -8184,7 +8184,7 @@ msgid "No setting here matches that."
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:369
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:362
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:370
 msgid "No shipping address set."
 msgstr ""
 
@@ -8802,11 +8802,9 @@ msgid "Order #%s"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:321
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:166
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:169
 msgid "Order #%s created"
-msgid_plural "Orders %s created"
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:161
 msgid "Order action applied"
@@ -8921,6 +8919,10 @@ msgstr ""
 msgid "Orders"
 msgstr ""
 
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:171
+msgid "Orders %s created"
+msgstr ""
+
 #: app/src/modules/woocommerce/orders/OrdersBoard.vue:60
 msgid "Orders board"
 msgstr ""
@@ -9021,7 +9023,7 @@ msgstr ""
 msgid "Outside services and their keys"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:293
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:301
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:137
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:350
 msgid "Overdue"
@@ -9176,7 +9178,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:376
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 #: app/src/modules/woocommerce/orders/OrdersList.vue:310
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:299
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:307
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:538
 msgid "Payment"
 msgstr ""
@@ -9207,7 +9209,7 @@ msgstr ""
 msgid "Payment providers"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:322
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:330
 msgid "Payment retries"
 msgstr ""
 
@@ -9220,7 +9222,7 @@ msgstr ""
 msgid "Payment: %s"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:310
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:318
 msgid "Payments"
 msgstr ""
 
@@ -10197,7 +10199,7 @@ msgid "Recurring revenue"
 msgstr ""
 
 #: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:151
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:260
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:268
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:234
 msgid "Recurring total"
 msgstr ""
@@ -10314,8 +10316,8 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:266
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:267
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:274
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:275
 msgid "Related orders"
 msgstr ""
 
@@ -10479,7 +10481,7 @@ msgstr ""
 
 #: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:56
 #: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:126
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:306
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:314
 msgid "Renewals"
 msgstr ""
 
@@ -11197,7 +11199,7 @@ msgstr ""
 msgid "Saving"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:287
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:295
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:424
 msgid "Schedule"
 msgstr ""
@@ -11889,7 +11891,7 @@ msgstr ""
 #: app/src/modules/design-system/DesignSystemPage.vue:341
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:361
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:453
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:358
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:366
 msgid "Shipping address"
 msgstr ""
 
@@ -11961,7 +11963,7 @@ msgid "Shipping zones"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:281
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:252
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:260
 msgid "Shipping: %s"
 msgstr ""
 
@@ -12121,7 +12123,7 @@ msgstr ""
 msgid "Simple product"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:225
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:233
 msgid "Since %s"
 msgstr ""
 
@@ -12212,7 +12214,7 @@ msgstr ""
 #: app/src/modules/woocommerce/products/ProductsList.vue:499
 #: app/src/modules/woocommerce/products/ProductVariations.vue:124
 #: app/src/modules/woocommerce/products/StockView.vue:57
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:236
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:244
 msgid "SKU"
 msgstr ""
 
@@ -12561,7 +12563,7 @@ msgstr ""
 
 #: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:89
 #: app/src/modules/woocommerce/orders/OrdersList.vue:480
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:184
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:192
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:231
 msgid "Subscription"
 msgstr ""
@@ -12574,7 +12576,7 @@ msgstr ""
 msgid "Subscription #%s created"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:167
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:175
 msgid "Subscription action applied"
 msgstr ""
 
@@ -12582,8 +12584,8 @@ msgstr ""
 msgid "Subscription items"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:192
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:194
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:200
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:202
 msgid "Subscription not found"
 msgstr ""
 
@@ -12644,7 +12646,7 @@ msgstr ""
 msgid "Subscriptions in the period"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:342
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:350
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:180
 msgid "Subscriptions of this customer"
 msgstr ""
@@ -12678,7 +12680,7 @@ msgstr ""
 msgid "Suspend"
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:317
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:325
 msgid "Suspensions"
 msgstr ""
 
@@ -12854,7 +12856,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:284
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:93
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:77
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:256
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:264
 msgid "Taxes"
 msgstr ""
 
@@ -13466,7 +13468,7 @@ msgstr ""
 msgid "The stored key is no longer accepted. A new one replaces it."
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:185
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:193
 msgid "The subscription could not be loaded."
 msgstr ""
 
@@ -13476,7 +13478,7 @@ msgid_plural "%d subscriptions end now and will not renew."
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:194
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:202
 msgid ""
 "The subscription may have been deleted or you do not have permission to "
 "view it."
@@ -13851,7 +13853,7 @@ msgstr ""
 msgid "This site does not need a licence."
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:218
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:226
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:254
 msgid "This site is a copy of the live store"
 msgstr ""
@@ -14210,7 +14212,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:185
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:98
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:325
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:187
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:195
 msgid "Try again"
 msgstr ""
 
@@ -15348,7 +15350,7 @@ msgid ""
 "this copy."
 msgstr ""
 
-#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:219
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:227
 msgid ""
 "WooCommerce Subscriptions renews every subscription manually here and sends "
 "no e-mails, so no customer is charged from this copy."

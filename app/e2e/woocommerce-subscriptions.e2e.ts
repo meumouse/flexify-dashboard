@@ -66,6 +66,9 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await expect(link(page, data.subscriptions.active)).toBeVisible();
 		await expect(link(page, data.subscriptions.on_hold)).toBeVisible();
 		await expect(link(page, data.subscriptions.pending_cancel)).toBeVisible();
+		// Checked while the list is at rest: a refetch dims it, and axe measures the dimmed text.
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
 
 		await page.getByRole('tab', { name: /^Active/ }).click();
 		await expect(page).toHaveURL(/status=active/);
@@ -76,9 +79,6 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await page.locator(ROOT).getByRole('combobox', { name: 'Sort by' }).click();
 		await page.getByRole('option', { name: 'Next payment (soonest)' }).click();
 		await expect(page).toHaveURL(/orderby=next_payment/);
-
-		await expectNoHorizontalScroll(page);
-		await expectAccessible(page, ROOT);
 	});
 
 	test('a subscription is suspended and reactivated from its row', async ({ page }) => {
@@ -166,6 +166,9 @@ test.describe('with WooCommerce Subscriptions', () => {
 	});
 
 	test('a subscription is created by hand for a customer', async ({ page }) => {
+		// Creating one schedules its renewal and notifications: on a busy local site the save alone can pass 30 s.
+		test.slow();
+
 		await openAdmin(page, `${PATH}#/new`);
 		await expect(page.getByRole('heading', { name: 'Add subscription', level: 1 })).toBeVisible();
 
@@ -247,7 +250,8 @@ test.describe('with WooCommerce Subscriptions', () => {
 		const root = page.locator('#fd-orders-page');
 
 		await expect(root.getByRole('link', { name: `#${data.renewal}`, exact: true })).toBeVisible();
-		await expect(root.getByText('Renewal', { exact: true }).first()).toBeVisible();
+		// On a phone the table is a list of cards, and the table cells it hides are still in the page.
+		await expect(root.getByText('Renewal', { exact: true }).filter({ visible: true }).first()).toBeVisible();
 		await expectNoHorizontalScroll(page);
 
 		await root.getByRole('link', { name: `#${data.renewal}`, exact: true }).click();
@@ -303,7 +307,8 @@ test.describe('with WooCommerce Subscriptions', () => {
 		const errors = collectErrors(page);
 
 		await openAdmin(page, 'admin.php?page=wc-reports&tab=subscriptions');
-		await expect(page).toHaveURL(/path=\/analytics\/overview#\/subscriptions/);
+		// WordPress encodes the slashes of `path` on the redirect.
+		await expect(page).toHaveURL(/path=(%2F|\/)analytics(%2F|\/)overview#\/subscriptions/);
 		await expect(page.getByRole('heading', { name: 'Subscriptions', level: 1 })).toBeVisible();
 		await expect(page.getByRole('list', { name: 'Subscriptions in the period' })).toContainText('Renewals');
 		await expect(page.getByText('Monthly recurring revenue')).toBeVisible();

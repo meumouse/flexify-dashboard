@@ -13451,6 +13451,10 @@ msgstr "Você não tem permissão para alterar esta assinatura."
 msgid "Your changes to this subscription have not been saved."
 msgstr "As alterações desta assinatura não foram salvas."
 
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:171
+msgid "Orders %s created"
+msgstr "Pedidos %s criados"
+
 #: admin/src/Rest/AdminNotices.php:70
 msgctxt "notice"
 msgid "Add New"

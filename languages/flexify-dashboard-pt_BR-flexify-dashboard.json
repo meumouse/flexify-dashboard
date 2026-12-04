@@ -4938,6 +4938,9 @@
       "Orders": [
         "Pedidos"
       ],
+      "Orders %s created": [
+        "Pedidos %s criados"
+      ],
       "Orders board": [
         "Quadro de pedidos"
       ],

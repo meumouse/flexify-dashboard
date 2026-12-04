@@ -20,8 +20,8 @@ export interface CouponForm {
 	usage_limit: string;
 	usage_limit_per_user: string;
 	email_restrictions: string;
-	/** WooCommerce Subscriptions: how many renewals a recurring discount lasts; empty for all of them. */
-	number_payments: string;
+	/** WooCommerce Subscriptions: how many renewals a recurring discount lasts; empty for all of them. A number field may hand a number. */
+	number_payments: string | number;
 }
 
 /** The meta key WooCommerce Subscriptions keeps a recurring coupon's number of payments in. */
@@ -101,8 +101,8 @@ export function couponPayload(form: CouponForm, toDecimal: (value: string) => st
 			.map((email) => email.trim())
 			.filter(Boolean),
 		// Only a recurring discount lasts a number of payments; any other type clears it.
-		...(isRecurringType(form.discount_type) || form.number_payments !== ''
-			? { meta_data: [{ key: NUMBER_PAYMENTS_KEY, value: isRecurringType(form.discount_type) ? form.number_payments.trim() : '' }] }
+		...(isRecurringType(form.discount_type) || String(form.number_payments) !== ''
+			? { meta_data: [{ key: NUMBER_PAYMENTS_KEY, value: isRecurringType(form.discount_type) ? String(form.number_payments).trim() : '' }] }
 			: {}),
 	};
 }

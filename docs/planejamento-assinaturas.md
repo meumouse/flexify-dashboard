@@ -351,8 +351,22 @@ O Subscriptions não integra com o Analytics; tudo está nos relatórios legados
 - **Verificação de saúde:** continua na aba do plugin em Status (decisão A6), com a navegação da loja por cima.
 - **Verificado:** no PHP, a troca da URL gravada liga e desliga o modo cópia e os links saem sem escape; o fixture devolve a URL original. `vue-tsc`. e2e escritos: aviso na lista com os links do plugin; seção no relatório do sistema.
 
-### Fase 9 — Encerramento (em andamento)
+### Fase 9 — Encerramento ✅
 
 - `docs/woocommerce.md` ganhou a seção "Assinaturas": tela, rotas e por que cada uma existe, configurações, produtos e cupons, testes.
-- POT regenerado (estava atrasado em relação a trabalhos anteriores) e as 192 strings desta frente traduzidas para pt_BR à mão; `.mo` e JSON compilados. O passo de tradução automática do projeto (serviço externo) não foi usado.
-- **Falta:** `vite build`, `npm run check` (o teste de orçamento precisa da entrada `subscriptions` no manifesto) e o e2e completo (`e2e/woocommerce-subscriptions`) com e sem WooCommerce — esperando o Playwright de outra sessão liberar o site. O que ele apontar entra num commit de correção.
+- POT regenerado (estava atrasado em relação a trabalhos anteriores) e as strings desta frente traduzidas para pt_BR à mão; `.mo` e JSON compilados. O passo de tradução automática do projeto (serviço externo) não foi usado.
+- `npm run check` passa: `vue-tsc`, build e 635 testes, inclusive o orçamento de cada tela com a entrada `subscriptions`.
+- **e2e** (`e2e/woocommerce-subscriptions`, três larguras): 62 passaram com WooCommerce e o teste sem WooCommerce passou; a criação manual, mais lenta, passou na segunda tentativa no desktop e agora é marcada `test.slow()`.
+- **O que o e2e achou e foi corrigido:**
+  - o cupom recorrente nunca era salvo: o campo numérico devolve número e o formulário chamava `.trim()` nele;
+  - o aviso de uma ação no detalhe dizia "Order ##123 created" (o número já vinha com `#`);
+  - o tour de boas-vindas dos planos de assinatura (do próprio plugin) abre por cima da lista e do Analytics até ser dispensado: o fixture o dispensa para o usuário do e2e — numa loja de verdade ele aparece uma vez por pessoa;
+  - testes: axe medido com a lista em repouso (uma recarga esmaece a tabela), o `path` do Analytics chega codificado, o selo da relação no celular é procurado entre os elementos visíveis.
+- **Achado de ambiente:** duas execuções do Playwright de sessões diferentes se sobrepuseram uma vez; a rodada que valeu rodou sozinha.
+
+### Pendências conhecidas
+
+- Editar os planos de um produto e os campos de assinatura das variações dentro do editor do painel (o editor clássico faz os dois).
+- Relatórios de retenção, por cliente e de novas tentativas.
+- Downloads vinculados e a trava de apagar variação com assinatura ativa.
+- Os painéis de produto de assinatura dependem da API de painéis da sessão "abas de extensões no editor de produto", ainda não commitada.

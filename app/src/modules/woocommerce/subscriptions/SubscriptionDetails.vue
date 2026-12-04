@@ -155,15 +155,23 @@ async function onAction(itemId: string): Promise<void> {
 	}
 
 	const result = await subscriptionAction.mutateAsync(action.value);
+	const created = result?.orders ?? [];
+	const errors = (result?.messages ?? []).filter((message) => message.type === 'error');
 
-	for (const message of result?.messages ?? []) {
-		message.type === 'error' ? toasts.error(message.text) : toasts.success(message.text);
-	}
+	errors.forEach((message) => toasts.error(message.text));
 
-	if (!result?.messages?.length) {
-		const created = result?.orders ?? [];
+	if (!errors.length || created.length) {
+		// What changed comes first (the order made, by number); the plugin's own words, when it said any, under it.
+		const said = (result?.messages ?? []).find((message) => message.type !== 'error')?.text;
 
-		toasts.success(created.length ? sprintf(_n('Order #%s created', 'Orders %s created', created.length), created.map((orderId) => `#${orderId}`).join(', ')) : action.label, {
+		const made =
+			created.length === 1
+				? sprintf(__('Order #%s created'), created[0])
+				: created.length
+					? sprintf(__('Orders %s created'), created.map((orderId) => `#${orderId}`).join(', '))
+					: '';
+
+		toasts.success(made || said || action.label, {
 			title: __('Subscription action applied'),
 		});
 	}

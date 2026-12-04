@@ -177,6 +177,18 @@ function flexify_dashboard_e2e_subs_data(): array {
 
 	update_option( 'woocommerce_subscriptions_enable_simple_subscription', 'yes' );
 
+	// The plugin's "subscription plans" welcome tour opens over the subscriptions list and Analytics
+	// until the person dismisses it; the specs' admin has seen it.
+	$e2e_admin = get_user_by( 'login', 'fd_e2e_admin' );
+
+	if ( $e2e_admin ) {
+		$dismissed = (array) get_user_meta( $e2e_admin->ID, 'wcsatt_dismissed_notices', true );
+
+		if ( ! in_array( 'welcome_subscription_plans', $dismissed, true ) ) {
+			update_user_meta( $e2e_admin->ID, 'wcsatt_dismissed_notices', array_values( array_filter( array_merge( $dismissed, array( 'welcome_subscription_plans' ) ) ) ) );
+		}
+	}
+
 	$product = new WC_Product_Subscription();
 	// Not "E2E …": the store fixture deletes every product whose name starts that way.
 	$product->set_name( 'Assinatura Mensal E2E' );

@@ -17,6 +17,8 @@ describe('WooCommerce Subscriptions coupons', () => {
 
 		expect(isRecurringType(recurring.discount_type)).toBe(true);
 		expect(couponPayload(recurring, same).meta_data).toEqual([{ key: NUMBER_PAYMENTS_KEY, value: '3' }]);
+		// The number field hands a number, not a string.
+		expect(couponPayload({ ...recurring, number_payments: 3 }, same).meta_data).toEqual([{ key: NUMBER_PAYMENTS_KEY, value: '3' }]);
 		expect(couponPayload({ ...recurring, discount_type: 'percent' }, same).meta_data).toEqual([{ key: NUMBER_PAYMENTS_KEY, value: '' }]);
 		expect(couponPayload({ ...recurring, discount_type: 'percent', number_payments: '' }, same).meta_data).toBeUndefined();
 	});
