@@ -535,6 +535,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 							<span class="min-w-0">
 								<span class="block truncate font-medium text-ui-text">{{ customerName(row) }}</span>
 								<span class="block truncate text-theme-xs text-ui-muted">{{ row.billing?.email || '—' }}</span>
+								<span v-if="row.billing?.phone" class="block truncate text-theme-xs text-ui-muted">{{ row.billing.phone }}</span>
 							</span>
 						</span>
 					</template>
