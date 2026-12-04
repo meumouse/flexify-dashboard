@@ -9,6 +9,7 @@
 		"typecheck": "npm run typecheck --prefix app",
 		"test": "npm test --prefix app",
 		"test:e2e": "npm run test:e2e --prefix app",
+		"seed": "node scripts/seed.mjs",
 		"check": "npm run check --prefix app"
 	}
 }

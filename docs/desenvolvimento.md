@@ -49,6 +49,29 @@ ativo, dentro de uma transação revertida no final:
 wp eval-file wp-content/plugins/flexify-dashboard/tests/integration/woocommerce-rest.php
 ```
 
+## Dados de demonstração
+
+Para ter o que ver em todas as telas, o site de desenvolvimento pode ser preenchido com uma loja
+de mentira (usa o mesmo `FLEXIFY_DASHBOARD_WP_CLI` do e2e):
+
+```bash
+npm run seed          # cria; se já existir, apaga e cria de novo
+npm run seed -- off   # apaga
+```
+
+O que entra: usuários de cada papel, categorias, tags, mídia, posts e páginas em todos os estados,
+comentários, menus, pedidos de privacidade e avisos; e, com o WooCommerce ativo, categorias, marcas,
+atributos, 28 produtos de todos os tipos, avaliações, cupons, clientes, zonas de frete, alíquotas,
+webhooks e um ano de pedidos em todos os status, já importados para o Analytics. A criação leva
+alguns minutos, quase todos nos pedidos.
+
+Tudo o que o seed cria leva a meta `_fd_seed` (ou fica anotado na opção `flexify_dashboard_seed`),
+e é só isso que o `off` apaga. A única configuração alterada é `woocommerce_calc_taxes`, ligada
+porque as telas de imposto só existem com ela, e devolvida pelo `off`. Nenhum e-mail é enviado.
+As escolhas vêm de uma semente fixa: duas execuções montam a mesma loja, com datas relativas a hoje.
+
+Não rode junto com o Playwright: os dois escrevem no mesmo site.
+
 ## Traduções
 
 Dentro de `languages/`:
