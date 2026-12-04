@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	accountGeniusLeftovers,
+	kebabSvgAttributes,
 	nativeControlStyling,
 	offScaleRadii,
 	rawControls,
@@ -126,6 +127,25 @@ describe('visually hidden tables', () => {
 
 	it('do not appear in the application', () => {
 		expect(visuallyHiddenTables(tree)).toEqual({});
+	});
+});
+
+describe('SVG attributes in kebab case', () => {
+	it('are caught, bound or not, and the camel-case and genuinely kebab ones pass', () => {
+		const files = [
+			{ path: 'charts/Bad.vue', contents: '<svg view-box="0 0 10 10"><path path-length="100" /></svg>' },
+			{ path: 'charts/Bound.vue', contents: '<path :path-length="total" />' },
+			{ path: 'charts/Good.vue', contents: '<svg viewBox="0 0 10 10"><path pathLength="100" stroke-dasharray="50 100" stroke-linecap="round" /></svg>' },
+		];
+
+		expect(kebabSvgAttributes(files)).toEqual({
+			'view-box (use viewBox)': ['charts/Bad.vue'],
+			'path-length (use pathLength)': ['charts/Bad.vue', 'charts/Bound.vue'],
+		});
+	});
+
+	it('do not appear in the application', () => {
+		expect(kebabSvgAttributes(tree)).toEqual({});
 	});
 });
 

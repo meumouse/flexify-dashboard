@@ -285,6 +285,7 @@ Alguns padrões aqui são verificados por teste, porque comentário não segura 
 - controle HTML cru, ou classe que estiliza controle nativo, fora de `app/src/ui`;
 - raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
 - `sr-only` direto num `<table>`: tabela ignora `height` e `overflow`, fica com a altura inteira fora do fluxo e o documento rola além do fim da página. A classe vai num `div` em volta;
+- atributo SVG camelCase escrito em kebab-case (`path-length`, `view-box`…): o Vue repassa o nome como está e o navegador o ignora sem aviso;
 - sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`, ids `ag-`);
 - variável `--fd-ui-*` lida e não declarada (`css-variables.test.ts`);
 - leitura de markup do WordPress (`DOMParser`, `#adminmenu`, `#wpadminbar`, `.notice`…);

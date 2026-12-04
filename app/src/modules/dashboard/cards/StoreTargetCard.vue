@@ -38,7 +38,7 @@ const percentText = computed(() => `${percent.value.toLocaleString(document.docu
 					fill="none"
 					stroke-width="14"
 					stroke-linecap="round"
-					path-length="100"
+					pathLength="100"
 					:stroke-dasharray="`${Math.min(100, percent)} 100`"
 					class="stroke-brand-500 motion-safe:transition-[stroke-dasharray] motion-safe:duration-500"
 				/>
