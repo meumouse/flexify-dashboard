@@ -988,6 +988,19 @@ class Plugin {
                 body > *:not(#fd-classic-app) {
                     opacity: 0;
                 }
+
+                /*
+                 * The page is blank until the shell mounts; the ring says it is on its way. It hangs
+                 * on <html>, which the rule above leaves visible, and goes with this style element.
+                 */
+                html::after {
+                    content: "";
+                    position: fixed;
+                    inset: 0;
+                    z-index: 99999;
+                    pointer-events: none;
+                    background: url("<?php echo esc_attr( self::get_loading_ring() ); ?>") center / 2.5rem no-repeat;
+                }
             }
         </style>
         <style id="fd-base">
@@ -1016,6 +1029,32 @@ class Plugin {
         if ( self::is_shell_active() ) {
             echo "<script id=\"fd-shell-classes\">document.documentElement.classList.add('fd-rounded', 'uixp');</script>\n";
         }
+    }
+
+
+    /**
+     * The loading ring as a data URI, for a CSS background.
+     *
+     * It is an image because the blank page has no script running yet: SMIL animates by itself,
+     * inside a background too.
+     *
+     * @since 2.1.0
+     * @return string
+     */
+    private static function get_loading_ring() {
+        $options = self::return_global_options();
+        $color   = sanitize_hex_color( isset( $options['base_theme_color'] ) ? (string) $options['base_theme_color'] : '' );
+        $color   = $color ? $color : '#008aff';
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' . $color . '">'
+            . '<circle cx="12" cy="12" r="9.5" opacity="0.1" stroke-width="2" stroke-linecap="round"/>'
+            . '<circle cx="12" cy="12" r="9.5" stroke-width="2" stroke-linecap="round" stroke-dasharray="42 150" stroke-dashoffset="-16">'
+            . '<animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="2s" repeatCount="indefinite"/>'
+            . '<animate attributeName="stroke-dasharray" values="0 150;42 150;42 150" keyTimes="0;0.5;1" dur="1.5s" repeatCount="indefinite"/>'
+            . '<animate attributeName="stroke-dashoffset" values="0;-16;-59" keyTimes="0;0.5;1" dur="1.5s" repeatCount="indefinite"/>'
+            . '</circle></svg>';
+
+        return 'data:image/svg+xml,' . rawurlencode( $svg );
     }
 
 
