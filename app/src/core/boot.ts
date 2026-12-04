@@ -139,6 +139,25 @@ export function setScreenBoot(next: ScreenBoot | null): void {
 	revision.value++;
 }
 
+/**
+ * Replace some JSON blocks of the screen on the page, leaving the rest as it is.
+ *
+ * For data that changed under a screen that stays: the shell read its own blocks again after
+ * something on the screen changed them (a plugin switched on adds to the toolbar). Whoever reads the
+ * block with {@link liveBootJson} draws the new value.
+ *
+ * @param blocks The new values, by element id.
+ */
+export function patchBootJson(blocks: Record<string, unknown>): void {
+	if (screen) {
+		screen = { ...screen, json: { ...screen.json, ...blocks } };
+	} else {
+		Object.entries(blocks).forEach(([id, value]) => jsonBlocks.set(id, value));
+	}
+
+	revision.value++;
+}
+
 /** Forget what was read, so a test can print a different page. */
 export function resetBoot(): void {
 	main = null;

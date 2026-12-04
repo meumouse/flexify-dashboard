@@ -5,6 +5,7 @@ import { bootJson } from '@/core/boot';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import { refreshQueries } from '@/core/queries';
+import { markShellDataStale } from '@/core/shellData';
 import { useToasts } from '@/composables/useToasts';
 import { settingsBody, wasKept, type Connector, type ConnectorsAnswer, type Credentials } from '@/shared/wp/connectors';
 
@@ -45,6 +46,12 @@ export function useConnectorActions() {
 
 	const refresh = () => refreshQueries(cache, KEY, ['plugins']);
 
+	/** After a plugin was set up: it may have brought menu items and toolbar nodes of its own. */
+	const refreshWithShell = () => {
+		refresh();
+		markShellDataStale();
+	};
+
 	/** Install a plugin of the directory when it is not on the site, then activate it. */
 	async function setUp(slug: string, installed: boolean): Promise<void> {
 		if (!installed) {
@@ -82,13 +89,13 @@ export function useConnectorActions() {
 			onSuccess: (_answer, connector) => toasts.success(sprintf(connector.plugin!.installed ? __('Plugin for %s activated') : __('Plugin for %s installed and activated'), connector.name)),
 			onError: (error) => toasts.error(errorMessage(error)),
 			// A plugin that installed and then failed to activate is still a change to show.
-			onSettled: refresh,
+			onSettled: refreshWithShell,
 		}),
 		setUpAiPlugin: useMutation({
 			mutation: (installed: boolean) => setUp(AI_PLUGIN_SLUG, installed),
 			onSuccess: (_answer, installed) => toasts.success(installed ? __('AI plugin activated') : __('AI plugin installed and activated')),
 			onError: (error) => toasts.error(errorMessage(error)),
-			onSettled: refresh,
+			onSettled: refreshWithShell,
 		}),
 	};
 }

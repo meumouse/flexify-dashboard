@@ -78,6 +78,31 @@ test('a plugin is switched on and off from its card', async ({ page }) => {
 	await expect(toggle).toHaveAttribute('aria-checked', 'false');
 });
 
+test('the sidebar and the toolbar follow a plugin switched on and off, without a page load', async ({ page }) => {
+	// Below this width the menu is behind a drawer or a sheet; what feeds it is the same.
+	test.skip(page.viewportSize()!.width < 1024, 'The sidebar is on the page from 1024px.');
+
+	await openAdmin(page, PAGE);
+
+	const toggle = page.locator(`[data-fd-plugin="${sample}"]`).getByRole('switch', { name: `${SAMPLE_NAME} is active` });
+	const menuItem = page.locator('[data-fd-component="app-shell"]').getByRole('link', { name: 'E2E Sample Menu' });
+	const barNode = page.locator('#fd-wpadminbar').getByText('E2E Sample Node');
+
+	// A page load would take this mark away.
+	await page.evaluate(() => Object.assign(window, { fdSamePage: true }));
+	await expect(menuItem).toHaveCount(0);
+	await expect(barNode).toHaveCount(0);
+
+	await toggle.click();
+	await expect(menuItem).toBeVisible();
+	await expect(barNode).toBeVisible();
+
+	await toggle.click();
+	await expect(menuItem).toHaveCount(0);
+	await expect(barNode).toHaveCount(0);
+	expect(await page.evaluate(() => (window as { fdSamePage?: boolean }).fdSamePage)).toBe(true);
+});
+
 test('Manage gathers what can be done to a plugin', async ({ page }) => {
 	await openAdmin(page, PAGE);
 	await page.locator(`[data-fd-plugin="${sample}"]`).getByRole('button', { name: `Manage ${SAMPLE_NAME}` }).click();

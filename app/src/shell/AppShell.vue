@@ -5,6 +5,7 @@ import { useMediaPickerStore } from '@/composables/useMediaPicker';
 import { __ } from '@/core/i18n';
 import { CONTENT_MOVED } from '@/composables/topLayer';
 import { useMediaQuery } from '@/composables/useMediaQuery';
+import { onShellDataStale } from '@/core/shellData';
 import { iconOverrideStyles } from '@/shared/menu/iconStyles';
 import { COLLAPSED_WIDTH, DEFAULT_WIDTH, clampSidebarWidth, readSidebarWidth, storeSidebarWidth } from '@/shared/menu/sidebarWidth';
 import { useSessionStore } from '@/stores/session';
@@ -22,6 +23,7 @@ import ConfirmHost from './ConfirmHost.vue';
 import { installScreenHost, onScreenShown, useScreenHost } from './navigation/host';
 import NotificationsDrawer from './NotificationsDrawer.vue';
 import { fitQueryMonitorPanel } from './queryMonitorPanel';
+import { reloadShellData } from './reloadShellData';
 import SidebarMenu from './SidebarMenu.vue';
 import { refreshAdminMenu, useAdminMenu } from './useAdminMenu';
 import { applyColorScheme, useColorScheme } from './useColorScheme';
@@ -158,6 +160,9 @@ const stopListening = onScreenShown((context) => {
 	}
 });
 
+// A screen changed what the menu and the toolbar hold (a plugin switched on or off) and stayed on the page.
+const stopReloading = onShellDataStale(() => void reloadShellData());
+
 // A screen was chosen: whatever was open over the page to choose it has done its job.
 watch(host.location, () => {
 	drawerOpen.value = false;
@@ -168,6 +173,7 @@ onBeforeUnmount(() => {
 	window.removeEventListener('keydown', onKeydown, { capture: true });
 	stopHosting?.();
 	stopListening();
+	stopReloading();
 });
 
 /*

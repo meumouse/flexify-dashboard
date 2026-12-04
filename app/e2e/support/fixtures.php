@@ -529,8 +529,13 @@ function flexify_dashboard_e2e_admin( bool $on ): array {
 	$folder = trailingslashit( WP_PLUGIN_DIR ) . dirname( FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN );
 
 	wp_mkdir_p( $folder );
+	// Switched on, it adds one menu item and one toolbar node: what the shell has to draw without a page load.
+	$sample = "<?php\n/**\n * Plugin Name: E2E Sample Plugin\n * Description: Written by the Flexify Dashboard end-to-end tests and removed by them. Adds a menu item and a toolbar node.\n * Version: 1.0.0\n */\n"
+		. "add_action( 'admin_menu', function() { add_menu_page( 'E2E Sample Menu', 'E2E Sample Menu', 'manage_options', 'fd-e2e-sample', '__return_null' ); } );\n"
+		. "add_action( 'admin_bar_menu', function( \$bar ) { \$bar->add_node( array( 'id' => 'fd-e2e-sample', 'title' => 'E2E Sample Node' ) ); }, 100 );\n";
+
 	// phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
-	file_put_contents( trailingslashit( WP_PLUGIN_DIR ) . FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN, "<?php\n/**\n * Plugin Name: E2E Sample Plugin\n * Description: Written by the Flexify Dashboard end-to-end tests and removed by them. Does nothing.\n * Version: 1.0.0\n */\n" );
+	file_put_contents( trailingslashit( WP_PLUGIN_DIR ) . FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN, $sample );
 	wp_clean_plugins_cache();
 
 	$admin = get_user_by( 'login', FLEXIFY_DASHBOARD_E2E_LOGIN );

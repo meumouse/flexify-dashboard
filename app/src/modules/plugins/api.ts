@@ -8,6 +8,7 @@ import { __ } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
 import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, type ExtensionCatalog, type Plugin, type PluginInformation, type RepoPage, type UploadedPlugin } from './plugins';
 import { refreshQueries } from '@/core/queries';
+import { markShellDataStale } from '@/core/shellData';
 
 /**
  * Plugins: what is installed, what the directory offers, and what can be done to either — through
@@ -126,19 +127,25 @@ export function usePluginActions() {
 	const toasts = useToasts();
 	const cache = useQueryCache();
 
-	const action = (method: 'POST' | 'DELETE', route: (file: string) => string, message: string) =>
+	// A plugin switched on or off takes its menu items and toolbar nodes with it: `changesShell` has
+	// the shell read both again, since the page they were printed on stays.
+	const action = (method: 'POST' | 'DELETE', route: (file: string) => string, message: string, changesShell = false) =>
 		useMutation({
 			mutation: (file: string) => panel.request(method, route(file)),
 			onSuccess: () => {
 				toasts.success(message);
 				refreshQueries(cache, ['plugins'], ['extensions']);
+
+				if (changesShell) {
+					markShellDataStale();
+				}
 			},
 			onError: (error) => toasts.error(errorMessage(error)),
 		});
 
 	return {
-		activate: action('POST', (file) => `plugin/activate/${pluginPath(file)}`, __('Plugin activated')),
-		deactivate: action('POST', (file) => `plugin/deactivate/${pluginPath(file)}`, __('Plugin deactivated')),
+		activate: action('POST', (file) => `plugin/activate/${pluginPath(file)}`, __('Plugin activated'), true),
+		deactivate: action('POST', (file) => `plugin/deactivate/${pluginPath(file)}`, __('Plugin deactivated'), true),
 		update: action('POST', (file) => `plugin/update/${pluginPath(file)}`, __('Plugin updated')),
 		remove: action('DELETE', (file) => `plugin/delete/${pluginPath(file)}`, __('Plugin deleted')),
 		toggleAutoUpdate: action('POST', (file) => `plugin/toggle-auto-update/${pluginPath(file)}`, __('Automatic updates changed')),
