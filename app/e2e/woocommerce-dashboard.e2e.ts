@@ -25,4 +25,27 @@ test.describe('with WooCommerce', () => {
 		await expectAccessible(page, '#fd-dashboard-page');
 		expect(errors).toEqual([]);
 	});
+
+	test('recent orders show the product, its category, the order, the customer, the status and the total', async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, 'index.php?dashboard_category=ecommerce&date_from=2000-01-01');
+
+		const card = page.locator('#woo-recent-orders');
+		const firstOrder = card.getByRole('link', { name: /^#\d+/ }).first();
+
+		await expect(firstOrder.or(card.getByText('No orders in this period.'))).toBeVisible();
+		test.skip(!(await firstOrder.isVisible()), 'The store has no orders to list.');
+
+		// The table on a wide card; on a narrow one the same cells stack, and the category is left out.
+		const table = card.getByRole('region', { name: 'Recent orders' });
+
+		if (await table.isVisible()) {
+			await expect(table.getByRole('columnheader')).toHaveText(['Products', 'Category', 'Order', 'Customer', 'Status', 'Total']);
+			await expect(table.getByRole('row').nth(1).getByRole('cell').first()).not.toBeEmpty();
+		}
+
+		await expectAccessible(page, '#woo-recent-orders');
+		expect(errors).toEqual([]);
+	});
 });

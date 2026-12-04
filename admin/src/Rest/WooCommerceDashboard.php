@@ -831,6 +831,7 @@ class WooCommerceDashboard {
 				'status'        => $order_status,
 				'product'       => $primary_product,
 				'category'      => $primary_product['category'],
+				'items'         => (int) $order->get_item_count(),
 				'created_at'    => $created_at ? $created_at->date( 'c' ) : null,
 			);
 

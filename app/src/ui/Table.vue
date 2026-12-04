@@ -26,8 +26,13 @@ withDefaults(
      * rows it takes the place of the empty state: a failed load is not an empty list.
      */
     error?: unknown;
+    /**
+     * A table inside a card (TailAdmin's "Recent Orders"): the header in plain case with no band
+     * behind it, and the first and last columns flush with the card's padding.
+     */
+    plain?: boolean;
   }>(),
-  { loading: false, caption: '', error: undefined },
+  { loading: false, caption: '', error: undefined, plain: false },
 );
 
 defineSlots<{
@@ -52,13 +57,17 @@ const captionId = `fd-table-${useId()}-caption`;
     >
       <table class="w-full text-theme-sm">
         <caption v-if="caption" :id="captionId" class="sr-only">{{ caption }}</caption>
-        <thead class="bg-(--fd-ui-table-header-bg)">
+        <thead :class="plain ? 'border-t border-(--fd-ui-table-row-border)' : 'bg-(--fd-ui-table-header-bg)'">
           <tr>
             <th
               v-for="column in columns"
               :key="column.key"
               scope="col"
-              :class="['px-4 py-3 text-theme-xs font-medium uppercase tracking-wide text-(--fd-ui-table-header-text)', align[column.align ?? 'left']]"
+              :class="[
+                'py-3 text-theme-xs font-medium text-(--fd-ui-table-header-text)',
+                plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4 uppercase tracking-wide',
+                align[column.align ?? 'left'],
+              ]"
             >
               <span :class="column.srOnly ? 'sr-only' : ''">{{ column.label }}</span>
             </th>
@@ -67,7 +76,7 @@ const captionId = `fd-table-${useId()}-caption`;
         <tbody>
           <template v-if="loading">
             <tr v-for="index in 3" :key="index" class="border-t border-(--fd-ui-table-row-border)">
-              <td v-for="column in columns" :key="column.key" class="px-4 py-4"><Skeleton /></td>
+              <td v-for="column in columns" :key="column.key" :class="['py-4', plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4']"><Skeleton /></td>
             </tr>
           </template>
           <tr
@@ -76,7 +85,7 @@ const captionId = `fd-table-${useId()}-caption`;
             :key="String(row[rowKey])"
             class="border-t border-(--fd-ui-table-row-border) transition-colors hover:bg-(--fd-ui-table-row-hover-bg)"
           >
-            <td v-for="column in columns" :key="column.key" :class="['px-4 py-3 align-middle', align[column.align ?? 'left']]">
+            <td v-for="column in columns" :key="column.key" :class="['py-3 align-middle', plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4', align[column.align ?? 'left']]">
               <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]">{{ row[column.key] }}</slot>
             </td>
           </tr>

@@ -9,7 +9,20 @@ import { useCardQuery, useRange } from './shared';
 export type StoreMetrics = {
 	revenue?: { gross: number; net: number; chart_data?: { interval: 'day' | 'week' | 'month'; labels: string[]; datasets: { label: string; data: number[] }[] } };
 	top_products?: { product_id: number; name: string; quantity: number; revenue: number; image?: string; edit_url?: string }[];
-	recent_orders?: { id: number; number: string; customer_name: string; total: number; status: { slug: string; label: string }; created_at: string | null; edit_url?: string }[];
+	recent_orders?: {
+		id: number;
+		number: string;
+		customer_name: string;
+		total: number;
+		status: { slug: string; label: string };
+		created_at: string | null;
+		edit_url?: string;
+		/** The order's first product, which stands for it in the list. */
+		product?: { id: number; name: string; image: string; category: string };
+		category?: string;
+		/** Units across every line of the order. */
+		items?: number;
+	}[];
 	average_ticket?: number;
 	orders_received?: number;
 	customers?: { total: number; previous_total: number; change_percentage: number; trend: string };
