@@ -109,7 +109,7 @@ Chaves da API REST e webhooks estão em *Configurações → Avançado*.
 
 ### Navegação da loja
 
-As telas da loja mostram no topo as páginas do grupo de menu em que estão (as do WooCommerce e as que extensões penduram ali), lidas do menu impresso na página. Páginas de extensões e páginas que continuam clássicas recebem a mesma navegação pela entrada `entries/store-nav.ts`.
+As telas da loja não têm barra de subpáginas no topo: as páginas de um grupo do menu (as do WooCommerce e as que extensões penduram ali) ficam só no menu lateral. Página de extensão abre como a extensão a desenhou, sem nada nosso por cima.
 
 Com HPOS, `admin.php?page=wc-orders&action=edit&id=X` redireciona para `#/order/X` e `action=new` para `#/new`. No armazenamento legado, `post.php?post=X&action=edit` e `post-new.php?post_type=shop_order` fazem o mesmo.
 

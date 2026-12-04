@@ -1,17 +1,16 @@
 /**
- * Theme stylesheet loaded on every wp-admin screen.
+ * Theme stylesheet loaded on every wp-admin screen: native WordPress screens are styled inside the
+ * `fd-theme` layer.
  *
- * Utilities are scoped to `#fd-body-holder` (see build/postcss-scope-layers.js)
- * and native WordPress screens are styled inside the `fd-theme` layer.
+ * No Tailwind utilities here. Ours are scoped to `.flexify-dashboard-isolation` (apps/css/_base.css);
+ * a copy over the whole page would sit in a layer above every plugin's stylesheet, and a plugin
+ * built with Tailwind would lose its own `lg:flex-row` to our `.flex-col`, or its `translate-x-5` to
+ * our `.transform`.
  */
 
-@import '../../assets/css/tailwind.css';
 @import '../../assets/css/globals.css';
-@import 'tailwindcss/utilities.css' layer(fd-theme-scope) source(none);
 @import './theme/wp-admin-legacy.css';
 @import './theme/tailadmin-wp.css';
-
-@source '../../';
 
 /* Layered so utilities such as no-scrollbar can override the defaults. */
 @layer base {

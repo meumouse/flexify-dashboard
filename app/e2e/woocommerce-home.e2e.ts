@@ -4,8 +4,8 @@ import { wooActive, wp } from './support/wp';
 
 /**
  * The WooCommerce pages that had stayed native (Vue): the store home, Marketing, Extensions, the
- * Point of Sale settings and local pickup; and the store navigation, with a page an extension adds
- * under the WooCommerce menu (the fixture's must-use plugin).
+ * Point of Sale settings and local pickup; and a page an extension adds under the WooCommerce menu
+ * (the fixture's must-use plugin).
  */
 
 const HOME = '#fd-store-home-page';
@@ -75,25 +75,14 @@ test.describe('with WooCommerce', () => {
 		await expectAccessible(page, '#fd-store-settings-page');
 	});
 
-	test("the store navigation lists an extension's page, which opens with it", async ({ page }) => {
-		await openAdmin(page, 'admin.php?page=wc-settings');
-
-		// Pills on a wide screen, a select on a narrow one.
-		const pills = page.getByRole('navigation', { name: 'Store pages' }).filter({ visible: true });
-		const select = page.getByRole('combobox', { name: 'Store pages' }).filter({ visible: true });
-
-		if (await pills.count()) {
-			await expect(pills.getByRole('link', { name: 'E2E Extensão' })).toBeVisible();
-		} else {
-			await select.click();
-			await expect(page.getByRole('option', { name: 'E2E Extensão' })).toBeVisible();
-			await page.keyboard.press('Escape');
-		}
-
+	test("an extension's page opens without a bar above it or the panel's utilities in its markup", async ({ page }) => {
 		await openAdmin(page, 'admin.php?page=e2e-extension');
 		await expect(page.getByRole('heading', { name: 'E2E extension page' })).toBeVisible();
-		await expect(page.locator('#fd-store-nav [data-fd-store-nav]')).toBeVisible();
+		await expect(page.getByRole('navigation', { name: 'Store pages' })).toHaveCount(0);
+
+		// The page's own class names are its stylesheet's business: a utility of ours with the same
+		// name sat in a layer above it and won over its responsive variants.
+		await expect(page.locator('#e2e-extension-flex')).toHaveCSS('flex-direction', 'row');
 		await expectNoHorizontalScroll(page);
-		await expectAccessible(page, '#fd-store-nav');
 	});
 });

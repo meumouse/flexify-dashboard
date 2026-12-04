@@ -7,10 +7,6 @@ export default {
 				layer: 'fd-isolation',
 				prefix: ':where(.flexify-dashboard-isolation)',
 			},
-			'fd-theme-scope': {
-				layer: 'fd-theme',
-				prefix: '#fd-body-holder',
-			},
 		}),
 	],
 };

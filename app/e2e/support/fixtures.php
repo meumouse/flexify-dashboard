@@ -1005,7 +1005,7 @@ add_filter( 'woocommerce_get_settings_pages', function ( $pages ) {
 // A page an extension adds under the WooCommerce menu, which the panel does not draw.
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'woocommerce', 'E2E Extensão', 'E2E Extensão', 'manage_woocommerce', 'e2e-extension', function () {
-		echo '<div class="wrap"><h1>E2E extension page</h1><p>Content of the extension.</p></div>';
+		echo '<div class="wrap"><h1>E2E extension page</h1><p>Content of the extension.</p><div id="e2e-extension-flex" class="flex-col" style="display: flex"></div></div>';
 	} );
 }, 99 );
 

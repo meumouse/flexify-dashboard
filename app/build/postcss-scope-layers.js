@@ -8,7 +8,6 @@
  * Example config:
  * {
  *   'fd-isolation-scope': { layer: 'fd-isolation', prefix: ':where(.flexify-dashboard-isolation)' },
- *   'fd-theme-scope': { layer: 'fd-theme', prefix: '#fd-body-holder' },
  * }
  *
  * @since 3.0.0

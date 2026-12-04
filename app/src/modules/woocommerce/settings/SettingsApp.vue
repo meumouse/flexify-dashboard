@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { __ } from '@/core/i18n';
 import PageShell from '@/shell/PageShell.vue';
-import StoreNav from '../components/StoreNav.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import NavMenu, { type NavMenuItem } from '@/ui/NavMenu.vue';
@@ -27,7 +26,6 @@ const currentTab = computed(() => settings.boot.tabs.find((tab) => tab.id === se
 <template>
 	<PageShell width="full">
 		<div class="flex flex-col gap-6 @container">
-			<StoreNav />
 			<PageHeader :title="currentTab?.label ?? __('Settings')" :description="__('Store settings, saved by WooCommerce itself.')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="settings.boot.classic_url">{{ __('Classic screen') }}</Button>

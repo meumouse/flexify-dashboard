@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import PageShell from '@/shell/PageShell.vue';
-import StoreNav from '../components/StoreNav.vue';
 
 /** The customers screen: the list or a customer, inside the page frame. */
 </script>
@@ -8,7 +7,6 @@ import StoreNav from '../components/StoreNav.vue';
 <template>
 	<PageShell width="full">
 		<div class="flex flex-col gap-6">
-			<StoreNav />
 			<RouterView />
 		</div>
 	</PageShell>

@@ -187,10 +187,10 @@ export const accountGeniusLeftovers = (files: SourceFile[]): Offenders =>
 const WP_MARKUP = /\bDOMParser\b|#adminmenu\b|#wpadminbar\b|['"`]\.(?:notice|update-nag|wrap)\b/g;
 
 /**
- * Entries that are not a screen: the shell around every page, the login (no shell, nobody signed in),
- * the bar on the public site, and the store bar that sits above somebody else's screen.
+ * Entries that are not a screen: the shell around every page, the login (no shell, nobody signed in)
+ * and the bar on the public site.
  */
-const NOT_SCREEN_ENTRIES = ['entries/app.ts', 'entries/login.ts', 'entries/frontend.ts', 'entries/store-nav.ts'];
+const NOT_SCREEN_ENTRIES = ['entries/app.ts', 'entries/login.ts', 'entries/frontend.ts'];
 
 const MOUNTS_ITSELF = /\b(?:mountScreen|createApp)\s*\(/;
 

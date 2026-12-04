@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { __ } from '@/core/i18n';
 import PageShell from '@/shell/PageShell.vue';
-import StoreNav from '../components/StoreNav.vue';
 import Button from '@/ui/Button.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import { useWooStore } from '../store';
@@ -20,7 +19,6 @@ const title = computed(() => titles[route.path] ?? __('Store home'));
 <template>
 	<PageShell width="full">
 		<div class="flex flex-col gap-6 @container">
-			<StoreNav />
 			<PageHeader :title="title" :description="__('WooCommerce')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_home">{{ __('Classic screen') }}</Button>
