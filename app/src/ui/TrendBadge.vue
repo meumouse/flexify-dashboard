@@ -22,7 +22,7 @@ const text = computed(() => {
   <span
     v-if="value !== null"
     :class="[
-      'inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-theme-xs font-medium tabular-nums',
+      'inline-flex w-fit items-center gap-0.5 rounded-full px-2 py-0.5 text-theme-xs font-medium tabular-nums',
       good ? 'bg-(--fd-ui-trend-up-bg) text-(--fd-ui-trend-up-text)' : 'bg-(--fd-ui-trend-down-bg) text-(--fd-ui-trend-down-text)',
     ]"
     data-fd-component="trend-badge"
