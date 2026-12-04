@@ -105,6 +105,47 @@ test('a card moves with the keyboard', async ({ page, isMobile }) => {
 	await expect.poll(async () => (await cardTitles(page)).slice(0, 2)).toEqual([second, first]);
 });
 
+test('a dragged card shows where it will land, goes back on Escape and lands there on release', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'Cards are a single column on a phone; there is no order to change by hand.');
+
+	await openAdmin(page, '?dashboard_category=overview');
+
+	const cards = page.locator(`${ROOT} [data-fd-component="dashboard-card"]`);
+	const slot = page.locator(`${ROOT} [data-fd-component="dashboard-drop-slot"]`);
+
+	await expect(cards.nth(1)).toBeVisible();
+
+	const [first, second] = await cardTitles(page);
+	const target = (await cards.nth(1).boundingBox())!;
+
+	const pickUpAndHoldOverTarget = async () => {
+		await cards.nth(0).hover();
+
+		const handle = (await page.getByRole('button', { name: `Move ${first}` }).boundingBox())!;
+
+		await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 12 });
+
+		// The slot stands where the second card was, at the held card's size, before anything is saved.
+		await expect.poll(async () => Math.round(((await slot.boundingBox())?.x ?? -1) - target.x)).toBe(0);
+		await expect(page.locator(`${ROOT} [data-fd-dragging]`)).toHaveCount(1);
+	};
+
+	await pickUpAndHoldOverTarget();
+	await page.keyboard.press('Escape');
+	await page.mouse.up();
+
+	await expect(slot).toHaveCount(0);
+	expect((await cardTitles(page)).slice(0, 2)).toEqual([first, second]);
+
+	await pickUpAndHoldOverTarget();
+	await page.mouse.up();
+
+	await expect(slot).toHaveCount(0);
+	await expect.poll(async () => (await cardTitles(page)).slice(0, 2)).toEqual([second, first]);
+});
+
 test('a widget a plugin describes as data is drawn by the kit; one for an inactive plugin is not', async ({ page }) => {
 	await openAdmin(page, '?dashboard_category=overview');
 
