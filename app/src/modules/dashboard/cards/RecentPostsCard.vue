@@ -38,7 +38,7 @@ const stats = computed(() => [
 		<StatRow :stats="stats" />
 		<CardState v-if="!list.length" state="empty" icon="file" :message="__('No posts in this period.')" />
 		<ul v-else class="grid gap-1">
-			<li v-for="post in list" :key="post.id" class="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+			<li v-for="post in list" :key="post.id" class="group flex min-w-0 items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
 				<div class="min-w-0 flex-1">
 					<a :href="post.link" target="_blank" rel="noopener noreferrer" class="block truncate text-theme-sm font-medium text-gray-900 group-hover:text-ui-primary dark:text-gray-100">
 						{{ htmlToText(post.title.rendered) || __('(no title)') }}

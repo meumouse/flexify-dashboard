@@ -34,7 +34,7 @@ function when(date: string): string {
 	<CardState v-else-if="posts.error.value" state="error" />
 	<CardState v-else-if="!list.length" state="empty" icon="calendar" :message="__('Nothing scheduled for this period.')" />
 	<ul v-else class="grid gap-1">
-		<li v-for="post in list" :key="post.id" class="flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+		<li v-for="post in list" :key="post.id" class="flex min-w-0 items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
 			<span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
 				<Icon icon="calendar" :size="18" />
 			</span>
