@@ -6,12 +6,12 @@ import Button from '@/ui/Button.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import Notice from '@/ui/Notice.vue';
 import Skeleton from '@/ui/Skeleton.vue';
-import { useAdminNotices, type AdminNotice, type WpNotice } from './useNotices';
+import { useAdminNotices, useFatalErrors, type AdminNotice, type WpNotice } from './useNotices';
 
 /**
- * Everything waiting for attention on this screen: the announcements the site published and the
- * notices WordPress printed, both drawn from what the server said. `NotificationsDrawer` decides
- * what holds it.
+ * Everything waiting for attention on this screen: the fatal errors WooCommerce logged, the
+ * announcements the site published and the notices WordPress printed, all drawn from what the server
+ * said. `NotificationsDrawer` decides what holds it.
  *
  * Announcement bodies are authored in the WordPress editor and WordPress notices are the markup their
  * plugin printed in this same request, so both keep their HTML — the same trust WordPress gives them
@@ -22,7 +22,10 @@ const emit = defineEmits<{ dismissWpNotice: [id: string] }>();
 
 const { notices, loading, dismiss, dismissing } = useAdminNotices();
 
-const total = computed(() => notices.value.length + props.wpNotices.length);
+const fatal = useFatalErrors();
+
+const total = computed(() => fatal.errors.value.length + notices.value.length + props.wpNotices.length);
+const dateTime = (value: string) => new Intl.DateTimeFormat(document.documentElement.lang || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 const expanded = ref<number[]>([]);
 
 const PREVIEW = 180;
@@ -41,6 +44,23 @@ const date = (value: string) => new Intl.DateTimeFormat(document.documentElement
 			<Skeleton height="5rem" rounded="card" />
 			<Skeleton height="5rem" rounded="card" />
 		</template>
+
+		<!-- First: a fatal error is the one thing here that means the site broke for someone. -->
+		<section v-if="fatal.errors.value.length" class="grid gap-3" data-fd-component="fatal-errors">
+			<div class="flex items-center justify-between gap-2">
+				<h2 class="text-theme-xs uppercase tracking-wide text-ui-muted">{{ __('Fatal errors') }}</h2>
+				<Button variant="ghost" size="sm" :loading="fatal.dismissing.value" @click="fatal.dismiss()">{{ __('Dismiss all') }}</Button>
+			</div>
+			<Notice v-for="error in fatal.errors.value" :key="error.id" tone="error" plain>
+				<p class="break-words">{{ error.message }}</p>
+				<p v-if="error.file" class="mt-1 break-all font-mono text-theme-xs text-ui-muted">{{ error.file }}:{{ error.line }}</p>
+				<p class="mt-1 text-theme-xs text-ui-muted">
+					<time :datetime="error.last">{{ dateTime(error.last) }}</time>
+					<template v-if="error.count > 1"> · {{ sprintf(__('%d times'), error.count) }}</template>
+				</p>
+			</Notice>
+			<Button :href="fatal.logsUrl" variant="outline" size="sm" class="justify-self-start">{{ __('Open the logs') }}</Button>
+		</section>
 
 		<Notice v-for="notice in notices" :key="notice.id" plain :tone="tone(notice)" :title="htmlToText(notice.title?.rendered ?? '')">
 			<p v-if="notice.date" class="mb-1 text-theme-xs text-ui-muted"><time :datetime="notice.date">{{ date(notice.date) }}</time></p>

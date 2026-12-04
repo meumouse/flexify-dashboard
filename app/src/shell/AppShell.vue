@@ -28,7 +28,7 @@ import SidebarMenu from './SidebarMenu.vue';
 import { refreshAdminMenu, useAdminMenu } from './useAdminMenu';
 import { applyColorScheme, useColorScheme } from './useColorScheme';
 import { useGlobalSearch } from './useGlobalSearch';
-import { useWpNotices } from './useNotices';
+import { useFatalErrors, useWpNotices } from './useNotices';
 
 /**
  * The frame around every wp-admin screen.
@@ -65,6 +65,7 @@ const { isDark } = useColorScheme();
 const { menu, loading, toggleOpen } = useAdminMenu();
 const search = useGlobalSearch(menu);
 const wpNotices = useWpNotices();
+const fatalErrors = useFatalErrors();
 const phone = useMediaQuery('(max-width: 639px)');
 const host = useScreenHost();
 const mediaPicker = useMediaPickerStore();
@@ -234,7 +235,7 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 						ref="topbar"
 						:collapsed="collapsed"
 						:search-enabled="searchEnabled"
-						:notifications-count="wpNotices.notices.value.length"
+						:notifications-count="wpNotices.notices.value.length + fatalErrors.errors.value.length"
 						:notifications-open="noticesOpen"
 						@toggle-sidebar="toggleSidebar"
 						@open-drawer="drawerOpen = true"

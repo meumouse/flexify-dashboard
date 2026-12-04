@@ -1249,6 +1249,17 @@ function flexify_dashboard_e2e_status_data( bool $on ): array {
 		$file->delete();
 	}
 
+	// The fatal error is written into the site's real `fatal-errors` log, next to whatever the site
+	// logged by itself: only the fixture's own lines are taken back out.
+	foreach ( wc_get_container()->get( \Automattic\WooCommerce\Internal\Admin\Logging\FileV2\FileController::class )->get_files( array( 'source' => 'fatal-errors', 'exact_source' => true ) ) as $file ) {
+		$lines = (array) file( $file->get_path() );
+		$kept = array_filter( $lines, fn( $line ) => false === strpos( $line, 'E2E fatal error' ) );
+
+		if ( count( $kept ) !== count( $lines ) ) {
+			$kept ? file_put_contents( $file->get_path(), implode( '', $kept ) ) : $file->delete();
+		}
+	}
+
 	foreach ( (array) WC_Data_Store::load( 'webhook' )->search_webhooks( array( 'search' => 'E2E', 'limit' => -1 ) ) as $webhook_id ) {
 		$webhook = wc_get_webhook( $webhook_id );
 
@@ -1262,6 +1273,16 @@ function flexify_dashboard_e2e_status_data( bool $on ): array {
 	}
 
 	wc_get_logger()->info( 'E2E log line', array( 'source' => 'e2e-flexify' ) );
+
+	// The same fatal twice, as WooCommerce's shutdown handler logs it, to be shown once with its count.
+	$thrown_in = WP_PLUGIN_DIR . '/e2e-broken/broken.php';
+
+	for ( $i = 0; $i < 2; $i++ ) {
+		wc_get_logger()->critical(
+			'Uncaught Exception: E2E fatal error in ' . $thrown_in . ':12',
+			array( 'source' => 'fatal-errors', 'error' => array( 'type' => E_ERROR, 'file' => $thrown_in, 'line' => 12 ), 'backtrace' => true )
+		);
+	}
 	as_schedule_single_action( time() + DAY_IN_SECONDS, 'flexify_e2e_action', array(), 'flexify-e2e' );
 
 	return array( 'on' => true );

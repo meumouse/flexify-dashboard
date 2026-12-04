@@ -13674,3 +13674,15 @@ msgstr "Arquivos permitidos"
 
 msgid "Up to %s per file"
 msgstr "Até %s por arquivo"
+
+msgid "Fatal errors"
+msgstr "Erros fatais"
+
+msgid "Dismiss all"
+msgstr "Dispensar todos"
+
+msgid "%d times"
+msgstr "%d vezes"
+
+msgid "Open the logs"
+msgstr "Abrir os logs"

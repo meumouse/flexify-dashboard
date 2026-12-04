@@ -127,6 +127,7 @@ As páginas usam a API `wc/v3` para CRUD e endpoints próprios em `flexify-dashb
 | `GET orders/{id}/context` | Dados que a `wc/v3` não expõe: histórico do cliente e atribuição do pedido (os mesmos números e campos dos boxes nativos), painéis de extensões, URL da transação, suporte a reembolso do gateway, origem, ações do pedido, imagens/meta dos itens, quantidades reembolsadas, campos adicionais do checkout em blocos e, com o recurso ligado, custo dos produtos e margem. |
 | `POST orders/{id}/action` | Executa ações do pedido (reenviar e-mails, regenerar permissões, ações de extensões). |
 | `GET logs`, `GET logs/sources`, `GET`/`DELETE logs/{arquivo}` | Logs em arquivo do WooCommerce. |
+| `GET fatal-errors`, `POST fatal-errors/dismiss` | Erros fatais do log `fatal-errors` que o usuário ainda não dispensou, agrupados (mensagem, arquivo e linha) com a contagem. É o que o painel de notificações mostra a quem tem `manage_woocommerce`; dispensar é por usuário e não apaga o log. |
 | `GET scheduled-actions`, `GET scheduled-actions/counts`, `POST scheduled-actions/{id}/run\|cancel` | Ações agendadas (Action Scheduler). |
 | `GET`/`POST api-keys`, `PUT`/`DELETE api-keys/{id}` | Chaves da API REST (o segredo só na criação). |
 | `GET marketplace/categories`, `GET marketplace/search` | Catálogo do WooCommerce.com, lido no servidor e guardado por uma hora. |

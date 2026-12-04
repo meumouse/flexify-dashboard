@@ -197,6 +197,9 @@
         "%d tag será excluída. Os produtos não serão excluídos.",
         "%d tags serão excluídas. Os produtos não serão excluídos."
       ],
+      "%d times": [
+        "%d vezes"
+      ],
       "%d update(s) available": [
         "%d atualização(ões) disponível(is)"
       ],
@@ -918,6 +921,9 @@
       "Allowed emails": [
         "E-mails permitidos"
       ],
+      "Allowed files": [
+        "Arquivos permitidos"
+      ],
       "Also charged on shipping.": [
         "Cobrado também sobre o frete."
       ],
@@ -1514,6 +1520,9 @@
       ],
       "Choose file": [
         "Escolher arquivo"
+      ],
+      "Choose files or drag them here": [
+        "Escolha arquivos ou arraste-os para cá"
       ],
       "Choose from the most used tags": [
         "Escolha entre as etiquetas mais usadas"
@@ -2298,6 +2307,9 @@
       "Dismiss %s": [
         "Dispensar %s"
       ],
+      "Dismiss all": [
+        "Dispensar todos"
+      ],
       "Display name": [
         "Nome de exibição"
       ],
@@ -2781,6 +2793,9 @@
       "Fair": [
         "Razoável"
       ],
+      "Fatal errors": [
+        "Erros fatais"
+      ],
       "Favicon url": [
         "URL do favicon"
       ],
@@ -2846,6 +2861,9 @@
       ],
       "Files": [
         "Arquivos"
+      ],
+      "Files can be added to the media library here. Nothing is sent until you ask for it.": [
+        "Os arquivos podem ser adicionados à biblioteca de mídia aqui. Nada é enviado até você pedir."
       ],
       "Files deleted": [
         "Arquivos excluídos"
@@ -4887,6 +4905,9 @@
       "Open the classic screen": [
         "Abrir a tela clássica"
       ],
+      "Open the logs": [
+        "Abrir os logs"
+      ],
       "Open the menu": [
         "Abrir o menu"
       ],
@@ -5436,6 +5457,9 @@
       "Processing": [
         "Processamento"
       ],
+      "Processing…": [
+        "Processando…"
+      ],
       "Product": [
         "Produto"
       ],
@@ -5657,6 +5681,9 @@
       ],
       "Ready to install": [
         "Pronto para instalar"
+      ],
+      "Ready to upload": [
+        "Pronto para enviar"
       ],
       "Ready-made periods": [
         "Períodos prontos"
@@ -8043,6 +8070,9 @@
       "Up to %s": [
         "Até %s"
       ],
+      "Up to %s per file": [
+        "Até %s por arquivo"
+      ],
       "Update": [
         "Atualizar"
       ],
@@ -8087,6 +8117,12 @@
       ],
       "Upload failed": [
         "Falha no upload"
+      ],
+      "Upload files": [
+        "Enviar arquivos"
+      ],
+      "Upload more": [
+        "Enviar mais"
       ],
       "Upload plugin": [
         "Enviar plugin"

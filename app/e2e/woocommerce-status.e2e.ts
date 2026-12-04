@@ -54,6 +54,35 @@ test.describe('with WooCommerce', () => {
 		await expectAccessible(page, '#fd-status-page');
 	});
 
+	test('a logged fatal error waits in the notifications until it is dismissed', async ({ page }) => {
+		await openAdmin(page, STATUS);
+
+		const bell = page.getByTestId('notifications-button');
+
+		await expect(bell).toHaveAccessibleName(/Notifications: /);
+		await bell.click();
+
+		const errors = page.locator('[data-fd-component="fatal-errors"]');
+
+		// Logged twice by the fixture: one entry, counted, with where it was thrown apart from the message.
+		await expect(errors.getByText('Uncaught Exception: E2E fatal error', { exact: true })).toBeVisible();
+		await expect(errors.getByText('wp-content/plugins/e2e-broken/broken.php:12')).toBeVisible();
+		await expect(errors.getByText('2 times')).toBeVisible();
+		await expect(errors.getByRole('link', { name: 'Open the logs' })).toHaveAttribute('href', /page=wc-status&tab=logs/);
+
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '[data-fd-component="notifications"]');
+
+		await errors.getByRole('button', { name: 'Dismiss all' }).click();
+		await expect(errors).toHaveCount(0);
+
+		// Dismissed on the server, not only in this view.
+		await openAdmin(page, STATUS);
+		await page.getByTestId('notifications-button').click();
+		await expect(page.locator('[data-fd-component="notifications"]')).toBeVisible();
+		await expect(page.locator('[data-fd-component="fatal-errors"]')).toHaveCount(0);
+	});
+
 	test('a scheduled action is found and canceled', async ({ page }) => {
 		await openAdmin(page, `${STATUS}&tab=action-scheduler`);
 		await page.getByRole('searchbox', { name: 'Search actions' }).fill('flexify_e2e_action');

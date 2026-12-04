@@ -42,6 +42,30 @@ class WooCommerceStatus {
 	 */
 	const LOG_LINES = 200;
 
+	/**
+	 * User meta with when the user last dismissed the fatal errors (Unix time).
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const FATAL_ERRORS_SEEN_META = 'flexify_dashboard_fatal_errors_seen';
+
+	/**
+	 * Distinct fatal errors answered at most.
+	 *
+	 * @since 2.1.0
+	 * @var int
+	 */
+	const FATAL_ERRORS_LIMIT = 20;
+
+	/**
+	 * Files of the `fatal-errors` log read at most, newest first. WooCommerce writes one a day.
+	 *
+	 * @since 2.1.0
+	 * @var int
+	 */
+	const FATAL_ERROR_FILES = 7;
+
 
 	/**
 	 * Constructor.
@@ -99,6 +123,18 @@ class WooCommerceStatus {
 				'callback' => array( $this, 'delete_log' ),
 				'permission_callback' => $can,
 			),
+		) );
+
+		register_rest_route( self::NAMESPACE, '/woocommerce/fatal-errors', array(
+			'methods' => WP_REST_Server::READABLE,
+			'callback' => array( $this, 'get_fatal_errors' ),
+			'permission_callback' => $can,
+		) );
+
+		register_rest_route( self::NAMESPACE, '/woocommerce/fatal-errors/dismiss', array(
+			'methods' => WP_REST_Server::CREATABLE,
+			'callback' => array( $this, 'dismiss_fatal_errors' ),
+			'permission_callback' => $can,
 		) );
 
 		register_rest_route( self::NAMESPACE, '/woocommerce/scheduled-actions', array(
@@ -328,6 +364,129 @@ class WooCommerceStatus {
 		}
 
 		return new WP_REST_Response( array( 'deleted' => $files->delete_files( array( (string) $request['file'] ) ) ) );
+	}
+
+
+	/* Fatal errors ------------------------------------------------------------------------------------- */
+
+	/**
+	 * The fatal errors WooCommerce logged that this user has not dismissed, newest first.
+	 *
+	 * WooCommerce writes every PHP fatal of the site, whichever plugin raised it, to its
+	 * `fatal-errors` log at shutdown. The same error on every request would bury the others, so
+	 * equal ones (message, file and line) are answered once, with how many times they happened.
+	 *
+	 * A store that logs to the database answers an empty list rather than an error: this is read
+	 * by the notifications of every screen, and a failure there would be noise on all of them.
+	 *
+	 * @since 2.1.0
+	 * @return WP_REST_Response
+	 */
+	public function get_fatal_errors() {
+		$files = $this->files();
+		$list = is_wp_error( $files ) ? array() : $files->get_files(
+			array(
+				'source' => 'fatal-errors',
+				'exact_source' => true,
+				'orderby' => 'modified',
+				'order' => 'desc',
+				'per_page' => self::FATAL_ERROR_FILES,
+			)
+		);
+
+		$seen = (int) get_user_meta( get_current_user_id(), self::FATAL_ERRORS_SEEN_META, true );
+		$errors = array();
+
+		foreach ( is_array( $list ) ? $list : array() as $file ) {
+			// A file last written before the dismissal has nothing new: not opening it is what keeps
+			// this cheap on the screens where there is nothing to show.
+			if ( (int) $file->get_modified_timestamp() <= $seen || ! $file->is_readable() ) {
+				continue;
+			}
+
+			$lines = file( $file->get_path(), FILE_IGNORE_NEW_LINES ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- a local log file, read whole.
+
+			foreach ( is_array( $lines ) ? $lines : array() as $line ) {
+				$entry = self::parse_fatal_error( $line );
+
+				if ( ! $entry || $entry['time'] <= $seen ) {
+					continue;
+				}
+
+				$id = md5( $entry['message'] . '|' . $entry['file'] . '|' . $entry['line'] );
+
+				if ( isset( $errors[ $id ] ) ) {
+					$errors[ $id ]['count']++;
+					$errors[ $id ]['time'] = max( $errors[ $id ]['time'], $entry['time'] );
+				} else {
+					$errors[ $id ] = array( 'id' => $id, 'count' => 1 ) + $entry;
+				}
+			}
+		}
+
+		usort( $errors, fn( $a, $b ) => $b['time'] <=> $a['time'] );
+
+		return new WP_REST_Response(
+			array_map(
+				function ( $error ) {
+					$error['last'] = gmdate( 'c', $error['time'] );
+					unset( $error['time'] );
+
+					return $error;
+				},
+				array_slice( $errors, 0, self::FATAL_ERRORS_LIMIT )
+			)
+		);
+	}
+
+
+	/**
+	 * One line of the `fatal-errors` log, as WooCommerce's file handler writes it:
+	 * `2026-12-02T13:09:42+00:00 CRITICAL <message> CONTEXT: {"error":{"type":1,"file":"…","line":157},…}`.
+	 *
+	 * @since 2.1.0
+	 * @param string $line Log line.
+	 * @return array|null Time (Unix), message, file (relative to the site) and line; null for a line that is not an entry.
+	 */
+	private static function parse_fatal_error( $line ) {
+		$parts = explode( ' CONTEXT: ', $line, 2 );
+
+		if ( ! preg_match( '/^(\d{4}-\d{2}-\d{2}T\S+) [A-Z]+ (.+)$/s', $parts[0], $matches ) ) {
+			return null;
+		}
+
+		$context = isset( $parts[1] ) ? json_decode( $parts[1], true ) : null;
+		$path = (string) ( $context['error']['file'] ?? '' );
+		$number = (int) ( $context['error']['line'] ?? 0 );
+		$message = $matches[2];
+
+		// PHP ends an uncaught exception's message with where it was thrown, which is shown on its own.
+		if ( '' !== $path ) {
+			$message = str_replace( ' in ' . $path . ':' . $number, '', $message );
+		}
+
+		return array(
+			'time' => (int) strtotime( $matches[1] ),
+			'message' => trim( $message ),
+			'file' => str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( $path ) ),
+			'line' => $number,
+		);
+	}
+
+
+	/**
+	 * Dismiss the fatal errors logged so far, for this user. The log is left as it is: the errors
+	 * stay on the logs screen, and for whoever else manages the store.
+	 *
+	 * @since 2.1.0
+	 * @return WP_REST_Response
+	 */
+	public function dismiss_fatal_errors() {
+		$now = time();
+
+		update_user_meta( get_current_user_id(), self::FATAL_ERRORS_SEEN_META, $now );
+
+		return new WP_REST_Response( array( 'seen' => gmdate( 'c', $now ) ) );
 	}
 
 

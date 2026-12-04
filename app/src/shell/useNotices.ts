@@ -52,6 +52,53 @@ export function useWpNotices() {
 	return { notices, dismiss: (id: string) => (dismissed.value = [...dismissed.value, id]) };
 }
 
+/** A PHP fatal error WooCommerce logged, with how many times the same one happened. */
+export type FatalError = {
+	id: string;
+	message: string;
+	/** Where it was raised, relative to the site's folder; empty when the log does not say. */
+	file: string;
+	line: number;
+	count: number;
+	/** When it last happened, ISO 8601. */
+	last: string;
+};
+
+const FATAL_ERRORS_KEY = ['fatal-errors'];
+
+/**
+ * The fatal errors in WooCommerce's log that this user has not dismissed, for who manages the store.
+ * Without WooCommerce, or without that capability, nothing is asked and the list is empty.
+ *
+ * Dismissing is all at once and per user: the errors stay in the log, on the status screen.
+ */
+export function useFatalErrors() {
+	const session = useSessionStore();
+	const { panel } = useApi();
+	const cache = useQueryCache();
+	const allowed = session.isPluginActive('woocommerce/woocommerce.php') && session.can('manage_woocommerce');
+
+	const query = useQuery({
+		key: FATAL_ERRORS_KEY,
+		staleTime: 60_000,
+		enabled: allowed,
+		query: () => panel.request<FatalError[]>('GET', 'woocommerce/fatal-errors', undefined, { priority: 'low' }),
+	});
+
+	const dismissal = useMutation({
+		mutation: () => panel.request('POST', 'woocommerce/fatal-errors/dismiss'),
+		onSuccess: () => cache.setQueryData<FatalError[]>(FATAL_ERRORS_KEY, []),
+	});
+
+	return {
+		errors: computed(() => query.data.value ?? []),
+		dismiss: () => dismissal.mutateAsync(),
+		dismissing: dismissal.isLoading,
+		/** The log files of the errors, on the store's status screen. */
+		logsUrl: `${session.urls.admin}admin.php?page=wc-status&tab=logs`,
+	};
+}
+
 const KEY = ['admin-notices'];
 
 /**
