@@ -22,11 +22,11 @@ import { countViews, filterExtensions, filterPlugins } from './plugins';
 /**
  * The plugins screen, as a grid of cards: what is installed (all, active, inactive, with updates),
  * the MeuMouse.com extensions from the MDS catalog, and the WordPress.org directory. "Add plugin"
- * offers the two ways in, a ZIP or the directory. The view and the search are in the address, so the
+ * offers the two ways in, a ZIP or the directory. The view, the search and the directory page are in the address, so the
  * back gesture and a reload keep them.
  */
 
-const DEFAULTS = { view: 'installed', search: '' };
+const DEFAULTS = { view: 'installed', search: '', page: 1 };
 
 const { filters, setFilters } = useRouteFilters(DEFAULTS);
 const plugins = usePlugins();
@@ -53,9 +53,11 @@ const tabs = computed(() => [
 const view = computed({
 	get: () => filters.value.view,
 	// The installed views share one search; the directory searches something else, so crossing into it or out of it starts over.
-	set: (value: string) => setFilters(value === 'add' || filters.value.view === 'add' ? { view: value, search: '' } : { view: value }),
+	set: (value: string) => setFilters(value === 'add' || filters.value.view === 'add' ? { view: value, search: '', page: 1 } : { view: value }),
 });
-const repositorySearch = computed({ get: () => filters.value.search, set: (search: string) => setFilters({ search }) });
+// Another search is another list: it starts on its first page.
+const repositorySearch = computed({ get: () => filters.value.search, set: (search: string) => setFilters({ search, page: 1 }) });
+const repositoryPage = computed({ get: () => filters.value.page, set: (page: number) => setFilters({ page }) });
 const installedView = computed(() => !['meumouse', 'add'].includes(filters.value.view));
 
 const addItems: DropdownItem[] = [
@@ -67,7 +69,7 @@ function onAdd(id: string): void {
 	if (id === 'upload') {
 		uploadOpen.value = true;
 	} else {
-		setFilters({ view: 'add', search: '' });
+		setFilters({ view: 'add', search: '', page: 1 });
 	}
 }
 </script>
@@ -85,7 +87,7 @@ function onAdd(id: string): void {
 
 	<Tabs v-model="view" :tabs="tabs" :label="__('Plugins')" class="mt-6">
 		<div class="@container">
-			<PluginRepository v-if="view === 'add'" v-model:search="repositorySearch" :installed="all" />
+			<PluginRepository v-if="view === 'add'" v-model:search="repositorySearch" v-model:page="repositoryPage" :installed="all" />
 
 			<template v-else>
 				<div class="mb-5">

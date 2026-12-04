@@ -6,7 +6,7 @@ import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
 import { __ } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
-import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, type ExtensionCatalog, type Plugin, type PluginInformation, type RepoPlugin, type UploadedPlugin } from './plugins';
+import { keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, type ExtensionCatalog, type Plugin, type PluginInformation, type RepoPage, type UploadedPlugin } from './plugins';
 import { refreshQueries } from '@/core/queries';
 
 /**
@@ -63,22 +63,23 @@ export function usePluginInformation(slug: MaybeRefOrGetter<string | null>) {
  * starts at two letters.
  *
  * @param search What was typed.
+ * @param page Which page of the results, from 1.
  */
-export function useRepositorySearch(search: MaybeRefOrGetter<string>) {
+export function useRepositorySearch(search: MaybeRefOrGetter<string>, page: MaybeRefOrGetter<number> = 1) {
 	// One letter is not a search yet: the featured plugins stay.
 	const term = () => (toValue(search).trim().length > 1 ? toValue(search).trim() : '');
 
 	return useQuery({
-		key: () => ['plugin-repo', term() || 'featured'],
+		key: () => ['plugin-repo', term() || 'featured', toValue(page)],
 		staleTime: 600_000,
 		query: async ({ signal }) => {
-			const response = await fetch(repositoryUrl(term()), { signal });
+			const response = await fetch(repositoryUrl(term(), toValue(page)), { signal });
 
 			if (!response.ok) {
 				throw new ApiError(__('The WordPress.org plugin directory could not be reached. Try again in a moment.'), 'repository_unreachable', response.status);
 			}
 
-			return (await response.json()) as { plugins: RepoPlugin[] };
+			return (await response.json()) as RepoPage;
 		},
 	});
 }

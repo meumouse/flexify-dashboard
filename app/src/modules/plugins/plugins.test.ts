@@ -268,6 +268,40 @@ describe('the ways to add a plugin', () => {
 		expect(repositoryUrl(' seo ').searchParams.get('request[search]')).toBe('seo');
 		expect(repositoryUrl('seo').searchParams.has('request[browse]')).toBe(false);
 	});
+
+	it('asks the directory for the page it was given, and for the first one when given nonsense', () => {
+		expect(repositoryUrl('seo').searchParams.get('request[page]')).toBe('1');
+		expect(repositoryUrl('seo', 3).searchParams.get('request[page]')).toBe('3');
+		expect(repositoryUrl('seo', -2).searchParams.get('request[page]')).toBe('1');
+		expect(repositoryUrl('seo', Number.NaN).searchParams.get('request[page]')).toBe('1');
+	});
+
+	it('walks the pages of a directory search, and keeps the page in the address', async () => {
+		const result = (page: number): RepoPlugin => ({ slug: `seo-${page}`, name: `SEO ${page}`, short_description: '', author: 'Someone', version: '1.0.0' });
+		const sent = stubFetch((request) => {
+			if (!request.url.includes('api.wordpress.org')) {
+				return respond(request);
+			}
+
+			const page = Number(new URL(request.url).searchParams.get('request[page]'));
+
+			return { info: { page, pages: 3, results: 30 }, plugins: [result(page)] };
+		});
+
+		const { router } = await mountForTest(PluginsApp, routes, '/?view=add&search=seo');
+		await settle();
+
+		expect(document.querySelector('[data-fd-repo-plugin="seo-1"]')).not.toBeNull();
+
+		button('Page 2').click();
+		await settle();
+
+		expect(router.currentRoute.value.query.page).toBe('2');
+		expect(sent.some((request) => request.url.includes('request%5Bpage%5D=2'))).toBe(true);
+		expect(document.querySelector('[data-fd-repo-plugin="seo-2"]')).not.toBeNull();
+		expect(document.querySelector('[data-fd-repo-plugin="seo-1"]')).toBeNull();
+		expect(button('Page 2').getAttribute('aria-current')).toBe('page');
+	});
 });
 
 describe('MeuMouse.com extensions', () => {

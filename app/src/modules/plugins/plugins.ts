@@ -75,6 +75,13 @@ export interface RepoPlugin {
 	homepage?: string;
 }
 
+/** One page of the WordPress.org directory, as `query_plugins` answers it. */
+export interface RepoPage {
+	/** The directory counts the pages itself, and stops short of the last result of a broad search. */
+	info?: { page: number; pages: number; results: number };
+	plugins: RepoPlugin[];
+}
+
 /** What `plugin/install` answers for an uploaded ZIP. */
 export interface UploadedPlugin {
 	success: boolean;
@@ -287,9 +294,10 @@ export const MEUMOUSE_STORE_URL = 'https://meumouse.com/';
  * typed, as the core "Add Plugins" screen opens — the featured plugins.
  *
  * @param search What was typed.
- * @param perPage How many plugins.
+ * @param page Which page of the results, from 1.
+ * @param perPage How many plugins a page has.
  */
-export function repositoryUrl(search: string, perPage = 12): URL {
+export function repositoryUrl(search: string, page = 1, perPage = 12): URL {
 	const url = new URL('https://api.wordpress.org/plugins/info/1.2/');
 	const term = search.trim();
 
@@ -301,7 +309,7 @@ export function repositoryUrl(search: string, perPage = 12): URL {
 		url.searchParams.set('request[browse]', 'featured');
 	}
 
-	url.searchParams.set('request[page]', '1');
+	url.searchParams.set('request[page]', String(Math.max(1, Math.trunc(page) || 1)));
 	url.searchParams.set('request[per_page]', String(perPage));
 	url.searchParams.set('request[fields][short_description]', '1');
 	url.searchParams.set('request[fields][icons]', '1');

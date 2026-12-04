@@ -124,6 +124,40 @@ test('Add plugin offers an upload and the directory, which opens on the featured
 	await expectAccessible(page, ROOT);
 });
 
+test('a directory search is walked page by page, and the page survives a reload', async ({ page }) => {
+	await page.route('https://api.wordpress.org/plugins/info/1.2/**', (route) => {
+		const asked = Number(new URL(route.request().url()).searchParams.get('request[page]'));
+
+		return route.fulfill({
+			json: {
+				info: { page: asked, pages: 3, results: 30 },
+				plugins: [{ ...FEATURED.plugins[0], slug: `e2e-page-${asked}`, name: `E2E Page ${asked}` }],
+			},
+		});
+	});
+	await openAdmin(page, `${PAGE}#/?view=add&search=e2e`);
+
+	await expect(page.locator('[data-fd-repo-plugin="e2e-page-1"]')).toBeVisible();
+
+	const pagination = page.locator(ROOT).getByRole('navigation', { name: 'Pagination' });
+	await pagination.getByRole('button', { name: 'Page 2' }).click();
+
+	await expect(page).toHaveURL(/page=2/);
+	await expect(page.locator('[data-fd-repo-plugin="e2e-page-2"]')).toBeVisible();
+	await expect(pagination.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
+
+	await page.reload();
+	await expect(page.locator('[data-fd-repo-plugin="e2e-page-2"]')).toBeVisible();
+
+	// Another search is another list.
+	await page.getByRole('searchbox', { name: 'Search the plugin directory' }).fill('other');
+	await expect(page).not.toHaveURL(/page=2/);
+	await expect(page.locator('[data-fd-repo-plugin="e2e-page-1"]')).toBeVisible();
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
+});
+
 test('the MeuMouse.com tab lists the extensions, with what each one can do here', async ({ page }) => {
 	await page.route('**/wp-json/flexify-dashboard/v1/extensions**', (route) => route.fulfill({ json: EXTENSIONS }));
 	await openAdmin(page, `${PAGE}#/?view=meumouse`);

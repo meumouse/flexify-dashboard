@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
 import SearchBox from '@/ui/SearchBox.vue';
@@ -8,6 +8,7 @@ import EmptyState from '@/ui/EmptyState.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import Link from '@/ui/Link.vue';
 import Notice from '@/ui/Notice.vue';
+import Pagination from '@/ui/Pagination.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import PluginDetails from './PluginDetails.vue';
 import PluginIcon from './PluginIcon.vue';
@@ -28,7 +29,21 @@ defineProps<{ installed: Plugin[] }>();
 
 /** What was searched; the list keeps it in the address, so a search can be reloaded and shared. */
 const search = defineModel<string>('search', { default: '' });
-const results = useRepositorySearch(search);
+/** Which page of the results is shown; in the address too, so the back gesture returns to it. */
+const page = defineModel<number>('page', { default: 1 });
+const results = useRepositorySearch(search, page);
+/** Kept while the next page loads, so the pagination stays where the pointer is. */
+const totalPages = ref(1);
+
+watch(
+	() => results.data.value?.info?.pages,
+	(pages) => {
+		if (pages !== undefined) {
+			totalPages.value = Math.max(1, pages);
+		}
+	},
+	{ immediate: true },
+);
 const searching = computed(() => search.value.trim().length > 1);
 /** The plugin whose card is open, kept whole so the panel can still install it — and kept after
  * closing, so its footer does not empty while the panel slides out. */
@@ -95,6 +110,8 @@ function showDetails(plugin: RepoPlugin): void {
 			</div>
 		</li>
 	</ul>
+
+	<Pagination v-if="!results.error.value" v-model="page" :total-pages="totalPages" class="mt-6" />
 
 	<PluginDetails :slug="detailsOpen && details ? details.slug : null" :name="details?.name" :icon="details ? repoIcon(details) : ''" @close="detailsOpen = false">
 		<template v-if="details" #actions>
