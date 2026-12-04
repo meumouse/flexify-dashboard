@@ -109,39 +109,17 @@ export function useMediaMutations() {
 	});
 
 	/**
-	 * Uploads go one after another, with what is happening reported as they go: a dozen files at once
-	 * is a dozen full-size bodies in flight, and the first thing to give way is the upload limit of
-	 * the host.
+	 * One file sent to the library, with the share sent reported as it goes. Nothing is toasted and the
+	 * library is not refreshed here: the upload dialog sends a queue of these, shows each outcome on
+	 * the file's own row and refreshes once, when the queue is through.
 	 */
 	const upload = useMutation({
-		mutation: async ({ files, onProgress }: { files: File[]; onProgress?: (done: number, total: number, name: string) => void }) => {
-			let uploaded = 0;
+		mutation: ({ file, onProgress }: { file: File; onProgress?: (sent: number) => void }) => {
+			const body = new FormData();
 
-			for (const [index, file] of files.entries()) {
-				onProgress?.(index, files.length, file.name);
+			body.append('file', file, file.name);
 
-				const body = new FormData();
-
-				body.append('file', file, file.name);
-
-				try {
-					await wp.request('POST', 'media', body);
-					uploaded += 1;
-				} catch (error) {
-					toasts.error(`${file.name}: ${errorMessage(error)}`, { title: __('Upload failed') });
-				}
-			}
-
-			onProgress?.(files.length, files.length, '');
-
-			return uploaded;
-		},
-		onSuccess: (uploaded) => {
-			if (uploaded) {
-				toasts.success(__('Files uploaded'));
-			}
-
-			void refresh();
+			return wp.upload<MediaItem>('media', body, onProgress);
 		},
 	});
 

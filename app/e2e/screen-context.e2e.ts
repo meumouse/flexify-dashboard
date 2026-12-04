@@ -15,7 +15,7 @@ const ask = (page: Page, path: string) => page.request.get(`/wp-admin/${path}`, 
 
 const SCREENS = [
 	{ path: 'users.php', entry: 'entries/users.ts', mount: 'fd-users-page', blocks: ['fd-users-page-data'] },
-	{ path: 'upload.php', entry: 'entries/media.ts', mount: 'fd-media-page', blocks: [] },
+	{ path: 'upload.php', entry: 'entries/media.ts', mount: 'fd-media-page', blocks: ['fd-media-page-data'] },
 	{ path: 'edit-comments.php', entry: 'entries/comments.ts', mount: 'fd-comments-page', blocks: [] },
 	{ path: 'index.php', entry: 'entries/dashboard.ts', mount: 'fd-dashboard-page', blocks: ['fd-dashboard-widgets'] },
 	{ path: 'options-general.php', entry: 'entries/site-settings.ts', mount: 'fd-site-settings-page', blocks: ['fd-site-settings-page-data'] },

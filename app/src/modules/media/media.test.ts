@@ -3,7 +3,7 @@ import { cleanScreen, mountScreen, printBoot } from '../../../tests/screen';
 import MediaPage from './MediaPage.vue';
 import { createFilterRunner } from './filterRunner';
 import { NO_EDITS, NO_FILTERS, cropFromCanvas, filtersOf, fitWithin, hasEdits, keepRatio, needsPixelWork, rectBetween } from './imageEdits';
-import { LIBRARY_DEFAULTS, fileNameOf, filledFields, formatBytes, libraryParams, sinceDate, typeBreakdown, type MediaItem } from './media';
+import { LIBRARY_DEFAULTS, allowedExtensions, fileNameOf, filledFields, formatBytes, libraryParams, sinceDate, typeBreakdown, type MediaItem } from './media';
 import { routes } from './routes';
 
 const file = (id: number, name: string, mime: string, size: number): MediaItem => ({
@@ -152,6 +152,18 @@ describe('image edits', () => {
 	});
 });
 
+describe('allowed uploads', () => {
+	it('lists the extensions by kind, in the order WordPress has them, and leaves empty kinds out', () => {
+		const groups = allowedExtensions({ 'jpg|jpeg|jpe': 'image/jpeg', png: 'image/png', pdf: 'application/pdf', 'txt|asc': 'text/plain', woff2: 'font/woff2' });
+
+		expect(groups).toEqual([
+			{ kind: 'image', extensions: ['jpg', 'jpeg', 'jpe', 'png'] },
+			{ kind: 'document', extensions: ['pdf', 'txt', 'asc'] },
+			{ kind: 'other', extensions: ['woff2'] },
+		]);
+	});
+});
+
 describe('media library', () => {
 	it('shows what is in the library', async () => {
 		stubFetch();
@@ -185,25 +197,93 @@ describe('media library', () => {
 		await vi.waitFor(() => expect(requests.some((request) => request.url.includes('unused=true') && request.url.includes('unused_mode=deep'))).toBe(true));
 	});
 
-	it('uploads what the file input was given, as a file body', async () => {
-		const requests: Request[] = [];
+	it('sends the files picked in the upload dialog when asked, each on its own row', async () => {
+		/** A stand-in XMLHttpRequest: it records what was sent and answers when told to. */
+		class FakeXhr {
+			static sent: FakeXhr[] = [];
+			url = '';
+			body: FormData | null = null;
+			status = 0;
+			response: unknown = null;
+			private listeners: Record<string, () => void> = {};
+			private progress: ((event: { lengthComputable: boolean; loaded: number; total: number }) => void)[] = [];
+			upload = { addEventListener: (_: string, listener: (event: { lengthComputable: boolean; loaded: number; total: number }) => void) => this.progress.push(listener) };
 
-		stubFetch(requests);
+			open(_method: string, url: string): void {
+				this.url = url;
+			}
+
+			setRequestHeader(): void {}
+
+			addEventListener(type: string, listener: () => void): void {
+				this.listeners[type] = listener;
+			}
+
+			send(body: FormData): void {
+				this.body = body;
+				FakeXhr.sent.push(this);
+			}
+
+			report(loaded: number, total: number): void {
+				this.progress.forEach((listener) => listener({ lengthComputable: true, loaded, total }));
+			}
+
+			answer(status: number, response: unknown): void {
+				this.status = status;
+				this.response = response;
+				this.listeners.load?.();
+			}
+		}
+
+		vi.stubGlobal('XMLHttpRequest', FakeXhr);
+		stubFetch();
+		document.body.insertAdjacentHTML('beforeend', '<script type="application/json" id="fd-media-page-data">{"allowed_types":{"jpg|jpeg":"image/jpeg","pdf":"application/pdf"},"max_upload_size":2097152}</script>');
 		const wrapper = await openMedia();
 
 		await vi.waitFor(() => expect(wrapper.text()).toContain('praia.jpg'));
+		await wrapper.findAll('button').find((button) => button.text() === 'Upload')!.trigger('click');
+		await vi.waitFor(() => expect(wrapper.find('input[type="file"]').exists()).toBe(true));
 
 		const input = wrapper.find('input[type="file"]');
-		const upload = new File(['x'], 'nova.png', { type: 'image/png' });
 
-		Object.defineProperty(input.element, 'files', { value: [upload], configurable: true });
+		// What the server takes is said before anything is picked, and the picker offers only that.
+		expect(wrapper.find('[data-fd-allowed-files]').text()).toContain('jpg, jpeg');
+		expect(wrapper.find('[data-fd-allowed-files]').text()).toContain('pdf');
+		expect(wrapper.text()).toContain('Up to 2.0 MB per file');
+		expect(input.attributes('accept')).toBe('.jpg,.jpeg,.pdf');
+
+		const files = [new File(['x'], 'nova.png', { type: 'image/png' }), new File(['y'], 'grande.pdf', { type: 'application/pdf' })];
+
+		Object.defineProperty(input.element, 'files', { value: files, configurable: true });
 		await input.trigger('change');
-		await vi.waitFor(() => expect(requests.some((request) => request.method === 'POST')).toBe(true));
 
-		const post = requests.find((request) => request.method === 'POST')!;
+		const phases = () => wrapper.findAll('[data-fd-upload-row]').map((row) => row.attributes('data-fd-phase'));
 
-		expect(post.url).toMatch(/wp\/v2\/media$/);
-		expect((post.body as FormData).get('file')).toBeInstanceOf(File);
+		// Picked, not sent: a wrong file can still be taken out.
+		expect(phases()).toEqual(['ready', 'ready']);
+		expect(FakeXhr.sent).toHaveLength(0);
+
+		// The button of the screen opened the dialog; the one in its footer, after it, sends the queue.
+		await wrapper.findAll('button').filter((button) => button.text() === 'Upload').at(-1)!.trigger('click');
+		await vi.waitFor(() => expect(FakeXhr.sent).toHaveLength(1));
+
+		expect(FakeXhr.sent[0].url).toMatch(/wp\/v2\/media$/);
+		expect(FakeXhr.sent[0].body!.get('file')).toBeInstanceOf(File);
+
+		FakeXhr.sent[0].report(1, 2);
+		await vi.waitFor(() => expect(wrapper.text()).toContain('Uploading… 50%'));
+		FakeXhr.sent[0].report(2, 2);
+		await vi.waitFor(() => expect(phases()).toEqual(['processing', 'ready']));
+
+		// One at a time: the second file waits for the answer to the first, and a refusal stays on its row.
+		FakeXhr.sent[0].answer(201, { id: 702 });
+		await vi.waitFor(() => expect(FakeXhr.sent).toHaveLength(2));
+		FakeXhr.sent[1].answer(413, { code: 'too_large', message: 'The file is too large.' });
+
+		await vi.waitFor(() => expect(phases()).toEqual(['done', 'failed']));
+		expect(wrapper.text()).toContain('The file is too large.');
+
+		vi.unstubAllGlobals();
 	});
 });
 

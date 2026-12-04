@@ -14,32 +14,29 @@ import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
-import FileUpload from '@/ui/FileUpload.vue';
 import FormField from '@/ui/FormField.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
 import LoadMore from '@/ui/LoadMore.vue';
-import Modal from '@/ui/Modal.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Popover from '@/ui/Popover.vue';
-import Progress from '@/ui/Progress.vue';
 import Select from '@/ui/Select.vue';
 import Switch from '@/ui/Switch.vue';
 import Tabs from '@/ui/Tabs.vue';
-import { buttonClasses } from '@/ui/button';
 import Icon from '@/ui/icons/Icon.vue';
 import MediaBulkEdit from './MediaBulkEdit.vue';
 import MediaGrid from './MediaGrid.vue';
 import MediaOverview from './MediaOverview.vue';
+import MediaUpload from './MediaUpload.vue';
 import { LIBRARY_DEFAULTS, typeTabs, type LibraryFilters } from './media';
 import { useMediaLibrary, useMediaMutations, useMediaTags } from './queries';
 
 /**
  * The media library: everything uploaded to the site, what can be filtered out of it, and what can be
- * done to a handful of files at once. Files are uploaded with the button or by dropping them anywhere
- * on the screen. On a phone the tiles are two to a row, the filters open as a sheet, and a file opens
- * on its own route; back returns here with the filters as they were.
+ * done to a handful of files at once. Files are uploaded in a dialog, opened with the button or by
+ * dropping them anywhere on the screen. On a phone the tiles are two to a row, the filters open as a
+ * sheet, and a file opens on its own route; back returns here with the filters as they were.
  */
 const confirm = useConfirm();
 const toasts = useToasts();
@@ -47,7 +44,7 @@ const { filters, setFilters } = useRouteFilters<LibraryFilters>(LIBRARY_DEFAULTS
 
 const library = useMediaLibrary(filters);
 const tags = useMediaTags();
-const { upload, bulk, remove, prepareDownload } = useMediaMutations();
+const { bulk, remove, prepareDownload } = useMediaMutations();
 
 const items = computed(() => (library.data.value?.pages ?? []).flatMap((page) => page.items));
 const total = computed(() => library.data.value?.pages[0]?.total ?? 0);
@@ -128,34 +125,16 @@ watch(
 
 onBeforeUnmount(() => observer?.disconnect());
 
-// Upload: the picker and a drop hand over files one at a time; the ones that arrive together go up
-// together, in one queue with one progress dialog.
-const progress = ref<{ done: number; total: number; name: string } | null>(null);
-const incoming: File[] = [];
-
-function receive(file: File): void {
-	incoming.push(file);
-
-	if (incoming.length === 1) {
-		queueMicrotask(() => send(incoming.splice(0)));
-	}
-}
-
-async function send(files: File[]): Promise<void> {
-	if (!files.length) {
-		return;
-	}
-
-	await upload.mutateAsync({ files, onProgress: (done, count, name) => (progress.value = { done, total: count, name }) }).catch(() => undefined);
-	progress.value = null;
-}
-
-const progressOpen = computed({ get: () => progress.value !== null, set: () => undefined });
+// Upload: the dialog owns the queue. A drop anywhere on the screen opens it with the files already
+// in it, waiting to be sent like the ones picked there.
+const uploadOpen = ref(false);
+const uploader = ref<InstanceType<typeof MediaUpload> | null>(null);
 
 const dragging = ref(false);
 
 function onDragOver(event: DragEvent): void {
-	if (event.dataTransfer?.types.includes('Files')) {
+	// With the dialog open the drop belongs to its own drop zone, which sits inside this element.
+	if (!uploadOpen.value && event.dataTransfer?.types.includes('Files')) {
 		event.preventDefault();
 		dragging.value = true;
 	}
@@ -164,7 +143,13 @@ function onDragOver(event: DragEvent): void {
 function onDrop(event: DragEvent): void {
 	event.preventDefault();
 	dragging.value = false;
-	[...(event.dataTransfer?.files ?? [])].forEach(receive);
+
+	if (uploadOpen.value) {
+		return;
+	}
+
+	[...(event.dataTransfer?.files ?? [])].forEach((file) => uploader.value?.add(file));
+	uploadOpen.value = true;
 }
 
 const bulkEditOpen = ref(false);
@@ -211,9 +196,7 @@ async function download(): Promise<void> {
 	<div class="relative" @dragover="onDragOver" @dragleave.self="dragging = false" @drop="onDrop">
 		<PageHeader :title="__('Media')" :description="sprintf(__('%s file(s)'), String(total))">
 			<template #actions>
-				<FileUpload variant="bare" multiple :label="__('Upload')" :disabled="upload.isLoading.value" @select="receive">
-					<span :class="[buttonClasses('primary'), 'max-sm:min-h-11']" aria-hidden="true"><Icon icon="arrow-out-up-square-half" :size="18" />{{ __('Upload') }}</span>
-				</FileUpload>
+				<Button icon="arrow-out-up-square-half" class="max-sm:min-h-11" @click="uploadOpen = true">{{ __('Upload') }}</Button>
 			</template>
 		</PageHeader>
 
@@ -291,11 +274,7 @@ async function download(): Promise<void> {
 			</div>
 		</div>
 
-		<Modal v-model:open="progressOpen" :title="__('Uploading')" size="sm" persistent>
-			<p class="mb-3 truncate text-theme-sm text-ui-muted">{{ progress?.name }}</p>
-			<Progress :value="progress && progress.total ? (progress.done / progress.total) * 100 : 0" :label="__('Uploading')" />
-			<p class="mt-2 text-theme-xs text-ui-muted">{{ sprintf(__('%1$s of %2$s'), String(progress?.done ?? 0), String(progress?.total ?? 0)) }}</p>
-		</Modal>
+		<MediaUpload ref="uploader" v-model:open="uploadOpen" />
 
 		<MediaBulkEdit v-model:open="bulkEditOpen" :ids="selected" @done="clear" />
 	</div>

@@ -167,6 +167,45 @@ export function typeBreakdown(fileTypes: MediaAnalytics['file_types'] = []): Rec
 	return counts;
 }
 
+/** Id of the JSON block the media page prints with what may be uploaded. */
+export const UPLOAD_RULES_ID = 'fd-media-page-data';
+
+/** What the server accepts as an upload, as the page printed it. */
+export type UploadRules = {
+	/** Mime types by extension pattern, as WordPress keeps them: `jpg|jpeg|jpe` => `image/jpeg`. */
+	allowed_types: Record<string, string>;
+	/** Largest file accepted, in bytes; 0 when unknown. */
+	max_upload_size: number;
+};
+
+export const NO_UPLOAD_RULES: UploadRules = { allowed_types: {}, max_upload_size: 0 };
+
+/** The kind a mime type belongs to, by the same split the library's overview uses. */
+function kindOf(mime: string): MediaTypeKey {
+	const family = mime.split('/')[0];
+
+	return ['image', 'video', 'audio'].includes(family) ? (family as MediaTypeKey) : ['application', 'text'].includes(family) ? 'document' : 'other';
+}
+
+/**
+ * The extensions that may be uploaded, by kind and in the order WordPress lists them. Kinds with
+ * nothing allowed are left out.
+ *
+ * @param types Mime types by extension pattern (`jpg|jpeg|jpe` => `image/jpeg`).
+ */
+export function allowedExtensions(types: Record<string, string>): { kind: MediaTypeKey; extensions: string[] }[] {
+	const kinds: MediaTypeKey[] = ['image', 'video', 'audio', 'document', 'other'];
+
+	return kinds
+		.map((kind) => ({
+			kind,
+			extensions: Object.entries(types)
+				.filter(([, mime]) => kindOf(mime) === kind)
+				.flatMap(([pattern]) => pattern.split('|')),
+		}))
+		.filter((group) => group.extensions.length > 0);
+}
+
 /** The editable fields of a file. */
 export type MediaDraft = { title: string; alt_text: string; caption: string; description: string };
 

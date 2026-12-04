@@ -13650,3 +13650,27 @@ msgstr "Mês"
 
 msgid "Year"
 msgstr "Ano"
+
+msgid "Upload files"
+msgstr "Enviar arquivos"
+
+msgid "Files can be added to the media library here. Nothing is sent until you ask for it."
+msgstr "Os arquivos podem ser adicionados à biblioteca de mídia aqui. Nada é enviado até você pedir."
+
+msgid "Choose files or drag them here"
+msgstr "Escolha arquivos ou arraste-os para cá"
+
+msgid "Ready to upload"
+msgstr "Pronto para enviar"
+
+msgid "Processing…"
+msgstr "Processando…"
+
+msgid "Upload more"
+msgstr "Enviar mais"
+
+msgid "Allowed files"
+msgstr "Arquivos permitidos"
+
+msgid "Up to %s per file"
+msgstr "Até %s por arquivo"

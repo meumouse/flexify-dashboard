@@ -124,6 +124,25 @@ class CustomMediaPage extends ModernScreen {
 
 
     /**
+     * What the upload dialog tells the user before a file is sent: the files this user may upload
+     * and the largest one the server takes. Both depend on who is asking and on the host, and the
+     * core REST API answers neither.
+     *
+     * @since 2.1.0
+     * @return array {
+     *     @type array $allowed_types   Mime types by extension pattern, e.g. `jpg|jpeg|jpe` => `image/jpeg`.
+     *     @type int   $max_upload_size Largest file accepted, in bytes.
+     * }
+     */
+    protected function get_boot_json() {
+        return array(
+            'allowed_types'   => get_allowed_mime_types(),
+            'max_upload_size' => (int) wp_max_upload_size(),
+        );
+    }
+
+
+    /**
      * Modifies the main query to prevent media loading.
      *
      * @since 2.0.0

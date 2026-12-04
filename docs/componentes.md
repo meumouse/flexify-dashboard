@@ -72,6 +72,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `MetricCard` | `label`, `value`, `icon`, `trend`, `trendLabel`, `hint`, `sparkline`, `to` | |
 | `StatTile`, `TrendBadge` | | Número com rótulo; variação com seta e cor. |
 | `Progress` | `value`, `label`, `tone`, `size`, `display` | `role="progressbar"`. |
+| `UploadRow` | `name`, `detail`, `icon`, `phase`, `sent`, `status` | A linha de um arquivo num diálogo de upload: a barra enche enquanto ele sobe (`uploading`), uma faixa corre enquanto o servidor trabalha (`processing`) e o resultado fica escrito embaixo. Slot `actions` para remover e tentar de novo. Usada no upload de plugins e de mídia. |
 | `NavigationProgress` | `active`, `label`, `delay` | A barra fina no topo da janela enquanto a próxima tela chega. `<progress>` nativo; não mede nada, anda cada vez mais devagar e fecha quando `active` desliga. Abaixo de `delay` (120 ms) não aparece. Quem usa é a casca. |
 | `Badge` | `tone`, `icon` | |
 | `Avatar`, `UserCard`, `ProfileHeader` | `name`, `src` / `avatar`, `email`, `size` | Iniciais quando não há imagem. |

@@ -6,9 +6,8 @@ import { formatBytes } from '@/modules/media/media';
 import Button from '@/ui/Button.vue';
 import FileUpload from '@/ui/FileUpload.vue';
 import IconButton from '@/ui/IconButton.vue';
-import Icon from '@/ui/icons/Icon.vue';
 import Modal from '@/ui/Modal.vue';
-import Progress from '@/ui/Progress.vue';
+import UploadRow from '@/ui/UploadRow.vue';
 import { usePluginActions, useUploadPlugin } from './api';
 import type { UploadedPlugin } from './plugins';
 
@@ -118,34 +117,12 @@ async function install(): Promise<void> {
 
 			<FileUpload accept=".zip,application/zip" :disabled="busy" :hint="__('A .zip file')" class="min-h-48" @select="choose" />
 
-			<div v-if="file" class="flex flex-col gap-3 rounded-xl border border-ui-border p-4" data-fd-upload-row :data-fd-phase="phase">
-				<div class="flex items-start gap-3">
-					<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-ui-surface-muted text-ui-muted" aria-hidden="true">
-						<Icon icon="package" :size="20" />
-					</span>
-					<div class="min-w-0 flex-1">
-						<p class="truncate text-theme-sm font-medium text-ui-text">{{ file.name }}</p>
-						<p class="text-theme-xs text-ui-muted">{{ formatBytes(file.size) }}</p>
-					</div>
+			<UploadRow v-if="file" :name="file.name" :detail="formatBytes(file.size)" icon="package" :phase="phase === 'installing' ? 'processing' : phase" :sent="sent" :status="status">
+				<template #actions>
 					<IconButton v-if="phase === 'ready' || phase === 'failed'" icon="x" size="sm" :label="sprintf(__('Remove %s'), file.name)" @click="reset" />
 					<IconButton v-if="phase === 'failed'" icon="refresh-cw" size="sm" :label="__('Try again')" @click="install" />
-				</div>
-
-				<Progress v-if="phase === 'uploading'" :value="sent * 100" :label="__('Upload progress')" />
-				<div v-else-if="phase === 'installing'" role="progressbar" :aria-label="__('Installing…')" class="fd-upload-indeterminate h-2 w-full overflow-hidden rounded-full bg-(--fd-ui-progress-track)">
-					<span class="block h-full w-1/3 rounded-full bg-ui-primary" />
-				</div>
-				<Progress v-else-if="phase === 'done'" :value="100" tone="success" :label="__('Upload progress')" />
-
-				<p
-					:class="['flex items-center gap-1.5 text-theme-xs', phase === 'done' ? 'text-ui-success' : phase === 'failed' ? 'text-ui-danger' : 'text-ui-muted']"
-					role="status"
-				>
-					<Icon v-if="phase === 'done'" icon="check-circle" :size="14" />
-					<Icon v-else-if="phase === 'failed'" icon="alert-circle" :size="14" />
-					{{ status }}
-				</p>
-			</div>
+				</template>
+			</UploadRow>
 		</div>
 
 		<template #footer>
@@ -163,29 +140,3 @@ async function install(): Promise<void> {
 		</template>
 	</Modal>
 </template>
-
-<style scoped>
-/* "Installing" has no share to show: a stripe runs across the track until the server answers. */
-.fd-upload-indeterminate > span {
-	animation: fd-upload-indeterminate 1.1s ease-in-out infinite;
-}
-
-@keyframes fd-upload-indeterminate {
-	from {
-		translate: -100% 0;
-	}
-
-	to {
-		translate: 300% 0;
-	}
-}
-
-/* Without motion the stripe holds still across the whole track and only its colour says it is busy. */
-@media (prefers-reduced-motion: reduce) {
-	.fd-upload-indeterminate > span {
-		width: 100%;
-		animation: none;
-		opacity: 0.6;
-	}
-}
-</style>
