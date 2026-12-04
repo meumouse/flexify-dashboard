@@ -377,6 +377,38 @@ export const settingsConfig = [
   },
 
   {
+    id: 'enable_whatsapp_login',
+    category: 'login',
+    type: 'toggle',
+    label: __('Sign in with WhatsApp', 'flexify-dashboard'),
+    description: __(
+      'Users sign in to the modern login screen with a code sent to their WhatsApp by Joinotify, without a password. Requires the Joinotify plugin with the sender and the AUTHENTICATION template set (Integrations → OTP Login). Each user saves their number in their profile.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+    condition: (settings) => settings.style_login === true,
+  },
+
+  {
+    id: 'whatsapp_login_allow_admins',
+    category: 'login',
+    type: 'toggle',
+    label: __('Let administrators sign in with WhatsApp', 'flexify-dashboard'),
+    description: __(
+      'Off, accounts that manage the site keep signing in with their password. On, a WhatsApp code alone signs an administrator in, in place of the password and of any second factor.',
+      'flexify-dashboard'
+    ),
+    requiresActivation: false,
+    componentProps: {
+      class: 'max-w-[300px]',
+    },
+    condition: (settings) => settings.style_login === true && settings.enable_whatsapp_login === true,
+  },
+
+  {
     id: 'turnstyle_secret_key',
     category: 'login',
     type: 'input',

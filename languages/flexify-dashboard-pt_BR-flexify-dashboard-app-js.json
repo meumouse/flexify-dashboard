@@ -23,6 +23,9 @@
       "%1$d-%2$s free trial": [
         "teste grátis de %1$d (%2$s)"
       ],
+      "%1$s %2$s, change country": [
+        "%1$s %2$s, trocar país"
+      ],
       "%1$s columns, %2$s rows.": [
         "%1$s colunas, %2$s linhas."
       ],
@@ -702,6 +705,9 @@
       "Add notice": [
         "Adicionar aviso"
       ],
+      "Add number": [
+        "Adicionar número"
+      ],
       "Add or remove tags": [
         "Adicionar ou remover etiquetas"
       ],
@@ -965,6 +971,9 @@
       ],
       "Anonymous": [
         "Anônimo"
+      ],
+      "Another account already uses this number.": [
+        "Outra conta já usa este número."
       ],
       "Any": [
         "Qualquer"
@@ -1383,6 +1392,9 @@
       "Change customer": [
         "Trocar cliente"
       ],
+      "Change number": [
+        "Alterar número"
+      ],
       "Change password": [
         "Alterar senha"
       ],
@@ -1454,6 +1466,9 @@
       ],
       "Choose a custom font for the admin interface. Select from Google Fonts, enter a custom font URL, or upload your own font files.": [
         "Escolha uma fonte personalizada para a interface administrativa. Selecione uma fonte do Google Fonts, insira um URL de fonte personalizada ou carregue seus próprios arquivos de fonte."
+      ],
+      "Choose a date": [
+        "Escolha uma data"
       ],
       "Choose a date at least an hour from now.": [
         "Escolha uma data a pelo menos uma hora de agora."
@@ -1562,6 +1577,9 @@
       ],
       "Cleaned up %d old log entries.": [
         "Limpeza de %d entradas de log antigas."
+      ],
+      "Clear": [
+        "Limpar"
       ],
       "Clear %s": [
         "Limpar %s"
@@ -2556,11 +2574,17 @@
       "Enter a valid URL starting with http:// or https://.": [
         "Informe uma URL válida começando com http:// ou https://."
       ],
+      "Enter a valid WhatsApp number.": [
+        "Informe um número de WhatsApp válido."
+      ],
       "Enter a valid e-mail address.": [
         "Informe um e-mail válido."
       ],
       "Enter a valid quantity.": [
         "Informe uma quantidade válida."
+      ],
+      "Enter the %1$d-digit code we sent to the WhatsApp %2$s.": [
+        "Digite o código de %1$d dígitos que enviamos para o WhatsApp %2$s."
       ],
       "Enter the Google reCAPTCHA site key and secret key.": [
         "Insira a chave do site e a chave secreta do Google reCAPTCHA."
@@ -3669,6 +3693,9 @@
       "Leave empty to make one from the e-mail.": [
         "Deixe vazio para criar um a partir do e-mail."
       ],
+      "Leave it empty to remove the number.": [
+        "Deixe em branco para remover o número."
+      ],
       "Leave unchanged": [
         "Manter como está"
       ],
@@ -3677,6 +3704,9 @@
       ],
       "Length": [
         "Comprimento"
+      ],
+      "Let administrators sign in with WhatsApp": [
+        "Permitir que administradores entrem com WhatsApp"
       ],
       "Licence": [
         "Licença"
@@ -4065,6 +4095,9 @@
       "Modernise login page": [
         "Modernizar a página de login"
       ],
+      "Month": [
+        "Mês"
+      ],
       "Month to date": [
         "Mês até hoje"
       ],
@@ -4422,6 +4455,9 @@
       "No notifications on this screen.": [
         "Nenhuma notificação nesta tela."
       ],
+      "No number yet. Add one to sign in with a code sent to WhatsApp.": [
+        "Nenhum número ainda. Adicione um para entrar com um código enviado ao WhatsApp."
+      ],
       "No older orders": [
         "Nenhum pedido mais antigo"
       ],
@@ -4737,6 +4773,9 @@
       "Off": [
         "Desligado"
       ],
+      "Off, accounts that manage the site keep signing in with their password. On, a WhatsApp code alone signs an administrator in, in place of the password and of any second factor.": [
+        "Desligado, as contas que gerenciam o site continuam entrando com a senha. Ligado, só o código do WhatsApp já dá acesso a um administrador, no lugar da senha e de qualquer segundo fator."
+      ],
       "Offer local pickup at checkout": [
         "Oferecer retirada local no checkout"
       ],
@@ -4841,6 +4880,9 @@
       ],
       "Open settings": [
         "Abrir configurações"
+      ],
+      "Open the calendar": [
+        "Abrir o calendário"
       ],
       "Open the classic screen": [
         "Abrir a tela clássica"
@@ -5616,6 +5658,9 @@
       "Ready to install": [
         "Pronto para instalar"
       ],
+      "Ready-made periods": [
+        "Períodos prontos"
+      ],
       "Real-time Collaboration": [
         "Colaboração em tempo real"
       ],
@@ -5946,6 +5991,12 @@
       "Requires a free shipping method that accepts coupons.": [
         "Requer um método de frete grátis que aceite cupons."
       ],
+      "Resend code": [
+        "Reenviar código"
+      ],
+      "Resend code in %s": [
+        "Reenviar código em %s"
+      ],
       "Reset": [
         "Reiniciar"
       ],
@@ -6203,6 +6254,9 @@
       ],
       "Save items": [
         "Salvar itens"
+      ],
+      "Save number": [
+        "Salvar número"
       ],
       "Save password": [
         "Salvar senha"
@@ -6507,6 +6561,9 @@
       "Send a test to": [
         "Enviar um teste para"
       ],
+      "Send code": [
+        "Enviar código"
+      ],
       "Send note": [
         "Enviar nota"
       ],
@@ -6771,6 +6828,15 @@
       "Sign in": [
         "Entrar"
       ],
+      "Sign in with WhatsApp": [
+        "Entrar com WhatsApp"
+      ],
+      "Sign in with your WhatsApp: we send you a %d-digit code.": [
+        "Entre com seu WhatsApp: enviamos um código de %d dígitos."
+      ],
+      "Sign in with your password": [
+        "Entrar com sua senha"
+      ],
       "Sign out everywhere": [
         "Sair de todos os dispositivos"
       ],
@@ -6797,6 +6863,9 @@
       ],
       "Signed out of every device": [
         "Sessões encerradas em todos os dispositivos"
+      ],
+      "Signing in with WhatsApp is not available right now. Please sign in with your password.": [
+        "O login com WhatsApp não está disponível no momento. Entre com sua senha."
       ],
       "Signs each call so the receiver can trust it. Leave empty to keep the current one.": [
         "Assina cada chamada para quem recebe poder confiar nela. Deixe vazio para manter o atual."
@@ -7380,6 +7449,9 @@
       "The name the stylesheet gives it.": [
         "O nome que a folha de estilo dá a ela."
       ],
+      "The number this user receives the sign in code on.": [
+        "O número em que este usuário recebe o código de login."
+      ],
       "The one WordPress gives it": [
         "O que o WordPress dá a ele"
       ],
@@ -7548,11 +7620,17 @@
       "They will have to sign in again wherever they were.": [
         "A pessoa vai precisar entrar de novo em todos os lugares."
       ],
+      "This account signs in with its password.": [
+        "Esta conta entra com a senha."
+      ],
       "This action is not available for this subscription.": [
         "Esta ação não está disponível para esta assinatura."
       ],
       "This attribute has no values yet.": [
         "Este atributo ainda não tem valores."
+      ],
+      "This code is wrong or has expired. Check the message or ask for a new code.": [
+        "Este código está errado ou expirou. Confira a mensagem ou peça um novo código."
       ],
       "This comment could not be loaded.": [
         "Não foi possível carregar este comentário."
@@ -7638,6 +7716,9 @@
       "This notice could not be loaded.": [
         "Não foi possível carregar este aviso."
       ],
+      "This number cannot be used to sign in. Check it or sign in with your password.": [
+        "Este número não pode ser usado para entrar. Confira o número ou entre com sua senha."
+      ],
       "This order can no longer be edited": [
         "Este pedido não pode mais ser editado"
       ],
@@ -7698,6 +7779,9 @@
       "This year": [
         "Este ano"
       ],
+      "Time": [
+        "Hora"
+      ],
       "Time on page": [
         "Tempo na página"
       ],
@@ -7727,6 +7811,9 @@
       ],
       "Toggle sidebar": [
         "Mostrar ou ocultar barra lateral"
+      ],
+      "Too many attempts. Please wait a moment and try again.": [
+        "Muitas tentativas. Aguarde um instante e tente de novo."
       ],
       "Too many requests": [
         "Muitos pedidos"
@@ -8052,6 +8139,9 @@
       "Use image": [
         "Usar imagem"
       ],
+      "Use the WhatsApp number saved in your profile.": [
+        "Use o número de WhatsApp salvo no seu perfil."
+      ],
       "Use the dark theme": [
         "Usar o tema escuro"
       ],
@@ -8130,6 +8220,9 @@
       "Users deleted": [
         "Usuários excluídos"
       ],
+      "Users sign in to the modern login screen with a code sent to their WhatsApp by Joinotify, without a password. Requires the Joinotify plugin with the sender and the AUTHENTICATION template set (Integrations → OTP Login). Each user saves their number in their profile.": [
+        "Os usuários entram na tela de login moderna com um código enviado ao WhatsApp pelo Joinotify, sem senha. Requer o plugin Joinotify com o remetente e o modelo AUTHENTICATION definidos (Integrações → Login OTP). Cada usuário salva o número no próprio perfil."
+      ],
       "Users updated": [
         "Usuários atualizados"
       ],
@@ -8168,6 +8261,9 @@
       ],
       "Variations of %s": [
         "Variações de %s"
+      ],
+      "Verification code": [
+        "Código de verificação"
       ],
       "Verified owner": [
         "Comprador verificado"
@@ -8280,11 +8376,23 @@
       "Warning:": [
         "Aviso:"
       ],
+      "We could not send the code to your WhatsApp right now. Please try again or sign in with your password.": [
+        "Não foi possível enviar o código para o seu WhatsApp agora. Tente de novo ou entre com sua senha."
+      ],
+      "We could not send the code. Try again or sign in with your password.": [
+        "Não foi possível enviar o código. Tente de novo ou entre com sua senha."
+      ],
+      "We could not sign you in. Ask for a new code and try again.": [
+        "Não foi possível fazer o login. Peça um novo código e tente de novo."
+      ],
       "We could not sign you in. Check your details and try again.": [
         "Não foi possível entrar. Confira seus dados e tente novamente."
       ],
       "We could not start the password reset. Try again.": [
         "Não foi possível iniciar a redefinição de senha. Tente novamente."
+      ],
+      "We just sent you a code. Please wait a moment before asking for another one.": [
+        "Acabamos de enviar um código. Aguarde um instante antes de pedir outro."
       ],
       "We were unable to authenticate right now. Please try again.": [
         "Não foi possível autenticar neste momento. Por favor, tente novamente."
@@ -8397,8 +8505,20 @@
       "What visitors read under the heading.": [
         "O que os visitantes leem abaixo do título."
       ],
+      "WhatsApp": [
+        "WhatsApp"
+      ],
       "WhatsApp messages": [
         "Mensagens de WhatsApp"
+      ],
+      "WhatsApp number": [
+        "Número de WhatsApp"
+      ],
+      "WhatsApp number removed": [
+        "Número de WhatsApp removido"
+      ],
+      "WhatsApp number saved": [
+        "Número de WhatsApp salvo"
       ],
       "WhatsApp queue": [
         "Fila do WhatsApp"
@@ -8528,6 +8648,9 @@
       ],
       "Write something…": [
         "Escreva alguma coisa…"
+      ],
+      "Year": [
+        "Ano"
       ],
       "Year to date": [
         "Ano até hoje"

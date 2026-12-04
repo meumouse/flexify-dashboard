@@ -27,6 +27,7 @@ export function useLoginScreen(config: LoginConfig) {
 	const captchaToken = ref('');
 	const captchaError = ref('');
 	let captchaWidget: number | null = null;
+	let captchaHolder: HTMLElement | null = null;
 	let cancelled = false;
 
 	// The site's own name and colours come from a tiny public route, so the page can be cached as
@@ -48,9 +49,13 @@ export function useLoginScreen(config: LoginConfig) {
 	const grecaptcha = () =>
 		(window as unknown as { grecaptcha?: { render: (element: HTMLElement, options: Record<string, unknown>) => number; reset: (id: number) => void } }).grecaptcha;
 
-	/** Draw the reCAPTCHA into its holder, once. Google's script is loaded by the page. */
+	/**
+	 * Draw the reCAPTCHA into its holder, once per holder: the password form and the WhatsApp form
+	 * each have their own, and switching between them leaves the old widget behind with its element.
+	 * Google's script is loaded by the page.
+	 */
 	function mountCaptcha(element: HTMLElement | null): void {
-		if (!element || !captchaOn || !config.recaptchaSiteKey || captchaWidget !== null) {
+		if (!element || !captchaOn || !config.recaptchaSiteKey || element === captchaHolder) {
 			return;
 		}
 
@@ -62,6 +67,8 @@ export function useLoginScreen(config: LoginConfig) {
 			return;
 		}
 
+		captchaHolder = element;
+		captchaToken.value = '';
 		captchaWidget = api.render(element, {
 			sitekey: config.recaptchaSiteKey,
 			theme: document.body.classList.contains('dark') ? 'dark' : 'light',
@@ -192,6 +199,9 @@ export function useLoginScreen(config: LoginConfig) {
 		siteLoading,
 		captchaOn,
 		captchaError,
+		captchaToken,
+		captchaPassed,
+		resetCaptcha,
 		canSubmit,
 		canRecover,
 		mountCaptcha,

@@ -178,6 +178,14 @@ class GlobalOptions {
                     'type'    => 'string',
                     'default' => '',
                 ),
+                'enable_whatsapp_login' => array(
+                    'type'    => 'boolean',
+                    'default' => false,
+                ),
+                'whatsapp_login_allow_admins' => array(
+                    'type'    => 'boolean',
+                    'default' => false,
+                ),
                 'layout' => array(
                     'type'    => 'string',
                     'default' => '',
@@ -464,6 +472,8 @@ class GlobalOptions {
             'style_login',
             'enable_turnstyle',
             'enable_google_recaptcha',
+            'enable_whatsapp_login',
+            'whatsapp_login_allow_admins',
         );
 
         foreach ( $boolean_fields as $field ) {

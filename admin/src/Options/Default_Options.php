@@ -54,6 +54,8 @@ class Default_Options {
             'enable_google_recaptcha'                    => false,
             'google_recaptcha_site_key'                  => '',
             'google_recaptcha_secret_key'                => '',
+            'enable_whatsapp_login'                      => false,
+            'whatsapp_login_allow_admins'                => false,
             'layout'                                     => '',
             'admin_favicon'                              => '',
             'external_stylesheets'                       => array(),

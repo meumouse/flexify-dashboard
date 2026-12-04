@@ -5,6 +5,7 @@ namespace MeuMouse\Flexify_Dashboard\Pages;
 use MeuMouse\Flexify_Dashboard\Options\Settings;
 use MeuMouse\Flexify_Dashboard\Rest\RestPermissionChecker;
 use MeuMouse\Flexify_Dashboard\Security\TurnStyle;
+use MeuMouse\Flexify_Dashboard\Security\WhatsappLogin;
 use MeuMouse\Flexify_Dashboard\Utility\Encryption;
 use MeuMouse\Flexify_Dashboard\Utility\Scripts;
 use MeuMouse\Flexify_Dashboard\Utility\ThemeTokens;
@@ -1461,6 +1462,7 @@ class Login {
 			'recaptchaEnabled' => $this->is_google_recaptcha_active(),
 			'recaptchaSiteKey' => self::google_recaptcha_site_key() ? self::google_recaptcha_site_key() : '',
 			'notice' => $this->get_login_notice(),
+			'whatsapp' => WhatsappLogin::login_config(),
 		);
 	}
 
@@ -1738,6 +1740,30 @@ class Login {
 				__( 'Invalid session. Please reload the page and try again.', 'flexify-dashboard' ),
 				array( 'status' => $status )
 			);
+		}
+
+		return true;
+	}
+
+
+	/**
+	 * Check a request made from the login screen by somebody who is not signed in: the screen's
+	 * nonce and, when a token is passed and reCAPTCHA is on, the reCAPTCHA.
+	 *
+	 * @since 2.1.0
+	 * @param string      $nonce The login screen's nonce.
+	 * @param string|null $captcha_token reCAPTCHA token; null for a step that does not ask for one.
+	 * @return true|WP_Error
+	 */
+	public function verify_login_screen_request( $nonce, $captcha_token = null ) {
+		$nonce_validation = $this->validate_request_nonce( (string) $nonce, 'flexify-dashboard-login' );
+
+		if ( is_wp_error( $nonce_validation ) ) {
+			return $nonce_validation;
+		}
+
+		if ( null !== $captcha_token && $this->is_google_recaptcha_active() ) {
+			return $this->validate_google_recaptcha_token( sanitize_text_field( (string) $captcha_token ) );
 		}
 
 		return true;

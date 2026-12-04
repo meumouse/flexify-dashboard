@@ -1,7 +1,8 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { defineComponent, h } from 'vue';
 import LoginScreen from './LoginScreen.vue';
-import { asideBackground, errorFrom, hexToRgb, siteInfoFrom, type LoginConfig } from './login';
+import { asideBackground, countdown, errorFrom, hexToRgb, restFailure, siteInfoFrom, type LoginConfig } from './login';
 
 /**
  * The login screen runs for somebody who is not signed in, so what it sends and what it says when the
@@ -25,7 +26,46 @@ const stubFetch = (answer: unknown, ok = true) => {
 	return spy;
 };
 
-const render = (overrides: LoginConfig = {}) => mount(LoginScreen, { props: { config: { ...config, ...overrides } }, attachTo: document.body });
+/**
+ * The number field without intl-tel-input, which loads its data and stylesheet from the network of
+ * a real page: here it is a plain field that hands over what was typed.
+ */
+const PhoneInput = defineComponent({
+	props: { modelValue: { type: String, default: '' } },
+	emits: ['update:modelValue'],
+	setup(props, { emit }) {
+		return () => h('input', { 'data-test': 'phone', value: props.modelValue, onInput: (event: Event) => emit('update:modelValue', (event.target as HTMLInputElement).value) });
+	},
+});
+
+const render = (overrides: LoginConfig = {}) =>
+	mount(LoginScreen, { props: { config: { ...config, ...overrides } }, attachTo: document.body, global: { stubs: { PhoneInput } } });
+
+const whatsapp = {
+	requestUrl: 'https://site.test/wp-json/flexify-dashboard/v1/login/whatsapp/request-code',
+	verifyUrl: 'https://site.test/wp-json/flexify-dashboard/v1/login/whatsapp/verify-code',
+	defaultCountry: 'BR',
+	codeLength: 6,
+};
+
+/** Answer each request in turn: `[status, body]`. */
+const stubAnswers = (...answers: [number, unknown][]) => {
+	const spy = vi.fn(async () => {
+		const [status, body] = answers.shift() ?? [200, {}];
+
+		return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+	});
+
+	vi.stubGlobal('fetch', spy);
+
+	return spy;
+};
+
+const sentBody = (spy: ReturnType<typeof stubAnswers>, call: number) => {
+	const [url, init] = spy.mock.calls[call] as unknown as [string, RequestInit];
+
+	return { url, body: JSON.parse(init.body as string) as Record<string, unknown> };
+};
 
 const field = (wrapper: ReturnType<typeof render>, label: string) => {
 	const element = wrapper.findAll('label').find((entry) => entry.text() === label);
@@ -119,6 +159,98 @@ describe('login screen', () => {
 		const wrapper = render({ notice: { type: 'success', message: 'Sua sessão foi encerrada.' } });
 
 		expect(wrapper.find('[role="status"]').text()).toContain('Sua sessão foi encerrada.');
+	});
+});
+
+describe('rest refusals', () => {
+	it('puts a field error under its field and leaves the notice empty', () => {
+		const failure = restFailure({ message: 'Wrong code', data: { status: 422, fields: { code: 'Wrong code' } } }, 'fallback');
+
+		expect(failure.fields).toEqual({ code: 'Wrong code' });
+		expect(failure.message).toBe('');
+	});
+
+	it('keeps the wait of a 429 and says something when the server said nothing', () => {
+		expect(restFailure({ message: 'Wait', data: { retry_after: 42.4 } }, 'fallback')).toEqual({ message: 'Wait', fields: {}, retryAfter: 42 });
+		expect(restFailure(null, 'fallback')).toEqual({ message: 'fallback', fields: {}, retryAfter: 0 });
+	});
+
+	it('shows the wait as minutes and seconds', () => {
+		expect(countdown(45)).toBe('0:45');
+		expect(countdown(125)).toBe('2:05');
+		expect(countdown(-3)).toBe('0:00');
+	});
+});
+
+describe('signing in with whatsapp', () => {
+	const sent = { phone: '+5511•••••••01', expires_in: 300, resend_in: 60, code_length: 6 };
+
+	it('is not offered when the page did not say where to ask for a code', () => {
+		stubFetch({});
+		const wrapper = render();
+
+		expect(wrapper.findAll('button').some((entry) => entry.text().includes('WhatsApp'))).toBe(false);
+	});
+
+	it('asks for a code with the number and the login nonce, then for the code', async () => {
+		const spy = stubAnswers([200, sent]);
+		const wrapper = render({ whatsapp });
+
+		await buttonNamed(wrapper, 'Sign in with WhatsApp').trigger('click');
+		expect(buttonNamed(wrapper, 'Send code').attributes('disabled')).toBeDefined();
+
+		await wrapper.find('[data-test="phone"]').setValue('+5511960000001');
+		await wrapper.find('form').trigger('submit');
+		await flushPromises();
+
+		expect(sentBody(spy, 0)).toEqual({ url: whatsapp.requestUrl, body: { phone: '+5511960000001', g_recaptcha_response: '', login_nonce: 'nonce-1' } });
+		expect(wrapper.text()).toContain('Enter the 6-digit code we sent to the WhatsApp +5511•••••••01.');
+		expect(buttonNamed(wrapper, 'Resend code in 1:00').attributes('disabled')).toBeDefined();
+	});
+
+	it('says what is wrong with the number under the field and stays on it', async () => {
+		stubAnswers([422, { message: 'This number cannot be used to sign in.', data: { fields: { phone: 'This number cannot be used to sign in.' } } }]);
+		const wrapper = render({ whatsapp });
+
+		await buttonNamed(wrapper, 'Sign in with WhatsApp').trigger('click');
+		await wrapper.find('[data-test="phone"]').setValue('+5511960009999');
+		await wrapper.find('form').trigger('submit');
+		await flushPromises();
+
+		expect(wrapper.find('[data-fd-step="phone"]').text()).toContain('This number cannot be used to sign in.');
+		expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+	});
+
+	it('sends the code once every digit is in, and clears it when it is wrong', async () => {
+		const spy = stubAnswers([200, sent], [422, { message: 'Wrong', data: { fields: { code: 'This code is wrong or has expired.' } } }]);
+		const wrapper = render({ whatsapp });
+
+		await buttonNamed(wrapper, 'Sign in with WhatsApp').trigger('click');
+		await wrapper.find('[data-test="phone"]').setValue('+5511960000001');
+		await wrapper.find('form').trigger('submit');
+		await flushPromises();
+
+		const code = wrapper.find('input[autocomplete="one-time-code"]');
+
+		await code.setValue('123456');
+		await flushPromises();
+
+		expect(sentBody(spy, 1)).toEqual({
+			url: whatsapp.verifyUrl,
+			body: { phone: '+5511960000001', code: '123456', remember: false, redirect_to: '/wp-admin/', login_nonce: 'nonce-1' },
+		});
+		expect(wrapper.text()).toContain('This code is wrong or has expired.');
+		expect((code.element as HTMLInputElement).value).toBe('');
+	});
+
+	it('goes back to the password form', async () => {
+		stubFetch({});
+		const wrapper = render({ whatsapp });
+
+		await buttonNamed(wrapper, 'Sign in with WhatsApp').trigger('click');
+		await buttonNamed(wrapper, 'Sign in with your password').trigger('click');
+
+		expect(field(wrapper, 'Password').exists()).toBe(true);
 	});
 });
 

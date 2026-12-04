@@ -76,6 +76,16 @@
 }
 
 /*
+ * PhoneInput: the flag of the selected country at twice its size, drawn from intl-tel-input's 2x
+ * sprite so it stays sharp. It lives here and not in the component because the library creates the
+ * element, and a component stylesheet would be built into a file no page enqueues.
+ */
+[data-fd-variant='phone'] .iti__selected-country .iti__flag {
+	--iti-path-flags-1x: var(--iti-path-flags-2x);
+	zoom: 2;
+}
+
+/*
  * Native modal dialogs of the kit (Modal, Drawer, sheets, the command palette). Without these two
  * rules, scrolling over the backdrop or past the end of the dialog scrolls the page behind it
  * (modern-web-guidance, dialog). The page itself is never locked with overflow: hidden.

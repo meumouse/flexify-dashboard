@@ -107,6 +107,17 @@ O formulário que desenha uma seção de configurações a partir de dados mora 
 - **Campos de plugins** no perfil (`show_user_profile`, `edit_user_profile`, `personal_options`): a tela avisa que existem e leva à tela clássica.
 - O esquema de cores do admin, da tela nativa, não se aplica dentro do painel e não é oferecido.
 
+## Login com WhatsApp (Joinotify)
+
+Na tela de login do plugin (`style_login`), o usuário pode entrar com um código enviado ao WhatsApp, sem senha — o mesmo fluxo do Account Genius: número, código, entrou. O formulário de senha continua a um clique.
+
+- **Quem envia e quem decide.** O Joinotify é dono da entrega e do código (`Otp_Login\Otp_Code` e `Channel_Manager`: canal, remetente, modelo AUTHENTICATION, expiração e tentativas). `Security\WhatsappLogin` é dono do resto: achar a conta pelo número, quem pode entrar por código, os limites e o login. Nenhuma classe do Joinotify é tocada antes de `is_ready()`; sem o Joinotify ativo e configurado o botão não aparece.
+- **Opções** (Configurações → Login): `enable_whatsapp_login` liga o recurso e `whatsapp_login_allow_admins` deixa quem tem `manage_options` entrar por código. Desligada, que é o padrão, administradores continuam com a senha e com qualquer segundo fator. O filtro `flexify_dashboard_whatsapp_login_allow_user` decide caso a caso.
+- **O número** fica em `joinotify_user_phone`, a meta que o Joinotify já lê, e é editado no cartão Segurança do usuário (`users/{id}/whatsapp`, por quem pode editar aquele usuário). A conta também é encontrada por `billing_phone` (WooCommerce) e `user_phone` (Account Genius); o filtro `flexify_dashboard_whatsapp_login_phone_meta_keys` muda a lista. Um número sem código do país é lido como número do país do site e de nenhum outro. Número em duas contas não entra em nenhuma.
+- **Rotas**, para quem não está logado: `login/whatsapp/request-code` e `login/whatsapp/verify-code`. As duas exigem o nonce da tela de login; a primeira, que é a que dispara mensagem, exige também o reCAPTCHA quando ele está ligado.
+- **Limites** (`Security\RateLimiter`, janela fixa, por hash com sal): 10 pedidos de código por hora por endereço, 5 por hora por número, um código por minuto por número e 10 conferências a cada 15 minutos por número. Um 429 leva `retry_after`, e o botão "Reenviar código" espera o mesmo tempo.
+- **A recusa é uma só.** Número sem conta, em duas contas ou de conta que não pode entrar por código respondem a mesma frase: a resposta não diz de quem é o número.
+
 ## Temas
 
 `Pages\ThemesPage` toma `themes.php` e manda `theme-install.php` para `#/add` (entrada `entries/themes.ts`, montada em `#fd-themes-page`). Um link de ativar ou excluir da tela nativa (com `action` e nonce) continua nela.

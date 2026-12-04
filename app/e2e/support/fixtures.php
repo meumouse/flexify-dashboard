@@ -589,6 +589,91 @@ function flexify_dashboard_e2e_login_screen( bool $on ): void {
 	update_option( 'flexify_dashboard_settings', $settings );
 }
 
+/** The editor the WhatsApp sign in spec signs in as, and their number. */
+const FLEXIFY_DASHBOARD_E2E_WHATSAPP_LOGIN = 'fd_e2e_whatsapp';
+const FLEXIFY_DASHBOARD_E2E_WHATSAPP_PHONE = '+5511960000090';
+
+/**
+ * Turn signing in with a WhatsApp code on, with an editor who has a number, or put everything back.
+ *
+ * Joinotify is not installed on the test site, so a must-use plugin loads a stand-in for the two
+ * classes the sign in uses (tests/integration/stubs/joinotify-otp.php): no message is sent, and the
+ * code is read back with `login-whatsapp code`. Where the real Joinotify is active nothing is
+ * changed — the spec would send real codes — and `available` says so.
+ *
+ * @param bool $on Whether the sign in should be on.
+ * @return array `available`, and when on `phone` and `user` (the editor's id).
+ */
+function flexify_dashboard_e2e_whatsapp_login( bool $on ): array {
+	global $wpdb;
+
+	$stub      = dirname( __DIR__, 3 ) . '/tests/integration/stubs/joinotify-otp.php';
+	$mu_plugin = trailingslashit( WPMU_PLUGIN_DIR ) . 'flexify-dashboard-e2e-joinotify.php';
+	$real      = class_exists( 'MeuMouse\Joinotify\Otp_Login\Otp_Code' ) && ! method_exists( 'MeuMouse\Joinotify\Otp_Login\Otp_Code', 'sent_code' );
+
+	if ( $real ) {
+		return array( 'available' => false );
+	}
+
+	// Codes and rate-limit counters of earlier runs: every run starts with none.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture.
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'flexify\_test\_otp\_%' OR option_name LIKE '\_transient\_flexify\_dashboard\_rl\_%' OR option_name LIKE '\_transient\_timeout\_flexify\_dashboard\_rl\_%'" );
+	wp_cache_flush();
+
+	$existing = get_user_by( 'login', FLEXIFY_DASHBOARD_E2E_WHATSAPP_LOGIN );
+	$settings = (array) get_option( 'flexify_dashboard_settings', array() );
+	$saved    = get_option( 'flexify_e2e_whatsapp_settings' );
+	$keys     = array( 'enable_whatsapp_login' => true, 'whatsapp_login_allow_admins' => true );
+
+	if ( ! $on ) {
+		if ( $existing ) {
+			wp_delete_user( $existing->ID );
+		}
+
+		if ( file_exists( $mu_plugin ) ) {
+			wp_delete_file( $mu_plugin );
+		}
+
+		if ( is_array( $saved ) ) {
+			// Saving merges into what is stored, so a key that was not there is put back as off, not removed.
+			update_option( 'flexify_dashboard_settings', array_merge( $settings, array_fill_keys( array_keys( $keys ), false ), $saved ) );
+			delete_option( 'flexify_e2e_whatsapp_settings' );
+		}
+
+		return array( 'available' => true );
+	}
+
+	if ( ! is_array( $saved ) ) {
+		add_option( 'flexify_e2e_whatsapp_settings', array_intersect_key( $settings, $keys ), '', false );
+	}
+
+	update_option( 'flexify_dashboard_settings', array_merge( $settings, array( 'enable_whatsapp_login' => true, 'whatsapp_login_allow_admins' => false ) ) );
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+	file_put_contents( $mu_plugin, "<?php
+/**
+ * Written by the Flexify Dashboard end-to-end tests and removed by them: a stand-in for Joinotify's code delivery.
+ */
+if ( file_exists( " . var_export( $stub, true ) . " ) ) {
+	require_once " . var_export( $stub, true ) . ";
+}
+" );
+
+	$user_id = $existing ? $existing->ID : wp_insert_user(
+		array(
+			'user_login'   => FLEXIFY_DASHBOARD_E2E_WHATSAPP_LOGIN,
+			'user_pass'    => wp_generate_password( 32 ),
+			'user_email'   => FLEXIFY_DASHBOARD_E2E_WHATSAPP_LOGIN . '@example.test',
+			'display_name' => 'E2E WhatsApp',
+			'role'         => 'editor',
+		)
+	);
+
+	update_user_meta( $user_id, 'joinotify_user_phone', FLEXIFY_DASHBOARD_E2E_WHATSAPP_PHONE );
+
+	return array( 'available' => true, 'phone' => FLEXIFY_DASHBOARD_E2E_WHATSAPP_PHONE, 'user' => (int) $user_id );
+}
+
 /**
  * Mark of the store data the WooCommerce specs create, so teardown finds it whatever the specs did
  * to it (renamed, duplicated — a duplicate copies the meta —, trashed).
@@ -1327,6 +1412,15 @@ switch ( $flexify_dashboard_e2e_command ) {
 		flexify_dashboard_e2e_out( array( 'ok' => true ) );
 		break;
 
+	case 'login-whatsapp':
+		if ( 'code' === ( $args[1] ?? '' ) ) {
+			// The stand-in keeps the code it "sent": the must-use plugin loaded it for this process too.
+			flexify_dashboard_e2e_out( array( 'code' => (string) get_option( 'flexify_test_otp_' . md5( FLEXIFY_DASHBOARD_E2E_WHATSAPP_PHONE ), '' ) ) );
+		} else {
+			flexify_dashboard_e2e_out( flexify_dashboard_e2e_whatsapp_login( 'on' === ( $args[1] ?? '' ) ) );
+		}
+		break;
+
 	case 'woo-data':
 		flexify_dashboard_e2e_out( flexify_dashboard_e2e_woo_data( 'on' === ( $args[1] ?? '' ) ) );
 		break;
@@ -1369,6 +1463,7 @@ switch ( $flexify_dashboard_e2e_command ) {
 			flexify_dashboard_e2e_status_data( false );
 		}
 		flexify_dashboard_e2e_integrations( false );
+		flexify_dashboard_e2e_whatsapp_login( false );
 
 		$backup = get_option( FLEXIFY_DASHBOARD_E2E_BACKUP );
 

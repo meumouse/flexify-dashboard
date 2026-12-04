@@ -25,6 +25,8 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `DateRangePicker` | `{ from, to }` (`YYYY-MM-DD`) | `presets` (`{ value, label, from, to }`), `preset`, `min`, `max`, `clearable`, `align` | Atalhos de período ao lado de dois meses. Atalho aplica na hora; dias escolhidos à mão, no botão. Evento `change(range, preset)`. |
 | `Calendar` | `month` (`Date`) | `start`, `end`, `preview`, `min`, `max` | O mês que os dois acima desenham; eventos `pick` e `hover`. A aritmética está em `@/shared/dates/calendar`. |
 | `PasswordInput` | `string` | `showStrength`, `autocomplete`, `minlength` | Mostrar/ocultar e medidor de força. |
+| `PhoneInput` | `string` (E.164, `+5511961234567`) | `defaultCountry`, `mobileOnly`, `size`; `v-model:valid` | Sobre o intl-tel-input, carregado por `import()` com o CSS e os dados de validação. |
+| `OtpInput` | `string` | `length`, `size`, `disabled` | Uma caixa por dígito sobre um campo só (`one-time-code`). Emite `complete` com o código. |
 | `Textarea` | `string` | `rows`, `maxlength`, `monospace` | |
 | `Select` | `string` | `options` (`{ value, label, meta? }`), `placeholder`, `searchable`, `size` | Lista própria em `popover`, não `<select>`. |
 | `EntityPicker` | `string[]` | `options`, `placeholder` | Escolher vários de uma lista conhecida. Para buscar no servidor, veja `UserPicker` em `modules/users`. |

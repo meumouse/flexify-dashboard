@@ -13528,6 +13528,108 @@ msgstr "Mostrar detalhes"
 msgid "Hide details"
 msgstr "Ocultar detalhes"
 
+msgid "Add number"
+msgstr "Adicionar número"
+
+msgid "Another account already uses this number."
+msgstr "Outra conta já usa este número."
+
+msgid "Change number"
+msgstr "Alterar número"
+
+msgid "Enter a valid WhatsApp number."
+msgstr "Informe um número de WhatsApp válido."
+
+msgid "Enter the %1$d-digit code we sent to the WhatsApp %2$s."
+msgstr "Digite o código de %1$d dígitos que enviamos para o WhatsApp %2$s."
+
+msgid "Leave it empty to remove the number."
+msgstr "Deixe em branco para remover o número."
+
+msgid "Let administrators sign in with WhatsApp"
+msgstr "Permitir que administradores entrem com WhatsApp"
+
+msgid "No number yet. Add one to sign in with a code sent to WhatsApp."
+msgstr "Nenhum número ainda. Adicione um para entrar com um código enviado ao WhatsApp."
+
+msgid "Off, accounts that manage the site keep signing in with their password. On, a WhatsApp code alone signs an administrator in, in place of the password and of any second factor."
+msgstr "Desligado, as contas que gerenciam o site continuam entrando com a senha. Ligado, só o código do WhatsApp já dá acesso a um administrador, no lugar da senha e de qualquer segundo fator."
+
+msgid "Resend code"
+msgstr "Reenviar código"
+
+msgid "Resend code in %s"
+msgstr "Reenviar código em %s"
+
+msgid "Save number"
+msgstr "Salvar número"
+
+msgid "Send code"
+msgstr "Enviar código"
+
+msgid "Sign in with WhatsApp"
+msgstr "Entrar com WhatsApp"
+
+msgid "Sign in with your password"
+msgstr "Entrar com sua senha"
+
+msgid "Sign in with your WhatsApp: we send you a %d-digit code."
+msgstr "Entre com seu WhatsApp: enviamos um código de %d dígitos."
+
+msgid "Signing in with WhatsApp is not available right now. Please sign in with your password."
+msgstr "O login com WhatsApp não está disponível no momento. Entre com sua senha."
+
+msgid "The number this user receives the sign in code on."
+msgstr "O número em que este usuário recebe o código de login."
+
+msgid "This account signs in with its password."
+msgstr "Esta conta entra com a senha."
+
+msgid "This code is wrong or has expired. Check the message or ask for a new code."
+msgstr "Este código está errado ou expirou. Confira a mensagem ou peça um novo código."
+
+msgid "This number cannot be used to sign in. Check it or sign in with your password."
+msgstr "Este número não pode ser usado para entrar. Confira o número ou entre com sua senha."
+
+msgid "Too many attempts. Please wait a moment and try again."
+msgstr "Muitas tentativas. Aguarde um instante e tente de novo."
+
+msgid "Use the WhatsApp number saved in your profile."
+msgstr "Use o número de WhatsApp salvo no seu perfil."
+
+msgid "Users sign in to the modern login screen with a code sent to their WhatsApp by Joinotify, without a password. Requires the Joinotify plugin with the sender and the AUTHENTICATION template set (Integrations → OTP Login). Each user saves their number in their profile."
+msgstr "Os usuários entram na tela de login moderna com um código enviado ao WhatsApp pelo Joinotify, sem senha. Requer o plugin Joinotify com o remetente e o modelo AUTHENTICATION definidos (Integrações → Login OTP). Cada usuário salva o número no próprio perfil."
+
+msgid "Verification code"
+msgstr "Código de verificação"
+
+msgid "We could not send the code to your WhatsApp right now. Please try again or sign in with your password."
+msgstr "Não foi possível enviar o código para o seu WhatsApp agora. Tente de novo ou entre com sua senha."
+
+msgid "We could not send the code. Try again or sign in with your password."
+msgstr "Não foi possível enviar o código. Tente de novo ou entre com sua senha."
+
+msgid "We could not sign you in. Ask for a new code and try again."
+msgstr "Não foi possível fazer o login. Peça um novo código e tente de novo."
+
+msgid "We just sent you a code. Please wait a moment before asking for another one."
+msgstr "Acabamos de enviar um código. Aguarde um instante antes de pedir outro."
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "WhatsApp number"
+msgstr "Número de WhatsApp"
+
+msgid "WhatsApp number removed"
+msgstr "Número de WhatsApp removido"
+
+msgid "WhatsApp number saved"
+msgstr "Número de WhatsApp salvo"
+
+msgid "%1$s %2$s, change country"
+msgstr "%1$s %2$s, trocar país"
+
 msgid "Choose a date"
 msgstr "Escolha uma data"
 

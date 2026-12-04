@@ -63,6 +63,7 @@ use MeuMouse\Flexify_Dashboard\Rest\Collaboration;
 use MeuMouse\Flexify_Dashboard\Rest\DatabaseExplorer;
 use MeuMouse\Flexify_Dashboard\Rest\GoogleAnalyticsOAuth;
 use MeuMouse\Flexify_Dashboard\Rest\Login as RestLogin;
+use MeuMouse\Flexify_Dashboard\Rest\WhatsappLogin as RestWhatsappLogin;
 use MeuMouse\Flexify_Dashboard\Rest\Media as RestMedia;
 use MeuMouse\Flexify_Dashboard\Rest\MediaAnalytics;
 use MeuMouse\Flexify_Dashboard\Rest\MediaBulk;
@@ -225,6 +226,7 @@ class Plugin {
         $login_page = new Login();
 
         new RestLogin( $login_page );
+        new RestWhatsappLogin( $login_page );
         new SearchMeta();
         new MenuBuilder();
         new CustomPluginsPage();

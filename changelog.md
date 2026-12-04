@@ -26,6 +26,7 @@ Versão 2.1.0 (02/12/2026)
 * Recurso adicionado: Temas (ativar, atualizar, excluir, instalar do WordPress.org ou de um .zip) e menus de navegação
 * Recurso adicionado: Ferramentas (exportar, importar), Saúde do site, pedidos de exportação e de exclusão de dados pessoais
 * Recurso adicionado: Atualizações do WordPress, plugins, temas e traduções numa tela só, e editores de arquivos de tema e de plugin
+* Recurso adicionado: Login com WhatsApp integrado ao Joinotify — na tela de login moderna o usuário recebe um código no WhatsApp e entra sem senha. O número fica no perfil do usuário; administradores só entram por código se o site permitir
 * Recurso adicionado: Conectores (WordPress 7.0) — provedores de IA e outros serviços externos, com o plugin e as credenciais de cada um
 * Toda tela substituída mantém a nativa a um parâmetro de distância (`fd_classic=1`), com o atalho e a ajuda da tela no menu do usuário
 * Tela de plugins em cartões, com uma aba das extensões exclusivas da MeuMouse.com e a busca no WordPress.org abrindo nos plugins em destaque

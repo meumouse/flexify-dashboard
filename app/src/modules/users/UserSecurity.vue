@@ -14,6 +14,7 @@ import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
 import Modal from '@/ui/Modal.vue';
 import Skeleton from '@/ui/Skeleton.vue';
+import UserWhatsapp from './UserWhatsapp.vue';
 import { useUserMutations, type Sessions, type User } from './api';
 import { formatDateTime, generatePassword } from './users';
 import { refreshQueries } from '@/core/queries';
@@ -132,6 +133,7 @@ async function savePassword(): Promise<void> {
 				</div>
 				<Button variant="outline" size="sm" icon="envelope" class="max-sm:h-11" :loading="sendReset.isLoading.value" @click="sendReset.mutate()">{{ __('Send reset link') }}</Button>
 			</div>
+			<UserWhatsapp :user="user" />
 			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
 				<div class="min-w-0 flex-1 basis-56">
 					<p class="text-theme-sm font-medium text-ui-text">{{ __('Active sessions') }}</p>

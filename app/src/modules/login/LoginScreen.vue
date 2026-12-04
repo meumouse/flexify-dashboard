@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue';
-import { __ } from '@/core/i18n';
+import { computed, ref, watchEffect } from 'vue';
+import { __, sprintf } from '@/core/i18n';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import FormField from '@/ui/FormField.vue';
 import Input from '@/ui/Input.vue';
 import Notice from '@/ui/Notice.vue';
 import PasswordInput from '@/ui/PasswordInput.vue';
+import WhatsappLogin from './WhatsappLogin.vue';
 import { asideBackground, hexToRgb, type LoginConfig } from './login';
 import { useLoginScreen } from './useLoginScreen';
+import { useWhatsappLogin } from './useWhatsappLogin';
 
 /**
  * The login screen the plugin puts in place of the WordPress one, on wp-login.php.
@@ -22,6 +24,34 @@ const login = useLoginScreen(props.config);
 const site = computed(() => login.site.value);
 const onLogin = computed(() => login.screen.value === 'login');
 const initial = computed(() => (site.value.siteName || 'A').charAt(0).toUpperCase());
+
+/** Signing in with a WhatsApp code, when the site offers it. The password form is what opens. */
+const whatsapp = props.config.whatsapp
+	? useWhatsappLogin(props.config.whatsapp, props.config, { token: () => login.captchaToken.value, reset: login.resetCaptcha })
+	: null;
+const method = ref<'password' | 'whatsapp'>('password');
+const onWhatsapp = computed(() => Boolean(whatsapp) && onLogin.value && method.value === 'whatsapp');
+
+const description = computed(() => {
+	if (!onLogin.value) {
+		return __('Tell us your username or email and we will send you a link.');
+	}
+
+	if (!onWhatsapp.value) {
+		return __('Enter your details to carry on.');
+	}
+
+	// Once the code is sent, the form itself says where it went.
+	return whatsapp?.step.value === 'code'
+		? ''
+		: /* translators: %d: number of digits of the code */
+			sprintf(__('Sign in with your WhatsApp: we send you a %d-digit code.'), props.config.whatsapp?.codeLength ?? 6);
+});
+
+function show(next: 'password' | 'whatsapp'): void {
+	login.error.value = '';
+	method.value = next;
+}
 
 // The brand colours decide what this page looks like, and they may arrive after it loads.
 watchEffect(() => {
@@ -66,7 +96,7 @@ function onSubmit(): void {
 			</div>
 		</aside>
 
-		<main class="flex items-center justify-center bg-ui-background px-4 py-10 sm:p-6">
+		<main class="flex items-center justify-center bg-ui-surface px-4 py-10 sm:p-6">
 			<div class="w-full max-w-sm">
 				<div class="mb-8 flex flex-col items-center gap-3 lg:hidden">
 					<img v-if="site.siteLogoUrl || site.logoUrl" :src="site.siteLogoUrl || site.logoUrl" alt="" aria-hidden="true" class="max-h-14 object-contain" />
@@ -74,12 +104,21 @@ function onSubmit(): void {
 				</div>
 
 				<h1 class="mb-1 text-theme-xl font-semibold">{{ onLogin ? __('Sign in') : __('Reset your password') }}</h1>
-				<p class="mb-6 text-theme-sm text-ui-muted">{{ onLogin ? __('Enter your details to carry on.') : __('Tell us your username or email and we will send you a link.') }}</p>
+				<p class="mb-6 text-theme-sm text-ui-muted">{{ description }}</p>
 
 				<Notice v-if="login.notice.value" :tone="login.notice.value.type === 'success' ? 'success' : 'info'" class="mb-4">{{ login.notice.value.message }}</Notice>
 				<Notice v-if="login.error.value" tone="error" class="mb-4">{{ login.error.value }}</Notice>
 
-				<form class="flex flex-col gap-4" novalidate @submit.prevent="onSubmit">
+				<WhatsappLogin v-if="whatsapp && config.whatsapp && onWhatsapp" :flow="whatsapp" :config="config.whatsapp" :can-send="login.captchaPassed.value" @password="show('password')">
+					<template v-if="login.captchaOn" #captcha>
+						<div>
+							<div :ref="(element) => login.mountCaptcha(element as HTMLElement | null)" class="min-h-[78px] max-w-full" />
+							<p v-if="login.captchaError.value" class="mt-1 text-theme-xs text-ui-danger">{{ login.captchaError.value }}</p>
+						</div>
+					</template>
+				</WhatsappLogin>
+
+				<form v-else class="flex flex-col gap-4" novalidate @submit.prevent="onSubmit">
 					<template v-if="onLogin">
 						<FormField :label="__('Username or email')">
 							<Input v-model="login.username.value" name="log" autocomplete="username" autocapitalize="none" :spellcheck="false" autofocus />
@@ -104,7 +143,11 @@ function onSubmit(): void {
 					</Button>
 				</form>
 
-				<Button variant="ghost" block class="mt-4" @click="onLogin ? login.showRecovery() : login.showLogin()">
+				<Button v-if="whatsapp && onLogin && !onWhatsapp" variant="outline" block icon="whatsapp" class="mt-4" @click="show('whatsapp')">
+					{{ __('Sign in with WhatsApp') }}
+				</Button>
+
+				<Button v-if="!onWhatsapp" variant="ghost" block class="mt-4" @click="onLogin ? login.showRecovery() : login.showLogin()">
 					{{ onLogin ? __('I forgot my password') : __('Back to signing in') }}
 				</Button>
 			</div>

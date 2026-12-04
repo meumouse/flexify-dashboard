@@ -32,6 +32,36 @@ export interface LoginConfig {
 	recaptchaEnabled?: boolean;
 	recaptchaSiteKey?: string;
 	notice?: LoginNotice | null;
+	/** Signing in with a WhatsApp code; absent while the site does not offer it or Joinotify cannot send. */
+	whatsapp?: WhatsappLoginConfig | null;
+}
+
+/** What `WhatsappLogin::login_config()` prints: where the code is asked for and checked. */
+export interface WhatsappLoginConfig {
+	requestUrl: string;
+	verifyUrl: string;
+	/** ISO code of the country the number field opens on. */
+	defaultCountry?: string;
+	codeLength?: number;
+}
+
+/** What the server answers after sending a code. */
+export interface WhatsappCodeSent {
+	/** The number the code went to, with its middle digits hidden. */
+	phone: string;
+	expires_in: number;
+	/** Seconds before another code can be asked for. */
+	resend_in: number;
+	code_length: number;
+}
+
+/** A refusal of the REST API, split into what goes under a field and what goes in the notice. */
+export interface RestFailure {
+	message: string;
+	/** Field name to message; when there is one, the notice stays empty. */
+	fields: Record<string, string>;
+	/** Seconds to wait, on a 429; 0 otherwise. */
+	retryAfter: number;
 }
 
 /** A message the page opens with (signed out, password reset). */
@@ -98,6 +128,36 @@ export function errorFrom(payload: unknown, fallback: string): string {
 	const body = payload as { data?: { error?: string; message?: string }; message?: string } | null;
 
 	return body?.data?.error || body?.data?.message || body?.message || fallback;
+}
+
+/**
+ * A REST refusal (`{ message, data: { fields, retry_after } }`) as the screen shows it.
+ *
+ * @param payload The parsed answer.
+ * @param fallback What to say when it said nothing.
+ */
+export function restFailure(payload: unknown, fallback: string): RestFailure {
+	const body = payload as { message?: string; data?: { fields?: Record<string, string>; retry_after?: number } } | null;
+	const fields = body?.data?.fields && typeof body.data.fields === 'object' ? body.data.fields : {};
+	const retryAfter = Number(body?.data?.retry_after);
+
+	return {
+		message: Object.keys(fields).length ? '' : body?.message || fallback,
+		fields,
+		retryAfter: Number.isFinite(retryAfter) && retryAfter > 0 ? Math.round(retryAfter) : 0,
+	};
+}
+
+/**
+ * Seconds as the countdown of "Resend code" shows them.
+ *
+ * @param seconds e.g. `45`.
+ * @returns e.g. `0:45`.
+ */
+export function countdown(seconds: number): string {
+	const left = Math.max(0, Math.round(seconds));
+
+	return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
 }
 
 /**

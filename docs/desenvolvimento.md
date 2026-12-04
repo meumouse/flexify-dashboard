@@ -62,6 +62,12 @@ ativo, dentro de uma transação revertida no final:
 wp eval-file wp-content/plugins/flexify-dashboard/tests/integration/woocommerce-rest.php
 ```
 
+O do login com WhatsApp (`whatsapp-login.php`) roda num site **sem** o Joinotify: carrega um
+substituto das duas classes que o login usa (`tests/integration/stubs/joinotify-otp.php`), que guarda
+o código numa opção em vez de enviar. Com o Joinotify de verdade ativo o teste para, porque enviaria
+códigos reais. O e2e do login usa o mesmo substituto, por um must-use plugin que a fixture escreve e
+remove.
+
 ## Dados de demonstração
 
 Para ter o que ver em todas as telas, o site de desenvolvimento pode ser preenchido com uma loja
