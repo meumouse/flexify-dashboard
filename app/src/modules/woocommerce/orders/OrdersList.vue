@@ -163,15 +163,16 @@ const statusTabs = computed(() => {
 	const counts = summary.value?.counts ?? {};
 	const tabs: { value: string; label: string; badge?: number }[] = [{ value: 'any', label: __('All'), badge: summary.value?.total }];
 
-	woo.data.order_statuses
-		.filter((status) => status.value !== 'checkout-draft')
-		.forEach((status) => {
-			const count = counts[status.value];
+	// Every registered status is a tab, with or without orders: a status another plugin added has to
+	// be reachable before its first order. The checkout draft is not one a merchant files orders
+	// under, so it only shows while there is a draft to look at.
+	woo.data.order_statuses.forEach((status) => {
+		const count = counts[status.value];
 
-			if ((count ?? 0) > 0 || ['processing', 'on-hold', 'completed'].includes(status.value) || filters.value.status === status.value) {
-				tabs.push({ value: status.value, label: status.label, badge: count });
-			}
-		});
+		if (status.value !== 'checkout-draft' || (count ?? 0) > 0 || filters.value.status === status.value) {
+			tabs.push({ value: status.value, label: status.label, badge: count });
+		}
+	});
 
 	if ((counts.trash ?? 0) > 0 || filters.value.status === 'trash') {
 		tabs.push({ value: 'trash', label: __('Trash'), badge: counts.trash });
