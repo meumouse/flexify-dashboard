@@ -9,7 +9,7 @@ import Table, { type TableColumn } from '@/ui/Table.vue';
 
 Cada prop, evento e slot tem TSDoc no próprio arquivo: é a referência que o editor mostra. Esta página é o mapa.
 
-Uma vitrine com todos eles fica em **Flexify Dashboard → Design System** (`admin.php?page=flexify-dashboard-design-system`), disponível quando `WP_DEBUG` está ativo ou pelo filtro `flexify-dashboard/design-system/enabled`. O e2e `design-system.e2e.ts` roda o axe nela nas três larguras.
+Uma vitrine com todos eles fica em **Flexify Dashboard → Design System** (`admin.php?page=flexify-dashboard-design-system`), disponível só em ambiente de desenvolvimento (`WP_ENVIRONMENT_TYPE` igual a `local` ou `development`) ou pelo filtro `flexify-dashboard/design-system/enabled`. O e2e `design-system.e2e.ts` roda o axe nela nas três larguras.
 
 > Código de tela usa estes componentes, nunca controle HTML cru. A regra e a lista do que é proibido estão em [AGENTS.md](../AGENTS.md).
 

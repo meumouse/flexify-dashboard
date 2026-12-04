@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
 
 /**
- * The kit, on its showcase page (WP_DEBUG only): every component renders, is accessible and fits the
+ * The kit, on its showcase page (local and development environments only): every component renders, is accessible and fits the
  * width, and the overlays behave as the native elements they are built on.
  */
 

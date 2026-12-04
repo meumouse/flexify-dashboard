@@ -10,8 +10,8 @@ defined('ABSPATH') || exit;
  * Class DesignSystemPage
  *
  * Internal page that renders every component of the design system kit for
- * visual QA. Only available when WP_DEBUG is enabled (or through the
- * `flexify-dashboard/design-system/enabled` filter).
+ * visual QA. Only available on `local` and `development` environments
+ * (WP_ENVIRONMENT_TYPE), or through the `flexify-dashboard/design-system/enabled` filter.
  *
  * @since 3.0.0
  * @package MeuMouse\Flexify_Dashboard\Pages
@@ -46,13 +46,17 @@ class DesignSystemPage {
 	 * @return bool
 	 */
 	public static function is_enabled() {
+		// WP_DEBUG is often left on in production, so the environment type decides.
+		$is_development = in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
+
 		/**
 		 * Filter whether the design system QA page is available.
 		 *
 		 * @since 3.0.0
-		 * @param bool $enabled Defaults to WP_DEBUG.
+		 * @version 2.1.0
+		 * @param bool $enabled True on `local` and `development` environments (WP_ENVIRONMENT_TYPE).
 		 */
-		return (bool) apply_filters( 'flexify-dashboard/design-system/enabled', defined( 'WP_DEBUG' ) && WP_DEBUG );
+		return (bool) apply_filters( 'flexify-dashboard/design-system/enabled', $is_development );
 	}
 
 

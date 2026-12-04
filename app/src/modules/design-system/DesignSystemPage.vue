@@ -52,7 +52,7 @@ import Tooltip from '@/ui/Tooltip.vue';
  * The kit on one page: every component in its states, in both colour schemes and at every width.
  *
  * It is where a component is checked before a screen uses it, and what the end-to-end test of the
- * kit opens (e2e/design-system.e2e.ts). Only available with WP_DEBUG (DesignSystemPage.php).
+ * kit opens (e2e/design-system.e2e.ts). Only available on local and development environments (DesignSystemPage.php).
  */
 
 const toasts = useToasts();
