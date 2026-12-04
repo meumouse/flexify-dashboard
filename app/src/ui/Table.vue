@@ -67,6 +67,10 @@ const captionId = `fd-table-${useId()}-caption`;
                 'py-3 text-theme-xs font-medium text-(--fd-ui-table-header-text)',
                 plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4 uppercase tracking-wide',
                 align[column.align ?? 'left'],
+                // A column with no visible header holds a control (a checkbox, a row menu). Left to
+                // the automatic layout it takes a share of the spare width, and that gap pushes the
+                // next column away from where the reader expects it to start.
+                column.srOnly ? 'w-px' : '',
               ]"
             >
               <span :class="column.srOnly ? 'sr-only' : ''">{{ column.label }}</span>

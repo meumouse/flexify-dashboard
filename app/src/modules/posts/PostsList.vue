@@ -65,6 +65,8 @@ const router = useRouter();
 const expanded = ref<number[]>([]);
 const rows = computed(() => flattenPosts(payload.value?.items ?? [], expanded.value, expandAll.value));
 const { selected, all, toggle, clear, isSelected } = useSelection(() => rows.value.map((row) => row.id));
+/** With no parent on the page the expander has nothing to open, and its empty slot would only push every title away from its header. */
+const hasParents = computed(() => rows.value.some((row) => row.children?.length));
 const selectedPosts = computed(() => rows.value.filter((row) => selected.value.includes(row.id)));
 
 const batchOpen = ref(false);
@@ -281,7 +283,7 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 								</Checkbox>
 							</template>
 							<template #cell-title="{ row }">
-								<PostTitleCell :post="row" :hierarchical="screen.hierarchical" :expanded="expandAll || expanded.includes(row.id)" @toggle="toggleExpanded(row.id)" />
+								<PostTitleCell :post="row" :hierarchical="screen.hierarchical && hasParents" :expanded="expandAll || expanded.includes(row.id)" @toggle="toggleExpanded(row.id)" />
 							</template>
 							<template #cell-status="{ row }">
 								<PostStatusMenu :post="row" :statuses="screen.statuses" @change="(status) => changeStatus(row, status)" />
