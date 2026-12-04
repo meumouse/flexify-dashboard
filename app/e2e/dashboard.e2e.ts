@@ -64,9 +64,10 @@ test('the store section exists only with WooCommerce', async ({ page }) => {
 
 test('the period travels in the address', async ({ page }) => {
 	await openAdmin(page);
-	await page.getByRole('radio', { name: '30 days' }).click();
+	await page.getByRole('button', { name: /^Period:/ }).click();
+	await page.getByRole('dialog', { name: 'Choose a period' }).getByRole('button', { name: 'Last 30 days' }).click();
 
-	await expect(page.getByText('Last 30 days')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^Period:.*Last 30 days/ })).toBeVisible();
 
 	const url = new URL(page.url());
 	const from = new Date(`${url.searchParams.get('date_from')}T00:00:00`);

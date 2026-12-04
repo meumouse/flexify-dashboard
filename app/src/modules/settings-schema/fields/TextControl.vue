@@ -3,12 +3,12 @@ import { computed } from 'vue';
 import Input from '@/ui/Input.vue';
 import type { SettingsField } from '@/shared/settings/schema';
 
-/** Text-like settings: text, e-mail, URL, phone, password, numbers, dates and times. */
+/** Text-like settings: text, e-mail, URL, phone, password, numbers and times. */
 
 const props = defineProps<{ field: SettingsField; modelValue: unknown }>();
 const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>();
 
-const TYPES = { integer: 'number', number: 'number', email: 'email', url: 'url', tel: 'tel', password: 'password', date: 'date', time: 'time', 'datetime-local': 'datetime-local' } as const;
+const TYPES = { integer: 'number', number: 'number', email: 'email', url: 'url', tel: 'tel', password: 'password', time: 'time' } as const;
 
 const type = computed(() => TYPES[props.field.type as keyof typeof TYPES] ?? 'text');
 const attribute = (name: string) => {

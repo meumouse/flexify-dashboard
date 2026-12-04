@@ -3,6 +3,7 @@ import {
 	accountGeniusLeftovers,
 	kebabSvgAttributes,
 	nativeControlStyling,
+	nativeDateFields,
 	offScaleRadii,
 	rawControls,
 	rawTypeScale,
@@ -73,6 +74,21 @@ describe('raw controls', () => {
 
 	it('do not appear in the application', () => {
 		expect(rawControls(tree)).toEqual({});
+	});
+});
+
+describe('native date fields', () => {
+	it('are caught outside the kit, through Input as much as raw', () => {
+		const violations = [screen('<template><Input v-model="day" type="date" /></template>'), screen(`<template><input type='datetime-local' /></template>`)];
+
+		expect(nativeDateFields(violations)).toEqual({
+			'date (use DatePicker or DateRangePicker)': ['modules/example/Example.vue'],
+			'datetime-local (use DatePicker or DateRangePicker)': ['modules/example/Example.vue'],
+		});
+	});
+
+	it('do not appear in the application', () => {
+		expect(nativeDateFields(tree)).toEqual({});
 	});
 });
 

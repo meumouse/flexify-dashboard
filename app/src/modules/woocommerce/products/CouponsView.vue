@@ -8,6 +8,7 @@ import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import DatePicker from '@/ui/DatePicker.vue';
 import FormField from '@/ui/FormField.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
@@ -217,7 +218,7 @@ function setSearch(value: string): void {
 						<FormField :label="isPercentType(form.discount_type) ? sprintf(__('Amount (%s)'), '%') : sprintf(__('Amount (%s)'), woo.currency.symbol)" :error="errors.amount">
 							<Input v-model="form.amount" inputmode="decimal" />
 						</FormField>
-						<FormField :label="__('Expiry date')" :hint="__('Leave empty for a coupon that never expires.')"><Input v-model="form.date_expires" type="date" /></FormField>
+						<FormField :label="__('Expiry date')" :hint="__('Leave empty for a coupon that never expires.')"><DatePicker v-model="form.date_expires" /></FormField>
 						<FormField v-if="isRecurringType(form.discount_type)" :label="__('Active for how many payments')" :hint="__('Leave empty to apply the discount to every renewal.')">
 							<Input v-model="form.number_payments" type="number" min="1" step="1" :placeholder="__('Unlimited')" />
 						</FormField>

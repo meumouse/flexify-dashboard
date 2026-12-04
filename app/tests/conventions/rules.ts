@@ -102,6 +102,19 @@ export const rawControls = (files: SourceFile[]): Offenders =>
 			}),
 	);
 
+const NATIVE_DATE = /\btype=["'](date|datetime-local|month|week)["']/g;
+
+/**
+ * A date asked for with the browser's own field, through `Input` or a raw `<input>`. Its calendar is
+ * the browser's: another look, the browser's language instead of the panel's, and no periods. The
+ * kit has `DatePicker` for a day (and a time) and `DateRangePicker` for a period.
+ */
+export const nativeDateFields = (files: SourceFile[]): Offenders =>
+	collect(
+		files.filter(({ path }) => !isKit(path)),
+		({ contents }) => [...contents.matchAll(NATIVE_DATE)].map(([, type]) => `${type} (use DatePicker or DateRangePicker)`),
+	);
+
 /** Styling a native control through a class is the same rule read from the other side. */
 export const nativeControlStyling = (files: SourceFile[]): Offenders =>
 	collect(

@@ -62,6 +62,63 @@ test('a select inside a modal lists its options above the dialog', async ({ page
 	await expect(dialog.getByRole('combobox', { name: 'Order status' })).toContainText('Completed');
 });
 
+test('a date is typed or picked on the calendar of the kit, not on the one of the browser', async ({ page, isMobile }) => {
+	await open(page);
+
+	const field = page.getByRole('textbox', { name: 'Expiry date' });
+
+	await expect(field).toHaveAttribute('type', 'text');
+	await expect(field).toHaveValue('11/28/2026');
+	await field.click();
+
+	const calendar = page.getByRole('dialog', { name: 'Choose a date' });
+
+	await expect(calendar.getByRole('grid', { name: 'November 2026' })).toBeVisible();
+	await expectAccessible(page, '[data-fd-component="calendar"]');
+	await calendar.getByRole('button', { name: /November 12, 2026/ }).click();
+	await expect(calendar).toBeHidden();
+	await expect(field).toHaveValue('11/12/2026');
+
+	// On a phone the field does not raise the keyboard: the date is picked on the sheet.
+	if (!isMobile) {
+		await field.fill('12/3/26');
+		await field.blur();
+		await expect(field).toHaveValue('12/03/2026');
+
+		// What is not a date leaves the field as it was.
+		await field.fill('02/30/2026');
+		await field.blur();
+		await expect(field).toHaveValue('12/03/2026');
+	}
+});
+
+test('a period is two days picked on the calendar and applied, or cleared', async ({ page }) => {
+	await open(page);
+
+	const trigger = page.getByRole('button', { name: /^Period Nov 5/ });
+
+	await trigger.click();
+
+	const panel = page.getByRole('dialog', { name: 'Choose a period' });
+
+	await expect(panel.getByRole('textbox', { name: 'Start date' })).toHaveValue('11/05/2026');
+	await panel.getByRole('button', { name: /November 20, 2026/ }).click();
+	await panel.getByRole('button', { name: /November 10, 2026/ }).click();
+	// Picked end first: the two days are put in order.
+	await expect(panel.getByRole('textbox', { name: 'Start date' })).toHaveValue('11/10/2026');
+	await expect(panel.getByRole('textbox', { name: 'End date' })).toHaveValue('11/20/2026');
+	await expectNoHorizontalScroll(page);
+	await panel.getByRole('button', { name: 'Apply' }).click();
+	await expect(panel).toBeHidden();
+
+	const applied = page.getByRole('button', { name: /^Period Nov 10/ });
+
+	await expect(applied).toBeVisible();
+	await applied.click();
+	await panel.getByRole('button', { name: 'Clear' }).click();
+	await expect(page.getByRole('button', { name: 'Period Any date' })).toBeVisible();
+});
+
 test('the actions menu opens next to its trigger and closes on a click outside', async ({ page, isMobile }) => {
 	await open(page);
 
@@ -76,7 +133,7 @@ test('the actions menu opens next to its trigger and closes on a click outside',
 
 	if (isMobile) {
 		// On a phone the menu is a bottom sheet: a modal dialog.
-		expect(await page.locator(`${ROOT} dialog[data-fd-variant="sheet"]`).evaluate((element) => element.matches(':modal'))).toBe(true);
+		expect(await page.locator(`${ROOT} dialog[data-fd-variant="sheet"][open]`).evaluate((element) => element.matches(':modal'))).toBe(true);
 		await page.keyboard.press('Escape');
 	} else {
 		await page.mouse.click(5, 5);

@@ -42,8 +42,8 @@ test.describe('with WooCommerce', () => {
 		await expect(page.getByRole('heading', { name: 'Revenue', level: 1 })).toBeVisible();
 		await expect(page.getByRole('list', { name: 'Totals' }).getByText('Net sales')).toBeVisible();
 
-		await page.locator(ROOT).getByRole('combobox', { name: 'Period' }).click();
-		await page.getByRole('option', { name: 'Last month', exact: true }).click();
+		await page.locator(ROOT).getByRole('button', { name: /^Period/ }).click();
+		await page.getByRole('dialog', { name: 'Choose a period' }).getByRole('button', { name: 'Last month', exact: true }).click();
 		await expect(page).toHaveURL(/period=last_month/);
 
 		const download = page.waitForEvent('download');

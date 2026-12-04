@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { __, sprintf } from '@/core/i18n';
-import Button from '@/ui/Button.vue';
-import FormField from '@/ui/FormField.vue';
-import Input from '@/ui/Input.vue';
-import Modal from '@/ui/Modal.vue';
-import Segmented from '@/ui/Segmented.vue';
+import DateRangePicker from '@/ui/DateRangePicker.vue';
+import type { DateRangePreset, DateRangeValue } from '@/ui/dates';
 import { isoDate, parseDay } from './cards/shared';
 
 /**
@@ -13,60 +10,37 @@ import { isoDate, parseDay } from './cards/shared';
  */
 const range = defineModel<[Date, Date]>({ required: true });
 
-const PRESETS = [7, 30, 90];
-
-const daysOf = (value: [Date, Date]) => Math.round((value[1].getTime() - value[0].getTime()) / 86_400_000) + 1;
-const endsToday = (value: [Date, Date]) => isoDate(value[1]) === isoDate(new Date());
-
-const preset = computed({
-	get: () => (endsToday(range.value) && PRESETS.includes(daysOf(range.value)) ? String(daysOf(range.value)) : 'custom'),
-	set: (value: string) => {
-		if (value === 'custom') {
-			customOpen.value = true;
-
-			return;
-		}
-
-		const start = new Date();
-
-		start.setDate(start.getDate() - (Number(value) - 1));
-		range.value = [start, new Date()];
-	},
-});
-
-const options = [...PRESETS.map((days) => ({ value: String(days), label: sprintf(__('%d days'), days) })), { value: 'custom', label: __('Custom') }];
-
-const customOpen = ref(false);
-const from = ref(isoDate(range.value[0]));
-const to = ref(isoDate(range.value[1]));
 const today = isoDate(new Date());
 
-function apply(): void {
-	const start = parseDay(from.value);
-	const end = parseDay(to.value);
+const presets = computed<DateRangePreset[]>(() => {
+	const now = new Date();
+	const daysAgo = (days: number) => isoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - days));
+	const lastDays = (days: number) => ({ value: String(days), label: sprintf(__('Last %s days'), String(days)), from: daysAgo(days - 1), to: today });
 
-	if (start && end) {
-		range.value = start <= end ? [start, end] : [end, start];
-		customOpen.value = false;
-	}
-}
+	return [
+		lastDays(7),
+		lastDays(30),
+		lastDays(90),
+		{ value: 'month', label: __('This month'), from: isoDate(new Date(now.getFullYear(), now.getMonth(), 1)), to: today },
+		{ value: 'last_month', label: __('Last month'), from: isoDate(new Date(now.getFullYear(), now.getMonth() - 1, 1)), to: isoDate(new Date(now.getFullYear(), now.getMonth(), 0)) },
+	];
+});
+
+const value = computed<DateRangeValue>({
+	get: () => ({ from: isoDate(range.value[0]), to: isoDate(range.value[1]) }),
+	set: ({ from, to }) => {
+		const start = parseDay(from);
+		const end = parseDay(to);
+
+		if (start && end) {
+			range.value = [start, end];
+		}
+	},
+});
 </script>
 
 <template>
-	<Segmented v-model="preset" :options="options" :label="__('Period')" />
-
-	<Modal v-model:open="customOpen" :title="__('Choose a period')" size="sm">
-		<div class="grid gap-4 @md:grid-cols-2">
-			<FormField :label="__('From')">
-				<Input v-model="from" type="date" :max="today" autofocus />
-			</FormField>
-			<FormField :label="__('To')">
-				<Input v-model="to" type="date" :max="today" />
-			</FormField>
-		</div>
-		<template #footer>
-			<Button variant="outline" @click="customOpen = false">{{ __('Cancel') }}</Button>
-			<Button @click="apply">{{ __('Apply') }}</Button>
-		</template>
-	</Modal>
+	<div class="w-full sm:w-auto">
+		<DateRangePicker v-model="value" :presets="presets" :max="today" align="end" :aria-label="__('Period')" />
+	</div>
 </template>

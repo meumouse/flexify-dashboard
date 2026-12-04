@@ -15,6 +15,7 @@ import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EntityPicker from '@/ui/EntityPicker.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import DatePicker from '@/ui/DatePicker.vue';
 import FormField from '@/ui/FormField.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import IconButton from '@/ui/IconButton.vue';
@@ -394,8 +395,8 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 								</div>
 								<FormField :label="__('Schedule sale')" inline><Switch v-model="form.schedule_sale" /></FormField>
 								<div v-if="form.schedule_sale" class="grid gap-4 @xl:grid-cols-2">
-									<FormField :label="__('Sale starts')"><Input v-model="form.date_on_sale_from" type="date" :max="form.date_on_sale_to || undefined" /></FormField>
-									<FormField :label="__('Sale ends')" :error="errors.date_on_sale_to"><Input v-model="form.date_on_sale_to" type="date" :min="form.date_on_sale_from || undefined" /></FormField>
+									<FormField :label="__('Sale starts')"><DatePicker v-model="form.date_on_sale_from" :max="form.date_on_sale_to || undefined" /></FormField>
+									<FormField :label="__('Sale ends')" :error="errors.date_on_sale_to"><DatePicker v-model="form.date_on_sale_to" :min="form.date_on_sale_from || undefined" /></FormField>
 								</div>
 							</template>
 							<p v-else-if="shape.isVariable" class="text-theme-sm text-ui-muted">{{ __('Prices are set on each variation.') }}</p>

@@ -2,6 +2,7 @@ import type { Component } from 'vue';
 import CheckboxControl from './CheckboxControl.vue';
 import ColorControl from './ColorControl.vue';
 import CopyUrlControl from './CopyUrlControl.vue';
+import DateControl from './DateControl.vue';
 import ImageControl from './ImageControl.vue';
 import InfoControl from './InfoControl.vue';
 import ListControl from './ListControl.vue';
@@ -34,9 +35,9 @@ const controls = new Map<string, SettingsControl>([
 	['password', text],
 	['number', text],
 	['integer', text],
-	['date', text],
+	['date', { component: DateControl }],
 	['time', text],
-	['datetime-local', text],
+	['datetime-local', { component: DateControl }],
 	['textarea', { component: TextareaControl }],
 	['checkbox', { component: CheckboxControl, ownsLabel: true }],
 	['radio', { component: RadioControl, group: true }],

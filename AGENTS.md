@@ -43,6 +43,8 @@ Proibido fora de `app/src/ui`:
 <input type="range">   <input type="color">   <input type="file">
 ```
 
+Data também não vem do navegador: `type="date"`, `datetime-local`, `month` e `week` são proibidos fora do kit, direto ou pelo `Input`. O calendário nativo tem outro desenho, fala o idioma do navegador e não o do painel, e não conhece período.
+
 Classe que estiliza controle nativo (`accent-brand-500`) também não, pela mesma razão: ela só existe porque alguém usou o controle cru.
 
 O lugar de um controle nativo é dentro do kit, em `app/src/ui`, embrulhado num componente. É lá que `<input>` e `<button>` nativos podem aparecer.
@@ -54,7 +56,9 @@ O lugar de um controle nativo é dentro do kit, em `app/src/ui`, embrulhado num 
 | Ligar/desligar | `Switch` |
 | Valor numa faixa | `Slider` |
 | Cor | `ColorPicker` |
-| Texto, número, data, senha | `Input` |
+| Texto, número, senha | `Input` |
+| Um dia (e a hora) | `DatePicker` |
+| Um período | `DateRangePicker` |
 | Texto longo | `Textarea` |
 | Texto formatado | `RichText` |
 | Arquivo do disco | `FileUpload` |
@@ -283,6 +287,7 @@ String nova visível ao usuário: regenerar o POT e traduzir (`languages/`, veja
 Alguns padrões aqui são verificados por teste, porque comentário não segura nada. Ficam em `app/tests/conventions`, leem o código como texto (`.vue`, `.ts`, `.js` de `app/src`) e falham dizendo o que usar no lugar:
 
 - controle HTML cru, ou classe que estiliza controle nativo, fora de `app/src/ui`;
+- campo de data do navegador (`type="date"` e parentes), direto ou pelo `Input`;
 - raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
 - `sr-only` direto num `<table>`: tabela ignora `height` e `overflow`, fica com a altura inteira fora do fluxo e o documento rola além do fim da página. A classe vai num `div` em volta;
 - atributo SVG camelCase escrito em kebab-case (`path-length`, `view-box`…): o Vue repassa o nome como está e o navegador o ignora sem aviso;

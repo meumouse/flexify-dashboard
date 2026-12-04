@@ -21,6 +21,8 @@ import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import ColorPicker from '@/ui/ColorPicker.vue';
+import DatePicker from '@/ui/DatePicker.vue';
+import DateRangePicker from '@/ui/DateRangePicker.vue';
 import Drawer from '@/ui/Drawer.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
@@ -96,6 +98,8 @@ function showActionToast(): void {
 }
 
 const name = ref('Camiseta Básica');
+const day = ref('2026-11-28');
+const dateRange = ref({ from: '2026-11-05', to: '2026-12-04' });
 const status = ref('processing');
 const notes = ref('');
 const color = ref('#008aff');
@@ -271,6 +275,12 @@ const percent = computed(() => (value: number) => `${value}%`);
 						</FormField>
 						<FormField :label="__('Price')" :error="__('Enter a price greater than zero.')">
 							<Input type="number" :model-value="0" />
+						</FormField>
+						<FormField :label="__('Expiry date')">
+							<DatePicker v-model="day" />
+						</FormField>
+						<FormField :label="__('Period')">
+							<DateRangePicker v-model="dateRange" clearable />
 						</FormField>
 						<FormField :label="__('Internal note')" class="md:col-span-2">
 							<Textarea v-model="notes" :rows="3" />

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { __, sprintf } from '@/core/i18n';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
+import DatePicker from '@/ui/DatePicker.vue';
 import FormField from '@/ui/FormField.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
@@ -76,8 +77,8 @@ const orderOptions = [
 					<ChoiceList v-model="chosenCategories" :options="categories.data.value ?? []" :loading="categories.isPending.value" />
 				</FormField>
 				<div class="grid grid-cols-2 gap-3">
-					<FormField :label="__('From')"><Input v-model="startDate" type="date" size="sm" /></FormField>
-					<FormField :label="__('To')"><Input v-model="endDate" type="date" size="sm" :min="startDate || undefined" /></FormField>
+					<FormField :label="__('From')"><DatePicker v-model="startDate" size="sm" :max="endDate || undefined" /></FormField>
+					<FormField :label="__('To')"><DatePicker v-model="endDate" size="sm" :min="startDate || undefined" /></FormField>
 				</div>
 			</section>
 

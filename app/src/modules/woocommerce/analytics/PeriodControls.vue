@@ -2,27 +2,37 @@
 import { computed } from 'vue';
 import { __ } from '@/core/i18n';
 import FormField from '@/ui/FormField.vue';
-import Input from '@/ui/Input.vue';
+import DateRangePicker from '@/ui/DateRangePicker.vue';
+import type { DateRangePreset, DateRangeValue } from '@/ui/dates';
 import Select from '@/ui/Select.vue';
+import { presetRange, type PeriodPreset } from '@/shared/woo/reportPeriods';
 import { usePeriod } from './usePeriod';
 
 /** The period of every report and what it is compared with, kept in the address. */
 
 const { preset, compare, range, setPeriod } = usePeriod();
 
-const presets = computed(() => [
-	{ value: 'today', label: __('Today') },
-	{ value: 'yesterday', label: __('Yesterday') },
-	{ value: 'week', label: __('Week to date') },
-	{ value: 'last_week', label: __('Last week') },
-	{ value: 'month', label: __('Month to date') },
-	{ value: 'last_month', label: __('Last month') },
-	{ value: 'quarter', label: __('Quarter to date') },
-	{ value: 'last_quarter', label: __('Last quarter') },
-	{ value: 'year', label: __('Year to date') },
-	{ value: 'last_year', label: __('Last year') },
-	{ value: 'custom', label: __('Custom') },
-]);
+const presets = computed<DateRangePreset[]>(() =>
+	(
+		[
+			['today', __('Today')],
+			['yesterday', __('Yesterday')],
+			['week', __('Week to date')],
+			['last_week', __('Last week')],
+			['month', __('Month to date')],
+			['last_month', __('Last month')],
+			['quarter', __('Quarter to date')],
+			['last_quarter', __('Last quarter')],
+			['year', __('Year to date')],
+			['last_year', __('Last year')],
+		] satisfies [Exclude<PeriodPreset, 'custom'>, string][]
+	).map(([value, label]) => ({ value, label, ...presetRange(value) })),
+);
+
+/** The address keeps the preset, not its days: "month to date" opened tomorrow is tomorrow's month to date. */
+function choose(days: DateRangeValue, chosen: string): void {
+	setPeriod(chosen ? { period: chosen } : { period: 'custom', ...days });
+}
 
 const compares = computed(() => [
 	{ value: 'previous_period', label: __('Previous period') },
@@ -32,17 +42,9 @@ const compares = computed(() => [
 
 <template>
 	<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-		<FormField :label="__('Period')" class="w-full sm:w-48">
-			<Select :model-value="preset" :options="presets" @update:model-value="setPeriod({ period: $event })" />
+		<FormField :label="__('Period')" class="w-full sm:w-96">
+			<DateRangePicker :model-value="range" :presets="presets" :preset="preset === 'custom' ? '' : preset" @change="choose" />
 		</FormField>
-		<template v-if="preset === 'custom'">
-			<FormField :label="__('From')" class="w-full sm:w-40">
-				<Input type="date" :model-value="range.from" :max="range.to" @update:model-value="setPeriod({ from: String($event) })" />
-			</FormField>
-			<FormField :label="__('To')" class="w-full sm:w-40">
-				<Input type="date" :model-value="range.to" :min="range.from" @update:model-value="setPeriod({ to: String($event) })" />
-			</FormField>
-		</template>
 		<FormField :label="__('Compare with')" class="w-full sm:w-48">
 			<Select :model-value="compare" :options="compares" @update:model-value="setPeriod({ compare: $event })" />
 		</FormField>

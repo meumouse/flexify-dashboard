@@ -13527,3 +13527,24 @@ msgstr "Mostrar detalhes"
 
 msgid "Hide details"
 msgstr "Ocultar detalhes"
+
+msgid "Choose a date"
+msgstr "Escolha uma data"
+
+msgid "Open the calendar"
+msgstr "Abrir o calendário"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "Ready-made periods"
+msgstr "Períodos prontos"
+
+msgid "Month"
+msgstr "Mês"
+
+msgid "Year"
+msgstr "Ano"

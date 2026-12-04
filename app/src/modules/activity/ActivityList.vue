@@ -11,10 +11,10 @@ import { formatDate, formatDateTime } from '@/modules/users/users';
 import Avatar from '@/ui/Avatar.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import DateRangePicker from '@/ui/DateRangePicker.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import FormField from '@/ui/FormField.vue';
 import Icon from '@/ui/icons/Icon.vue';
-import Input from '@/ui/Input.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Pagination from '@/ui/Pagination.vue';
 import Select from '@/ui/Select.vue';
@@ -140,11 +140,8 @@ async function askThenClean(): Promise<void> {
 				<FormField :label="__('Person')">
 					<Select :model-value="filters.user_id" :options="personOptions" @update:model-value="(user_id: string) => apply({ user_id })" />
 				</FormField>
-				<FormField :label="__('From')">
-					<Input :model-value="filters.date_from" type="date" :max="filters.date_to || today" @update:model-value="(value: string | number) => apply({ date_from: String(value) })" />
-				</FormField>
-				<FormField :label="__('To')">
-					<Input :model-value="filters.date_to" type="date" :min="filters.date_from || undefined" :max="today" @update:model-value="(value: string | number) => apply({ date_to: String(value) })" />
+				<FormField :label="__('Period')" class="sm:col-span-2">
+					<DateRangePicker :model-value="{ from: filters.date_from, to: filters.date_to }" :max="today" clearable align="end" @change="(range) => apply({ date_from: range.from, date_to: range.to })" />
 				</FormField>
 			</div>
 

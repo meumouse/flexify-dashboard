@@ -34,7 +34,10 @@ export function useAnchoredPopover(
 	open: Ref<boolean>,
 	position: MaybeRefOrGetter<AnchorPlacement> = {},
 ) {
-	const name = `--fd-anchor-${useId()}`;
+	// `useId()` alone repeats across Vue apps, and the shell and the screen are two: with the same
+	// name on two triggers the browser anchors to the last one in the document, and the shell's "New"
+	// menu opened under a date field of the screen.
+	const name = `--fd-anchor-${useId()}-${Math.random().toString(36).slice(2, 8)}`;
 	const supportsAnchor = typeof CSS !== 'undefined' && CSS.supports?.('anchor-name: --a') === true;
 
 	function place(): void {
@@ -130,6 +133,8 @@ export function useAnchoredPopover(
 	function hide(element: HTMLElement | null): void {
 		window.removeEventListener('scroll', reposition, true);
 		window.removeEventListener('resize', reposition);
+		// A closed panel leaves no anchor behind for another panel to find.
+		anchor.value?.style.removeProperty('anchor-name');
 
 		if (element) {
 			element.removeEventListener('toggle', onToggle);

@@ -11,6 +11,7 @@ import Avatar from '@/ui/Avatar.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import DatePicker from '@/ui/DatePicker.vue';
 import FormField from '@/ui/FormField.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import IconButton from '@/ui/IconButton.vue';
@@ -436,7 +437,7 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/subscription/${id.value}`
 								:error="dateErrors[key]"
 								:hint="!editable(key) ? __('The payment method or the status of the subscription does not allow changing this date.') : key === 'end' ? __('Empty: renews until cancelled.') : ''"
 							>
-								<Input type="datetime-local" :model-value="form.dates[key]" :disabled="!editable(key)" @update:model-value="setDate(key, $event)" />
+								<DatePicker time :model-value="form.dates[key]" :disabled="!editable(key)" @update:model-value="setDate(key, $event)" />
 							</FormField>
 						</div>
 					</Card>

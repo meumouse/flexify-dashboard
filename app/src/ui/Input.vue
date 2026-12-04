@@ -8,7 +8,7 @@ const model = defineModel<string | number>({ default: '' });
 
 const props = withDefaults(
   defineProps<{
-    type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'password' | 'search' | 'date' | 'time' | 'datetime-local';
+    type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'password' | 'search' | 'time';
     placeholder?: string;
     autocomplete?: string;
     size?: ControlSize;

@@ -19,7 +19,8 @@ const products = computed(() => metrics.value.top_products ?? []);
 	<CardState v-else-if="loading" state="loading" />
 	<CardState v-else-if="error" state="error" />
 	<CardState v-else-if="!products.length" state="empty" icon="package" :message="__('Nothing sold in this period.')" />
-	<ul v-else class="grid gap-3">
+	<!-- A column, not a grid: an auto grid track grows to the longest name and ignores the truncation. -->
+	<ul v-else class="flex flex-col gap-3">
 		<li v-for="product in products" :key="product.product_id" class="flex items-center gap-3">
 			<span class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
 				<img v-if="product.image" :src="product.image" alt="" class="size-full object-cover" loading="lazy" width="40" height="40" />

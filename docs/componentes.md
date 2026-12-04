@@ -21,6 +21,9 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 |---|---|---|---|
 | `FormField` | — | `label`, `hint`, `error`, `required`, `group`, `inline` | `group` vira `fieldset` com `legend`, para `RadioGroup` ou vários `Checkbox`. |
 | `Input` | `string \| number` | `type`, `icon`, `size`, `placeholder`, `min`/`max`/`step`, `inputmode`, `enterkeyhint`, `autocomplete` | Slot `end` para um botão dentro do campo. |
+| `DatePicker` | `string` (`YYYY-MM-DD`; com `time`, `YYYY-MM-DDTHH:MM`) | `min`, `max`, `time`, `size`, `disabled` | Campo digitável na ordem do idioma do painel, com calendário próprio em `popover` (sheet no celular). Substitui `type="date"` e `datetime-local`. |
+| `DateRangePicker` | `{ from, to }` (`YYYY-MM-DD`) | `presets` (`{ value, label, from, to }`), `preset`, `min`, `max`, `clearable`, `align` | Atalhos de período ao lado de dois meses. Atalho aplica na hora; dias escolhidos à mão, no botão. Evento `change(range, preset)`. |
+| `Calendar` | `month` (`Date`) | `start`, `end`, `preview`, `min`, `max` | O mês que os dois acima desenham; eventos `pick` e `hover`. A aritmética está em `@/shared/dates/calendar`. |
 | `PasswordInput` | `string` | `showStrength`, `autocomplete`, `minlength` | Mostrar/ocultar e medidor de força. |
 | `Textarea` | `string` | `rows`, `maxlength`, `monospace` | |
 | `Select` | `string` | `options` (`{ value, label, meta? }`), `placeholder`, `searchable`, `size` | Lista própria em `popover`, não `<select>`. |
