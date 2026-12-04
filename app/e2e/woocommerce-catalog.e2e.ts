@@ -94,7 +94,9 @@ test.describe('with WooCommerce', () => {
 	});
 
 	test('stock is changed from the stock report', async ({ page }) => {
-		await open(page, '/stock?type=all');
+		// The report is ordered by quantity: on a site with more products than the fixture's, the
+		// product without stock management is not on a page of 25.
+		await open(page, '/stock?type=all&per_page=100');
 
 		const quantity = page.getByLabel('Quantity of E2E Camiseta', { exact: true }).filter({ visible: true });
 

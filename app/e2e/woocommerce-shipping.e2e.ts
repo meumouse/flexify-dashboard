@@ -67,7 +67,8 @@ test.describe('with WooCommerce', () => {
 
 		const panel = page.getByRole('dialog', { name: /^Edit Flat rate/ });
 
-		await panel.getByLabel('Cost').fill('15');
+		// Exact: a store with shipping classes has one more cost field per class.
+		await panel.getByLabel('Cost', { exact: true }).fill('15');
 		await panel.getByRole('button', { name: 'Save changes' }).click();
 		await expect(page.getByText('Shipping method saved')).toBeVisible();
 		await expectAccessible(page, ROOT);
@@ -86,7 +87,8 @@ test.describe('with WooCommerce', () => {
 		await expect.poll(() => wp<Shipping>('woo-settings', 'shipping').zones[0]?.methods[0]?.enabled).toBe(false);
 
 		await page.getByRole('link', { name: 'All zones' }).click();
-		await expect(page.locator(ROOT).getByText('Brazil — Paraná').filter({ visible: true })).toBeVisible();
+		// The whole text of the zone: another zone of the store may cover Paraná too.
+		await expect(page.locator(ROOT).getByText('Brazil — Paraná, 80000*, 81000...82000').filter({ visible: true })).toBeVisible();
 	});
 
 	test('a shipping class is added and deleted', async ({ page }) => {
