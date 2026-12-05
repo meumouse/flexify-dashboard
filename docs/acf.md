@@ -22,7 +22,7 @@ A integração faz ao ACF as mesmas perguntas que os formulários dele fazem —
 | Menu | `NavMenusApp`, no cartão de configurações | "Salvar menu" |
 | Item de menu | Linha aberta do item (`NavMenuItemFields`) | Botão próprio "Salvar campos" |
 
-As telas do próprio ACF (construtor de grupos, tipos de post, taxonomias, ferramentas) continuam nativas, dentro da casca. Tipos de post e taxonomias registrados pelo ACF abrem nas telas de lista do painel como quaisquer outros.
+As telas do próprio ACF (construtor de grupos, tipos de post, taxonomias, ferramentas) continuam nativas, dentro da casca. Tipos de post e taxonomias registrados pelo ACF abrem nas telas de lista do painel como quaisquer outros — para um tipo de post, desde que tenha "Mostrar na API REST" ligado e a "URL base" da API preenchida: a lista do painel só assume tipos com `rest_base` declarado, e os demais ficam na lista nativa.
 
 ## Tipos de campo
 
@@ -103,6 +103,7 @@ Tudo em `app/src/modules/acf`.
 - **Regras por formato de post e por modelo de página** não se aplicam: o editor em Vue não tem esses controles.
 - **`hide_on_screen`** vale no editor de posts; no de produtos não se aplica.
 - **Item de menu recém-adicionado** só ganha campos depois de o menu ser salvo.
+- **Campo em erro dentro de aba ou acordeão fechado**: a mensagem aparece no campo, mas a aba ou o acordeão não se abre sozinho.
 
 ## Testes
 
