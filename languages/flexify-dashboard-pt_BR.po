@@ -14205,3 +14205,67 @@ msgstr "Ver produto"
 #: admin/src/Integrations/PixelYourSite/Adapter.php:547
 msgid "WooCommerce events"
 msgstr "Eventos do WooCommerce"
+
+#: admin/src/Integrations/ACF/Choices.php
+msgid "#%s (not found)"
+msgstr "#%s (não encontrado)"
+
+#: app/src/modules/acf/AcfChoicePicker.vue
+msgid "Choices"
+msgstr "Opções"
+
+#: app/src/modules/acf/AcfMedia.vue
+msgid "Choose a file"
+msgstr "Escolher um arquivo"
+
+#: app/src/modules/acf/AcfSections.vue
+msgid "Edited on the classic screen"
+msgstr "Editados na tela clássica"
+
+#: app/src/modules/nav-menus/NavMenuItemFields.vue
+msgid "Fields saved"
+msgstr "Campos salvos"
+
+#: app/src/modules/acf/AcfMedia.vue
+msgid "File #%s"
+msgstr "Arquivo #%s"
+
+#: app/src/modules/acf/AcfLink.vue
+msgid "Link text"
+msgstr "Texto do link"
+
+#: app/src/modules/nav-menus/NavMenuItemFields.vue
+msgid "Save fields"
+msgstr "Salvar campos"
+
+#: admin/src/Integrations/ACF/Adapter.php
+msgid "Save the item before its fields."
+msgstr "Salve o item antes dos campos dele."
+
+#: admin/src/Rest/ACF.php
+msgid "Some fields need your attention."
+msgstr "Alguns campos precisam da sua atenção."
+
+#: admin/src/Integrations/ACF/Adapter.php
+msgid "The item was not found."
+msgstr "O item não foi encontrado."
+
+#: app/src/modules/acf/AcfChoicePicker.vue
+msgid "There are more: type to narrow them down."
+msgstr "Há mais: digite para filtrar."
+
+#: app/src/modules/acf/AcfSections.vue
+msgid "These custom fields are not drawn here yet: %s."
+msgstr "Estes campos personalizados ainda não são exibidos aqui: %s."
+
+#: app/src/modules/acf/AcfChoicePicker.vue
+msgid "This field takes up to %d."
+msgstr "Este campo aceita até %d."
+
+#: admin/src/Integrations/ACF/Adapter.php
+msgid "This field was not found."
+msgstr "Este campo não foi encontrado."
+
+#: admin/src/Integrations/ACF/Adapter.php
+msgid "This kind of item has no custom fields."
+msgstr "Este tipo de item não tem campos personalizados."
