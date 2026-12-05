@@ -115,7 +115,7 @@ function commitCustomValues(index: number): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-4">
+	<div class="fd:flex fd:flex-col fd:gap-4">
 		<EmptyState
 			v-if="!attributes.length"
 			icon="layers"
@@ -123,37 +123,37 @@ function commitCustomValues(index: number): void {
 			:description="isVariable ? __('Add attributes such as size or color to create variations.') : __('Attributes show extra information such as material or size.')"
 		/>
 
-		<div v-for="(attribute, index) in attributes" :key="`${attribute.id}-${index}`" class="rounded-xl border border-ui-border p-4">
-			<div class="flex items-start gap-3">
-				<div class="min-w-0 flex-1">
-					<p v-if="attribute.id" class="flex items-center gap-2 font-medium text-ui-text">
+		<div v-for="(attribute, index) in attributes" :key="`${attribute.id}-${index}`" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+			<div class="fd:flex fd:items-start fd:gap-3">
+				<div class="fd:min-w-0 fd:flex-1">
+					<p v-if="attribute.id" class="fd:flex fd:items-center fd:gap-2 fd:font-medium fd:text-ui-text">
 						{{ attribute.name }}
-						<span class="rounded-full bg-ui-surface-muted px-2 py-0.5 text-theme-xs font-normal text-ui-muted">{{ __('Global') }}</span>
+						<span class="fd:rounded-full fd:bg-ui-surface-muted fd:px-2 fd:py-0.5 fd:text-theme-xs fd:font-normal fd:text-ui-muted">{{ __('Global') }}</span>
 					</p>
 					<Input v-else :model-value="attribute.name" size="sm" :placeholder="__('Attribute name, e.g. Material')" :aria-label="__('Attribute name')" @update:model-value="update(index, { name: String($event) })" />
 				</div>
 				<IconButton icon="trash" :label="sprintf(__('Remove attribute %s'), attribute.name || String(index + 1))" @click="removeAttribute(index)" />
 			</div>
 
-			<div v-if="attribute.id" class="mt-3">
-				<div class="flex flex-wrap gap-2" role="group" :aria-label="sprintf(__('Values of %s'), attribute.name)">
+			<div v-if="attribute.id" class="fd:mt-3">
+				<div class="fd:flex fd:flex-wrap fd:gap-2" role="group" :aria-label="sprintf(__('Values of %s'), attribute.name)">
 					<button
 						v-for="term in terms[attribute.id] ?? []"
 						:key="term.id"
 						type="button"
 						:aria-pressed="attribute.options.includes(term.name)"
 						:class="[
-							'min-h-9 rounded-full border px-3 py-1 text-theme-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary',
-							attribute.options.includes(term.name) ? 'border-ui-primary bg-ui-primary/10 text-ui-primary' : 'border-ui-border text-ui-muted hover:text-ui-text',
+							'fd:min-h-9 fd:rounded-full fd:border fd:px-3 fd:py-1 fd:text-theme-sm fd:transition-colors fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary',
+							attribute.options.includes(term.name) ? 'fd:border-ui-primary fd:bg-ui-primary/10 fd:text-ui-primary' : 'fd:border-ui-border fd:text-ui-muted fd:hover:text-ui-text',
 						]"
 						@click="toggleTerm(index, term.name)"
 					>
 						{{ term.name }}
 					</button>
-					<span v-if="!(terms[attribute.id] ?? []).length" class="text-theme-sm text-ui-muted">{{ __('This attribute has no values yet.') }}</span>
+					<span v-if="!(terms[attribute.id] ?? []).length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('This attribute has no values yet.') }}</span>
 				</div>
-				<div class="mt-3 flex flex-wrap items-center gap-2">
-					<div class="w-full @lg:w-48">
+				<div class="fd:mt-3 fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+					<div class="fd:w-full fd:@lg:w-48">
 						<Input v-model="newTerm[attribute.id]" size="sm" :placeholder="__('New value')" :aria-label="sprintf(__('New value of %s'), attribute.name)" @keydown.enter.prevent="createTerm(index, attribute.id)" />
 					</div>
 					<Button size="sm" variant="outline" icon="plus" @click="createTerm(index, attribute.id)">{{ __('Add value') }}</Button>
@@ -163,13 +163,13 @@ function commitCustomValues(index: number): void {
 				</div>
 			</div>
 
-			<div v-else class="mt-3">
-				<ul v-if="attribute.options.length" class="mb-3 flex flex-wrap gap-2">
-					<li v-for="option in attribute.options" :key="option" class="inline-flex items-center gap-1 rounded-full bg-ui-surface-muted py-1 ps-3 pe-1 text-theme-sm text-ui-text">
+			<div v-else class="fd:mt-3">
+				<ul v-if="attribute.options.length" class="fd:mb-3 fd:flex fd:flex-wrap fd:gap-2">
+					<li v-for="option in attribute.options" :key="option" class="fd:inline-flex fd:items-center fd:gap-1 fd:rounded-full fd:bg-ui-surface-muted fd:py-1 fd:ps-3 fd:pe-1 fd:text-theme-sm fd:text-ui-text">
 						{{ option }}
 						<button
 							type="button"
-							class="inline-flex size-8 items-center justify-center rounded-full text-ui-muted hover:text-ui-danger"
+							class="fd:inline-flex fd:size-8 fd:items-center fd:justify-center fd:rounded-full fd:text-ui-muted fd:hover:text-ui-danger"
 							:aria-label="sprintf(__('Remove %s'), option)"
 							@click="update(index, { options: attribute.options.filter((item) => item !== option) })"
 						>
@@ -187,14 +187,14 @@ function commitCustomValues(index: number): void {
 				/>
 			</div>
 
-			<div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+			<div class="fd:mt-4 fd:flex fd:flex-wrap fd:gap-x-6 fd:gap-y-2">
 				<Checkbox :model-value="attribute.visible" :label="__('Visible on the product page')" @update:model-value="update(index, { visible: $event })" />
 				<Checkbox v-if="isVariable" :model-value="attribute.variation" :label="__('Used for variations')" @update:model-value="update(index, { variation: $event })" />
 			</div>
 		</div>
 
-		<div class="flex flex-wrap items-center gap-2">
-			<div class="w-full @lg:w-60"><Select v-model="toAdd" :options="availableOptions" :placeholder="__('Add attribute…')" :aria-label="__('Attribute to add')" /></div>
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+			<div class="fd:w-full fd:@lg:w-60"><Select v-model="toAdd" :options="availableOptions" :placeholder="__('Add attribute…')" :aria-label="__('Attribute to add')" /></div>
 			<Button variant="outline" icon="plus" :disabled="!toAdd" @click="addAttribute">{{ __('Add') }}</Button>
 		</div>
 	</div>

@@ -49,23 +49,23 @@ const recommendations = useQuery<Recommendation[]>({ key: ['woo', 'marketing', '
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<Card :title="__('Channels')" :description="__('Where the store sells and advertises besides its own site.')">
 			<template #actions>
 				<Button variant="outline" icon="gift" :href="`${woo.data.urls.products ?? ''}#/coupons`">{{ __('Coupons') }}</Button>
 			</template>
 			<Skeleton v-if="channels.isPending.value" height="6rem" />
 			<EmptyState v-else-if="!channels.data.value?.length" icon="megaphone" :title="__('No channels yet')" :description="__('Marketing extensions you install show up here.')" />
-			<ul v-else class="divide-y divide-ui-border" :aria-label="__('Channels')">
-				<li v-for="channel in channels.data.value" :key="channel.slug" class="flex flex-wrap items-center gap-3 py-3">
-					<img v-if="channel.icon" :src="channel.icon" alt="" class="size-10 rounded-lg" />
-					<div class="min-w-0 flex-1">
-						<p class="flex flex-wrap items-center gap-2 font-medium text-ui-text">
+			<ul v-else class="fd:divide-y fd:divide-ui-border" :aria-label="__('Channels')">
+				<li v-for="channel in channels.data.value" :key="channel.slug" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-3">
+					<img v-if="channel.icon" :src="channel.icon" alt="" class="fd:size-10 fd:rounded-lg" />
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:font-medium fd:text-ui-text">
 							<span>{{ htmlToText(channel.name) }}</span>
 							<Badge :tone="channel.is_setup_completed ? 'success' : 'warning'">{{ channel.is_setup_completed ? __('Set up') : __('Needs setup') }}</Badge>
 							<Badge v-if="channel.errors_count" tone="danger">{{ channel.errors_count }}</Badge>
 						</p>
-						<p class="line-clamp-2 text-theme-xs text-ui-muted">{{ htmlToText(channel.description) }}</p>
+						<p class="fd:line-clamp-2 fd:text-theme-xs fd:text-ui-muted">{{ htmlToText(channel.description) }}</p>
 					</div>
 					<Button size="sm" variant="outline" :href="channel.settings_url">{{ __('Manage') }}</Button>
 				</li>
@@ -74,23 +74,23 @@ const recommendations = useQuery<Recommendation[]>({ key: ['woo', 'marketing', '
 
 		<Card :title="__('Campaigns')">
 			<Skeleton v-if="campaigns.isPending.value" height="4rem" />
-			<p v-else-if="!campaigns.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('No campaigns running.') }}</p>
-			<ul v-else class="divide-y divide-ui-border" :aria-label="__('Campaigns')">
-				<li v-for="campaign in campaigns.data.value" :key="campaign.id" class="flex flex-wrap items-center gap-3 py-2.5 text-theme-sm">
-					<a :href="campaign.manage_url" class="min-w-0 flex-1 truncate font-medium text-ui-text hover:text-ui-primary">{{ htmlToText(campaign.title) }}</a>
-					<span class="text-ui-muted">{{ campaign.channel }}</span>
-					<span v-if="campaign.cost" class="tabular-nums">{{ campaign.cost.value }} {{ campaign.cost.currency }}</span>
+			<p v-else-if="!campaigns.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No campaigns running.') }}</p>
+			<ul v-else class="fd:divide-y fd:divide-ui-border" :aria-label="__('Campaigns')">
+				<li v-for="campaign in campaigns.data.value" :key="campaign.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-2.5 fd:text-theme-sm">
+					<a :href="campaign.manage_url" class="fd:min-w-0 fd:flex-1 fd:truncate fd:font-medium fd:text-ui-text fd:hover:text-ui-primary">{{ htmlToText(campaign.title) }}</a>
+					<span class="fd:text-ui-muted">{{ campaign.channel }}</span>
+					<span v-if="campaign.cost" class="fd:tabular-nums">{{ campaign.cost.value }} {{ campaign.cost.currency }}</span>
 				</li>
 			</ul>
 		</Card>
 
 		<Card v-if="recommendations.data.value?.length" :title="__('Recommended')" :description="__('Channels WooCommerce suggests for the store.')">
-			<ul class="grid gap-3 @3xl:grid-cols-2" :aria-label="__('Recommended')">
-				<li v-for="item in recommendations.data.value" :key="item.url" class="flex gap-3 rounded-xl border border-ui-border p-3">
-					<img v-if="item.icon" :src="item.icon" alt="" class="size-10 rounded-lg" />
-					<div class="min-w-0 flex-1">
-						<p class="font-medium text-ui-text">{{ htmlToText(item.title) }}</p>
-						<p class="line-clamp-2 text-theme-xs text-ui-muted">{{ htmlToText(item.description) }}</p>
+			<ul class="fd:grid fd:gap-3 fd:@3xl:grid-cols-2" :aria-label="__('Recommended')">
+				<li v-for="item in recommendations.data.value" :key="item.url" class="fd:flex fd:gap-3 fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
+					<img v-if="item.icon" :src="item.icon" alt="" class="fd:size-10 fd:rounded-lg" />
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:font-medium fd:text-ui-text">{{ htmlToText(item.title) }}</p>
+						<p class="fd:line-clamp-2 fd:text-theme-xs fd:text-ui-muted">{{ htmlToText(item.description) }}</p>
 					</div>
 					<Button size="sm" variant="outline" :href="item.url" target="_blank">{{ __('Learn more') }}</Button>
 				</li>

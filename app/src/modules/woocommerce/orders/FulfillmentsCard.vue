@@ -38,20 +38,20 @@ const meta = (fulfillment: Fulfillment, key: string) => String(fulfillment.meta_
 <template>
 	<Card :title="__('Fulfillments')">
 		<Skeleton v-if="fulfillments.isPending.value" height="4rem" />
-		<p v-else-if="fulfillments.error.value" class="text-theme-sm text-ui-danger">{{ errorMessage(fulfillments.error.value) }}</p>
-		<p v-else-if="!fulfillments.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('Nothing shipped yet.') }}</p>
-		<ul v-else class="flex flex-col gap-3 text-theme-sm" :aria-label="__('Fulfillments')">
-			<li v-for="fulfillment in fulfillments.data.value" :key="fulfillment.id" class="flex flex-col gap-1">
-				<p class="flex flex-wrap items-center gap-2 font-medium text-ui-text">
+		<p v-else-if="fulfillments.error.value" class="fd:text-theme-sm fd:text-ui-danger">{{ errorMessage(fulfillments.error.value) }}</p>
+		<p v-else-if="!fulfillments.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Nothing shipped yet.') }}</p>
+		<ul v-else class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm" :aria-label="__('Fulfillments')">
+			<li v-for="fulfillment in fulfillments.data.value" :key="fulfillment.id" class="fd:flex fd:flex-col fd:gap-1">
+				<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:font-medium fd:text-ui-text">
 					<span>{{ sprintf(__('Shipment #%d'), fulfillment.id) }}</span>
 					<Badge :tone="fulfillment.is_fulfilled ? 'success' : 'warning'">{{ fulfillment.is_fulfilled ? __('Fulfilled') : __('Unfulfilled') }}</Badge>
 				</p>
-				<p v-if="meta(fulfillment, '_tracking_number')" class="text-ui-muted">
+				<p v-if="meta(fulfillment, '_tracking_number')" class="fd:text-ui-muted">
 					{{ meta(fulfillment, '_shipment_provider') }} {{ meta(fulfillment, '_tracking_number') }}
 				</p>
-				<p v-if="fulfillment.date_fulfilled" class="text-theme-xs text-ui-muted">{{ formatDate(fulfillment.date_fulfilled) }}</p>
+				<p v-if="fulfillment.date_fulfilled" class="fd:text-theme-xs fd:text-ui-muted">{{ formatDate(fulfillment.date_fulfilled) }}</p>
 			</li>
 		</ul>
-		<Link v-if="nativeUrl" :href="nativeUrl" class="mt-3 inline-block text-theme-sm">{{ __('Manage shipments on the classic screen') }}</Link>
+		<Link v-if="nativeUrl" :href="nativeUrl" class="fd:mt-3 fd:inline-block fd:text-theme-sm">{{ __('Manage shipments on the classic screen') }}</Link>
 	</Card>
 </template>

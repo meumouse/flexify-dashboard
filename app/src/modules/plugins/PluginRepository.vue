@@ -57,15 +57,15 @@ function showDetails(plugin: RepoPlugin): void {
 </script>
 
 <template>
-	<div class="mb-5 flex flex-col gap-2">
-		<SearchBox v-model="search" :label="__('Search the plugin directory')" :delay="400" class="w-full sm:max-w-md" />
-		<p class="text-theme-xs text-ui-muted">{{ __('Results come from WordPress.org. Only what you type is sent there.') }}</p>
+	<div class="fd:mb-5 fd:flex fd:flex-col fd:gap-2">
+		<SearchBox v-model="search" :label="__('Search the plugin directory')" :delay="400" class="fd:w-full fd:sm:max-w-md" />
+		<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Results come from WordPress.org. Only what you type is sent there.') }}</p>
 	</div>
 
-	<h2 class="mb-4 text-theme-base font-semibold text-ui-text">{{ searching ? __('Search results') : __('Featured plugins') }}</h2>
+	<h2 class="fd:mb-4 fd:font-semibold fd:text-ui-text">{{ searching ? __('Search results') : __('Featured plugins') }}</h2>
 
-	<div v-if="results.isPending.value && !results.error.value" class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3" role="status">
-		<span class="sr-only">{{ __('Loading') }}</span>
+	<div v-if="results.isPending.value && !results.error.value" class="fd:grid fd:gap-4 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" role="status">
+		<span class="fd:sr-only">{{ __('Loading') }}</span>
 		<Skeleton v-for="index in 6" :key="index" height="13rem" rounded="card" />
 	</div>
 
@@ -73,36 +73,36 @@ function showDetails(plugin: RepoPlugin): void {
 
 	<EmptyState v-else-if="!results.data.value?.plugins.length" icon="search" :title="__('Nothing in the directory matches that.')" />
 
-	<ul v-else class="defer-offscreen grid gap-4 [--fd-defer-size:15rem] @2xl:grid-cols-2 @5xl:grid-cols-3">
-		<li v-for="plugin in results.data.value.plugins" :key="plugin.slug" class="flex min-w-0 flex-col rounded-2xl border border-ui-border bg-ui-surface" :data-fd-repo-plugin="plugin.slug">
-			<div class="flex flex-1 flex-col gap-3 p-5">
-				<div class="flex items-start justify-between gap-3">
+	<ul v-else class="fd:defer-offscreen fd:grid fd:gap-4 fd:[--fd-defer-size:15rem] fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3">
+		<li v-for="plugin in results.data.value.plugins" :key="plugin.slug" class="fd:flex fd:min-w-0 fd:flex-col fd:rounded-2xl fd:border fd:border-ui-border fd:bg-ui-surface" :data-fd-repo-plugin="plugin.slug">
+			<div class="fd:flex fd:flex-1 fd:flex-col fd:gap-3 fd:p-5">
+				<div class="fd:flex fd:items-start fd:justify-between fd:gap-3">
 					<PluginIcon :src="repoIcon(plugin)" />
-					<Link v-if="plugin.homepage" :href="plugin.homepage" target="_blank" muted class="inline-flex min-w-0 items-center gap-1 text-theme-xs">
-						<span class="truncate">{{ siteHost(plugin.homepage) }}</span>
+					<Link v-if="plugin.homepage" :href="plugin.homepage" target="_blank" muted class="fd:inline-flex fd:min-w-0 fd:items-center fd:gap-1 fd:text-theme-xs">
+						<span class="fd:truncate">{{ siteHost(plugin.homepage) }}</span>
 						<Icon icon="arrow-up-right" :size="14" />
 					</Link>
 				</div>
 
-				<div class="min-w-0">
-					<h3 class="text-theme-sm font-semibold text-ui-text">
-						<button type="button" class="text-start hover:text-ui-primary hover:underline focus-visible:underline" @click="showDetails(plugin)">{{ htmlToText(plugin.name) }}</button>
+				<div class="fd:min-w-0">
+					<h3 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">
+						<button type="button" class="fd:text-start fd:hover:text-ui-primary fd:hover:underline fd:focus-visible:underline" @click="showDetails(plugin)">{{ htmlToText(plugin.name) }}</button>
 					</h3>
-					<p class="truncate text-theme-xs text-ui-muted">{{ htmlToText(plugin.author) }}</p>
+					<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ htmlToText(plugin.author) }}</p>
 				</div>
 
-				<p class="line-clamp-3 flex-1 text-theme-sm text-ui-muted">{{ htmlToText(plugin.short_description) }}</p>
+				<p class="fd:line-clamp-3 fd:flex-1 fd:text-theme-sm fd:text-ui-muted">{{ htmlToText(plugin.short_description) }}</p>
 
-				<div class="flex items-center justify-between gap-2">
+				<div class="fd:flex fd:items-center fd:justify-between fd:gap-2">
 					<PluginStars :rating="plugin.rating" />
-					<span class="text-theme-xs text-ui-muted">{{ sprintf(__('%s installs'), formatInstalls(plugin.active_installs)) }}</span>
+					<span class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('%s installs'), formatInstalls(plugin.active_installs)) }}</span>
 				</div>
 			</div>
 
-			<div class="flex min-h-14 items-center justify-between gap-3 border-t border-ui-border px-5 py-3">
-				<span class="text-theme-xs text-ui-muted">{{ isInstalled(plugin.slug, installed) ? __('Installed') : sprintf(__('Version %s'), plugin.version) }}</span>
-				<div class="flex items-center gap-2">
-					<Button variant="ghost" size="sm" class="max-sm:h-11" :aria-label="sprintf(__('View details of %s'), htmlToText(plugin.name))" @click="showDetails(plugin)">
+			<div class="fd:flex fd:min-h-14 fd:items-center fd:justify-between fd:gap-3 fd:border-t fd:border-ui-border fd:px-5 fd:py-3">
+				<span class="fd:text-theme-xs fd:text-ui-muted">{{ isInstalled(plugin.slug, installed) ? __('Installed') : sprintf(__('Version %s'), plugin.version) }}</span>
+				<div class="fd:flex fd:items-center fd:gap-2">
+					<Button variant="ghost" size="sm" class="fd:max-sm:h-11" :aria-label="sprintf(__('View details of %s'), htmlToText(plugin.name))" @click="showDetails(plugin)">
 						{{ __('View details') }}
 					</Button>
 					<RepoPluginAction :plugin="plugin" :installed="installed" />
@@ -111,7 +111,7 @@ function showDetails(plugin: RepoPlugin): void {
 		</li>
 	</ul>
 
-	<Pagination v-if="!results.error.value" v-model="page" :total-pages="totalPages" class="mt-6" />
+	<Pagination v-if="!results.error.value" v-model="page" :total-pages="totalPages" class="fd:mt-6" />
 
 	<PluginDetails :slug="detailsOpen && details ? details.slug : null" :name="details?.name" :icon="details ? repoIcon(details) : ''" @close="detailsOpen = false">
 		<template v-if="details" #actions>

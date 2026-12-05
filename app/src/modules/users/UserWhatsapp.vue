@@ -94,12 +94,12 @@ function submit(): void {
 </script>
 
 <template>
-	<div v-if="state.data.value?.enabled" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4" data-fd-component="user-whatsapp">
-		<div class="min-w-0 flex-1 basis-56">
-			<p class="text-theme-sm font-medium text-ui-text">{{ __('WhatsApp') }}</p>
-			<p class="text-theme-xs text-ui-muted" data-fd-whatsapp-number>{{ summary }}</p>
+	<div v-if="state.data.value?.enabled" class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3 fd:py-4" data-fd-component="user-whatsapp">
+		<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+			<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('WhatsApp') }}</p>
+			<p class="fd:text-theme-xs fd:text-ui-muted" data-fd-whatsapp-number>{{ summary }}</p>
 		</div>
-		<Button variant="outline" size="sm" icon="whatsapp" class="max-sm:h-11" @click="edit">{{ state.data.value.number ? __('Change number') : __('Add number') }}</Button>
+		<Button variant="outline" size="sm" icon="whatsapp" class="fd:max-sm:h-11" @click="edit">{{ state.data.value.number ? __('Change number') : __('Add number') }}</Button>
 
 		<Modal v-model:open="open" size="sm" :title="__('WhatsApp number')" :description="__('The number this user receives the sign in code on.')">
 			<form id="fd-user-whatsapp" novalidate @submit.prevent="submit">

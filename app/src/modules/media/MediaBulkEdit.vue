@@ -37,7 +37,7 @@ async function save(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Edit files')" :description="sprintf(__('%d file(s) will be changed. Fields left empty stay as they are.'), ids.length)">
-		<div class="flex flex-col gap-4">
+		<div class="fd:flex fd:flex-col fd:gap-4">
 			<FormField :label="__('Title')"><Input v-model="form.title" /></FormField>
 			<FormField :label="__('Alternative text')" :hint="__('What the file shows, for people who cannot see it.')"><Input v-model="form.alt_text" /></FormField>
 			<FormField :label="__('Caption')"><Input v-model="form.caption" /></FormField>
@@ -45,8 +45,8 @@ async function save(): Promise<void> {
 		</div>
 
 		<template #footer>
-			<Button variant="outline" class="max-sm:min-h-11" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button icon="save" class="max-sm:min-h-11" :loading="bulk.isLoading.value" :disabled="!Object.keys(filled).length" @click="save">{{ __('Save changes') }}</Button>
+			<Button variant="outline" class="fd:max-sm:min-h-11" @click="open = false">{{ __('Cancel') }}</Button>
+			<Button icon="save" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" :disabled="!Object.keys(filled).length" @click="save">{{ __('Save changes') }}</Button>
 		</template>
 	</Modal>
 </template>

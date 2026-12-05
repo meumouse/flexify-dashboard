@@ -33,17 +33,17 @@ onMounted(() => {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<Card v-for="group in groups" :key="group.id" :title="group.title">
-			<ul class="divide-y divide-ui-border" :aria-label="group.title">
-				<li v-for="email in group.items" :key="email.id" class="flex flex-wrap items-center gap-3 py-3">
-					<div class="min-w-0 flex-1">
-						<p class="flex flex-wrap items-center gap-2 font-medium text-ui-text">
+			<ul class="fd:divide-y fd:divide-ui-border" :aria-label="group.title">
+				<li v-for="email in group.items" :key="email.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-3">
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:font-medium fd:text-ui-text">
 							<span>{{ htmlToText(email.title) }}</span>
 							<Badge v-if="email.manual" tone="neutral">{{ __('Manual') }}</Badge>
 							<Badge v-else :tone="email.enabled ? 'success' : 'neutral'">{{ email.enabled ? __('On') : __('Off') }}</Badge>
 						</p>
-						<p class="line-clamp-2 text-theme-xs text-ui-muted">{{ email.customer ? htmlToText(email.description) : email.recipient }}</p>
+						<p class="fd:line-clamp-2 fd:text-theme-xs fd:text-ui-muted">{{ email.customer ? htmlToText(email.description) : email.recipient }}</p>
 					</div>
 					<Button size="sm" variant="outline" :to="`/email/${email.id}`" :aria-label="sprintf(__('Manage %s'), htmlToText(email.title))">{{ __('Manage') }}</Button>
 				</li>

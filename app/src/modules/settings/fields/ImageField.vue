@@ -31,14 +31,14 @@ async function choose(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-wrap items-center gap-2 sm:flex-nowrap">
-		<img v-if="model" :src="model" alt="" aria-hidden="true" class="size-10 shrink-0 rounded-lg object-cover" />
+	<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:sm:flex-nowrap">
+		<img v-if="model" :src="model" alt="" aria-hidden="true" class="fd:size-10 fd:shrink-0 fd:rounded-lg fd:object-cover" />
 		<Input
 			:model-value="model"
 			type="url"
 			:placeholder="props.placeholder || undefined"
 			:aria-label="props.label"
-			class="min-w-0 flex-1 basis-48"
+			class="fd:min-w-0 fd:flex-1 fd:basis-48"
 			@update:model-value="(value) => (model = String(value))"
 		/>
 		<Button variant="outline" size="sm" icon="image" @click="choose">{{ __('Choose') }}</Button>

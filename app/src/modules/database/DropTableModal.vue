@@ -46,7 +46,7 @@ async function submit(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Delete this table?')" :persistent="drop.isLoading.value">
-		<form id="fd-drop-table" class="flex flex-col gap-4" @submit.prevent="ready && submit()">
+		<form id="fd-drop-table" class="fd:flex fd:flex-col fd:gap-4" @submit.prevent="ready && submit()">
 			<Notice tone="error" :title="sprintf(__('%s and everything in it will be gone.'), table)">
 				{{ __('A table cannot be brought back. Make sure you have a backup.') }}
 			</Notice>

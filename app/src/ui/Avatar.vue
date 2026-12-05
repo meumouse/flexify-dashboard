@@ -22,11 +22,11 @@ const initials = computed(() =>
 
 <template>
   <span
-    class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--fd-ui-avatar-bg) text-(--fd-ui-avatar-text) font-semibold"
+    class="fd:inline-flex fd:shrink-0 fd:items-center fd:justify-center fd:overflow-hidden fd:rounded-full fd:bg-(--fd-ui-avatar-bg) fd:text-(--fd-ui-avatar-text) fd:font-semibold"
     :style="{ width: `${size}px`, height: `${size}px`, fontSize: `${Math.round(size * 0.38)}px` }"
     data-fd-component="avatar"
   >
-    <img v-if="src && !failed" :src="src" :alt="name" class="size-full object-cover" @error="failed = true" />
+    <img v-if="src && !failed" :src="src" :alt="name" class="fd:size-full fd:object-cover" @error="failed = true" />
     <span v-else aria-hidden="true">{{ initials }}</span>
   </span>
 </template>

@@ -192,21 +192,21 @@ async function save(): Promise<void> {
 
 <template>
 	<SidePanel v-model:open="open" :title="__('Quick edit')">
-		<form v-if="product" id="fd-product-quick-edit" class="flex flex-col gap-6" novalidate @submit.prevent="save">
-			<div class="flex items-center gap-4 rounded-xl border border-ui-border p-3">
-				<Thumb :src="product.images?.[0]?.src" size="size-14" />
-				<div class="min-w-0 flex-1">
-					<p class="truncate text-theme-sm font-medium text-ui-text">#{{ product.id }} · {{ typeLabel }}</p>
-					<a :href="editUrl" class="text-theme-xs font-medium text-ui-primary hover:underline">{{ __('Open full editor') }}</a>
+		<form v-if="product" id="fd-product-quick-edit" class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
+			<div class="fd:flex fd:items-center fd:gap-4 fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
+				<Thumb :src="product.images?.[0]?.src" size="fd:size-14" />
+				<div class="fd:min-w-0 fd:flex-1">
+					<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">#{{ product.id }} · {{ typeLabel }}</p>
+					<a :href="editUrl" class="fd:text-theme-xs fd:font-medium fd:text-ui-primary fd:hover:underline">{{ __('Open full editor') }}</a>
 				</div>
 			</div>
 
-			<section class="flex flex-col gap-4">
-				<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('General') }}</h2>
+			<section class="fd:flex fd:flex-col fd:gap-4">
+				<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('General') }}</h2>
 				<FormField :label="__('Name')" :error="errors.name" required>
 					<Input v-model="form.name" />
 				</FormField>
-				<div class="grid gap-4 @container sm:grid-cols-2">
+				<div class="fd:grid fd:gap-4 fd:@container fd:sm:grid-cols-2">
 					<FormField :label="__('Slug')"><Input v-model="form.slug" /></FormField>
 					<FormField :label="__('SKU')"><Input v-model="form.sku" /></FormField>
 					<FormField :label="__('Status')"><Select v-model="form.status" :options="statusOptions" /></FormField>
@@ -215,28 +215,28 @@ async function save(): Promise<void> {
 				<FormField :label="__('Featured product')" inline><Switch v-model="form.featured" /></FormField>
 			</section>
 
-			<section class="flex flex-col gap-4 border-t border-ui-border pt-6">
-				<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Pricing') }}</h2>
+			<section class="fd:flex fd:flex-col fd:gap-4 fd:border-t fd:border-ui-border fd:pt-6">
+				<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Pricing') }}</h2>
 				<Notice v-if="isVariable">{{ __('Prices of variable products are managed in each variation. Open the variations from the list to edit them.') }}</Notice>
-				<div v-else-if="!isGrouped" class="grid gap-4 sm:grid-cols-2">
+				<div v-else-if="!isGrouped" class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 					<FormField :label="`${__('Regular price')} (${woo.currency.symbol})`"><Input v-model="form.regular_price" inputmode="decimal" /></FormField>
 					<FormField :label="`${__('Sale price')} (${woo.currency.symbol})`" :error="errors.sale_price"><Input v-model="form.sale_price" inputmode="decimal" /></FormField>
 				</div>
 			</section>
 
-			<section class="flex flex-col gap-4 border-t border-ui-border pt-6">
-				<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Inventory') }}</h2>
+			<section class="fd:flex fd:flex-col fd:gap-4 fd:border-t fd:border-ui-border fd:pt-6">
+				<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Inventory') }}</h2>
 				<FormField :label="__('Track stock quantity')" inline><Switch v-model="form.manage_stock" /></FormField>
-				<div v-if="form.manage_stock" class="grid gap-4 sm:grid-cols-2">
+				<div v-if="form.manage_stock" class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 					<FormField :label="__('Quantity')" :error="errors.stock_quantity"><Input v-model="form.stock_quantity" type="number" step="1" /></FormField>
 					<FormField :label="__('Allow backorders?')"><Select v-model="form.backorders" :options="backorderOptions" /></FormField>
 				</div>
 				<FormField v-else-if="!isVariable" :label="__('Stock status')"><Select v-model="form.stock_status" :options="woo.stockStatuses" /></FormField>
 			</section>
 
-			<section class="flex flex-col gap-4 border-t border-ui-border pt-6">
-				<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Shipping') }}</h2>
-				<div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+			<section class="fd:flex fd:flex-col fd:gap-4 fd:border-t fd:border-ui-border fd:pt-6">
+				<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Shipping') }}</h2>
+				<div class="fd:grid fd:grid-cols-2 fd:gap-4 fd:sm:grid-cols-4">
 					<FormField :label="`${__('Weight')} (${woo.data.weight_unit})`"><Input v-model="form.weight" inputmode="decimal" /></FormField>
 					<FormField :label="`${__('Length')} (${woo.data.dimension_unit})`"><Input v-model="form.length" inputmode="decimal" /></FormField>
 					<FormField :label="`${__('Width')} (${woo.data.dimension_unit})`"><Input v-model="form.width" inputmode="decimal" /></FormField>
@@ -247,8 +247,8 @@ async function save(): Promise<void> {
 				</FormField>
 			</section>
 
-			<section class="flex flex-col gap-4 border-t border-ui-border pt-6">
-				<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Organization') }}</h2>
+			<section class="fd:flex fd:flex-col fd:gap-4 fd:border-t fd:border-ui-border fd:pt-6">
+				<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Organization') }}</h2>
 				<CategoryChecklist v-model="form.categories" :categories="categories" :label="__('Categories')" />
 				<FormField :label="__('Tags')" :hint="__('Separate tags with commas.')"><Input v-model="form.tags" /></FormField>
 			</section>

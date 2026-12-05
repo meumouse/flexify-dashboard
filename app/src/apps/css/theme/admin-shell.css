@@ -10,7 +10,7 @@
 
 body,
 html {
-  @apply text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-900;
+  @apply fd:text-gray-700 fd:dark:text-gray-300 fd:bg-gray-50 fd:dark:bg-gray-900;
 }
 
 #wpfooter {
@@ -18,11 +18,11 @@ html {
 }
 
 .flexify-dashboard-container {
-  @apply bg-gray-50 dark:bg-gray-900 min-h-full w-full max-w-full text-gray-700 dark:text-gray-300;
+  @apply fd:bg-gray-50 fd:dark:bg-gray-900 fd:min-h-full fd:w-full fd:max-w-full fd:text-gray-700 fd:dark:text-gray-300;
 }
 
 .flexify-dashboard-layout {
-  @apply shrink-0 bg-gray-50 dark:bg-gray-900 flex flex-row flex-nowrap;
+  @apply fd:shrink-0 fd:bg-gray-50 fd:dark:bg-gray-900 fd:flex fd:flex-row fd:flex-nowrap;
 }
 
 .fd-sidebar-container {
@@ -41,23 +41,23 @@ html {
 }
 
 .fd-body-container {
-  @apply grow w-full min-w-0;
+  @apply fd:grow fd:w-full fd:min-w-0;
 }
 
 .fd-right-column {
-  @apply grow flex flex-col relative top-0 min-w-0;
+  @apply fd:grow fd:flex fd:flex-col fd:relative fd:top-0 fd:min-w-0;
 }
 
 #fd-toolbar {
-  @apply sticky top-0 z-[9];
+  @apply fd:sticky fd:top-0 fd:z-[9];
 }
 
 .is-fullscreen-mode #fd-toolbar {
-  @apply hidden pointer-events-none;
+  @apply fd:hidden fd:pointer-events-none;
 }
 
 .flexify-dashboard-loading-indicator {
-  @apply fixed top-0 left-0 right-0 z-[999];
+  @apply fd:fixed fd:top-0 fd:left-0 fd:right-0 fd:z-[999];
 }
 
 html.fd-rounded {

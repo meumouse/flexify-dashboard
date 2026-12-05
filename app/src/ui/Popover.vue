@@ -93,7 +93,7 @@ const triggerAttrs = computed(() => ({
 </script>
 
 <template>
-	<div ref="root" class="relative inline-flex">
+	<div ref="root" class="fd:relative fd:inline-flex">
 		<slot name="trigger" :open="open" :toggle="toggle" :close="close" :attrs="triggerAttrs" />
 		<div
 			v-if="floatingOpen"
@@ -102,7 +102,7 @@ const triggerAttrs = computed(() => ({
 			popover="auto"
 			:role="role === 'dialog' ? 'dialog' : undefined"
 			:aria-label="role === 'dialog' ? label : undefined"
-			class="max-w-[calc(100vw-1.5rem)] overflow-visible rounded-2xl border border-(--fd-ui-dropdown-border) bg-(--fd-ui-dropdown-bg) p-0 text-ui-text shadow-(--fd-ui-dropdown-shadow) animate-fd-fade-in"
+			class="fd:max-w-[calc(100vw-1.5rem)] fd:overflow-visible fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-0 fd:text-ui-text fd:shadow-(--fd-ui-dropdown-shadow) fd:animate-fd-fade-in"
 			:style="width ? { width } : undefined"
 			data-fd-component="popover"
 		>
@@ -115,13 +115,13 @@ const triggerAttrs = computed(() => ({
 			ref="dialog"
 			closedby="any"
 			:aria-label="label"
-			class="fd-dialog m-0 mt-auto max-h-[85dvh] w-full max-w-full flex-col overflow-y-auto overscroll-contain rounded-t-2xl border-0 bg-(--fd-ui-dropdown-bg) p-0 pb-[env(safe-area-inset-bottom)] text-ui-text shadow-xl open:flex open:animate-fd-slide-up backdrop:bg-(--fd-ui-modal-overlay)"
+			class="fd-dialog fd:m-0 fd:mt-auto fd:max-h-[85dvh] fd:w-full fd:max-w-full fd:flex-col fd:overflow-y-auto fd:overscroll-contain fd:rounded-t-2xl fd:border-0 fd:bg-(--fd-ui-dropdown-bg) fd:p-0 fd:pb-[env(safe-area-inset-bottom)] fd:text-ui-text fd:shadow-xl fd:open:flex fd:open:animate-fd-slide-up fd:backdrop:bg-(--fd-ui-modal-overlay)"
 			data-fd-component="popover"
 			data-fd-variant="sheet"
 			v-on="handlers"
 		>
 			<template v-if="sheetOpen">
-				<span aria-hidden="true" class="mx-auto mt-2 block h-1 w-10 shrink-0 rounded-full bg-ui-border" />
+				<span aria-hidden="true" class="fd:mx-auto fd:mt-2 fd:block fd:h-1 fd:w-10 fd:shrink-0 fd:rounded-full fd:bg-ui-border" />
 				<slot :close="close" />
 			</template>
 		</dialog>

@@ -53,7 +53,7 @@ const label = computed(() => sprintf(__('Actions for “%s”'), titleOf(props.p
 <template>
 	<Dropdown :items="items" :label="label" width="14rem" sheet @select="onSelect">
 		<template #trigger="{ toggle, attrs }">
-			<IconButton icon="dots-vertical" :label="label" size="sm" class="max-sm:size-11" v-bind="attrs" @click="toggle" />
+			<IconButton icon="dots-vertical" :label="label" size="sm" class="fd:max-sm:size-11" v-bind="attrs" @click="toggle" />
 		</template>
 	</Dropdown>
 </template>

@@ -19,18 +19,18 @@ const data = computed(() => active.data.value ?? {});
 	<CardState v-else-if="active.error.value" state="error" />
 	<Notice v-else-if="data._error" tone="warning">{{ data._error }}</Notice>
 	<div v-else>
-		<div class="flex items-center gap-3">
-			<span class="relative flex size-3" aria-hidden="true">
-				<span class="absolute inline-flex size-full rounded-full bg-success-400 opacity-60 motion-safe:animate-ping" />
-				<span class="relative inline-flex size-3 rounded-full bg-success-500" />
+		<div class="fd:flex fd:items-center fd:gap-3">
+			<span class="fd:relative fd:flex fd:size-3" aria-hidden="true">
+				<span class="fd:absolute fd:inline-flex fd:size-full fd:rounded-full fd:bg-success-400 fd:opacity-60 fd:motion-safe:animate-ping" />
+				<span class="fd:relative fd:inline-flex fd:size-3 fd:rounded-full fd:bg-success-500" />
 			</span>
-			<p class="text-title-sm font-bold text-gray-800 dark:text-white/90">{{ compactNumber(data.active_users ?? 0) }}</p>
-			<p class="text-theme-sm text-gray-500 dark:text-gray-400">{{ __('right now') }}</p>
+			<p class="fd:text-title-sm fd:font-bold fd:text-gray-800 fd:dark:text-white/90">{{ compactNumber(data.active_users ?? 0) }}</p>
+			<p class="fd:text-theme-sm fd:text-gray-500 fd:dark:text-gray-400">{{ __('right now') }}</p>
 		</div>
-		<ul v-if="data.by_page?.length" class="mt-4 grid gap-2">
-			<li v-for="page in data.by_page.slice(0, 5)" :key="page.page_url" class="flex items-center justify-between gap-3 text-theme-sm">
-				<span class="min-w-0 truncate text-gray-700 dark:text-gray-300">{{ page.page_url }}</span>
-				<span class="shrink-0 font-medium text-gray-800 dark:text-white/90">{{ page.active_users }}</span>
+		<ul v-if="data.by_page?.length" class="fd:mt-4 fd:grid fd:gap-2">
+			<li v-for="page in data.by_page.slice(0, 5)" :key="page.page_url" class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:text-theme-sm">
+				<span class="fd:min-w-0 fd:truncate fd:text-gray-700 fd:dark:text-gray-300">{{ page.page_url }}</span>
+				<span class="fd:shrink-0 fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ page.active_users }}</span>
 			</li>
 		</ul>
 	</div>

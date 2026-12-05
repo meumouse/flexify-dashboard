@@ -56,10 +56,10 @@ export type NoticeTone = (typeof NOTICE_TONES)[number];
 /** The kinds of notice with their names. */
 export function noticeTypes(): { value: NoticeTone; label: string; icon: string; tone: string }[] {
 	return [
-		{ value: 'info', label: __('Information'), icon: 'info-circle', tone: 'text-ui-info' },
-		{ value: 'success', label: __('Success'), icon: 'check-circle', tone: 'text-ui-success' },
-		{ value: 'warning', label: __('Warning'), icon: 'alert-triangle', tone: 'text-ui-warning' },
-		{ value: 'error', label: __('Error'), icon: 'x-circle', tone: 'text-ui-danger' },
+		{ value: 'info', label: __('Information'), icon: 'info-circle', tone: 'fd:text-ui-info' },
+		{ value: 'success', label: __('Success'), icon: 'check-circle', tone: 'fd:text-ui-success' },
+		{ value: 'warning', label: __('Warning'), icon: 'alert-triangle', tone: 'fd:text-ui-warning' },
+		{ value: 'error', label: __('Error'), icon: 'x-circle', tone: 'fd:text-ui-danger' },
 	];
 }
 

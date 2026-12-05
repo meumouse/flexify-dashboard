@@ -26,13 +26,13 @@ const title = computed(() => items.find((item) => item.id === active.value)?.lab
 
 <template>
 	<PageShell width="full">
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="title" :description="__('Status')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="boot.classic_url">{{ __('Classic screen') }}</Button>
 				</template>
 			</PageHeader>
-			<div class="overflow-x-auto">
+			<div class="fd:overflow-x-auto">
 				<NavMenu :items="items" :active-id="active" orientation="horizontal" variant="pills" :label="__('Status sections')" />
 			</div>
 			<RouterView />

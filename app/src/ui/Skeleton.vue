@@ -12,13 +12,13 @@ withDefaults(
 </script>
 
 <template>
-  <div class="flex flex-col gap-2" aria-hidden="true" data-fd-component="skeleton">
+  <div class="fd:flex fd:flex-col fd:gap-2" aria-hidden="true" data-fd-component="skeleton">
     <div
       v-for="line in lines"
       :key="line"
       :class="[
-        'animate-fd-pulse bg-ui-surface-muted',
-        rounded === 'full' ? 'rounded-full' : rounded === 'card' ? 'rounded-2xl' : 'rounded-lg',
+        'fd:animate-fd-pulse fd:bg-ui-surface-muted',
+        rounded === 'full' ? 'fd:rounded-full' : rounded === 'card' ? 'fd:rounded-2xl' : 'fd:rounded-lg',
       ]"
       :style="{ width: lines > 1 && line === lines ? '60%' : width, height }"
     />

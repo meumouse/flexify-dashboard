@@ -115,14 +115,14 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
     ref="panel"
     closedby="any"
     :aria-label="__('Search')"
-    class="fd-dialog m-0 mx-auto mt-[10vh] max-h-[75dvh] w-[calc(100%-1.5rem)] max-w-xl flex-col overflow-hidden rounded-2xl border-0 bg-(--fd-ui-modal-bg) p-0 shadow-xl open:flex open:animate-fd-slide-up backdrop:bg-(--fd-ui-modal-overlay) sm:mt-[12vh]"
+    class="fd-dialog fd:m-0 fd:mx-auto fd:mt-[10vh] fd:max-h-[75dvh] fd:w-[calc(100%-1.5rem)] fd:max-w-xl fd:flex-col fd:overflow-hidden fd:rounded-2xl fd:border-0 fd:bg-(--fd-ui-modal-bg) fd:p-0 fd:shadow-xl fd:open:flex fd:open:animate-fd-slide-up fd:backdrop:bg-(--fd-ui-modal-overlay) fd:sm:mt-[12vh]"
     data-fd-component="command-palette"
     v-on="handlers"
     @keydown="onKeydown"
   >
     <template v-if="open">
-      <div class="flex items-center gap-3 border-b border-ui-border px-4">
-        <Icon icon="search" :size="20" class="shrink-0 text-ui-muted" />
+      <div class="fd:flex fd:items-center fd:gap-3 fd:border-b fd:border-ui-border fd:px-4">
+        <Icon icon="search" :size="20" class="fd:shrink-0 fd:text-ui-muted" />
         <input
           ref="input"
           v-model="query"
@@ -135,33 +135,33 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
           :aria-label="__('Search')"
           enterkeyhint="search"
           :placeholder="placeholder || __('Search pages, orders and downloads…')"
-          class="h-14 min-w-0 flex-1 bg-transparent text-theme-md text-ui-text outline-none shadow-none! placeholder:text-ui-muted"
+          class="fd:h-14 fd:min-w-0 fd:flex-1 fd:bg-transparent fd:text-theme-md fd:text-ui-text fd:outline-none fd:shadow-none! fd:placeholder:text-ui-muted"
         />
         <Spinner v-if="loading" :size="18" />
-        <kbd class="hidden rounded-sm border border-ui-border px-1.5 py-0.5 text-theme-2xs text-ui-muted sm:block">Esc</kbd>
+        <kbd class="fd:hidden fd:rounded-sm fd:border fd:border-ui-border fd:px-1.5 fd:py-0.5 fd:text-theme-2xs fd:text-ui-muted fd:sm:block">Esc</kbd>
       </div>
-      <div :id="`${id}-list`" role="listbox" class="min-h-0 flex-1 overflow-y-auto p-2">
+      <div :id="`${id}-list`" role="listbox" class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:p-2">
         <template v-for="group in groups" :key="group.label">
-          <p v-if="group.items.length" class="px-3 pb-1 pt-3 text-theme-xs font-semibold uppercase tracking-wider text-ui-muted" role="presentation">{{ group.label }}</p>
+          <p v-if="group.items.length" class="fd:px-3 fd:pb-1 fd:pt-3 fd:text-theme-xs fd:font-semibold fd:uppercase fd:tracking-wider fd:text-ui-muted" role="presentation">{{ group.label }}</p>
           <div
             v-for="item in group.items"
             :id="`${id}-option-${indexOf(item)}`"
             :key="item.id"
             role="option"
             :aria-selected="indexOf(item) === active"
-            :class="['flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5', indexOf(item) === active ? 'bg-(--fd-ui-dropdown-item-hover-bg)' : '']"
+            :class="['fd:flex fd:cursor-pointer fd:items-center fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2.5', indexOf(item) === active ? 'fd:bg-(--fd-ui-dropdown-item-hover-bg)' : '']"
             @mousemove="active = indexOf(item)"
             @click="choose(item)"
           >
-            <Icon :icon="item.icon ?? 'arrow-right'" :size="18" class="shrink-0 text-ui-muted" />
-            <span class="min-w-0 flex-1">
-              <span class="block truncate text-theme-sm text-ui-text">{{ item.label }}</span>
-              <span v-if="item.description" class="block truncate text-theme-xs text-ui-muted">{{ item.description }}</span>
+            <Icon :icon="item.icon ?? 'arrow-right'" :size="18" class="fd:shrink-0 fd:text-ui-muted" />
+            <span class="fd:min-w-0 fd:flex-1">
+              <span class="fd:block fd:truncate fd:text-theme-sm fd:text-ui-text">{{ item.label }}</span>
+              <span v-if="item.description" class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ item.description }}</span>
             </span>
-            <Icon v-if="indexOf(item) === active" icon="chevron-right" :size="16" class="text-ui-muted" />
+            <Icon v-if="indexOf(item) === active" icon="chevron-right" :size="16" class="fd:text-ui-muted" />
           </div>
         </template>
-        <p v-if="!flat.length && !loading" class="px-3 py-8 text-center text-theme-sm text-ui-muted">
+        <p v-if="!flat.length && !loading" class="fd:px-3 fd:py-8 fd:text-center fd:text-theme-sm fd:text-ui-muted">
           {{ query.trim().length ? __('Nothing found.') : __('Type to search.') }}
         </p>
       </div>

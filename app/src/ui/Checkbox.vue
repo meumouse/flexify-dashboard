@@ -12,8 +12,8 @@ const field = useFieldContext();
 </script>
 
 <template>
-  <label :for="id" class="flex cursor-pointer items-start gap-3 has-disabled:cursor-not-allowed has-disabled:opacity-60" data-fd-component="checkbox">
-    <span class="relative mt-0.5 inline-flex size-5 shrink-0">
+  <label :for="id" class="fd:flex fd:cursor-pointer fd:items-start fd:gap-3 fd:has-disabled:cursor-not-allowed fd:has-disabled:opacity-60" data-fd-component="checkbox">
+    <span class="fd:relative fd:mt-0.5 fd:inline-flex fd:size-5 fd:shrink-0">
       <input
         :id="id"
         v-model="model"
@@ -22,16 +22,16 @@ const field = useFieldContext();
         :required="field?.required.value || undefined"
         :aria-invalid="field?.invalid.value || undefined"
         :aria-describedby="field?.describedBy.value"
-        class="peer m-0 size-5 cursor-pointer appearance-none shadow-none before:hidden rounded-lg border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) transition-colors aria-invalid:border-ui-danger checked:border-ui-primary checked:bg-ui-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary"
+        class="fd:peer fd:m-0 fd:size-5 fd:cursor-pointer fd:appearance-none fd:shadow-none fd:before:hidden fd:rounded-lg fd:border fd:border-(--fd-ui-input-border) fd:bg-(--fd-ui-input-bg) fd:transition-colors fd:aria-invalid:border-ui-danger fd:checked:border-ui-primary fd:checked:bg-ui-primary fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary"
       />
       <!-- A stroked tick, not the filled icon: the bold rounded mark is what reads at 20px. -->
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="pointer-events-none absolute inset-0 m-auto hidden size-3.5 text-ui-primary-contrast peer-checked:block">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="fd:pointer-events-none fd:absolute fd:inset-0 fd:m-auto fd:hidden fd:size-3.5 fd:text-ui-primary-contrast fd:peer-checked:block">
         <path d="M4 10.5l4 4L16 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </span>
-    <span v-if="label || description || $slots.default" class="flex flex-col">
-      <span class="text-theme-sm text-ui-text"><slot>{{ label }}</slot></span>
-      <span v-if="description" class="text-theme-xs text-ui-muted">{{ description }}</span>
+    <span v-if="label || description || $slots.default" class="fd:flex fd:flex-col">
+      <span class="fd:text-theme-sm fd:text-ui-text"><slot>{{ label }}</slot></span>
+      <span v-if="description" class="fd:text-theme-xs fd:text-ui-muted">{{ description }}</span>
     </span>
   </label>
 </template>

@@ -211,11 +211,11 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 
 		<div class="flexify-dashboard-isolation">
 			<NavigationProgress :active="host.navigating.value" :label="__('Loading the screen')" />
-			<p role="status" class="sr-only">{{ host.announcement.value }}</p>
+			<p role="status" class="fd:sr-only">{{ host.announcement.value }}</p>
 		</div>
 
 		<div class="flexify-dashboard-layout">
-			<div :class="['flexify-dashboard-isolation fd-sidebar-container font-sans', sidebarDark ? 'dark' : '']" :style="sidebarStyle">
+			<div :class="['flexify-dashboard-isolation fd-sidebar-container fd:font-sans', sidebarDark ? 'dark' : '']" :style="sidebarStyle">
 				<AppSidebar
 					:menu="menu"
 					:loading="loading"
@@ -248,26 +248,26 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 					<AnnouncementBar @open-panel="noticesOpen = true" />
 				</div>
 
-				<div class="fd-body-container font-sans">
+				<div class="fd-body-container fd:font-sans">
 					<div id="fd-body-holder" ref="bodyHolder" />
 				</div>
 
 				<!-- Room for the tab bar, so the end of the page is not hidden under it. -->
-				<div v-if="phone" aria-hidden="true" class="h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0" />
+				<div v-if="phone" aria-hidden="true" class="fd:h-[calc(3.5rem+env(safe-area-inset-bottom))] fd:shrink-0" />
 			</div>
 		</div>
 
-		<div class="flexify-dashboard-isolation font-sans">
+		<div class="flexify-dashboard-isolation fd:font-sans">
 			<AppTabBar v-if="phone" :menu="menu" @more="moreOpen = true" />
 
 			<Drawer v-model:open="drawerOpen" :title="__('Menu')" side="left" hide-header>
-				<div :class="['h-full', sidebarDark ? 'dark' : '']">
+				<div :class="['fd:h-full', sidebarDark ? 'dark' : '']">
 					<AppSidebar :menu="menu" :loading="loading" mobile :dark="sidebarDark" @toggle="toggleOpen" />
 				</div>
 			</Drawer>
 
 			<Drawer v-model:open="moreOpen" :title="__('Menu')" side="bottom">
-				<nav class="px-3 pb-4" :aria-label="__('Admin menu')">
+				<nav class="fd:px-3 fd:pb-4" :aria-label="__('Admin menu')">
 					<SidebarMenu :menu="menu" :loading="loading" @toggle="toggleOpen" />
 				</nav>
 			</Drawer>

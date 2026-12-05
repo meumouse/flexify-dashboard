@@ -15,20 +15,20 @@ const { price } = useOrderHelpers();
 
 <template>
 	<Card :title="__('Customer history')" data-order-card="customer-history">
-		<dl class="grid grid-cols-2 gap-3">
-			<div class="min-w-0 rounded-xl bg-ui-surface-muted px-3 py-2.5">
-				<dt class="text-theme-xs text-ui-muted">{{ __('Total orders') }}</dt>
-				<dd class="font-semibold text-ui-text">{{ history.orders_count.toLocaleString() }}</dd>
+		<dl class="fd:grid fd:grid-cols-2 fd:gap-3">
+			<div class="fd:min-w-0 fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2.5">
+				<dt class="fd:text-theme-xs fd:text-ui-muted">{{ __('Total orders') }}</dt>
+				<dd class="fd:font-semibold fd:text-ui-text">{{ history.orders_count.toLocaleString() }}</dd>
 			</div>
-			<div class="min-w-0 rounded-xl bg-ui-surface-muted px-3 py-2.5">
-				<dt class="text-theme-xs text-ui-muted">{{ __('Average order value') }}</dt>
-				<dd class="truncate font-semibold text-ui-text">{{ price(history.avg_order_value, order) }}</dd>
+			<div class="fd:min-w-0 fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2.5">
+				<dt class="fd:text-theme-xs fd:text-ui-muted">{{ __('Average order value') }}</dt>
+				<dd class="fd:truncate fd:font-semibold fd:text-ui-text">{{ price(history.avg_order_value, order) }}</dd>
 			</div>
-			<div class="col-span-2 min-w-0 rounded-xl bg-ui-surface-muted px-3 py-2.5">
-				<dt class="text-theme-xs text-ui-muted">{{ __('Total revenue') }}</dt>
-				<dd class="truncate font-semibold text-ui-text">{{ price(history.total_spend, order) }}</dd>
+			<div class="fd:col-span-2 fd:min-w-0 fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2.5">
+				<dt class="fd:text-theme-xs fd:text-ui-muted">{{ __('Total revenue') }}</dt>
+				<dd class="fd:truncate fd:font-semibold fd:text-ui-text">{{ price(history.total_spend, order) }}</dd>
 			</div>
 		</dl>
-		<p v-if="history.description" class="mt-3 text-theme-xs text-ui-muted">{{ history.description }}</p>
+		<p v-if="history.description" class="fd:mt-3 fd:text-theme-xs fd:text-ui-muted">{{ history.description }}</p>
 	</Card>
 </template>

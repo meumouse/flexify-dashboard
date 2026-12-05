@@ -33,7 +33,7 @@ const field = useFieldContext();
 const inputId = computed(() => props.id ?? field?.id);
 const input = ref<HTMLInputElement | null>(null);
 const focused = ref(false);
-const boxSize = computed(() => ({ sm: 'h-10 text-theme-md', md: 'h-12 text-theme-lg', lg: 'h-14 text-theme-xl' })[props.size]);
+const boxSize = computed(() => ({ sm: 'fd:h-10 fd:text-theme-md', md: 'fd:h-12 fd:text-theme-lg', lg: 'fd:h-14 fd:text-theme-xl' })[props.size]);
 /** Box the next digit goes into (the last one once full). */
 const current = computed(() => Math.min(model.value.length, props.length - 1));
 
@@ -63,25 +63,25 @@ defineExpose({
 </script>
 
 <template>
-  <div class="relative w-full" data-fd-component="input" data-fd-variant="otp">
-    <div aria-hidden="true" class="grid gap-2" :style="{ gridTemplateColumns: `repeat(${length}, minmax(0, 1fr))` }">
+  <div class="fd:relative fd:w-full" data-fd-component="input" data-fd-variant="otp">
+    <div aria-hidden="true" class="fd:grid fd:gap-2" :style="{ gridTemplateColumns: `repeat(${length}, minmax(0, 1fr))` }">
       <div
         v-for="index in length"
         :key="index"
         :class="[
           boxSize,
-          'flex items-center justify-center rounded-lg border bg-(--fd-ui-input-bg) font-semibold tabular-nums text-(--fd-ui-input-text)',
-          'transition-colors duration-(--fd-ui-duration)',
+          'fd:flex fd:items-center fd:justify-center fd:rounded-lg fd:border fd:bg-(--fd-ui-input-bg) fd:font-semibold fd:tabular-nums fd:text-(--fd-ui-input-text)',
+          'fd:transition-colors fd:duration-(--fd-ui-duration)',
           field?.invalid.value
-            ? 'border-ui-danger'
+            ? 'fd:border-ui-danger'
             : focused && index - 1 === current
-              ? 'border-2 border-(--fd-ui-input-focus-border)'
-              : 'border-(--fd-ui-input-border)',
-          disabled ? 'opacity-60' : '',
+              ? 'fd:border-2 fd:border-(--fd-ui-input-focus-border)'
+              : 'fd:border-(--fd-ui-input-border)',
+          disabled ? 'fd:opacity-60' : '',
         ]"
       >
         <template v-if="model[index - 1]">{{ model[index - 1] }}</template>
-        <span v-else-if="focused && index - 1 === current" class="h-5 w-px animate-pulse bg-(--fd-ui-input-text)" />
+        <span v-else-if="focused && index - 1 === current" class="fd:h-5 fd:w-px fd:animate-pulse fd:bg-(--fd-ui-input-text)" />
       </div>
     </div>
     <input
@@ -100,7 +100,7 @@ defineExpose({
       :aria-invalid="field?.invalid.value || undefined"
       :aria-describedby="field?.describedBy.value"
       :aria-label="ariaLabel"
-      class="absolute inset-0 size-full cursor-text border-0 bg-transparent text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
+      class="fd:absolute fd:inset-0 fd:size-full fd:cursor-text fd:border-0 fd:bg-transparent fd:text-transparent fd:caret-transparent fd:opacity-0 fd:outline-none fd:disabled:cursor-not-allowed"
       @input="onInput"
       @focus="(focused = true), toEnd()"
       @blur="focused = false"

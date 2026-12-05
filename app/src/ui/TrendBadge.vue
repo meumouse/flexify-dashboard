@@ -22,14 +22,14 @@ const text = computed(() => {
   <span
     v-if="value !== null"
     :class="[
-      'inline-flex w-fit items-center gap-0.5 rounded-full px-2 py-0.5 text-theme-xs font-medium tabular-nums',
-      good ? 'bg-(--fd-ui-trend-up-bg) text-(--fd-ui-trend-up-text)' : 'bg-(--fd-ui-trend-down-bg) text-(--fd-ui-trend-down-text)',
+      'fd:inline-flex fd:w-fit fd:items-center fd:gap-0.5 fd:rounded-full fd:px-2 fd:py-0.5 fd:text-theme-xs fd:font-medium fd:tabular-nums',
+      good ? 'fd:bg-(--fd-ui-trend-up-bg) fd:text-(--fd-ui-trend-up-text)' : 'fd:bg-(--fd-ui-trend-down-bg) fd:text-(--fd-ui-trend-down-text)',
     ]"
     data-fd-component="trend-badge"
   >
     <Icon :icon="up ? 'arrow-up' : 'arrow-down'" :size="14" />
     <!-- A plain span cannot carry aria-label: the words are in the text, for assistive technology only. -->
     <span aria-hidden="true">{{ text.slice(1) }}</span>
-    <span class="sr-only">{{ sprintf(up ? __('Up %s') : __('Down %s'), text.slice(1)) }}</span>
+    <span class="fd:sr-only">{{ sprintf(up ? __('Up %s') : __('Down %s'), text.slice(1)) }}</span>
   </span>
 </template>

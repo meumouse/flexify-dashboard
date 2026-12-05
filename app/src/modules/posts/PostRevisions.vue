@@ -127,58 +127,58 @@ async function askThenRestore(): Promise<void> {
 	}
 }
 
-const LINE = { same: 'text-ui-muted', added: 'bg-(--fd-ui-notice-success-bg) text-ui-text', removed: 'bg-(--fd-ui-notice-error-bg) text-ui-text line-through decoration-ui-danger/60' } as const;
+const LINE = { same: 'fd:text-ui-muted', added: 'fd:bg-(--fd-ui-notice-success-bg) fd:text-ui-text', removed: 'fd:bg-(--fd-ui-notice-error-bg) fd:text-ui-text fd:line-through fd:decoration-ui-danger/60' } as const;
 const SIGN = { same: ' ', added: '+', removed: '−' } as const;
 </script>
 
 <template>
 	<PageHeader :title="title ? sprintf(__('Revisions of “%s”'), title) : __('Revisions')" :description="list.length ? sprintf(__('%s version(s) kept'), String(list.length)) : ''" back @back="goBack('/')">
 		<template v-if="selected" #actions>
-			<Button icon="history" class="max-sm:min-h-11" :loading="restore.isLoading.value" :disabled="selectedIndex === 0" @click="askThenRestore">{{ __('Restore this revision') }}</Button>
+			<Button icon="history" class="fd:max-sm:min-h-11" :loading="restore.isLoading.value" :disabled="selectedIndex === 0" @click="askThenRestore">{{ __('Restore this revision') }}</Button>
 		</template>
 	</PageHeader>
 
-	<Notice v-if="revisions.error.value" tone="error" class="mt-6">{{ errorMessage(revisions.error.value) }}</Notice>
+	<Notice v-if="revisions.error.value" tone="error" class="fd:mt-6">{{ errorMessage(revisions.error.value) }}</Notice>
 
-	<div v-else-if="revisions.isPending.value" class="mt-6 flex flex-col gap-3">
+	<div v-else-if="revisions.isPending.value" class="fd:mt-6 fd:flex fd:flex-col fd:gap-3">
 		<Skeleton v-for="index in 4" :key="index" height="3.5rem" rounded="card" />
 	</div>
 
-	<Card v-else-if="!list.length" class="mt-6">
+	<Card v-else-if="!list.length" class="fd:mt-6">
 		<EmptyState icon="history" :title="__('No revisions')" :description="__('WordPress keeps a version each time this content is saved with changes. There is none yet.')" />
 	</Card>
 
-	<div v-else class="mt-6 grid gap-6 @container lg:grid-cols-[20rem_minmax(0,1fr)]">
+	<div v-else class="fd:mt-6 fd:grid fd:gap-6 fd:@container fd:lg:grid-cols-[20rem_minmax(0,1fr)]">
 		<Card flush :title="__('Versions')">
-			<ol class="flex max-h-[32rem] flex-col gap-1 overflow-y-auto p-2" data-testid="revision-list">
+			<ol class="fd:flex fd:max-h-[32rem] fd:flex-col fd:gap-1 fd:overflow-y-auto fd:p-2" data-testid="revision-list">
 				<li v-for="(revision, index) in list" :key="revision.id">
 					<button
 						type="button"
 						:aria-current="revision.id === selectedId ? 'true' : undefined"
-						:class="['flex min-h-11 w-full flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-ui-primary', revision.id === selectedId ? 'bg-ui-primary/10' : 'hover:bg-ui-surface-muted']"
+						:class="['fd:flex fd:min-h-11 fd:w-full fd:flex-col fd:items-start fd:gap-0.5 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary', revision.id === selectedId ? 'fd:bg-ui-primary/10' : 'fd:hover:bg-ui-surface-muted']"
 						@click="selectedId = revision.id"
 					>
-						<span class="flex items-center gap-2 text-theme-sm font-medium text-ui-text">
+						<span class="fd:flex fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">
 							{{ dateTimeText(revision.date) }}
 							<Badge v-if="index === 0" tone="info">{{ __('Current') }}</Badge>
 						</span>
 						<!-- On the tinted background of the selected row the muted tone falls under 4.5:1. -->
-						<span :class="['text-theme-xs', revision.id === selectedId ? 'text-ui-text' : 'text-ui-muted']">{{ authorName(revision.author) }}</span>
+						<span :class="['fd:text-theme-xs', revision.id === selectedId ? 'fd:text-ui-text' : 'fd:text-ui-muted']">{{ authorName(revision.author) }}</span>
 					</button>
 				</li>
 			</ol>
 		</Card>
 
 		<Card :title="previous ? __('What this version changed') : __('The first version kept')" :description="previous ? sprintf(__('Compared with the version of %s.'), dateTimeText(previous.date)) : ''">
-			<p v-if="unchanged && previous" class="text-theme-sm text-ui-muted">{{ __('Nothing in the title, content or excerpt changed in this version.') }}</p>
-			<div v-else class="flex flex-col gap-5" data-testid="revision-diff">
+			<p v-if="unchanged && previous" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Nothing in the title, content or excerpt changed in this version.') }}</p>
+			<div v-else class="fd:flex fd:flex-col fd:gap-5" data-testid="revision-diff">
 				<section v-for="section in sections" :key="section.label">
-					<h3 class="mb-2 font-medium text-ui-text">{{ section.label }}</h3>
-					<div class="overflow-x-auto rounded-xl border border-ui-border">
-						<p v-for="(line, index) in section.lines" :key="index" :class="['flex gap-2 px-3 py-1 font-mono text-theme-xs', LINE[line.type]]">
-							<span class="shrink-0 select-none" aria-hidden="true">{{ SIGN[line.type] }}</span>
-							<span class="sr-only">{{ line.type === 'added' ? __('Added:') : line.type === 'removed' ? __('Removed:') : '' }}</span>
-							<span class="whitespace-pre-wrap break-words">{{ line.text || ' ' }}</span>
+					<h3 class="fd:mb-2 fd:font-medium fd:text-ui-text">{{ section.label }}</h3>
+					<div class="fd:overflow-x-auto fd:rounded-xl fd:border fd:border-ui-border">
+						<p v-for="(line, index) in section.lines" :key="index" :class="['fd:flex fd:gap-2 fd:px-3 fd:py-1 fd:font-mono fd:text-theme-xs', LINE[line.type]]">
+							<span class="fd:shrink-0 fd:select-none" aria-hidden="true">{{ SIGN[line.type] }}</span>
+							<span class="fd:sr-only">{{ line.type === 'added' ? __('Added:') : line.type === 'removed' ? __('Removed:') : '' }}</span>
+							<span class="fd:whitespace-pre-wrap fd:break-words">{{ line.text || ' ' }}</span>
 						</p>
 					</div>
 				</section>

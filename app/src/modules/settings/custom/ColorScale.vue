@@ -35,8 +35,8 @@ function build(value: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-3">
-		<div class="flex flex-wrap items-end gap-2">
+	<div class="fd:flex fd:flex-col fd:gap-3">
+		<div class="fd:flex fd:flex-wrap fd:items-end fd:gap-2">
 			<!-- The row already shows the setting's name; the field says what it takes. -->
 			<FormField :label="__('Hex value')">
 				<ColorPicker :model-value="base" @update:model-value="build" />
@@ -44,10 +44,10 @@ function build(value: string): void {
 			<Button variant="ghost" size="sm" icon="refresh-cw" @click="build(base)">{{ __('Rebuild the scale') }}</Button>
 		</div>
 
-		<ul v-if="scale.length" class="flex flex-wrap gap-1" :aria-label="__('Colour scale')">
-			<li v-for="entry in scale" :key="String(entry.step)" class="flex flex-col items-center gap-1">
-				<span class="size-8 rounded-lg border border-ui-border" :style="{ background: entry.color }" :title="`${entry.step}: ${entry.color}`" />
-				<span class="text-theme-2xs text-ui-muted">{{ entry.step }}</span>
+		<ul v-if="scale.length" class="fd:flex fd:flex-wrap fd:gap-1" :aria-label="__('Colour scale')">
+			<li v-for="entry in scale" :key="String(entry.step)" class="fd:flex fd:flex-col fd:items-center fd:gap-1">
+				<span class="fd:size-8 fd:rounded-lg fd:border fd:border-ui-border" :style="{ background: entry.color }" :title="`${entry.step}: ${entry.color}`" />
+				<span class="fd:text-theme-2xs fd:text-ui-muted">{{ entry.step }}</span>
 			</li>
 		</ul>
 	</div>

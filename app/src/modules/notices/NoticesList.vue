@@ -68,38 +68,38 @@ async function onAction(notice: Notice, id: string): Promise<void> {
 <template>
 	<PageHeader :title="__('Admin notices')" :description="sprintf(__('%s notice(s)'), String(total))">
 		<template #actions>
-			<Button icon="plus" to="/notice/new" class="max-sm:h-11">{{ __('Add notice') }}</Button>
+			<Button icon="plus" to="/notice/new" class="fd:max-sm:h-11">{{ __('Add notice') }}</Button>
 		</template>
 	</PageHeader>
 
-	<Card flush class="mt-6">
-		<div class="p-4">
-			<SearchBox :model-value="filters.search" :label="__('Search notices')" class="w-full sm:max-w-xs" @update:model-value="(search: string) => setFilters({ search, page: 1 })" />
+	<Card flush class="fd:mt-6">
+		<div class="fd:p-4">
+			<SearchBox :model-value="filters.search" :label="__('Search notices')" class="fd:w-full fd:sm:max-w-xs" @update:model-value="(search: string) => setFilters({ search, page: 1 })" />
 		</div>
 
-		<div class="@container border-t border-ui-border">
+		<div class="fd:@container fd:border-t fd:border-ui-border">
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="notices.isPending.value" :error="notices.error.value" :caption="__('Admin notices')">
 				<template #cell-title="{ row }">
-					<RouterLink :to="`/notice/${row.id}`" class="flex min-h-11 min-w-0 items-start gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-ui-primary">
-						<Icon :icon="typeOf(row).icon" :class="['mt-0.5 shrink-0', typeOf(row).tone]" :label="typeOf(row).label" />
-						<span class="min-w-0">
-							<span class="block truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(row.title.rendered) || __('(No title)') }}</span>
-							<span class="line-clamp-1 text-theme-xs text-ui-muted">{{ htmlToText(row.content.rendered) }}</span>
+					<RouterLink :to="`/notice/${row.id}`" class="fd:flex fd:min-h-11 fd:min-w-0 fd:items-start fd:gap-3 fd:rounded-lg fd:text-left fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary">
+						<Icon :icon="typeOf(row).icon" :class="['fd:mt-0.5 fd:shrink-0', typeOf(row).tone]" :label="typeOf(row).label" />
+						<span class="fd:min-w-0">
+							<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(row.title.rendered) || __('(No title)') }}</span>
+							<span class="fd:line-clamp-1 fd:text-theme-xs fd:text-ui-muted">{{ htmlToText(row.content.rendered) }}</span>
 						</span>
 					</RouterLink>
 				</template>
 				<template #cell-roles="{ row }">
-					<span v-if="roleSlugs(row.meta?.roles).length" class="inline-flex flex-wrap justify-end gap-1.5 @3xl:justify-start">
+					<span v-if="roleSlugs(row.meta?.roles).length" class="fd:inline-flex fd:flex-wrap fd:justify-end fd:gap-1.5 fd:@3xl:justify-start">
 						<Badge v-for="slug in roleSlugs(row.meta?.roles)" :key="slug" tone="info">{{ roleName(slug) }}</Badge>
 					</span>
-					<span v-else class="text-theme-sm text-ui-muted">{{ __('Everyone') }}</span>
+					<span v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('Everyone') }}</span>
 				</template>
 				<template #cell-status="{ row }">
 					<Badge :tone="row.status === 'publish' ? 'success' : 'neutral'">{{ row.status === 'publish' ? __('Active') : __('Paused') }}</Badge>
 				</template>
 				<template #cell-seen="{ row }">{{ row.meta?.seen_by?.length ?? 0 }}</template>
 				<template #cell-actions="{ row }">
-					<span class="flex justify-end">
+					<span class="fd:flex fd:justify-end">
 						<Dropdown :items="actions(row)" :label="sprintf(__('Actions for %s'), htmlToText(row.title.rendered) || __('(No title)'))" sheet @select="(id: string) => onAction(row, id)" />
 					</span>
 				</template>

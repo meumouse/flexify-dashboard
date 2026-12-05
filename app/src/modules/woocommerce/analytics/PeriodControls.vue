@@ -41,11 +41,11 @@ const compares = computed(() => [
 </script>
 
 <template>
-	<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-		<FormField :label="__('Period')" class="w-full sm:w-96">
+	<div class="fd:flex fd:flex-col fd:gap-3 fd:sm:flex-row fd:sm:flex-wrap fd:sm:items-end">
+		<FormField :label="__('Period')" class="fd:w-full fd:sm:w-96">
 			<DateRangePicker :model-value="range" :presets="presets" :preset="preset === 'custom' ? '' : preset" @change="choose" />
 		</FormField>
-		<FormField :label="__('Compare with')" class="w-full sm:w-48">
+		<FormField :label="__('Compare with')" class="fd:w-full fd:sm:w-48">
 			<Select :model-value="compare" :options="compares" @update:model-value="setPeriod({ compare: $event })" />
 		</FormField>
 	</div>

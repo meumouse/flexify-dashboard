@@ -315,16 +315,16 @@ function summary(variation: VariationForm): string {
 </script>
 
 <template>
-	<div class="flex flex-col gap-4 @container">
+	<div class="fd:flex fd:flex-col fd:gap-4 fd:@container">
 		<Notice v-if="!variationAttributes.length" :title="__('No attributes used for variations')">
 			{{ __('Add attributes, mark them as “Used for variations” and save the product.') }}
 		</Notice>
 
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
 			<Button variant="outline" icon="sparkles" :loading="busy" :disabled="!variationAttributes.length" @click="generate">{{ __('Generate variations') }}</Button>
 			<Button variant="outline" icon="plus" :disabled="busy" @click="addVariation">{{ __('Add manually') }}</Button>
-			<form v-if="variations.length" class="flex w-full items-center gap-2 @2xl:ms-auto @2xl:w-auto" @submit.prevent="applyBulkPrice">
-				<div class="min-w-0 flex-1 @2xl:w-40">
+			<form v-if="variations.length" class="fd:flex fd:w-full fd:items-center fd:gap-2 fd:@2xl:ms-auto fd:@2xl:w-auto" @submit.prevent="applyBulkPrice">
+				<div class="fd:min-w-0 fd:flex-1 fd:@2xl:w-40">
 					<Input v-model="bulkPrice" inputmode="decimal" :placeholder="sprintf(__('Price for all (%s)'), woo.currency.symbol)" :aria-label="__('Regular price for all variations')" />
 				</div>
 				<Button type="submit" variant="outline" :disabled="bulkPrice === ''">{{ __('Apply') }}</Button>
@@ -333,30 +333,30 @@ function summary(variation: VariationForm): string {
 
 		<Skeleton v-if="loading" :lines="3" height="4rem" />
 		<EmptyState v-else-if="!variations.length" icon="layers" :title="__('No variations yet')" :description="__('Generate variations from the attributes or add them one by one.')" />
-		<ul v-else class="divide-y divide-ui-border overflow-hidden rounded-xl border border-ui-border" :aria-label="__('Variations')">
+		<ul v-else class="fd:divide-y fd:divide-ui-border fd:overflow-hidden fd:rounded-xl fd:border fd:border-ui-border" :aria-label="__('Variations')">
 			<li v-for="variation in variations" :key="variation.id">
-				<div class="flex items-center gap-3 px-3 py-3">
-					<button type="button" class="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-ui-primary" :aria-label="sprintf(__('Choose the image of %s'), variationTitle(variation))" @click="chooseImage(variation)">
-						<Thumb :src="variation.image?.src" size="size-11" />
+				<div class="fd:flex fd:items-center fd:gap-3 fd:px-3 fd:py-3">
+					<button type="button" class="fd:shrink-0 fd:rounded-lg fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary" :aria-label="sprintf(__('Choose the image of %s'), variationTitle(variation))" @click="chooseImage(variation)">
+						<Thumb :src="variation.image?.src" size="fd:size-11" />
 					</button>
 					<button
 						type="button"
-						class="min-h-11 min-w-0 flex-1 text-left"
+						class="fd:min-h-11 fd:min-w-0 fd:flex-1 fd:text-left"
 						:aria-expanded="expanded === variation.id"
 						:aria-controls="`fd-variation-${variation.id}`"
 						@click="expanded = expanded === variation.id ? null : variation.id"
 					>
-						<span class="flex items-center gap-2 truncate font-medium text-ui-text">
+						<span class="fd:flex fd:items-center fd:gap-2 fd:truncate fd:font-medium fd:text-ui-text">
 							{{ variationTitle(variation) }}
-							<span v-if="dirtyIds.has(variation.id)" class="size-1.5 shrink-0 rounded-full bg-ui-warning" :title="__('Unsaved changes')" />
+							<span v-if="dirtyIds.has(variation.id)" class="fd:size-1.5 fd:shrink-0 fd:rounded-full fd:bg-ui-warning" :title="__('Unsaved changes')" />
 						</span>
-						<span :class="['block truncate text-theme-xs', variation.regular_price ? 'text-ui-muted' : 'text-ui-warning']">{{ summary(variation) }}</span>
+						<span :class="['fd:block fd:truncate fd:text-theme-xs', variation.regular_price ? 'fd:text-ui-muted' : 'fd:text-ui-warning']">{{ summary(variation) }}</span>
 					</button>
 					<Badge v-if="!variation.enabled">{{ __('Disabled') }}</Badge>
 					<IconButton icon="trash" :label="sprintf(__('Delete %s'), variationTitle(variation))" @click="removeVariation(variation)" />
 				</div>
 
-				<div v-if="expanded === variation.id" :id="`fd-variation-${variation.id}`" class="grid gap-4 border-t border-ui-border bg-ui-surface-muted/50 p-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+				<div v-if="expanded === variation.id" :id="`fd-variation-${variation.id}`" class="fd:grid fd:gap-4 fd:border-t fd:border-ui-border fd:bg-ui-surface-muted/50 fd:p-4 fd:@xl:grid-cols-2 fd:@4xl:grid-cols-3">
 					<FormField v-for="attribute in variationAttributes" :key="attribute.id || attribute.name" :label="attributeLabel(attribute)">
 						<Select
 							:model-value="attributeValue(variation, attribute)"
@@ -380,24 +380,24 @@ function summary(variation: VariationForm): string {
 					<FormField v-else :label="__('Stock status')">
 						<Select :model-value="variation.stock_status" :options="woo.stockStatuses" @update:model-value="patch(variation.id, { stock_status: $event })" />
 					</FormField>
-					<div class="@xl:col-span-2 @4xl:col-span-3">
+					<div class="fd:@xl:col-span-2 fd:@4xl:col-span-3">
 						<FormField :label="__('Description')"><Input :model-value="variation.description" @update:model-value="patch(variation.id, { description: String($event) })" /></FormField>
 					</div>
-					<div class="grid gap-3 @xl:col-span-2 @xl:grid-cols-2 @4xl:col-span-3 @4xl:grid-cols-4">
+					<div class="fd:grid fd:gap-3 fd:@xl:col-span-2 fd:@xl:grid-cols-2 fd:@4xl:col-span-3 fd:@4xl:grid-cols-4">
 						<FormField :label="__('Enabled')" inline><Switch :model-value="variation.enabled" @update:model-value="patch(variation.id, { enabled: $event })" /></FormField>
 						<FormField :label="__('Track stock')" inline><Switch :model-value="variation.manage_stock" @update:model-value="patch(variation.id, { manage_stock: $event })" /></FormField>
 						<FormField :label="__('Virtual')" inline><Switch :model-value="variation.virtual" @update:model-value="patch(variation.id, { virtual: $event })" /></FormField>
 						<FormField :label="__('Downloadable')" inline><Switch :model-value="variation.downloadable" @update:model-value="patch(variation.id, { downloadable: $event })" /></FormField>
 					</div>
 
-					<div v-if="variation.downloadable" class="flex flex-col gap-3 rounded-xl border border-ui-border p-4 @xl:col-span-2 @4xl:col-span-3">
-						<h4 class="text-theme-sm font-medium text-ui-text">{{ __('Downloadable files') }}</h4>
-						<div v-for="(file, fileIndex) in variation.downloads" :key="fileIndex" class="grid items-end gap-3 @xl:grid-cols-[1fr_2fr_auto]">
+					<div v-if="variation.downloadable" class="fd:flex fd:flex-col fd:gap-3 fd:rounded-xl fd:border fd:border-ui-border fd:p-4 fd:@xl:col-span-2 fd:@4xl:col-span-3">
+						<h4 class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Downloadable files') }}</h4>
+						<div v-for="(file, fileIndex) in variation.downloads" :key="fileIndex" class="fd:grid fd:items-end fd:gap-3 fd:@xl:grid-cols-[1fr_2fr_auto]">
 							<FormField :label="__('File name')"><Input :model-value="file.name" @update:model-value="setDownload(variation, fileIndex, { name: String($event) })" /></FormField>
 							<FormField :label="__('File URL')">
 								<Input :model-value="file.file" type="url" :placeholder="URL_PLACEHOLDER" @update:model-value="setDownload(variation, fileIndex, { file: String($event) })" />
 							</FormField>
-							<div class="flex gap-1">
+							<div class="fd:flex fd:gap-1">
 								<IconButton icon="paperclip" :label="__('Choose file')" variant="outline" @click="chooseDownloadFile(variation, fileIndex)" />
 								<IconButton
 									icon="trash"
@@ -406,7 +406,7 @@ function summary(variation: VariationForm): string {
 								/>
 							</div>
 						</div>
-						<div class="flex flex-wrap items-end gap-3">
+						<div class="fd:flex fd:flex-wrap fd:items-end fd:gap-3">
 							<Button size="sm" variant="outline" icon="plus" @click="patch(variation.id, { downloads: [...variation.downloads, { id: '', name: '', file: '' }] })">{{ __('Add file') }}</Button>
 							<FormField :label="__('Download limit')">
 								<Input :model-value="variation.download_limit" type="number" min="0" step="1" :placeholder="__('Unlimited')" @update:model-value="patch(variation.id, { download_limit: String($event) })" />

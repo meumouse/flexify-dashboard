@@ -46,9 +46,9 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-	<form class="flex flex-col gap-6" novalidate @submit.prevent="save">
+	<form class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 		<Card :title="__('Site visibility')" :description="__('Choose who can see the store while it is being set up.')">
-			<div class="flex flex-col gap-5">
+			<div class="fd:flex fd:flex-col fd:gap-5">
 				<FormField :label="__('Visibility')" group>
 					<RadioGroup v-model="mode" :options="modes" />
 				</FormField>

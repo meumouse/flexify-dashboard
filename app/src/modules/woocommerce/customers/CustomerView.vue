@@ -194,7 +194,7 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="title" back @back="goBack('/')">
 			<template v-if="userId" #actions>
 				<Button variant="outline" icon="user" :href="`${woo.data.urls.user_edit}?user_id=${userId}`">{{ __('WordPress profile') }}</Button>
@@ -204,18 +204,18 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 		<template v-if="!isNew">
 			<Notice v-if="stats.error.value" tone="error">{{ errorMessage(stats.error.value) }}</Notice>
 			<Skeleton v-else-if="stats.isPending.value" height="6rem" rounded="card" />
-			<div v-else-if="stats.data.value" class="flex flex-wrap items-center gap-4">
+			<div v-else-if="stats.data.value" class="fd:flex fd:flex-wrap fd:items-center fd:gap-4">
 				<Avatar :src="customer.data.value?.avatar_url" :name="title" :size="56" />
-				<div class="min-w-0 flex-1">
-					<p class="flex flex-wrap items-center gap-2 text-theme-sm text-ui-muted">
+				<div class="fd:min-w-0 fd:flex-1">
+					<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:text-theme-sm fd:text-ui-muted">
 						<span>{{ stats.data.value.email }}</span>
 						<Badge :tone="stats.data.value.user_id ? 'info' : 'neutral'">{{ stats.data.value.user_id ? __('Registered') : __('Guest') }}</Badge>
 					</p>
-					<p class="text-theme-xs text-ui-muted">{{ customerLocation(stats.data.value) }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ customerLocation(stats.data.value) }}</p>
 				</div>
 			</div>
 
-			<div v-if="stats.data.value" class="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
+			<div v-if="stats.data.value" class="fd:grid fd:grid-cols-2 fd:gap-4 fd:@3xl:grid-cols-4">
 				<StatTile :label="__('Orders')" :value="Number(stats.data.value.orders_count).toLocaleString()" />
 				<StatTile :label="__('Total spend')" :value="woo.price(stats.data.value.total_spend)" />
 				<StatTile :label="__('Average order')" :value="woo.price(stats.data.value.avg_order_value)" />
@@ -223,10 +223,10 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 			</div>
 		</template>
 
-		<form v-if="editable" class="flex flex-col gap-6" novalidate @submit.prevent="save">
+		<form v-if="editable" class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 			<Card :title="__('Account')">
 				<Skeleton v-if="userId && customer.isPending.value" height="8rem" />
-				<div v-else class="grid gap-4 @xl:grid-cols-2">
+				<div v-else class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 					<FormField :label="__('E-mail')" :error="errors.email" required><Input v-model="form.email" type="email" autocomplete="off" /></FormField>
 					<FormField v-if="isNew" :label="__('Username')" :hint="__('Leave empty to make one from the e-mail.')"><Input v-model="form.username" autocomplete="off" /></FormField>
 					<FormField :label="__('First name')"><Input v-model="form.first_name" autocomplete="off" /></FormField>
@@ -243,7 +243,7 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 					]"
 					:label="__('Address')"
 				>
-					<div class="pt-4">
+					<div class="fd:pt-4">
 						<AddressFields v-if="addressTab === 'billing'" v-model="form.billing" type="billing" />
 						<AddressFields v-else v-model="form.shipping" type="shipping" />
 					</div>
@@ -264,12 +264,12 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 				</template>
 				<Skeleton v-if="orders.isPending.value" height="6rem" />
 				<EmptyState v-else-if="!orders.data.value?.length" icon="cart" :title="__('No orders yet')" />
-				<ul v-else class="divide-y divide-ui-border text-theme-sm" :aria-label="__('Latest orders')">
-					<li v-for="order in orders.data.value" :key="order.id" class="flex flex-wrap items-center gap-3 py-2.5">
-						<Link :href="orderUrl(order)" class="font-medium">{{ `#${order.number}` }}</Link>
+				<ul v-else class="fd:divide-y fd:divide-ui-border fd:text-theme-sm" :aria-label="__('Latest orders')">
+					<li v-for="order in orders.data.value" :key="order.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-2.5">
+						<Link :href="orderUrl(order)" class="fd:font-medium">{{ `#${order.number}` }}</Link>
 						<Badge :tone="'neutral'">{{ woo.orderStatus(order.status).label }}</Badge>
-						<span class="text-ui-muted">{{ formatDate(order.date_created) }}</span>
-						<span class="ms-auto font-medium tabular-nums">{{ woo.price(order.total) }}</span>
+						<span class="fd:text-ui-muted">{{ formatDate(order.date_created) }}</span>
+						<span class="fd:ms-auto fd:font-medium fd:tabular-nums">{{ woo.price(order.total) }}</span>
 					</li>
 				</ul>
 			</Card>
@@ -278,12 +278,12 @@ const orderUrl = (order: Order) => `${woo.data.urls.orders ?? ''}#/order/${order
 
 			<Card v-if="userId" :title="__('Downloads')">
 				<Skeleton v-if="downloads.isPending.value" height="4rem" />
-				<p v-else-if="!downloads.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('No downloads.') }}</p>
-				<ul v-else class="divide-y divide-ui-border text-theme-sm" :aria-label="__('Downloads')">
-					<li v-for="download in downloads.data.value" :key="download.download_id" class="flex flex-wrap gap-2 py-2.5">
-						<span class="font-medium text-ui-text">{{ htmlToText(download.product_name) }}</span>
-						<span class="text-ui-muted">{{ download.download_name }}</span>
-						<span class="ms-auto text-ui-muted">{{ sprintf(__('Downloads left: %s'), download.downloads_remaining || __('Unlimited')) }}</span>
+				<p v-else-if="!downloads.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No downloads.') }}</p>
+				<ul v-else class="fd:divide-y fd:divide-ui-border fd:text-theme-sm" :aria-label="__('Downloads')">
+					<li v-for="download in downloads.data.value" :key="download.download_id" class="fd:flex fd:flex-wrap fd:gap-2 fd:py-2.5">
+						<span class="fd:font-medium fd:text-ui-text">{{ htmlToText(download.product_name) }}</span>
+						<span class="fd:text-ui-muted">{{ download.download_name }}</span>
+						<span class="fd:ms-auto fd:text-ui-muted">{{ sprintf(__('Downloads left: %s'), download.downloads_remaining || __('Unlimited')) }}</span>
 					</li>
 				</ul>
 			</Card>

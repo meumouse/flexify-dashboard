@@ -95,13 +95,13 @@ async function run(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Export products')" :description="__('A CSV file with the products, in the format WooCommerce imports.')" back @back="goBack('/')" />
 
 		<Notice v-if="!woo.data.transfer" tone="warning">{{ __('You are not allowed to export products.') }}</Notice>
-		<form v-else class="flex flex-col gap-6" novalidate @submit.prevent="run">
+		<form v-else class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="run">
 			<Card :title="__('What to export')">
-				<div class="flex flex-col gap-5">
+				<div class="fd:flex fd:flex-col fd:gap-5">
 					<FormField :label="__('Product types')" :hint="__('Leave empty to export every type.')">
 						<EntityPicker v-model="types" :options="typeOptions" :placeholder="__('Add a type…')" :disabled="running" />
 					</FormField>
@@ -113,12 +113,12 @@ async function run(): Promise<void> {
 			</Card>
 
 			<Card>
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<Progress v-if="running || percentage" :value="percentage" :label="sprintf(__('Exported %d%%'), percentage)" />
 					<Notice v-if="error" tone="error">{{ error }}</Notice>
-					<p v-if="fileUrl" class="text-theme-sm text-ui-muted">
+					<p v-if="fileUrl" class="fd:text-theme-sm fd:text-ui-muted">
 						{{ __('The file is ready.') }}
-						<a :href="fileUrl" class="text-ui-primary underline">{{ __('Download it again') }}</a>
+						<a :href="fileUrl" class="fd:text-ui-primary fd:underline">{{ __('Download it again') }}</a>
 					</p>
 					<ActionBar>
 						<Button type="submit" icon="arrow-in-down-square-half" :loading="running">{{ __('Generate CSV') }}</Button>

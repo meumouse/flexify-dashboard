@@ -46,11 +46,11 @@ async function dismiss(note: Note): Promise<void> {
 	<CardState v-if="notes.isPending.value" state="loading" :rows="3" />
 	<CardState v-else-if="notes.error.value" state="error" />
 	<CardState v-else-if="!notes.data.value?.length" state="empty" icon="bell" :message="__('Nothing new from WooCommerce.')" />
-	<ul v-else class="flex flex-col divide-y divide-ui-border" :aria-label="__('Store inbox')">
-		<li v-for="note in notes.data.value" :key="note.id" class="flex flex-col gap-2 py-3">
-			<p class="font-medium text-ui-text">{{ htmlToText(note.title) }}</p>
-			<p class="line-clamp-3 text-theme-sm text-ui-muted">{{ htmlToText(note.content) }}</p>
-			<div class="flex flex-wrap gap-2">
+	<ul v-else class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border" :aria-label="__('Store inbox')">
+		<li v-for="note in notes.data.value" :key="note.id" class="fd:flex fd:flex-col fd:gap-2 fd:py-3">
+			<p class="fd:font-medium fd:text-ui-text">{{ htmlToText(note.title) }}</p>
+			<p class="fd:line-clamp-3 fd:text-theme-sm fd:text-ui-muted">{{ htmlToText(note.content) }}</p>
+			<div class="fd:flex fd:flex-wrap fd:gap-2">
 				<Button v-for="action in note.actions.filter((item) => item.url)" :key="action.id" size="sm" :variant="action.primary ? 'primary' : 'outline'" :href="action.url">
 					{{ htmlToText(action.label) }}
 				</Button>

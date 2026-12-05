@@ -98,7 +98,7 @@ const editUrl = (row: StockRow) => `#/product/${row.parent_id || row.id}`;
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Stock')" :description="__('Products that need restocking, and the quantity changed on the spot.')" back @back="goBack('/')" />
 
 		<ListPanel
@@ -116,14 +116,14 @@ const editUrl = (row: StockRow) => `#/product/${row.parent_id || row.id}`;
 
 			<Table :columns="columns" :rows="report.data.value?.items ?? []" row-key="id" :loading="report.isPending.value" :error="report.error.value" :caption="__('Stock')">
 				<template #cell-name="{ row }">
-					<Link :href="editUrl(row)" class="font-medium">{{ productName(row) }}</Link>
+					<Link :href="editUrl(row)" class="fd:font-medium">{{ productName(row) }}</Link>
 				</template>
 				<template #cell-sku="{ row }">{{ row.sku || '—' }}</template>
 				<template #cell-stock_status="{ row }">
 					<Badge :tone="tone(row.stock_status)">{{ statusLabel(row.stock_status) }}</Badge>
 				</template>
 				<template #cell-stock_quantity="{ row }">
-					<form class="ms-auto flex max-w-44 items-center justify-end gap-1" novalidate @submit.prevent="saveQuantity(row)">
+					<form class="fd:ms-auto fd:flex fd:max-w-44 fd:items-center fd:justify-end fd:gap-1" novalidate @submit.prevent="saveQuantity(row)">
 						<Input
 							:model-value="drafts[row.id] ?? (row.stock_quantity === null ? '' : String(row.stock_quantity))"
 							type="number"

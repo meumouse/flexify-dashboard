@@ -29,49 +29,49 @@ function setActive(active: boolean): void {
 </script>
 
 <template>
-	<li class="flex min-w-0 flex-col rounded-2xl border border-ui-border bg-ui-surface" :data-fd-extension="extension.slug">
-		<div class="flex flex-1 flex-col gap-3 p-5">
-			<div class="flex items-start justify-between gap-3">
-				<img v-if="extension.logo_url" :src="extension.logo_url" alt="" class="size-12 shrink-0 rounded-xl object-cover" width="48" height="48" loading="lazy" />
-				<span v-else class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ui-primary/10 text-theme-sm font-semibold text-ui-primary-hover" aria-hidden="true">
+	<li class="fd:flex fd:min-w-0 fd:flex-col fd:rounded-2xl fd:border fd:border-ui-border fd:bg-ui-surface" :data-fd-extension="extension.slug">
+		<div class="fd:flex fd:flex-1 fd:flex-col fd:gap-3 fd:p-5">
+			<div class="fd:flex fd:items-start fd:justify-between fd:gap-3">
+				<img v-if="extension.logo_url" :src="extension.logo_url" alt="" class="fd:size-12 fd:shrink-0 fd:rounded-xl fd:object-cover" width="48" height="48" loading="lazy" />
+				<span v-else class="fd:flex fd:size-12 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-xl fd:bg-ui-primary/10 fd:text-theme-sm fd:font-semibold fd:text-ui-primary-hover" aria-hidden="true">
 					{{ initialsOf(extension.name) }}
 				</span>
-				<Link :href="page" target="_blank" muted class="inline-flex min-w-0 items-center gap-1 text-theme-xs">
-					<span class="truncate">{{ siteHost(page) }}</span>
+				<Link :href="page" target="_blank" muted class="fd:inline-flex fd:min-w-0 fd:items-center fd:gap-1 fd:text-theme-xs">
+					<span class="fd:truncate">{{ siteHost(page) }}</span>
 					<Icon icon="arrow-up-right" :size="14" />
 				</Link>
 			</div>
 
-			<div class="min-w-0">
-				<h3 class="text-theme-sm font-semibold text-ui-text">{{ extension.name }}</h3>
-				<p class="mt-1 flex flex-wrap items-center gap-2">
+			<div class="fd:min-w-0">
+				<h3 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ extension.name }}</h3>
+				<p class="fd:mt-1 fd:flex fd:flex-wrap fd:items-center fd:gap-2">
 					<Badge v-if="extension.category" tone="neutral">{{ extension.category }}</Badge>
 					<Badge :tone="extension.distribution === 'free' ? 'success' : 'info'">{{ extension.distribution === 'free' ? __('Free') : __('Licensed') }}</Badge>
-					<span v-if="extension.version" class="text-theme-xs text-ui-muted">{{ sprintf(__('Version %s'), extension.version) }}</span>
+					<span v-if="extension.version" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Version %s'), extension.version) }}</span>
 				</p>
 			</div>
 
-			<p v-if="extension.description" class="line-clamp-3 text-theme-sm text-ui-muted">{{ extension.description }}</p>
-			<p v-else-if="extension.requires || extension.requires_php" class="text-theme-xs text-ui-muted">
+			<p v-if="extension.description" class="fd:line-clamp-3 fd:text-theme-sm fd:text-ui-muted">{{ extension.description }}</p>
+			<p v-else-if="extension.requires || extension.requires_php" class="fd:text-theme-xs fd:text-ui-muted">
 				{{ sprintf(__('Requires WordPress %1$s and PHP %2$s'), extension.requires || '—', extension.requires_php || '—') }}
 			</p>
 		</div>
 
-		<div class="flex min-h-14 items-center justify-between gap-3 border-t border-ui-border px-5 py-3">
+		<div class="fd:flex fd:min-h-14 fd:items-center fd:justify-between fd:gap-3 fd:border-t fd:border-ui-border fd:px-5 fd:py-3">
 			<template v-if="extension.installed">
-				<span class="text-theme-xs text-ui-muted">{{ sprintf(__('Installed, version %s'), extension.installed_version || '—') }}</span>
-				<span class="flex items-center gap-2">
-					<span class="text-theme-xs text-ui-muted" aria-hidden="true">{{ extension.active ? __('Active') : __('Inactive') }}</span>
+				<span class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Installed, version %s'), extension.installed_version || '—') }}</span>
+				<span class="fd:flex fd:items-center fd:gap-2">
+					<span class="fd:text-theme-xs fd:text-ui-muted" aria-hidden="true">{{ extension.active ? __('Active') : __('Inactive') }}</span>
 					<Switch :model-value="extension.active" :label="sprintf(__('%s is active'), extension.name)" :disabled="switching" @update:model-value="setActive" />
 				</span>
 			</template>
 			<template v-else-if="extension.installable">
-				<span class="text-theme-xs text-ui-muted">{{ __('Not installed') }}</span>
-				<Button size="sm" icon="plus" class="max-sm:h-11" :loading="install.isLoading.value" :aria-label="sprintf(__('Install %s'), extension.name)" @click="install.mutate(extension.slug)">{{ __('Install') }}</Button>
+				<span class="fd:text-theme-xs fd:text-ui-muted">{{ __('Not installed') }}</span>
+				<Button size="sm" icon="plus" class="fd:max-sm:h-11" :loading="install.isLoading.value" :aria-label="sprintf(__('Install %s'), extension.name)" @click="install.mutate(extension.slug)">{{ __('Install') }}</Button>
 			</template>
 			<template v-else>
-				<span class="text-theme-xs text-ui-muted">{{ __('Not installed') }}</span>
-				<Button size="sm" variant="outline" icon="arrow-up-right" :href="page" target="_blank" class="max-sm:h-11" :aria-label="sprintf(__('Get it: %s on MeuMouse.com'), extension.name)">{{ __('Get it') }}</Button>
+				<span class="fd:text-theme-xs fd:text-ui-muted">{{ __('Not installed') }}</span>
+				<Button size="sm" variant="outline" icon="arrow-up-right" :href="page" target="_blank" class="fd:max-sm:h-11" :aria-label="sprintf(__('Get it: %s on MeuMouse.com'), extension.name)">{{ __('Get it') }}</Button>
 			</template>
 		</div>
 	</li>

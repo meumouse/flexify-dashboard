@@ -13,13 +13,13 @@ const swatch = computed(() => (/^#[0-9a-f]{6}$/i.test(model.value) ? model.value
 </script>
 
 <template>
-  <div class="flex items-center gap-2" data-fd-component="color-picker">
+  <div class="fd:flex fd:items-center fd:gap-2" data-fd-component="color-picker">
     <input
       type="color"
       :value="swatch"
       :disabled="disabled"
       :aria-label="model"
-      class="size-10 shrink-0 cursor-pointer rounded-lg border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) p-1"
+      class="fd:size-10 fd:shrink-0 fd:cursor-pointer fd:rounded-lg fd:border fd:border-(--fd-ui-input-border) fd:bg-(--fd-ui-input-bg) fd:p-1"
       @input="model = ($event.target as HTMLInputElement).value"
     />
     <input
@@ -29,7 +29,7 @@ const swatch = computed(() => (/^#[0-9a-f]{6}$/i.test(model.value) ? model.value
       :disabled="disabled"
       spellcheck="false"
       :aria-describedby="field?.describedBy.value"
-      class="h-10 w-32 rounded-lg border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) px-3 font-mono text-theme-xs text-(--fd-ui-input-text) focus:outline-none focus:border-2 focus:border-(--fd-ui-input-focus-border) focus:shadow-none"
+      class="fd:h-10 fd:w-32 fd:rounded-lg fd:border fd:border-(--fd-ui-input-border) fd:bg-(--fd-ui-input-bg) fd:px-3 fd:font-mono fd:text-theme-xs fd:text-(--fd-ui-input-text) fd:focus:outline-none fd:focus:border-2 fd:focus:border-(--fd-ui-input-focus-border) fd:focus:shadow-none"
     />
   </div>
 </template>

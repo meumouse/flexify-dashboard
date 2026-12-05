@@ -74,29 +74,29 @@ async function copyReport(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6" data-testid="health-info">
+	<div class="fd:flex fd:flex-col fd:gap-6" data-testid="health-info">
 		<Card>
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<p class="min-w-0 flex-1 basis-64 text-theme-sm text-ui-muted">
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-3">
+				<p class="fd:min-w-0 fd:flex-1 fd:basis-64 fd:text-theme-sm fd:text-ui-muted">
 					{{ __('The report has the configuration of the site without what is private (keys, passwords, paths of the database). It is what a support team asks for.') }}
 				</p>
-				<Button icon="copy" class="w-full sm:w-auto max-sm:min-h-11" :disabled="!screen.report" @click="copyReport">{{ __('Copy the site report') }}</Button>
+				<Button icon="copy" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :disabled="!screen.report" @click="copyReport">{{ __('Copy the site report') }}</Button>
 			</div>
 		</Card>
 
-		<SearchBox v-model="search" :label="__('Search the information')" :delay="0" class="w-full sm:w-96" />
+		<SearchBox v-model="search" :label="__('Search the information')" :delay="0" class="fd:w-full fd:sm:w-96" />
 
 		<Card v-if="!shown.length">
 			<EmptyState icon="search" :title="__('Nothing found')" :description="__('Try another search.')" />
 		</Card>
 
 		<Card v-else flush>
-			<div class="px-4 md:px-5">
+			<div class="fd:px-4 fd:md:px-5">
 				<Accordion v-for="section in shown" :key="section.id" :title="sprintf(__('%1$s (%2$d)'), section.label, section.fields.length)" :description="section.description" :open="search !== '' || opened.includes(section.id)" :data-section="section.id" @update:open="(value: boolean) => setOpen(section.id, value)">
-					<dl class="grid gap-x-6 gap-y-2 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+					<dl class="fd:grid fd:gap-x-6 fd:gap-y-2 fd:sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
 						<template v-for="field in section.fields" :key="field.id">
-							<dt class="text-theme-sm font-medium text-ui-text">{{ field.label }}</dt>
-							<dd class="whitespace-pre-wrap break-words text-theme-sm text-ui-muted max-sm:mb-2">{{ field.value || '—' }}</dd>
+							<dt class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ field.label }}</dt>
+							<dd class="fd:whitespace-pre-wrap fd:break-words fd:text-theme-sm fd:text-ui-muted fd:max-sm:mb-2">{{ field.value || '—' }}</dd>
 						</template>
 					</dl>
 				</Accordion>

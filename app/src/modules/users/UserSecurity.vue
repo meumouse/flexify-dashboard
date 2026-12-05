@@ -117,27 +117,27 @@ async function savePassword(): Promise<void> {
 
 <template>
 	<Card :title="__('Security')">
-		<div class="flex flex-col divide-y divide-ui-border">
+		<div class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border">
 			<!-- Each row wraps instead of squeezing: on a phone the button goes under the text. -->
-			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pb-4">
-				<div class="min-w-0 flex-1 basis-56">
-					<p class="text-theme-sm font-medium text-ui-text">{{ __('Password') }}</p>
-					<p class="text-theme-xs text-ui-muted">{{ __('Set a new one. The current password stops working at once.') }}</p>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3 fd:pb-4">
+				<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+					<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Password') }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Set a new one. The current password stops working at once.') }}</p>
 				</div>
-				<Button variant="outline" size="sm" icon="key" class="max-sm:h-11" @click="openPassword">{{ __('Change password') }}</Button>
+				<Button variant="outline" size="sm" icon="key" class="fd:max-sm:h-11" @click="openPassword">{{ __('Change password') }}</Button>
 			</div>
-			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4">
-				<div class="min-w-0 flex-1 basis-56">
-					<p class="text-theme-sm font-medium text-ui-text">{{ __('Password reset link') }}</p>
-					<p class="text-theme-xs text-ui-muted">{{ __('E-mail a link to choose a new password. The current one keeps working until it is used.') }}</p>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3 fd:py-4">
+				<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+					<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Password reset link') }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('E-mail a link to choose a new password. The current one keeps working until it is used.') }}</p>
 				</div>
-				<Button variant="outline" size="sm" icon="envelope" class="max-sm:h-11" :loading="sendReset.isLoading.value" @click="sendReset.mutate()">{{ __('Send reset link') }}</Button>
+				<Button variant="outline" size="sm" icon="envelope" class="fd:max-sm:h-11" :loading="sendReset.isLoading.value" @click="sendReset.mutate()">{{ __('Send reset link') }}</Button>
 			</div>
 			<UserWhatsapp :user="user" />
-			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
-				<div class="min-w-0 flex-1 basis-56">
-					<p class="text-theme-sm font-medium text-ui-text">{{ __('Active sessions') }}</p>
-					<p class="text-theme-xs text-ui-muted" data-fd-sessions>{{ sessionText }}</p>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3 fd:pt-4">
+				<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+					<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Active sessions') }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted" data-fd-sessions>{{ sessionText }}</p>
 				</div>
 				<Skeleton v-if="sessions.isPending.value" width="9rem" height="2rem" />
 				<Button
@@ -145,7 +145,7 @@ async function savePassword(): Promise<void> {
 					variant="outline"
 					size="sm"
 					icon="arrow-out-right-square-half"
-					class="max-sm:h-11"
+					class="fd:max-sm:h-11"
 					:disabled="!count"
 					:loading="signOut.isLoading.value"
 					@click="askThenSignOut"
@@ -157,8 +157,8 @@ async function savePassword(): Promise<void> {
 
 		<Modal v-model:open="passwordOpen" size="sm" :title="__('Change password')" :description="__('Copy it now: it is not shown again after saving.')">
 			<FormField :label="__('New password')" :error="password && password.length < 8 ? __('At least 8 characters.') : ''">
-				<div class="flex items-center gap-2">
-					<Input v-model="password" autocomplete="new-password" :spellcheck="false" autocapitalize="none" class="min-w-0 flex-1" />
+				<div class="fd:flex fd:items-center fd:gap-2">
+					<Input v-model="password" autocomplete="new-password" :spellcheck="false" autocapitalize="none" class="fd:min-w-0 fd:flex-1" />
 					<IconButton icon="refresh-cw" :label="__('Generate another')" variant="outline" @click="password = generatePassword()" />
 				</div>
 			</FormField>

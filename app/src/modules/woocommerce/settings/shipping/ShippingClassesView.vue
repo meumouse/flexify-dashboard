@@ -95,10 +95,10 @@ async function destroy(item: ShippingClass): Promise<void> {
 
 		<Table :columns="columns" :rows="classes.data.value ?? []" row-key="id" :loading="classes.isPending.value" :error="classes.error.value" :caption="__('Shipping classes')">
 			<template #cell-name="{ row }">
-				<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="open(row)">{{ htmlToText(row.name) }}</button>
+				<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="open(row)">{{ htmlToText(row.name) }}</button>
 			</template>
 			<template #cell-description="{ row }">{{ row.description || '—' }}</template>
-			<template #cell-count="{ row }"><span class="tabular-nums">{{ Number(row.count).toLocaleString() }}</span></template>
+			<template #cell-count="{ row }"><span class="fd:tabular-nums">{{ Number(row.count).toLocaleString() }}</span></template>
 			<template #cell-actions="{ row }">
 				<IconButton icon="trash" variant="ghost" :label="sprintf(__('Delete %s'), htmlToText(row.name))" @click="destroy(row)" />
 			</template>
@@ -108,7 +108,7 @@ async function destroy(item: ShippingClass): Promise<void> {
 		</Table>
 
 		<SidePanel v-model:open="panelOpen" :title="form.id ? __('Edit shipping class') : __('Add shipping class')">
-			<form id="fd-shipping-class-form" class="flex flex-col gap-5" novalidate @submit.prevent="submit">
+			<form id="fd-shipping-class-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="submit">
 				<FormField :label="__('Name')" :error="nameError" required><Input v-model="form.name" /></FormField>
 				<FormField :label="__('Slug')" :hint="__('Leave empty to generate it from the name.')"><Input v-model="form.slug" /></FormField>
 				<FormField :label="__('Description')"><Textarea v-model="form.description" :rows="3" /></FormField>

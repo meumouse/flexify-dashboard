@@ -401,7 +401,7 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/subscription/${id.value}`
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<template v-if="loading">
 			<Skeleton width="18rem" height="2rem" />
 			<Skeleton height="24rem" rounded="card" />
@@ -420,10 +420,10 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/subscription/${id.value}`
 				</template>
 			</PageHeader>
 
-			<div class="grid gap-6 @5xl:grid-cols-3">
-				<div class="flex min-w-0 flex-col gap-6 @5xl:col-span-2">
+			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
 					<Card :title="__('Schedule')">
-						<div class="grid gap-4 @xl:grid-cols-2">
+						<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 							<FormField :label="__('Billing interval')">
 								<Select :model-value="String(form.billing_interval)" :options="intervalOptions" @update:model-value="(form.billing_interval = Number($event)), touch()" />
 							</FormField>
@@ -444,90 +444,90 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/subscription/${id.value}`
 
 					<Card :title="__('Items')">
 						<SearchField v-model="productSearch" :label="__('Search products by name or SKU to add')" :delay="300" />
-						<div v-if="productSearch.trim().length >= 2" class="mt-2 rounded-xl border border-ui-border p-1">
-							<div v-if="productLoading || variationPicker.loading" class="flex justify-center py-6"><Spinner /></div>
+						<div v-if="productSearch.trim().length >= 2" class="fd:mt-2 fd:rounded-xl fd:border fd:border-ui-border fd:p-1">
+							<div v-if="productLoading || variationPicker.loading" class="fd:flex fd:justify-center fd:py-6"><Spinner /></div>
 							<template v-else-if="variationPicker.product">
-								<button type="button" class="mb-1 flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-theme-sm text-ui-muted hover:bg-ui-surface-muted" @click="variationPicker.product = null">
+								<button type="button" class="fd:mb-1 fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-2 fd:text-theme-sm fd:text-ui-muted fd:hover:bg-ui-surface-muted" @click="variationPicker.product = null">
 									<Icon icon="arrow-left" :size="16" />
 									{{ htmlToText(variationPicker.product.name) }}
 								</button>
 								<ul :aria-label="__('Variations')">
 									<li v-for="variation in variationPicker.variations" :key="variation.id">
-										<button type="button" class="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted" @click="add(variationPicker.product!, variation)">
-											<span class="text-theme-sm text-ui-text">{{ variation.attributes.map((attribute) => attribute.option).join(', ') || sprintf(__('Variation #%s'), variation.id) }}</span>
-											<span class="whitespace-nowrap text-theme-sm text-ui-muted">{{ woo.price(variation.price) }}</span>
+										<button type="button" class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:justify-between fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted" @click="add(variationPicker.product!, variation)">
+											<span class="fd:text-theme-sm fd:text-ui-text">{{ variation.attributes.map((attribute) => attribute.option).join(', ') || sprintf(__('Variation #%s'), variation.id) }}</span>
+											<span class="fd:whitespace-nowrap fd:text-theme-sm fd:text-ui-muted">{{ woo.price(variation.price) }}</span>
 										</button>
 									</li>
 								</ul>
 							</template>
-							<p v-else-if="!productResults.length" class="px-3 py-4 text-center text-theme-sm text-ui-muted">{{ __('No products found.') }}</p>
+							<p v-else-if="!productResults.length" class="fd:px-3 fd:py-4 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('No products found.') }}</p>
 							<ul v-else :aria-label="__('Search results')">
 								<li v-for="product in productResults" :key="product.id">
-									<button type="button" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted" @click="pickProduct(product)">
-										<Thumb :src="product.images?.[0]?.src" icon="package" size="size-9" />
-										<span class="min-w-0 flex-1">
-											<span class="block truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(product.name) }}</span>
-											<span class="block truncate text-theme-xs text-ui-muted">{{ product.sku || '—' }}</span>
+									<button type="button" class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted" @click="pickProduct(product)">
+										<Thumb :src="product.images?.[0]?.src" icon="package" size="fd:size-9" />
+										<span class="fd:min-w-0 fd:flex-1">
+											<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(product.name) }}</span>
+											<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ product.sku || '—' }}</span>
 										</span>
-										<span class="whitespace-nowrap text-theme-sm text-ui-muted">{{ VARIABLE_TYPES.includes(product.type) ? `${__('Choose variation')} ›` : woo.price(product.price) }}</span>
+										<span class="fd:whitespace-nowrap fd:text-theme-sm fd:text-ui-muted">{{ VARIABLE_TYPES.includes(product.type) ? `${__('Choose variation')} ›` : woo.price(product.price) }}</span>
 									</button>
 								</li>
 							</ul>
 						</div>
 
 						<EmptyState v-if="!visibleItems.length" icon="package" :title="__('No items yet')" :description="__('Search for products above to add them to the subscription.')" />
-						<ul v-else class="mt-4 divide-y divide-ui-border rounded-xl border border-ui-border" :aria-label="__('Subscription items')">
-							<li v-for="line in visibleItems" :key="line.key" class="flex flex-wrap items-center gap-3 px-3 py-3 @xl:flex-nowrap">
-								<Thumb :src="line.image" icon="package" size="size-11" />
-								<span class="min-w-0 flex-1">
-									<span class="block truncate text-theme-sm font-medium text-ui-text">{{ line.name }}</span>
-									<span class="block text-theme-xs text-ui-muted">{{ woo.price(line.price) }}<template v-if="line.sku"> · {{ line.sku }}</template></span>
+						<ul v-else class="fd:mt-4 fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border" :aria-label="__('Subscription items')">
+							<li v-for="line in visibleItems" :key="line.key" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:px-3 fd:py-3 fd:@xl:flex-nowrap">
+								<Thumb :src="line.image" icon="package" size="fd:size-11" />
+								<span class="fd:min-w-0 fd:flex-1">
+									<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ line.name }}</span>
+									<span class="fd:block fd:text-theme-xs fd:text-ui-muted">{{ woo.price(line.price) }}<template v-if="line.sku"> · {{ line.sku }}</template></span>
 								</span>
-								<div class="w-20">
+								<div class="fd:w-20">
 									<Input :model-value="String(line.quantity)" type="number" min="1" step="1" :aria-label="sprintf(__('Quantity of %s'), line.name)" @update:model-value="setQuantity(line, $event)" />
 								</div>
 								<IconButton icon="trash" :label="sprintf(__('Remove %s'), line.name)" @click="(items = removeLine(items, line)), touch()" />
 							</li>
 						</ul>
-						<p v-if="!isNew" class="mt-3 text-theme-xs text-ui-muted">{{ __('The recurring total is recalculated when the subscription is saved.') }}</p>
+						<p v-if="!isNew" class="fd:mt-3 fd:text-theme-xs fd:text-ui-muted">{{ __('The recurring total is recalculated when the subscription is saved.') }}</p>
 					</Card>
 
 					<Card :title="__('Addresses')">
-						<div class="flex flex-col gap-6">
+						<div class="fd:flex fd:flex-col fd:gap-6">
 							<div>
-								<h4 class="mb-3 text-theme-sm font-semibold text-ui-text">{{ __('Billing') }}</h4>
+								<h4 class="fd:mb-3 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Billing') }}</h4>
 								<AddressFields v-model="form.billing" type="billing" @update:model-value="touch" />
 							</div>
 							<div>
-								<h4 class="mb-3 text-theme-sm font-semibold text-ui-text">{{ __('Shipping') }}</h4>
+								<h4 class="fd:mb-3 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Shipping') }}</h4>
 								<FormField :label="__('Same as billing address')" inline><Switch v-model="form.ship_to_billing" @update:model-value="touch" /></FormField>
-								<div v-if="!form.ship_to_billing" class="mt-5"><AddressFields v-model="form.shipping" type="shipping" @update:model-value="touch" /></div>
+								<div v-if="!form.ship_to_billing" class="fd:mt-5"><AddressFields v-model="form.shipping" type="shipping" @update:model-value="touch" /></div>
 							</div>
 						</div>
 					</Card>
 				</div>
 
-				<div class="flex min-w-0 flex-col gap-6">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 					<Card :title="__('Customer')">
-						<div v-if="form.customer_id" class="flex items-center gap-3">
+						<div v-if="form.customer_id" class="fd:flex fd:items-center fd:gap-3">
 							<Avatar :src="customer?.avatar_url || ''" :name="currentCustomerName" :size="40" />
-							<div class="min-w-0 flex-1">
-								<p class="truncate font-medium text-ui-text">{{ currentCustomerName }}</p>
-								<p class="truncate text-theme-xs text-ui-muted">{{ customer?.email || form.billing.email }}</p>
+							<div class="fd:min-w-0 fd:flex-1">
+								<p class="fd:truncate fd:font-medium fd:text-ui-text">{{ currentCustomerName }}</p>
+								<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ customer?.email || form.billing.email }}</p>
 							</div>
 						</div>
-						<div class="mt-3">
+						<div class="fd:mt-3">
 							<SearchField v-model="customerSearch" :label="form.customer_id ? __('Change customer') : __('Search customers by name or email')" :delay="300" />
-							<div v-if="customerSearch.trim().length >= 2" class="mt-2 rounded-xl border border-ui-border p-1">
-								<div v-if="customerLoading" class="flex justify-center py-6"><Spinner /></div>
-								<p v-else-if="!customerResults.length" class="px-3 py-4 text-center text-theme-sm text-ui-muted">{{ __('No customers found.') }}</p>
+							<div v-if="customerSearch.trim().length >= 2" class="fd:mt-2 fd:rounded-xl fd:border fd:border-ui-border fd:p-1">
+								<div v-if="customerLoading" class="fd:flex fd:justify-center fd:py-6"><Spinner /></div>
+								<p v-else-if="!customerResults.length" class="fd:px-3 fd:py-4 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('No customers found.') }}</p>
 								<ul v-else :aria-label="__('Customers')">
 									<li v-for="result in customerResults" :key="result.id">
-										<button type="button" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted" @click="selectCustomer(result)">
+										<button type="button" class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted" @click="selectCustomer(result)">
 											<Avatar :src="result.avatar_url || ''" :name="customerLabel(result)" :size="32" />
-											<span class="min-w-0">
-												<span class="block truncate text-theme-sm font-medium text-ui-text">{{ customerLabel(result) }}</span>
-												<span class="block truncate text-theme-xs text-ui-muted">{{ result.email }}</span>
+											<span class="fd:min-w-0">
+												<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ customerLabel(result) }}</span>
+												<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ result.email }}</span>
 											</span>
 										</button>
 									</li>
@@ -540,10 +540,10 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/subscription/${id.value}`
 						<FormField :label="__('Payment method')">
 							<Select :model-value="form.payment_method" :options="methodOptions" @update:model-value="setMethod(String($event))" />
 						</FormField>
-						<FormField v-for="field in methodFields" :key="`${field.table}-${field.key}`" :label="field.label" class="mt-4">
+						<FormField v-for="field in methodFields" :key="`${field.table}-${field.key}`" :label="field.label" class="fd:mt-4">
 							<Input :model-value="form.payment_meta[field.table]?.[field.key] ?? ''" :readonly="field.disabled" @update:model-value="setMeta(field.table, field.key, $event)" />
 						</FormField>
-						<p class="mt-3 text-theme-xs text-ui-muted">{{ __('Only the methods whose gateway lets an admin change it are listed.') }}</p>
+						<p class="fd:mt-3 fd:text-theme-xs fd:text-ui-muted">{{ __('Only the methods whose gateway lets an admin change it are listed.') }}</p>
 					</Card>
 					<Notice v-else tone="info">{{ __('A subscription created here renews manually: the customer gets a renewal order to pay each period.') }}</Notice>
 

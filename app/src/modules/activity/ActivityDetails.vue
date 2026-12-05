@@ -61,57 +61,57 @@ function back(): void {
 <template>
 	<PageHeader :title="subject || __('Entry')" back @back="back" />
 
-	<div v-if="activity" class="mt-6 grid gap-6 lg:grid-cols-3">
-		<Card :title="__('What changed')" class="lg:col-span-2">
-			<p v-if="!changes.length" class="text-theme-sm text-ui-muted">{{ __('Nothing was recorded about what changed.') }}</p>
-			<ul v-else class="flex flex-col gap-4">
+	<div v-if="activity" class="fd:mt-6 fd:grid fd:gap-6 fd:lg:grid-cols-3">
+		<Card :title="__('What changed')" class="fd:lg:col-span-2">
+			<p v-if="!changes.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Nothing was recorded about what changed.') }}</p>
+			<ul v-else class="fd:flex fd:flex-col fd:gap-4">
 				<li v-for="change in changes" :key="change.key">
-					<p class="mb-1 text-theme-xs font-semibold uppercase tracking-wide text-ui-muted">{{ change.key }}</p>
-					<div class="grid gap-2 sm:grid-cols-2">
+					<p class="fd:mb-1 fd:text-theme-xs fd:font-semibold fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ change.key }}</p>
+					<div class="fd:grid fd:gap-2 fd:sm:grid-cols-2">
 						<div>
-							<span class="sr-only">{{ __('Before') }}</span>
-							<pre :class="['whitespace-pre-wrap break-words rounded-lg p-2 text-theme-xs', change.changed ? 'bg-ui-danger/10' : 'bg-ui-surface-muted']">{{ change.before }}</pre>
+							<span class="fd:sr-only">{{ __('Before') }}</span>
+							<pre :class="['fd:whitespace-pre-wrap fd:break-words fd:rounded-lg fd:p-2 fd:text-theme-xs', change.changed ? 'fd:bg-ui-danger/10' : 'fd:bg-ui-surface-muted']">{{ change.before }}</pre>
 						</div>
 						<div>
-							<span class="sr-only">{{ __('After') }}</span>
-							<pre :class="['whitespace-pre-wrap break-words rounded-lg p-2 text-theme-xs', change.changed ? 'bg-ui-success/10' : 'bg-ui-surface-muted']">{{ change.after }}</pre>
+							<span class="fd:sr-only">{{ __('After') }}</span>
+							<pre :class="['fd:whitespace-pre-wrap fd:break-words fd:rounded-lg fd:p-2 fd:text-theme-xs', change.changed ? 'fd:bg-ui-success/10' : 'fd:bg-ui-surface-muted']">{{ change.after }}</pre>
 						</div>
 					</div>
 				</li>
 			</ul>
 		</Card>
 
-		<div class="flex flex-col gap-6">
+		<div class="fd:flex fd:flex-col fd:gap-6">
 			<Card :title="__('Entry')">
-				<p class="mb-4 flex items-center gap-2 text-theme-sm font-medium text-ui-text">
+				<p class="fd:mb-4 fd:flex fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">
 					<Icon :icon="lookOf(activity.action).icon" :class="lookOf(activity.action).tone" />
 					{{ activity.action }}
 				</p>
 				<DescriptionList :items="facts" />
-				<p v-if="activity.user_agent" class="mt-3 break-words text-theme-xs text-ui-muted">{{ activity.user_agent }}</p>
+				<p v-if="activity.user_agent" class="fd:mt-3 fd:break-words fd:text-theme-xs fd:text-ui-muted">{{ activity.user_agent }}</p>
 			</Card>
 
 			<Card :title="__('Who')">
-				<a v-if="activity.user_id" :href="userUrl" class="flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-ui-primary">
+				<a v-if="activity.user_id" :href="userUrl" class="fd:flex fd:min-h-11 fd:items-center fd:gap-3 fd:rounded-lg fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary">
 					<Avatar :src="activity.user?.avatar" :name="htmlToText(userName(activity.user))" />
-					<span class="min-w-0">
-						<span class="block truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(userName(activity.user)) || `#${activity.user_id}` }}</span>
-						<span v-if="activity.user?.email" class="block truncate text-theme-xs text-ui-muted">{{ activity.user.email }}</span>
+					<span class="fd:min-w-0">
+						<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(userName(activity.user)) || `#${activity.user_id}` }}</span>
+						<span v-if="activity.user?.email" class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ activity.user.email }}</span>
 					</span>
 				</a>
-				<p v-else class="text-theme-sm text-ui-muted">{{ __('The site itself, with nobody signed in.') }}</p>
+				<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('The site itself, with nobody signed in.') }}</p>
 			</Card>
 		</div>
 	</div>
 
-	<Card v-else-if="entry.error.value || !id" class="mt-6">
+	<Card v-else-if="entry.error.value || !id" class="fd:mt-6">
 		<EmptyState icon="history" :title="__('This entry could not be loaded.')">
 			<Button variant="outline" @click="router.push('/')">{{ __('Back to the log') }}</Button>
 		</EmptyState>
 	</Card>
 
-	<div v-else class="mt-6 flex flex-col gap-4" role="status">
-		<span class="sr-only">{{ __('Loading') }}</span>
+	<div v-else class="fd:mt-6 fd:flex fd:flex-col fd:gap-4" role="status">
+		<span class="fd:sr-only">{{ __('Loading') }}</span>
 		<Skeleton height="16rem" rounded="card" />
 	</div>
 </template>

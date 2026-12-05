@@ -102,7 +102,7 @@ const label = (row: TaxRateRow, index: number) => row.name || sprintf(__('Rate %
 </script>
 
 <template>
-	<form class="flex flex-col gap-6" novalidate @submit.prevent="save">
+	<form class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 		<Card :title="title" :description="__('Leave a field empty to match any value. Separate several postcodes or cities with a semicolon.')">
 			<template #actions>
 				<Button size="sm" variant="outline" icon="arrow-in-down-square-half" :disabled="!rows.length" @click="exportCsv">{{ __('Export CSV') }}</Button>
@@ -110,21 +110,21 @@ const label = (row: TaxRateRow, index: number) => row.name || sprintf(__('Rate %
 
 			<Skeleton v-if="rates.isPending.value" height="10rem" />
 			<EmptyState v-else-if="!rows.length" icon="receipt" :title="__('No rates in this class')" :description="__('Add a rate or import a CSV file.')" />
-			<ol v-else class="flex flex-col gap-4 @container" :aria-label="__('Tax rates')">
-				<li v-for="(row, index) in rows" :key="row.id" class="rounded-xl border border-ui-border p-4">
-					<fieldset class="grid grid-cols-2 gap-3 @2xl:grid-cols-4 @5xl:grid-cols-8">
-						<legend class="sr-only">{{ label(row, index) }}</legend>
+			<ol v-else class="fd:flex fd:flex-col fd:gap-4 fd:@container" :aria-label="__('Tax rates')">
+				<li v-for="(row, index) in rows" :key="row.id" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+					<fieldset class="fd:grid fd:grid-cols-2 fd:gap-3 fd:@2xl:grid-cols-4 fd:@5xl:grid-cols-8">
+						<legend class="fd:sr-only">{{ label(row, index) }}</legend>
 						<FormField :label="__('Country code')"><Input v-model="row.country" :maxlength="2" :placeholder="__('Any')" /></FormField>
 						<FormField :label="__('State code')"><Input v-model="row.state" :placeholder="__('Any')" /></FormField>
-						<FormField :label="__('Postcodes')" class="col-span-2"><Input v-model="row.postcodes" :placeholder="__('Any')" /></FormField>
-						<FormField :label="__('Cities')" class="col-span-2"><Input v-model="row.cities" :placeholder="__('Any')" /></FormField>
+						<FormField :label="__('Postcodes')" class="fd:col-span-2"><Input v-model="row.postcodes" :placeholder="__('Any')" /></FormField>
+						<FormField :label="__('Cities')" class="fd:col-span-2"><Input v-model="row.cities" :placeholder="__('Any')" /></FormField>
 						<FormField :label="__('Rate %')"><Input v-model="row.rate" inputmode="decimal" /></FormField>
 						<FormField :label="__('Tax name')"><Input v-model="row.name" /></FormField>
 						<FormField :label="__('Priority')"><Input v-model="row.priority" type="number" min="1" step="1" /></FormField>
-						<div class="col-span-2 flex flex-wrap items-end gap-4 @2xl:col-span-3 @5xl:col-span-7">
+						<div class="fd:col-span-2 fd:flex fd:flex-wrap fd:items-end fd:gap-4 fd:@2xl:col-span-3 fd:@5xl:col-span-7">
 							<Checkbox v-model="row.compound" :label="__('Compound')" :description="__('Applied on top of the other taxes.')" />
 							<Checkbox v-model="row.shipping" :label="__('Shipping')" :description="__('Also charged on shipping.')" />
-							<div class="ms-auto flex gap-1">
+							<div class="fd:ms-auto fd:flex fd:gap-1">
 								<IconButton icon="arrow-up" variant="ghost" :disabled="index === 0" :label="sprintf(__('Move %s up'), label(row, index))" @click="move(index, -1)" />
 								<IconButton icon="arrow-down" variant="ghost" :disabled="index === rows.length - 1" :label="sprintf(__('Move %s down'), label(row, index))" @click="move(index, 1)" />
 								<IconButton icon="trash" variant="ghost" :label="sprintf(__('Remove %s'), label(row, index))" @click="rows.splice(index, 1)" />
@@ -134,11 +134,11 @@ const label = (row: TaxRateRow, index: number) => row.name || sprintf(__('Rate %
 				</li>
 			</ol>
 
-			<div class="mt-4 flex flex-col gap-3 sm:flex-row">
+			<div class="fd:mt-4 fd:flex fd:flex-col fd:gap-3 fd:sm:flex-row">
 				<!-- Not before the rates arrive: their arrival resets the list, and a row added earlier would go with it. -->
 				<Button variant="outline" icon="plus" :disabled="rates.isPending.value" @click="add">{{ __('Add rate') }}</Button>
 				<FileUpload accept=".csv,text/csv" variant="bare" :label="__('Import CSV')" :disabled="rates.isPending.value" @select="importCsv">
-					<span class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-ui-border px-4 text-theme-sm font-medium text-ui-text">{{ __('Import CSV') }}</span>
+					<span class="fd:inline-flex fd:min-h-11 fd:items-center fd:gap-2 fd:rounded-lg fd:border fd:border-ui-border fd:px-4 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Import CSV') }}</span>
 				</FileUpload>
 			</div>
 		</Card>

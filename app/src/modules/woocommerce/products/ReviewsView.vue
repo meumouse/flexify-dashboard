@@ -118,7 +118,7 @@ async function sendReply(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Reviews')" :description="__('What customers wrote about the products.')" back @back="goBack('/')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.product_reviews">{{ __('Classic screen') }}</Button>
@@ -142,31 +142,31 @@ async function sendReply(): Promise<void> {
 			</template>
 
 			<Notice v-if="reviews.error.value" tone="error">{{ errorMessage(reviews.error.value) }}</Notice>
-			<div v-else-if="reviews.isPending.value" class="flex flex-col gap-3 p-4"><Skeleton v-for="index in 3" :key="index" height="6rem" /></div>
+			<div v-else-if="reviews.isPending.value" class="fd:flex fd:flex-col fd:gap-3 fd:p-4"><Skeleton v-for="index in 3" :key="index" height="6rem" /></div>
 			<EmptyState v-else-if="!reviews.data.value?.items.length" icon="star" :title="filters.search ? __('No reviews match your search') : __('No reviews here')" />
-			<ul v-else class="flex flex-col gap-3 p-4" :aria-label="__('Reviews')">
+			<ul v-else class="fd:flex fd:flex-col fd:gap-3 fd:p-4" :aria-label="__('Reviews')">
 				<li v-for="review in reviews.data.value.items" :key="review.id">
 					<Card>
-						<div class="flex flex-col gap-3">
-							<div class="flex flex-wrap items-start gap-3">
+						<div class="fd:flex fd:flex-col fd:gap-3">
+							<div class="fd:flex fd:flex-wrap fd:items-start fd:gap-3">
 								<Avatar :src="review.reviewer_avatar_urls?.['48']" :name="review.reviewer" :size="40" />
-								<div class="min-w-0 flex-1">
-									<p class="flex flex-wrap items-center gap-2 font-medium text-ui-text">
+								<div class="fd:min-w-0 fd:flex-1">
+									<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:font-medium fd:text-ui-text">
 										<span>{{ review.reviewer }}</span>
 										<Badge v-if="review.verified" tone="success">{{ __('Verified owner') }}</Badge>
 										<Badge v-if="review.status === 'hold'" tone="warning">{{ __('Pending') }}</Badge>
 										<Badge v-if="review.status === 'spam'" tone="danger">{{ __('Spam') }}</Badge>
 									</p>
-									<p class="text-theme-xs text-ui-muted">
-										<span class="text-ui-warning" role="img" :aria-label="sprintf(__('Rated %d out of 5'), review.rating)">{{ stars(review.rating) }}</span>
+									<p class="fd:text-theme-xs fd:text-ui-muted">
+										<span class="fd:text-ui-warning" role="img" :aria-label="sprintf(__('Rated %d out of 5'), review.rating)">{{ stars(review.rating) }}</span>
 										· {{ formatDate(review.date_created) }} ·
 										<Link :href="review.product_permalink" target="_blank">{{ htmlToText(review.product_name) }}</Link>
 									</p>
 								</div>
 							</div>
 							<!-- eslint-disable-next-line vue/no-v-html -- cleaned by safeHtml -->
-							<div class="text-theme-sm text-ui-text [&_p]:mb-2" v-html="safeHtml(review.review)" />
-							<div class="flex flex-wrap gap-2">
+							<div class="fd:text-theme-sm fd:text-ui-text fd:[&_p]:mb-2" v-html="safeHtml(review.review)" />
+							<div class="fd:flex fd:flex-wrap fd:gap-2">
 								<template v-if="review.status === 'trash'">
 									<Button size="sm" variant="outline" @click="setStatus(review, 'untrash')">{{ __('Restore') }}</Button>
 									<Button size="sm" variant="danger" @click="remove(review)">{{ __('Delete permanently') }}</Button>

@@ -45,16 +45,16 @@ export interface ActionLook {
 }
 
 const LOOKS: Record<string, ActionLook> = {
-	created: { icon: 'plus-circle', tone: 'text-ui-success' },
-	updated: { icon: 'edit', tone: 'text-ui-primary' },
-	deleted: { icon: 'trash', tone: 'text-ui-danger' },
-	trashed: { icon: 'trash', tone: 'text-ui-warning' },
-	restored: { icon: 'undo', tone: 'text-ui-success' },
-	login: { icon: 'arrow-in-right-square-half', tone: 'text-ui-success' },
-	logout: { icon: 'arrow-out-right-square-half', tone: 'text-ui-muted' },
-	failed_login: { icon: 'lock', tone: 'text-ui-danger' },
-	activated: { icon: 'toggle-right', tone: 'text-ui-success' },
-	deactivated: { icon: 'toggle-left', tone: 'text-ui-muted' },
+	created: { icon: 'plus-circle', tone: 'fd:text-ui-success' },
+	updated: { icon: 'edit', tone: 'fd:text-ui-primary' },
+	deleted: { icon: 'trash', tone: 'fd:text-ui-danger' },
+	trashed: { icon: 'trash', tone: 'fd:text-ui-warning' },
+	restored: { icon: 'undo', tone: 'fd:text-ui-success' },
+	login: { icon: 'arrow-in-right-square-half', tone: 'fd:text-ui-success' },
+	logout: { icon: 'arrow-out-right-square-half', tone: 'fd:text-ui-muted' },
+	failed_login: { icon: 'lock', tone: 'fd:text-ui-danger' },
+	activated: { icon: 'toggle-right', tone: 'fd:text-ui-success' },
+	deactivated: { icon: 'toggle-left', tone: 'fd:text-ui-muted' },
 };
 
 /**
@@ -63,7 +63,7 @@ const LOOKS: Record<string, ActionLook> = {
  * @param action e.g. `updated`.
  */
 export function lookOf(action: string): ActionLook {
-	return LOOKS[action] ?? { icon: 'history', tone: 'text-ui-muted' };
+	return LOOKS[action] ?? { icon: 'history', tone: 'fd:text-ui-muted' };
 }
 
 /**

@@ -27,9 +27,9 @@ const hint = computed(() => htmlToText(props.field.description ?? ''));
 </script>
 
 <template>
-	<div v-if="!control" class="flex flex-col gap-1.5" :data-setting="field.id">
-		<p class="text-theme-sm font-medium text-ui-text">{{ label }}</p>
-		<p class="text-theme-xs text-ui-muted">
+	<div v-if="!control" class="fd:flex fd:flex-col fd:gap-1.5" :data-setting="field.id">
+		<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ label }}</p>
+		<p class="fd:text-theme-xs fd:text-ui-muted">
 			{{ __('This setting is edited on the classic screen.') }}
 			<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 		</p>

@@ -79,18 +79,18 @@ if (bar) {
 </script>
 
 <template>
-  <header class="flex flex-col gap-2" data-fd-component="page-header">
-    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <div class="flex min-w-0 items-center gap-2">
+  <header class="fd:flex fd:flex-col fd:gap-2" data-fd-component="page-header">
+    <div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-2">
+      <div class="fd:flex fd:min-w-0 fd:items-center fd:gap-2">
         <IconButton v-if="back && !inBar" icon="chevron-left" :label="__('Back')" size="sm" @click="$emit('back')" />
-        <div class="min-w-0">
-          <h1 ref="heading" class="truncate text-theme-xl leading-tight text-(--fd-ui-heading-color) font-(--fd-ui-heading-weight) @2xl:text-title-xs">{{ title }}</h1>
-          <p v-if="description" class="mt-1 text-theme-sm text-ui-muted">{{ description }}</p>
+        <div class="fd:min-w-0">
+          <h1 ref="heading" class="fd:truncate fd:text-theme-xl fd:leading-tight fd:text-(--fd-ui-heading-color) fd:font-(--fd-ui-heading-weight) fd:@2xl:text-title-xs">{{ title }}</h1>
+          <p v-if="description" class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">{{ description }}</p>
         </div>
       </div>
-      <div v-if="$slots.actions" class="flex flex-wrap items-center gap-2"><slot name="actions" /></div>
-      <Breadcrumb v-else-if="crumbs.length > 1" :items="crumbs" class="hidden @2xl:block" />
+      <div v-if="$slots.actions" class="fd:flex fd:flex-wrap fd:items-center fd:gap-2"><slot name="actions" /></div>
+      <Breadcrumb v-else-if="crumbs.length > 1" :items="crumbs" class="fd:hidden fd:@2xl:block" />
     </div>
-    <Breadcrumb v-if="crumbs.length > 1" :items="crumbs" :class="$slots.actions ? '' : '@2xl:hidden'" />
+    <Breadcrumb v-if="crumbs.length > 1" :items="crumbs" :class="$slots.actions ? '' : 'fd:@2xl:hidden'" />
   </header>
 </template>

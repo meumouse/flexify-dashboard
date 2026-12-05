@@ -9,7 +9,7 @@
 
 <template>
   <div
-    class="sticky bottom-[var(--fd-ui-bottom-bar,0px)] z-10 -mx-(--fd-ui-card-padding) -mb-(--fd-ui-card-padding) flex gap-2 border-t border-(--fd-ui-card-border) rounded-b-2xl bg-(--fd-ui-card-bg) px-(--fd-ui-card-padding) py-3 *:min-w-0 *:flex-1 @2xl:static @2xl:m-0 @2xl:rounded-none @2xl:justify-end @2xl:border-0 @2xl:bg-transparent @2xl:p-0 @2xl:*:flex-none"
+    class="fd:sticky fd:bottom-[var(--fd-ui-bottom-bar,0px)] fd:z-10 fd:-mx-(--fd-ui-card-padding) fd:-mb-(--fd-ui-card-padding) fd:flex fd:gap-2 fd:border-t fd:border-(--fd-ui-card-border) fd:rounded-b-2xl fd:bg-(--fd-ui-card-bg) fd:px-(--fd-ui-card-padding) fd:py-3 fd:*:min-w-0 fd:*:flex-1 fd:@2xl:static fd:@2xl:m-0 fd:@2xl:rounded-none fd:@2xl:justify-end fd:@2xl:border-0 fd:@2xl:bg-transparent fd:@2xl:p-0 fd:@2xl:*:flex-none"
     data-fd-component="action-bar"
   >
     <slot />

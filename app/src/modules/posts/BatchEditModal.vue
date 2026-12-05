@@ -60,7 +60,7 @@ async function save(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Edit items')" :description="sprintf(__('%d item(s) will be changed. Fields left empty stay as they are.'), posts.length)">
-		<div class="flex flex-col gap-4">
+		<div class="fd:flex fd:flex-col fd:gap-4">
 			<FormField v-if="statusOptions.length" :label="__('Status')"><Select v-model="status" :options="statusOptions" :placeholder="__('Leave unchanged')" /></FormField>
 			<FormField :label="__('Author')"><Select v-model="author" :options="authors.data.value ?? []" :placeholder="__('Leave unchanged')" /></FormField>
 			<FormField v-if="supportsCategories" group :label="__('Categories')" :hint="__('The chosen categories replace the current ones.')">
@@ -72,8 +72,8 @@ async function save(): Promise<void> {
 		</div>
 
 		<template #footer>
-			<Button variant="outline" class="max-sm:min-h-11" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button icon="save" class="max-sm:min-h-11" :loading="bulk.isLoading.value" :disabled="!hasChanges" @click="save">{{ __('Save changes') }}</Button>
+			<Button variant="outline" class="fd:max-sm:min-h-11" @click="open = false">{{ __('Cancel') }}</Button>
+			<Button icon="save" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" :disabled="!hasChanges" @click="save">{{ __('Save changes') }}</Button>
 		</template>
 	</Modal>
 </template>

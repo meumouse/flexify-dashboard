@@ -107,12 +107,12 @@ async function save(): Promise<void> {
 <template>
 	<Skeleton v-if="stored.isPending.value" height="20rem" rounded="card" />
 	<Notice v-else-if="stored.error.value" tone="error">{{ errorMessage(stored.error.value) }}</Notice>
-	<form v-else class="flex flex-col gap-6" novalidate @submit.prevent="save">
+	<form v-else class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 		<Card :title="__('Local pickup')" :description="__('Customers of the block checkout choose a place to pick the order up.')">
-			<div class="flex flex-col gap-5">
+			<div class="fd:flex fd:flex-col fd:gap-5">
 				<FormField :label="__('Offer local pickup at checkout')" inline><Switch v-model="enabled" /></FormField>
 				<FormField :label="__('Title')" :hint="__('What the customer sees at checkout.')"><Input v-model="settings.title" /></FormField>
-				<div class="grid gap-4 @xl:grid-cols-2">
+				<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 					<FormField :label="sprintf(__('Cost (%s)'), woo.currency.symbol)" :hint="__('Leave empty for free pickup.')"><Input v-model="settings.cost" inputmode="decimal" /></FormField>
 					<FormField :label="__('Tax status')"><Select v-model="settings.tax_status" :options="taxOptions" /></FormField>
 				</div>
@@ -123,19 +123,19 @@ async function save(): Promise<void> {
 			<template #actions>
 				<Button size="sm" variant="outline" icon="plus" @click="addPlace">{{ __('Add location') }}</Button>
 			</template>
-			<p v-if="!places.length" class="text-theme-sm text-ui-muted">{{ __('No pickup location yet.') }}</p>
-			<ol v-else class="flex flex-col gap-4" :aria-label="__('Pickup locations')">
-				<li v-for="(place, index) in places" :key="index" class="rounded-xl border border-ui-border p-4">
-					<fieldset class="grid gap-4 @xl:grid-cols-2">
-						<legend class="sr-only">{{ place.name || sprintf(__('Location %d'), index + 1) }}</legend>
+			<p v-if="!places.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No pickup location yet.') }}</p>
+			<ol v-else class="fd:flex fd:flex-col fd:gap-4" :aria-label="__('Pickup locations')">
+				<li v-for="(place, index) in places" :key="index" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+					<fieldset class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
+						<legend class="fd:sr-only">{{ place.name || sprintf(__('Location %d'), index + 1) }}</legend>
 						<FormField :label="__('Location name')"><Input v-model="place.name" /></FormField>
 						<FormField :label="__('Address line 1')"><Input v-model="place.address.address_1" /></FormField>
 						<FormField :label="__('City')"><Input v-model="place.address.city" /></FormField>
 						<FormField :label="__('Postcode / ZIP')"><Input v-model="place.address.postcode" /></FormField>
 						<FormField :label="__('Country / Region')"><Select v-model="place.address.country" :options="countryOptions" :placeholder="__('Select a country')" /></FormField>
 						<FormField :label="__('State / County')"><Input v-model="place.address.state" /></FormField>
-						<FormField :label="__('Pickup details')" :hint="__('Opening hours, where to go, what to bring.')" class="@xl:col-span-2"><Textarea v-model="place.details" :rows="2" /></FormField>
-						<div class="flex items-center justify-between gap-3 @xl:col-span-2">
+						<FormField :label="__('Pickup details')" :hint="__('Opening hours, where to go, what to bring.')" class="fd:@xl:col-span-2"><Textarea v-model="place.details" :rows="2" /></FormField>
+						<div class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:@xl:col-span-2">
 							<FormField :label="__('Available at checkout')" inline><Switch v-model="place.enabled" /></FormField>
 							<IconButton icon="trash" variant="ghost" :label="sprintf(__('Remove %s'), place.name || sprintf(__('Location %d'), index + 1))" @click="places.splice(index, 1)" />
 						</div>

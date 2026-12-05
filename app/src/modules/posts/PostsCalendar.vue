@@ -24,10 +24,10 @@ const narrow = useMediaQuery('(max-width: 767px)');
 const { reschedule } = usePostMutations();
 
 const STATUS_STYLES: Record<string, { label: string; chip: string }> = {
-	publish: { label: __('Published'), chip: 'border-success-500 bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' },
-	future: { label: __('Scheduled'), chip: 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' },
-	draft: { label: __('Draft'), chip: 'border-gray-400 bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-gray-300' },
-	pending: { label: __('Pending'), chip: 'border-warning-500 bg-warning-50 text-warning-700 dark:bg-warning-500/15 dark:text-warning-400' },
+	publish: { label: __('Published'), chip: 'fd:border-success-500 fd:bg-success-50 fd:text-success-700 fd:dark:bg-success-500/15 fd:dark:text-success-400' },
+	future: { label: __('Scheduled'), chip: 'fd:border-brand-500 fd:bg-brand-50 fd:text-brand-700 fd:dark:bg-brand-500/15 fd:dark:text-brand-300' },
+	draft: { label: __('Draft'), chip: 'fd:border-gray-400 fd:bg-gray-100 fd:text-gray-700 fd:dark:bg-white/5 fd:dark:text-gray-300' },
+	pending: { label: __('Pending'), chip: 'fd:border-warning-500 fd:bg-warning-50 fd:text-warning-700 fd:dark:bg-warning-500/15 fd:dark:text-warning-400' },
 };
 
 const MAX_IN_CELL = 3;
@@ -103,35 +103,35 @@ function onDrop(event: DragEvent, day: Date): void {
 
 <template>
 	<Card flush data-fd-component="posts-calendar">
-		<div class="flex flex-wrap items-center justify-between gap-3 border-b border-ui-border px-4 py-3 md:px-6">
-			<div class="flex items-center gap-2">
-				<IconButton icon="chevron-left" :label="__('Previous month')" variant="outline" size="sm" class="max-sm:size-11" @click="month = addMonths(month, -1)" />
-				<IconButton icon="chevron-right" :label="__('Next month')" variant="outline" size="sm" class="max-sm:size-11" @click="month = addMonths(month, 1)" />
-				<h2 class="ms-2 text-theme-md font-semibold text-ui-text first-letter:uppercase" aria-live="polite">{{ monthLabel.format(month) }}</h2>
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-3 fd:border-b fd:border-ui-border fd:px-4 fd:py-3 fd:md:px-6">
+			<div class="fd:flex fd:items-center fd:gap-2">
+				<IconButton icon="chevron-left" :label="__('Previous month')" variant="outline" size="sm" class="fd:max-sm:size-11" @click="month = addMonths(month, -1)" />
+				<IconButton icon="chevron-right" :label="__('Next month')" variant="outline" size="sm" class="fd:max-sm:size-11" @click="month = addMonths(month, 1)" />
+				<h2 class="fd:ms-2 fd:text-theme-md fd:font-semibold fd:text-ui-text fd:first-letter:uppercase" aria-live="polite">{{ monthLabel.format(month) }}</h2>
 			</div>
-			<div class="flex flex-wrap items-center gap-3">
-				<ul class="hidden flex-wrap items-center gap-3 sm:flex" :aria-label="__('Legend')">
-					<li v-for="(style, status) in STATUS_STYLES" :key="status" :class="['rounded-sm border-s-2 px-1.5 text-theme-xs', style.chip]">{{ style.label }}</li>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+				<ul class="fd:hidden fd:flex-wrap fd:items-center fd:gap-3 fd:sm:flex" :aria-label="__('Legend')">
+					<li v-for="(style, status) in STATUS_STYLES" :key="status" :class="['fd:rounded-sm fd:border-s-2 fd:px-1.5 fd:text-theme-xs', style.chip]">{{ style.label }}</li>
 				</ul>
-				<Button variant="outline" size="sm" class="max-sm:min-h-11" @click="month = new Date(today.getFullYear(), today.getMonth(), 1)">{{ __('Today') }}</Button>
+				<Button variant="outline" size="sm" class="fd:max-sm:min-h-11" @click="month = new Date(today.getFullYear(), today.getMonth(), 1)">{{ __('Today') }}</Button>
 			</div>
 		</div>
 
-		<div v-if="posts.isPending.value" class="flex flex-col gap-3 p-5">
+		<div v-if="posts.isPending.value" class="fd:flex fd:flex-col fd:gap-3 fd:p-5">
 			<Skeleton height="4rem" rounded="card" />
 			<Skeleton height="4rem" rounded="card" />
 		</div>
 
 		<template v-else-if="narrow">
-			<p v-if="!listed.length" class="px-5 py-10 text-center text-theme-sm text-ui-muted">{{ __('Nothing dated in this month.') }}</p>
-			<ul v-else class="divide-y divide-ui-border">
-				<li v-for="day in listed" :key="isoDate(day)" class="px-4 py-3">
-					<h3 :class="['mb-2 text-theme-xs font-medium first-letter:uppercase', sameDay(day, today) ? 'text-ui-primary' : 'text-ui-muted']">{{ dayLabel.format(day) }}</h3>
-					<ul class="flex flex-col gap-1.5">
+			<p v-if="!listed.length" class="fd:px-5 fd:py-10 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('Nothing dated in this month.') }}</p>
+			<ul v-else class="fd:divide-y fd:divide-ui-border">
+				<li v-for="day in listed" :key="isoDate(day)" class="fd:px-4 fd:py-3">
+					<h3 :class="['fd:mb-2 fd:text-theme-xs fd:font-medium fd:first-letter:uppercase', sameDay(day, today) ? 'fd:text-ui-primary' : 'fd:text-ui-muted']">{{ dayLabel.format(day) }}</h3>
+					<ul class="fd:flex fd:flex-col fd:gap-1.5">
 						<li v-for="post in byDay[isoDate(day)]" :key="post.id">
-							<a :href="editUrl(post)" :class="['flex min-h-11 items-center justify-between gap-2 rounded-sm border-s-2 px-2 text-theme-sm font-medium', styleOf(post).chip]">
-								<span class="truncate">{{ titleOf(post) }}</span>
-								<span class="shrink-0 text-theme-xs">{{ styleOf(post).label }} · {{ timeLabel.format(new Date(post.date)) }}</span>
+							<a :href="editUrl(post)" :class="['fd:flex fd:min-h-11 fd:items-center fd:justify-between fd:gap-2 fd:rounded-sm fd:border-s-2 fd:px-2 fd:text-theme-sm fd:font-medium', styleOf(post).chip]">
+								<span class="fd:truncate">{{ titleOf(post) }}</span>
+								<span class="fd:shrink-0 fd:text-theme-xs">{{ styleOf(post).label }} · {{ timeLabel.format(new Date(post.date)) }}</span>
 							</a>
 						</li>
 					</ul>
@@ -140,20 +140,20 @@ function onDrop(event: DragEvent, day: Date): void {
 		</template>
 
 		<div v-else role="grid" :aria-label="monthLabel.format(month)" :aria-busy="posts.isLoading.value">
-			<div role="row" class="grid grid-cols-7 border-b border-ui-border">
-				<span v-for="weekday in weekdays" :key="weekday.long" role="columnheader" :aria-label="weekday.long" class="py-2 text-center text-theme-xs font-medium uppercase text-ui-muted">{{ weekday.short }}</span>
+			<div role="row" class="fd:grid fd:grid-cols-7 fd:border-b fd:border-ui-border">
+				<span v-for="weekday in weekdays" :key="weekday.long" role="columnheader" :aria-label="weekday.long" class="fd:py-2 fd:text-center fd:text-theme-xs fd:font-medium fd:uppercase fd:text-ui-muted">{{ weekday.short }}</span>
 			</div>
-			<div v-for="(week, index) in weeks" :key="index" role="row" class="grid grid-cols-7">
+			<div v-for="(week, index) in weeks" :key="index" role="row" class="fd:grid fd:grid-cols-7">
 				<div
 					v-for="day in week"
 					:key="isoDate(day)"
 					role="gridcell"
 					:data-day="isoDate(day)"
 					:class="[
-						'min-h-28 min-w-0 border-b border-e border-ui-border p-1.5 transition-colors last:border-e-0',
-						sameMonth(day, month) ? '' : 'bg-ui-surface-muted/60',
-						overDay === isoDate(day) ? 'bg-ui-primary/10' : '',
-						dragging && !accepts(day) ? 'opacity-60' : '',
+						'fd:min-h-28 fd:min-w-0 fd:border-b fd:border-e fd:border-ui-border fd:p-1.5 fd:transition-colors fd:last:border-e-0',
+						sameMonth(day, month) ? '' : 'fd:bg-ui-surface-muted/60',
+						overDay === isoDate(day) ? 'fd:bg-ui-primary/10' : '',
+						dragging && !accepts(day) ? 'fd:opacity-60' : '',
 					]"
 					@dragover="onDragOver($event, day)"
 					@dragleave="overDay === isoDate(day) && (overDay = null)"
@@ -161,20 +161,20 @@ function onDrop(event: DragEvent, day: Date): void {
 				>
 					<span
 						:class="[
-							'mb-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-theme-xs',
-							sameDay(day, today) ? 'bg-ui-primary font-semibold text-ui-primary-contrast' : sameMonth(day, month) ? 'text-ui-text' : 'text-ui-muted',
+							'fd:mb-1 fd:inline-flex fd:h-6 fd:min-w-6 fd:items-center fd:justify-center fd:rounded-full fd:px-1 fd:text-theme-xs',
+							sameDay(day, today) ? 'fd:bg-ui-primary fd:font-semibold fd:text-ui-primary-contrast' : sameMonth(day, month) ? 'fd:text-ui-text' : 'fd:text-ui-muted',
 						]"
 					>
 						{{ day.getDate() }}
 					</span>
-					<div class="flex flex-col gap-1">
+					<div class="fd:flex fd:flex-col fd:gap-1">
 						<a
 							v-for="post in shown(day)"
 							:key="post.id"
 							:href="editUrl(post)"
 							:draggable="isMovable(post)"
 							:title="`${styleOf(post).label} · ${timeLabel.format(new Date(post.date))}`"
-							:class="['block truncate rounded-sm border-s-2 px-1.5 py-0.5 text-theme-xs font-medium', styleOf(post).chip, dragging?.id === post.id ? 'opacity-40' : '']"
+							:class="['fd:block fd:truncate fd:rounded-sm fd:border-s-2 fd:px-1.5 fd:py-0.5 fd:text-theme-xs fd:font-medium', styleOf(post).chip, dragging?.id === post.id ? 'fd:opacity-40' : '']"
 							@dragstart="onDragStart($event, post)"
 							@dragend="onDragEnd"
 						>
@@ -184,7 +184,7 @@ function onDrop(event: DragEvent, day: Date): void {
 					<button
 						v-if="(byDay[isoDate(day)]?.length ?? 0) > MAX_IN_CELL"
 						type="button"
-						class="mt-1 px-1.5 text-theme-xs font-medium text-ui-muted hover:text-ui-primary"
+						class="fd:mt-1 fd:px-1.5 fd:text-theme-xs fd:font-medium fd:text-ui-muted fd:hover:text-ui-primary"
 						@click="expanded = expanded === isoDate(day) ? null : isoDate(day)"
 					>
 						{{ expanded === isoDate(day) ? __('Show less') : sprintf(__('+%d more'), (byDay[isoDate(day)]?.length ?? 0) - MAX_IN_CELL) }}

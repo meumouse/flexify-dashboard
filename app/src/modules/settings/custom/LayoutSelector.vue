@@ -22,5 +22,5 @@ const current = computed({
 </script>
 
 <template>
-	<Segmented v-model="current" :options="layouts" :label="props.setting.label" size="md" class="max-w-full overflow-x-auto" />
+	<Segmented v-model="current" :options="layouts" :label="props.setting.label" size="md" class="fd:max-w-full fd:overflow-x-auto" />
 </template>

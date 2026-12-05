@@ -25,7 +25,7 @@ const inputId = computed(() => props.id ?? field?.id);
     :required="field?.required.value || undefined"
     :aria-invalid="field?.invalid.value || undefined"
     :aria-describedby="field?.describedBy.value"
-    :class="[controlBase, 'py-2 min-h-20 resize-y', monospace ? 'font-mono text-theme-xs' : '']"
+    :class="[controlBase, 'fd:py-2 fd:min-h-20 fd:resize-y', monospace ? 'fd:font-mono fd:text-theme-xs' : '']"
     data-fd-component="textarea"
   />
 </template>

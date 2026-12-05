@@ -370,7 +370,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Products')" :description="__('Manage your catalog, prices and stock.')">
 			<template #actions>
 				<Dropdown :items="pageLinks" :label="__('More')" sheet>
@@ -405,7 +405,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				<SearchField :model-value="filters.search" :label="__('Search products')" :placeholder="__('Search by name or SKU')" @update:model-value="applyFilters({ search: $event })" />
 			</template>
 			<template #tools>
-				<div class="w-full @xl:w-52">
+				<div class="fd:w-full fd:@xl:w-52">
 					<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" />
 				</div>
 				<Dropdown :items="columnItems" :label="__('Visible columns')" @select="toggle">
@@ -431,7 +431,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				<FormField v-if="brandChoices.length" :label="__('Brand')">
 					<Select :model-value="filters.brand" :options="brandChoices" :placeholder="__('All brands')" @update:model-value="applyFilters({ brand: $event })" />
 				</FormField>
-				<div class="grid grid-cols-2 gap-3">
+				<div class="fd:grid fd:grid-cols-2 fd:gap-3">
 					<FormField :label="sprintf(__('Min. price (%s)'), woo.currency.symbol)">
 						<Input v-model="minPrice" inputmode="decimal" @focusout="applyPrice('min_price', minPrice)" @keydown.enter="applyPrice('min_price', minPrice)" />
 					</FormField>
@@ -470,32 +470,32 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				</template>
 			</template>
 
-			<div v-if="rows.length" class="flex items-center gap-3 px-4 pt-3 @3xl:px-5">
+			<div v-if="rows.length" class="fd:flex fd:items-center fd:gap-3 fd:px-4 fd:pt-3 fd:@3xl:px-5">
 				<Checkbox v-model="allSelected" :label="__('Select all on this page')" />
 			</div>
 
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="firstLoad" :error="products.error.value" :caption="__('Products')">
 				<template #cell-select="{ row }">
 					<Checkbox :model-value="selected.includes(row.id)" @update:model-value="toggleRow(row.id, $event)">
-						<span class="sr-only">{{ sprintf(__('Select %s'), productName(row)) }}</span>
+						<span class="fd:sr-only">{{ sprintf(__('Select %s'), productName(row)) }}</span>
 					</Checkbox>
 				</template>
 				<template #cell-name="{ row }">
-					<div class="flex min-w-0 items-center gap-3 text-left @3xl:min-w-64">
+					<div class="fd:flex fd:min-w-0 fd:items-center fd:gap-3 fd:text-left fd:@3xl:min-w-64">
 						<Thumb :src="row.images?.[0]?.src" />
-						<div class="min-w-0">
-							<div class="flex items-center gap-1">
-								<a :href="editUrl(row)" class="truncate font-medium text-ui-text hover:text-ui-primary">{{ productName(row) }}</a>
+						<div class="fd:min-w-0">
+							<div class="fd:flex fd:items-center fd:gap-1">
+								<a :href="editUrl(row)" class="fd:truncate fd:font-medium fd:text-ui-text fd:hover:text-ui-primary">{{ productName(row) }}</a>
 								<IconButton
 									v-if="row.status !== 'trash'"
 									:icon="{ source: 'boxicons', name: 'star', pack: row.featured ? 'filled' : 'basic' }"
 									:label="row.featured ? __('Remove from featured') : __('Mark as featured')"
 									size="sm"
-									:class="row.featured ? 'text-ui-warning' : 'text-ui-muted'"
+									:class="row.featured ? 'fd:text-ui-warning' : 'fd:text-ui-muted'"
 									@click="toggleFeatured(row)"
 								/>
 							</div>
-							<p class="flex flex-wrap gap-x-2 text-theme-xs text-ui-muted">
+							<p class="fd:flex fd:flex-wrap fd:gap-x-2 fd:text-theme-xs fd:text-ui-muted">
 								<span v-if="row.sku">{{ __('SKU') }}: {{ row.sku }}</span>
 								<span>{{ typeLabel(row.type) }}</span>
 								<span v-if="row.variations?.length">{{ sprintf(_n('%d variation', '%d variations', row.variations.length), row.variations.length) }}</span>
@@ -504,28 +504,28 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 					</div>
 				</template>
 				<template #cell-categories="{ row }">
-					<span class="line-clamp-2 min-w-32">{{ row.categories?.map((category) => htmlToText(category.name)).join(', ') || '—' }}</span>
+					<span class="fd:line-clamp-2 fd:min-w-32">{{ row.categories?.map((category) => htmlToText(category.name)).join(', ') || '—' }}</span>
 				</template>
 				<template #cell-price="{ row }">
 					<!-- `price_html` is escaped by WooCommerce and carries the sale markup (the struck regular price). -->
-					<span v-if="row.price_html" class="fd-price whitespace-nowrap font-medium" v-html="row.price_html" />
-					<span v-else class="whitespace-nowrap font-medium">{{ woo.price(row.price) || '—' }}</span>
+					<span v-if="row.price_html" class="fd-price fd:whitespace-nowrap fd:font-medium" v-html="row.price_html" />
+					<span v-else class="fd:whitespace-nowrap fd:font-medium">{{ woo.price(row.price) || '—' }}</span>
 				</template>
 				<template #cell-stock="{ row }">
-					<span class="inline-flex flex-col items-end gap-1 @3xl:items-start">
+					<span class="fd:inline-flex fd:flex-col fd:items-end fd:gap-1 fd:@3xl:items-start">
 						<Badge :tone="stockBadge(row, woo.data.low_stock_amount).tone">{{ stockBadge(row, woo.data.low_stock_amount).label }}</Badge>
-						<span v-if="row.manage_stock && row.stock_quantity !== null" class="text-theme-xs text-ui-muted">{{ sprintf(__('%s in stock'), Number(row.stock_quantity).toLocaleString()) }}</span>
+						<span v-if="row.manage_stock && row.stock_quantity !== null" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('%s in stock'), Number(row.stock_quantity).toLocaleString()) }}</span>
 					</span>
 				</template>
 				<template #cell-status="{ row }">
 					<Badge :tone="badges[row.status]?.tone ?? 'neutral'">{{ badges[row.status]?.label ?? row.status }}</Badge>
 				</template>
 				<template #cell-date="{ row }">
-					<span class="whitespace-nowrap">{{ formatDate(row.date_created) }}</span>
+					<span class="fd:whitespace-nowrap">{{ formatDate(row.date_created) }}</span>
 				</template>
 				<template #cell-actions="{ row }">
-					<div class="flex justify-end gap-1">
-						<Button v-if="row.type === 'variable' && row.status !== 'trash'" variant="ghost" size="sm" icon="layers" class="@3xl:hidden" @click="openVariations(row)">{{ __('Variations') }}</Button>
+					<div class="fd:flex fd:justify-end fd:gap-1">
+						<Button v-if="row.type === 'variable' && row.status !== 'trash'" variant="ghost" size="sm" icon="layers" class="fd:@3xl:hidden" @click="openVariations(row)">{{ __('Variations') }}</Button>
 						<Dropdown :items="rowActions(row)" :label="sprintf(__('Actions for %s'), productName(row))" sheet @select="onRowAction(row, $event)">
 							<template #trigger="{ toggle: open, attrs }">
 								<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), productName(row))" v-bind="attrs" @click="open" />

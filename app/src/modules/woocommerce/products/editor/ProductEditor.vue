@@ -310,12 +310,12 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<template v-if="loading">
 			<Skeleton width="18rem" height="2rem" />
-			<div class="grid gap-6 @5xl:grid-cols-3">
-				<div class="flex flex-col gap-6 @5xl:col-span-2"><Skeleton height="18rem" rounded="card" /><Skeleton height="14rem" rounded="card" /></div>
-				<div class="flex flex-col gap-6"><Skeleton height="12rem" rounded="card" /><Skeleton height="16rem" rounded="card" /></div>
+			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
+				<div class="fd:flex fd:flex-col fd:gap-6 fd:@5xl:col-span-2"><Skeleton height="18rem" rounded="card" /><Skeleton height="14rem" rounded="card" /></div>
+				<div class="fd:flex fd:flex-col fd:gap-6"><Skeleton height="12rem" rounded="card" /><Skeleton height="16rem" rounded="card" /></div>
 			</div>
 		</template>
 
@@ -323,7 +323,7 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 			<PageHeader :title="__('Product')" back @back="goBack('/')" />
 			<Notice tone="error" :title="__('The product could not be loaded.')">
 				{{ errorMessage(loadError) }}
-				<Button variant="outline" size="sm" icon="refresh-cw" class="mt-3" @click="load(id)">{{ __('Try again') }}</Button>
+				<Button variant="outline" size="sm" icon="refresh-cw" class="fd:mt-3" @click="load(id)">{{ __('Try again') }}</Button>
 			</Notice>
 		</template>
 
@@ -336,7 +336,7 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 			</Card>
 		</template>
 
-		<form v-else class="flex flex-col gap-6" novalidate @submit.prevent="save()">
+		<form v-else class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save()">
 			<PageHeader :title="title" back @back="goBack('/')">
 				<template #actions>
 					<Badge v-if="isDirty" tone="warning">{{ __('Unsaved changes') }}</Badge>
@@ -353,15 +353,15 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 			<Notice v-if="isExtensionType" tone="warning" :title="__('This product type is managed by an extension')">{{ __('Some fields may only be available in the classic editor.') }}</Notice>
 			<Notice v-if="woo.data.product_editor_extensions?.length" :title="__('Some extensions add fields only available in the classic editor')">
 				<p>{{ woo.data.product_editor_extensions.map((extension) => extension.label).join(', ') }}</p>
-				<Button class="mt-2" size="sm" variant="outline" icon="edit" :href="classicUrl">{{ __('Open in classic editor') }}</Button>
+				<Button class="fd:mt-2" size="sm" variant="outline" icon="edit" :href="classicUrl">{{ __('Open in classic editor') }}</Button>
 			</Notice>
 
-			<div class="grid gap-6 @5xl:grid-cols-3">
-				<div class="flex min-w-0 flex-col gap-6 @5xl:col-span-2">
+			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
 					<Card :title="__('General')">
-						<div class="flex flex-col gap-5 @container">
-							<div class="grid gap-5 @xl:grid-cols-2">
-								<div :class="isNew ? '@xl:col-span-2' : ''">
+						<div class="fd:flex fd:flex-col fd:gap-5 fd:@container">
+							<div class="fd:grid fd:gap-5 fd:@xl:grid-cols-2">
+								<div :class="isNew ? 'fd:@xl:col-span-2' : ''">
 									<FormField :label="__('Product name')" :error="errors.name" required><Input v-model="form.name" /></FormField>
 								</div>
 								<FormField v-if="!isNew" :label="__('Slug')" :hint="product?.permalink"><Input v-model="form.slug" /></FormField>
@@ -381,31 +381,31 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 					</Card>
 
 					<Card :title="__('Pricing')">
-						<div class="flex flex-col gap-5">
-							<div class="@xl:max-w-xs"><FormField :label="__('Product type')"><Select v-model="form.type" :options="typeOptions" /></FormField></div>
+						<div class="fd:flex fd:flex-col fd:gap-5">
+							<div class="fd:@xl:max-w-xs"><FormField :label="__('Product type')"><Select v-model="form.type" :options="typeOptions" /></FormField></div>
 							<template v-if="shape.hasPrice">
-								<div class="grid gap-4 @xl:grid-cols-2">
+								<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 									<FormField :label="`${__('Regular price')} (${woo.currency.symbol})`"><Input v-model="form.regular_price" inputmode="decimal" /></FormField>
 									<FormField :label="`${__('Sale price')} (${woo.currency.symbol})`" :error="errors.sale_price"><Input v-model="form.sale_price" inputmode="decimal" /></FormField>
 								</div>
-								<div v-if="woo.has('cost_of_goods_sold')" class="@xl:max-w-xs">
+								<div v-if="woo.has('cost_of_goods_sold')" class="fd:@xl:max-w-xs">
 									<FormField :label="`${__('Cost of goods')} (${woo.currency.symbol})`" :hint="__('What one unit costs the store; analytics use it for the margin.')">
 										<Input v-model="form.cost" inputmode="decimal" />
 									</FormField>
 								</div>
 								<FormField :label="__('Schedule sale')" inline><Switch v-model="form.schedule_sale" /></FormField>
-								<div v-if="form.schedule_sale" class="grid gap-4 @xl:grid-cols-2">
+								<div v-if="form.schedule_sale" class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 									<FormField :label="__('Sale starts')"><DatePicker v-model="form.date_on_sale_from" :max="form.date_on_sale_to || undefined" /></FormField>
 									<FormField :label="__('Sale ends')" :error="errors.date_on_sale_to"><DatePicker v-model="form.date_on_sale_to" :min="form.date_on_sale_from || undefined" /></FormField>
 								</div>
 							</template>
-							<p v-else-if="shape.isVariable" class="text-theme-sm text-ui-muted">{{ __('Prices are set on each variation.') }}</p>
-							<p v-else class="text-theme-sm text-ui-muted">{{ __('Grouped products take their prices from the child products.') }}</p>
-							<div v-if="shape.isExternal" class="grid gap-4 @xl:grid-cols-2">
+							<p v-else-if="shape.isVariable" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Prices are set on each variation.') }}</p>
+							<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('Grouped products take their prices from the child products.') }}</p>
+							<div v-if="shape.isExternal" class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 								<FormField :label="__('Product URL')" :error="errors.external_url"><Input v-model="form.external_url" type="url" :placeholder="URL_PLACEHOLDER" /></FormField>
 								<FormField :label="__('Button text')"><Input v-model="form.button_text" :placeholder="__('Buy product')" /></FormField>
 							</div>
-							<div v-if="woo.data.taxes_enabled" class="grid gap-4 @xl:grid-cols-2">
+							<div v-if="woo.data.taxes_enabled" class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 								<FormField :label="__('Tax status')"><Select v-model="form.tax_status" :options="taxStatusOptions" /></FormField>
 								<FormField :label="__('Tax class')"><Select v-model="form.tax_class" :options="woo.data.tax_classes ?? []" /></FormField>
 							</div>
@@ -413,53 +413,53 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 					</Card>
 
 					<Card v-if="shape.hasInventory" :title="__('Inventory')">
-						<div class="flex flex-col gap-5">
-							<div class="grid gap-4 @xl:grid-cols-2">
+						<div class="fd:flex fd:flex-col fd:gap-5">
+							<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 								<FormField :label="__('SKU')" :hint="__('Stock keeping unit, unique per product.')"><Input v-model="form.sku" /></FormField>
 								<FormField :label="__('GTIN, UPC, EAN or ISBN')" :hint="__('The product’s global barcode number.')"><Input v-model="form.global_unique_id" inputmode="numeric" /></FormField>
 							</div>
 							<FormField :label="shape.isVariable ? __('Track stock at product level') : __('Track stock quantity')" inline><Switch v-model="form.manage_stock" /></FormField>
-							<div v-if="form.manage_stock" class="grid gap-4 @xl:grid-cols-3">
+							<div v-if="form.manage_stock" class="fd:grid fd:gap-4 fd:@xl:grid-cols-3">
 								<FormField :label="__('Quantity')"><Input v-model="form.stock_quantity" type="number" step="1" /></FormField>
 								<FormField :label="__('Backorders')"><Select v-model="form.backorders" :options="backorderOptions" /></FormField>
 								<FormField :label="__('Low stock threshold')"><Input v-model="form.low_stock_amount" type="number" min="0" step="1" :placeholder="String(woo.data.low_stock_amount)" /></FormField>
 							</div>
-							<div v-else-if="!shape.isVariable" class="@xl:max-w-xs"><FormField :label="__('Stock status')"><Select v-model="form.stock_status" :options="woo.stockStatuses" /></FormField></div>
+							<div v-else-if="!shape.isVariable" class="fd:@xl:max-w-xs"><FormField :label="__('Stock status')"><Select v-model="form.stock_status" :options="woo.stockStatuses" /></FormField></div>
 							<Checkbox v-model="form.sold_individually" :label="__('Limit purchases to 1 item per order')" />
 						</div>
 					</Card>
 
 					<Card v-if="!shape.isExternal && !shape.isGrouped" :title="__('Shipping')">
-						<div class="flex flex-col gap-5">
-							<div class="grid gap-3 @xl:grid-cols-2">
+						<div class="fd:flex fd:flex-col fd:gap-5">
+							<div class="fd:grid fd:gap-3 fd:@xl:grid-cols-2">
 								<FormField :label="__('Virtual product (no shipping)')" inline><Switch v-model="form.virtual" /></FormField>
 								<FormField :label="__('Downloadable')" inline><Switch v-model="form.downloadable" /></FormField>
 							</div>
 							<Notice v-if="form.downloadable && shape.isVariable">{{ __('Downloadable files of variable products are managed in the classic editor.') }}</Notice>
-							<div v-if="shape.hasDownloads" class="flex flex-col gap-4 rounded-xl border border-ui-border p-4">
-								<h4 class="text-theme-sm font-medium text-ui-text">{{ __('Downloadable files') }}</h4>
-								<div v-for="(file, index) in form.downloads" :key="index" class="grid items-end gap-3 @xl:grid-cols-[1fr_2fr_auto]">
+							<div v-if="shape.hasDownloads" class="fd:flex fd:flex-col fd:gap-4 fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+								<h4 class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Downloadable files') }}</h4>
+								<div v-for="(file, index) in form.downloads" :key="index" class="fd:grid fd:items-end fd:gap-3 fd:@xl:grid-cols-[1fr_2fr_auto]">
 									<FormField :label="__('File name')"><Input v-model="file.name" /></FormField>
 									<FormField :label="__('File URL')"><Input v-model="file.file" type="url" :placeholder="URL_PLACEHOLDER" /></FormField>
-									<div class="flex gap-1">
+									<div class="fd:flex fd:gap-1">
 										<IconButton icon="paperclip" :label="__('Choose file')" variant="outline" @click="chooseDownloadFile(index)" />
 										<IconButton icon="trash" :label="__('Remove file')" @click="form.downloads = form.downloads.filter((_, itemIndex) => itemIndex !== index)" />
 									</div>
 								</div>
 								<div><Button size="sm" variant="outline" icon="plus" @click="form.downloads = [...form.downloads, { id: '', name: '', file: '' }]">{{ __('Add file') }}</Button></div>
-								<div class="grid gap-4 @xl:grid-cols-2">
+								<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 									<FormField :label="__('Download limit')"><Input v-model="form.download_limit" type="number" min="0" step="1" :placeholder="__('Unlimited')" /></FormField>
 									<FormField :label="__('Download expiry (days)')"><Input v-model="form.download_expiry" type="number" min="0" step="1" :placeholder="__('Never')" /></FormField>
 								</div>
 							</div>
 							<template v-if="shape.hasShipping">
-								<div class="grid grid-cols-2 gap-4 @xl:grid-cols-4">
+								<div class="fd:grid fd:grid-cols-2 fd:gap-4 fd:@xl:grid-cols-4">
 									<FormField :label="`${__('Weight')} (${woo.data.weight_unit})`"><Input v-model="form.weight" inputmode="decimal" /></FormField>
 									<FormField :label="`${__('Length')} (${woo.data.dimension_unit})`"><Input v-model="form.length" inputmode="decimal" /></FormField>
 									<FormField :label="`${__('Width')} (${woo.data.dimension_unit})`"><Input v-model="form.width" inputmode="decimal" /></FormField>
 									<FormField :label="`${__('Height')} (${woo.data.dimension_unit})`"><Input v-model="form.height" inputmode="decimal" /></FormField>
 								</div>
-								<div class="@xl:max-w-xs">
+								<div class="fd:@xl:max-w-xs">
 									<FormField :label="__('Shipping class')">
 										<Select v-model="form.shipping_class" :options="[{ value: '', label: __('No shipping class') }, ...(shippingClassesQuery.data.value ?? [])]" />
 									</FormField>
@@ -469,20 +469,20 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 					</Card>
 
 					<Card v-if="!shape.isGrouped" :title="__('Attributes')">
-						<Notice v-if="errors.attributes" tone="error" :title="errors.attributes" class="mb-4" />
+						<Notice v-if="errors.attributes" tone="error" :title="errors.attributes" class="fd:mb-4" />
 						<ProductAttributes v-model="form.attributes" :is-variable="shape.isVariable" />
 					</Card>
 
 					<Card v-if="shape.isVariable" :title="__('Variations')">
 						<Notice v-if="isNew || product?.type !== 'variable'">{{ __('Save the product to start adding variations.') }}</Notice>
 						<template v-else>
-							<Notice v-if="attributesDirty" tone="warning" class="mb-4">{{ __('Save the product to use the attribute changes in the variations.') }}</Notice>
+							<Notice v-if="attributesDirty" tone="warning" class="fd:mb-4">{{ __('Save the product to use the attribute changes in the variations.') }}</Notice>
 							<ProductVariationsEditor ref="variationsEditor" :product-id="product.id" :attributes="product.attributes ?? []" @dirty-change="variationsDirty = $event" />
 						</template>
 					</Card>
 
 					<Card :title="__('Linked products')">
-						<div class="flex flex-col gap-5">
+						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField v-if="shape.isGrouped" :label="__('Grouped products')" group>
 								<ProductPicker v-model="form.grouped_products" :label="__('Search products to group')" :exclude="excludeSelf" :types="['simple', 'variable', 'external']" />
 							</FormField>
@@ -496,17 +496,17 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 					</Card>
 
 					<Card :title="__('Advanced')">
-						<div class="flex flex-col gap-5">
+						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField :label="__('Purchase note')" :hint="__('Sent to the customer after purchase.')"><Textarea v-model="form.purchase_note" :rows="3" /></FormField>
-							<div class="@xl:max-w-xs">
+							<div class="fd:@xl:max-w-xs">
 								<FormField :label="__('Menu order')">
 									<Input :model-value="String(form.menu_order)" type="number" step="1" @update:model-value="form.menu_order = Number($event) || 0" />
 								</FormField>
 							</div>
 							<Checkbox v-model="form.reviews_allowed" :label="__('Enable reviews')" />
-							<fieldset class="flex flex-col gap-3">
-								<legend class="mb-1 text-theme-sm font-medium text-ui-text">{{ __('Custom fields') }}</legend>
-								<div v-for="(field, index) in form.custom_fields" :key="field.id ?? `new-${index}`" class="grid items-end gap-3 @xl:grid-cols-[1fr_2fr_auto]">
+							<fieldset class="fd:flex fd:flex-col fd:gap-3">
+								<legend class="fd:mb-1 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Custom fields') }}</legend>
+								<div v-for="(field, index) in form.custom_fields" :key="field.id ?? `new-${index}`" class="fd:grid fd:items-end fd:gap-3 fd:@xl:grid-cols-[1fr_2fr_auto]">
 									<FormField :label="__('Name')"><Input v-model="field.key" /></FormField>
 									<FormField :label="__('Value')"><Input v-model="field.value" /></FormField>
 									<IconButton icon="trash" :label="sprintf(__('Remove the custom field %s'), field.key || String(index + 1))" @click="form.custom_fields.splice(index, 1)" />
@@ -519,13 +519,13 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 					<ProductDataPanels v-model="form.panels" :panels="typePanels" :classic-url="classicUrl" />
 				</div>
 
-				<div class="flex min-w-0 flex-col gap-6">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 					<Card :title="__('Publish')">
-						<div class="flex flex-col gap-4">
+						<div class="fd:flex fd:flex-col fd:gap-4">
 							<FormField :label="__('Status')"><Select v-model="form.status" :options="statusOptions" /></FormField>
 							<FormField :label="__('Catalog visibility')"><Select v-model="form.catalog_visibility" :options="visibilityOptions" /></FormField>
 							<FormField :label="__('Featured product')" inline><Switch v-model="form.featured" /></FormField>
-							<p v-if="lastModified" class="text-theme-xs text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
+							<p v-if="lastModified" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
 						</div>
 					</Card>
 
@@ -533,24 +533,24 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 						<button
 							v-if="!featuredImage"
 							type="button"
-							class="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-ui-border bg-ui-surface-muted text-theme-sm text-ui-muted transition-colors hover:border-ui-primary hover:text-ui-primary"
+							class="fd:flex fd:aspect-square fd:w-full fd:flex-col fd:items-center fd:justify-center fd:gap-2 fd:rounded-xl fd:border fd:border-dashed fd:border-ui-border fd:bg-ui-surface-muted fd:text-theme-sm fd:text-ui-muted fd:transition-colors fd:hover:border-ui-primary fd:hover:text-ui-primary"
 							@click="chooseFeatured"
 						>
 							<Icon icon="image" :size="32" />
 							{{ __('Set product image') }}
 						</button>
-						<div v-else class="flex flex-col gap-2">
-							<img :src="featuredImage.src" :alt="featuredImage.alt" class="aspect-square w-full rounded-xl border border-ui-border object-cover" />
-							<div class="flex justify-end gap-2">
+						<div v-else class="fd:flex fd:flex-col fd:gap-2">
+							<img :src="featuredImage.src" :alt="featuredImage.alt" class="fd:aspect-square fd:w-full fd:rounded-xl fd:border fd:border-ui-border fd:object-cover" />
+							<div class="fd:flex fd:justify-end fd:gap-2">
 								<Button size="sm" variant="outline" @click="chooseFeatured">{{ __('Replace') }}</Button>
 								<IconButton icon="trash" :label="__('Remove product image')" @click="removeImage(0)" />
 							</div>
 						</div>
-						<h4 class="mb-2 mt-4 text-theme-sm font-medium text-ui-text">{{ __('Gallery') }}</h4>
-						<ul class="grid grid-cols-3 gap-2" :aria-label="__('Gallery')">
-							<li v-for="(image, index) in gallery" :key="image.id" class="flex flex-col gap-1">
-								<img :src="image.src" :alt="image.alt" class="aspect-square w-full rounded-lg border border-ui-border object-cover" />
-								<div class="flex justify-center">
+						<h4 class="fd:mb-2 fd:mt-4 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Gallery') }}</h4>
+						<ul class="fd:grid fd:grid-cols-3 fd:gap-2" :aria-label="__('Gallery')">
+							<li v-for="(image, index) in gallery" :key="image.id" class="fd:flex fd:flex-col fd:gap-1">
+								<img :src="image.src" :alt="image.alt" class="fd:aspect-square fd:w-full fd:rounded-lg fd:border fd:border-ui-border fd:object-cover" />
+								<div class="fd:flex fd:justify-center">
 									<IconButton icon="star" :label="__('Use as product image')" size="sm" @click="promote(index + 1)" />
 									<IconButton icon="x" :label="__('Remove image')" size="sm" @click="removeImage(index + 1)" />
 								</div>
@@ -558,7 +558,7 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							<li>
 								<button
 									type="button"
-									class="flex aspect-square w-full items-center justify-center rounded-lg border border-dashed border-ui-border text-ui-muted transition-colors hover:border-ui-primary hover:text-ui-primary"
+									class="fd:flex fd:aspect-square fd:w-full fd:items-center fd:justify-center fd:rounded-lg fd:border fd:border-dashed fd:border-ui-border fd:text-ui-muted fd:transition-colors fd:hover:border-ui-primary fd:hover:text-ui-primary"
 									:aria-label="__('Add gallery images')"
 									@click="addGallery"
 								>
@@ -570,8 +570,8 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 
 					<Card :title="__('Categories')">
 						<CategoryChecklist v-model="form.categories" :categories="categories" :label="__('Categories')" />
-						<div class="mt-3 flex gap-2">
-							<div class="min-w-0 flex-1">
+						<div class="fd:mt-3 fd:flex fd:gap-2">
+							<div class="fd:min-w-0 fd:flex-1">
 								<Input v-model="newCategory" :placeholder="__('New category')" :aria-label="__('New category')" @keydown.enter.prevent="createCategory" />
 							</div>
 							<IconButton icon="plus" :label="__('Add category')" variant="outline" @click="createCategory" />

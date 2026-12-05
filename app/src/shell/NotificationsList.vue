@@ -37,8 +37,8 @@ const date = (value: string) => new Intl.DateTimeFormat(document.documentElement
 </script>
 
 <template>
-	<div class="grid gap-4" data-fd-component="notifications">
-		<p class="text-theme-sm text-ui-muted">{{ total ? sprintf(__('%d waiting for you'), total) : __('Nothing waiting') }}</p>
+	<div class="fd:grid fd:gap-4" data-fd-component="notifications">
+		<p class="fd:text-theme-sm fd:text-ui-muted">{{ total ? sprintf(__('%d waiting for you'), total) : __('Nothing waiting') }}</p>
 
 		<template v-if="loading">
 			<Skeleton height="5rem" rounded="card" />
@@ -46,27 +46,27 @@ const date = (value: string) => new Intl.DateTimeFormat(document.documentElement
 		</template>
 
 		<!-- First: a fatal error is the one thing here that means the site broke for someone. -->
-		<section v-if="fatal.errors.value.length" class="grid gap-3" data-fd-component="fatal-errors">
-			<div class="flex items-center justify-between gap-2">
-				<h2 class="text-theme-xs uppercase tracking-wide text-ui-muted">{{ __('Fatal errors') }}</h2>
+		<section v-if="fatal.errors.value.length" class="fd:grid fd:gap-3" data-fd-component="fatal-errors">
+			<div class="fd:flex fd:items-center fd:justify-between fd:gap-2">
+				<h2 class="fd:text-theme-xs fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ __('Fatal errors') }}</h2>
 				<Button variant="ghost" size="sm" :loading="fatal.dismissing.value" @click="fatal.dismiss()">{{ __('Dismiss all') }}</Button>
 			</div>
 			<Notice v-for="error in fatal.errors.value" :key="error.id" tone="error" plain>
-				<p class="break-words">{{ error.message }}</p>
-				<p v-if="error.file" class="mt-1 break-all font-mono text-theme-xs text-ui-muted">{{ error.file }}:{{ error.line }}</p>
-				<p class="mt-1 text-theme-xs text-ui-muted">
+				<p class="fd:break-words">{{ error.message }}</p>
+				<p v-if="error.file" class="fd:mt-1 fd:break-all fd:font-mono fd:text-theme-xs fd:text-ui-muted">{{ error.file }}:{{ error.line }}</p>
+				<p class="fd:mt-1 fd:text-theme-xs fd:text-ui-muted">
 					<time :datetime="error.last">{{ dateTime(error.last) }}</time>
 					<template v-if="error.count > 1"> · {{ sprintf(__('%d times'), error.count) }}</template>
 				</p>
 			</Notice>
-			<Button :href="fatal.logsUrl" variant="outline" size="sm" class="justify-self-start">{{ __('Open the logs') }}</Button>
+			<Button :href="fatal.logsUrl" variant="outline" size="sm" class="fd:justify-self-start">{{ __('Open the logs') }}</Button>
 		</section>
 
 		<Notice v-for="notice in notices" :key="notice.id" plain :tone="tone(notice)" :title="htmlToText(notice.title?.rendered ?? '')">
-			<p v-if="notice.date" class="mb-1 text-theme-xs text-ui-muted"><time :datetime="notice.date">{{ date(notice.date) }}</time></p>
+			<p v-if="notice.date" class="fd:mb-1 fd:text-theme-xs fd:text-ui-muted"><time :datetime="notice.date">{{ date(notice.date) }}</time></p>
 			<div v-if="expanded.includes(notice.id) || !isLong(notice)" class="fd-notice-content" v-html="notice.content?.rendered ?? ''" />
 			<p v-else>{{ preview(notice) }}</p>
-			<div class="mt-3 flex items-center gap-2">
+			<div class="fd:mt-3 fd:flex fd:items-center fd:gap-2">
 				<Button v-if="isLong(notice)" variant="ghost" size="sm" @click="toggle(notice.id)">
 					{{ expanded.includes(notice.id) ? __('Show less') : __('Read more') }}
 				</Button>
@@ -76,8 +76,8 @@ const date = (value: string) => new Intl.DateTimeFormat(document.documentElement
 			</div>
 		</Notice>
 
-		<section v-if="wpNotices.length" class="grid gap-3">
-			<h2 class="text-theme-xs uppercase tracking-wide text-ui-muted">{{ __('From WordPress') }}</h2>
+		<section v-if="wpNotices.length" class="fd:grid fd:gap-3">
+			<h2 class="fd:text-theme-xs fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ __('From WordPress') }}</h2>
 			<Notice
 				v-for="notice in wpNotices"
 				:key="notice.id"

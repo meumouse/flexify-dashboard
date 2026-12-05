@@ -101,36 +101,36 @@ async function remove(file: LogFile): Promise<void> {
 <template>
 	<Notice v-if="files.error.value" tone="warning">{{ errorMessage(files.error.value) }}</Notice>
 	<Card v-else flush>
-		<div class="flex flex-wrap items-end gap-3 p-4">
-			<FormField :label="__('Source')" class="w-full sm:w-64">
+		<div class="fd:flex fd:flex-wrap fd:items-end fd:gap-3 fd:p-4">
+			<FormField :label="__('Source')" class="fd:w-full fd:sm:w-64">
 				<Select :model-value="source" :options="sourceOptions" @update:model-value="(source = $event), (page = 1)" />
 			</FormField>
 		</div>
-		<div class="border-t border-ui-border">
+		<div class="fd:border-t fd:border-ui-border">
 			<Table :columns="columns" :rows="files.data.value?.items ?? []" row-key="id" :loading="files.isPending.value" :caption="__('Logs')">
 				<template #cell-source="{ row }">
-					<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="read(row)">{{ row.source }}</button>
-					<p class="text-theme-xs text-ui-muted">{{ row.id }}</p>
+					<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="read(row)">{{ row.source }}</button>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ row.id }}</p>
 				</template>
 				<template #cell-modified="{ row }">{{ row.modified ? formatDate(row.modified, true) : '—' }}</template>
-				<template #cell-size="{ row }"><span class="tabular-nums">{{ size(row.size) }}</span></template>
+				<template #cell-size="{ row }"><span class="fd:tabular-nums">{{ size(row.size) }}</span></template>
 				<template #cell-actions="{ row }">
 					<IconButton icon="trash" variant="ghost" :label="sprintf(__('Delete %s'), row.id)" @click="remove(row)" />
 				</template>
 				<template #empty><EmptyState icon="file" :title="__('No logs')" /></template>
 			</Table>
 		</div>
-		<div v-if="(files.data.value?.totalPages ?? 1) > 1" class="border-t border-ui-border p-4">
+		<div v-if="(files.data.value?.totalPages ?? 1) > 1" class="fd:border-t fd:border-ui-border fd:p-4">
 			<Pagination v-model="page" :total-pages="files.data.value?.totalPages ?? 1" />
 		</div>
 	</Card>
 
 	<SidePanel v-model:open="panelOpen" :title="open?.source ?? ''" width="min(56rem, 96vw)">
-		<div class="flex flex-col gap-3">
+		<div class="fd:flex fd:flex-col fd:gap-3">
 			<SearchField :model-value="search" :label="__('Search this log')" @update:model-value="(search = $event), (linePage = 1)" />
 			<Skeleton v-if="lines.isPending.value" height="20rem" />
-			<pre v-else class="max-h-[60dvh] overflow-auto rounded-xl bg-ui-surface-muted p-3 font-mono text-theme-xs whitespace-pre-wrap break-words text-ui-text">{{ (lines.data.value?.items ?? []).join('\n') || __('Nothing here.') }}</pre>
-			<div class="flex justify-between gap-2">
+			<pre v-else class="fd:max-h-[60dvh] fd:overflow-auto fd:rounded-xl fd:bg-ui-surface-muted fd:p-3 fd:font-mono fd:text-theme-xs fd:whitespace-pre-wrap fd:break-words fd:text-ui-text">{{ (lines.data.value?.items ?? []).join('\n') || __('Nothing here.') }}</pre>
+			<div class="fd:flex fd:justify-between fd:gap-2">
 				<Button size="sm" variant="outline" :disabled="linePage === 1" @click="linePage--">{{ __('Earlier lines') }}</Button>
 				<Button size="sm" variant="outline" :disabled="(lines.data.value?.items.length ?? 0) < 200" @click="linePage++">{{ __('Later lines') }}</Button>
 			</div>

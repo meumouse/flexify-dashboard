@@ -49,7 +49,7 @@ async function submit(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" size="lg" :title="type === 'billing' ? __('Edit billing address') : __('Edit shipping address')">
-		<form id="fd-order-address" class="flex flex-col gap-4" @submit.prevent="submit">
+		<form id="fd-order-address" class="fd:flex fd:flex-col fd:gap-4" @submit.prevent="submit">
 			<div v-if="type === 'shipping'"><Button variant="ghost" size="sm" icon="copy" @click="copyFromBilling">{{ __('Copy billing address') }}</Button></div>
 			<AddressFields v-model="address" :type="type" />
 		</form>

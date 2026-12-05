@@ -25,7 +25,7 @@ const currentTab = computed(() => settings.boot.tabs.find((tab) => tab.id === se
 
 <template>
 	<PageShell width="full">
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="currentTab?.label ?? __('Settings')" :description="__('Store settings, saved by WooCommerce itself.')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="settings.boot.classic_url">{{ __('Classic screen') }}</Button>
@@ -33,7 +33,7 @@ const currentTab = computed(() => settings.boot.tabs.find((tab) => tab.id === se
 			</PageHeader>
 
 			<Card flush>
-				<div class="p-2">
+				<div class="fd:p-2">
 					<NavMenu :items="tabs" :active-id="settings.boot.tab" orientation="horizontal" variant="pills" :label="__('Settings tabs')" />
 				</div>
 			</Card>
@@ -42,7 +42,7 @@ const currentTab = computed(() => settings.boot.tabs.find((tab) => tab.id === se
 				<NavMenu :items="sections" :active-id="settings.boot.section || 'default'" orientation="horizontal" variant="pills" :show-icons="false" :label="__('Sections')" />
 			</div>
 
-			<div class="flex min-w-0 flex-col gap-6">
+			<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 				<RouterView />
 			</div>
 		</div>

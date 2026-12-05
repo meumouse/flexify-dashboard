@@ -49,11 +49,11 @@ export const exampleSearches = () => [
 ];
 
 export const STATUS_BADGE_CLASSES: Record<string, string> = {
-	publish: 'bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-400',
-	draft: 'bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-400',
-	pending: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400',
-	private: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400',
-	future: 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-400',
+	publish: 'fd:bg-success-100 fd:text-success-700 fd:dark:bg-success-900/30 fd:dark:text-success-400',
+	draft: 'fd:bg-warning-100 fd:text-warning-700 fd:dark:bg-warning-900/30 fd:dark:text-warning-400',
+	pending: 'fd:bg-orange-100 fd:text-orange-700 fd:dark:bg-orange-900/30 fd:dark:text-orange-400',
+	private: 'fd:bg-gray-100 fd:text-gray-700 fd:dark:bg-gray-800 fd:dark:text-gray-400',
+	future: 'fd:bg-brand-100 fd:text-brand-700 fd:dark:bg-brand-900/30 fd:dark:text-brand-400',
 };
 
 export const statusLabel = (status: string): string =>

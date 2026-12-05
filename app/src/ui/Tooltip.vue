@@ -283,7 +283,7 @@ export default defineComponent({
                 'aria-hidden': 'true',
                 style: style.value,
                 class:
-                  'fixed block max-w-[min(20rem,calc(100vw-0.5rem))] rounded-lg bg-(--fd-ui-tooltip-bg) px-2 py-1 text-theme-xs font-medium leading-snug text-(--fd-ui-tooltip-text) animate-fd-fade-in',
+                  'fd:fixed fd:block fd:max-w-[min(20rem,calc(100vw-0.5rem))] fd:rounded-lg fd:bg-(--fd-ui-tooltip-bg) fd:px-2 fd:py-1 fd:text-theme-xs fd:font-medium fd:leading-snug fd:text-(--fd-ui-tooltip-text) fd:animate-fd-fade-in',
                 'data-fd-component': 'tooltip',
                 onPointerenter: () => clearTimers(),
                 onPointerleave: () => hide(),

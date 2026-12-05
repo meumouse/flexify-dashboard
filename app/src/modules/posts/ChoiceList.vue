@@ -37,17 +37,17 @@ function set(value: string, on: boolean): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2" data-fd-component="choice-list">
+	<div class="fd:flex fd:flex-col fd:gap-2" data-fd-component="choice-list">
 		<Input v-if="options.length > 8" v-model="filter" type="search" icon="search" size="sm" :placeholder="__('Filter')" :aria-label="__('Filter')" />
 		<Skeleton v-if="loading" :lines="3" />
-		<p v-else-if="!options.length" class="text-theme-sm text-ui-muted">{{ empty || __('Nothing to choose.') }}</p>
-		<div v-else class="flex max-h-48 flex-col gap-2 overflow-y-auto overscroll-contain rounded-lg border border-ui-border p-3">
+		<p v-else-if="!options.length" class="fd:text-theme-sm fd:text-ui-muted">{{ empty || __('Nothing to choose.') }}</p>
+		<div v-else class="fd:flex fd:max-h-48 fd:flex-col fd:gap-2 fd:overflow-y-auto fd:overscroll-contain fd:rounded-lg fd:border fd:border-ui-border fd:p-3">
 			<Checkbox
 				v-for="option in shown"
 				:key="option.value"
 				:model-value="model.includes(Number(option.value))"
 				:label="option.label"
-				class="max-sm:min-h-11 max-sm:items-center"
+				class="fd:max-sm:min-h-11 fd:max-sm:items-center"
 				@update:model-value="(on: boolean) => set(option.value, on)"
 			/>
 		</div>

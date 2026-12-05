@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { __unstable__loadDesignSystem } from '@tailwindcss/node';
 import { describe, expect, it } from 'vitest';
 import {
+	SOURCE_ROOT,
 	accountGeniusLeftovers,
 	kebabSvgAttributes,
 	nativeControlStyling,
@@ -9,6 +13,7 @@ import {
 	rawTypeScale,
 	screensOnlyAnEntryMounts,
 	sourceFiles,
+	unprefixedUtilities,
 	visuallyHiddenTables,
 	wordpressMarkupReads,
 	type SourceFile,
@@ -104,13 +109,13 @@ describe('native control styling', () => {
 
 describe('border radius', () => {
 	it('outside the scale is caught, with the value to use instead', () => {
-		const offenders = offScaleRadii([screen('<div class="rounded-md p-2" /><div class="rounded" /><div class="rounded-[7px]" />')]);
+		const offenders = offScaleRadii([screen('<div class="fd:rounded-md fd:p-2" /><div class="fd:rounded" /><div class="fd:sm:rounded-[7px]" />')]);
 
 		expect(Object.keys(offenders).sort()).toEqual(['rounded (use rounded-sm)', 'rounded-[7px]', 'rounded-md (use rounded-lg)']);
 	});
 
 	it('inside the scale, on any side, passes', () => {
-		expect(offScaleRadii([screen('<div class="rounded-2xl rounded-t-xl rounded-full lg:rounded-lg" />')])).toEqual({});
+		expect(offScaleRadii([screen('<div class="fd:rounded-2xl fd:rounded-t-xl fd:rounded-full fd:lg:rounded-lg" />')])).toEqual({});
 	});
 
 	it('stays on the scale in the application', () => {
@@ -120,7 +125,7 @@ describe('border radius', () => {
 
 describe('type scale', () => {
 	it('from raw Tailwind is caught, with the token to use instead', () => {
-		expect(rawTypeScale([screen('<p class="text-sm text-gray-500 text-left" />')])).toEqual({
+		expect(rawTypeScale([screen('<p class="fd:text-sm fd:text-gray-500 fd:text-left" />')])).toEqual({
 			'text-sm (use text-theme-sm)': ['modules/example/Example.vue'],
 		});
 	});
@@ -130,12 +135,61 @@ describe('type scale', () => {
 	});
 });
 
+describe('utilities without the fd: prefix', async () => {
+	const css = (path: string) => readFileSync(join(SOURCE_ROOT, path), 'utf8');
+
+	// The project's theme without its prefix: the question is whether the bare name is a utility.
+	const designSystem = await __unstable__loadDesignSystem(
+		[
+			'@import "tailwindcss/theme.css" theme(reference);',
+			css('assets/css/tailwind.css').replace(/@import [^;]+;/, ''),
+			css('ui/styles/theme.css').match(/@theme inline reference[^{]*\{[\s\S]*?\n\}/)?.[0] ?? '',
+		].join('\n'),
+		{ base: join(SOURCE_ROOT, 'assets/css') },
+	);
+
+	const isUtility = (token: string) => {
+		try {
+			return designSystem.candidatesToCss([token])[0] !== null;
+		} catch {
+			return false;
+		}
+	};
+
+	it('are caught in a template and in a script, with a variant or a project token', () => {
+		const violations = [
+			screen('<div class="fd:flex gap-2 dark:hover:bg-white/5" />'),
+			screen("const tone = { success: 'text-ui-success fd:font-medium', danger: 'fd:text-ui-danger' };"),
+		];
+
+		expect(Object.keys(unprefixedUtilities(violations, isUtility)).sort()).toEqual([
+			'dark:hover:bg-white/5 (use fd:dark:hover:bg-white/5)',
+			'gap-2 (use fd:gap-2)',
+			'text-ui-success (use fd:text-ui-success)',
+		]);
+	});
+
+	it('leave alone prefixed classes, our own class names, CSS values and one bare word', () => {
+		const files = [
+			screen('<div class="fd:flex fd:gap-2 fd-card-html flexify-dashboard-isolation active" />'),
+			screen("style.display = 'inline-flex'; const variant = 'outline'; const icon = 'chevron-down'; const event = 'fd:content-moved';"),
+			screen('<!-- `sr-only` goes on the wrapper -->\n// `opacity-0` is removed by the transition\n/* `h-full` measures against the card */'),
+		];
+
+		expect(unprefixedUtilities(files, isUtility)).toEqual({});
+	});
+
+	it('do not appear in the application', () => {
+		expect(unprefixedUtilities(tree, isUtility)).toEqual({});
+	});
+});
+
 describe('visually hidden tables', () => {
 	it('are caught when the class is on the table, and pass when it is on a wrapper or the caption', () => {
 		const files = [
-			{ path: 'charts/Bad.vue', contents: '<table class="sr-only"><caption>Sales</caption></table>' },
-			{ path: 'charts/Good.vue', contents: '<div class="sr-only"><table><caption>Sales</caption></table></div>' },
-			{ path: 'ui/Table.vue', contents: '<table class="w-full"><caption class="sr-only">Sales</caption></table>' },
+			{ path: 'charts/Bad.vue', contents: '<table class="fd:sr-only"><caption>Sales</caption></table>' },
+			{ path: 'charts/Good.vue', contents: '<div class="fd:sr-only"><table><caption>Sales</caption></table></div>' },
+			{ path: 'ui/Table.vue', contents: '<table class="fd:w-full"><caption class="fd:sr-only">Sales</caption></table>' },
 		];
 
 		expect(visuallyHiddenTables(files)).toEqual({ 'table.sr-only (wrap the table in a div.sr-only)': ['charts/Bad.vue'] });

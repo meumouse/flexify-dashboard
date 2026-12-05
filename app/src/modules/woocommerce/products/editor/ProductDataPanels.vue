@@ -35,15 +35,15 @@ function update(panel: string, field: string, value: unknown): void {
 
 <template>
 	<Card v-for="panel in panels" :key="panel.id" :title="panel.title" :data-product-panel="panel.id">
-		<div class="flex flex-col gap-5">
+		<div class="fd:flex fd:flex-col fd:gap-5">
 			<Notice v-for="(notice, index) in panel.notices" :key="index" :tone="notice.tone">
 				{{ notice.message }}
 				<Link v-if="notice.link" :href="notice.link.url" :target="notice.link.new_tab ? '_blank' : undefined">{{ notice.link.label }}</Link>
 			</Notice>
-			<div class="flex flex-col divide-y divide-ui-border">
-				<div v-for="group in visibleGroups(panel.groups, values[panel.id])" :key="group.id" class="flex flex-col gap-5 py-5 first:pt-0 last:pb-0">
-					<h4 v-if="group.title" class="text-theme-sm font-medium text-ui-text">{{ group.title }}</h4>
-					<p v-if="group.description" class="-mt-3 text-theme-xs text-ui-muted">{{ group.description }}</p>
+			<div class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border">
+				<div v-for="group in visibleGroups(panel.groups, values[panel.id])" :key="group.id" class="fd:flex fd:flex-col fd:gap-5 fd:py-5 fd:first:pt-0 fd:last:pb-0">
+					<h4 v-if="group.title" class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ group.title }}</h4>
+					<p v-if="group.description" class="fd:-mt-3 fd:text-theme-xs fd:text-ui-muted">{{ group.description }}</p>
 					<SettingsField
 						v-for="field in group.fields"
 						:key="field.id"

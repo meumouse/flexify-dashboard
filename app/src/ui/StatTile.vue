@@ -7,16 +7,16 @@ withDefaults(defineProps<{ label: string; value: string | number; icon?: IconRef
 
 <template>
   <div
-    class="flex items-center gap-4 rounded-2xl border border-(--fd-ui-card-border) bg-(--fd-ui-card-bg) p-4 shadow-(--fd-ui-card-shadow)"
+    class="fd:flex fd:items-center fd:gap-4 fd:rounded-2xl fd:border fd:border-(--fd-ui-card-border) fd:bg-(--fd-ui-card-bg) fd:p-4 fd:shadow-(--fd-ui-card-shadow)"
     data-fd-component="stat-tile"
   >
-    <span v-if="icon" class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-ui-primary/10 text-ui-primary">
+    <span v-if="icon" class="fd:flex fd:size-11 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg fd:bg-ui-primary/10 fd:text-ui-primary">
       <Icon :icon="icon" :size="22" />
     </span>
-    <div class="min-w-0">
-      <p class="text-theme-xs text-ui-muted">{{ label }}</p>
-      <p class="truncate text-theme-xl font-semibold text-ui-text">{{ value }}</p>
-      <p v-if="hint" class="text-theme-xs text-ui-muted">{{ hint }}</p>
+    <div class="fd:min-w-0">
+      <p class="fd:text-theme-xs fd:text-ui-muted">{{ label }}</p>
+      <p class="fd:truncate fd:text-theme-xl fd:font-semibold fd:text-ui-text">{{ value }}</p>
+      <p v-if="hint" class="fd:text-theme-xs fd:text-ui-muted">{{ hint }}</p>
     </div>
   </div>
 </template>

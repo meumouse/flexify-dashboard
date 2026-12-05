@@ -81,7 +81,7 @@ async function submit(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="title">
-		<form id="fd-term-form" class="flex flex-col gap-4" novalidate @submit.prevent="name.trim() && submit()">
+		<form id="fd-term-form" class="fd:flex fd:flex-col fd:gap-4" novalidate @submit.prevent="name.trim() && submit()">
 			<Notice v-if="failure" tone="error">{{ failure }}</Notice>
 
 			<FormField :label="__('Name')" :hint="__('The name is how it appears on your site.')" :error="nameError" required>

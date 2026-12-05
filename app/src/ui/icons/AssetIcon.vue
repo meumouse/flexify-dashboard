@@ -31,7 +31,7 @@ const source = computed(() => (props.name.startsWith('data:image') ? props.name 
 		:role="label ? 'img' : undefined"
 		:aria-label="label"
 		:aria-hidden="label ? undefined : true"
-		class="block shrink-0 bg-current"
+		class="fd:block fd:shrink-0 fd:bg-current"
 		:style="{
 			width: size,
 			height: size,

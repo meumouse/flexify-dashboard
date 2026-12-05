@@ -52,15 +52,15 @@
 	}
 }
 
-#fd-menu .custom-scrollbar {
+#fd-menu .fd\:custom-scrollbar {
 	scrollbar-color: #313d4a transparent;
 }
 
-#fd-menu .custom-scrollbar::-webkit-scrollbar-thumb {
+#fd-menu .fd\:custom-scrollbar::-webkit-scrollbar-thumb {
 	background-color: #313d4a;
 }
 
-#fd-menu .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+#fd-menu .fd\:custom-scrollbar::-webkit-scrollbar-thumb:hover {
 	background-color: #313d4a;
 }
 

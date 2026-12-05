@@ -125,7 +125,7 @@ const title = screen.type === 'theme' ? __('Theme file editor') : __('Plugin fil
 
 <template>
 	<PageShell width="full">
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="title" :description="__('Change the code of what is installed. For someone who knows what the file does.')" />
 
 			<Notice tone="warning" :title="__('This edits the files the site runs on')" data-testid="editor-warning">
@@ -138,7 +138,7 @@ const title = screen.type === 'theme' ? __('Theme file editor') : __('Plugin fil
 
 			<template v-else>
 				<Card>
-					<div class="grid gap-4 sm:grid-cols-2">
+					<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 						<FormField :label="screen.type === 'theme' ? __('Theme') : __('Plugin')">
 							<Select :model-value="target" :options="screen.targets" @update:model-value="(value: string) => leave(() => ((target = value), (file = '')))" />
 						</FormField>
@@ -151,7 +151,7 @@ const title = screen.type === 'theme' ? __('Theme file editor') : __('Plugin fil
 				<Notice v-if="list.error.value || opened.error.value" tone="error">{{ errorMessage(list.error.value ?? opened.error.value) }}</Notice>
 
 				<Card v-else :title="file || __('File')" data-testid="editor">
-					<div class="flex flex-col gap-4">
+					<div class="fd:flex fd:flex-col fd:gap-4">
 						<Notice v-if="live" tone="info">{{ screen.type === 'theme' ? __('This theme is in use: what you save shows on the site at once.') : __('This plugin is active: what you save runs on the site at once.') }}</Notice>
 						<Notice v-if="!writable" tone="warning">{{ __('WordPress cannot write this file. Change its permissions on the server to edit it here.') }}</Notice>
 						<Notice v-if="failure" tone="error" :title="__('The file was not saved')" data-testid="editor-failure">{{ failure }}</Notice>
@@ -161,8 +161,8 @@ const title = screen.type === 'theme' ? __('Theme file editor') : __('Plugin fil
 					</div>
 
 					<template #footer>
-						<Button variant="outline" class="max-sm:min-h-11" :disabled="!dirty || save.isLoading.value" @click="content = original">{{ __('Discard changes') }}</Button>
-						<Button icon="save" class="max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty || !writable" @click="save.mutate()">{{ __('Update file') }}</Button>
+						<Button variant="outline" class="fd:max-sm:min-h-11" :disabled="!dirty || save.isLoading.value" @click="content = original">{{ __('Discard changes') }}</Button>
+						<Button icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty || !writable" @click="save.mutate()">{{ __('Update file') }}</Button>
 					</template>
 				</Card>
 			</template>

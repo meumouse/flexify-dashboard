@@ -110,10 +110,10 @@ async function sendTest(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
-		<div class="flex flex-wrap items-center gap-3">
+	<div class="fd:flex fd:flex-col fd:gap-6">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 			<Button variant="ghost" size="sm" icon="arrow-left" to="/">{{ __('All e-mails') }}</Button>
-			<h2 class="min-w-0 flex-1 truncate font-semibold text-ui-text">{{ htmlToText(email?.title ?? '') || __('E-mail') }}</h2>
+			<h2 class="fd:min-w-0 fd:flex-1 fd:truncate fd:font-semibold fd:text-ui-text">{{ htmlToText(email?.title ?? '') || __('E-mail') }}</h2>
 		</div>
 
 		<Notice v-if="email" tone="info">{{ htmlToText(email.description) }}</Notice>
@@ -124,9 +124,9 @@ async function sendTest(): Promise<void> {
 
 		<Skeleton v-if="fields.isPending.value" height="20rem" rounded="card" />
 		<Notice v-else-if="fields.error.value" tone="error">{{ errorMessage(fields.error.value) }}</Notice>
-		<form v-else-if="schema" class="flex flex-col gap-6" novalidate @submit.prevent="save">
+		<form v-else-if="schema" class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 			<Card :title="__('Settings')">
-				<div class="flex flex-col gap-5">
+				<div class="fd:flex fd:flex-col fd:gap-5">
 					<SettingsField v-for="field in schema.groups[0].fields" :key="field.id" v-model="values[field.id]" :field="field" :classic-url="settings.boot.classic_url" />
 				</div>
 			</Card>
@@ -138,9 +138,9 @@ async function sendTest(): Promise<void> {
 		</form>
 
 		<Card v-if="frame" :title="__('Preview')" :description="__('With sample order data. Save first to see your changes.')">
-			<iframe :src="frame" :title="__('E-mail preview')" class="h-[36rem] w-full rounded-xl border border-ui-border bg-white" loading="lazy" />
-			<form class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end" novalidate @submit.prevent="sendTest">
-				<FormField :label="__('Send a test to')" class="w-full sm:flex-1"><Input v-model="testTo" type="email" /></FormField>
+			<iframe :src="frame" :title="__('E-mail preview')" class="fd:h-[36rem] fd:w-full fd:rounded-xl fd:border fd:border-ui-border fd:bg-white" loading="lazy" />
+			<form class="fd:mt-4 fd:flex fd:flex-col fd:gap-2 fd:sm:flex-row fd:sm:items-end" novalidate @submit.prevent="sendTest">
+				<FormField :label="__('Send a test to')" class="fd:w-full fd:sm:flex-1"><Input v-model="testTo" type="email" /></FormField>
 				<Button type="submit" variant="outline" icon="envelope" :loading="sending" :disabled="!testTo">{{ __('Send test') }}</Button>
 			</form>
 		</Card>

@@ -24,8 +24,10 @@ O frontend (`app/`) usa **Tailwind CSS v4** com o plugin `@tailwindcss/vite` e u
 Regras escritas dentro de `@layer fd-isolation-scope` são prefixadas pelo plugin PostCSS e movidas para `fd-isolation`:
 
 - `:where(.space-y-2 > :not(:last-child))` → `:where(:where(.flexify-dashboard-isolation) .space-y-2 > :not(:last-child))`
-- `.hover\:bg-zinc-100:hover` → `:where(.flexify-dashboard-isolation) .hover\:bg-zinc-100:hover`
+- `.fd\:hover\:bg-zinc-100:hover` → `:where(.flexify-dashboard-isolation) .fd\:hover\:bg-zinc-100:hover`
 - seletores de elemento (preflight) recebem o prefixo no início.
+
+**Utilitários com prefixo `fd:`.** O tema é importado com `prefix(fd)` (`assets/css/tailwind.css`), então toda classe utilitária é `fd:…` e as variáveis de tema que o Tailwind referencia viram `--fd-…` (`--fd-spacing`, `--fd-font-weight-medium`). A camada protege as nossas regras do CSS normal de outro plugin, mas não do `!important` dele: declaração `!important` inverte a ordem das camadas, e a `wordpress-base` é a primeira. Um `.bg-white { … !important }` de terceiros vencia o nosso `dark:bg-gray-900` na sidebar. Com o prefixo, o seletor deles não casa com os nossos elementos. Ao criar um token `--fd-*` novo em `:root`, confira que ele não repete o nome de uma variável de tema do Tailwind com o prefixo (`--fd-spacing`, `--fd-color-*`, `--fd-font-weight-*`, `--fd-leading-*`, `--fd-tracking-*`, `--fd-container-*`, `--fd-ease-*`, `--fd-blur-*`): o utilitário passaria a ler o seu valor.
 
 **Utilitários só dentro do isolamento.** Não existe cópia dos utilitários para a página inteira. Ela já existiu (`#fd-body-holder`, na camada `fd-theme`) e quebrava plugins feitos com Tailwind: a camada `fd-theme` fica acima de `wordpress-base`, onde vai o CSS deles, e camada ganha de especificidade e de media query — o nosso `.flex-col` vencia o `lg:flex-row` do plugin, e o nosso `.transform` zerava o `translate-x-5` do botão liga/desliga. Markup nosso que precisa de utilitário fica dentro de um `.flexify-dashboard-isolation`; tela nativa se estiliza com seletor próprio em `theme/*.css`.
 

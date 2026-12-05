@@ -143,7 +143,7 @@ function apply(close: (restoreFocus?: boolean) => void): void {
 </script>
 
 <template>
-	<Popover v-model:open="open" :align="align" sheet :width="panelWidth" :label="__('Choose a period')" class="w-full" data-fd-component="date-range-picker">
+	<Popover v-model:open="open" :align="align" sheet :width="panelWidth" :label="__('Choose a period')" class="fd:w-full" data-fd-component="date-range-picker">
 		<template #trigger="{ toggle, attrs }">
 			<button
 				:id="triggerId"
@@ -153,32 +153,32 @@ function apply(close: (restoreFocus?: boolean) => void): void {
 				:aria-labelledby="field ? `${field.id}-label ${valueId}` : undefined"
 				:aria-invalid="field?.invalid.value || undefined"
 				:aria-describedby="field?.describedBy.value"
-				:class="[controlBase, controlSizes[size], 'flex cursor-pointer items-center gap-2 text-left']"
+				:class="[controlBase, controlSizes[size], 'fd:flex fd:cursor-pointer fd:items-center fd:gap-2 fd:text-left']"
 				@click="toggle"
 			>
-				<Icon icon="calendar" :size="18" class="shrink-0 text-ui-muted" />
+				<Icon icon="calendar" :size="18" class="fd:shrink-0 fd:text-ui-muted" />
 				<!-- Outside a FormField the name is read from the content: the label, then the period. An aria-label would have to repeat the visible text to the letter. -->
-				<span v-if="!field && ariaLabel" class="sr-only">{{ ariaLabel }}:</span>
-				<span :id="valueId" class="flex min-w-0 flex-1 items-baseline gap-2">
-					<span v-if="presetLabel" class="shrink-0 font-medium">{{ presetLabel }}</span>
-					<span v-if="rangeText" :class="['min-w-0 truncate', presetLabel ? 'text-ui-muted' : '']">{{ rangeText }}</span>
-					<span v-else-if="!presetLabel" class="min-w-0 truncate text-(--fd-ui-input-placeholder)">{{ placeholder ?? __('Any date') }}</span>
+				<span v-if="!field && ariaLabel" class="fd:sr-only">{{ ariaLabel }}:</span>
+				<span :id="valueId" class="fd:flex fd:min-w-0 fd:flex-1 fd:items-baseline fd:gap-2">
+					<span v-if="presetLabel" class="fd:shrink-0 fd:font-medium">{{ presetLabel }}</span>
+					<span v-if="rangeText" :class="['fd:min-w-0 fd:truncate', presetLabel ? 'fd:text-ui-muted' : '']">{{ rangeText }}</span>
+					<span v-else-if="!presetLabel" class="fd:min-w-0 fd:truncate fd:text-(--fd-ui-input-placeholder)">{{ placeholder ?? __('Any date') }}</span>
 				</span>
-				<Icon icon="chevron-down" :size="18" :class="['shrink-0 text-ui-muted transition-transform duration-(--fd-ui-duration)', open ? 'rotate-180' : '']" />
+				<Icon icon="chevron-down" :size="18" :class="['fd:shrink-0 fd:text-ui-muted fd:transition-transform fd:duration-(--fd-ui-duration)', open ? 'fd:rotate-180' : '']" />
 			</button>
 		</template>
 
 		<template #default="{ close }">
-			<div class="flex flex-col sm:flex-row">
+			<div class="fd:flex fd:flex-col fd:sm:flex-row">
 				<!-- On a phone the presets are a row to swipe: a column of ten would push the calendar off the sheet. -->
-				<ul v-if="presets.length" class="flex shrink-0 gap-1 overflow-x-auto border-ui-border p-2 max-sm:border-b sm:w-48 sm:flex-col sm:overflow-x-visible sm:border-e" :aria-label="__('Ready-made periods')">
-					<li v-for="item in presets" :key="item.value" class="shrink-0">
+				<ul v-if="presets.length" class="fd:flex fd:shrink-0 fd:gap-1 fd:overflow-x-auto fd:border-ui-border fd:p-2 fd:max-sm:border-b fd:sm:w-48 fd:sm:flex-col fd:sm:overflow-x-visible fd:sm:border-e" :aria-label="__('Ready-made periods')">
+					<li v-for="item in presets" :key="item.value" class="fd:shrink-0">
 						<button
 							type="button"
 							:aria-pressed="item.value === activePreset"
 							:class="[
-								'min-h-10 w-full cursor-pointer rounded-lg px-3 text-left text-theme-sm whitespace-nowrap transition-colors duration-(--fd-ui-duration) focus-visible:outline-2 focus-visible:outline-ui-primary max-sm:min-h-11',
-								item.value === activePreset ? 'bg-ui-surface-muted font-medium text-ui-text' : 'text-ui-text hover:bg-ui-surface-muted',
+								'fd:min-h-10 fd:w-full fd:cursor-pointer fd:rounded-lg fd:px-3 fd:text-left fd:text-theme-sm fd:whitespace-nowrap fd:transition-colors fd:duration-(--fd-ui-duration) fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:max-sm:min-h-11',
+								item.value === activePreset ? 'fd:bg-ui-surface-muted fd:font-medium fd:text-ui-text' : 'fd:text-ui-text fd:hover:bg-ui-surface-muted',
 							]"
 							@click="commit({ from: item.from, to: item.to }, item.value, close)"
 						>
@@ -187,25 +187,25 @@ function apply(close: (restoreFocus?: boolean) => void): void {
 					</li>
 				</ul>
 
-				<div class="flex min-w-0 flex-1 flex-col">
-					<div class="flex flex-col gap-4 p-4">
-						<div class="grid grid-cols-2 gap-4">
-							<label class="flex flex-col gap-1.5 text-theme-sm font-medium text-(--fd-ui-input-label)">
+				<div class="fd:flex fd:min-w-0 fd:flex-1 fd:flex-col">
+					<div class="fd:flex fd:flex-col fd:gap-4 fd:p-4">
+						<div class="fd:grid fd:grid-cols-2 fd:gap-4">
+							<label class="fd:flex fd:flex-col fd:gap-1.5 fd:text-theme-sm fd:font-medium fd:text-(--fd-ui-input-label)">
 								{{ __('Start date') }}
-								<input type="text" inputmode="numeric" autocomplete="off" :value="formatDateField(from, locale)" :placeholder="dateFieldPattern(locale)" :class="[controlBase, controlSizes.md, 'font-normal']" @change="typed('from', $event)" />
+								<input type="text" inputmode="numeric" autocomplete="off" :value="formatDateField(from, locale)" :placeholder="dateFieldPattern(locale)" :class="[controlBase, controlSizes.md, 'fd:font-normal']" @change="typed('from', $event)" />
 							</label>
-							<label class="flex flex-col gap-1.5 text-theme-sm font-medium text-(--fd-ui-input-label)">
+							<label class="fd:flex fd:flex-col fd:gap-1.5 fd:text-theme-sm fd:font-medium fd:text-(--fd-ui-input-label)">
 								{{ __('End date') }}
-								<input type="text" inputmode="numeric" autocomplete="off" :value="formatDateField(to, locale)" :placeholder="dateFieldPattern(locale)" :class="[controlBase, controlSizes.md, 'font-normal']" @change="typed('to', $event)" />
+								<input type="text" inputmode="numeric" autocomplete="off" :value="formatDateField(to, locale)" :placeholder="dateFieldPattern(locale)" :class="[controlBase, controlSizes.md, 'fd:font-normal']" @change="typed('to', $event)" />
 							</label>
 						</div>
 
-						<div class="flex gap-6">
-							<Calendar v-model:month="view" class="flex-1" :start="from" :end="to" :preview="preview" :min="min" :max="max" :next="!twoMonths" @pick="pick" @hover="preview = $event" />
+						<div class="fd:flex fd:gap-6">
+							<Calendar v-model:month="view" class="fd:flex-1" :start="from" :end="to" :preview="preview" :min="min" :max="max" :next="!twoMonths" @pick="pick" @hover="preview = $event" />
 							<Calendar
 								v-if="twoMonths"
 								:month="addMonths(view, 1)"
-								class="flex-1"
+								class="fd:flex-1"
 								:start="from"
 								:end="to"
 								:preview="preview"
@@ -219,7 +219,7 @@ function apply(close: (restoreFocus?: boolean) => void): void {
 						</div>
 					</div>
 
-					<div class="flex items-center justify-between gap-2 border-t border-ui-border px-4 py-3">
+					<div class="fd:flex fd:items-center fd:justify-between fd:gap-2 fd:border-t fd:border-ui-border fd:px-4 fd:py-3">
 						<Button v-if="clearable" variant="ghost" :disabled="!model.from && !model.to && !from" @click="commit({ from: '', to: '' }, '', close)">{{ __('Clear') }}</Button>
 						<span v-else />
 						<Button :disabled="!from || !to" @click="apply(close)">{{ __('Apply') }}</Button>

@@ -40,56 +40,56 @@ defineSlots<{
   empty?: () => unknown;
 }>();
 
-const align = { left: 'text-left', right: 'text-right', center: 'text-center' } as const;
+const align = { left: 'fd:text-left', right: 'fd:text-right', center: 'fd:text-center' } as const;
 const captionId = `fd-table-${useId()}-caption`;
 </script>
 
 <template>
   <div data-fd-component="table">
-    <Notice v-if="error" tone="error" class="mb-4">{{ errorMessage(error) }}</Notice>
+    <Notice v-if="error" tone="error" class="fd:mb-4">{{ errorMessage(error) }}</Notice>
 
     <!-- Wide screens: a real table. Its scroll box takes the keyboard focus (arrows scroll it) and, named by the caption, is a region. -->
     <div
-      class="hidden overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary @3xl:block"
+      class="fd:hidden fd:overflow-x-auto fd:rounded-lg fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary fd:@3xl:block"
       tabindex="0"
       :role="caption ? 'region' : undefined"
       :aria-labelledby="caption ? captionId : undefined"
     >
-      <table class="w-full text-theme-sm">
-        <caption v-if="caption" :id="captionId" class="sr-only">{{ caption }}</caption>
-        <thead :class="plain ? 'border-t border-(--fd-ui-table-row-border)' : 'bg-(--fd-ui-table-header-bg)'">
+      <table class="fd:w-full fd:text-theme-sm">
+        <caption v-if="caption" :id="captionId" class="fd:sr-only">{{ caption }}</caption>
+        <thead :class="plain ? 'fd:border-t fd:border-(--fd-ui-table-row-border)' : 'fd:bg-(--fd-ui-table-header-bg)'">
           <tr>
             <th
               v-for="column in columns"
               :key="column.key"
               scope="col"
               :class="[
-                'py-3 text-theme-xs font-medium text-(--fd-ui-table-header-text)',
-                plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4 uppercase tracking-wide',
+                'fd:py-3 fd:text-theme-xs fd:font-medium fd:text-(--fd-ui-table-header-text)',
+                plain ? 'fd:px-3 fd:first:ps-0 fd:last:pe-0' : 'fd:px-4 fd:uppercase fd:tracking-wide',
                 align[column.align ?? 'left'],
                 // A column with no visible header holds a control (a checkbox, a row menu). Left to
                 // the automatic layout it takes a share of the spare width, and that gap pushes the
                 // next column away from where the reader expects it to start.
-                column.srOnly ? 'w-px' : '',
+                column.srOnly ? 'fd:w-px' : '',
               ]"
             >
-              <span :class="column.srOnly ? 'sr-only' : ''">{{ column.label }}</span>
+              <span :class="column.srOnly ? 'fd:sr-only' : ''">{{ column.label }}</span>
             </th>
           </tr>
         </thead>
         <tbody>
           <template v-if="loading">
-            <tr v-for="index in 3" :key="index" class="border-t border-(--fd-ui-table-row-border)">
-              <td v-for="column in columns" :key="column.key" :class="['py-4', plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4']"><Skeleton /></td>
+            <tr v-for="index in 3" :key="index" class="fd:border-t fd:border-(--fd-ui-table-row-border)">
+              <td v-for="column in columns" :key="column.key" :class="['fd:py-4', plain ? 'fd:px-3 fd:first:ps-0 fd:last:pe-0' : 'fd:px-4']"><Skeleton /></td>
             </tr>
           </template>
           <tr
             v-for="row in rows"
             v-else
             :key="String(row[rowKey])"
-            class="border-t border-(--fd-ui-table-row-border) transition-colors hover:bg-(--fd-ui-table-row-hover-bg)"
+            class="fd:border-t fd:border-(--fd-ui-table-row-border) fd:transition-colors fd:hover:bg-(--fd-ui-table-row-hover-bg)"
           >
-            <td v-for="column in columns" :key="column.key" :class="['py-3 align-middle', plain ? 'px-3 first:ps-0 last:pe-0' : 'px-4', align[column.align ?? 'left']]">
+            <td v-for="column in columns" :key="column.key" :class="['fd:py-3 fd:align-middle', plain ? 'fd:px-3 fd:first:ps-0 fd:last:pe-0' : 'fd:px-4', align[column.align ?? 'left']]">
               <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]">{{ row[column.key] }}</slot>
             </td>
           </tr>
@@ -98,17 +98,17 @@ const captionId = `fd-table-${useId()}-caption`;
     </div>
 
     <!-- Phones: one stacked block per row. -->
-    <ul class="defer-offscreen flex flex-col [--fd-defer-size:9rem] @3xl:hidden">
+    <ul class="fd:defer-offscreen fd:flex fd:flex-col fd:[--fd-defer-size:9rem] fd:@3xl:hidden">
       <template v-if="loading">
-        <li v-for="index in 3" :key="index" class="border-t border-(--fd-ui-table-row-border) p-4 first:border-t-0"><Skeleton :lines="3" /></li>
+        <li v-for="index in 3" :key="index" class="fd:border-t fd:border-(--fd-ui-table-row-border) fd:p-4 fd:first:border-t-0"><Skeleton :lines="3" /></li>
       </template>
-      <li v-for="row in rows" v-else :key="String(row[rowKey])" class="flex flex-col gap-2 border-t border-(--fd-ui-table-row-border) p-4 first:border-t-0">
+      <li v-for="row in rows" v-else :key="String(row[rowKey])" class="fd:flex fd:flex-col fd:gap-2 fd:border-t fd:border-(--fd-ui-table-row-border) fd:p-4 fd:first:border-t-0">
         <template v-for="column in columns" :key="column.key">
-          <div v-if="!column.hideOnMobile" class="flex items-center justify-between gap-4 text-theme-sm">
-            <span v-if="!column.srOnly" class="shrink-0 text-ui-muted">{{ column.label }}</span>
+          <div v-if="!column.hideOnMobile" class="fd:flex fd:items-center fd:justify-between fd:gap-4 fd:text-theme-sm">
+            <span v-if="!column.srOnly" class="fd:shrink-0 fd:text-ui-muted">{{ column.label }}</span>
             <!-- min-w-0: without it a flex item is never narrower than its content, and a long value (a post
                  title) pushes the card past the screen instead of being cut short by its own truncate. -->
-            <span :class="column.srOnly ? 'w-full min-w-0' : 'min-w-0 text-right'">
+            <span :class="column.srOnly ? 'fd:w-full fd:min-w-0' : 'fd:min-w-0 fd:text-right'">
               <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]">{{ row[column.key] }}</slot>
             </span>
           </div>

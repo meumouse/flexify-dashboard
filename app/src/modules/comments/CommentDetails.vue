@@ -93,20 +93,20 @@ async function askThenRemove(): Promise<void> {
 <template>
 	<PageHeader :title="title" back @back="goBack('/')">
 		<template #actions>
-			<Button v-if="comment.data.value" variant="outline" icon="trash" class="max-sm:min-h-11" @click="askThenRemove">{{ inTrash ? __('Delete permanently') : __('Move to the trash') }}</Button>
-			<Button v-if="draft" icon="save" class="max-sm:min-h-11" :loading="save.isLoading.value" :disabled="Object.keys(changes).length === 0" @click="onSave">{{ __('Save changes') }}</Button>
+			<Button v-if="comment.data.value" variant="outline" icon="trash" class="fd:max-sm:min-h-11" @click="askThenRemove">{{ inTrash ? __('Delete permanently') : __('Move to the trash') }}</Button>
+			<Button v-if="draft" icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="Object.keys(changes).length === 0" @click="onSave">{{ __('Save changes') }}</Button>
 		</template>
 	</PageHeader>
 
-	<div v-if="comment.isPending.value && !comment.error.value" class="mt-6 grid gap-6">
+	<div v-if="comment.isPending.value && !comment.error.value" class="fd:mt-6 fd:grid fd:gap-6">
 		<Skeleton height="2.5rem" width="16rem" />
 		<Skeleton height="16rem" rounded="card" />
 	</div>
 
-	<Notice v-else-if="comment.error.value || !comment.data.value || !draft" tone="error" class="mt-6">{{ __('This comment could not be loaded.') }}</Notice>
+	<Notice v-else-if="comment.error.value || !comment.data.value || !draft" tone="error" class="fd:mt-6">{{ __('This comment could not be loaded.') }}</Notice>
 
-	<div v-else class="mt-6 grid gap-6 lg:grid-cols-3">
-		<div class="flex flex-col gap-6 lg:col-span-2">
+	<div v-else class="fd:mt-6 fd:grid fd:gap-6 fd:lg:grid-cols-3">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:lg:col-span-2">
 			<Card>
 				<FormField :label="__('Comment')">
 					<Textarea v-model="draft.content" :rows="8" />
@@ -114,28 +114,28 @@ async function askThenRemove(): Promise<void> {
 			</Card>
 
 			<Card :title="__('Reply')">
-				<form class="flex flex-col gap-3" @submit.prevent="sendReply">
+				<form class="fd:flex fd:flex-col fd:gap-3" @submit.prevent="sendReply">
 					<FormField :label="__('Your reply')" :hint="__('It is published under your name, as an approved comment.')">
 						<Textarea v-model="replyText" :rows="4" />
 					</FormField>
-					<div class="flex justify-end">
-						<Button type="submit" icon="message" class="max-sm:min-h-11" :loading="reply.isLoading.value" :disabled="!replyText.trim()">{{ __('Send reply') }}</Button>
+					<div class="fd:flex fd:justify-end">
+						<Button type="submit" icon="message" class="fd:max-sm:min-h-11" :loading="reply.isLoading.value" :disabled="!replyText.trim()">{{ __('Send reply') }}</Button>
 					</div>
 				</form>
 			</Card>
 		</div>
 
-		<div class="flex flex-col gap-6">
+		<div class="fd:flex fd:flex-col fd:gap-6">
 			<Card :title="__('Author')">
-				<div class="mb-4 flex items-center gap-3">
+				<div class="fd:mb-4 fd:flex fd:items-center fd:gap-3">
 					<Avatar :src="comment.data.value.author_avatar_urls?.['96']" :name="comment.data.value.author_name" />
-					<div class="min-w-0">
-						<p class="truncate text-theme-sm font-medium text-ui-text">{{ title }}</p>
-						<p v-if="comment.data.value.author_ip" class="truncate text-theme-xs text-ui-muted">{{ comment.data.value.author_ip }}</p>
+					<div class="fd:min-w-0">
+						<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ title }}</p>
+						<p v-if="comment.data.value.author_ip" class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ comment.data.value.author_ip }}</p>
 					</div>
 				</div>
 
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Name')"><Input v-model="draft.author_name" autocomplete="off" /></FormField>
 					<FormField :label="__('Email')"><Input v-model="draft.author_email" type="email" autocomplete="off" /></FormField>
 					<FormField :label="__('Website')"><Input v-model="draft.author_url" type="url" autocomplete="off" /></FormField>
@@ -143,20 +143,20 @@ async function askThenRemove(): Promise<void> {
 			</Card>
 
 			<Card :title="__('Moderation')">
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Status')"><Select v-model="draft.status" :options="statusOptions" /></FormField>
 
 					<div>
-						<p class="mb-1 text-theme-xs font-semibold uppercase tracking-wide text-ui-muted">{{ __('In reply to') }}</p>
-						<a v-if="postOf(comment.data.value)" :href="postOf(comment.data.value)?.link" target="_blank" rel="noopener" class="text-theme-sm text-ui-primary hover:underline">
+						<p class="fd:mb-1 fd:text-theme-xs fd:font-semibold fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ __('In reply to') }}</p>
+						<a v-if="postOf(comment.data.value)" :href="postOf(comment.data.value)?.link" target="_blank" rel="noopener" class="fd:text-theme-sm fd:text-ui-primary fd:hover:underline">
 							{{ postTitleOf(comment.data.value) }}
 						</a>
-						<p v-else class="text-theme-sm text-ui-muted">—</p>
+						<p v-else class="fd:text-theme-sm fd:text-ui-muted">—</p>
 					</div>
 
 					<div>
-						<p class="mb-1 text-theme-xs font-semibold uppercase tracking-wide text-ui-muted">{{ __('Date') }}</p>
-						<p class="text-theme-sm text-ui-text">{{ dateTimeText(comment.data.value.date) }}</p>
+						<p class="fd:mb-1 fd:text-theme-xs fd:font-semibold fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ __('Date') }}</p>
+						<p class="fd:text-theme-sm fd:text-ui-text">{{ dateTimeText(comment.data.value.date) }}</p>
 					</div>
 
 					<Button :href="comment.data.value.link" target="_blank" variant="outline" icon="eye" block>{{ __('View on the site') }}</Button>

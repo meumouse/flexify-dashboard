@@ -55,12 +55,12 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 <template>
 	<template v-if="setting.type === 'custom'">
 		<component :is="custom" v-if="custom" :setting="setting" :settings="settings" @change="(patch: Settings) => emit('change', patch)" />
-		<p v-else class="text-theme-xs text-ui-muted">{{ __('This setting is not available on this screen.') }}</p>
+		<p v-else class="fd:text-theme-xs fd:text-ui-muted">{{ __('This setting is not available on this screen.') }}</p>
 	</template>
 
 	<Switch v-else-if="setting.type === 'toggle'" :model-value="value === true" :label="setting.label" @update:model-value="set" />
 
-	<Select v-else-if="setting.type === 'select'" :model-value="text" :options="selectOptions" :aria-label="setting.label" class="w-full sm:max-w-xs" @update:model-value="set" />
+	<Select v-else-if="setting.type === 'select'" :model-value="text" :options="selectOptions" :aria-label="setting.label" class="fd:w-full fd:sm:max-w-xs" @update:model-value="set" />
 
 	<Input
 		v-else-if="setting.type === 'number'"
@@ -69,7 +69,7 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		:min="options.min"
 		:max="options.max"
 		:aria-label="setting.label"
-		class="w-full sm:max-w-40"
+		class="fd:w-full fd:sm:max-w-40"
 		@update:model-value="(next) => set(Number(next))"
 	/>
 
@@ -80,7 +80,7 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		:placeholder="options.placeholder"
 		:aria-label="setting.label"
 		autocomplete="new-password"
-		class="w-full sm:max-w-md"
+		class="fd:w-full fd:sm:max-w-md"
 		@update:model-value="(next) => set(String(next))"
 	/>
 
@@ -93,12 +93,12 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		:model-value="Array.isArray(value) ? value.map(Number) : []"
 		:label="setting.label"
 		:placeholder="options.placeholder ?? __('Anyone')"
-		class="w-full sm:max-w-md"
+		class="fd:w-full fd:sm:max-w-md"
 		@update:model-value="set"
 	/>
 
-	<FormField v-else-if="setting.type === 'post-type-select'" :label="setting.label" group class="[&>legend]:sr-only">
-		<div class="flex flex-wrap gap-x-4 gap-y-2">
+	<FormField v-else-if="setting.type === 'post-type-select'" :label="setting.label" group class="fd:[&>legend]:sr-only">
+		<div class="fd:flex fd:flex-wrap fd:gap-x-4 fd:gap-y-2">
 			<Checkbox
 				v-for="type in postTypes"
 				:key="type.name"
@@ -109,8 +109,8 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		</div>
 	</FormField>
 
-	<FormField v-else-if="setting.type === 'plugin-select'" :label="setting.label" group class="[&>legend]:sr-only">
-		<div class="flex max-h-48 flex-col gap-2 overflow-y-auto rounded-xl border border-ui-border p-3">
+	<FormField v-else-if="setting.type === 'plugin-select'" :label="setting.label" group class="fd:[&>legend]:sr-only">
+		<div class="fd:flex fd:max-h-48 fd:flex-col fd:gap-2 fd:overflow-y-auto fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
 			<Checkbox
 				v-for="plugin in plugins?.data.value ?? []"
 				:key="plugin.slug"
@@ -128,7 +128,7 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 		:placeholder="options.placeholder"
 		:aria-label="setting.label"
 		:autocomplete="inputType === 'password' ? 'new-password' : undefined"
-		class="w-full sm:max-w-md"
+		class="fd:w-full fd:sm:max-w-md"
 		@update:model-value="(next) => set(String(next))"
 	/>
 </template>

@@ -33,10 +33,10 @@ const hosted = inject(HOSTED_BY_SHELL, false);
 </script>
 
 <template>
-	<div class="font-sans text-ui-text" data-fd-component="page-shell">
+	<div class="fd:font-sans fd:text-ui-text" data-fd-component="page-shell">
 		<component :is="'style'">#wpcontent{padding:0}#wpbody-content{padding:0}</component>
-		<div class="min-h-[var(--fd-body-height)] bg-ui-background">
-			<main :class="['mx-auto w-full p-4 pb-20 md:p-6', width === 'default' ? 'max-w-[1536px]' : '']">
+		<div class="fd:min-h-[var(--fd-body-height)] fd:bg-ui-background">
+			<main :class="['fd:mx-auto fd:w-full fd:p-4 fd:pb-20 fd:md:p-6', width === 'default' ? 'fd:max-w-[1536px]' : '']">
 				<slot />
 			</main>
 		</div>

@@ -73,34 +73,34 @@ const reportOf = (stat: string) => `/report/${stat.split('/')[0]}`;
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<Notice v-if="current.error.value" tone="error">{{ errorMessage(current.error.value) }}</Notice>
 
 		<Card :title="__('Performance')">
 			<Skeleton v-if="current.isPending.value" height="8rem" />
-			<ul v-else class="grid grid-cols-2 gap-3 @3xl:grid-cols-5" :aria-label="__('Performance')">
-				<li v-for="item in indicators" :key="item.stat" class="flex flex-col gap-1 rounded-xl border border-ui-border p-3">
-					<Link :to="reportOf(item.stat)" class="text-theme-xs">{{ item.label }}</Link>
-					<span class="text-theme-lg font-semibold tabular-nums text-ui-text">{{ format(item.value, item.format === 'currency' ? 'currency' : 'number') }}</span>
+			<ul v-else class="fd:grid fd:grid-cols-2 fd:gap-3 fd:@3xl:grid-cols-5" :aria-label="__('Performance')">
+				<li v-for="item in indicators" :key="item.stat" class="fd:flex fd:flex-col fd:gap-1 fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
+					<Link :to="reportOf(item.stat)" class="fd:text-theme-xs">{{ item.label }}</Link>
+					<span class="fd:text-theme-lg fd:font-semibold fd:tabular-nums fd:text-ui-text">{{ format(item.value, item.format === 'currency' ? 'currency' : 'number') }}</span>
 					<TrendBadge v-if="!compared.isPending.value" :value="item.change" :inverse="item.stat === 'revenue/refunds'" />
 				</li>
 			</ul>
 		</Card>
 
-		<div class="grid gap-6 @3xl:grid-cols-2">
+		<div class="fd:grid fd:gap-6 fd:@3xl:grid-cols-2">
 			<Skeleton v-if="leaderboards.isPending.value" height="16rem" rounded="card" />
 			<Card v-for="board in leaderboards.data.value ?? []" :key="board.id" :title="board.label">
 				<EmptyState v-if="!board.rows.length" icon="bar-chart" :title="__('Nothing in this period')" />
-				<table v-else class="w-full text-theme-sm">
-					<caption class="sr-only">{{ board.label }}</caption>
+				<table v-else class="fd:w-full fd:text-theme-sm">
+					<caption class="fd:sr-only">{{ board.label }}</caption>
 					<thead>
 						<tr>
-							<th v-for="(header, index) in board.headers" :key="index" scope="col" :class="['pb-2 text-theme-xs font-medium text-ui-muted', index ? 'text-right' : 'text-left']">{{ header.label }}</th>
+							<th v-for="(header, index) in board.headers" :key="index" scope="col" :class="['fd:pb-2 fd:text-theme-xs fd:font-medium fd:text-ui-muted', index ? 'fd:text-right' : 'fd:text-left']">{{ header.label }}</th>
 						</tr>
 					</thead>
 					<tbody>
-						<tr v-for="(row, rowIndex) in board.rows" :key="rowIndex" class="border-t border-ui-border">
-							<td v-for="(cell, index) in row" :key="index" :class="['py-2', index ? 'text-right tabular-nums' : 'text-left']">{{ htmlToText(cell.display) }}</td>
+						<tr v-for="(row, rowIndex) in board.rows" :key="rowIndex" class="fd:border-t fd:border-ui-border">
+							<td v-for="(cell, index) in row" :key="index" :class="['fd:py-2', index ? 'fd:text-right fd:tabular-nums' : 'fd:text-left']">{{ htmlToText(cell.display) }}</td>
 						</tr>
 					</tbody>
 				</table>

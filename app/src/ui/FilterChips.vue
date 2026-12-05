@@ -19,7 +19,7 @@ defineEmits<{ clear: [] }>();
 </script>
 
 <template>
-	<div v-if="chips.length" class="flex flex-wrap items-center gap-2">
+	<div v-if="chips.length" class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
 		<Button
 			v-for="chip in chips"
 			:key="chip.key"
@@ -27,11 +27,11 @@ defineEmits<{ clear: [] }>();
 			size="sm"
 			icon-end="x"
 			:aria-label="`${chip.label}. ${__('Remove this filter')}`"
-			class="max-sm:h-11"
+			class="fd:max-sm:h-11"
 			@click="chip.remove()"
 		>
 			{{ chip.label }}
 		</Button>
-		<Button v-if="chips.length > 1" variant="ghost" size="sm" class="max-sm:h-11" @click="$emit('clear')">{{ __('Clear filters') }}</Button>
+		<Button v-if="chips.length > 1" variant="ghost" size="sm" class="fd:max-sm:h-11" @click="$emit('clear')">{{ __('Clear filters') }}</Button>
 	</div>
 </template>

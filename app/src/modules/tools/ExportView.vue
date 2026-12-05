@@ -36,7 +36,7 @@ const url = computed(() => exportUrl(screen.download_url ?? '', form));
 </script>
 
 <template>
-	<div class="flex flex-col gap-6" data-testid="export">
+	<div class="fd:flex fd:flex-col fd:gap-6" data-testid="export">
 		<Card :title="__('What to export')" :description="__('The file has posts, pages, comments, custom fields, categories and tags, in the format another WordPress site imports.')">
 			<FormField :label="__('Content')" group>
 				<RadioGroup v-model="form.content" :options="types.map((entry) => ({ value: entry.value, label: entry.label }))" />
@@ -44,7 +44,7 @@ const url = computed(() => exportUrl(screen.download_url ?? '', form));
 		</Card>
 
 		<Card v-if="type?.filters.length" :title="__('Narrow it down')" data-testid="export-filters">
-			<div class="grid gap-4 sm:grid-cols-2">
+			<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 				<FormField v-if="has('category')" :label="__('Category')">
 					<Select v-model="form.category" :options="[all, ...(screen.categories ?? [])]" />
 				</FormField>
@@ -64,10 +64,10 @@ const url = computed(() => exportUrl(screen.download_url ?? '', form));
 		</Card>
 
 		<Card>
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<p class="min-w-0 flex-1 basis-64 text-theme-sm text-ui-muted">{{ __('WordPress builds the file when you ask for it; a large site takes a moment.') }}</p>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-3">
+				<p class="fd:min-w-0 fd:flex-1 fd:basis-64 fd:text-theme-sm fd:text-ui-muted">{{ __('WordPress builds the file when you ask for it; a large site takes a moment.') }}</p>
 				<!-- A link, not a request: the browser saves what `export.php` answers. -->
-				<Button icon="arrow-down" class="w-full sm:w-auto max-sm:min-h-11" :href="inverted ? undefined : url" :disabled="inverted" data-testid="export-download">{{ __('Download export file') }}</Button>
+				<Button icon="arrow-down" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :href="inverted ? undefined : url" :disabled="inverted" data-testid="export-download">{{ __('Download export file') }}</Button>
 			</div>
 		</Card>
 	</div>

@@ -18,10 +18,10 @@ watch(
 
 <template>
 	<template v-if="src && !broken">
-		<img :src="src" alt="" :class="['shrink-0 rounded-lg object-cover', darkSrc ? 'dark:hidden' : '']" :style="{ width: `${size}px`, height: `${size}px` }" @error="broken = true" />
-		<img v-if="darkSrc" :src="darkSrc" alt="" class="hidden shrink-0 rounded-lg object-cover dark:block" :style="{ width: `${size}px`, height: `${size}px` }" @error="broken = true" />
+		<img :src="src" alt="" :class="['fd:shrink-0 fd:rounded-lg fd:object-cover', darkSrc ? 'fd:dark:hidden' : '']" :style="{ width: `${size}px`, height: `${size}px` }" @error="broken = true" />
+		<img v-if="darkSrc" :src="darkSrc" alt="" class="fd:hidden fd:shrink-0 fd:rounded-lg fd:object-cover fd:dark:block" :style="{ width: `${size}px`, height: `${size}px` }" @error="broken = true" />
 	</template>
-	<span v-else aria-hidden="true" class="flex shrink-0 items-center justify-center rounded-lg bg-ui-surface-muted text-ui-muted" :style="{ width: `${size}px`, height: `${size}px` }">
+	<span v-else aria-hidden="true" class="fd:flex fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg fd:bg-ui-surface-muted fd:text-ui-muted" :style="{ width: `${size}px`, height: `${size}px` }">
 		<Icon icon="extension" :size="Math.round(size / 2)" />
 	</span>
 </template>

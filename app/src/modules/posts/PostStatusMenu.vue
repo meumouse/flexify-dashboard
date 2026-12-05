@@ -37,7 +37,7 @@ function choose(value: string): void {
 				type="button"
 				v-bind="attrs"
 				:aria-label="sprintf(__('Status: %s'), label)"
-				class="inline-flex min-h-8 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary max-sm:min-h-11"
+				class="fd:inline-flex fd:min-h-8 fd:items-center fd:rounded-full fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary fd:max-sm:min-h-11"
 				@click="toggle"
 			>
 				<Badge :tone="TONES[current.value] ?? 'neutral'" icon="chevron-down">{{ label }}</Badge>

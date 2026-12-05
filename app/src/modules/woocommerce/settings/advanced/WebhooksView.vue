@@ -134,13 +134,13 @@ const topicLabel = (value: string) => TOPICS.value.find((topic) => topic.value =
 		<Notice v-if="webhooks.error.value" tone="error">{{ errorMessage(webhooks.error.value) }}</Notice>
 		<Table v-else :columns="columns" :rows="webhooks.data.value ?? []" row-key="id" :loading="webhooks.isPending.value" :caption="__('Webhooks')">
 			<template #cell-name="{ row }">
-				<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="open(row)">{{ row.name }}</button>
+				<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="open(row)">{{ row.name }}</button>
 			</template>
 			<template #cell-status="{ row }">
 				<Badge :tone="row.status === 'active' ? 'success' : row.status === 'paused' ? 'warning' : 'neutral'">{{ statuses.find((item) => item.value === row.status)?.label ?? row.status }}</Badge>
 			</template>
 			<template #cell-topic="{ row }">{{ topicLabel(row.topic) }}</template>
-			<template #cell-delivery_url="{ row }"><span class="break-all text-theme-xs">{{ row.delivery_url }}</span></template>
+			<template #cell-delivery_url="{ row }"><span class="fd:break-all fd:text-theme-xs">{{ row.delivery_url }}</span></template>
 			<template #cell-actions="{ row }">
 				<IconButton icon="trash" variant="ghost" :label="sprintf(__('Delete %s'), row.name)" @click="remove(row)" />
 			</template>
@@ -148,7 +148,7 @@ const topicLabel = (value: string) => TOPICS.value.find((topic) => topic.value =
 		</Table>
 
 		<SidePanel v-model:open="panelOpen" :title="draft.id ? __('Edit webhook') : __('Add webhook')">
-			<form id="fd-webhook-form" class="flex flex-col gap-5" novalidate @submit.prevent="save">
+			<form id="fd-webhook-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="save">
 				<FormField :label="__('Name')" :error="errors.name" required><Input v-model="draft.name" /></FormField>
 				<FormField :label="__('Status')"><Select v-model="draft.status" :options="statuses" /></FormField>
 				<FormField :label="__('Topic')"><Select v-model="draft.topic" :options="TOPICS" /></FormField>

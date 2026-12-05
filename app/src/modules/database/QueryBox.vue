@@ -24,19 +24,19 @@ const blocked = computed(() => !readOnly.value && sql.value.trim() !== '');
 
 <template>
 	<Card>
-		<form class="flex flex-col gap-3" @submit.prevent="readOnly && run.mutate(sql)">
+		<form class="fd:flex fd:flex-col fd:gap-3" @submit.prevent="readOnly && run.mutate(sql)">
 			<FormField :label="__('Query')" :hint="__('Only SELECT runs here, and the server caps how many rows come back.')" :error="blocked ? __('Only SELECT is allowed.') : ''">
 				<Textarea v-model="sql" :rows="5" monospace />
 			</FormField>
-			<div class="flex flex-wrap items-center gap-3">
-				<Button type="submit" icon="play" class="max-sm:h-11" :loading="run.isLoading.value" :disabled="!readOnly || !sql.trim()">{{ __('Run') }}</Button>
-				<span v-if="run.data.value" class="text-theme-xs text-ui-muted" aria-live="polite">{{ sprintf(__('%s row(s)'), String(run.data.value.rows_affected)) }}</span>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+				<Button type="submit" icon="play" class="fd:max-sm:h-11" :loading="run.isLoading.value" :disabled="!readOnly || !sql.trim()">{{ __('Run') }}</Button>
+				<span v-if="run.data.value" class="fd:text-theme-xs fd:text-ui-muted" aria-live="polite">{{ sprintf(__('%s row(s)'), String(run.data.value.rows_affected)) }}</span>
 			</div>
 		</form>
 
-		<Notice v-if="run.error.value" tone="error" :title="errorMessage(run.error.value)" class="mt-4" />
+		<Notice v-if="run.error.value" tone="error" :title="errorMessage(run.error.value)" class="fd:mt-4" />
 
-		<div v-if="run.data.value" class="mt-4 rounded-xl border border-ui-border">
+		<div v-if="run.data.value" class="fd:mt-4 fd:rounded-xl fd:border fd:border-ui-border">
 			<ResultTable :rows="run.data.value.data ?? []" :caption="__('Query result')" />
 		</div>
 	</Card>

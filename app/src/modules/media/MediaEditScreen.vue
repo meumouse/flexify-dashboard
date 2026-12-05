@@ -66,12 +66,12 @@ async function save(blob: Blob): Promise<void> {
 <template>
 	<PageHeader :title="__('Edit image')" :description="media.data.value ? fileNameOf(media.data.value) : ''" back @back="back" />
 
-	<Notice v-if="failed || media.error.value" tone="error" class="mt-6">{{ __('This image could not be opened for editing.') }}</Notice>
+	<Notice v-if="failed || media.error.value" tone="error" class="fd:mt-6">{{ __('This image could not be opened for editing.') }}</Notice>
 
-	<div v-else-if="!image" class="mt-6 grid gap-4">
+	<div v-else-if="!image" class="fd:mt-6 fd:grid fd:gap-4">
 		<Skeleton height="2.5rem" width="16rem" />
 		<Skeleton height="24rem" rounded="card" />
 	</div>
 
-	<ImageEditor v-else class="mt-6" :image="image" :saving="replace.isLoading.value" @cancel="back" @save="save" />
+	<ImageEditor v-else class="fd:mt-6" :image="image" :saving="replace.isLoading.value" @cancel="back" @save="save" />
 </template>

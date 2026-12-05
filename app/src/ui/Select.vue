@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="relative" data-fd-component="select">
+  <div ref="root" class="fd:relative" data-fd-component="select">
     <button
       :id="triggerId"
       ref="trigger"
@@ -312,17 +312,17 @@ onBeforeUnmount(() => {
       :aria-describedby="field?.describedBy.value"
       :aria-label="ariaLabel"
       :disabled="disabled"
-      :class="[controlBase, controlSizes[size], 'flex items-center gap-2 pr-3 text-left cursor-pointer']"
+      :class="[controlBase, controlSizes[size], 'fd:flex fd:items-center fd:gap-2 fd:pr-3 fd:text-left fd:cursor-pointer']"
       @click="toggle"
       @keydown="onKeydown"
     >
-      <span :class="['min-w-0 flex-1 truncate', selected ? '' : 'text-(--fd-ui-input-placeholder)']">
+      <span :class="['fd:min-w-0 fd:flex-1 fd:truncate', selected ? '' : 'fd:text-(--fd-ui-input-placeholder)']">
         {{ selected?.label ?? placeholder ?? __('Select an option…') }}
       </span>
       <Icon
         icon="chevron-down"
         :size="18"
-        :class="['shrink-0 text-ui-muted transition-transform duration-(--fd-ui-duration)', open ? 'rotate-180' : '']"
+        :class="['fd:shrink-0 fd:text-ui-muted fd:transition-transform fd:duration-(--fd-ui-duration)', open ? 'fd:rotate-180' : '']"
       />
     </button>
 
@@ -331,10 +331,10 @@ onBeforeUnmount(() => {
         ref="menu"
         popover="manual"
         :style="menuStyle"
-        class="fixed flex flex-col overflow-hidden rounded-lg p-0 border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) text-(--fd-ui-input-text) shadow-lg animate-fd-fade-in"
+        class="fd:fixed fd:flex fd:flex-col fd:overflow-hidden fd:rounded-lg fd:p-0 fd:border fd:border-(--fd-ui-input-border) fd:bg-(--fd-ui-input-bg) fd:text-(--fd-ui-input-text) fd:shadow-lg fd:animate-fd-fade-in"
         data-fd-component="select"
       >
-        <div v-if="showSearch" class="shrink-0 border-b border-(--fd-ui-input-border) p-2">
+        <div v-if="showSearch" class="fd:shrink-0 fd:border-b fd:border-(--fd-ui-input-border) fd:p-2">
           <input
             ref="search"
             v-model="query"
@@ -350,8 +350,8 @@ onBeforeUnmount(() => {
           />
         </div>
 
-        <ul :id="listId" role="listbox" :aria-labelledby="triggerId" class="min-h-0 flex-1 overflow-y-auto p-1">
-          <li v-if="filtered.length === 0" class="px-3 py-2 text-theme-sm text-ui-muted">{{ __('No options found') }}</li>
+        <ul :id="listId" role="listbox" :aria-labelledby="triggerId" class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:p-1">
+          <li v-if="filtered.length === 0" class="fd:px-3 fd:py-2 fd:text-theme-sm fd:text-ui-muted">{{ __('No options found') }}</li>
           <li
             v-for="(option, index) in filtered"
             :id="optionId(index)"
@@ -360,19 +360,19 @@ onBeforeUnmount(() => {
             :aria-selected="option.value === model"
             :aria-disabled="option.disabled || undefined"
             :class="[
-              'flex items-center gap-2 rounded-lg px-3 py-2 text-theme-sm transition-colors',
-              option.disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
-              index === active ? 'bg-ui-surface-muted' : '',
+              'fd:flex fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-2 fd:text-theme-sm fd:transition-colors',
+              option.disabled ? 'fd:cursor-not-allowed fd:opacity-50' : 'fd:cursor-pointer',
+              index === active ? 'fd:bg-ui-surface-muted' : '',
             ]"
             @mouseenter="option.disabled || (active = index)"
             @mousedown.prevent
             @click="choose(option)"
           >
-            <span class="min-w-0 flex-1">
-              <span :class="['block truncate', option.value === model ? 'font-semibold text-ui-primary' : '']">{{ option.label }}</span>
-              <span v-if="option.meta" class="block truncate text-theme-xs text-ui-muted">{{ option.meta }}</span>
+            <span class="fd:min-w-0 fd:flex-1">
+              <span :class="['fd:block fd:truncate', option.value === model ? 'fd:font-semibold fd:text-ui-primary' : '']">{{ option.label }}</span>
+              <span v-if="option.meta" class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ option.meta }}</span>
             </span>
-            <Icon v-if="option.value === model" icon="check" :size="16" class="shrink-0 text-ui-primary" />
+            <Icon v-if="option.value === model" icon="check" :size="16" class="fd:shrink-0 fd:text-ui-primary" />
           </li>
         </ul>
       </div>

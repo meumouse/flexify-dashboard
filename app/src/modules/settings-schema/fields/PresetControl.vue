@@ -50,16 +50,16 @@ function addTag(tag: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2">
-		<div class="flex flex-col gap-2 sm:flex-row">
-			<div class="w-full sm:w-auto sm:min-w-64">
+	<div class="fd:flex fd:flex-col fd:gap-2">
+		<div class="fd:flex fd:flex-col fd:gap-2 fd:sm:flex-row">
+			<div class="fd:w-full fd:sm:w-auto fd:sm:min-w-64">
 				<Select :model-value="custom ? CUSTOM : value" :options="options" :disabled="field.disabled" :searchable="false" :aria-label="htmlToText(field.label)" @update:model-value="choose" />
 			</div>
-			<div v-if="custom" class="w-full sm:w-auto sm:min-w-64">
+			<div v-if="custom" class="fd:w-full fd:sm:w-auto fd:sm:min-w-64">
 				<Input :model-value="value" :aria-label="__('Custom value')" :disabled="field.disabled" @update:model-value="emit('update:modelValue', String($event))" />
 			</div>
 		</div>
-		<div v-if="custom && tags.length" class="flex flex-wrap gap-2" data-testid="preset-tags">
+		<div v-if="custom && tags.length" class="fd:flex fd:flex-wrap fd:gap-2" data-testid="preset-tags">
 			<Button v-for="tag in tags" :key="tag" variant="outline" size="sm" :disabled="field.disabled || value.includes(tag)" @click="addTag(tag)">{{ tag }}</Button>
 		</div>
 	</div>

@@ -193,29 +193,29 @@ async function download(): Promise<void> {
 </script>
 
 <template>
-	<div class="relative" @dragover="onDragOver" @dragleave.self="dragging = false" @drop="onDrop">
+	<div class="fd:relative" @dragover="onDragOver" @dragleave.self="dragging = false" @drop="onDrop">
 		<PageHeader :title="__('Media')" :description="sprintf(__('%s file(s)'), String(total))">
 			<template #actions>
-				<Button icon="arrow-out-up-square-half" class="max-sm:min-h-11" @click="uploadOpen = true">{{ __('Upload') }}</Button>
+				<Button icon="arrow-out-up-square-half" class="fd:max-sm:min-h-11" @click="uploadOpen = true">{{ __('Upload') }}</Button>
 			</template>
 		</PageHeader>
 
-		<MediaOverview class="mt-6" :active="filters.type" @pick="(value) => (type = value)" />
+		<MediaOverview class="fd:mt-6" :active="filters.type" @pick="(value) => (type = value)" />
 
-		<Card flush class="mt-6">
-			<div class="flex flex-col gap-4 p-4 md:p-5">
+		<Card flush class="fd:mt-6">
+			<div class="fd:flex fd:flex-col fd:gap-4 fd:p-4 fd:md:p-5">
 				<Tabs v-model="type" :tabs="typeTabs()" :label="__('File type')">
-					<div class="flex flex-col gap-3 @container">
-						<div class="flex flex-wrap items-center gap-3">
-							<Input v-model="search" type="search" icon="search" class="w-full sm:w-72" :placeholder="__('Search the library')" :aria-label="__('Search the library')" />
+					<div class="fd:flex fd:flex-col fd:gap-3 fd:@container">
+						<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+							<Input v-model="search" type="search" icon="search" class="fd:w-full fd:sm:w-72" :placeholder="__('Search the library')" :aria-label="__('Search the library')" />
 
 							<Popover :label="__('Filters')" width="20rem" align="start" sheet>
 								<template #trigger="{ toggle: openFilters, attrs }">
-									<Button variant="outline" icon="filter" class="max-sm:min-h-11" v-bind="attrs" @click="openFilters">
-										{{ __('Filters') }}<span v-if="activeFilters.length" class="text-ui-muted">({{ activeFilters.length }})</span>
+									<Button variant="outline" icon="filter" class="fd:max-sm:min-h-11" v-bind="attrs" @click="openFilters">
+										{{ __('Filters') }}<span v-if="activeFilters.length" class="fd:text-ui-muted">({{ activeFilters.length }})</span>
 									</Button>
 								</template>
-								<div class="flex flex-col gap-4 p-4">
+								<div class="fd:flex fd:flex-col fd:gap-4 fd:p-4">
 									<FormField :label="__('Uploaded')"><Select v-model="since" :options="sinceOptions" /></FormField>
 									<FormField group :label="__('Tags')">
 										<ChoiceList v-model="chosenTags" :options="tags.data.value ?? []" :loading="tags.isPending.value" :empty="__('No tags yet.')" />
@@ -225,7 +225,7 @@ async function download(): Promise<void> {
 								</div>
 							</Popover>
 
-							<div class="flex items-center gap-2 sm:ms-auto">
+							<div class="fd:flex fd:items-center fd:gap-2 fd:sm:ms-auto">
 								<Checkbox v-if="items.length" v-model="all" :label="__('Select all')" />
 								<IconButton
 									:icon="view === 'grid' ? 'list' : 'grid'"
@@ -236,12 +236,12 @@ async function download(): Promise<void> {
 							</div>
 						</div>
 
-						<div v-if="activeFilters.length" class="flex flex-wrap items-center gap-2">
+						<div v-if="activeFilters.length" class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
 							<button
 								v-for="filter in activeFilters"
 								:key="filter.key"
 								type="button"
-								class="inline-flex min-h-8 items-center rounded-full max-sm:min-h-11"
+								class="fd:inline-flex fd:min-h-8 fd:items-center fd:rounded-full fd:max-sm:min-h-11"
 								:aria-label="sprintf(__('Remove the filter %s'), filter.label)"
 								@click="apply(filter.clear)"
 							>
@@ -251,9 +251,9 @@ async function download(): Promise<void> {
 						</div>
 
 						<BulkBar v-if="selected.length" :count="selected.length" @clear="clear">
-							<Button variant="outline" size="sm" icon="edit" class="max-sm:min-h-11" @click="bulkEditOpen = true">{{ __('Edit') }}</Button>
-							<Button variant="outline" size="sm" icon="arrow-in-down-square-half" class="max-sm:min-h-11" @click="download">{{ __('Download') }}</Button>
-							<Button variant="danger" size="sm" icon="trash" class="max-sm:min-h-11" @click="askThenDelete">{{ __('Delete') }}</Button>
+							<Button variant="outline" size="sm" icon="edit" class="fd:max-sm:min-h-11" @click="bulkEditOpen = true">{{ __('Edit') }}</Button>
+							<Button variant="outline" size="sm" icon="arrow-in-down-square-half" class="fd:max-sm:min-h-11" @click="download">{{ __('Download') }}</Button>
+							<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" @click="askThenDelete">{{ __('Delete') }}</Button>
 						</BulkBar>
 
 						<Notice v-if="library.error.value" tone="error">{{ errorMessage(library.error.value) }}</Notice>
@@ -267,10 +267,10 @@ async function download(): Promise<void> {
 			</div>
 		</Card>
 
-		<div v-if="dragging" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-ui-primary/10 backdrop-blur-sm" aria-hidden="true">
-			<div class="rounded-2xl border-2 border-dashed border-ui-primary bg-ui-surface px-10 py-8 text-center">
-				<Icon icon="arrow-out-up-square-half" :size="32" class="mx-auto mb-2 text-ui-primary" />
-				<p class="text-theme-sm font-medium text-ui-text">{{ __('Drop the files to upload them') }}</p>
+		<div v-if="dragging" class="fd:pointer-events-none fd:fixed fd:inset-0 fd:z-50 fd:flex fd:items-center fd:justify-center fd:bg-ui-primary/10 fd:backdrop-blur-sm" aria-hidden="true">
+			<div class="fd:rounded-2xl fd:border-2 fd:border-dashed fd:border-ui-primary fd:bg-ui-surface fd:px-10 fd:py-8 fd:text-center">
+				<Icon icon="arrow-out-up-square-half" :size="32" class="fd:mx-auto fd:mb-2 fd:text-ui-primary" />
+				<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Drop the files to upload them') }}</p>
 			</div>
 		</div>
 

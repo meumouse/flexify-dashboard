@@ -127,8 +127,11 @@ export const nativeControlStyling = (files: SourceFile[]): Offenders =>
 /** The radii of the design system: `sm` badges, `lg` controls, `xl` blocks, `2xl` cards. */
 const RADII = ['sm', 'lg', 'xl', '2xl', 'full', 'none'];
 
-/** Optional side or corner, then the size. The lookbehind skips flags such as `fd-rounded`. */
-const RADIUS = /(?<![\w:-])rounded(?:-(?:t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee))?(?:-([a-z0-9]+|\[[^\]]+\]))?(?![\w-])/g;
+/**
+ * Optional side or corner, then the size. The lookbehind skips flags such as `fd-rounded`, and lets
+ * a colon through: every utility follows one now (`fd:rounded-lg`, `fd:sm:rounded-lg`).
+ */
+const RADIUS = /(?<![\w-])rounded(?:-(?:t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee))?(?:-([a-z0-9]+|\[[^\]]+\]))?(?![\w-])/g;
 
 /** The raw Tailwind type scale. `text-` also spells colours and alignment, so only sizes count. */
 const RAW_TYPE = /(?<![\w-])text-(xs|sm|base|lg|xl|[2-9]xl|\[[^\]]+\])(?![\w-])/g;
@@ -165,7 +168,38 @@ export const rawTypeScale = (files: SourceFile[]): Offenders =>
 
 /* -------------------------------------------------------------------------------------------- */
 
-const HIDDEN_TABLE = /<table\b[^>]*\bclass=["'][^"']*(?<![\w:-])sr-only(?![\w-])/g;
+/** The prefix every utility of ours carries (`@import … prefix(fd)` in `assets/css/tailwind.css`). */
+const UTILITY_PREFIX = 'fd:';
+
+/** Words that are a CSS value as often as a class: `display: 'inline-flex'`, an easing in a chart. */
+const CSS_VALUES = ['inline-block', 'inline-flex', 'inline-grid', 'inline-table', 'table-cell', 'table-row', 'table-caption', 'list-item', 'line-through', 'break-all', 'flow-root', 'ease-in', 'ease-out', 'ease-in-out', 'ease-linear'];
+
+/** A comment names a class in backticks to explain it, by the name people say: that is not a use. */
+const withoutComments = (contents: string) => contents.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/.*$/gm, '');
+
+/**
+ * A Tailwind utility written without the `fd:` prefix. The build only generates prefixed classes, so
+ * an unprefixed one draws nothing, and says nothing about it. The prefix is what keeps another
+ * plugin's stylesheet from reaching our elements: a third-party `.bg-white { … !important }` beats
+ * every layered rule of ours, whatever the layer order, but it never matches `fd:bg-white`.
+ *
+ * `isUtility` answers whether Tailwind would generate a class for the bare name; the test passes the
+ * design system of the project. One bare word (`flex`, `hidden`, `outline`) is skipped: it is a
+ * variant name, an icon or a CSS value far more often than a forgotten class.
+ */
+export const unprefixedUtilities = (files: SourceFile[], isUtility: (token: string) => boolean): Offenders =>
+	collect(files, ({ contents }) =>
+		stringLiterals(withoutComments(contents))
+			.flatMap((literal) => literal.split(/\s+/))
+			.filter((token) => /^[a-z!-]/.test(token) && /[-:[]/.test(token) && !token.includes('${'))
+			.filter((token) => !token.startsWith(UTILITY_PREFIX) && !token.startsWith(`!${UTILITY_PREFIX}`) && !CSS_VALUES.includes(token))
+			.filter(isUtility)
+			.map((token) => `${token} (use ${UTILITY_PREFIX}${token})`),
+	);
+
+/* -------------------------------------------------------------------------------------------- */
+
+const HIDDEN_TABLE = /<table\b[^>]*\bclass=["'][^"']*(?<![\w-])sr-only(?![\w-])/g;
 
 /**
  * A table hidden with `sr-only` on the table itself. A table ignores `height` and `overflow`, so

@@ -36,14 +36,14 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col items-start gap-3">
+	<div class="fd:flex fd:flex-col fd:items-start fd:gap-3">
 		<Badge v-if="configured" tone="success">{{ __('Keys are set') }}</Badge>
 
-		<FormField :label="__('Site key')" class="w-full sm:max-w-md">
+		<FormField :label="__('Site key')" class="fd:w-full fd:sm:max-w-md">
 			<Input v-model="siteKey" autocomplete="off" />
 		</FormField>
 
-		<FormField :label="__('Secret key')" :hint="configured ? __('Leave empty to keep the one already stored.') : ''" class="w-full sm:max-w-md">
+		<FormField :label="__('Secret key')" :hint="configured ? __('Leave empty to keep the one already stored.') : ''" class="fd:w-full fd:sm:max-w-md">
 			<PasswordInput v-model="secret" autocomplete="new-password" />
 		</FormField>
 

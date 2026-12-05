@@ -28,8 +28,8 @@ async function choose(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-wrap items-center gap-3">
-		<img v-if="image.url" :src="image.url" alt="" class="size-16 rounded-lg border border-ui-border object-cover" />
+	<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+		<img v-if="image.url" :src="image.url" alt="" class="fd:size-16 fd:rounded-lg fd:border fd:border-ui-border fd:object-cover" />
 		<Button variant="outline" :disabled="field.disabled" @click="choose">{{ image.id ? __('Change image') : __('Choose image') }}</Button>
 		<Button v-if="image.id" variant="ghost" :disabled="field.disabled" @click="emit('update:modelValue', { id: 0, url: '' })">{{ __('Remove') }}</Button>
 	</div>

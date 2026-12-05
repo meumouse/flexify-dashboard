@@ -59,17 +59,17 @@ async function onAction(role: RoleSummary, id: string): Promise<void> {
 <template>
 	<PageHeader :title="__('Roles')" :description="__('What each kind of account on this site is allowed to do.')">
 		<template #actions>
-			<Button icon="plus" class="max-sm:h-11" @click="createOpen = true">{{ __('Add role') }}</Button>
+			<Button icon="plus" class="fd:max-sm:h-11" @click="createOpen = true">{{ __('Add role') }}</Button>
 		</template>
 	</PageHeader>
 
-	<Card flush class="mt-6">
-		<div class="@container">
+	<Card flush class="fd:mt-6">
+		<div class="fd:@container">
 			<Table :columns="columns" :rows="roles.data.value ?? []" row-key="slug" :loading="roles.isPending.value" :error="roles.error.value" :caption="__('Roles')">
 				<template #cell-name="{ row }">
-					<RouterLink :to="`/role/${row.slug}`" class="flex min-h-11 min-w-0 flex-col justify-center rounded-lg text-left focus-visible:outline-2 focus-visible:outline-ui-primary">
-						<span class="truncate text-theme-sm font-medium text-ui-text">{{ row.name }}</span>
-						<span class="truncate text-theme-xs text-ui-muted">{{ row.slug }}</span>
+					<RouterLink :to="`/role/${row.slug}`" class="fd:flex fd:min-h-11 fd:min-w-0 fd:flex-col fd:justify-center fd:rounded-lg fd:text-left fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary">
+						<span class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ row.name }}</span>
+						<span class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.slug }}</span>
 					</RouterLink>
 				</template>
 				<template #cell-user_count="{ row }">{{ row.user_count ?? 0 }}</template>
@@ -78,7 +78,7 @@ async function onAction(role: RoleSummary, id: string): Promise<void> {
 					<Badge :tone="row.is_default ? 'info' : 'neutral'">{{ row.is_default ? __('From WordPress') : __('Added here') }}</Badge>
 				</template>
 				<template #cell-actions="{ row }">
-					<span class="flex justify-end">
+					<span class="fd:flex fd:justify-end">
 						<Dropdown :items="actions(row)" :label="sprintf(__('Actions for %s'), row.name)" sheet @select="(id: string) => onAction(row, id)" />
 					</span>
 				</template>

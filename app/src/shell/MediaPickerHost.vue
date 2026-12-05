@@ -114,43 +114,43 @@ function confirm(): void {
 
 <template>
 	<Modal v-model:open="open" :title="store.pending?.title || __('Media library')" size="lg">
-		<div class="mb-4 flex flex-wrap items-end gap-3">
-			<Input v-model="search" type="search" icon="search" class="min-w-0 flex-1" :placeholder="__('Search the library')" :aria-label="__('Search the library')" />
+		<div class="fd:mb-4 fd:flex fd:flex-wrap fd:items-end fd:gap-3">
+			<Input v-model="search" type="search" icon="search" class="fd:min-w-0 fd:flex-1" :placeholder="__('Search the library')" :aria-label="__('Search the library')" />
 			<Select v-model="type" :options="TYPES" :aria-label="__('File type')" />
 		</div>
 
-		<FileUpload class="mb-4" :label="__('Upload a file')" :disabled="upload.isLoading.value" @select="(file: File) => upload.mutate(file)" />
-		<Notice v-if="upload.error.value" tone="error" class="mb-4">{{ errorMessage(upload.error.value) }}</Notice>
+		<FileUpload class="fd:mb-4" :label="__('Upload a file')" :disabled="upload.isLoading.value" @select="(file: File) => upload.mutate(file)" />
+		<Notice v-if="upload.error.value" tone="error" class="fd:mb-4">{{ errorMessage(upload.error.value) }}</Notice>
 
-		<div v-if="library.isLoading.value" class="grid grid-cols-3 gap-3 @md:grid-cols-4 @2xl:grid-cols-6">
+		<div v-if="library.isLoading.value" class="fd:grid fd:grid-cols-3 fd:gap-3 fd:@md:grid-cols-4 fd:@2xl:grid-cols-6">
 			<Skeleton v-for="index in 12" :key="index" height="6rem" rounded="card" />
 		</div>
 		<EmptyState v-else-if="!items.length" icon="image" :title="__('Nothing here')" :description="__('Upload a file or change the search.')" />
 		<template v-else>
-			<ul class="grid grid-cols-3 gap-3 @md:grid-cols-4 @2xl:grid-cols-6" data-fd-component="media-picker-grid">
+			<ul class="fd:grid fd:grid-cols-3 fd:gap-3 fd:@md:grid-cols-4 fd:@2xl:grid-cols-6" data-fd-component="media-picker-grid">
 				<li v-for="item in items" :key="item.id">
 					<button
 						type="button"
 						:aria-pressed="chosen.some((entry) => entry.id === item.id)"
 						:aria-label="item.title?.rendered || fileName(item)"
 						:class="[
-							'relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border bg-gray-50 transition-colors dark:bg-white/[0.03]',
-							chosen.some((entry) => entry.id === item.id) ? 'border-brand-500 ring-2 ring-brand-500/30' : 'border-gray-200 hover:border-gray-300 dark:border-gray-800',
+							'fd:relative fd:flex fd:aspect-square fd:w-full fd:items-center fd:justify-center fd:overflow-hidden fd:rounded-xl fd:border fd:bg-gray-50 fd:transition-colors fd:dark:bg-white/[0.03]',
+							chosen.some((entry) => entry.id === item.id) ? 'fd:border-brand-500 fd:ring-2 fd:ring-brand-500/30' : 'fd:border-gray-200 fd:hover:border-gray-300 fd:dark:border-gray-800',
 						]"
 						@click="toggle(item)"
 					>
-						<img v-if="item.mime_type.startsWith('image/')" :src="thumbnail(item)" :alt="item.alt_text || ''" class="size-full object-cover" loading="lazy" />
-						<span v-else class="flex flex-col items-center gap-1 p-2 text-center">
-							<Icon icon="file" :size="24" class="text-gray-400" />
-							<span class="line-clamp-2 text-theme-2xs text-gray-500">{{ fileName(item) }}</span>
+						<img v-if="item.mime_type.startsWith('image/')" :src="thumbnail(item)" :alt="item.alt_text || ''" class="fd:size-full fd:object-cover" loading="lazy" />
+						<span v-else class="fd:flex fd:flex-col fd:items-center fd:gap-1 fd:p-2 fd:text-center">
+							<Icon icon="file" :size="24" class="fd:text-gray-400" />
+							<span class="fd:line-clamp-2 fd:text-theme-2xs fd:text-gray-500">{{ fileName(item) }}</span>
 						</span>
-						<span v-if="chosen.some((entry) => entry.id === item.id)" class="absolute end-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-brand-600 text-white" aria-hidden="true">
+						<span v-if="chosen.some((entry) => entry.id === item.id)" class="fd:absolute fd:end-1.5 fd:top-1.5 fd:flex fd:size-5 fd:items-center fd:justify-center fd:rounded-full fd:bg-brand-600 fd:text-white" aria-hidden="true">
 							<Icon icon="check" :size="14" />
 						</span>
 					</button>
 				</li>
 			</ul>
-			<div v-if="library.hasNextPage.value" class="mt-4 flex justify-center">
+			<div v-if="library.hasNextPage.value" class="fd:mt-4 fd:flex fd:justify-center">
 				<Button variant="outline" size="sm" :loading="library.isLoading.value" @click="library.loadNextPage()">{{ __('Load more') }}</Button>
 			</div>
 		</template>

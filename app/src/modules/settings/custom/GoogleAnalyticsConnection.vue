@@ -53,29 +53,29 @@ async function askThenDisconnect(): Promise<void> {
 </script>
 
 <template>
-	<div v-if="connected" class="flex flex-col items-start gap-3">
-		<div class="flex flex-wrap items-center gap-3">
+	<div v-if="connected" class="fd:flex fd:flex-col fd:items-start fd:gap-3">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 			<Badge tone="success">{{ __('Connected') }}</Badge>
-			<span v-if="status.data.value?.account" class="text-theme-xs text-ui-muted">{{ status.data.value.account }}</span>
+			<span v-if="status.data.value?.account" class="fd:text-theme-xs fd:text-ui-muted">{{ status.data.value.account }}</span>
 		</div>
 
 		<Select
 			:model-value="status.data.value?.property_id ?? ''"
 			:options="options"
 			:aria-label="__('Analytics property')"
-			class="w-full sm:max-w-sm"
+			class="fd:w-full fd:sm:max-w-sm"
 			@change="(value: string) => value && chooseProperty.mutate(value)"
 		/>
 
 		<Button variant="outline" size="sm" :loading="disconnect.isLoading.value" @click="askThenDisconnect">{{ __('Disconnect') }}</Button>
 	</div>
 
-	<div v-else class="flex flex-col items-start gap-3">
-		<Notice tone="info" :title="__('A service account is needed.')" class="w-full">
+	<div v-else class="fd:flex fd:flex-col fd:items-start fd:gap-3">
+		<Notice tone="info" :title="__('A service account is needed.')" class="fd:w-full">
 			{{ __('Create one in Google Cloud, give it read access to the property, and paste its JSON key here. It is stored encrypted.') }}
 		</Notice>
 
-		<FormField :label="__('Service account key')" class="w-full">
+		<FormField :label="__('Service account key')" class="fd:w-full">
 			<Textarea v-model="credentials" :rows="5" monospace placeholder='{"type": "service_account", ...}' spellcheck="false" />
 		</FormField>
 

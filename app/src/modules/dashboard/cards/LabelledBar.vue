@@ -21,9 +21,9 @@ withDefaults(
 
 <template>
 	<div>
-		<div class="mb-1 flex items-center justify-between gap-3 text-theme-sm">
-			<span class="min-w-0 truncate text-gray-700 dark:text-gray-300" :title="label">{{ label }}</span>
-			<span class="shrink-0 font-medium text-gray-800 dark:text-white/90">{{ display }}</span>
+		<div class="fd:mb-1 fd:flex fd:items-center fd:justify-between fd:gap-3 fd:text-theme-sm">
+			<span class="fd:min-w-0 fd:truncate fd:text-gray-700 fd:dark:text-gray-300" :title="label">{{ label }}</span>
+			<span class="fd:shrink-0 fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ display }}</span>
 		</div>
 		<Progress :value="value" :label="label" :tone="tone" />
 	</div>

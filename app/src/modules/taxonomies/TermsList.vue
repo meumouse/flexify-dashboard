@@ -153,61 +153,61 @@ const extras = computed(() => [...(screen.plugin_extras.fields ? [__('fields in 
 <template>
 	<PageHeader :title="screen.labels.name" :description="sprintf(_n('%s term', '%s terms', total), String(total))">
 		<template v-if="screen.can.edit" #actions>
-			<Button icon="plus" class="max-sm:h-11" @click="router.push({ name: 'new', query: route.query })">{{ screen.labels.add_new_item || __('Add term') }}</Button>
+			<Button icon="plus" class="fd:max-sm:h-11" @click="router.push({ name: 'new', query: route.query })">{{ screen.labels.add_new_item || __('Add term') }}</Button>
 		</template>
 	</PageHeader>
 
-	<Notice v-if="extras.length" tone="info" class="mt-6" :title="__('Added by plugins')" data-testid="plugin-extras">
+	<Notice v-if="extras.length" tone="info" class="fd:mt-6" :title="__('Added by plugins')" data-testid="plugin-extras">
 		{{ __('Plugins add to the classic screen of this taxonomy what is not shown here:') }} {{ extras.join(', ') }}.
 		<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 	</Notice>
 
-	<Card flush class="mt-6">
-		<div class="flex flex-col gap-3 p-4 @container md:p-5">
-			<div class="flex flex-wrap items-center gap-3">
-				<Input v-model="search" type="search" icon="search" class="w-full sm:w-72" :placeholder="screen.labels.search_items || __('Search terms')" :aria-label="screen.labels.search_items || __('Search terms')" />
-				<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort')" class="w-full sm:w-52" :disabled="screen.hierarchical" />
-				<Checkbox v-if="screen.can.delete && rows.length" v-model="all" :label="__('Select all')" class="sm:ms-auto" />
+	<Card flush class="fd:mt-6">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4 fd:@container fd:md:p-5">
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+				<Input v-model="search" type="search" icon="search" class="fd:w-full fd:sm:w-72" :placeholder="screen.labels.search_items || __('Search terms')" :aria-label="screen.labels.search_items || __('Search terms')" />
+				<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort')" class="fd:w-full fd:sm:w-52" :disabled="screen.hierarchical" />
+				<Checkbox v-if="screen.can.delete && rows.length" v-model="all" :label="__('Select all')" class="fd:sm:ms-auto" />
 			</div>
 
 			<BulkBar v-if="selected.length" :count="selected.length" @clear="clear">
-				<Button variant="danger" size="sm" icon="trash" class="max-sm:min-h-11" :loading="remove.isLoading.value" @click="askThenRemove(selected)">{{ __('Delete') }}</Button>
+				<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" :loading="remove.isLoading.value" @click="askThenRemove(selected)">{{ __('Delete') }}</Button>
 			</BulkBar>
 
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="source.isPending.value" :error="source.error.value" :caption="screen.labels.name">
 				<template #cell-select="{ row }">
-					<Checkbox v-if="deletable(row)" :model-value="isSelected(row.id)" class="max-sm:min-h-11 max-sm:items-center" @update:model-value="(value: boolean) => toggle(row.id, value)">
-						<span class="sr-only">{{ sprintf(__('Select %s'), row.name) }}</span>
+					<Checkbox v-if="deletable(row)" :model-value="isSelected(row.id)" class="fd:max-sm:min-h-11 fd:max-sm:items-center" @update:model-value="(value: boolean) => toggle(row.id, value)">
+						<span class="fd:sr-only">{{ sprintf(__('Select %s'), row.name) }}</span>
 					</Checkbox>
 				</template>
 				<template #cell-name="{ row }">
-					<span class="flex min-w-0 items-center gap-2" :style="{ paddingInlineStart: `${row.depth * 1.25}rem` }">
-						<span v-if="row.depth" class="text-ui-muted" aria-hidden="true">—</span>
+					<span class="fd:flex fd:min-w-0 fd:items-center fd:gap-2" :style="{ paddingInlineStart: `${row.depth * 1.25}rem` }">
+						<span v-if="row.depth" class="fd:text-ui-muted" aria-hidden="true">—</span>
 						<RouterLink
 							v-if="screen.can.edit"
 							:to="{ name: 'term', params: { id: row.id }, query: route.query }"
-							class="flex min-h-11 min-w-0 items-center rounded-lg text-left text-theme-sm font-medium text-ui-text hover:underline focus-visible:outline-2 focus-visible:outline-ui-primary"
+							class="fd:flex fd:min-h-11 fd:min-w-0 fd:items-center fd:rounded-lg fd:text-left fd:text-theme-sm fd:font-medium fd:text-ui-text fd:hover:underline fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary"
 						>
-							<span class="truncate">{{ row.name }}</span>
+							<span class="fd:truncate">{{ row.name }}</span>
 						</RouterLink>
-						<span v-else class="truncate text-theme-sm font-medium text-ui-text">{{ row.name }}</span>
+						<span v-else class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ row.name }}</span>
 						<Badge v-if="row.id === screen.default_term" tone="info">{{ __('Default') }}</Badge>
 					</span>
 				</template>
 				<template #cell-description="{ row }">
-					<p class="line-clamp-2 max-w-md text-left text-theme-sm text-ui-muted">{{ row.description || '—' }}</p>
+					<p class="fd:line-clamp-2 fd:max-w-md fd:text-left fd:text-theme-sm fd:text-ui-muted">{{ row.description || '—' }}</p>
 				</template>
 				<template #cell-slug="{ row }">
-					<span class="break-all text-theme-sm text-ui-muted">{{ row.slug }}</span>
+					<span class="fd:break-all fd:text-theme-sm fd:text-ui-muted">{{ row.slug }}</span>
 				</template>
 				<template #cell-count="{ row }">
-					<a v-if="row.count && postsWithTerm(screen, row.slug)" :href="postsWithTerm(screen, row.slug)" class="text-theme-sm text-ui-primary hover:underline">{{ row.count }}</a>
-					<span v-else class="text-theme-sm text-ui-muted">{{ row.count }}</span>
+					<a v-if="row.count && postsWithTerm(screen, row.slug)" :href="postsWithTerm(screen, row.slug)" class="fd:text-theme-sm fd:text-ui-primary fd:hover:underline">{{ row.count }}</a>
+					<span v-else class="fd:text-theme-sm fd:text-ui-muted">{{ row.count }}</span>
 				</template>
 				<template #cell-actions="{ row }">
 					<Dropdown v-if="rowItems(row).length" :items="rowItems(row)" :label="sprintf(__('Actions for %s'), row.name)" sheet @select="(id: string) => onRowAction(row, id)">
 						<template #trigger="{ toggle: openMenu, attrs }">
-							<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), row.name)" size="sm" class="max-sm:size-11" v-bind="attrs" @click="openMenu" />
+							<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), row.name)" size="sm" class="fd:max-sm:size-11" v-bind="attrs" @click="openMenu" />
 						</template>
 					</Dropdown>
 				</template>
@@ -216,7 +216,7 @@ const extras = computed(() => [...(screen.plugin_extras.fields ? [__('fields in 
 				</template>
 			</Table>
 
-			<p v-if="screen.can.delete && screen.default_term" class="text-theme-xs text-ui-muted">
+			<p v-if="screen.can.delete && screen.default_term" class="fd:text-theme-xs fd:text-ui-muted">
 				{{ __('The default term cannot be deleted: WordPress gives it to content that has none. Choose another default in Settings → Writing first.') }}
 			</p>
 

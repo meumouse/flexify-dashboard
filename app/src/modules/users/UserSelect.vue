@@ -38,7 +38,7 @@ const value = computed({
 </script>
 
 <template>
-	<div class="flex flex-col gap-2">
+	<div class="fd:flex fd:flex-col fd:gap-2">
 		<SearchBox v-if="many" v-model="search" :label="__('Find a user')" />
 		<Select v-model="value" :options="options" :placeholder="placeholder" :aria-label="ariaLabel" searchable />
 	</div>

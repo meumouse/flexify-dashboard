@@ -91,10 +91,10 @@ function visibleValues(): SettingsValues {
 
 <template>
 	<Card :title="panel.title" :data-order-panel="panel.id">
-		<div class="flex flex-col gap-4 text-theme-sm">
-			<p v-if="panel.description" class="text-ui-muted">{{ panel.description }}</p>
+		<div class="fd:flex fd:flex-col fd:gap-4 fd:text-theme-sm">
+			<p v-if="panel.description" class="fd:text-ui-muted">{{ panel.description }}</p>
 
-			<div v-if="panel.badges.length" class="flex flex-wrap gap-2">
+			<div v-if="panel.badges.length" class="fd:flex fd:flex-wrap fd:gap-2">
 				<Badge v-for="(badge, index) in panel.badges" :key="index" :tone="badge.tone">{{ badge.label }}</Badge>
 			</div>
 
@@ -103,17 +103,17 @@ function visibleValues(): SettingsValues {
 				<Link v-if="notice.link" :href="notice.link.url" :target="notice.link.new_tab ? '_blank' : undefined">{{ notice.link.label }}</Link>
 			</Notice>
 
-			<dl v-if="panel.stats.length" class="grid grid-cols-2 gap-3">
-				<div v-for="(stat, index) in panel.stats" :key="index" class="min-w-0 rounded-xl bg-ui-surface-muted px-3 py-2.5">
-					<dt class="text-theme-xs text-ui-muted">{{ stat.label }}</dt>
-					<dd class="truncate font-semibold text-ui-text">{{ stat.value }}</dd>
+			<dl v-if="panel.stats.length" class="fd:grid fd:grid-cols-2 fd:gap-3">
+				<div v-for="(stat, index) in panel.stats" :key="index" class="fd:min-w-0 fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2.5">
+					<dt class="fd:text-theme-xs fd:text-ui-muted">{{ stat.label }}</dt>
+					<dd class="fd:truncate fd:font-semibold fd:text-ui-text">{{ stat.value }}</dd>
 				</div>
 			</dl>
 
-			<dl v-if="panel.rows.length" class="flex flex-col gap-3">
-				<div v-for="(row, index) in panel.rows" :key="index" class="flex min-w-0 flex-col gap-0.5">
-					<dt class="text-theme-xs text-ui-muted">{{ row.label }}</dt>
-					<dd class="min-w-0 break-words text-ui-text">
+			<dl v-if="panel.rows.length" class="fd:flex fd:flex-col fd:gap-3">
+				<div v-for="(row, index) in panel.rows" :key="index" class="fd:flex fd:min-w-0 fd:flex-col fd:gap-0.5">
+					<dt class="fd:text-theme-xs fd:text-ui-muted">{{ row.label }}</dt>
+					<dd class="fd:min-w-0 fd:break-words fd:text-ui-text">
 						<CopyValue v-if="row.copy" :value="row.value" :label="row.label" />
 						<Link v-else-if="row.url" :href="row.url" target="_blank">{{ row.value }}</Link>
 						<template v-else>{{ row.value }}</template>
@@ -121,15 +121,15 @@ function visibleValues(): SettingsValues {
 				</div>
 			</dl>
 
-			<ul v-if="panel.items.length" class="flex flex-col divide-y divide-ui-border rounded-xl border border-ui-border">
-				<li v-for="item in panel.items" :key="item.id" class="flex flex-col gap-1 px-3 py-2.5" :data-order-panel-item="item.id">
-					<div class="flex items-start justify-between gap-3">
-						<a v-if="item.url" :href="item.url" target="_blank" rel="noopener noreferrer" class="min-w-0 font-medium break-words text-ui-primary hover:underline">{{ item.title }}</a>
-						<span v-else class="min-w-0 font-medium break-words text-ui-text">{{ item.title }}</span>
-						<span v-if="item.meta" class="shrink-0 text-theme-xs text-ui-muted">{{ item.meta }}</span>
+			<ul v-if="panel.items.length" class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border">
+				<li v-for="item in panel.items" :key="item.id" class="fd:flex fd:flex-col fd:gap-1 fd:px-3 fd:py-2.5" :data-order-panel-item="item.id">
+					<div class="fd:flex fd:items-start fd:justify-between fd:gap-3">
+						<a v-if="item.url" :href="item.url" target="_blank" rel="noopener noreferrer" class="fd:min-w-0 fd:font-medium fd:break-words fd:text-ui-primary fd:hover:underline">{{ item.title }}</a>
+						<span v-else class="fd:min-w-0 fd:font-medium fd:break-words fd:text-ui-text">{{ item.title }}</span>
+						<span v-if="item.meta" class="fd:shrink-0 fd:text-theme-xs fd:text-ui-muted">{{ item.meta }}</span>
 					</div>
-					<p v-if="item.description" class="break-words text-ui-muted">{{ item.description }}</p>
-					<div v-if="item.actions.length" class="mt-1 flex flex-wrap gap-2">
+					<p v-if="item.description" class="fd:break-words fd:text-ui-muted">{{ item.description }}</p>
+					<div v-if="item.actions.length" class="fd:mt-1 fd:flex fd:flex-wrap fd:gap-2">
 						<Button
 							v-for="action in item.actions"
 							:key="action.id"
@@ -148,9 +148,9 @@ function visibleValues(): SettingsValues {
 				</li>
 			</ul>
 
-			<p v-if="!panelHasContent(panel) && panel.empty" class="text-ui-muted">{{ panel.empty }}</p>
+			<p v-if="!panelHasContent(panel) && panel.empty" class="fd:text-ui-muted">{{ panel.empty }}</p>
 
-			<form v-if="panel.form && formOpen" class="flex flex-col gap-4 rounded-xl border border-ui-border p-3" @submit.prevent="submitForm">
+			<form v-if="panel.form && formOpen" class="fd:flex fd:flex-col fd:gap-4 fd:rounded-xl fd:border fd:border-ui-border fd:p-3" @submit.prevent="submitForm">
 				<SettingsField
 					v-for="field in formFields"
 					:key="field.id"
@@ -159,13 +159,13 @@ function visibleValues(): SettingsValues {
 					:classic-url="classicUrl"
 					@update:model-value="formValues = { ...formValues, [field.id]: $event }"
 				/>
-				<div class="flex flex-wrap justify-end gap-2">
+				<div class="fd:flex fd:flex-wrap fd:justify-end fd:gap-2">
 					<Button variant="outline" size="sm" @click="formOpen = false">{{ __('Cancel') }}</Button>
 					<Button type="submit" size="sm" :loading="running === actionKey(panel.form.submit)">{{ panel.form.submit.label }}</Button>
 				</div>
 			</form>
 
-			<div v-if="panel.actions.length || (panel.form && !formOpen)" class="flex flex-wrap gap-2">
+			<div v-if="panel.actions.length || (panel.form && !formOpen)" class="fd:flex fd:flex-wrap fd:gap-2">
 				<Button v-if="panel.form && !formOpen" variant="outline" size="sm" icon="plus" @click="openForm">{{ panel.form.label }}</Button>
 				<Button
 					v-for="action in panel.actions"

@@ -50,7 +50,7 @@ async function save(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Edit users')" :description="sprintf(__('%d user(s) will be changed. Fields left empty stay as they are.'), ids.length)">
-		<div class="flex flex-col gap-4">
+		<div class="fd:flex fd:flex-col fd:gap-4">
 			<FormField :label="__('Role')">
 				<Select v-model="role" :options="roleOptions" :placeholder="__('Leave unchanged')" />
 			</FormField>

@@ -166,29 +166,29 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</template>
 		</PageHeader>
 
-		<div class="mt-6 grid gap-6">
+		<div class="fd:mt-6 fd:grid fd:gap-6">
 			<Section :title="__('Session and data')">
 				<Card>
-					<div class="flex flex-wrap items-center justify-between gap-4">
-						<p class="text-theme-sm" data-testid="session-user">
+					<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-4">
+						<p class="fd:text-theme-sm" data-testid="session-user">
 							{{ __('Signed in as') }} <strong>{{ session.user.name }}</strong>
-							<span class="text-ui-muted"> · {{ session.can('manage_options') ? __('can manage the site') : __('cannot manage the site') }}</span>
+							<span class="fd:text-ui-muted"> · {{ session.can('manage_options') ? __('can manage the site') : __('cannot manage the site') }}</span>
 						</p>
 						<Button variant="outline" icon="refresh-cw" :loading="posts.isLoading.value" @click="postsWanted ? posts.refetch() : (postsWanted = true)">
 							{{ __('Load the latest posts') }}
 						</Button>
 					</div>
-					<Notice v-if="posts.error.value" tone="error" class="mt-4">{{ errorMessage(posts.error.value) }}</Notice>
-					<ul v-else-if="posts.data.value" class="mt-4 grid gap-1 text-theme-sm" data-testid="latest-posts">
+					<Notice v-if="posts.error.value" tone="error" class="fd:mt-4">{{ errorMessage(posts.error.value) }}</Notice>
+					<ul v-else-if="posts.data.value" class="fd:mt-4 fd:grid fd:gap-1 fd:text-theme-sm" data-testid="latest-posts">
 						<li v-for="post in posts.data.value.items" :key="post.id">{{ htmlToText(post.title.rendered) }}</li>
-						<li class="text-ui-muted">{{ sprintf(__('%d posts in total'), posts.data.value.total) }}</li>
+						<li class="fd:text-ui-muted">{{ sprintf(__('%d posts in total'), posts.data.value.total) }}</li>
 					</ul>
 				</Card>
 			</Section>
 
 			<Section :title="__('Buttons')">
 				<Card>
-					<div class="flex flex-wrap items-center gap-3">
+					<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 						<Button>{{ __('Primary') }}</Button>
 						<Button variant="secondary">{{ __('Secondary') }}</Button>
 						<Button variant="outline">{{ __('Outline') }}</Button>
@@ -206,9 +206,9 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</Section>
 
 			<Section :title="__('Status and feedback')">
-				<div class="grid gap-6 lg:grid-cols-2">
+				<div class="fd:grid fd:gap-6 fd:lg:grid-cols-2">
 					<Card :title="__('Badges')">
-						<div class="flex flex-wrap gap-2">
+						<div class="fd:flex fd:flex-wrap fd:gap-2">
 							<Badge>{{ __('Neutral') }}</Badge>
 							<Badge tone="info">{{ __('Processing') }}</Badge>
 							<Badge tone="success" icon="check">{{ __('Completed') }}</Badge>
@@ -217,14 +217,14 @@ const percent = computed(() => (value: number) => `${value}%`);
 						</div>
 					</Card>
 					<Card :title="__('Notices')">
-						<div class="grid gap-3">
+						<div class="fd:grid fd:gap-3">
 							<Notice tone="success" :title="__('Saved')">{{ __('Your changes are live.') }}</Notice>
 							<Notice tone="warning" :title="__('Check the stock')" dismissible>{{ __('Two products are running low.') }}</Notice>
 							<Notice tone="error" :title="__('Payment failed')">{{ __('The card was declined.') }}</Notice>
 						</div>
 					</Card>
-					<Card :title="__('Toasts')" class="lg:col-span-2">
-						<div class="flex flex-wrap gap-3">
+					<Card :title="__('Toasts')" class="fd:lg:col-span-2">
+						<div class="fd:flex fd:flex-wrap fd:gap-3">
 							<Button variant="outline" @click="toasts.success(__('Your changes are live.'), { title: __('Saved') })">{{ __('Success') }}</Button>
 							<Button variant="outline" @click="toasts.error(__('The card was declined.'), { title: __('Payment failed') })">{{ __('Error') }}</Button>
 							<Button variant="outline" @click="toasts.warning(__('Two products are running low.'), { title: __('Check the stock') })">{{ __('Warning') }}</Button>
@@ -236,7 +236,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</Section>
 
 			<Section :title="__('Metrics')">
-				<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+				<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2 fd:xl:grid-cols-4">
 					<MetricCard :label="__('Revenue')" value="R$ 14.230" icon="dollar" :trend="12.4" :sparkline="[3, 5, 4, 6, 8, 7, 9]" />
 					<MetricCard :label="__('Orders')" value="318" icon="cart" :trend="-3.1" />
 					<MetricCard :label="__('Customers')" value="1.204" icon="user" :trend="5" :hint="__('Last 7 days')" />
@@ -245,14 +245,14 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</Section>
 
 			<Section :title="__('Charts')">
-				<div class="grid gap-6 lg:grid-cols-3">
-					<Card :title="__('Revenue')" class="lg:col-span-2">
+				<div class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
+					<Card :title="__('Revenue')" class="fd:lg:col-span-2">
 						<ChartArea :data="revenue" :label="__('Revenue in the last 7 days')" />
 					</Card>
 					<Card :title="__('Sales by channel')">
 						<ChartDonut :segments="channels" :label="__('Sales by channel')" :total-label="__('Orders')" />
 					</Card>
-					<Card :title="__('Orders per day')" class="lg:col-span-2">
+					<Card :title="__('Orders per day')" class="fd:lg:col-span-2">
 						<ChartBar :data="revenue" :label="__('Orders per day')" />
 					</Card>
 					<Card :title="__('Trend')">
@@ -263,7 +263,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 
 			<Section :title="__('Form controls')">
 				<Card>
-					<div class="grid gap-5 md:grid-cols-2">
+					<div class="fd:grid fd:gap-5 fd:md:grid-cols-2">
 						<FormField :label="__('Product name')" required>
 							<Input v-model="name" />
 						</FormField>
@@ -282,7 +282,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 						<FormField :label="__('Period')">
 							<DateRangePicker v-model="dateRange" clearable />
 						</FormField>
-						<FormField :label="__('Internal note')" class="md:col-span-2">
+						<FormField :label="__('Internal note')" class="fd:md:col-span-2">
 							<Textarea v-model="notes" :rows="3" />
 						</FormField>
 						<FormField :label="__('Accent colour')">
@@ -300,7 +300,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 								]"
 							/>
 						</FormField>
-						<div class="grid content-start gap-4">
+						<div class="fd:grid fd:content-start fd:gap-4">
 							<Switch v-model="notify" :label="__('Email the customer')" />
 							<Checkbox v-model="featured" :label="__('Featured product')" :description="__('Shown first in the catalogue.')" />
 							<Segmented
@@ -318,12 +318,12 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</Section>
 
 			<Section :title="__('Upload and progress')">
-				<div class="grid gap-6 lg:grid-cols-2">
+				<div class="fd:grid fd:gap-6 fd:lg:grid-cols-2">
 					<Card>
 						<FileUpload accept=".csv,text/csv" :label="__('Choose a CSV file')" :hint="__('The first row has to be the column headings.')" />
 					</Card>
 					<Card :title="__('Progress')">
-						<div class="grid gap-4">
+						<div class="fd:grid fd:gap-4">
 							<Progress :value="72" :label="__('Storage used')" />
 							<Progress :value="35" :label="__('Import')" tone="warning" />
 							<Progress :value="90" :label="__('Goal')" variant="ring" tone="success" />
@@ -347,9 +347,9 @@ const percent = computed(() => (value: number) => `${value}%`);
 							{ value: 'notes', label: __('Notes') },
 						]"
 					/>
-					<div class="mt-4 grid gap-4">
+					<div class="fd:mt-4 fd:grid fd:gap-4">
 						<Accordion v-model:open="accordion" :title="__('Shipping address')" :description="__('Rua das Flores, 120 — São Paulo')">
-							<p class="text-theme-sm text-ui-muted">{{ __('Delivered to the front desk.') }}</p>
+							<p class="fd:text-theme-sm fd:text-ui-muted">{{ __('Delivered to the front desk.') }}</p>
 						</Accordion>
 						<Timeline
 							:items="[
@@ -364,7 +364,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 
 			<Section :title="__('Overlays')">
 				<Card>
-					<div class="flex flex-wrap items-center gap-3">
+					<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 						<Button variant="outline" @click="modalOpen = true">{{ __('Open modal') }}</Button>
 						<Button variant="outline" @click="drawerOpen = true">{{ __('Open drawer') }}</Button>
 						<Button variant="danger" @click="deleteOrder">{{ __('Delete order') }}</Button>
@@ -380,7 +380,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 				<Card flush>
 					<Table :columns="columns" :rows="rows" row-key="id" :caption="__('Latest orders')">
 						<template #cell-customer="{ row }">
-							<span class="flex items-center gap-3"><Avatar :name="String(row.customer)" :size="32" />{{ row.customer }}</span>
+							<span class="fd:flex fd:items-center fd:gap-3"><Avatar :name="String(row.customer)" :size="32" />{{ row.customer }}</span>
 						</template>
 						<template #cell-status="{ value }">
 							<Badge :tone="tones[String(value)]">{{ statuses.find((option) => option.value === value)?.label }}</Badge>
@@ -393,14 +393,14 @@ const percent = computed(() => (value: number) => `${value}%`);
 			</Section>
 
 			<Section :title="__('Empty and loading states')">
-				<div class="grid gap-6 lg:grid-cols-2">
+				<div class="fd:grid fd:gap-6 fd:lg:grid-cols-2">
 					<Card>
 						<EmptyState icon="package" :title="__('No orders yet')" :description="__('Orders show up here as soon as a customer checks out.')">
 							<Button size="sm">{{ __('Create an order') }}</Button>
 						</EmptyState>
 					</Card>
 					<Card :title="__('Skeletons')">
-						<div class="grid gap-3">
+						<div class="fd:grid fd:gap-3">
 							<Skeleton height="2.5rem" rounded="control" />
 							<Skeleton :lines="3" />
 						</div>
@@ -410,7 +410,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 		</div>
 
 		<Modal v-model:open="modalOpen" :title="__('Quick edit')" :description="__('Camiseta Básica')">
-			<div class="grid gap-4">
+			<div class="fd:grid fd:gap-4">
 				<FormField :label="__('Product name')">
 					<Input v-model="name" autofocus />
 				</FormField>
@@ -425,7 +425,7 @@ const percent = computed(() => (value: number) => `${value}%`);
 		</Modal>
 
 		<Drawer v-model:open="drawerOpen" :title="__('Filters')" side="right">
-			<div class="grid gap-4 p-4">
+			<div class="fd:grid fd:gap-4 fd:p-4">
 				<FormField :label="__('Order status')">
 					<Select v-model="status" :options="statuses" />
 				</FormField>

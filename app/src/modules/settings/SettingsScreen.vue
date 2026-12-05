@@ -90,34 +90,34 @@ function discard(): void {
 <template>
 	<PageHeader :title="__('Settings')" :description="search ? sprintf(__('%s setting(s) match'), String(shown.length)) : current.description" />
 
-	<div class="mt-6 grid gap-6 lg:grid-cols-[20vw_minmax(0,1fr)]">
-		<div class="flex flex-col gap-3 sm:flex-row lg:hidden">
+	<div class="fd:mt-6 fd:grid fd:gap-6 fd:lg:grid-cols-[20vw_minmax(0,1fr)]">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:sm:flex-row fd:lg:hidden">
 			<Select
 				:model-value="current.value"
 				:options="sectionOptions"
 				:aria-label="__('Settings section')"
-				class="w-full sm:flex-1"
+				class="fd:w-full fd:sm:flex-1"
 				@update:model-value="(value: string) => setFilters({ category: value, search: '' })"
 			/>
-			<SearchBox :model-value="search" :label="__('Search settings')" :delay="0" class="w-full sm:flex-1" @update:model-value="(value: string) => setFilters({ search: value })" />
+			<SearchBox :model-value="search" :label="__('Search settings')" :delay="0" class="fd:w-full fd:sm:flex-1" @update:model-value="(value: string) => setFilters({ search: value })" />
 		</div>
 
-		<Card flush tag="aside" class="sticky top-24 hidden self-start lg:block">
-			<div class="border-b border-ui-border p-3">
+		<Card flush tag="aside" class="fd:sticky fd:top-24 fd:hidden fd:self-start fd:lg:block">
+			<div class="fd:border-b fd:border-ui-border fd:p-3">
 				<SearchBox :model-value="search" :label="__('Search settings')" :delay="0" @update:model-value="(value: string) => setFilters({ search: value })" />
 			</div>
-			<div class="max-h-[calc(100dvh-14rem)] overflow-y-auto p-2">
+			<div class="fd:max-h-[calc(100dvh-14rem)] fd:overflow-y-auto fd:p-2">
 				<NavMenu :items="navItems" :active-id="search ? '' : current.value" :label="__('Settings sections')" />
 			</div>
 		</Card>
 
-		<div class="flex min-w-0 flex-col gap-5">
+		<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-5">
 			<template v-if="!draft">
 				<Card v-if="stored.error.value">
-					<p class="text-theme-sm text-ui-muted">{{ __('The settings could not be loaded.') }}</p>
+					<p class="fd:text-theme-sm fd:text-ui-muted">{{ __('The settings could not be loaded.') }}</p>
 				</Card>
 				<template v-else>
-					<span class="sr-only" role="status">{{ __('Loading the settings') }}</span>
+					<span class="fd:sr-only" role="status">{{ __('Loading the settings') }}</span>
 					<Skeleton height="24rem" rounded="card" />
 				</template>
 			</template>
@@ -131,22 +131,22 @@ function discard(): void {
 				flush
 				:title="dangerous ? __('Danger zone') : ''"
 				:description="dangerous ? __('Resetting puts every setting back to how the plugin ships, for everyone.') : ''"
-				:class="dangerous ? 'border-ui-danger/40' : ''"
+				:class="dangerous ? 'fd:border-ui-danger/40' : ''"
 				data-fd-settings-list
 			>
-				<ul class="divide-y divide-ui-border">
-					<li v-for="setting in shown" :key="setting.id" class="grid gap-4 p-5 md:grid-cols-[18rem_minmax(0,1fr)]" :data-setting="setting.id">
-						<div class="min-w-0">
-							<div class="flex flex-wrap items-center gap-2">
-								<h3 class="text-theme-sm font-medium text-ui-text">{{ setting.label }}</h3>
+				<ul class="fd:divide-y fd:divide-ui-border">
+					<li v-for="setting in shown" :key="setting.id" class="fd:grid fd:gap-4 fd:p-5 fd:md:grid-cols-[18rem_minmax(0,1fr)]" :data-setting="setting.id">
+						<div class="fd:min-w-0">
+							<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+								<h3 class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ setting.label }}</h3>
 								<Badge v-if="setting.requiresActivation && !licensed" tone="warning">{{ __('Needs a licence') }}</Badge>
-								<span v-if="search" class="text-theme-xs text-ui-muted">{{ categoryLabel(setting.category) }}</span>
+								<span v-if="search" class="fd:text-theme-xs fd:text-ui-muted">{{ categoryLabel(setting.category) }}</span>
 							</div>
-							<p v-if="setting.description" class="mt-1 text-theme-xs text-ui-muted">{{ setting.description }}</p>
+							<p v-if="setting.description" class="fd:mt-1 fd:text-theme-xs fd:text-ui-muted">{{ setting.description }}</p>
 						</div>
 
 						<!-- Locked settings stay readable but out of reach, also for the keyboard. -->
-						<div :class="['min-w-0', setting.requiresActivation && !licensed ? 'opacity-50' : '']" :inert="(setting.requiresActivation && !licensed) || undefined">
+						<div :class="['fd:min-w-0', setting.requiresActivation && !licensed ? 'fd:opacity-50' : '']" :inert="(setting.requiresActivation && !licensed) || undefined">
 							<SettingField :setting="setting" :settings="draft" @change="change" />
 						</div>
 					</li>
@@ -156,14 +156,14 @@ function discard(): void {
 			<!-- Follows the page down: the settings can run long, and the header is gone by the end of them. On a phone it sits above the tab bar. -->
 			<div
 				v-if="dirty"
-				class="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-(--fd-ui-card-border) bg-(--fd-ui-card-bg) px-5 py-3 shadow-(--fd-ui-dropdown-shadow) sm:bottom-4"
+				class="fd:sticky fd:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] fd:z-10 fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-3 fd:rounded-2xl fd:border fd:border-(--fd-ui-card-border) fd:bg-(--fd-ui-card-bg) fd:px-5 fd:py-3 fd:shadow-(--fd-ui-dropdown-shadow) fd:sm:bottom-4"
 				data-fd-component="save-bar"
 			>
-				<span class="flex items-center gap-2 text-theme-sm font-medium text-ui-text" role="status">
-					<span class="size-2 rounded-full bg-ui-warning" aria-hidden="true" />
+				<span class="fd:flex fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text" role="status">
+					<span class="fd:size-2 fd:rounded-full fd:bg-ui-warning" aria-hidden="true" />
 					{{ __('Unsaved changes') }}
 				</span>
-				<div class="flex w-full items-center gap-2 *:flex-1 sm:w-auto sm:*:flex-none">
+				<div class="fd:flex fd:w-full fd:items-center fd:gap-2 fd:*:flex-1 fd:sm:w-auto fd:sm:*:flex-none">
 					<Button variant="outline" size="sm" @click="discard">{{ __('Discard') }}</Button>
 					<Button size="sm" icon="save" :loading="save.isLoading.value" @click="draft && save.mutate(draft)">{{ __('Save') }}</Button>
 				</div>

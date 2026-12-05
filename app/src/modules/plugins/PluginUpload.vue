@@ -112,10 +112,10 @@ async function install(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Upload plugin')" size="lg" persistent closable blur>
-		<div class="flex flex-col gap-4">
-			<p class="text-theme-sm text-ui-muted">{{ __('A plugin in a .zip file can be installed here. It stays inactive until you turn it on.') }}</p>
+		<div class="fd:flex fd:flex-col fd:gap-4">
+			<p class="fd:text-theme-sm fd:text-ui-muted">{{ __('A plugin in a .zip file can be installed here. It stays inactive until you turn it on.') }}</p>
 
-			<FileUpload accept=".zip,application/zip" :disabled="busy" :hint="__('A .zip file')" class="min-h-48" @select="choose" />
+			<FileUpload accept=".zip,application/zip" :disabled="busy" :hint="__('A .zip file')" class="fd:min-h-48" @select="choose" />
 
 			<UploadRow v-if="file" :name="file.name" :detail="formatBytes(file.size)" icon="package" :phase="phase === 'installing' ? 'processing' : phase" :sent="sent" :status="status">
 				<template #actions>

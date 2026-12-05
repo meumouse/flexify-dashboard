@@ -27,7 +27,7 @@ const a11y = computed(() => (props.label ? { role: 'img', 'aria-label': props.la
     :width="size"
     :height="size"
     fill="currentColor"
-    class="shrink-0"
+    class="fd:shrink-0"
     data-fd-component="icon"
     v-bind="a11y"
     v-html="resolved.svg[1]"
@@ -38,7 +38,7 @@ const a11y = computed(() => (props.label ? { role: 'img', 'aria-label': props.la
     :width="size"
     :height="size"
     :alt="label ?? ''"
-    class="shrink-0 object-contain"
+    class="fd:shrink-0 fd:object-contain"
     data-fd-component="icon"
   />
   <component
@@ -47,7 +47,7 @@ const a11y = computed(() => (props.label ? { role: 'img', 'aria-label': props.la
     :pack="resolved && 'pack' in resolved ? resolved.pack : 'basic'"
     :width="size"
     :height="size"
-    class="shrink-0"
+    class="fd:shrink-0"
     data-fd-component="icon"
     v-bind="a11y"
   />

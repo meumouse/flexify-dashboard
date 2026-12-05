@@ -25,9 +25,9 @@ const side = computed(() => (phone.value ? 'bottom' : 'right'));
 
 <template>
 	<Drawer v-model:open="open" :title="title" :side="side" :width="width">
-		<div class="p-4 sm:p-5"><slot /></div>
+		<div class="fd:p-4 fd:sm:p-5"><slot /></div>
 		<template v-if="$slots.footer" #footer>
-			<div class="flex flex-wrap justify-end gap-2"><slot name="footer" /></div>
+			<div class="fd:flex fd:flex-wrap fd:justify-end fd:gap-2"><slot name="footer" /></div>
 		</template>
 	</Drawer>
 </template>

@@ -55,71 +55,71 @@ function details(): void {
 
 <template>
 	<SidePanel v-model:open="open" :title="current ? orderTitle(current) : __('Order')">
-		<div v-if="current" class="flex flex-col gap-6">
-			<div class="flex flex-wrap items-center gap-3">
+		<div v-if="current" class="fd:flex fd:flex-col fd:gap-6">
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 				<Badge :tone="statusTone(current.status)">{{ statusLabel(current.status) }}</Badge>
-				<span class="text-theme-sm text-ui-muted">{{ formatDate(current.date_created, true) }}</span>
-				<span v-if="current.payment_method_title" class="text-theme-sm text-ui-muted">
+				<span class="fd:text-theme-sm fd:text-ui-muted">{{ formatDate(current.date_created, true) }}</span>
+				<span v-if="current.payment_method_title" class="fd:text-theme-sm fd:text-ui-muted">
 					{{ sprintf(current.date_paid ? __('Paid via %s') : __('Payment via %s'), current.payment_method_title) }}
 				</span>
 			</div>
 
 			<section>
-				<h2 class="mb-3 text-theme-sm font-semibold text-ui-text">{{ __('Items') }}</h2>
-				<ul class="divide-y divide-ui-border rounded-xl border border-ui-border">
-					<li v-for="item in current.line_items" :key="item.id" class="flex items-center gap-3 px-3 py-3">
-						<Thumb :src="item.image?.src" icon="package" size="size-10" />
-						<div class="min-w-0 flex-1">
-							<p class="truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(item.name) }}</p>
-							<p class="text-theme-xs text-ui-muted">{{ item.quantity }} × {{ price(item.price, current) }}<template v-if="item.sku"> · {{ item.sku }}</template></p>
+				<h2 class="fd:mb-3 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Items') }}</h2>
+				<ul class="fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border">
+					<li v-for="item in current.line_items" :key="item.id" class="fd:flex fd:items-center fd:gap-3 fd:px-3 fd:py-3">
+						<Thumb :src="item.image?.src" icon="package" size="fd:size-10" />
+						<div class="fd:min-w-0 fd:flex-1">
+							<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(item.name) }}</p>
+							<p class="fd:text-theme-xs fd:text-ui-muted">{{ item.quantity }} × {{ price(item.price, current) }}<template v-if="item.sku"> · {{ item.sku }}</template></p>
 						</div>
-						<span class="whitespace-nowrap text-theme-sm font-medium text-ui-text">{{ price(item.total, current) }}</span>
+						<span class="fd:whitespace-nowrap fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ price(item.total, current) }}</span>
 					</li>
 				</ul>
-				<dl class="mt-4 flex flex-col gap-2 text-theme-sm">
-					<div class="flex justify-between text-ui-muted">
+				<dl class="fd:mt-4 fd:flex fd:flex-col fd:gap-2 fd:text-theme-sm">
+					<div class="fd:flex fd:justify-between fd:text-ui-muted">
 						<dt>{{ __('Subtotal') }}</dt>
 						<dd>{{ price(itemsSubtotal(current), current) }}</dd>
 					</div>
-					<div v-if="Number(current.discount_total)" class="flex justify-between text-ui-muted">
+					<div v-if="Number(current.discount_total)" class="fd:flex fd:justify-between fd:text-ui-muted">
 						<dt>{{ __('Discount') }}</dt>
 						<dd><bdi>-{{ price(current.discount_total, current) }}</bdi></dd>
 					</div>
-					<div v-if="current.shipping_lines?.length" class="flex justify-between text-ui-muted">
+					<div v-if="current.shipping_lines?.length" class="fd:flex fd:justify-between fd:text-ui-muted">
 						<dt>{{ __('Shipping') }}</dt>
 						<dd>{{ price(current.shipping_total, current) }}</dd>
 					</div>
-					<div v-if="Number(current.total_tax)" class="flex justify-between text-ui-muted">
+					<div v-if="Number(current.total_tax)" class="fd:flex fd:justify-between fd:text-ui-muted">
 						<dt>{{ __('Taxes') }}</dt>
 						<dd>{{ price(current.total_tax, current) }}</dd>
 					</div>
-					<div class="flex justify-between border-t border-ui-border pt-2 text-theme-md font-semibold text-ui-text">
+					<div class="fd:flex fd:justify-between fd:border-t fd:border-ui-border fd:pt-2 fd:text-theme-md fd:font-semibold fd:text-ui-text">
 						<dt>{{ __('Total') }}</dt>
 						<dd>{{ price(current.total, current) }}</dd>
 					</div>
 				</dl>
 			</section>
 
-			<section class="grid gap-4 sm:grid-cols-2">
-				<div class="rounded-xl border border-ui-border p-4">
-					<h2 class="mb-2 text-theme-sm font-semibold text-ui-text">{{ __('Billing') }}</h2>
-					<p v-for="(line, index) in billing" :key="index" class="text-theme-sm text-ui-muted">{{ line }}</p>
-					<a v-if="current.billing?.email" :href="`mailto:${current.billing.email}`" dir="ltr" class="mt-2 block truncate text-theme-sm text-ui-primary hover:underline">{{ current.billing.email }}</a>
-					<a v-if="current.billing?.phone" :href="`tel:${current.billing.phone}`" dir="ltr" class="block text-theme-sm text-ui-primary hover:underline">{{ current.billing.phone }}</a>
+			<section class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
+				<div class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+					<h2 class="fd:mb-2 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Billing') }}</h2>
+					<p v-for="(line, index) in billing" :key="index" class="fd:text-theme-sm fd:text-ui-muted">{{ line }}</p>
+					<a v-if="current.billing?.email" :href="`mailto:${current.billing.email}`" dir="ltr" class="fd:mt-2 fd:block fd:truncate fd:text-theme-sm fd:text-ui-primary fd:hover:underline">{{ current.billing.email }}</a>
+					<a v-if="current.billing?.phone" :href="`tel:${current.billing.phone}`" dir="ltr" class="fd:block fd:text-theme-sm fd:text-ui-primary fd:hover:underline">{{ current.billing.phone }}</a>
 				</div>
-				<div class="rounded-xl border border-ui-border p-4">
-					<h2 class="mb-2 text-theme-sm font-semibold text-ui-text">{{ __('Shipping') }}</h2>
+				<div class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+					<h2 class="fd:mb-2 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Shipping') }}</h2>
 					<template v-if="shipping.length">
-						<p v-for="(line, index) in shipping" :key="index" class="text-theme-sm text-ui-muted">{{ line }}</p>
+						<p v-for="(line, index) in shipping" :key="index" class="fd:text-theme-sm fd:text-ui-muted">{{ line }}</p>
 					</template>
-					<p v-else class="text-theme-sm text-ui-muted">{{ __('No shipping address.') }}</p>
-					<p v-for="line in current.shipping_lines" :key="line.id" class="mt-2 text-theme-xs text-ui-muted">{{ line.method_title }}</p>
+					<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No shipping address.') }}</p>
+					<p v-for="line in current.shipping_lines" :key="line.id" class="fd:mt-2 fd:text-theme-xs fd:text-ui-muted">{{ line.method_title }}</p>
 				</div>
 			</section>
 
-			<section v-if="current.customer_note" class="rounded-xl bg-(--fd-ui-notice-warning-bg) p-4">
-				<h2 class="mb-1 text-theme-sm font-semibold text-ui-text">{{ __('Customer note') }}</h2>
-				<p class="whitespace-pre-line text-theme-sm text-ui-text">{{ current.customer_note }}</p>
+			<section v-if="current.customer_note" class="fd:rounded-xl fd:bg-(--fd-ui-notice-warning-bg) fd:p-4">
+				<h2 class="fd:mb-1 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Customer note') }}</h2>
+				<p class="fd:whitespace-pre-line fd:text-theme-sm fd:text-ui-text">{{ current.customer_note }}</p>
 			</section>
 		</div>
 		<template #footer>

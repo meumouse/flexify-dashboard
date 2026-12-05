@@ -47,14 +47,14 @@ async function copy(): Promise<void> {
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-col gap-1" data-fd-component="copy-field">
-    <div class="flex min-w-0 items-center gap-1 rounded-lg border border-(--fd-ui-input-border) bg-ui-surface-muted py-1 pl-3 pr-1">
-      <span v-if="label" class="shrink-0 text-theme-xs text-ui-muted">{{ label }}</span>
-      <span ref="text" class="min-w-0 flex-1 truncate font-mono text-theme-sm text-ui-text">{{ value }}</span>
+  <div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-1" data-fd-component="copy-field">
+    <div class="fd:flex fd:min-w-0 fd:items-center fd:gap-1 fd:rounded-lg fd:border fd:border-(--fd-ui-input-border) fd:bg-ui-surface-muted fd:py-1 fd:pl-3 fd:pr-1">
+      <span v-if="label" class="fd:shrink-0 fd:text-theme-xs fd:text-ui-muted">{{ label }}</span>
+      <span ref="text" class="fd:min-w-0 fd:flex-1 fd:truncate fd:font-mono fd:text-theme-sm fd:text-ui-text">{{ value }}</span>
       <IconButton :icon="copied ? 'check' : 'copy'" size="sm" :label="copied ? __('Copied') : copyLabel" @click="copy" />
     </div>
     <!-- Outside the button, so its changing name isn't the only announcement. -->
-    <p :class="failed ? 'text-theme-xs text-ui-danger' : 'sr-only'" aria-live="polite">
+    <p :class="failed ? 'fd:text-theme-xs fd:text-ui-danger' : 'fd:sr-only'" aria-live="polite">
       {{ failed ? __('Could not copy. The text is selected: copy it with your keyboard.') : copied ? __('Copied') : '' }}
     </p>
   </div>

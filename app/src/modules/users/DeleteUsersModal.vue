@@ -56,7 +56,7 @@ async function confirm(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Delete these users?')" :description="sprintf(__('%d user(s) will be deleted. This cannot be undone.'), ids.length)">
-		<div class="flex flex-col gap-4">
+		<div class="fd:flex fd:flex-col fd:gap-4">
 			<FormField :label="__('Their content')" group>
 				<RadioGroup :model-value="mode" :options="options" @update:model-value="(value: string) => (mode = value as 'reassign' | 'delete')" />
 			</FormField>

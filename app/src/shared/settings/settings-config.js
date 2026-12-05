@@ -132,7 +132,7 @@ export const settingsConfig = [
     requiresActivation: false,
     componentProps: {
       placeholder: 'manage_options',
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -147,7 +147,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -162,7 +162,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -174,7 +174,7 @@ export const settingsConfig = [
     description: __('Disable global search for all users.', 'flexify-dashboard'),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -185,7 +185,7 @@ export const settingsConfig = [
     label: __('Disable instant navigation', 'flexify-dashboard'),
     description: __('Load a full page on every click in the menu, instead of swapping only the screen.', 'flexify-dashboard'),
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -246,7 +246,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -292,7 +292,7 @@ export const settingsConfig = [
     componentProps: {
       type: 'text',
       placeholder: 'wp-login.php',
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -307,7 +307,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -322,7 +322,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -339,7 +339,7 @@ export const settingsConfig = [
     componentProps: {
       type: 'password',
       placeholder: '',
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     condition: (settings) => settings.enable_turnstyle === true,
   },
@@ -371,7 +371,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     condition: (settings) => settings.style_login === true,
   },
@@ -387,7 +387,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     condition: (settings) => settings.style_login === true,
   },
@@ -403,7 +403,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     condition: (settings) => settings.style_login === true && settings.enable_whatsapp_login === true,
   },
@@ -421,7 +421,7 @@ export const settingsConfig = [
     componentProps: {
       type: 'password',
       placeholder: '',
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     condition: (settings) => settings.enable_turnstyle === true,
   },
@@ -441,7 +441,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     getOptions: getForceGlobalThemeOptions,
   },
@@ -457,7 +457,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -469,7 +469,7 @@ export const settingsConfig = [
     description: __('Hide the help toggle in the toolbar', 'flexify-dashboard'),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -580,7 +580,7 @@ export const settingsConfig = [
     componentProps: {
       type: 'text',
       placeholder: 'Flexify Dashboard',
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -612,7 +612,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     getOptions: getSubmenuStyles,
   },
@@ -653,7 +653,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -669,7 +669,7 @@ export const settingsConfig = [
     description: __( 'Use the modern posts list interface instead of the classic WordPress table layout.', 'flexify-dashboard' ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
       options: {
         false: { label: __( 'No', 'flexify-dashboard' ), value: false },
         true: { label: __( 'Yes', 'flexify-dashboard' ), value: true },
@@ -723,7 +723,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
   {
@@ -748,7 +748,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[560px]',
+      class: 'fd:max-w-[560px]',
     },
   },
 
@@ -767,7 +767,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -782,7 +782,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -798,7 +798,7 @@ export const settingsConfig = [
     requiresActivation: false,
     default: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -837,7 +837,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -852,7 +852,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -867,7 +867,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -882,7 +882,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -897,7 +897,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -912,7 +912,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -927,7 +927,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -942,7 +942,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -957,7 +957,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -987,7 +987,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -1006,7 +1006,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -1025,7 +1025,7 @@ export const settingsConfig = [
     ),
     requiresActivation: true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -1041,7 +1041,7 @@ export const settingsConfig = [
     requiresActivation: true,
     condition: (settings) => Boolean(settings.enable_flexify_dashboard_analytics),
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
     getOptions: getAnalyticsProviderOptions,
   },
@@ -1079,7 +1079,7 @@ export const settingsConfig = [
     componentProps: {
       type: 'password',
       placeholder: __('Enter your Mapbox token', 'flexify-dashboard'),
-      class: 'max-w-[420px]',
+      class: 'fd:max-w-[420px]',
     },
   },
 
@@ -1111,7 +1111,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -1130,7 +1130,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -1149,7 +1149,7 @@ export const settingsConfig = [
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
@@ -1169,7 +1169,7 @@ export const settingsConfig = [
       min: 1,
       max: 365,
       placeholder: '90',
-      class: 'max-w-[200px]',
+      class: 'fd:max-w-[200px]',
     },
   },
 
@@ -1189,7 +1189,7 @@ export const settingsConfig = [
         { value: 'all', label: __('All Actions', 'flexify-dashboard') },
         { value: 'important', label: __('Important Only', 'flexify-dashboard') },
       ],
-      class: 'max-w-[200px]',
+      class: 'fd:max-w-[200px]',
     },
   },
 
@@ -1205,7 +1205,7 @@ export const settingsConfig = [
     requiresActivation: false,
     condition: (settings) => settings.enable_activity_logger === true,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 ];

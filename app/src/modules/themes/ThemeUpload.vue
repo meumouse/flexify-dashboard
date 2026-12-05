@@ -50,12 +50,12 @@ async function install(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Upload theme')" size="lg" persistent closable blur>
-		<div class="flex flex-col gap-4">
-			<p class="text-theme-sm text-ui-muted">{{ __('A theme in a .zip file can be installed here. It stays inactive until you activate it.') }}</p>
+		<div class="fd:flex fd:flex-col fd:gap-4">
+			<p class="fd:text-theme-sm fd:text-ui-muted">{{ __('A theme in a .zip file can be installed here. It stays inactive until you activate it.') }}</p>
 
-			<FileUpload accept=".zip,application/zip" :disabled="busy" :hint="__('A .zip file')" class="min-h-48" @select="(picked: File) => ((file = picked), (error = ''))" />
+			<FileUpload accept=".zip,application/zip" :disabled="busy" :hint="__('A .zip file')" class="fd:min-h-48" @select="(picked: File) => ((file = picked), (error = ''))" />
 
-			<p v-if="file" class="break-all text-theme-sm text-ui-text" data-testid="theme-file">{{ file.name }}</p>
+			<p v-if="file" class="fd:break-all fd:text-theme-sm fd:text-ui-text" data-testid="theme-file">{{ file.name }}</p>
 			<Progress v-if="busy" :value="Math.round(sent * 100)" :label="sent >= 1 ? __('Installing…') : sprintf(__('Uploading… %s'), `${Math.round(sent * 100)}%`)" />
 			<Notice v-if="error" tone="error">{{ error }}</Notice>
 		</div>

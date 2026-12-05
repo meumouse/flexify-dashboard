@@ -153,61 +153,61 @@ async function onMenu(request: PrivacyRequest, id: string): Promise<void> {
 
 <template>
 	<PageShell>
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader
 				:title="exporting ? __('Export personal data') : __('Erase personal data')"
 				:description="exporting ? __('Requests for a copy of what the site holds about someone.') : __('Requests to erase what the site holds about someone.')"
 			/>
 
 			<Card v-if="tabs.length > 1" flush>
-				<div class="p-2">
+				<div class="fd:p-2">
 					<NavMenu :items="tabs" :active-id="screen.type" orientation="horizontal" variant="pills" :label="__('Personal data tools')" />
 				</div>
 			</Card>
 
 			<Card :title="__('Add a request')" data-testid="privacy-add">
-				<form class="flex flex-col gap-4" novalidate @submit.prevent="identifier.trim() && add()">
+				<form class="fd:flex fd:flex-col fd:gap-4" novalidate @submit.prevent="identifier.trim() && add()">
 					<FormField :label="__('Username or e-mail address')" :error="identifierError">
 						<Input v-model="identifier" autocomplete="off" :spellcheck="false" autocapitalize="none" />
 					</FormField>
 					<Checkbox v-model="sendConfirmation" :label="__('Send a confirmation e-mail')" :description="__('The person follows a link to confirm it is them asking. Without it, the request starts as confirmed.')" />
 					<div>
-						<Button type="submit" icon="plus" class="w-full sm:w-auto max-sm:min-h-11" :loading="create.isLoading.value" :disabled="!identifier.trim()">{{ __('Add request') }}</Button>
+						<Button type="submit" icon="plus" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :loading="create.isLoading.value" :disabled="!identifier.trim()">{{ __('Add request') }}</Button>
 					</div>
 				</form>
 			</Card>
 
 			<Card flush>
-				<div class="flex flex-col gap-4 p-4 md:p-5">
+				<div class="fd:flex fd:flex-col fd:gap-4 fd:p-4 fd:md:p-5">
 					<Tabs v-model="status" :tabs="statusTabs" :label="__('Request status')">
-						<div class="flex flex-col gap-3">
-							<SearchBox v-model="search" :label="__('Search requests')" class="w-full sm:w-72" />
+						<div class="fd:flex fd:flex-col fd:gap-3">
+							<SearchBox v-model="search" :label="__('Search requests')" class="fd:w-full fd:sm:w-72" />
 
 							<Table :columns="columns" :rows="rows" row-key="id" :loading="requests.isPending.value" :error="requests.error.value" :caption="__('Personal data requests')">
 								<template #cell-email="{ row }">
-									<span class="break-all text-theme-sm font-medium text-ui-text">{{ row.email }}</span>
+									<span class="fd:break-all fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ row.email }}</span>
 								</template>
 								<template #cell-status="{ row }">
 									<Badge :tone="TONES[row.status] ?? 'neutral'">{{ statusLabel(row.status) }}</Badge>
 								</template>
 								<template #cell-requested="{ row }">
-									<span class="whitespace-nowrap text-theme-sm">{{ row.requested ? dateTimeText(row.requested) : '—' }}</span>
+									<span class="fd:whitespace-nowrap fd:text-theme-sm">{{ row.requested ? dateTimeText(row.requested) : '—' }}</span>
 								</template>
 								<template #cell-next="{ row }">
-									<div v-if="job.id === row.id" class="w-40">
+									<div v-if="job.id === row.id" class="fd:w-40">
 										<Progress :value="Math.round(job.share * 100)" :label="exporting ? __('Building the export') : __('Erasing personal data')" />
 									</div>
-									<span v-else-if="row.status === 'pending'" class="text-theme-sm text-ui-muted">{{ __('Waiting for confirmation') }}</span>
-									<span v-else-if="row.status === 'failed'" class="text-theme-sm text-ui-muted">{{ __('Confirmation failed') }}</span>
-									<span v-else-if="row.status === 'completed' && !exporting" class="text-theme-sm text-ui-muted">{{ row.completed ? dateTimeText(row.completed) : '—' }}</span>
-									<Button v-else-if="screen.can_run" size="sm" variant="outline" :icon="exporting ? 'arrow-down' : 'trash'" class="max-sm:min-h-11" :disabled="job.id !== 0" @click="run(row)">
+									<span v-else-if="row.status === 'pending'" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Waiting for confirmation') }}</span>
+									<span v-else-if="row.status === 'failed'" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Confirmation failed') }}</span>
+									<span v-else-if="row.status === 'completed' && !exporting" class="fd:text-theme-sm fd:text-ui-muted">{{ row.completed ? dateTimeText(row.completed) : '—' }}</span>
+									<Button v-else-if="screen.can_run" size="sm" variant="outline" :icon="exporting ? 'arrow-down' : 'trash'" class="fd:max-sm:min-h-11" :disabled="job.id !== 0" @click="run(row)">
 										{{ exporting ? __('Download personal data') : __('Erase personal data') }}
 									</Button>
 								</template>
 								<template #cell-actions="{ row }">
 									<Dropdown :items="menuOf(row)" :label="sprintf(__('Actions for the request of %s'), row.email)" sheet @select="(id: string) => onMenu(row, id)">
 										<template #trigger="{ toggle, attrs }">
-											<IconButton icon="dots-vertical" :label="sprintf(__('Actions for the request of %s'), row.email)" size="sm" class="max-sm:size-11" v-bind="attrs" @click="toggle" />
+											<IconButton icon="dots-vertical" :label="sprintf(__('Actions for the request of %s'), row.email)" size="sm" class="fd:max-sm:size-11" v-bind="attrs" @click="toggle" />
 										</template>
 									</Dropdown>
 								</template>

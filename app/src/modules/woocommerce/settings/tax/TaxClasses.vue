@@ -84,15 +84,15 @@ async function remove(item: TaxClass): Promise<void> {
 <template>
 	<Card :title="__('Tax classes')" :description="__('Products are taxed by the rates of their class. The standard class always exists.')">
 		<Skeleton v-if="classes.isPending.value" height="6rem" />
-		<ul v-else class="divide-y divide-ui-border" :aria-label="__('Tax classes')">
-			<li v-for="item in classes.data.value" :key="item.slug" class="flex items-center gap-3 py-2.5">
-				<span class="min-w-0 flex-1 truncate font-medium text-ui-text">{{ item.name }}</span>
+		<ul v-else class="fd:divide-y fd:divide-ui-border" :aria-label="__('Tax classes')">
+			<li v-for="item in classes.data.value" :key="item.slug" class="fd:flex fd:items-center fd:gap-3 fd:py-2.5">
+				<span class="fd:min-w-0 fd:flex-1 fd:truncate fd:font-medium fd:text-ui-text">{{ item.name }}</span>
 				<Link v-if="ratesUrl(item.slug)" :href="ratesUrl(item.slug)">{{ __('Rates') }}</Link>
 				<IconButton v-if="item.slug !== 'standard'" icon="trash" variant="ghost" :label="sprintf(__('Delete %s'), item.name)" @click="remove(item)" />
 			</li>
 		</ul>
-		<form class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end" novalidate @submit.prevent="add">
-			<FormField :label="__('New tax class')" class="w-full sm:flex-1"><Input v-model="name" /></FormField>
+		<form class="fd:mt-4 fd:flex fd:flex-col fd:gap-2 fd:sm:flex-row fd:sm:items-end" novalidate @submit.prevent="add">
+			<FormField :label="__('New tax class')" class="fd:w-full fd:sm:flex-1"><Input v-model="name" /></FormField>
 			<Button type="submit" icon="plus" variant="outline" :loading="busy" :disabled="!name.trim()">{{ __('Add tax class') }}</Button>
 		</form>
 	</Card>

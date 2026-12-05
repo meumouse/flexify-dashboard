@@ -23,35 +23,35 @@ withDefaults(defineProps<{ items: StatItem[]; loading?: boolean; label: string }
 const emit = defineEmits<{ select: [item: StatItem] }>();
 
 const tones: Record<NonNullable<StatItem['tone']>, string> = {
-	default: 'text-ui-text',
-	success: 'text-ui-success',
-	warning: 'text-ui-warning',
-	danger: 'text-ui-danger',
-	info: 'text-ui-info',
+	default: 'fd:text-ui-text',
+	success: 'fd:text-ui-success',
+	warning: 'fd:text-ui-warning',
+	danger: 'fd:text-ui-danger',
+	info: 'fd:text-ui-info',
 };
 </script>
 
 <template>
-	<ul class="grid grid-cols-2 gap-3 @3xl:grid-cols-4" :aria-label="label" data-fd-component="stat-strip">
+	<ul class="fd:grid fd:grid-cols-2 fd:gap-3 fd:@3xl:grid-cols-4" :aria-label="label" data-fd-component="stat-strip">
 		<li v-for="item in items" :key="item.key">
 			<component
 				:is="item.clickable ? 'button' : 'div'"
 				:type="item.clickable ? 'button' : undefined"
 				:aria-pressed="item.clickable ? Boolean(item.active) : undefined"
 				:class="[
-					'flex h-full min-h-20 w-full flex-col items-start gap-1 rounded-2xl border bg-(--fd-ui-card-bg) p-4 text-left shadow-(--fd-ui-card-shadow) transition-colors',
-					item.active ? 'border-ui-primary' : 'border-(--fd-ui-card-border)',
-					item.clickable ? 'cursor-pointer hover:border-ui-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary' : '',
+					'fd:flex fd:h-full fd:min-h-20 fd:w-full fd:flex-col fd:items-start fd:gap-1 fd:rounded-2xl fd:border fd:bg-(--fd-ui-card-bg) fd:p-4 fd:text-left fd:shadow-(--fd-ui-card-shadow) fd:transition-colors',
+					item.active ? 'fd:border-ui-primary' : 'fd:border-(--fd-ui-card-border)',
+					item.clickable ? 'fd:cursor-pointer fd:hover:border-ui-primary fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary' : '',
 				]"
 				@click="item.clickable && emit('select', item)"
 			>
-				<span class="text-theme-xs text-ui-muted">{{ item.label }}</span>
+				<span class="fd:text-theme-xs fd:text-ui-muted">{{ item.label }}</span>
 				<Skeleton v-if="loading" width="4rem" height="var(--fd-text-xl-leading)" />
-				<span v-else :class="['text-theme-xl font-semibold tabular-nums', tones[item.tone ?? 'default']]">{{ item.value }}</span>
+				<span v-else :class="['fd:text-theme-xl fd:font-semibold fd:tabular-nums', tones[item.tone ?? 'default']]">{{ item.value }}</span>
 				<!-- The hint's line is held while loading: the strip growing when the numbers arrive pushed the list down. -->
 				<template v-if="item.hint">
 					<Skeleton v-if="loading" width="5rem" height="var(--fd-text-xs-leading)" />
-					<span v-else class="text-theme-xs text-ui-muted">{{ item.hint }}</span>
+					<span v-else class="fd:text-theme-xs fd:text-ui-muted">{{ item.hint }}</span>
 				</template>
 			</component>
 		</li>

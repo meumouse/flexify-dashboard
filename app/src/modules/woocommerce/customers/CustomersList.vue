@@ -88,7 +88,7 @@ const columns = computed<TableColumn[]>(() => [
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Customers')" :description="__('Everyone who bought from the store, with what they spent.')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_customers">{{ __('Classic screen') }}</Button>
@@ -117,31 +117,31 @@ const columns = computed<TableColumn[]>(() => [
 				/>
 			</template>
 			<template v-if="hasReport" #tools>
-				<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort customers')" class="w-full sm:w-56" />
+				<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort customers')" class="fd:w-full fd:sm:w-56" />
 			</template>
 
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="list.isPending.value" :error="list.error.value" :caption="__('Customers')">
 				<template #cell-name="{ row }">
-					<div class="flex min-w-0 items-center gap-3">
+					<div class="fd:flex fd:min-w-0 fd:items-center fd:gap-3">
 						<Avatar :name="customerLabel(row)" :size="36" />
-						<div class="min-w-0">
-							<Link :to="row.user_id ? `/user/${row.user_id}` : `/guest/${row.id}`" class="block truncate font-medium">{{ customerLabel(row) }}</Link>
-							<p class="truncate text-theme-xs text-ui-muted">
+						<div class="fd:min-w-0">
+							<Link :to="row.user_id ? `/user/${row.user_id}` : `/guest/${row.id}`" class="fd:block fd:truncate fd:font-medium">{{ customerLabel(row) }}</Link>
+							<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">
 								{{ row.email }}
-								<Badge v-if="!row.user_id" tone="neutral" class="ms-1">{{ __('Guest') }}</Badge>
+								<Badge v-if="!row.user_id" tone="neutral" class="fd:ms-1">{{ __('Guest') }}</Badge>
 							</p>
 						</div>
 					</div>
 				</template>
 				<template #cell-location="{ row }">{{ customerLocation(row) || '—' }}</template>
 				<template #cell-orders_count="{ row }">
-					<span class="tabular-nums">{{ Number.isNaN(row.orders_count) ? '—' : Number(row.orders_count).toLocaleString() }}</span>
+					<span class="fd:tabular-nums">{{ Number.isNaN(row.orders_count) ? '—' : Number(row.orders_count).toLocaleString() }}</span>
 				</template>
 				<template #cell-total_spend="{ row }">
-					<span class="font-medium tabular-nums">{{ Number.isNaN(row.total_spend) ? '—' : woo.price(row.total_spend) }}</span>
+					<span class="fd:font-medium fd:tabular-nums">{{ Number.isNaN(row.total_spend) ? '—' : woo.price(row.total_spend) }}</span>
 				</template>
 				<template #cell-avg_order_value="{ row }">
-					<span class="tabular-nums">{{ Number.isNaN(row.avg_order_value) ? '—' : woo.price(row.avg_order_value) }}</span>
+					<span class="fd:tabular-nums">{{ Number.isNaN(row.avg_order_value) ? '—' : woo.price(row.avg_order_value) }}</span>
 				</template>
 				<template #cell-date_last_active="{ row }">{{ row.date_last_active ? formatDate(row.date_last_active) : '—' }}</template>
 				<template #empty>

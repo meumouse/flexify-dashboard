@@ -20,7 +20,7 @@ const posts = useCardQuery<Post[]>(
 );
 
 const labels: Record<string, string> = { publish: __('Published'), draft: __('Draft'), future: __('Scheduled') };
-const colors: Record<string, string> = { publish: 'text-ui-success', draft: 'text-ui-warning', future: 'text-ui-primary' };
+const colors: Record<string, string> = { publish: 'fd:text-ui-success', draft: 'fd:text-ui-warning', future: 'fd:text-ui-primary' };
 
 const list = computed(() => posts.data.value ?? []);
 const count = (status: string) => list.value.filter((post) => post.status === status).length;
@@ -37,18 +37,18 @@ const stats = computed(() => [
 	<div v-else>
 		<StatRow :stats="stats" />
 		<CardState v-if="!list.length" state="empty" icon="file" :message="__('No posts in this period.')" />
-		<ul v-else class="grid gap-1">
-			<li v-for="post in list" :key="post.id" class="group flex min-w-0 items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
-				<div class="min-w-0 flex-1">
-					<a :href="post.link" target="_blank" rel="noopener noreferrer" class="block truncate text-theme-sm font-medium text-gray-900 group-hover:text-ui-primary dark:text-gray-100">
+		<ul v-else class="fd:grid fd:gap-1">
+			<li v-for="post in list" :key="post.id" class="fd:group fd:flex fd:min-w-0 fd:items-center fd:gap-3 fd:rounded-xl fd:p-3 fd:transition-colors fd:hover:bg-gray-50 fd:dark:hover:bg-white/5">
+				<div class="fd:min-w-0 fd:flex-1">
+					<a :href="post.link" target="_blank" rel="noopener noreferrer" class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-gray-900 fd:group-hover:text-ui-primary fd:dark:text-gray-100">
 						{{ htmlToText(post.title.rendered) || __('(no title)') }}
 					</a>
-					<p class="mt-1 text-theme-xs text-gray-500 dark:text-gray-400">{{ post._embedded?.author?.[0]?.name || __('Unknown author') }} · {{ shortDate(post.date) }}</p>
+					<p class="fd:mt-1 fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">{{ post._embedded?.author?.[0]?.name || __('Unknown author') }} · {{ shortDate(post.date) }}</p>
 				</div>
-				<span v-if="post.comment_count" class="flex shrink-0 items-center gap-1 text-theme-xs text-gray-500 dark:text-gray-400">
+				<span v-if="post.comment_count" class="fd:flex fd:shrink-0 fd:items-center fd:gap-1 fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">
 					<Icon icon="message" :size="14" />{{ compactNumber(post.comment_count) }}
 				</span>
-				<span :class="['shrink-0 text-theme-xs font-medium', colors[post.status] ?? 'text-ui-muted']">{{ labels[post.status] ?? post.status }}</span>
+				<span :class="['fd:shrink-0 fd:text-theme-xs fd:font-medium', colors[post.status] ?? 'fd:text-ui-muted']">{{ labels[post.status] ?? post.status }}</span>
 			</li>
 		</ul>
 	</div>

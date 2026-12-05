@@ -10,23 +10,23 @@ const id = `fd-accordion-${useId()}`;
 </script>
 
 <template>
-  <div class="border-b border-ui-border last:border-b-0" data-fd-component="accordion">
+  <div class="fd:border-b fd:border-ui-border fd:last:border-b-0" data-fd-component="accordion">
     <h3>
       <button
         type="button"
         :aria-expanded="open"
         :aria-controls="id"
-        class="flex w-full items-center justify-between gap-3 py-4 text-left focus-visible:outline-2 focus-visible:outline-ui-primary"
+        class="fd:flex fd:w-full fd:items-center fd:justify-between fd:gap-3 fd:py-4 fd:text-left fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary"
         @click="open = !open"
       >
-        <span class="flex flex-col">
-          <span class="text-theme-sm font-medium text-ui-text">{{ title }}</span>
-          <span v-if="description" class="text-theme-xs text-ui-muted">{{ description }}</span>
+        <span class="fd:flex fd:flex-col">
+          <span class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ title }}</span>
+          <span v-if="description" class="fd:text-theme-xs fd:text-ui-muted">{{ description }}</span>
         </span>
-        <Icon icon="chevron-down" :size="20" :class="['text-ui-muted transition-transform duration-(--fd-ui-duration)', open ? 'rotate-180' : '']" />
+        <Icon icon="chevron-down" :size="20" :class="['fd:text-ui-muted fd:transition-transform fd:duration-(--fd-ui-duration)', open ? 'fd:rotate-180' : '']" />
       </button>
     </h3>
-    <div v-show="open" :id="id" class="pb-4">
+    <div v-show="open" :id="id" class="fd:pb-4">
       <slot />
     </div>
   </div>

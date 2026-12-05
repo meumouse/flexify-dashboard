@@ -102,25 +102,25 @@ async function askThenClean(): Promise<void> {
 <template>
 	<PageHeader :title="__('Activity log')" :description="sprintf(__('%s entries'), String(total))">
 		<template #actions>
-			<Button variant="outline" icon="trash" class="max-sm:h-11" :loading="cleanup.isLoading.value" @click="askThenClean">{{ __('Remove old entries') }}</Button>
+			<Button variant="outline" icon="trash" class="fd:max-sm:h-11" :loading="cleanup.isLoading.value" @click="askThenClean">{{ __('Remove old entries') }}</Button>
 		</template>
 	</PageHeader>
 
-	<div class="mt-6 grid gap-4 sm:grid-cols-3">
+	<div class="fd:mt-6 fd:grid fd:gap-4 fd:sm:grid-cols-3">
 		<StatTile icon="history" :label="__('Entries')" :value="stats.data.value?.total ?? 0" />
 		<StatTile icon="bolt" :label="__('Kinds of action')" :value="stats.data.value?.actions.length ?? 0" />
 		<StatTile icon="group" :label="__('People')" :value="stats.data.value?.top_users.length ?? 0" />
 	</div>
 
-	<Card flush class="mt-6">
-		<div class="flex flex-col gap-3 p-4">
-			<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-				<SearchBox :model-value="filters.search" :label="__('Search the log')" class="w-full sm:max-w-xs" @update:model-value="(search: string) => apply({ search })" />
-				<Select :model-value="filters.order" :options="sortOptions" :aria-label="__('Order')" class="w-full sm:w-44" @update:model-value="(order: string) => apply({ order })" />
+	<Card flush class="fd:mt-6">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4">
+			<div class="fd:flex fd:flex-col fd:gap-3 fd:sm:flex-row fd:sm:items-center">
+				<SearchBox :model-value="filters.search" :label="__('Search the log')" class="fd:w-full fd:sm:max-w-xs" @update:model-value="(search: string) => apply({ search })" />
+				<Select :model-value="filters.order" :options="sortOptions" :aria-label="__('Order')" class="fd:w-full fd:sm:w-44" @update:model-value="(order: string) => apply({ order })" />
 				<Button
 					variant="outline"
 					icon="filter"
-					class="h-11 sm:hidden"
+					class="fd:h-11 fd:sm:hidden"
 					:aria-expanded="filtersOpen"
 					aria-controls="fd-activity-filters"
 					@click="filtersOpen = !filtersOpen"
@@ -130,7 +130,7 @@ async function askThenClean(): Promise<void> {
 			</div>
 
 			<!-- On a phone the filters fold away: five stacked fields would push the log off the screen. -->
-			<div id="fd-activity-filters" :class="['grid gap-3 sm:grid-cols-2 lg:grid-cols-5', filtersOpen ? '' : 'max-sm:hidden']">
+			<div id="fd-activity-filters" :class="['fd:grid fd:gap-3 fd:sm:grid-cols-2 fd:lg:grid-cols-5', filtersOpen ? '' : 'fd:max-sm:hidden']">
 				<FormField :label="__('Action')">
 					<Select :model-value="filters.action" :options="actionOptions" @update:model-value="(action: string) => apply({ action })" />
 				</FormField>
@@ -140,7 +140,7 @@ async function askThenClean(): Promise<void> {
 				<FormField :label="__('Person')">
 					<Select :model-value="filters.user_id" :options="personOptions" @update:model-value="(user_id: string) => apply({ user_id })" />
 				</FormField>
-				<FormField :label="__('Period')" class="sm:col-span-2">
+				<FormField :label="__('Period')" class="fd:sm:col-span-2">
 					<DateRangePicker :model-value="{ from: filters.date_from, to: filters.date_to }" :max="today" clearable align="end" @change="(range) => apply({ date_from: range.from, date_to: range.to })" />
 				</FormField>
 			</div>
@@ -148,29 +148,29 @@ async function askThenClean(): Promise<void> {
 			<FilterChips :chips="chips" @clear="apply({ action: 'all', object_type: 'all', user_id: '', date_from: '', date_to: '' })" />
 		</div>
 
-		<div class="@container border-t border-ui-border">
+		<div class="fd:@container fd:border-t fd:border-ui-border">
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="activities.isPending.value" :error="activities.error.value" :caption="__('Activity log')">
 				<template #cell-action="{ row }">
-					<RouterLink :to="`/entry/${row.id}`" class="flex min-h-11 min-w-0 items-start gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-ui-primary">
-						<Icon :icon="lookOf(row.action).icon" :class="['mt-0.5 shrink-0', lookOf(row.action).tone]" />
-						<span class="min-w-0">
-							<span class="block truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(subjectOf(row)) }}</span>
-							<span class="block truncate text-theme-xs text-ui-muted">{{ row.action }} · {{ row.object_type }}</span>
+					<RouterLink :to="`/entry/${row.id}`" class="fd:flex fd:min-h-11 fd:min-w-0 fd:items-start fd:gap-3 fd:rounded-lg fd:text-left fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary">
+						<Icon :icon="lookOf(row.action).icon" :class="['fd:mt-0.5 fd:shrink-0', lookOf(row.action).tone]" />
+						<span class="fd:min-w-0">
+							<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(subjectOf(row)) }}</span>
+							<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.action }} · {{ row.object_type }}</span>
 						</span>
 					</RouterLink>
 				</template>
 				<template #cell-user="{ row }">
-					<span v-if="row.user_id" class="inline-flex items-center gap-2">
+					<span v-if="row.user_id" class="fd:inline-flex fd:items-center fd:gap-2">
 						<Avatar :src="row.user?.avatar" :name="htmlToText(userName(row.user))" :size="28" />
-						<span class="truncate text-theme-sm">{{ htmlToText(userName(row.user)) || `#${row.user_id}` }}</span>
+						<span class="fd:truncate fd:text-theme-sm">{{ htmlToText(userName(row.user)) || `#${row.user_id}` }}</span>
 					</span>
-					<span v-else class="text-theme-sm text-ui-muted">{{ __('The site itself') }}</span>
+					<span v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('The site itself') }}</span>
 				</template>
 				<template #cell-ip_address="{ row }">
-					<span class="text-theme-sm text-ui-muted">{{ row.ip_address || '—' }}</span>
+					<span class="fd:text-theme-sm fd:text-ui-muted">{{ row.ip_address || '—' }}</span>
 				</template>
 				<template #cell-created_at="{ row }">
-					<span class="whitespace-nowrap text-theme-sm">{{ formatDateTime(row.created_at) }}</span>
+					<span class="fd:whitespace-nowrap fd:text-theme-sm">{{ formatDateTime(row.created_at) }}</span>
 				</template>
 				<template #empty>
 					<EmptyState icon="history" :title="__('Nothing logged yet')" :description="__('What happens on the site shows up here.')" />

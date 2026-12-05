@@ -40,14 +40,14 @@ const title = computed(() => items.value.find((item) => item.id === active.value
 
 <template>
 	<PageShell width="full">
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="title" :description="__('Analytics')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_analytics">{{ __('Classic screen') }}</Button>
 				</template>
 			</PageHeader>
 
-			<div class="overflow-x-auto">
+			<div class="fd:overflow-x-auto">
 				<NavMenu :items="items" :active-id="active" orientation="horizontal" variant="pills" :label="__('Reports')" />
 			</div>
 

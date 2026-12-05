@@ -3,11 +3,11 @@ withDefaults(defineProps<{ title?: string; description?: string }>(), { title: '
 </script>
 
 <template>
-  <section class="flex flex-col gap-4" data-fd-component="section">
-    <header v-if="title || description || $slots.actions" class="flex flex-wrap items-end justify-between gap-3">
+  <section class="fd:flex fd:flex-col fd:gap-4" data-fd-component="section">
+    <header v-if="title || description || $slots.actions" class="fd:flex fd:flex-wrap fd:items-end fd:justify-between fd:gap-3">
       <div>
-        <h2 v-if="title" class="text-theme-xl text-(--fd-ui-heading-color) font-(--fd-ui-heading-weight)">{{ title }}</h2>
-        <p v-if="description" class="mt-0.5 text-theme-sm text-ui-muted">{{ description }}</p>
+        <h2 v-if="title" class="fd:text-theme-xl fd:text-(--fd-ui-heading-color) fd:font-(--fd-ui-heading-weight)">{{ title }}</h2>
+        <p v-if="description" class="fd:mt-0.5 fd:text-theme-sm fd:text-ui-muted">{{ description }}</p>
       </div>
       <slot name="actions" />
     </header>

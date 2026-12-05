@@ -73,18 +73,18 @@ async function save(): Promise<void> {
 
 <template>
 	<PageShell>
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="title" :description="__('Settings of the site, stored by WordPress itself.')" />
 
 			<Card v-if="tabs.length > 1" flush>
-				<div class="p-2">
+				<div class="fd:p-2">
 					<NavMenu :items="tabs" :active-id="settings.boot.screen" orientation="horizontal" variant="pills" :label="__('Settings screens')" />
 				</div>
 			</Card>
 
-			<form class="flex flex-col gap-6" novalidate @submit.prevent="save">
+			<form class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 				<Card v-for="group in groups" :key="group.id" :title="group.title || undefined" :description="group.description || undefined" :data-group="group.id">
-					<div class="flex flex-col gap-5">
+					<div class="fd:flex fd:flex-col fd:gap-5">
 						<SettingsField
 							v-for="field in group.fields"
 							:key="field.id"

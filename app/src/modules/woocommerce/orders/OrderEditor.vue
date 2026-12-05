@@ -336,7 +336,7 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<template v-if="loading">
 			<Skeleton width="18rem" height="2rem" />
 			<Skeleton height="24rem" rounded="card" />
@@ -359,67 +359,67 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 				{{ __('Only pending or on-hold orders can have their items changed. Change the status first.') }}
 			</Notice>
 
-			<div class="grid gap-6 @5xl:grid-cols-3">
-				<div class="flex min-w-0 flex-col gap-6 @5xl:col-span-2">
+			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
 					<Card :title="__('Items')">
 						<SearchField v-model="productSearch" :label="__('Search products by name or SKU to add')" :delay="300" :disabled="!isEditable" />
-						<div v-if="productSearch.trim().length >= 2" class="mt-2 rounded-xl border border-ui-border p-1">
-							<div v-if="productLoading || variationPicker.loading" class="flex justify-center py-6"><Spinner /></div>
+						<div v-if="productSearch.trim().length >= 2" class="fd:mt-2 fd:rounded-xl fd:border fd:border-ui-border fd:p-1">
+							<div v-if="productLoading || variationPicker.loading" class="fd:flex fd:justify-center fd:py-6"><Spinner /></div>
 							<template v-else-if="variationPicker.product">
-								<button type="button" class="mb-1 flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-theme-sm text-ui-muted hover:bg-ui-surface-muted" @click="variationPicker.product = null">
+								<button type="button" class="fd:mb-1 fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-2 fd:text-theme-sm fd:text-ui-muted fd:hover:bg-ui-surface-muted" @click="variationPicker.product = null">
 									<Icon icon="arrow-left" :size="16" />
 									{{ htmlToText(variationPicker.product.name) }}
 								</button>
-								<p v-if="!variationPicker.variations.length" class="px-3 py-4 text-center text-theme-sm text-ui-muted">{{ __('This product has no variations.') }}</p>
+								<p v-if="!variationPicker.variations.length" class="fd:px-3 fd:py-4 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('This product has no variations.') }}</p>
 								<ul v-else :aria-label="__('Variations')">
 									<li v-for="variation in variationPicker.variations" :key="variation.id">
 										<button
 											type="button"
-											class="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted disabled:opacity-50"
+											class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:justify-between fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted fd:disabled:opacity-50"
 											:disabled="variation.stock_status === 'outofstock'"
 											@click="add(variationPicker.product!, variation)"
 										>
-											<span class="text-theme-sm text-ui-text">{{ variation.attributes.map((attribute) => attribute.option).join(', ') || sprintf(__('Variation #%s'), variation.id) }}</span>
-											<span class="whitespace-nowrap text-theme-sm text-ui-muted">{{ variation.stock_status === 'outofstock' ? __('Out of stock') : woo.price(variation.price) }}</span>
+											<span class="fd:text-theme-sm fd:text-ui-text">{{ variation.attributes.map((attribute) => attribute.option).join(', ') || sprintf(__('Variation #%s'), variation.id) }}</span>
+											<span class="fd:whitespace-nowrap fd:text-theme-sm fd:text-ui-muted">{{ variation.stock_status === 'outofstock' ? __('Out of stock') : woo.price(variation.price) }}</span>
 										</button>
 									</li>
 								</ul>
 							</template>
-							<p v-else-if="!productResults.length" class="px-3 py-4 text-center text-theme-sm text-ui-muted">{{ __('No products found.') }}</p>
+							<p v-else-if="!productResults.length" class="fd:px-3 fd:py-4 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('No products found.') }}</p>
 							<ul v-else :aria-label="__('Search results')">
 								<li v-for="product in productResults" :key="product.id">
-									<button type="button" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted" @click="pickProduct(product)">
-										<Thumb :src="product.images?.[0]?.src" icon="package" size="size-9" />
-										<span class="min-w-0 flex-1">
-											<span class="block truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(product.name) }}</span>
-											<span class="block truncate text-theme-xs text-ui-muted">{{ product.sku || '—' }}<template v-if="product.stock_status === 'outofstock'"> · {{ __('Out of stock') }}</template></span>
+									<button type="button" class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted" @click="pickProduct(product)">
+										<Thumb :src="product.images?.[0]?.src" icon="package" size="fd:size-9" />
+										<span class="fd:min-w-0 fd:flex-1">
+											<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(product.name) }}</span>
+											<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ product.sku || '—' }}<template v-if="product.stock_status === 'outofstock'"> · {{ __('Out of stock') }}</template></span>
 										</span>
-										<span class="whitespace-nowrap text-theme-sm text-ui-muted">{{ product.type === 'variable' ? `${__('Choose variation')} ›` : woo.price(product.price) }}</span>
+										<span class="fd:whitespace-nowrap fd:text-theme-sm fd:text-ui-muted">{{ product.type === 'variable' ? `${__('Choose variation')} ›` : woo.price(product.price) }}</span>
 									</button>
 								</li>
 							</ul>
 						</div>
 
 						<EmptyState v-if="!visibleItems.length" icon="shopping-bag" :title="__('No items yet')" :description="__('Search for products above to add them to the order.')" />
-						<ul v-else class="mt-4 divide-y divide-ui-border rounded-xl border border-ui-border" :aria-label="__('Order items')">
-							<li v-for="line in visibleItems" :key="line.key" class="flex flex-wrap items-center gap-3 px-3 py-3 @xl:flex-nowrap">
-								<Thumb :src="line.image" icon="package" size="size-11" />
-								<span class="min-w-0 flex-1">
-									<span class="block truncate text-theme-sm font-medium text-ui-text">{{ line.name }}</span>
-									<span class="block text-theme-xs text-ui-muted">{{ money(line.price) }}<template v-if="line.sku"> · {{ line.sku }}</template></span>
+						<ul v-else class="fd:mt-4 fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border" :aria-label="__('Order items')">
+							<li v-for="line in visibleItems" :key="line.key" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:px-3 fd:py-3 fd:@xl:flex-nowrap">
+								<Thumb :src="line.image" icon="package" size="fd:size-11" />
+								<span class="fd:min-w-0 fd:flex-1">
+									<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ line.name }}</span>
+									<span class="fd:block fd:text-theme-xs fd:text-ui-muted">{{ money(line.price) }}<template v-if="line.sku"> · {{ line.sku }}</template></span>
 								</span>
-								<div class="w-20">
+								<div class="fd:w-20">
 									<Input :model-value="String(line.quantity)" type="number" min="1" step="1" :disabled="!isEditable" :aria-label="__('Quantity')" @update:model-value="setQuantity(line, $event)" />
 								</div>
-								<span class="w-24 whitespace-nowrap text-right text-theme-sm font-medium text-ui-text">{{ money((Number(line.price) || 0) * (Number(line.quantity) || 0)) }}</span>
+								<span class="fd:w-24 fd:whitespace-nowrap fd:text-right fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ money((Number(line.price) || 0) * (Number(line.quantity) || 0)) }}</span>
 								<IconButton icon="trash" :label="sprintf(__('Remove %s'), line.name)" :disabled="!isEditable" @click="(items = removeLine(items, line)), touch()" />
 							</li>
 						</ul>
 					</Card>
 
 					<Card :title="__('Shipping and fees')">
-						<div class="flex flex-col gap-4">
-							<div v-for="line in visibleShipping" :key="line.key" class="grid items-end gap-3 @xl:grid-cols-[1fr_1fr_9rem_auto]">
+						<div class="fd:flex fd:flex-col fd:gap-4">
+							<div v-for="line in visibleShipping" :key="line.key" class="fd:grid fd:items-end fd:gap-3 fd:@xl:grid-cols-[1fr_1fr_9rem_auto]">
 								<FormField :label="__('Shipping method')">
 									<Select
 										:model-value="line.method_id"
@@ -432,14 +432,14 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 								<FormField :label="sprintf(__('Cost (%s)'), woo.currency.symbol)"><Input :model-value="line.total" inputmode="decimal" :disabled="!isEditable" @update:model-value="patchShipping(line, { total: String($event) })" /></FormField>
 								<IconButton icon="trash" :label="__('Remove shipping')" :disabled="!isEditable" @click="(shipping = removeLine(shipping, line)), touch()" />
 							</div>
-							<div v-for="line in visibleFees" :key="line.key" class="grid items-end gap-3 @xl:grid-cols-[2fr_9rem_auto]">
+							<div v-for="line in visibleFees" :key="line.key" class="fd:grid fd:items-end fd:gap-3 fd:@xl:grid-cols-[2fr_9rem_auto]">
 								<FormField :label="__('Fee name')"><Input :model-value="line.name" :disabled="!isEditable" @update:model-value="patchFee(line, { name: String($event) })" /></FormField>
 								<FormField :label="sprintf(__('Amount (%s)'), woo.currency.symbol)" :hint="__('Use a negative value for a discount.')">
 									<Input :model-value="line.total" inputmode="decimal" :disabled="!isEditable" @update:model-value="patchFee(line, { total: String($event) })" />
 								</FormField>
 								<IconButton icon="trash" :label="__('Remove fee')" :disabled="!isEditable" @click="(fees = removeLine(fees, line)), touch()" />
 							</div>
-							<div class="flex flex-wrap gap-2">
+							<div class="fd:flex fd:flex-wrap fd:gap-2">
 								<Button variant="outline" icon="truck" :disabled="!isEditable" @click="addShipping">{{ __('Add shipping') }}</Button>
 								<Button variant="outline" icon="plus" :disabled="!isEditable" @click="addFee">{{ __('Add fee') }}</Button>
 							</div>
@@ -452,34 +452,34 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 						</Card>
 						<Card :title="__('Shipping address')">
 							<FormField :label="__('Same as billing address')" inline><Switch v-model="form.ship_to_billing" @update:model-value="touch" /></FormField>
-							<div v-if="!form.ship_to_billing" class="mt-5"><AddressFields v-model="form.shipping" type="shipping" @update:model-value="touch" /></div>
+							<div v-if="!form.ship_to_billing" class="fd:mt-5"><AddressFields v-model="form.shipping" type="shipping" @update:model-value="touch" /></div>
 						</Card>
 					</template>
 				</div>
 
-				<div class="flex min-w-0 flex-col gap-6">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 					<Card v-if="isNew" :title="__('Customer')">
-						<div v-if="customer" class="flex items-center gap-3">
+						<div v-if="customer" class="fd:flex fd:items-center fd:gap-3">
 							<Avatar :src="customer.avatar_url || ''" :name="customerLabel(customer)" />
-							<div class="min-w-0 flex-1">
-								<p class="truncate font-medium text-ui-text">{{ customerLabel(customer) }}</p>
-								<p class="truncate text-theme-xs text-ui-muted">{{ customer.email }}</p>
+							<div class="fd:min-w-0 fd:flex-1">
+								<p class="fd:truncate fd:font-medium fd:text-ui-text">{{ customerLabel(customer) }}</p>
+								<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ customer.email }}</p>
 							</div>
 							<IconButton icon="x" :label="__('Remove customer')" @click="clearCustomer" />
 						</div>
 						<template v-else>
 							<SearchField v-model="customerSearch" :label="__('Search customers by name or email')" :delay="300" />
-							<p class="mt-2 text-theme-xs text-ui-muted">{{ __('Leave empty to create a guest order.') }}</p>
-							<div v-if="customerSearch.trim().length >= 2" class="mt-2 rounded-xl border border-ui-border p-1">
-								<div v-if="customerLoading" class="flex justify-center py-4"><Spinner /></div>
-								<p v-else-if="!customerResults.length" class="px-3 py-3 text-center text-theme-sm text-ui-muted">{{ __('No customers found.') }}</p>
+							<p class="fd:mt-2 fd:text-theme-xs fd:text-ui-muted">{{ __('Leave empty to create a guest order.') }}</p>
+							<div v-if="customerSearch.trim().length >= 2" class="fd:mt-2 fd:rounded-xl fd:border fd:border-ui-border fd:p-1">
+								<div v-if="customerLoading" class="fd:flex fd:justify-center fd:py-4"><Spinner /></div>
+								<p v-else-if="!customerResults.length" class="fd:px-3 fd:py-3 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('No customers found.') }}</p>
 								<ul v-else :aria-label="__('Customers')">
 									<li v-for="result in customerResults" :key="result.id">
-										<button type="button" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted" @click="selectCustomer(result)">
+										<button type="button" class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted" @click="selectCustomer(result)">
 											<Avatar :src="result.avatar_url || ''" :name="customerLabel(result)" :size="32" />
-											<span class="min-w-0">
-												<span class="block truncate text-theme-sm font-medium text-ui-text">{{ customerLabel(result) }}</span>
-												<span class="block truncate text-theme-xs text-ui-muted">{{ result.email }}</span>
+											<span class="fd:min-w-0">
+												<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ customerLabel(result) }}</span>
+												<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ result.email }}</span>
 											</span>
 										</button>
 									</li>
@@ -489,7 +489,7 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 					</Card>
 
 					<Card v-if="isNew" :title="__('Order')">
-						<div class="flex flex-col gap-4">
+						<div class="fd:flex fd:flex-col fd:gap-4">
 							<FormField :label="__('Status')"><Select v-model="form.status" :options="statusOptions" @update:model-value="touch" /></FormField>
 							<FormField :label="__('Payment method')"><Select v-model="form.payment_method" :options="paymentOptions" @update:model-value="touch" /></FormField>
 							<Checkbox v-model="form.set_paid" :label="__('Mark as paid')" :description="__('Sets the payment date and moves the order to processing or completed.')" @update:model-value="touch" />
@@ -498,16 +498,16 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 					</Card>
 
 					<Card :title="__('Coupons')">
-						<form class="flex gap-2" @submit.prevent="addCoupon">
-							<div class="min-w-0 flex-1"><Input v-model="couponInput" :placeholder="__('Coupon code')" :aria-label="__('Coupon code')" :disabled="!isEditable" /></div>
+						<form class="fd:flex fd:gap-2" @submit.prevent="addCoupon">
+							<div class="fd:min-w-0 fd:flex-1"><Input v-model="couponInput" :placeholder="__('Coupon code')" :aria-label="__('Coupon code')" :disabled="!isEditable" /></div>
 							<Button type="submit" variant="outline" :disabled="!isEditable">{{ __('Apply') }}</Button>
 						</form>
-						<ul v-if="visibleCoupons.length" class="mt-3 flex flex-wrap gap-2">
-							<li v-for="coupon in visibleCoupons" :key="coupon.key" class="inline-flex items-center gap-1 rounded-full bg-ui-surface-muted py-1 ps-3 pe-1 font-mono text-theme-xs uppercase text-ui-text">
+						<ul v-if="visibleCoupons.length" class="fd:mt-3 fd:flex fd:flex-wrap fd:gap-2">
+							<li v-for="coupon in visibleCoupons" :key="coupon.key" class="fd:inline-flex fd:items-center fd:gap-1 fd:rounded-full fd:bg-ui-surface-muted fd:py-1 fd:ps-3 fd:pe-1 fd:font-mono fd:text-theme-xs fd:uppercase fd:text-ui-text">
 								{{ coupon.code }}
 								<button
 									type="button"
-									class="inline-flex size-8 items-center justify-center rounded-full text-ui-muted hover:text-ui-danger disabled:opacity-50"
+									class="fd:inline-flex fd:size-8 fd:items-center fd:justify-center fd:rounded-full fd:text-ui-muted fd:hover:text-ui-danger fd:disabled:opacity-50"
 									:aria-label="sprintf(__('Remove coupon %s'), coupon.code)"
 									:disabled="!isEditable"
 									@click="(coupons = removeLine(coupons, coupon)), touch()"
@@ -519,13 +519,13 @@ const cancelTo = computed(() => (isNew.value ? '/' : `/order/${id.value}`));
 					</Card>
 
 					<Card :title="__('Summary')">
-						<dl class="flex flex-col gap-2.5 text-theme-sm">
-							<div class="flex justify-between gap-4 text-ui-muted"><dt>{{ __('Items subtotal') }}</dt><dd class="text-ui-text">{{ money(estimate.subtotal) }}</dd></div>
-							<div class="flex justify-between gap-4 text-ui-muted"><dt>{{ __('Shipping') }}</dt><dd class="text-ui-text">{{ money(estimate.shipping) }}</dd></div>
-							<div v-if="estimate.fees" class="flex justify-between gap-4 text-ui-muted"><dt>{{ __('Fees') }}</dt><dd class="text-ui-text">{{ money(estimate.fees) }}</dd></div>
-							<div class="flex justify-between gap-4 border-t border-ui-border pt-2.5 text-theme-md font-semibold text-ui-text"><dt>{{ __('Estimated total') }}</dt><dd>{{ money(estimate.total) }}</dd></div>
+						<dl class="fd:flex fd:flex-col fd:gap-2.5 fd:text-theme-sm">
+							<div class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted"><dt>{{ __('Items subtotal') }}</dt><dd class="fd:text-ui-text">{{ money(estimate.subtotal) }}</dd></div>
+							<div class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted"><dt>{{ __('Shipping') }}</dt><dd class="fd:text-ui-text">{{ money(estimate.shipping) }}</dd></div>
+							<div v-if="estimate.fees" class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted"><dt>{{ __('Fees') }}</dt><dd class="fd:text-ui-text">{{ money(estimate.fees) }}</dd></div>
+							<div class="fd:flex fd:justify-between fd:gap-4 fd:border-t fd:border-ui-border fd:pt-2.5 fd:text-theme-md fd:font-semibold fd:text-ui-text"><dt>{{ __('Estimated total') }}</dt><dd>{{ money(estimate.total) }}</dd></div>
 						</dl>
-						<p class="mt-3 text-theme-xs text-ui-muted">{{ __('Coupons and taxes are applied by WooCommerce when the order is saved.') }}</p>
+						<p class="fd:mt-3 fd:text-theme-xs fd:text-ui-muted">{{ __('Coupons and taxes are applied by WooCommerce when the order is saved.') }}</p>
 					</Card>
 				</div>
 			</div>

@@ -19,16 +19,16 @@ defineProps<{ items: BreadcrumbItem[] }>();
 
 <template>
   <nav v-if="items.length > 1" :aria-label="__('Breadcrumb')" data-fd-component="breadcrumb">
-    <ol class="flex flex-wrap items-center gap-1.5 text-theme-sm">
-      <li v-for="(item, index) in items" :key="index" class="flex min-w-0 items-center gap-1.5">
-        <Icon v-if="index > 0" icon="chevron-right" :size="16" class="shrink-0 text-(--fd-ui-breadcrumb-separator)" />
+    <ol class="fd:flex fd:flex-wrap fd:items-center fd:gap-1.5 fd:text-theme-sm">
+      <li v-for="(item, index) in items" :key="index" class="fd:flex fd:min-w-0 fd:items-center fd:gap-1.5">
+        <Icon v-if="index > 0" icon="chevron-right" :size="16" class="fd:shrink-0 fd:text-(--fd-ui-breadcrumb-separator)" />
         <!-- The current page is never truncated: the ancestors give way first. -->
-        <span v-if="index === items.length - 1" aria-current="page" class="min-w-0 break-words text-(--fd-ui-breadcrumb-current)">{{ item.label }}</span>
+        <span v-if="index === items.length - 1" aria-current="page" class="fd:min-w-0 fd:break-words fd:text-(--fd-ui-breadcrumb-current)">{{ item.label }}</span>
         <component
           :is="item.to ? RouterLink : 'a'"
           v-else
           v-bind="item.to ? { to: item.to } : { href: item.href }"
-          class="truncate text-(--fd-ui-breadcrumb-link) underline-offset-2 transition-colors hover:text-(--fd-ui-breadcrumb-link-hover) hover:underline focus-visible:underline"
+          class="fd:truncate fd:text-(--fd-ui-breadcrumb-link) fd:underline-offset-2 fd:transition-colors fd:hover:text-(--fd-ui-breadcrumb-link-hover) fd:hover:underline fd:focus-visible:underline"
         >
           {{ item.label }}
         </component>

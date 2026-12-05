@@ -73,52 +73,52 @@ function onSubmit(): void {
 </script>
 
 <template>
-	<div class="grid min-h-dvh w-full font-sans text-ui-text lg:grid-cols-2" data-fd-component="login">
+	<div class="fd:grid fd:min-h-dvh fd:w-full fd:font-sans fd:text-ui-text fd:lg:grid-cols-2" data-fd-component="login">
 		<!-- Where the kit's tooltips render: this page has no PageShell to give them one. -->
-		<div data-fd-portal class="contents" />
+		<div data-fd-portal class="fd:contents" />
 
-		<aside class="relative hidden items-center overflow-hidden lg:grid" :style="{ background: asideBackground(config.loginImage) }">
+		<aside class="fd:relative fd:hidden fd:items-center fd:overflow-hidden fd:lg:grid" :style="{ background: asideBackground(config.loginImage) }">
 			<!-- The site's own photo, darkened so the name over it stays readable on any picture. -->
-			<span v-if="config.loginImage" aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gray-900/45" />
+			<span v-if="config.loginImage" aria-hidden="true" class="fd:pointer-events-none fd:absolute fd:inset-0 fd:bg-gray-900/45" />
 			<template v-else>
-				<span aria-hidden="true" class="pointer-events-none absolute -left-32 top-1/4 size-96 rounded-full opacity-40 blur-3xl" style="background: rgb(var(--fd-login-glow))" />
+				<span aria-hidden="true" class="fd:pointer-events-none fd:absolute fd:-left-32 fd:top-1/4 fd:size-96 fd:rounded-full fd:opacity-40 fd:blur-3xl" style="background: rgb(var(--fd-login-glow))" />
 				<template v-if="config.gridPatternUrl">
-					<img :src="config.gridPatternUrl" alt="" aria-hidden="true" class="pointer-events-none absolute end-0 top-0 w-full max-w-md opacity-50" />
-					<img :src="config.gridPatternUrl" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 start-0 w-full max-w-md rotate-180 opacity-50" />
+					<img :src="config.gridPatternUrl" alt="" aria-hidden="true" class="fd:pointer-events-none fd:absolute fd:end-0 fd:top-0 fd:w-full fd:max-w-md fd:opacity-50" />
+					<img :src="config.gridPatternUrl" alt="" aria-hidden="true" class="fd:pointer-events-none fd:absolute fd:bottom-0 fd:start-0 fd:w-full fd:max-w-md fd:rotate-180 fd:opacity-50" />
 				</template>
 			</template>
 
-			<div class="relative z-10 mx-auto flex max-w-md flex-col items-center gap-6 p-12 text-center text-white">
-				<img v-if="site.logoUrl" :src="site.logoUrl" alt="" aria-hidden="true" class="max-h-20 max-w-xs object-contain" />
-				<span v-else aria-hidden="true" class="flex size-20 items-center justify-center rounded-2xl bg-white/15 text-title-sm font-semibold">{{ initial }}</span>
-				<p v-if="site.siteName" class="text-title-xs font-semibold">{{ site.siteName }}</p>
-				<p v-if="site.siteDescription" class="text-theme-sm text-white/80">{{ site.siteDescription }}</p>
+			<div class="fd:relative fd:z-10 fd:mx-auto fd:flex fd:max-w-md fd:flex-col fd:items-center fd:gap-6 fd:p-12 fd:text-center fd:text-white">
+				<img v-if="site.logoUrl" :src="site.logoUrl" alt="" aria-hidden="true" class="fd:max-h-20 fd:max-w-xs fd:object-contain" />
+				<span v-else aria-hidden="true" class="fd:flex fd:size-20 fd:items-center fd:justify-center fd:rounded-2xl fd:bg-white/15 fd:text-title-sm fd:font-semibold">{{ initial }}</span>
+				<p v-if="site.siteName" class="fd:text-title-xs fd:font-semibold">{{ site.siteName }}</p>
+				<p v-if="site.siteDescription" class="fd:text-theme-sm fd:text-white/80">{{ site.siteDescription }}</p>
 			</div>
 		</aside>
 
-		<main class="flex items-center justify-center bg-ui-surface px-4 py-10 sm:p-6">
-			<div class="w-full max-w-sm">
-				<div class="mb-8 flex flex-col items-center gap-3 lg:hidden">
-					<img v-if="site.siteLogoUrl || site.logoUrl" :src="site.siteLogoUrl || site.logoUrl" alt="" aria-hidden="true" class="max-h-14 object-contain" />
-					<p v-if="site.siteName" class="text-theme-lg font-semibold">{{ site.siteName }}</p>
+		<main class="fd:flex fd:items-center fd:justify-center fd:bg-ui-surface fd:px-4 fd:py-10 fd:sm:p-6">
+			<div class="fd:w-full fd:max-w-sm">
+				<div class="fd:mb-8 fd:flex fd:flex-col fd:items-center fd:gap-3 fd:lg:hidden">
+					<img v-if="site.siteLogoUrl || site.logoUrl" :src="site.siteLogoUrl || site.logoUrl" alt="" aria-hidden="true" class="fd:max-h-14 fd:object-contain" />
+					<p v-if="site.siteName" class="fd:text-theme-lg fd:font-semibold">{{ site.siteName }}</p>
 				</div>
 
-				<h1 class="mb-1 text-theme-xl font-semibold">{{ onLogin ? __('Sign in') : __('Reset your password') }}</h1>
-				<p class="mb-6 text-theme-sm text-ui-muted">{{ description }}</p>
+				<h1 class="fd:mb-1 fd:text-theme-xl fd:font-semibold">{{ onLogin ? __('Sign in') : __('Reset your password') }}</h1>
+				<p class="fd:mb-6 fd:text-theme-sm fd:text-ui-muted">{{ description }}</p>
 
-				<Notice v-if="login.notice.value" :tone="login.notice.value.type === 'success' ? 'success' : 'info'" class="mb-4">{{ login.notice.value.message }}</Notice>
-				<Notice v-if="login.error.value" tone="error" class="mb-4">{{ login.error.value }}</Notice>
+				<Notice v-if="login.notice.value" :tone="login.notice.value.type === 'success' ? 'success' : 'info'" class="fd:mb-4">{{ login.notice.value.message }}</Notice>
+				<Notice v-if="login.error.value" tone="error" class="fd:mb-4">{{ login.error.value }}</Notice>
 
 				<WhatsappLogin v-if="whatsapp && config.whatsapp && onWhatsapp" :flow="whatsapp" :config="config.whatsapp" :can-send="login.captchaPassed.value" @password="show('password')">
 					<template v-if="login.captchaOn" #captcha>
 						<div>
-							<div :ref="(element) => login.mountCaptcha(element as HTMLElement | null)" class="min-h-[78px] max-w-full" />
-							<p v-if="login.captchaError.value" class="mt-1 text-theme-xs text-ui-danger">{{ login.captchaError.value }}</p>
+							<div :ref="(element) => login.mountCaptcha(element as HTMLElement | null)" class="fd:min-h-[78px] fd:max-w-full" />
+							<p v-if="login.captchaError.value" class="fd:mt-1 fd:text-theme-xs fd:text-ui-danger">{{ login.captchaError.value }}</p>
 						</div>
 					</template>
 				</WhatsappLogin>
 
-				<form v-else class="flex flex-col gap-4" novalidate @submit.prevent="onSubmit">
+				<form v-else class="fd:flex fd:flex-col fd:gap-4" novalidate @submit.prevent="onSubmit">
 					<template v-if="onLogin">
 						<FormField :label="__('Username or email')">
 							<Input v-model="login.username.value" name="log" autocomplete="username" autocapitalize="none" :spellcheck="false" autofocus />
@@ -134,8 +134,8 @@ function onSubmit(): void {
 					</FormField>
 
 					<div v-if="login.captchaOn">
-						<div :ref="(element) => login.mountCaptcha(element as HTMLElement | null)" class="min-h-[78px] max-w-full" />
-						<p v-if="login.captchaError.value" class="mt-1 text-theme-xs text-ui-danger">{{ login.captchaError.value }}</p>
+						<div :ref="(element) => login.mountCaptcha(element as HTMLElement | null)" class="fd:min-h-[78px] fd:max-w-full" />
+						<p v-if="login.captchaError.value" class="fd:mt-1 fd:text-theme-xs fd:text-ui-danger">{{ login.captchaError.value }}</p>
 					</div>
 
 					<Button type="submit" block size="lg" :loading="login.busy.value" :disabled="onLogin ? !login.canSubmit.value : !login.canRecover.value">
@@ -143,11 +143,11 @@ function onSubmit(): void {
 					</Button>
 				</form>
 
-				<Button v-if="whatsapp && onLogin && !onWhatsapp" variant="outline" block icon="whatsapp" class="mt-4" @click="show('whatsapp')">
+				<Button v-if="whatsapp && onLogin && !onWhatsapp" variant="outline" block icon="whatsapp" class="fd:mt-4" @click="show('whatsapp')">
 					{{ __('Sign in with WhatsApp') }}
 				</Button>
 
-				<Button v-if="!onWhatsapp" variant="ghost" block class="mt-4" @click="onLogin ? login.showRecovery() : login.showLogin()">
+				<Button v-if="!onWhatsapp" variant="ghost" block class="fd:mt-4" @click="onLogin ? login.showRecovery() : login.showLogin()">
 					{{ onLogin ? __('I forgot my password') : __('Back to signing in') }}
 				</Button>
 			</div>

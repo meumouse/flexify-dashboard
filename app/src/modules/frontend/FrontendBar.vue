@@ -30,22 +30,22 @@ const userLinks = computed<DropdownItem[]>(() => [
 </script>
 
 <template>
-	<div :class="['font-sans', isDark ? 'dark' : '']">
+	<div :class="['fd:font-sans', isDark ? 'dark' : '']">
 		<nav
-			class="fixed inset-x-0 top-0 z-[99999] flex h-[var(--wp-admin--admin-bar--height,32px)] items-center gap-2 border-b border-gray-200 bg-white px-3 text-ui-text dark:border-gray-800 dark:bg-gray-900 max-[600px]:absolute sm:px-4"
+			class="fd:fixed fd:inset-x-0 fd:top-0 fd:z-[99999] fd:flex fd:h-[var(--wp-admin--admin-bar--height,32px)] fd:items-center fd:gap-2 fd:border-b fd:border-gray-200 fd:bg-white fd:px-3 fd:text-ui-text fd:dark:border-gray-800 fd:dark:bg-gray-900 fd:max-[600px]:absolute fd:sm:px-4"
 			:aria-label="__('Site toolbar')"
 			data-fd-component="frontend-bar"
 		>
 			<a
 				:href="session.urls.admin"
-				class="flex h-full items-center gap-2 rounded-lg px-1 text-gray-500 focus-visible:outline-2 focus-visible:outline-ui-primary dark:text-gray-400"
+				class="fd:flex fd:h-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-1 fd:text-gray-500 fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:dark:text-gray-400"
 				:aria-label="__('Go to the dashboard')"
 			>
-				<img v-if="logo" :src="logo" alt="" aria-hidden="true" class="h-5 max-w-32 object-contain" />
+				<img v-if="logo" :src="logo" alt="" aria-hidden="true" class="fd:h-5 fd:max-w-32 fd:object-contain" />
 				<Icon v-else icon="home" :size="20" />
 			</a>
 
-			<span class="flex-1" />
+			<span class="fd:flex-1" />
 
 			<IconButton
 				v-if="!forced"
@@ -60,7 +60,7 @@ const userLinks = computed<DropdownItem[]>(() => [
 				<template #trigger="{ toggle, attrs }">
 					<button
 						type="button"
-						class="flex shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary"
+						class="fd:flex fd:shrink-0 fd:items-center fd:rounded-full fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary"
 						v-bind="attrs"
 						:aria-label="sprintf(__('%s, your account'), session.user.name || session.user.email)"
 						@click="toggle"

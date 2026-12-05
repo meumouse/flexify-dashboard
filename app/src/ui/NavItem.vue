@@ -64,24 +64,24 @@ const compact = computed(() => props.variant === 'icons');
       v-bind="attrs"
       :aria-current="active ? 'page' : undefined"
       :class="[
-        'group relative flex items-center gap-3 whitespace-nowrap transition-colors duration-(--fd-ui-duration)',
-        variant === 'divided' ? '' : 'font-medium',
-        'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary',
-        variant === 'divided' ? '' : 'rounded-lg',
+        'fd:group fd:relative fd:flex fd:items-center fd:gap-3 fd:whitespace-nowrap fd:transition-colors fd:duration-(--fd-ui-duration)',
+        variant === 'divided' ? '' : 'fd:font-medium',
+        'fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary',
+        variant === 'divided' ? '' : 'fd:rounded-lg',
         compact
-          ? 'justify-center size-11'
+          ? 'fd:justify-center fd:size-11'
           : variant === 'divided'
             ? level > 0
-              ? 'min-h-11 py-2.5 pl-14 pr-5 text-theme-xs'
-              : 'min-h-12 px-5 py-3 text-theme-sm'
+              ? 'fd:min-h-11 fd:py-2.5 fd:pl-14 fd:pr-5 fd:text-theme-xs'
+              : 'fd:min-h-12 fd:px-5 fd:py-3 fd:text-theme-sm'
             : level > 0
-              ? 'min-h-10 py-2 pl-11 pr-3 text-theme-xs'
-              : 'min-h-11 px-3 py-2.5 text-theme-sm',
-        variant === 'pills' && active ? 'bg-ui-primary text-ui-primary-contrast font-medium' : '',
-        variant !== 'pills' && active ? 'bg-(--fd-ui-nav-item-active-bg) text-(--fd-ui-nav-item-active-text) font-medium' : '',
-        !active && branchActive ? 'text-(--fd-ui-nav-item-active-text) font-medium hover:bg-(--fd-ui-nav-item-hover-bg)' : '',
-        !active && !branchActive && highlight ? 'text-ui-primary font-medium hover:bg-(--fd-ui-nav-item-hover-bg)' : '',
-        !active && !branchActive && !highlight ? 'text-(--fd-ui-nav-item-text) hover:bg-(--fd-ui-nav-item-hover-bg) hover:text-(--fd-ui-nav-item-hover-text)' : '',
+              ? 'fd:min-h-10 fd:py-2 fd:pl-11 fd:pr-3 fd:text-theme-xs'
+              : 'fd:min-h-11 fd:px-3 fd:py-2.5 fd:text-theme-sm',
+        variant === 'pills' && active ? 'fd:bg-ui-primary fd:text-ui-primary-contrast fd:font-medium' : '',
+        variant !== 'pills' && active ? 'fd:bg-(--fd-ui-nav-item-active-bg) fd:text-(--fd-ui-nav-item-active-text) fd:font-medium' : '',
+        !active && branchActive ? 'fd:text-(--fd-ui-nav-item-active-text) fd:font-medium fd:hover:bg-(--fd-ui-nav-item-hover-bg)' : '',
+        !active && !branchActive && highlight ? 'fd:text-ui-primary fd:font-medium fd:hover:bg-(--fd-ui-nav-item-hover-bg)' : '',
+        !active && !branchActive && !highlight ? 'fd:text-(--fd-ui-nav-item-text) fd:hover:bg-(--fd-ui-nav-item-hover-bg) fd:hover:text-(--fd-ui-nav-item-hover-text)' : '',
         cssClass,
       ]"
       data-fd-component="nav-item"
@@ -90,16 +90,16 @@ const compact = computed(() => props.variant === 'icons');
         v-if="icon && level === 0"
         :icon="icon"
         :size="22"
-        :class="['shrink-0', active || branchActive || highlight ? '' : 'text-(--fd-ui-nav-item-icon) transition-colors group-hover:text-current']"
+        :class="['fd:shrink-0', active || branchActive || highlight ? '' : 'fd:text-(--fd-ui-nav-item-icon) fd:transition-colors fd:group-hover:text-current']"
       />
-      <span :class="compact ? 'sr-only' : 'min-w-0 flex-1 truncate'">{{ label }}</span>
+      <span :class="compact ? 'fd:sr-only' : 'fd:min-w-0 fd:flex-1 fd:truncate'">{{ label }}</span>
       <template v-if="!compact">
-        <span v-if="badge !== undefined && badge !== ''" class="rounded-full bg-(--fd-ui-nav-badge-bg) px-2 py-0.5 text-theme-2xs font-semibold uppercase tracking-wide text-(--fd-ui-nav-badge-text)">{{ badge }}</span>
+        <span v-if="badge !== undefined && badge !== ''" class="fd:rounded-full fd:bg-(--fd-ui-nav-badge-bg) fd:px-2 fd:py-0.5 fd:text-theme-2xs fd:font-semibold fd:uppercase fd:tracking-wide fd:text-(--fd-ui-nav-badge-text)">{{ badge }}</span>
         <span
           v-if="showCount"
           :class="[
-            'min-w-6 rounded-full px-1.5 py-0.5 text-center text-theme-xs tabular-nums',
-            active && variant === 'pills' ? 'bg-ui-primary-contrast/20 text-ui-primary-contrast' : 'bg-(--fd-ui-nav-count-bg) text-(--fd-ui-nav-count-text)',
+            'fd:min-w-6 fd:rounded-full fd:px-1.5 fd:py-0.5 fd:text-center fd:text-theme-xs fd:tabular-nums',
+            active && variant === 'pills' ? 'fd:bg-ui-primary-contrast/20 fd:text-ui-primary-contrast' : 'fd:bg-(--fd-ui-nav-count-bg) fd:text-(--fd-ui-nav-count-text)',
           ]"
         >
           {{ count }}
@@ -107,7 +107,7 @@ const compact = computed(() => props.variant === 'icons');
         <slot name="end" />
       </template>
       <!-- Icons only: a dot tells there is something to see. -->
-      <span v-else-if="showCount" aria-hidden="true" class="absolute right-2 top-2 size-2 rounded-full bg-ui-primary" />
+      <span v-else-if="showCount" aria-hidden="true" class="fd:absolute fd:right-2 fd:top-2 fd:size-2 fd:rounded-full fd:bg-ui-primary" />
     </component>
   </Tooltip>
 </template>

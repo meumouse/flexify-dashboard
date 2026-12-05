@@ -87,17 +87,17 @@ function back(): void {
 <template>
 	<PageHeader :title="screen.profile ? __('Your profile') : __('User profile')" :back="!screen.profile" @back="back">
 		<template v-if="user.data.value" #actions>
-			<Button variant="outline" icon="eye" :href="user.data.value.link" target="_blank" class="max-sm:h-11">{{ __('View profile') }}</Button>
+			<Button variant="outline" icon="eye" :href="user.data.value.link" target="_blank" class="fd:max-sm:h-11">{{ __('View profile') }}</Button>
 		</template>
 	</PageHeader>
 
-	<div v-if="user.data.value" class="mt-6 flex flex-col gap-6">
+	<div v-if="user.data.value" class="fd:mt-6 fd:flex fd:flex-col fd:gap-6">
 		<ProfileHeader :name="name" :email="user.data.value.email" :meta="meta">
 			<template #avatar>
 				<Avatar :src="user.data.value.avatar_urls?.['96']" :name="name" :size="72" />
 			</template>
 			<template v-if="user.data.value.roles.length" #aside>
-				<span class="flex flex-wrap justify-center gap-2">
+				<span class="fd:flex fd:flex-wrap fd:justify-center fd:gap-2">
 					<Badge v-for="role in user.data.value.roles" :key="role" tone="info">{{ roleName(role) }}</Badge>
 				</span>
 			</template>
@@ -105,21 +105,21 @@ function back(): void {
 
 		<Tabs v-model="tab" :tabs="tabs" :label="__('User sections')">
 			<template #default="{ active }">
-				<div v-if="active === 'details'" class="flex flex-col gap-6">
+				<div v-if="active === 'details'" class="fd:flex fd:flex-col fd:gap-6">
 					<Notice v-if="screen.plugin_fields" tone="info" :title="__('Added by plugins')" data-testid="plugin-fields">
 						{{ __('Plugins add fields to this profile that are edited on the classic screen.') }}
 						<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 					</Notice>
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
-					<div class="grid gap-6 lg:grid-cols-3">
-						<UserSecurity :user="user.data.value" :class="isSelf ? 'lg:col-span-3' : 'lg:col-span-2'" />
-						<Card v-if="!isSelf" :title="__('Danger zone')" class="border-ui-danger/40">
-							<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-								<div class="min-w-0 flex-1 basis-56">
-									<p class="text-theme-sm font-medium text-ui-text">{{ __('Delete this user') }}</p>
-									<p class="text-theme-xs text-ui-muted">{{ __('Their account goes. You choose who keeps what they wrote.') }}</p>
+					<div class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
+						<UserSecurity :user="user.data.value" :class="isSelf ? 'fd:lg:col-span-3' : 'fd:lg:col-span-2'" />
+						<Card v-if="!isSelf" :title="__('Danger zone')" class="fd:border-ui-danger/40">
+							<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3">
+								<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+									<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Delete this user') }}</p>
+									<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Their account goes. You choose who keeps what they wrote.') }}</p>
 								</div>
-								<Button variant="outline" size="sm" icon="trash" class="text-ui-danger max-sm:h-11" @click="deleteOpen = true">{{ __('Delete user') }}</Button>
+								<Button variant="outline" size="sm" icon="trash" class="fd:text-ui-danger fd:max-sm:h-11" @click="deleteOpen = true">{{ __('Delete user') }}</Button>
 							</div>
 						</Card>
 					</div>
@@ -132,14 +132,14 @@ function back(): void {
 
 		<DeleteUsersModal v-model:open="deleteOpen" :ids="[user.data.value.id]" @done="router.push('/')" />
 	</div>
-	<Card v-else-if="user.error.value || !id" class="mt-6">
+	<Card v-else-if="user.error.value || !id" class="fd:mt-6">
 		<EmptyState icon="user" :title="__('This user could not be loaded.')">
 			<Button v-if="!screen.profile" variant="outline" @click="router.push('/')">{{ __('Back to users') }}</Button>
 		</EmptyState>
 	</Card>
 
-	<div v-else class="mt-6 flex flex-col gap-4" role="status">
-		<span class="sr-only">{{ __('Loading') }}</span>
+	<div v-else class="fd:mt-6 fd:flex fd:flex-col fd:gap-4" role="status">
+		<span class="fd:sr-only">{{ __('Loading') }}</span>
 		<Skeleton height="7rem" rounded="card" />
 		<Skeleton height="16rem" rounded="card" />
 	</div>

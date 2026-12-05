@@ -50,7 +50,7 @@ async function submit(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Add a user')">
-		<form id="fd-create-user" class="flex flex-col gap-4" @submit.prevent="complete && submit()">
+		<form id="fd-create-user" class="fd:flex fd:flex-col fd:gap-4" @submit.prevent="complete && submit()">
 			<FormField :label="__('Username')" required>
 				<Input v-model="form.username" autocomplete="off" :spellcheck="false" autocapitalize="none" autofocus />
 			</FormField>
@@ -58,8 +58,8 @@ async function submit(): Promise<void> {
 				<Input v-model="form.email" type="email" autocomplete="off" />
 			</FormField>
 			<FormField :label="__('Password')" required :hint="__('The user can change it after signing in.')">
-				<div class="flex items-start gap-2">
-					<PasswordInput v-model="form.password" autocomplete="new-password" class="min-w-0 flex-1" />
+				<div class="fd:flex fd:items-start fd:gap-2">
+					<PasswordInput v-model="form.password" autocomplete="new-password" class="fd:min-w-0 fd:flex-1" />
 					<Button variant="outline" icon="refresh-cw" @click="form.password = generatePassword()">{{ __('Generate') }}</Button>
 				</div>
 			</FormField>

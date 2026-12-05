@@ -194,10 +194,10 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 
 <template>
 	<PageShell>
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="__('Menus')" :description="__('The navigation menus of the site, and where the theme shows them.')">
 				<template #actions>
-					<Button variant="outline" icon="plus" class="max-sm:min-h-11" @click="createOpen = true">{{ __('Create menu') }}</Button>
+					<Button variant="outline" icon="plus" class="fd:max-sm:min-h-11" @click="createOpen = true">{{ __('Create menu') }}</Button>
 				</template>
 			</PageHeader>
 
@@ -212,7 +212,7 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 
 			<template v-else-if="draft">
 				<Card>
-					<div class="grid gap-4 sm:grid-cols-2">
+					<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 						<FormField :label="__('Menu to edit')">
 							<Select :model-value="String(menuId)" :options="menuOptions" @update:model-value="choose" />
 						</FormField>
@@ -222,66 +222,66 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 					</div>
 				</Card>
 
-				<div class="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+				<div class="fd:grid fd:gap-6 fd:lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
 					<Card :title="__('Add items')" data-testid="menu-add">
-						<div class="flex flex-col gap-4">
+						<div class="fd:flex fd:flex-col fd:gap-4">
 							<Segmented v-model="kind" :options="kinds" :label="__('What to add')" />
 
-							<form v-if="kind === 'custom'" class="flex flex-col gap-3" @submit.prevent="link.title.trim() && link.url.trim() && addLink()">
+							<form v-if="kind === 'custom'" class="fd:flex fd:flex-col fd:gap-3" @submit.prevent="link.title.trim() && link.url.trim() && addLink()">
 								<FormField :label="__('Link text')"><Input v-model="link.title" /></FormField>
 								<FormField :label="__('URL')"><Input v-model="link.url" type="url" placeholder="https://" /></FormField>
-								<Button type="submit" variant="outline" icon="plus" class="max-sm:min-h-11" :disabled="!link.title.trim() || !link.url.trim()">{{ __('Add to menu') }}</Button>
+								<Button type="submit" variant="outline" icon="plus" class="fd:max-sm:min-h-11" :disabled="!link.title.trim() || !link.url.trim()">{{ __('Add to menu') }}</Button>
 							</form>
 
 							<template v-else>
 								<SearchBox v-model="search" :label="__('Search')" />
 								<Skeleton v-if="candidates.isPending.value" :lines="4" />
-								<p v-else-if="!candidates.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('Nothing found.') }}</p>
-								<ul v-else class="flex flex-col divide-y divide-ui-border">
-									<li v-for="candidate in candidates.data.value" :key="`${candidate.subtype}-${candidate.id}`" class="flex items-center justify-between gap-3 py-2">
-										<span class="min-w-0 truncate text-theme-sm text-ui-text">{{ htmlToText(candidate.title) || __('(no title)') }}</span>
-										<IconButton icon="plus" :label="sprintf(__('Add “%s” to the menu'), htmlToText(candidate.title))" variant="outline" size="sm" class="max-sm:size-11" @click="addCandidate(candidate)" />
+								<p v-else-if="!candidates.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Nothing found.') }}</p>
+								<ul v-else class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border">
+									<li v-for="candidate in candidates.data.value" :key="`${candidate.subtype}-${candidate.id}`" class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:py-2">
+										<span class="fd:min-w-0 fd:truncate fd:text-theme-sm fd:text-ui-text">{{ htmlToText(candidate.title) || __('(no title)') }}</span>
+										<IconButton icon="plus" :label="sprintf(__('Add “%s” to the menu'), htmlToText(candidate.title))" variant="outline" size="sm" class="fd:max-sm:size-11" @click="addCandidate(candidate)" />
 									</li>
 								</ul>
 							</template>
 						</div>
 					</Card>
 
-					<div class="flex min-w-0 flex-col gap-6">
+					<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 						<Card :title="__('Menu structure')" :description="__('Top to bottom is the order; a row set in sits under the row above it.')">
 							<Skeleton v-if="items.isPending.value" :lines="4" />
-							<p v-else-if="!rows.length" class="text-theme-sm text-ui-muted">{{ __('This menu is empty. Add items from the list beside.') }}</p>
-							<ol v-else class="flex flex-col gap-2" data-testid="menu-rows">
-								<li v-for="(row, index) in rows" :key="row.key" :data-row="row.title" :data-depth="row.depth" :style="{ marginInlineStart: `${row.depth * 1.5}rem` }" class="rounded-xl border border-ui-border">
-									<div class="flex flex-wrap items-center gap-2 p-2 ps-3">
-										<span class="min-w-0 flex-1 basis-40">
-											<span class="block truncate text-theme-sm font-medium text-ui-text">{{ row.title || __('(no label)') }}</span>
+							<p v-else-if="!rows.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('This menu is empty. Add items from the list beside.') }}</p>
+							<ol v-else class="fd:flex fd:flex-col fd:gap-2" data-testid="menu-rows">
+								<li v-for="(row, index) in rows" :key="row.key" :data-row="row.title" :data-depth="row.depth" :style="{ marginInlineStart: `${row.depth * 1.5}rem` }" class="fd:rounded-xl fd:border fd:border-ui-border">
+									<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:p-2 fd:ps-3">
+										<span class="fd:min-w-0 fd:flex-1 fd:basis-40">
+											<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ row.title || __('(no label)') }}</span>
 											<Badge tone="neutral">{{ kindOf(row) }}</Badge>
 										</span>
-										<span class="flex items-center gap-1">
-											<IconButton icon="chevron-up" :label="sprintf(__('Move “%s” up'), row.title)" size="sm" class="max-sm:size-11" :disabled="!canMove(rows, index).up" @click="act(index, (list, at) => moveRow(list, at, -1))" />
-											<IconButton icon="chevron-down" :label="sprintf(__('Move “%s” down'), row.title)" size="sm" class="max-sm:size-11" :disabled="!canMove(rows, index).down" @click="act(index, (list, at) => moveRow(list, at, 1))" />
-											<IconButton icon="chevron-left" :label="sprintf(__('Move “%s” out one level'), row.title)" size="sm" class="max-sm:size-11" :disabled="!canMove(rows, index).out" @click="act(index, outdentRow)" />
-											<IconButton icon="chevron-right" :label="sprintf(__('Move “%s” under the item above'), row.title)" size="sm" class="max-sm:size-11" :disabled="!canMove(rows, index).in" @click="act(index, indentRow)" />
+										<span class="fd:flex fd:items-center fd:gap-1">
+											<IconButton icon="chevron-up" :label="sprintf(__('Move “%s” up'), row.title)" size="sm" class="fd:max-sm:size-11" :disabled="!canMove(rows, index).up" @click="act(index, (list, at) => moveRow(list, at, -1))" />
+											<IconButton icon="chevron-down" :label="sprintf(__('Move “%s” down'), row.title)" size="sm" class="fd:max-sm:size-11" :disabled="!canMove(rows, index).down" @click="act(index, (list, at) => moveRow(list, at, 1))" />
+											<IconButton icon="chevron-left" :label="sprintf(__('Move “%s” out one level'), row.title)" size="sm" class="fd:max-sm:size-11" :disabled="!canMove(rows, index).out" @click="act(index, outdentRow)" />
+											<IconButton icon="chevron-right" :label="sprintf(__('Move “%s” under the item above'), row.title)" size="sm" class="fd:max-sm:size-11" :disabled="!canMove(rows, index).in" @click="act(index, indentRow)" />
 											<IconButton
 												icon="edit"
 												:label="sprintf(__('Edit “%s”'), row.title)"
 												size="sm"
-												class="max-sm:size-11"
+												class="fd:max-sm:size-11"
 												:aria-expanded="expanded === row.key"
 												@click="expanded = expanded === row.key ? '' : row.key"
 											/>
 										</span>
 									</div>
 
-									<div v-if="expanded === row.key" class="grid gap-3 border-t border-ui-border p-3 sm:grid-cols-2">
+									<div v-if="expanded === row.key" class="fd:grid fd:gap-3 fd:border-t fd:border-ui-border fd:p-3 fd:sm:grid-cols-2">
 										<FormField :label="__('Navigation label')"><Input v-model="row.title" /></FormField>
 										<FormField v-if="row.type === 'custom'" :label="__('URL')"><Input v-model="row.url" type="url" /></FormField>
 										<FormField :label="__('Title attribute')"><Input v-model="row.attr_title" /></FormField>
 										<FormField :label="__('CSS classes')"><Input v-model="row.classes" :spellcheck="false" /></FormField>
-										<Checkbox :model-value="row.target === '_blank'" :label="__('Open link in a new tab')" class="sm:col-span-2" @update:model-value="(on: boolean) => (row.target = on ? '_blank' : '')" />
-										<div class="sm:col-span-2">
-											<Button variant="outline" size="sm" icon="trash" class="text-ui-danger max-sm:min-h-11" @click="act(indexOf(row.key), removeRow)">{{ __('Remove from the menu') }}</Button>
+										<Checkbox :model-value="row.target === '_blank'" :label="__('Open link in a new tab')" class="fd:sm:col-span-2" @update:model-value="(on: boolean) => (row.target = on ? '_blank' : '')" />
+										<div class="fd:sm:col-span-2">
+											<Button variant="outline" size="sm" icon="trash" class="fd:text-ui-danger fd:max-sm:min-h-11" @click="act(indexOf(row.key), removeRow)">{{ __('Remove from the menu') }}</Button>
 										</div>
 									</div>
 								</li>
@@ -289,11 +289,11 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 						</Card>
 
 						<Card :title="__('Menu settings')" data-testid="menu-settings">
-							<div class="flex flex-col gap-4">
+							<div class="fd:flex fd:flex-col fd:gap-4">
 								<Checkbox v-model="settings.auto_add" :label="__('Automatically add new top-level pages to this menu')" />
 
 								<FormField v-if="locationList.length" :label="__('Display location')" group>
-									<div class="flex flex-col gap-3">
+									<div class="fd:flex fd:flex-col fd:gap-3">
 										<Checkbox
 											v-for="location in locationList"
 											:key="location.slug"
@@ -304,12 +304,12 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 										/>
 									</div>
 								</FormField>
-								<p v-else class="text-theme-sm text-ui-muted">{{ __('The active theme has no menu locations: a menu is shown through a widget or a block.') }}</p>
+								<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('The active theme has no menu locations: a menu is shown through a widget or a block.') }}</p>
 							</div>
 
 							<template #footer>
-								<Button variant="outline" class="text-ui-danger max-sm:min-h-11" icon="trash" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete menu') }}</Button>
-								<Button icon="save" class="max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty || !settings.name.trim()" @click="saveMenu">{{ __('Save menu') }}</Button>
+								<Button variant="outline" class="fd:text-ui-danger fd:max-sm:min-h-11" icon="trash" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete menu') }}</Button>
+								<Button icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty || !settings.name.trim()" @click="saveMenu">{{ __('Save menu') }}</Button>
 							</template>
 						</Card>
 					</div>

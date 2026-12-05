@@ -137,7 +137,7 @@ function setSearch(value: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Coupons')" :description="__('Create discount codes for your customers.')" back @back="goBack('/')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.coupons">{{ __('Classic screen') }}</Button>
@@ -160,28 +160,28 @@ function setSearch(value: string): void {
 
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="query.isPending.value" :error="query.error.value" :caption="__('Coupons')">
 				<template #cell-code="{ row }">
-					<div class="min-w-0 text-left @3xl:min-w-40">
+					<div class="fd:min-w-0 fd:text-left fd:@3xl:min-w-40">
 						<button
 							type="button"
-							class="min-h-11 rounded-lg border border-dashed border-ui-border px-2 font-mono text-theme-sm font-medium uppercase text-ui-text hover:border-ui-primary"
+							class="fd:min-h-11 fd:rounded-lg fd:border fd:border-dashed fd:border-ui-border fd:px-2 fd:font-mono fd:text-theme-sm fd:font-medium fd:uppercase fd:text-ui-text fd:hover:border-ui-primary"
 							@click="openEditor(row)"
 						>
 							{{ row.code }}
 						</button>
-						<p v-if="row.description" class="mt-1 truncate text-theme-xs text-ui-muted">{{ row.description }}</p>
+						<p v-if="row.description" class="fd:mt-1 fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.description }}</p>
 					</div>
 				</template>
 				<template #cell-amount="{ row }">
-					<span class="whitespace-nowrap">
-						<span class="block font-medium text-ui-text">{{ discountLabel(row) }}</span>
-						<span class="block text-theme-xs text-ui-muted">{{ typeLabel(row.discount_type) }}<template v-if="row.free_shipping"> · {{ __('Free shipping') }}</template></span>
+					<span class="fd:whitespace-nowrap">
+						<span class="fd:block fd:font-medium fd:text-ui-text">{{ discountLabel(row) }}</span>
+						<span class="fd:block fd:text-theme-xs fd:text-ui-muted">{{ typeLabel(row.discount_type) }}<template v-if="row.free_shipping"> · {{ __('Free shipping') }}</template></span>
 					</span>
 				</template>
 				<template #cell-usage="{ row }">
-					<span class="whitespace-nowrap">{{ row.usage_limit ? `${row.usage_count ?? 0} / ${row.usage_limit}` : sprintf(__('%d used'), row.usage_count || 0) }}</span>
+					<span class="fd:whitespace-nowrap">{{ row.usage_limit ? `${row.usage_count ?? 0} / ${row.usage_limit}` : sprintf(__('%d used'), row.usage_count || 0) }}</span>
 				</template>
 				<template #cell-expires="{ row }">
-					<span :class="['whitespace-nowrap', couponState(row) === 'expired' ? 'text-ui-danger' : '']">{{ formatDate(row.date_expires) }}</span>
+					<span :class="['fd:whitespace-nowrap', couponState(row) === 'expired' ? 'fd:text-ui-danger' : '']">{{ formatDate(row.date_expires) }}</span>
 				</template>
 				<template #cell-status="{ row }">
 					<Badge :tone="stateTone[couponState(row)]">{{ stateLabel(row) }}</Badge>
@@ -200,10 +200,10 @@ function setSearch(value: string): void {
 		</ListPanel>
 
 		<SidePanel v-model:open="editorOpen" :title="form.id ? __('Edit coupon') : __('Add coupon')" width="min(40rem, 94vw)">
-			<form id="fd-coupon-form" class="flex flex-col gap-6" novalidate @submit.prevent="save">
-				<section class="flex flex-col gap-4">
-					<div class="flex items-end gap-2">
-						<div class="min-w-0 flex-1">
+			<form id="fd-coupon-form" class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
+				<section class="fd:flex fd:flex-col fd:gap-4">
+					<div class="fd:flex fd:items-end fd:gap-2">
+						<div class="fd:min-w-0 fd:flex-1">
 							<FormField :label="__('Coupon code')" :error="errors.code" required><Input v-model="form.code" autocapitalize="characters" :spellcheck="false" /></FormField>
 						</div>
 						<IconButton icon="sparkles" :label="__('Generate code')" variant="outline" @click="form.code = couponCode()" />
@@ -211,9 +211,9 @@ function setSearch(value: string): void {
 					<FormField :label="__('Description (optional)')"><Textarea v-model="form.description" :rows="2" /></FormField>
 				</section>
 
-				<section class="flex flex-col gap-4">
-					<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Discount') }}</h2>
-					<div class="grid gap-4 sm:grid-cols-2">
+				<section class="fd:flex fd:flex-col fd:gap-4">
+					<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Discount') }}</h2>
+					<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 						<FormField :label="__('Discount type')"><Select v-model="form.discount_type" :options="typeOptions" /></FormField>
 						<FormField :label="isPercentType(form.discount_type) ? sprintf(__('Amount (%s)'), '%') : sprintf(__('Amount (%s)'), woo.currency.symbol)" :error="errors.amount">
 							<Input v-model="form.amount" inputmode="decimal" />
@@ -226,9 +226,9 @@ function setSearch(value: string): void {
 					<Checkbox v-model="form.free_shipping" :label="__('Allow free shipping')" :description="__('Requires a free shipping method that accepts coupons.')" />
 				</section>
 
-				<section class="flex flex-col gap-4">
-					<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Usage restrictions') }}</h2>
-					<div class="grid gap-4 sm:grid-cols-2">
+				<section class="fd:flex fd:flex-col fd:gap-4">
+					<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Usage restrictions') }}</h2>
+					<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 						<FormField :label="sprintf(__('Minimum spend (%s)'), woo.currency.symbol)"><Input v-model="form.minimum_amount" inputmode="decimal" /></FormField>
 						<FormField :label="sprintf(__('Maximum spend (%s)'), woo.currency.symbol)"><Input v-model="form.maximum_amount" inputmode="decimal" /></FormField>
 					</div>
@@ -237,9 +237,9 @@ function setSearch(value: string): void {
 					<Checkbox v-model="form.exclude_sale_items" :label="__('Exclude sale items')" />
 				</section>
 
-				<section class="flex flex-col gap-4">
-					<h2 class="text-theme-sm font-semibold text-ui-text">{{ __('Usage limits') }}</h2>
-					<div class="grid gap-4 sm:grid-cols-2">
+				<section class="fd:flex fd:flex-col fd:gap-4">
+					<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Usage limits') }}</h2>
+					<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 						<FormField :label="__('Usage limit per coupon')"><Input v-model="form.usage_limit" type="number" min="0" step="1" :placeholder="__('Unlimited')" /></FormField>
 						<FormField :label="__('Usage limit per user')"><Input v-model="form.usage_limit_per_user" type="number" min="0" step="1" :placeholder="__('Unlimited')" /></FormField>
 					</div>

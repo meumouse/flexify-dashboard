@@ -16,34 +16,34 @@ const deviceIcon = computed(() => ({ mobile: 'mobile', tablet: 'tablet' })[props
 
 <template>
 	<Card :title="__('Order attribution')" data-order-card="attribution">
-		<dl class="flex flex-col gap-3 text-theme-sm">
-			<div v-if="attribution" class="flex justify-between gap-4">
-				<dt class="text-ui-muted">{{ __('Origin') }}</dt>
-				<dd class="min-w-0 text-right break-words text-ui-text">{{ attribution.origin }}</dd>
+		<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
+			<div v-if="attribution" class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-ui-muted">{{ __('Origin') }}</dt>
+				<dd class="fd:min-w-0 fd:text-right fd:break-words fd:text-ui-text">{{ attribution.origin }}</dd>
 			</div>
-			<div v-if="attribution?.device" class="flex justify-between gap-4">
-				<dt class="text-ui-muted">{{ __('Device type') }}</dt>
-				<dd class="flex items-center gap-1.5 text-ui-text"><Icon :icon="deviceIcon" :size="16" class="text-ui-muted" />{{ attribution.device }}</dd>
+			<div v-if="attribution?.device" class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-ui-muted">{{ __('Device type') }}</dt>
+				<dd class="fd:flex fd:items-center fd:gap-1.5 fd:text-ui-text"><Icon :icon="deviceIcon" :size="16" class="fd:text-ui-muted" />{{ attribution.device }}</dd>
 			</div>
-			<div v-if="attribution?.session_pages !== null && attribution?.session_pages !== undefined" class="flex justify-between gap-4">
-				<dt class="text-ui-muted">{{ __('Session page views') }}</dt>
-				<dd class="text-right text-ui-text tabular-nums">{{ attribution.session_pages.toLocaleString() }}</dd>
+			<div v-if="attribution?.session_pages !== null && attribution?.session_pages !== undefined" class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-ui-muted">{{ __('Session page views') }}</dt>
+				<dd class="fd:text-right fd:text-ui-text fd:tabular-nums">{{ attribution.session_pages.toLocaleString() }}</dd>
 			</div>
-			<div v-if="ipAddress" class="flex justify-between gap-4">
-				<dt class="text-ui-muted">{{ __('IP address') }}</dt>
-				<dd class="text-right break-all text-ui-text">{{ ipAddress }}</dd>
+			<div v-if="ipAddress" class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-ui-muted">{{ __('IP address') }}</dt>
+				<dd class="fd:text-right fd:break-all fd:text-ui-text">{{ ipAddress }}</dd>
 			</div>
 		</dl>
-		<details v-if="attribution?.details.length" class="group mt-4 border-t border-ui-border pt-3">
-			<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg text-theme-sm font-medium text-ui-primary focus-visible:outline-2 focus-visible:outline-ui-primary [&::-webkit-details-marker]:hidden">
-				<span class="group-open:hidden">{{ __('Show details') }}</span>
-				<span class="hidden group-open:inline">{{ __('Hide details') }}</span>
-				<Icon icon="chevron-down" :size="16" class="transition-transform group-open:rotate-180" />
+		<details v-if="attribution?.details.length" class="fd:group fd:mt-4 fd:border-t fd:border-ui-border fd:pt-3">
+			<summary class="fd:flex fd:min-h-11 fd:cursor-pointer fd:list-none fd:items-center fd:justify-between fd:gap-2 fd:rounded-lg fd:text-theme-sm fd:font-medium fd:text-ui-primary fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:[&::-webkit-details-marker]:hidden">
+				<span class="fd:group-open:hidden">{{ __('Show details') }}</span>
+				<span class="fd:hidden fd:group-open:inline">{{ __('Hide details') }}</span>
+				<Icon icon="chevron-down" :size="16" class="fd:transition-transform fd:group-open:rotate-180" />
 			</summary>
-			<dl class="flex flex-col gap-3 pt-2 text-theme-sm">
-				<div v-for="detail in attribution.details" :key="detail.label" class="flex justify-between gap-4">
-					<dt class="text-ui-muted">{{ detail.label }}</dt>
-					<dd class="min-w-0 text-right break-words text-ui-text">{{ detail.value }}</dd>
+			<dl class="fd:flex fd:flex-col fd:gap-3 fd:pt-2 fd:text-theme-sm">
+				<div v-for="detail in attribution.details" :key="detail.label" class="fd:flex fd:justify-between fd:gap-4">
+					<dt class="fd:text-ui-muted">{{ detail.label }}</dt>
+					<dd class="fd:min-w-0 fd:text-right fd:break-words fd:text-ui-text">{{ detail.value }}</dd>
 				</div>
 			</dl>
 		</details>

@@ -88,8 +88,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-	<div class="relative" :style="{ minHeight: `${height}px` }" data-fd-component="apex-chart">
-		<Skeleton v-if="!ready" :height="`${height}px`" rounded="card" class="absolute inset-0" />
+	<div class="fd:relative" :style="{ minHeight: `${height}px` }" data-fd-component="apex-chart">
+		<Skeleton v-if="!ready" :height="`${height}px`" rounded="card" class="fd:absolute fd:inset-0" />
 		<!-- ApexCharts labels its own SVG (from accessibility.description) and makes the legend and the
 		     data points keyboard-operable; a role="img" wrapper would turn those controls into a picture. -->
 		<div ref="element" />

@@ -69,5 +69,5 @@ onBeforeUnmount(() => map?.remove());
 	<CardState v-else-if="geo.isLoading.value" state="loading" :rows="4" />
 	<CardState v-else-if="geo.error.value" state="error" />
 	<CardState v-else-if="!rows.length" state="empty" icon="globe" :message="__('No visits in this period.')" />
-	<div v-else ref="container" class="h-72 w-full overflow-hidden rounded-xl" role="img" :aria-label="__('Map of where the visitors came from')" />
+	<div v-else ref="container" class="fd:h-72 fd:w-full fd:overflow-hidden fd:rounded-xl" role="img" :aria-label="__('Map of where the visitors came from')" />
 </template>

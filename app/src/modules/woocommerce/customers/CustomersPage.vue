@@ -6,7 +6,7 @@ import PageShell from '@/shell/PageShell.vue';
 
 <template>
 	<PageShell width="full">
-		<div class="flex flex-col gap-6">
+		<div class="fd:flex fd:flex-col fd:gap-6">
 			<RouterView />
 		</div>
 	</PageShell>

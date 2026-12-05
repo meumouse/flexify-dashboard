@@ -65,25 +65,25 @@ async function removeAt(index: number): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-4">
-		<ul v-if="sites.length" class="flex flex-col gap-2">
-			<li v-for="(site, index) in sites" :key="site.url" class="flex items-center gap-3 rounded-xl border border-ui-border p-3">
-				<Icon icon="globe" :size="20" class="shrink-0 text-ui-muted" />
-				<div class="min-w-0 flex-1">
-					<p class="truncate text-theme-sm font-medium text-ui-text">{{ site.url }}</p>
-					<p class="truncate text-theme-xs text-ui-muted">{{ site.username || __('No user set') }}</p>
+	<div class="fd:flex fd:flex-col fd:gap-4">
+		<ul v-if="sites.length" class="fd:flex fd:flex-col fd:gap-2">
+			<li v-for="(site, index) in sites" :key="site.url" class="fd:flex fd:items-center fd:gap-3 fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
+				<Icon icon="globe" :size="20" class="fd:shrink-0 fd:text-ui-muted" />
+				<div class="fd:min-w-0 fd:flex-1">
+					<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ site.url }}</p>
+					<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ site.username || __('No user set') }}</p>
 				</div>
 				<IconButton icon="x" :label="sprintf(__('Remove %s'), site.url)" size="sm" @click="removeAt(index)" />
 			</li>
 		</ul>
-		<p v-else class="text-theme-xs text-ui-muted">{{ __('No other site is connected yet.') }}</p>
+		<p v-else class="fd:text-theme-xs fd:text-ui-muted">{{ __('No other site is connected yet.') }}</p>
 
-		<div class="flex flex-col gap-3 rounded-xl border border-dashed border-ui-border p-3">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:rounded-xl fd:border fd:border-dashed fd:border-ui-border fd:p-3">
 			<FormField :label="__('Site address')">
 				<Input v-model="siteUrl" type="url" placeholder="https://outro-site.com" autocomplete="off" />
 			</FormField>
 
-			<div class="grid gap-3 sm:grid-cols-2">
+			<div class="fd:grid fd:gap-3 fd:sm:grid-cols-2">
 				<FormField :label="__('Username there')">
 					<Input v-model="siteUser" autocomplete="off" />
 				</FormField>
@@ -92,7 +92,7 @@ async function removeAt(index: number): Promise<void> {
 				</FormField>
 			</div>
 
-			<Button size="sm" icon="plus" class="self-start" @click="add">{{ __('Add the site') }}</Button>
+			<Button size="sm" icon="plus" class="fd:self-start" @click="add">{{ __('Add the site') }}</Button>
 		</div>
 	</div>
 </template>

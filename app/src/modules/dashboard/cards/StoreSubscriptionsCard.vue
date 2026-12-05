@@ -57,5 +57,5 @@ const stats = computed<Stat[]>(() => {
 <template>
 	<CardState v-if="loading" state="loading" :rows="2" />
 	<CardState v-else-if="failed" state="error" />
-	<StatRow v-else :stats="stats" class="!mb-0" />
+	<StatRow v-else :stats="stats" class="!fd:mb-0" />
 </template>

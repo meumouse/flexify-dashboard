@@ -8,7 +8,7 @@ withDefaults(defineProps<{ size?: number; label?: string }>(), { size: 18, label
     :height="size"
     viewBox="0 0 24 24"
     fill="none"
-    class="shrink-0 animate-fd-spin"
+    class="fd:shrink-0 fd:animate-fd-spin"
     :role="label ? 'status' : undefined"
     :aria-label="label"
     :aria-hidden="label ? undefined : true"

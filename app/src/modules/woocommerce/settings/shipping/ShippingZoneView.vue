@@ -210,15 +210,15 @@ const title = computed(() => (isNew.value ? __('New shipping zone') : isRest.val
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
-		<div class="flex flex-wrap items-center gap-3">
+	<div class="fd:flex fd:flex-col fd:gap-6">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 			<Button variant="ghost" size="sm" icon="arrow-left" to="/">{{ __('All zones') }}</Button>
-			<h2 class="min-w-0 flex-1 truncate font-semibold text-ui-text">{{ title }}</h2>
+			<h2 class="fd:min-w-0 fd:flex-1 fd:truncate fd:font-semibold fd:text-ui-text">{{ title }}</h2>
 		</div>
 
 		<Card v-if="!isRest" :title="__('Zone')" :description="__('Name the zone and choose the regions it covers.')">
 			<Skeleton v-if="exists && (zone.isPending.value || locations.isPending.value)" height="12rem" />
-			<form v-else id="fd-zone-form" class="flex flex-col gap-5" novalidate @submit.prevent="saveZone">
+			<form v-else id="fd-zone-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="saveZone">
 				<FormField :label="__('Zone name')" :error="nameError" :hint="__('Only you see it, e.g. “South region” or “Local delivery”.')" required>
 					<Input v-model="form.name" />
 				</FormField>
@@ -242,18 +242,18 @@ const title = computed(() => (isNew.value ? __('New shipping zone') : isRest.val
 				<Button icon="plus" variant="outline" @click="adding = true">{{ __('Add method') }}</Button>
 			</template>
 
-			<p v-if="isNew" class="text-theme-sm text-ui-muted">{{ __('Create the zone to add shipping methods to it.') }}</p>
+			<p v-if="isNew" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Create the zone to add shipping methods to it.') }}</p>
 			<Skeleton v-else-if="methods.isPending.value" height="6rem" />
 			<EmptyState v-else-if="!methods.data.value?.length" icon="truck" :title="__('No shipping methods')" :description="__('Customers in this zone cannot check out until it has one.')" />
-			<ul v-else class="divide-y divide-ui-border" :aria-label="__('Shipping methods')">
-				<li v-for="method in methods.data.value" :key="method.instance_id" class="flex flex-wrap items-center gap-3 py-3">
+			<ul v-else class="fd:divide-y fd:divide-ui-border" :aria-label="__('Shipping methods')">
+				<li v-for="method in methods.data.value" :key="method.instance_id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-3">
 					<Switch
 						:model-value="method.enabled"
 						:label="sprintf(__('%s enabled'), method.title)"
 						@update:model-value="toggleMethod(method, $event)"
 					/>
-					<div class="min-w-0 flex-1">
-						<p class="truncate font-medium text-ui-text">{{ method.title }}</p>
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:truncate fd:font-medium fd:text-ui-text">{{ method.title }}</p>
 						<Badge tone="neutral">{{ htmlToText(method.method_title) }}</Badge>
 					</div>
 					<Button size="sm" variant="outline" icon="edit" @click="editMethod(method)">{{ __('Edit') }}</Button>
@@ -263,7 +263,7 @@ const title = computed(() => (isNew.value ? __('New shipping zone') : isRest.val
 		</Card>
 
 		<SidePanel v-model:open="panelOpen" :title="editing ? sprintf(__('Edit %s'), editing.title) : ''">
-			<form v-if="methodSchema" id="fd-method-form" class="flex flex-col gap-5" novalidate @submit.prevent="saveMethod">
+			<form v-if="methodSchema" id="fd-method-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="saveMethod">
 				<SettingsField
 					v-for="field in methodSchema.groups[0].fields"
 					:key="field.id"

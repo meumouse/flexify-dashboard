@@ -44,11 +44,11 @@ const strength = computed(() => {
 });
 
 const strengthLabel = computed(() => [__('Very weak'), __('Weak'), __('Fair'), __('Good'), __('Strong')][strength.value]);
-const strengthColor = computed(() => ['bg-ui-danger', 'bg-ui-danger', 'bg-ui-warning', 'bg-ui-info', 'bg-ui-success'][strength.value]);
+const strengthColor = computed(() => ['fd:bg-ui-danger', 'fd:bg-ui-danger', 'fd:bg-ui-warning', 'fd:bg-ui-info', 'fd:bg-ui-success'][strength.value]);
 </script>
 
 <template>
-  <div class="flex flex-col gap-2" data-fd-component="password-input">
+  <div class="fd:flex fd:flex-col fd:gap-2" data-fd-component="password-input">
     <Input
       v-model="model"
       :type="visible ? 'text' : 'password'"
@@ -72,11 +72,11 @@ const strengthColor = computed(() => ['bg-ui-danger', 'bg-ui-danger', 'bg-ui-war
         />
       </template>
     </Input>
-    <div v-if="showStrength && model" class="flex items-center gap-2" aria-live="polite">
-      <div class="flex flex-1 gap-1">
-        <span v-for="index in 4" :key="index" :class="['h-1 flex-1 rounded-full', index <= strength ? strengthColor : 'bg-ui-border']" />
+    <div v-if="showStrength && model" class="fd:flex fd:items-center fd:gap-2" aria-live="polite">
+      <div class="fd:flex fd:flex-1 fd:gap-1">
+        <span v-for="index in 4" :key="index" :class="['fd:h-1 fd:flex-1 fd:rounded-full', index <= strength ? strengthColor : 'fd:bg-ui-border']" />
       </div>
-      <span class="text-theme-xs text-ui-muted">{{ strengthLabel }}</span>
+      <span class="fd:text-theme-xs fd:text-ui-muted">{{ strengthLabel }}</span>
     </div>
   </div>
 </template>

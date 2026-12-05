@@ -25,35 +25,35 @@ export interface ListItem {
 withDefaults(defineProps<{ items: ListItem[]; divided?: boolean }>(), { divided: true });
 
 const tones: Record<string, string> = {
-  neutral: 'bg-ui-surface-muted text-ui-muted',
-  info: 'bg-ui-info/10 text-ui-info',
-  success: 'bg-ui-success/10 text-ui-success',
-  warning: 'bg-ui-warning/10 text-ui-warning',
-  danger: 'bg-ui-danger/10 text-ui-danger',
+  neutral: 'fd:bg-ui-surface-muted fd:text-ui-muted',
+  info: 'fd:bg-ui-info/10 fd:text-ui-info',
+  success: 'fd:bg-ui-success/10 fd:text-ui-success',
+  warning: 'fd:bg-ui-warning/10 fd:text-ui-warning',
+  danger: 'fd:bg-ui-danger/10 fd:text-ui-danger',
 };
 </script>
 
 <template>
-  <ul :class="['flex flex-col', divided ? 'divide-y divide-(--fd-ui-card-border)' : 'gap-2']" data-fd-component="list">
-    <li v-for="item in items" :key="item.id" class="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+  <ul :class="['fd:flex fd:flex-col', divided ? 'fd:divide-y fd:divide-(--fd-ui-card-border)' : 'fd:gap-2']" data-fd-component="list">
+    <li v-for="item in items" :key="item.id" class="fd:flex fd:items-start fd:gap-3 fd:py-3 fd:first:pt-0 fd:last:pb-0">
       <slot name="item" :item="item">
-        <span v-if="item.icon" :class="['flex size-10 shrink-0 items-center justify-center rounded-lg', tones[item.tone ?? 'neutral']]">
+        <span v-if="item.icon" :class="['fd:flex fd:size-10 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg', tones[item.tone ?? 'neutral']]">
           <Icon :icon="item.icon" :size="20" />
         </span>
-        <div class="min-w-0 flex-1">
-          <p :class="['flex items-center gap-2 text-theme-sm text-ui-text', item.highlight ? 'font-semibold' : 'font-medium']">
-            <span v-if="item.highlight" class="size-2 shrink-0 rounded-full bg-ui-primary" aria-hidden="true" />
-            <span class="min-w-0">{{ item.title }}</span>
+        <div class="fd:min-w-0 fd:flex-1">
+          <p :class="['fd:flex fd:items-center fd:gap-2 fd:text-theme-sm fd:text-ui-text', item.highlight ? 'fd:font-semibold' : 'fd:font-medium']">
+            <span v-if="item.highlight" class="fd:size-2 fd:shrink-0 fd:rounded-full fd:bg-ui-primary" aria-hidden="true" />
+            <span class="fd:min-w-0">{{ item.title }}</span>
           </p>
-          <p v-if="item.description" class="mt-0.5 text-theme-sm text-ui-muted">{{ item.description }}</p>
+          <p v-if="item.description" class="fd:mt-0.5 fd:text-theme-sm fd:text-ui-muted">{{ item.description }}</p>
         </div>
-        <div class="flex shrink-0 flex-col items-end gap-1">
-          <span v-if="item.meta" class="text-theme-xs text-ui-muted">{{ item.meta }}</span>
+        <div class="fd:flex fd:shrink-0 fd:flex-col fd:items-end fd:gap-1">
+          <span v-if="item.meta" class="fd:text-theme-xs fd:text-ui-muted">{{ item.meta }}</span>
           <component
             :is="item.action.to ? RouterLink : 'a'"
             v-if="item.action"
             v-bind="item.action.to ? { to: item.action.to } : { href: item.action.href }"
-            class="whitespace-nowrap text-theme-sm font-medium text-(--fd-ui-link-color) hover:text-(--fd-ui-link-hover-color)"
+            class="fd:whitespace-nowrap fd:text-theme-sm fd:font-medium fd:text-(--fd-ui-link-color) fd:hover:text-(--fd-ui-link-hover-color)"
           >
             {{ item.action.label }}
           </component>

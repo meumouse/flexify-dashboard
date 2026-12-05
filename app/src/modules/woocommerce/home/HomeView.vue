@@ -47,25 +47,25 @@ const show = (item: Indicator) => (item.format === 'currency' ? woo.price(Number
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
-		<ul class="grid grid-cols-1 gap-3 @xl:grid-cols-3" :aria-label="__('Needs attention')">
+	<div class="fd:flex fd:flex-col fd:gap-6">
+		<ul class="fd:grid fd:grid-cols-1 fd:gap-3 fd:@xl:grid-cols-3" :aria-label="__('Needs attention')">
 			<li v-for="item in attention" :key="item.label">
-				<a :href="item.href" class="flex h-full flex-col gap-1 rounded-2xl border border-(--fd-ui-card-border) bg-(--fd-ui-card-bg) p-4 hover:border-ui-primary">
-					<span class="text-theme-sm text-ui-muted">{{ item.label }}</span>
+				<a :href="item.href" class="fd:flex fd:h-full fd:flex-col fd:gap-1 fd:rounded-2xl fd:border fd:border-(--fd-ui-card-border) fd:bg-(--fd-ui-card-bg) fd:p-4 fd:hover:border-ui-primary">
+					<span class="fd:text-theme-sm fd:text-ui-muted">{{ item.label }}</span>
 					<Skeleton v-if="counts.isPending.value" width="3rem" />
-					<span v-else class="text-title-xs font-semibold tabular-nums text-ui-text">{{ Number(item.value ?? 0).toLocaleString() }}</span>
+					<span v-else class="fd:text-title-xs fd:font-semibold fd:tabular-nums fd:text-ui-text">{{ Number(item.value ?? 0).toLocaleString() }}</span>
 				</a>
 			</li>
 		</ul>
 
-		<div class="grid gap-6 @5xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-			<div class="flex flex-col gap-6">
+		<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+			<div class="fd:flex fd:flex-col fd:gap-6">
 				<Card :title="__('Today')">
 					<Skeleton v-if="today.isPending.value" height="4rem" />
-					<dl v-else class="grid grid-cols-1 gap-4 @xl:grid-cols-3">
+					<dl v-else class="fd:grid fd:grid-cols-1 fd:gap-4 fd:@xl:grid-cols-3">
 						<div v-for="item in today.data.value ?? []" :key="item.stat">
-							<dt class="text-theme-xs text-ui-muted">{{ item.label }}</dt>
-							<dd class="text-theme-lg font-semibold tabular-nums text-ui-text">{{ show(item) }}</dd>
+							<dt class="fd:text-theme-xs fd:text-ui-muted">{{ item.label }}</dt>
+							<dd class="fd:text-theme-lg fd:font-semibold fd:tabular-nums fd:text-ui-text">{{ show(item) }}</dd>
 						</div>
 					</dl>
 				</Card>

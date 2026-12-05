@@ -13,13 +13,13 @@ defineProps<{
 </script>
 
 <template>
-	<span class="fd-deleting-stripe absolute inset-x-0 top-0 h-1 overflow-hidden bg-ui-danger/15" aria-hidden="true">
-		<span class="block h-full w-1/3 bg-ui-danger" />
+	<span class="fd-deleting-stripe fd:absolute fd:inset-x-0 fd:top-0 fd:h-1 fd:overflow-hidden fd:bg-ui-danger/15" aria-hidden="true">
+		<span class="fd:block fd:h-full fd:w-1/3 fd:bg-ui-danger" />
 	</span>
-	<div class="absolute inset-0 flex items-center justify-center p-3" role="status" data-fd-component="deleting-overlay">
-		<span class="flex min-w-0 items-center gap-2 rounded-full border border-ui-border bg-ui-surface px-4 py-2 text-theme-sm font-medium text-ui-danger shadow-sm">
+	<div class="fd:absolute fd:inset-0 fd:flex fd:items-center fd:justify-center fd:p-3" role="status" data-fd-component="deleting-overlay">
+		<span class="fd:flex fd:min-w-0 fd:items-center fd:gap-2 fd:rounded-full fd:border fd:border-ui-border fd:bg-ui-surface fd:px-4 fd:py-2 fd:text-theme-sm fd:font-medium fd:text-ui-danger fd:shadow-sm">
 			<Spinner :size="16" />
-			<span class="truncate">{{ label }}</span>
+			<span class="fd:truncate">{{ label }}</span>
 		</span>
 	</div>
 </template>

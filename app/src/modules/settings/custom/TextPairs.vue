@@ -22,11 +22,11 @@ function edit(index: number, side: 0 | 1, value: string | number): void {
 </script>
 
 <template>
-	<div class="flex flex-col items-start gap-3">
-		<div v-for="(pair, index) in pairs" :key="index" class="grid w-full grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:w-auto">
-			<div class="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
+	<div class="fd:flex fd:flex-col fd:items-start fd:gap-3">
+		<div v-for="(pair, index) in pairs" :key="index" class="fd:grid fd:w-full fd:grid-cols-[1fr_auto] fd:items-center fd:gap-2 fd:sm:flex fd:sm:w-auto">
+			<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-2 fd:sm:flex-row fd:sm:items-center">
 				<Input :model-value="pair[0]" :placeholder="__('Find')" :aria-label="sprintf(__('Find, replacement %d'), index + 1)" @update:model-value="(value) => edit(index, 0, value)" />
-				<Icon icon="arrow-right" :size="18" class="hidden shrink-0 text-ui-muted sm:block" />
+				<Icon icon="arrow-right" :size="18" class="fd:hidden fd:shrink-0 fd:text-ui-muted fd:sm:block" />
 				<Input :model-value="pair[1]" :placeholder="__('Replace with')" :aria-label="sprintf(__('Replace with, replacement %d'), index + 1)" @update:model-value="(value) => edit(index, 1, value)" />
 			</div>
 			<IconButton icon="x" :label="sprintf(__('Remove replacement %d'), index + 1)" size="sm" @click="set(pairs.filter((_pair, position) => position !== index))" />

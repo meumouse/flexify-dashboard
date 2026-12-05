@@ -15,11 +15,11 @@ defineProps<{ item: MenuItem }>();
 
 <template>
 	<AssetIcon v-if="item.settings?.icon" :name="item.settings.icon" size="1.375rem" />
-	<img v-else-if="item.icon?.kind === 'image'" :src="item.icon.value" alt="" aria-hidden="true" class="size-5 object-contain opacity-80" />
+	<img v-else-if="item.icon?.kind === 'image'" :src="item.icon.value" alt="" aria-hidden="true" class="fd:size-5 fd:object-contain fd:opacity-80" />
 	<span
 		v-else
 		:id="item.id ? `${item.id}-icon` : undefined"
 		aria-hidden="true"
-		:class="['wp-menu-image dashicons-before flex size-6 items-center justify-center', item.icon?.kind === 'dashicon' ? item.icon.value : '']"
+		:class="['wp-menu-image dashicons-before fd:flex fd:size-6 fd:items-center fd:justify-center', item.icon?.kind === 'dashicon' ? item.icon.value : '']"
 	/>
 </template>

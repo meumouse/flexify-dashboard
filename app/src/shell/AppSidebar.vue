@@ -108,38 +108,38 @@ function resizeByKey(event: KeyboardEvent): void {
 	<aside
 		id="fd-menu"
 		:class="[
-			'relative flex h-full max-h-full flex-col overflow-hidden border-e border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900',
+			'fd:relative fd:flex fd:h-full fd:max-h-full fd:flex-col fd:overflow-hidden fd:border-e fd:border-gray-200 fd:bg-white fd:dark:border-gray-800 fd:dark:bg-gray-900',
 			// The edge follows the pointer while it is dragged; easing it would make it lag behind.
-			!mobile && !dragging ? 'motion-safe:transition-[width] motion-safe:duration-300' : '',
+			!mobile && !dragging ? 'fd:motion-safe:transition-[width] fd:motion-safe:duration-300' : '',
 		]"
 		:style="{ width }"
 		@mouseenter="onEnter"
 		@mouseleave="onLeave"
 	>
-		<a :href="session.urls.admin" :class="['flex h-16 shrink-0 items-center gap-2 px-5', minified ? 'justify-center px-0' : '']" :aria-label="__('Dashboard')">
-			<img v-if="logo && !minified" :src="logo" alt="" class="h-6" />
-			<AssetIcon v-else name="flexify-dashboard" size="1.75rem" class="text-logo dark:text-white" />
+		<a :href="session.urls.admin" :class="['fd:flex fd:h-16 fd:shrink-0 fd:items-center fd:gap-2 fd:px-5', minified ? 'fd:justify-center fd:px-0' : '']" :aria-label="__('Dashboard')">
+			<img v-if="logo && !minified" :src="logo" alt="" class="fd:h-6" />
+			<AssetIcon v-else name="flexify-dashboard" size="1.75rem" class="fd:text-logo fd:dark:text-white" />
 		</a>
 
-		<div v-if="favorites.length && !minified" class="mt-2 px-3">
-			<p class="px-3 pb-1 text-theme-xs uppercase leading-5 text-gray-400">{{ __('Favourites') }}</p>
-			<div class="flex flex-col gap-1">
-				<div v-for="favorite in favorites" :key="favorite.url" class="group flex min-h-9 items-center gap-2 rounded-lg ps-3 pe-1 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5">
-					<a :href="formatUrl(favorite.url)" class="flex min-w-0 flex-1 items-center gap-2 py-1.5">
-						<AssetIcon :name="favorite.settings?.icon || 'link'" size="1rem" class="text-gray-400" />
-						<span class="min-w-0 flex-1 truncate">{{ htmlToText(favorite.settings?.name || favorite.name || '') }}</span>
+		<div v-if="favorites.length && !minified" class="fd:mt-2 fd:px-3">
+			<p class="fd:px-3 fd:pb-1 fd:text-theme-xs fd:uppercase fd:leading-5 fd:text-gray-400">{{ __('Favourites') }}</p>
+			<div class="fd:flex fd:flex-col fd:gap-1">
+				<div v-for="favorite in favorites" :key="favorite.url" class="fd:group fd:flex fd:min-h-9 fd:items-center fd:gap-2 fd:rounded-lg fd:ps-3 fd:pe-1 fd:text-theme-sm fd:font-medium fd:text-gray-700 fd:hover:bg-gray-100 fd:dark:text-gray-300 fd:dark:hover:bg-white/5">
+					<a :href="formatUrl(favorite.url)" class="fd:flex fd:min-w-0 fd:flex-1 fd:items-center fd:gap-2 fd:py-1.5">
+						<AssetIcon :name="favorite.settings?.icon || 'link'" size="1rem" class="fd:text-gray-400" />
+						<span class="fd:min-w-0 fd:flex-1 fd:truncate">{{ htmlToText(favorite.settings?.name || favorite.name || '') }}</span>
 					</a>
-					<IconButton icon="x" :label="__('Remove from favourites')" variant="ghost" size="sm" class="opacity-0 focus-visible:opacity-100 group-hover:opacity-100" @click="remove(favorite.url as string)" />
+					<IconButton icon="x" :label="__('Remove from favourites')" variant="ghost" size="sm" class="fd:opacity-0 fd:focus-visible:opacity-100 fd:group-hover:opacity-100" @click="remove(favorite.url as string)" />
 				</div>
 			</div>
 		</div>
 
-		<div v-if="settings.enable_admin_menu_search && !minified" class="mt-2 px-3" @keydown.escape="query = ''">
+		<div v-if="settings.enable_admin_menu_search && !minified" class="fd:mt-2 fd:px-3" @keydown.escape="query = ''">
 			<Input v-model="query" type="search" size="sm" icon="search" :placeholder="__('Filter the menu')" :aria-label="__('Filter the menu')" />
 		</div>
 
-		<nav :class="['custom-scrollbar flex min-h-0 grow flex-col overflow-y-auto px-3 pb-16', favorites.length || settings.enable_admin_menu_search ? 'mt-3' : 'mt-6']" :aria-label="__('Admin menu')">
-			<p v-if="query && !shown.length" class="px-3 py-6 text-center text-theme-sm text-gray-500 dark:text-gray-400">{{ __('Nothing in the menu matches that.') }}</p>
+		<nav :class="['fd:custom-scrollbar fd:flex fd:min-h-0 fd:grow fd:flex-col fd:overflow-y-auto fd:px-3 fd:pb-16', favorites.length || settings.enable_admin_menu_search ? 'fd:mt-3' : 'fd:mt-6']" :aria-label="__('Admin menu')">
+			<p v-if="query && !shown.length" class="fd:px-3 fd:py-6 fd:text-center fd:text-theme-sm fd:text-gray-500 fd:dark:text-gray-400">{{ __('Nothing in the menu matches that.') }}</p>
 			<SidebarMenu :menu="shown" :loading="loading" :minified="minified" :submenu-on-hover="settings.submenu_style === 'hover'" @toggle="(id) => emit('toggle', id)" />
 		</nav>
 
@@ -154,8 +154,8 @@ function resizeByKey(event: KeyboardEvent): void {
 			:aria-valuenow="$props.width"
 			:aria-label="__('Resize the menu')"
 			:class="[
-				'absolute inset-y-0 end-0 z-10 w-1.5 cursor-col-resize transition-colors hover:bg-brand-500/30 focus-visible:bg-brand-500/40 focus-visible:outline-hidden',
-				dragging ? 'bg-brand-500/40' : '',
+				'fd:absolute fd:inset-y-0 fd:end-0 fd:z-10 fd:w-1.5 fd:cursor-col-resize fd:transition-colors fd:hover:bg-brand-500/30 fd:focus-visible:bg-brand-500/40 fd:focus-visible:outline-hidden',
+				dragging ? 'fd:bg-brand-500/40' : '',
 			]"
 			@pointerdown="startDrag"
 			@pointermove="(event) => dragStart && emit('resize', widthAt(event.clientX))"
@@ -164,8 +164,8 @@ function resizeByKey(event: KeyboardEvent): void {
 			@keydown="resizeByKey"
 		/>
 
-		<div v-if="!minified" class="shrink-0 border-t border-gray-100 px-3 py-3 dark:border-gray-800">
-			<a :href="session.urls.site" class="flex items-center gap-2 rounded-lg px-3 py-2 text-theme-sm text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5">
+		<div v-if="!minified" class="fd:shrink-0 fd:border-t fd:border-gray-100 fd:px-3 fd:py-3 fd:dark:border-gray-800">
+			<a :href="session.urls.site" class="fd:flex fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-2 fd:text-theme-sm fd:text-gray-500 fd:hover:bg-gray-100 fd:dark:text-gray-400 fd:dark:hover:bg-white/5">
 				<Icon icon="globe" :size="18" />
 				{{ __('Visit site') }}
 			</a>

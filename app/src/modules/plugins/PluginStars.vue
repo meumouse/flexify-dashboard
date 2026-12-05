@@ -16,14 +16,14 @@ const label = computed(() => sprintf(__('%s out of 5'), stars.value.toLocaleStri
 </script>
 
 <template>
-	<span class="flex items-center gap-0.5" role="img" :aria-label="label">
-		<span v-for="index in 5" :key="index" class="relative size-4 shrink-0">
-			<svg viewBox="0 0 24 24" class="absolute inset-0 size-4 fill-none stroke-ui-muted" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+	<span class="fd:flex fd:items-center fd:gap-0.5" role="img" :aria-label="label">
+		<span v-for="index in 5" :key="index" class="fd:relative fd:size-4 fd:shrink-0">
+			<svg viewBox="0 0 24 24" class="fd:absolute fd:inset-0 fd:size-4 fd:fill-none fd:stroke-ui-muted" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
 				<path :d="STAR" />
 			</svg>
 			<!-- The filled star is clipped to its share, so a partial star is yellow up to the rating. -->
-			<span v-if="starFill(stars, index) > 0" class="absolute inset-y-0 start-0 overflow-hidden" :style="{ width: `${starFill(stars, index) * 100}%` }">
-				<svg viewBox="0 0 24 24" class="size-4 max-w-none fill-ui-rating stroke-ui-rating-edge" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+			<span v-if="starFill(stars, index) > 0" class="fd:absolute fd:inset-y-0 fd:start-0 fd:overflow-hidden" :style="{ width: `${starFill(stars, index) * 100}%` }">
+				<svg viewBox="0 0 24 24" class="fd:size-4 fd:max-w-none fd:fill-ui-rating fd:stroke-ui-rating-edge" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
 					<path :d="STAR" />
 				</svg>
 			</span>

@@ -12,5 +12,5 @@ defineProps<{ field: SettingsField; modelValue: unknown }>();
 
 <template>
 	<!-- eslint-disable-next-line vue/no-v-html -- cleaned by safeHtml -->
-	<div class="text-theme-sm text-ui-muted [&_a]:text-ui-primary [&_a]:underline" v-html="safeHtml(field.description || field.label || '')" />
+	<div class="fd:text-theme-sm fd:text-ui-muted fd:[&_a]:text-ui-primary fd:[&_a]:underline" v-html="safeHtml(field.description || field.label || '')" />
 </template>

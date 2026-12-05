@@ -84,32 +84,32 @@ function add(product: Product): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-3">
+	<div class="fd:flex fd:flex-col fd:gap-3">
 		<SearchField v-model="search" :label="label" :placeholder="__('Search products')" :delay="250" />
-		<div v-if="search.trim().length >= 2" class="rounded-xl border border-ui-border p-1">
-			<div v-if="loading" class="flex justify-center py-4"><Spinner /></div>
-			<p v-else-if="!results.length" class="px-3 py-3 text-center text-theme-sm text-ui-muted">{{ __('No products found.') }}</p>
+		<div v-if="search.trim().length >= 2" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-1">
+			<div v-if="loading" class="fd:flex fd:justify-center fd:py-4"><Spinner /></div>
+			<p v-else-if="!results.length" class="fd:px-3 fd:py-3 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('No products found.') }}</p>
 			<ul v-else :aria-label="__('Search results')">
 				<li v-for="product in results" :key="product.id">
 					<button
 						type="button"
-						class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-ui-surface-muted disabled:opacity-50"
+						class="fd:flex fd:min-h-11 fd:w-full fd:items-center fd:gap-3 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:hover:bg-ui-surface-muted fd:disabled:opacity-50"
 						:disabled="ids.includes(product.id)"
 						@click="add(product)"
 					>
-						<Thumb :src="product.images?.[0]?.src" icon="package" size="size-8" />
-						<span class="min-w-0 flex-1 truncate text-theme-sm text-ui-text">{{ htmlToText(product.name) }}</span>
-						<span v-if="product.sku" class="text-theme-xs text-ui-muted">{{ product.sku }}</span>
+						<Thumb :src="product.images?.[0]?.src" icon="package" size="fd:size-8" />
+						<span class="fd:min-w-0 fd:flex-1 fd:truncate fd:text-theme-sm fd:text-ui-text">{{ htmlToText(product.name) }}</span>
+						<span v-if="product.sku" class="fd:text-theme-xs fd:text-ui-muted">{{ product.sku }}</span>
 					</button>
 				</li>
 			</ul>
 		</div>
-		<ul v-if="ids.length" class="flex flex-wrap gap-2">
-			<li v-for="id in ids" :key="id" class="inline-flex max-w-full items-center gap-1 rounded-full bg-ui-surface-muted py-1 ps-3 pe-1 text-theme-sm text-ui-text">
-				<span class="truncate">{{ known[id] ? htmlToText(known[id].name) : `#${id}` }}</span>
+		<ul v-if="ids.length" class="fd:flex fd:flex-wrap fd:gap-2">
+			<li v-for="id in ids" :key="id" class="fd:inline-flex fd:max-w-full fd:items-center fd:gap-1 fd:rounded-full fd:bg-ui-surface-muted fd:py-1 fd:ps-3 fd:pe-1 fd:text-theme-sm fd:text-ui-text">
+				<span class="fd:truncate">{{ known[id] ? htmlToText(known[id].name) : `#${id}` }}</span>
 				<button
 					type="button"
-					class="inline-flex size-8 items-center justify-center rounded-full text-ui-muted hover:text-ui-danger"
+					class="fd:inline-flex fd:size-8 fd:items-center fd:justify-center fd:rounded-full fd:text-ui-muted fd:hover:text-ui-danger"
 					:aria-label="sprintf(__('Remove %s'), known[id] ? htmlToText(known[id].name) : `#${id}`)"
 					@click="ids = ids.filter((item) => item !== id)"
 				>

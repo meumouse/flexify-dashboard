@@ -78,6 +78,6 @@ onBeforeUnmount(clearTimers);
 		max="100"
 		:aria-label="label"
 		data-fd-component="navigation-progress"
-		class="pointer-events-none fixed inset-x-0 top-0 z-[100000] block h-[3px] w-full appearance-none border-0 bg-transparent [&::-moz-progress-bar]:bg-ui-primary [&::-moz-progress-bar]:transition-[width] [&::-moz-progress-bar]:duration-200 [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-ui-primary [&::-webkit-progress-value]:transition-[inline-size] [&::-webkit-progress-value]:duration-200 motion-reduce:[&::-moz-progress-bar]:transition-none motion-reduce:[&::-webkit-progress-value]:transition-none"
+		class="fd:pointer-events-none fd:fixed fd:inset-x-0 fd:top-0 fd:z-[100000] fd:block fd:h-[3px] fd:w-full fd:appearance-none fd:border-0 fd:bg-transparent fd:[&::-moz-progress-bar]:bg-ui-primary fd:[&::-moz-progress-bar]:transition-[width] fd:[&::-moz-progress-bar]:duration-200 fd:[&::-webkit-progress-bar]:bg-transparent fd:[&::-webkit-progress-value]:bg-ui-primary fd:[&::-webkit-progress-value]:transition-[inline-size] fd:[&::-webkit-progress-value]:duration-200 fd:motion-reduce:[&::-moz-progress-bar]:transition-none fd:motion-reduce:[&::-webkit-progress-value]:transition-none"
 	/>
 </template>

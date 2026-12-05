@@ -22,16 +22,16 @@ const segments = computed(() => channels.value.map((channel, index) => ({ label:
 	<CardState v-else-if="loading" state="loading" :rows="4" />
 	<CardState v-else-if="error" state="error" />
 	<CardState v-else-if="!channels.length" state="empty" icon="cart" :message="__('No sales in this period.')" />
-	<div v-else class="flex flex-col items-center gap-4 @lg:flex-row">
-		<div class="w-full max-w-56 shrink-0">
+	<div v-else class="fd:flex fd:flex-col fd:items-center fd:gap-4 fd:@lg:flex-row">
+		<div class="fd:w-full fd:max-w-56 fd:shrink-0">
 			<ChartDonut :segments="segments" :label="__('Revenue by channel')" :total-label="__('Total')" />
 		</div>
-		<ul class="grid w-full min-w-0 gap-3">
-			<li v-for="(channel, index) in channels" :key="channel.key" class="flex items-center gap-3 text-theme-sm">
-				<span class="size-2.5 shrink-0 rounded-full" :style="{ backgroundColor: COLORS[index % COLORS.length] }" aria-hidden="true" />
-				<span class="min-w-0 flex-1 truncate text-gray-700 dark:text-gray-300">{{ channel.label }}</span>
-				<span class="shrink-0 text-gray-500 dark:text-gray-400">{{ sprintf(__('%s orders'), channel.orders.toLocaleString()) }}</span>
-				<span class="shrink-0 font-medium text-gray-800 dark:text-white/90">{{ money(channel.revenue, currency) }}</span>
+		<ul class="fd:grid fd:w-full fd:min-w-0 fd:gap-3">
+			<li v-for="(channel, index) in channels" :key="channel.key" class="fd:flex fd:items-center fd:gap-3 fd:text-theme-sm">
+				<span class="fd:size-2.5 fd:shrink-0 fd:rounded-full" :style="{ backgroundColor: COLORS[index % COLORS.length] }" aria-hidden="true" />
+				<span class="fd:min-w-0 fd:flex-1 fd:truncate fd:text-gray-700 fd:dark:text-gray-300">{{ channel.label }}</span>
+				<span class="fd:shrink-0 fd:text-gray-500 fd:dark:text-gray-400">{{ sprintf(__('%s orders'), channel.orders.toLocaleString()) }}</span>
+				<span class="fd:shrink-0 fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ money(channel.revenue, currency) }}</span>
 			</li>
 		</ul>
 	</div>

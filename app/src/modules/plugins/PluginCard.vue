@@ -103,41 +103,41 @@ function setActive(active: boolean): void {
 
 <template>
 	<li
-		:class="['relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-ui-surface transition-colors', deleting ? 'border-ui-danger/40' : 'border-ui-border']"
+		:class="['fd:relative fd:flex fd:min-w-0 fd:flex-col fd:overflow-hidden fd:rounded-2xl fd:border fd:bg-ui-surface fd:transition-colors', deleting ? 'fd:border-ui-danger/40' : 'fd:border-ui-border']"
 		:aria-busy="deleting || undefined"
 		:data-fd-plugin="plugin.slug"
 	>
-		<div :class="['flex flex-1 flex-col gap-3 p-5 transition-opacity', deleting ? 'opacity-40 grayscale' : '']" :inert="deleting">
-			<div class="flex items-start justify-between gap-3">
+		<div :class="['fd:flex fd:flex-1 fd:flex-col fd:gap-3 fd:p-5 fd:transition-opacity', deleting ? 'fd:opacity-40 fd:grayscale' : '']" :inert="deleting">
+			<div class="fd:flex fd:items-start fd:justify-between fd:gap-3">
 				<PluginIcon :src="plugin.icon" :dark-src="plugin.icon_dark" />
-				<Link v-if="host" :href="site" target="_blank" muted class="inline-flex min-w-0 items-center gap-1 text-theme-xs">
-					<span class="truncate">{{ host }}</span>
+				<Link v-if="host" :href="site" target="_blank" muted class="fd:inline-flex fd:min-w-0 fd:items-center fd:gap-1 fd:text-theme-xs">
+					<span class="fd:truncate">{{ host }}</span>
 					<Icon icon="arrow-up-right" :size="14" />
 				</Link>
 			</div>
 
-			<div class="min-w-0">
-				<h3 class="flex flex-wrap items-center gap-x-2 gap-y-1 text-theme-sm font-semibold text-ui-text">
-					<span class="min-w-0 break-words">{{ name }}</span>
-					<span class="text-theme-xs font-normal text-ui-muted">{{ plugin.Version }}</span>
+			<div class="fd:min-w-0">
+				<h3 class="fd:flex fd:flex-wrap fd:items-center fd:gap-x-2 fd:gap-y-1 fd:text-theme-sm fd:font-semibold fd:text-ui-text">
+					<span class="fd:min-w-0 fd:break-words">{{ name }}</span>
+					<span class="fd:text-theme-xs fd:font-normal fd:text-ui-muted">{{ plugin.Version }}</span>
 				</h3>
-				<p v-if="plugin.has_update" class="mt-1">
+				<p v-if="plugin.has_update" class="fd:mt-1">
 					<Badge tone="warning">{{ plugin.new_version ? sprintf(__('Version %s available'), plugin.new_version) : __('Update available') }}</Badge>
 				</p>
 			</div>
 
-			<p class="line-clamp-3 text-theme-sm text-ui-muted">{{ htmlToText(plugin.Description) }}</p>
+			<p class="fd:line-clamp-3 fd:text-theme-sm fd:text-ui-muted">{{ htmlToText(plugin.Description) }}</p>
 		</div>
 
-		<div :class="['flex items-center justify-between gap-3 border-t border-ui-border px-5 py-3 transition-opacity', deleting ? 'opacity-40' : '']" :inert="deleting">
+		<div :class="['fd:flex fd:items-center fd:justify-between fd:gap-3 fd:border-t fd:border-ui-border fd:px-5 fd:py-3 fd:transition-opacity', deleting ? 'fd:opacity-40' : '']" :inert="deleting">
 			<Dropdown :items="menu" :label="sprintf(__('Manage %s'), name)" align="left" sheet @select="onMenu">
 				<template #trigger="{ toggle, attrs }">
-					<Button variant="ghost" size="sm" icon="cog" class="-ms-2 max-sm:h-11" v-bind="attrs" :aria-label="sprintf(__('Manage %s'), name)" @click="toggle">{{ __('Manage') }}</Button>
+					<Button variant="ghost" size="sm" icon="cog" class="fd:-ms-2 fd:max-sm:h-11" v-bind="attrs" :aria-label="sprintf(__('Manage %s'), name)" @click="toggle">{{ __('Manage') }}</Button>
 				</template>
 			</Dropdown>
 
-			<span class="flex items-center gap-2">
-				<span class="text-theme-xs text-ui-muted" aria-hidden="true">{{ plugin.active ? __('Active') : __('Inactive') }}</span>
+			<span class="fd:flex fd:items-center fd:gap-2">
+				<span class="fd:text-theme-xs fd:text-ui-muted" aria-hidden="true">{{ plugin.active ? __('Active') : __('Inactive') }}</span>
 				<Switch :model-value="plugin.active" :label="sprintf(__('%s is active'), name)" :disabled="switching" @update:model-value="setActive" />
 			</span>
 		</div>

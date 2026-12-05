@@ -11,7 +11,7 @@
  * - --fd-font-sans        font family chosen in the settings
  */
 
-@import 'tailwindcss/theme.css' theme(reference);
+@import 'tailwindcss/theme.css' theme(reference) prefix(fd);
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -18,14 +18,14 @@ const summary = computed(() => regionSummary(locations.data.value ?? [], props.l
 
 <template>
 	<template v-if="part === 'regions'">
-		<span v-if="zoneId === 0" class="text-ui-muted">{{ __('Everywhere not covered by the other zones') }}</span>
+		<span v-if="zoneId === 0" class="fd:text-ui-muted">{{ __('Everywhere not covered by the other zones') }}</span>
 		<Skeleton v-else-if="locations.isPending.value" width="8rem" />
 		<span v-else>{{ summary || __('No regions yet') }}</span>
 	</template>
 	<template v-else>
 		<Skeleton v-if="methods.isPending.value" width="6rem" />
-		<span v-else-if="!methods.data.value?.length" class="text-ui-muted">{{ __('No shipping methods') }}</span>
-		<span v-else class="flex flex-wrap gap-1">
+		<span v-else-if="!methods.data.value?.length" class="fd:text-ui-muted">{{ __('No shipping methods') }}</span>
+		<span v-else class="fd:flex fd:flex-wrap fd:gap-1">
 			<Badge v-for="method in methods.data.value" :key="method.instance_id" :tone="method.enabled ? 'info' : 'neutral'">{{ method.title }}</Badge>
 		</span>
 	</template>

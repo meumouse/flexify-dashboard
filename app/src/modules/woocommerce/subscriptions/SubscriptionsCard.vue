@@ -35,12 +35,12 @@ const allUrl = computed(() => (props.customerId ? `${base}#/?customer=${props.cu
 			<Link :href="allUrl">{{ __('All subscriptions') }}</Link>
 		</template>
 		<Skeleton v-if="list.isPending.value" height="4rem" />
-		<ul v-else class="divide-y divide-ui-border text-theme-sm" :aria-label="__('Subscriptions')">
-			<li v-for="row in rows" :key="row.id" class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
-				<Link :href="`${base}#/subscription/${row.id}`" class="font-medium">{{ `#${row.number}` }}</Link>
+		<ul v-else class="fd:divide-y fd:divide-ui-border fd:text-theme-sm" :aria-label="__('Subscriptions')">
+			<li v-for="row in rows" :key="row.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-x-3 fd:gap-y-1 fd:py-2.5">
+				<Link :href="`${base}#/subscription/${row.id}`" class="fd:font-medium">{{ `#${row.number}` }}</Link>
 				<Badge :tone="subscriptionStatusTone(row.status)">{{ statusLabels.get(row.status) ?? row.status }}</Badge>
-				<span class="text-ui-muted">{{ row.recurring }}</span>
-				<span v-if="row.dates.next_payment" class="ms-auto text-ui-muted">{{ formatDate(row.dates.next_payment) }}</span>
+				<span class="fd:text-ui-muted">{{ row.recurring }}</span>
+				<span v-if="row.dates.next_payment" class="fd:ms-auto fd:text-ui-muted">{{ formatDate(row.dates.next_payment) }}</span>
 			</li>
 		</ul>
 	</Card>

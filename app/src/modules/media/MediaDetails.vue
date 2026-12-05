@@ -135,44 +135,44 @@ async function askThenDelete(): Promise<void> {
 <template>
 	<PageHeader :title="item ? nameOf(item) : __('File')" back @back="goBack('/')">
 		<template #actions>
-			<Button v-if="item && isImage" variant="outline" icon="crop" :to="`/file/${item.id}/edit`" class="max-sm:min-h-11">{{ __('Edit image') }}</Button>
-			<Button v-if="item" variant="outline" icon="trash" class="max-sm:min-h-11" @click="askThenDelete">{{ __('Delete') }}</Button>
-			<Button v-if="item" icon="save" class="max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty" @click="save.mutate({ id: item.id, data: changes })">{{ __('Save changes') }}</Button>
+			<Button v-if="item && isImage" variant="outline" icon="crop" :to="`/file/${item.id}/edit`" class="fd:max-sm:min-h-11">{{ __('Edit image') }}</Button>
+			<Button v-if="item" variant="outline" icon="trash" class="fd:max-sm:min-h-11" @click="askThenDelete">{{ __('Delete') }}</Button>
+			<Button v-if="item" icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty" @click="save.mutate({ id: item.id, data: changes })">{{ __('Save changes') }}</Button>
 		</template>
 	</PageHeader>
 
-	<div v-if="media.isPending.value && !media.error.value" class="mt-6 grid gap-6">
+	<div v-if="media.isPending.value && !media.error.value" class="fd:mt-6 fd:grid fd:gap-6">
 		<Skeleton height="2.5rem" width="16rem" />
 		<Skeleton height="20rem" rounded="card" />
 	</div>
 
-	<Notice v-else-if="media.error.value || !item || !draft" tone="error" class="mt-6">{{ __('This file could not be loaded.') }}</Notice>
+	<Notice v-else-if="media.error.value || !item || !draft" tone="error" class="fd:mt-6">{{ __('This file could not be loaded.') }}</Notice>
 
-	<div v-else class="mt-6 grid gap-6 lg:grid-cols-3">
-		<div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+	<div v-else class="fd:mt-6 fd:grid fd:gap-6 fd:lg:grid-cols-3">
+		<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:lg:col-span-2">
 			<Card flush>
-				<div class="flex min-h-60 items-center justify-center overflow-hidden rounded-t-2xl bg-ui-surface-muted p-4 md:min-h-80">
-					<img v-if="isImage" :src="shown" :alt="item.alt_text" class="max-h-[32rem] max-w-full object-contain" />
-					<video v-else-if="item.mime_type.startsWith('video/')" :src="item.source_url" controls class="max-h-[32rem] max-w-full" />
-					<audio v-else-if="item.mime_type.startsWith('audio/')" :src="item.source_url" controls class="w-full" />
-					<span v-else class="flex flex-col items-center gap-2 text-center text-ui-muted">
+				<div class="fd:flex fd:min-h-60 fd:items-center fd:justify-center fd:overflow-hidden fd:rounded-t-2xl fd:bg-ui-surface-muted fd:p-4 fd:md:min-h-80">
+					<img v-if="isImage" :src="shown" :alt="item.alt_text" class="fd:max-h-[32rem] fd:max-w-full fd:object-contain" />
+					<video v-else-if="item.mime_type.startsWith('video/')" :src="item.source_url" controls class="fd:max-h-[32rem] fd:max-w-full" />
+					<audio v-else-if="item.mime_type.startsWith('audio/')" :src="item.source_url" controls class="fd:w-full" />
+					<span v-else class="fd:flex fd:flex-col fd:items-center fd:gap-2 fd:text-center fd:text-ui-muted">
 						<Icon :icon="iconFor(item.mime_type)" :size="40" />
-						<span class="text-theme-sm">{{ fileNameOf(item) }}</span>
+						<span class="fd:text-theme-sm">{{ fileNameOf(item) }}</span>
 					</span>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-3 p-4">
-					<Select v-if="sizeOptions.length > 1" v-model="size" :options="sizeOptions" size="sm" :aria-label="__('Size')" class="w-full sm:w-64" />
-					<Button variant="outline" size="sm" icon="link" class="max-sm:min-h-11" @click="copy(shown)">{{ __('Copy URL') }}</Button>
-					<Button variant="outline" size="sm" icon="arrow-in-down-square-half" :href="item.source_url" target="_blank" class="max-sm:min-h-11">{{ __('Download') }}</Button>
+				<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:p-4">
+					<Select v-if="sizeOptions.length > 1" v-model="size" :options="sizeOptions" size="sm" :aria-label="__('Size')" class="fd:w-full fd:sm:w-64" />
+					<Button variant="outline" size="sm" icon="link" class="fd:max-sm:min-h-11" @click="copy(shown)">{{ __('Copy URL') }}</Button>
+					<Button variant="outline" size="sm" icon="arrow-in-down-square-half" :href="item.source_url" target="_blank" class="fd:max-sm:min-h-11">{{ __('Download') }}</Button>
 					<FileUpload variant="bare" :label="__('Replace file')" :disabled="replace.isLoading.value" @select="(file: File) => replace.mutate({ id: item!.id, file })">
-						<span :class="[buttonClasses('outline', 'sm'), 'max-sm:min-h-11']" aria-hidden="true"><Icon icon="repeat" :size="16" />{{ __('Replace file') }}</span>
+						<span :class="[buttonClasses('outline', 'sm'), 'fd:max-sm:min-h-11']" aria-hidden="true"><Icon icon="repeat" :size="16" />{{ __('Replace file') }}</span>
 					</FileUpload>
 				</div>
 			</Card>
 
 			<Card :title="__('Details')">
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Title')"><Input v-model="draft.title" /></FormField>
 					<FormField v-if="isImage" :label="__('Alternative text')" :hint="__('What the image shows, for people who cannot see it.')"><Input v-model="draft.alt_text" /></FormField>
 					<FormField :label="__('Caption')"><Input v-model="draft.caption" /></FormField>
@@ -181,29 +181,29 @@ async function askThenDelete(): Promise<void> {
 			</Card>
 		</div>
 
-		<div class="flex min-w-0 flex-col gap-6">
+		<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 			<Card :title="__('File')">
 				<DescriptionList :items="facts" />
 			</Card>
 
 			<Card :title="__('Tags')">
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField group :label="__('Tags of this file')">
 						<ChoiceList v-model="chosenTags" :options="tags.data.value ?? []" :loading="tags.isPending.value" :empty="__('No tags yet.')" />
 					</FormField>
-					<form class="flex items-end gap-2" @submit.prevent="addTag">
-						<FormField :label="__('New tag')" class="min-w-0 flex-1"><Input v-model="newTag" size="sm" /></FormField>
-						<Button type="submit" variant="outline" size="sm" icon="plus" class="max-sm:min-h-11" :disabled="!newTag.trim()" :loading="setTags.isLoading.value">{{ __('Add') }}</Button>
+					<form class="fd:flex fd:items-end fd:gap-2" @submit.prevent="addTag">
+						<FormField :label="__('New tag')" class="fd:min-w-0 fd:flex-1"><Input v-model="newTag" size="sm" /></FormField>
+						<Button type="submit" variant="outline" size="sm" icon="plus" class="fd:max-sm:min-h-11" :disabled="!newTag.trim()" :loading="setTags.isLoading.value">{{ __('Add') }}</Button>
 					</form>
 				</div>
 			</Card>
 
 			<Card :title="__('Used in')">
 				<Skeleton v-if="usage.isPending.value" height="4rem" />
-				<p v-else-if="!usage.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('Nothing on the site uses this file.') }}</p>
-				<ul v-else class="flex flex-col gap-2">
+				<p v-else-if="!usage.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('Nothing on the site uses this file.') }}</p>
+				<ul v-else class="fd:flex fd:flex-col fd:gap-2">
 					<li v-for="place in usage.data.value" :key="place.id">
-						<a :href="place.edit_link" class="text-theme-sm text-ui-primary hover:underline">{{ htmlToText(place.title) }}</a>
+						<a :href="place.edit_link" class="fd:text-theme-sm fd:text-ui-primary fd:hover:underline">{{ htmlToText(place.title) }}</a>
 					</li>
 				</ul>
 			</Card>

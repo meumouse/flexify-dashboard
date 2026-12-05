@@ -32,7 +32,7 @@ const fill = computed(() => `${((model.value - props.min) / (props.max - props.m
 </script>
 
 <template>
-	<div class="flex items-center gap-3" data-fd-component="slider">
+	<div class="fd:flex fd:items-center fd:gap-3" data-fd-component="slider">
 		<input
 			:id="field?.id"
 			v-model.number="model"
@@ -45,9 +45,9 @@ const fill = computed(() => `${((model.value - props.min) / (props.max - props.m
 			:aria-describedby="field?.describedBy.value"
 			:aria-valuetext="format(model)"
 			:style="{ '--fd-slider-fill': fill }"
-			class="fd-slider h-6 min-w-0 flex-1 cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed disabled:opacity-50"
+			class="fd-slider fd:h-6 fd:min-w-0 fd:flex-1 fd:cursor-pointer fd:appearance-none fd:bg-transparent fd:disabled:cursor-not-allowed fd:disabled:opacity-50"
 		/>
-		<output :for="field?.id" class="min-w-12 text-right text-theme-sm text-ui-text tabular-nums">{{ format(model) }}</output>
+		<output :for="field?.id" class="fd:min-w-12 fd:text-right fd:text-theme-sm fd:text-ui-text fd:tabular-nums">{{ format(model) }}</output>
 	</div>
 </template>
 

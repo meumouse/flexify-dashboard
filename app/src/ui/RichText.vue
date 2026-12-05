@@ -58,7 +58,7 @@ const editor = useEditor({
 			'aria-multiline': 'true',
 			// A contenteditable area is not labelable by <label for>: it points at the label instead.
 			...(field ? { 'aria-labelledby': `${field.id}-label` } : { 'aria-label': props.ariaLabel ?? __('Text') }),
-			class: 'fd-richtext-area px-4 py-3 text-theme-sm text-ui-text outline-none',
+			class: 'fd-richtext-area fd:px-4 fd:py-3 fd:text-theme-sm fd:text-ui-text fd:outline-none',
 		},
 	},
 	onUpdate: ({ editor: instance }) => (model.value = instance.getHTML()),
@@ -150,32 +150,32 @@ const groups: Tool[][] = [
 
 const toolClass = (active: boolean) =>
 	[
-		'flex size-8 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-ui-primary disabled:opacity-40 dark:text-gray-400 dark:hover:bg-white/[0.06] dark:hover:text-gray-200',
-		active ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400' : '',
+		'fd:flex fd:size-8 fd:items-center fd:justify-center fd:rounded-lg fd:text-gray-500 fd:transition-colors fd:hover:bg-gray-100 fd:hover:text-gray-700 fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:disabled:opacity-40 fd:dark:text-gray-400 fd:dark:hover:bg-white/[0.06] fd:dark:hover:text-gray-200',
+		active ? 'fd:bg-brand-50 fd:text-brand-600 fd:dark:bg-brand-500/15 fd:dark:text-brand-400' : '',
 	].join(' ');
 </script>
 
 <template>
-	<div v-if="editor" class="overflow-hidden rounded-xl border border-gray-300 focus-within:border-brand-300 dark:border-gray-700" data-fd-component="rich-text" :style="{ '--fd-richtext-min': minHeight }">
-		<div class="flex flex-wrap items-center gap-0.5 border-b border-gray-200 bg-gray-50 p-1.5 dark:border-gray-800 dark:bg-white/[0.02]" role="toolbar" :aria-label="__('Formatting')">
+	<div v-if="editor" class="fd:overflow-hidden fd:rounded-xl fd:border fd:border-gray-300 fd:focus-within:border-brand-300 fd:dark:border-gray-700" data-fd-component="rich-text" :style="{ '--fd-richtext-min': minHeight }">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-0.5 fd:border-b fd:border-gray-200 fd:bg-gray-50 fd:p-1.5 fd:dark:border-gray-800 fd:dark:bg-white/[0.02]" role="toolbar" :aria-label="__('Formatting')">
 			<Dropdown :items="headings" :label="__('Text style')" icon="heading" align="left" @select="setBlock" />
 			<template v-for="(group, index) in groups" :key="index">
-				<span class="mx-1 h-5 w-px bg-gray-200 dark:bg-gray-700" aria-hidden="true" />
+				<span class="fd:mx-1 fd:h-5 fd:w-px fd:bg-gray-200 fd:dark:bg-gray-700" aria-hidden="true" />
 				<Tooltip v-for="tool in group" :key="tool.icon" :text="tool.label" :describe="false">
 					<button type="button" :class="toolClass(tool.active?.() ?? false)" :aria-label="tool.label" :aria-pressed="tool.active ? tool.active() : undefined" :disabled="tool.disabled?.()" @click="tool.run">
 						<Icon :icon="tool.icon" :size="18" />
 					</button>
 				</Tooltip>
 			</template>
-			<span class="mx-1 h-5 w-px bg-gray-200 dark:bg-gray-700" aria-hidden="true" />
+			<span class="fd:mx-1 fd:h-5 fd:w-px fd:bg-gray-200 fd:dark:bg-gray-700" aria-hidden="true" />
 			<Popover :label="__('Text colour')" align="start">
 				<template #trigger="{ toggle, attrs }">
 					<button type="button" :class="toolClass(false)" v-bind="attrs" :aria-label="__('Text colour')" @click="toggle"><Icon icon="font-color" :size="18" /></button>
 				</template>
 				<template #default="{ close }">
-					<div class="flex max-w-44 flex-wrap gap-1.5 p-2">
-						<button v-for="color in TEXT_COLORS" :key="color" type="button" class="size-6 rounded-full border border-gray-200 dark:border-gray-700" :style="{ backgroundColor: color }" :aria-label="color" @click="chain().setColor(color).run(), close()" />
-						<button type="button" class="h-6 rounded-full border border-gray-200 px-2 text-theme-xs text-gray-500 dark:border-gray-700" @click="chain().unsetColor().run(), close()">{{ __('Default') }}</button>
+					<div class="fd:flex fd:max-w-44 fd:flex-wrap fd:gap-1.5 fd:p-2">
+						<button v-for="color in TEXT_COLORS" :key="color" type="button" class="fd:size-6 fd:rounded-full fd:border fd:border-gray-200 fd:dark:border-gray-700" :style="{ backgroundColor: color }" :aria-label="color" @click="chain().setColor(color).run(), close()" />
+						<button type="button" class="fd:h-6 fd:rounded-full fd:border fd:border-gray-200 fd:px-2 fd:text-theme-xs fd:text-gray-500 fd:dark:border-gray-700" @click="chain().unsetColor().run(), close()">{{ __('Default') }}</button>
 					</div>
 				</template>
 			</Popover>
@@ -184,9 +184,9 @@ const toolClass = (active: boolean) =>
 					<button type="button" :class="toolClass(false)" v-bind="attrs" :aria-label="__('Highlight')" @click="toggle"><Icon icon="highlight" :size="18" /></button>
 				</template>
 				<template #default="{ close }">
-					<div class="flex max-w-44 flex-wrap gap-1.5 p-2">
-						<button v-for="color in HIGHLIGHTS" :key="color" type="button" class="size-6 rounded-full border border-gray-200 dark:border-gray-700" :style="{ backgroundColor: color }" :aria-label="color" @click="chain().setMark('backgroundColor', { color }).run(), close()" />
-						<button type="button" class="h-6 rounded-full border border-gray-200 px-2 text-theme-xs text-gray-500 dark:border-gray-700" @click="chain().unsetMark('backgroundColor').run(), close()">{{ __('None') }}</button>
+					<div class="fd:flex fd:max-w-44 fd:flex-wrap fd:gap-1.5 fd:p-2">
+						<button v-for="color in HIGHLIGHTS" :key="color" type="button" class="fd:size-6 fd:rounded-full fd:border fd:border-gray-200 fd:dark:border-gray-700" :style="{ backgroundColor: color }" :aria-label="color" @click="chain().setMark('backgroundColor', { color }).run(), close()" />
+						<button type="button" class="fd:h-6 fd:rounded-full fd:border fd:border-gray-200 fd:px-2 fd:text-theme-xs fd:text-gray-500 fd:dark:border-gray-700" @click="chain().unsetMark('backgroundColor').run(), close()">{{ __('None') }}</button>
 					</div>
 				</template>
 			</Popover>

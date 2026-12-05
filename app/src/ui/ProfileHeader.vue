@@ -8,17 +8,17 @@ withDefaults(defineProps<{ name: string; email?: string; meta?: string }>(), { e
 
 <template>
   <section
-    class="@container rounded-2xl border border-(--fd-ui-card-border) bg-(--fd-ui-card-bg) p-(--fd-ui-card-padding) shadow-(--fd-ui-card-shadow)"
+    class="fd:@container fd:rounded-2xl fd:border fd:border-(--fd-ui-card-border) fd:bg-(--fd-ui-card-bg) fd:p-(--fd-ui-card-padding) fd:shadow-(--fd-ui-card-shadow)"
     data-fd-component="profile-header"
   >
-    <div class="flex flex-col items-center gap-5 text-center @xl:flex-row @xl:text-left">
-      <div class="shrink-0"><slot name="avatar" /></div>
-      <div class="min-w-0 flex-1">
-        <h2 class="truncate text-theme-xl text-(--fd-ui-heading-color) font-(--fd-ui-heading-weight)">{{ name }}</h2>
-        <p v-if="email" class="truncate text-theme-sm text-ui-muted">{{ email }}</p>
-        <p v-if="meta" class="mt-1 text-theme-xs text-ui-muted">{{ meta }}</p>
+    <div class="fd:flex fd:flex-col fd:items-center fd:gap-5 fd:text-center fd:@xl:flex-row fd:@xl:text-left">
+      <div class="fd:shrink-0"><slot name="avatar" /></div>
+      <div class="fd:min-w-0 fd:flex-1">
+        <h2 class="fd:truncate fd:text-theme-xl fd:text-(--fd-ui-heading-color) fd:font-(--fd-ui-heading-weight)">{{ name }}</h2>
+        <p v-if="email" class="fd:truncate fd:text-theme-sm fd:text-ui-muted">{{ email }}</p>
+        <p v-if="meta" class="fd:mt-1 fd:text-theme-xs fd:text-ui-muted">{{ meta }}</p>
       </div>
-      <div v-if="$slots.aside" class="shrink-0"><slot name="aside" /></div>
+      <div v-if="$slots.aside" class="fd:shrink-0"><slot name="aside" /></div>
     </div>
   </section>
 </template>

@@ -31,10 +31,10 @@ const color = computed(() => ({ primary: 'var(--fd-ui-color-primary)', success: 
     :aria-valuenow="Math.round(percent)"
     aria-valuemin="0"
     aria-valuemax="100"
-    class="h-2 w-full overflow-hidden rounded-full bg-(--fd-ui-progress-track)"
+    class="fd:h-2 fd:w-full fd:overflow-hidden fd:rounded-full fd:bg-(--fd-ui-progress-track)"
     data-fd-component="progress"
   >
-    <div class="h-full rounded-full transition-[width] duration-500" :style="{ width: `${percent}%`, background: color }" />
+    <div class="fd:h-full fd:rounded-full fd:transition-[width] fd:duration-500" :style="{ width: `${percent}%`, background: color }" />
   </div>
   <div
     v-else
@@ -44,15 +44,15 @@ const color = computed(() => ({ primary: 'var(--fd-ui-color-primary)', success: 
     :aria-valuetext="display"
     aria-valuemin="0"
     aria-valuemax="100"
-    class="relative shrink-0"
+    class="fd:relative fd:shrink-0"
     :style="{ width: `${size}px`, height: `${size}px` }"
     data-fd-component="progress"
   >
-    <svg viewBox="0 0 42 42" class="size-full -rotate-90" aria-hidden="true">
+    <svg viewBox="0 0 42 42" class="fd:size-full fd:-rotate-90" aria-hidden="true">
       <circle cx="21" cy="21" r="17" fill="none" stroke="var(--fd-ui-progress-track)" stroke-width="4" />
-      <circle cx="21" cy="21" r="17" fill="none" :stroke="color" stroke-width="4" stroke-linecap="round" :stroke-dasharray="`${(percent / 100) * 106.8} 106.8`" class="transition-[stroke-dasharray] duration-500" />
+      <circle cx="21" cy="21" r="17" fill="none" :stroke="color" stroke-width="4" stroke-linecap="round" :stroke-dasharray="`${(percent / 100) * 106.8} 106.8`" class="fd:transition-[stroke-dasharray] fd:duration-500" />
     </svg>
     <!-- The value is announced through aria-valuenow / aria-valuetext: the center text would repeat it. -->
-    <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-theme-sm font-semibold text-ui-text">{{ display ?? `${Math.round(percent)}%` }}</span>
+    <span aria-hidden="true" class="fd:absolute fd:inset-0 fd:flex fd:items-center fd:justify-center fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ display ?? `${Math.round(percent)}%` }}</span>
   </div>
 </template>

@@ -169,12 +169,12 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<template v-if="orderQuery.isPending.value && id > 0 && !orderQuery.error.value">
 			<Skeleton width="14rem" height="2rem" />
-			<div class="grid gap-6 @5xl:grid-cols-3">
-				<div class="flex flex-col gap-6 @5xl:col-span-2"><Skeleton height="20rem" rounded="card" /><Skeleton height="16rem" rounded="card" /></div>
-				<div class="flex flex-col gap-6"><Skeleton height="12rem" rounded="card" /><Skeleton height="14rem" rounded="card" /></div>
+			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
+				<div class="fd:flex fd:flex-col fd:gap-6 fd:@5xl:col-span-2"><Skeleton height="20rem" rounded="card" /><Skeleton height="16rem" rounded="card" /></div>
+				<div class="fd:flex fd:flex-col fd:gap-6"><Skeleton height="12rem" rounded="card" /><Skeleton height="14rem" rounded="card" /></div>
 			</div>
 		</template>
 
@@ -183,7 +183,7 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 			<PageHeader :title="__('Order')" back @back="goBack('/')" />
 			<Notice tone="error" :title="__('The order could not be loaded.')">
 				{{ errorMessage(orderQuery.error.value) }}
-				<Button variant="outline" size="sm" icon="refresh-cw" class="mt-3" @click="orderQuery.refetch()">{{ __('Try again') }}</Button>
+				<Button variant="outline" size="sm" icon="refresh-cw" class="fd:mt-3" @click="orderQuery.refetch()">{{ __('Try again') }}</Button>
 			</Notice>
 		</template>
 
@@ -200,7 +200,7 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 			<PageHeader :title="orderTitle(order)" back @back="goBack('/')">
 				<template #actions>
 					<Badge :tone="statusTone(order.status)">{{ statusLabel(order.status) }}</Badge>
-					<div class="flex items-center gap-1">
+					<div class="fd:flex fd:items-center fd:gap-1">
 						<IconButton
 							icon="chevron-left"
 							variant="outline"
@@ -231,110 +231,110 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 				</template>
 			</PageHeader>
 
-			<p class="-mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-theme-sm text-ui-muted">
-				<span class="flex items-center gap-1.5"><Icon icon="calendar" :size="16" />{{ formatDate(order.date_created, true) }}</span>
-				<span v-if="order.payment_method_title" class="flex items-center gap-1.5"><Icon icon="credit-card" :size="16" />{{ order.payment_method_title }}</span>
-				<span class="flex items-center gap-1.5"><Icon icon="shopping-bag" :size="16" />{{ sprintf(_n('%d item', '%d items', itemsCount(order)), itemsCount(order)) }}</span>
+			<p class="fd:-mt-3 fd:flex fd:flex-wrap fd:items-center fd:gap-x-4 fd:gap-y-1 fd:text-theme-sm fd:text-ui-muted">
+				<span class="fd:flex fd:items-center fd:gap-1.5"><Icon icon="calendar" :size="16" />{{ formatDate(order.date_created, true) }}</span>
+				<span v-if="order.payment_method_title" class="fd:flex fd:items-center fd:gap-1.5"><Icon icon="credit-card" :size="16" />{{ order.payment_method_title }}</span>
+				<span class="fd:flex fd:items-center fd:gap-1.5"><Icon icon="shopping-bag" :size="16" />{{ sprintf(_n('%d item', '%d items', itemsCount(order)), itemsCount(order)) }}</span>
 			</p>
 
-			<div class="grid gap-6 @5xl:grid-cols-3">
-				<div class="flex min-w-0 flex-col gap-6 @5xl:col-span-2">
+			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
 					<Card :title="__('Items')" flush>
-						<ul class="divide-y divide-ui-border border-t border-ui-border" :aria-label="__('Items')">
-							<li v-for="item in order.line_items" :key="item.id" class="flex flex-wrap items-start gap-3 px-5 py-4">
+						<ul class="fd:divide-y fd:divide-ui-border fd:border-t fd:border-ui-border" :aria-label="__('Items')">
+							<li v-for="item in order.line_items" :key="item.id" class="fd:flex fd:flex-wrap fd:items-start fd:gap-3 fd:px-5 fd:py-4">
 								<Thumb :src="itemContext(item)?.image || item.image?.src" icon="package" />
-								<div class="min-w-0 flex-1">
-									<a v-if="itemContext(item)?.edit_url" :href="itemContext(item)?.edit_url" class="font-medium text-ui-text hover:text-ui-primary">{{ htmlToText(item.name) }}</a>
-									<span v-else class="font-medium text-ui-text">{{ htmlToText(item.name) }}</span>
-									<p v-if="item.sku" class="text-theme-xs text-ui-muted">{{ __('SKU') }}: {{ item.sku }}</p>
-									<dl v-if="itemContext(item)?.meta?.length" class="mt-1 flex flex-col gap-0.5 text-theme-xs text-ui-muted">
-										<div v-for="entry in itemContext(item)?.meta" :key="entry.key" class="flex gap-1">
-											<dt class="font-medium">{{ entry.key }}:</dt>
+								<div class="fd:min-w-0 fd:flex-1">
+									<a v-if="itemContext(item)?.edit_url" :href="itemContext(item)?.edit_url" class="fd:font-medium fd:text-ui-text fd:hover:text-ui-primary">{{ htmlToText(item.name) }}</a>
+									<span v-else class="fd:font-medium fd:text-ui-text">{{ htmlToText(item.name) }}</span>
+									<p v-if="item.sku" class="fd:text-theme-xs fd:text-ui-muted">{{ __('SKU') }}: {{ item.sku }}</p>
+									<dl v-if="itemContext(item)?.meta?.length" class="fd:mt-1 fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-xs fd:text-ui-muted">
+										<div v-for="entry in itemContext(item)?.meta" :key="entry.key" class="fd:flex fd:gap-1">
+											<dt class="fd:font-medium">{{ entry.key }}:</dt>
 											<dd>{{ entry.value }}</dd>
 										</div>
 									</dl>
-									<p class="mt-1 text-theme-sm text-ui-muted">
+									<p class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">
 										{{ price(item.price, order) }} × {{ item.quantity }}
-										<span v-if="Number(itemContext(item)?.refunded_qty)" class="text-ui-danger"><bdi>-{{ itemContext(item)?.refunded_qty }}</bdi></span>
+										<span v-if="Number(itemContext(item)?.refunded_qty)" class="fd:text-ui-danger"><bdi>-{{ itemContext(item)?.refunded_qty }}</bdi></span>
 									</p>
 								</div>
-								<span class="whitespace-nowrap text-right font-medium text-ui-text">
-									<span v-if="Number(item.subtotal) > Number(item.total)" class="me-1 text-theme-xs font-normal text-ui-muted line-through">{{ price(item.subtotal, order) }}</span>
+								<span class="fd:whitespace-nowrap fd:text-right fd:font-medium fd:text-ui-text">
+									<span v-if="Number(item.subtotal) > Number(item.total)" class="fd:me-1 fd:text-theme-xs fd:font-normal fd:text-ui-muted fd:line-through">{{ price(item.subtotal, order) }}</span>
 									{{ price(item.total, order) }}
 								</span>
 							</li>
-							<li v-for="fee in order.fee_lines" :key="`fee-${fee.id}`" class="flex items-center justify-between gap-3 px-5 py-3 text-theme-sm">
-								<span class="flex items-center gap-2 text-ui-text"><Icon icon="plus" :size="16" class="text-ui-muted" />{{ htmlToText(fee.name) }}</span>
-								<span class="whitespace-nowrap text-ui-text">{{ price(fee.total, order) }}</span>
+							<li v-for="fee in order.fee_lines" :key="`fee-${fee.id}`" class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:px-5 fd:py-3 fd:text-theme-sm">
+								<span class="fd:flex fd:items-center fd:gap-2 fd:text-ui-text"><Icon icon="plus" :size="16" class="fd:text-ui-muted" />{{ htmlToText(fee.name) }}</span>
+								<span class="fd:whitespace-nowrap fd:text-ui-text">{{ price(fee.total, order) }}</span>
 							</li>
 						</ul>
-						<div class="flex flex-col gap-6 border-t border-ui-border px-5 py-5 @3xl:flex-row @3xl:justify-between">
-							<div class="flex flex-wrap content-start gap-2">
+						<div class="fd:flex fd:flex-col fd:gap-6 fd:border-t fd:border-ui-border fd:px-5 fd:py-5 fd:@3xl:flex-row fd:@3xl:justify-between">
+							<div class="fd:flex fd:flex-wrap fd:content-start fd:gap-2">
 								<Badge v-for="coupon in order.coupon_lines" :key="coupon.id" icon="tag">{{ coupon.code }}</Badge>
 							</div>
-							<dl class="flex w-full flex-col gap-2.5 text-theme-sm @3xl:max-w-xs">
-								<div class="flex justify-between gap-4 text-ui-muted"><dt>{{ __('Items subtotal') }}</dt><dd class="text-ui-text">{{ price(itemsSubtotal(order), order) }}</dd></div>
-								<div v-if="Number(order.discount_total)" class="flex justify-between gap-4 text-ui-muted">
+							<dl class="fd:flex fd:w-full fd:flex-col fd:gap-2.5 fd:text-theme-sm fd:@3xl:max-w-xs">
+								<div class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted"><dt>{{ __('Items subtotal') }}</dt><dd class="fd:text-ui-text">{{ price(itemsSubtotal(order), order) }}</dd></div>
+								<div v-if="Number(order.discount_total)" class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted">
 									<dt>{{ __('Coupons') }}</dt>
-									<dd class="text-ui-success"><bdi>-{{ price(order.discount_total, order) }}</bdi></dd>
+									<dd class="fd:text-ui-success"><bdi>-{{ price(order.discount_total, order) }}</bdi></dd>
 								</div>
-								<div v-for="line in order.shipping_lines" :key="`ship-${line.id}`" class="flex justify-between gap-4 text-ui-muted">
-									<dt class="truncate">{{ sprintf(__('Shipping: %s'), htmlToText(line.method_title)) }}</dt>
-									<dd class="text-ui-text">{{ price(line.total, order) }}</dd>
+								<div v-for="line in order.shipping_lines" :key="`ship-${line.id}`" class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted">
+									<dt class="fd:truncate">{{ sprintf(__('Shipping: %s'), htmlToText(line.method_title)) }}</dt>
+									<dd class="fd:text-ui-text">{{ price(line.total, order) }}</dd>
 								</div>
-								<div v-if="Number(order.total_tax)" class="flex justify-between gap-4 text-ui-muted"><dt>{{ __('Taxes') }}</dt><dd class="text-ui-text">{{ price(order.total_tax, order) }}</dd></div>
-								<div class="flex justify-between gap-4 border-t border-ui-border pt-2.5 text-theme-md font-semibold text-ui-text"><dt>{{ __('Order total') }}</dt><dd>{{ price(order.total, order) }}</dd></div>
+								<div v-if="Number(order.total_tax)" class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted"><dt>{{ __('Taxes') }}</dt><dd class="fd:text-ui-text">{{ price(order.total_tax, order) }}</dd></div>
+								<div class="fd:flex fd:justify-between fd:gap-4 fd:border-t fd:border-ui-border fd:pt-2.5 fd:text-theme-md fd:font-semibold fd:text-ui-text"><dt>{{ __('Order total') }}</dt><dd>{{ price(order.total, order) }}</dd></div>
 								<template v-if="refunded">
-									<div class="flex justify-between gap-4 text-ui-danger"><dt>{{ __('Refunded') }}</dt><dd><bdi>-{{ price(refunded, order) }}</bdi></dd></div>
-									<div class="flex justify-between gap-4 font-semibold text-ui-text"><dt>{{ __('Net payment') }}</dt><dd>{{ price(netTotal, order) }}</dd></div>
+									<div class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-danger"><dt>{{ __('Refunded') }}</dt><dd><bdi>-{{ price(refunded, order) }}</bdi></dd></div>
+									<div class="fd:flex fd:justify-between fd:gap-4 fd:font-semibold fd:text-ui-text"><dt>{{ __('Net payment') }}</dt><dd>{{ price(netTotal, order) }}</dd></div>
 								</template>
 								<template v-if="context?.cogs">
-									<div class="flex justify-between gap-4 border-t border-ui-border pt-2.5 text-ui-muted"><dt>{{ __('Cost of goods') }}</dt><dd class="text-ui-text">{{ price(context.cogs.cost, order) }}</dd></div>
-									<div class="flex justify-between gap-4 text-ui-muted">
+									<div class="fd:flex fd:justify-between fd:gap-4 fd:border-t fd:border-ui-border fd:pt-2.5 fd:text-ui-muted"><dt>{{ __('Cost of goods') }}</dt><dd class="fd:text-ui-text">{{ price(context.cogs.cost, order) }}</dd></div>
+									<div class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted">
 										<dt>{{ __('Margin') }}</dt>
-										<dd :class="context.cogs.margin < 0 ? 'text-ui-danger' : 'text-ui-success'">{{ price(context.cogs.margin, order) }}</dd>
+										<dd :class="context.cogs.margin < 0 ? 'fd:text-ui-danger' : 'fd:text-ui-success'">{{ price(context.cogs.margin, order) }}</dd>
 									</div>
 								</template>
 							</dl>
 						</div>
-						<div v-if="order.refunds?.length" class="border-t border-ui-border px-5 py-4">
-							<h4 class="mb-2 text-theme-sm font-semibold text-ui-text">{{ __('Refunds') }}</h4>
-							<ul class="flex flex-col gap-1.5">
-								<li v-for="refund in order.refunds" :key="refund.id" class="flex items-center justify-between gap-4 text-theme-sm">
-									<span class="text-ui-muted">{{ sprintf(__('Refund #%s'), refund.id) }}<template v-if="refund.reason"> — {{ refund.reason }}</template></span>
-									<span class="whitespace-nowrap text-ui-danger">{{ price(refund.total, order) }}</span>
+						<div v-if="order.refunds?.length" class="fd:border-t fd:border-ui-border fd:px-5 fd:py-4">
+							<h4 class="fd:mb-2 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Refunds') }}</h4>
+							<ul class="fd:flex fd:flex-col fd:gap-1.5">
+								<li v-for="refund in order.refunds" :key="refund.id" class="fd:flex fd:items-center fd:justify-between fd:gap-4 fd:text-theme-sm">
+									<span class="fd:text-ui-muted">{{ sprintf(__('Refund #%s'), refund.id) }}<template v-if="refund.reason"> — {{ refund.reason }}</template></span>
+									<span class="fd:whitespace-nowrap fd:text-ui-danger">{{ price(refund.total, order) }}</span>
 								</li>
 							</ul>
 						</div>
 					</Card>
 
 					<Card v-if="order.customer_note" :title="__('Customer note')">
-						<p class="whitespace-pre-line text-theme-sm text-ui-text">{{ order.customer_note }}</p>
+						<p class="fd:whitespace-pre-line fd:text-theme-sm fd:text-ui-text">{{ order.customer_note }}</p>
 					</Card>
 
 					<OrderNotes :order-id="order.id" />
 				</div>
 
-				<div class="flex min-w-0 flex-col gap-6">
+				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
 					<Card :title="__('Customer')">
 						<template v-if="context?.customer?.profile_url" #actions>
 							<IconButton icon="arrow-up-right" :label="__('View profile')" :href="context.customer.profile_url" />
 						</template>
-						<div class="flex items-center gap-3">
+						<div class="fd:flex fd:items-center fd:gap-3">
 							<Avatar :src="context?.customer?.avatar || ''" :name="customerName(order)" :size="48" />
-							<div class="min-w-0">
-								<p class="truncate font-medium text-ui-text">{{ customerName(order) }}</p>
-								<p class="text-theme-xs text-ui-muted">{{ order.customer_id ? __('Registered customer') : __('Guest') }}</p>
+							<div class="fd:min-w-0">
+								<p class="fd:truncate fd:font-medium fd:text-ui-text">{{ customerName(order) }}</p>
+								<p class="fd:text-theme-xs fd:text-ui-muted">{{ order.customer_id ? __('Registered customer') : __('Guest') }}</p>
 							</div>
 						</div>
-						<ul class="mt-4 flex flex-col gap-2 text-theme-sm">
-							<li v-if="order.billing?.email" class="flex items-center gap-2">
-								<Icon icon="envelope" :size="16" class="shrink-0 text-ui-muted" />
-								<a :href="`mailto:${order.billing.email}`" dir="ltr" class="inline-flex min-h-8 items-center truncate text-ui-primary hover:underline">{{ order.billing.email }}</a>
+						<ul class="fd:mt-4 fd:flex fd:flex-col fd:gap-2 fd:text-theme-sm">
+							<li v-if="order.billing?.email" class="fd:flex fd:items-center fd:gap-2">
+								<Icon icon="envelope" :size="16" class="fd:shrink-0 fd:text-ui-muted" />
+								<a :href="`mailto:${order.billing.email}`" dir="ltr" class="fd:inline-flex fd:min-h-8 fd:items-center fd:truncate fd:text-ui-primary fd:hover:underline">{{ order.billing.email }}</a>
 							</li>
-							<li v-if="order.billing?.phone" class="flex items-center gap-2">
-								<Icon icon="phone" :size="16" class="shrink-0 text-ui-muted" />
-								<a :href="`tel:${order.billing.phone}`" dir="ltr" class="inline-flex min-h-8 items-center text-ui-primary hover:underline">{{ order.billing.phone }}</a>
+							<li v-if="order.billing?.phone" class="fd:flex fd:items-center fd:gap-2">
+								<Icon icon="phone" :size="16" class="fd:shrink-0 fd:text-ui-muted" />
+								<a :href="`tel:${order.billing.phone}`" dir="ltr" class="fd:inline-flex fd:min-h-8 fd:items-center fd:text-ui-primary fd:hover:underline">{{ order.billing.phone }}</a>
 							</li>
 						</ul>
 					</Card>
@@ -345,10 +345,10 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 						<template #actions>
 							<IconButton icon="edit" :label="__('Edit billing address')" @click="addressModal = { open: true, type: 'billing' }" />
 						</template>
-						<address v-if="addressLines(order.billing).length" class="flex flex-col gap-0.5 text-theme-sm not-italic text-ui-muted">
+						<address v-if="addressLines(order.billing).length" class="fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-sm fd:not-italic fd:text-ui-muted">
 							<span v-for="(line, index) in addressLines(order.billing)" :key="index">{{ line }}</span>
 						</address>
-						<p v-else class="text-theme-sm text-ui-muted">{{ __('No billing address.') }}</p>
+						<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No billing address.') }}</p>
 					</Card>
 
 					<Card :title="__('Shipping address')">
@@ -356,28 +356,28 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							<IconButton v-if="hasShippingAddress(order)" icon="location-pin" :label="__('View on map')" :href="mapsUrl(order.shipping)" target="_blank" rel="noopener noreferrer" />
 							<IconButton icon="edit" :label="__('Edit shipping address')" @click="addressModal = { open: true, type: 'shipping' }" />
 						</template>
-						<address v-if="hasShippingAddress(order)" class="flex flex-col gap-0.5 text-theme-sm not-italic text-ui-muted">
+						<address v-if="hasShippingAddress(order)" class="fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-sm fd:not-italic fd:text-ui-muted">
 							<span v-for="(line, index) in addressLines(order.shipping)" :key="index">{{ line }}</span>
 						</address>
-						<p v-else class="text-theme-sm text-ui-muted">{{ __('No shipping address set.') }}</p>
-						<p v-for="line in order.shipping_lines" :key="line.id" class="mt-3 flex items-center gap-2 rounded-xl bg-ui-surface-muted px-3 py-2 text-theme-sm text-ui-text">
-							<Icon icon="truck" :size="16" class="shrink-0 text-ui-muted" />
-							<span class="truncate">{{ htmlToText(line.method_title) }}</span>
+						<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No shipping address set.') }}</p>
+						<p v-for="line in order.shipping_lines" :key="line.id" class="fd:mt-3 fd:flex fd:items-center fd:gap-2 fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2 fd:text-theme-sm fd:text-ui-text">
+							<Icon icon="truck" :size="16" class="fd:shrink-0 fd:text-ui-muted" />
+							<span class="fd:truncate">{{ htmlToText(line.method_title) }}</span>
 						</p>
 					</Card>
 
 					<Card :title="__('Payment')">
-						<dl class="flex flex-col gap-3 text-theme-sm">
-							<div class="flex justify-between gap-4"><dt class="text-ui-muted">{{ __('Method') }}</dt><dd class="text-right text-ui-text">{{ order.payment_method_title || '—' }}</dd></div>
-							<div class="flex justify-between gap-4">
-								<dt class="text-ui-muted">{{ __('Paid on') }}</dt>
-								<dd class="text-right text-ui-text">{{ order.date_paid ? formatDate(order.date_paid, true) : __('Not paid') }}</dd>
+						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
+							<div class="fd:flex fd:justify-between fd:gap-4"><dt class="fd:text-ui-muted">{{ __('Method') }}</dt><dd class="fd:text-right fd:text-ui-text">{{ order.payment_method_title || '—' }}</dd></div>
+							<div class="fd:flex fd:justify-between fd:gap-4">
+								<dt class="fd:text-ui-muted">{{ __('Paid on') }}</dt>
+								<dd class="fd:text-right fd:text-ui-text">{{ order.date_paid ? formatDate(order.date_paid, true) : __('Not paid') }}</dd>
 							</div>
-							<div v-if="context?.payment?.transaction_id" class="flex justify-between gap-4">
-								<dt class="text-ui-muted">{{ __('Transaction ID') }}</dt>
-								<dd class="min-w-0 text-right">
-									<a v-if="context.payment.transaction_url" :href="context.payment.transaction_url" target="_blank" rel="noopener noreferrer" class="break-all text-ui-primary hover:underline">{{ context.payment.transaction_id }}</a>
-									<span v-else class="break-all text-ui-text">{{ context.payment.transaction_id }}</span>
+							<div v-if="context?.payment?.transaction_id" class="fd:flex fd:justify-between fd:gap-4">
+								<dt class="fd:text-ui-muted">{{ __('Transaction ID') }}</dt>
+								<dd class="fd:min-w-0 fd:text-right">
+									<a v-if="context.payment.transaction_url" :href="context.payment.transaction_url" target="_blank" rel="noopener noreferrer" class="fd:break-all fd:text-ui-primary fd:hover:underline">{{ context.payment.transaction_id }}</a>
+									<span v-else class="fd:break-all fd:text-ui-text">{{ context.payment.transaction_id }}</span>
 								</dd>
 							</div>
 						</dl>
@@ -386,10 +386,10 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 					<AttributionCard v-if="context?.attribution || context?.customer?.ip_address" :attribution="context.attribution" :ip-address="context.customer?.ip_address" />
 
 					<Card v-if="context?.checkout_fields?.length" :title="__('Checkout fields')">
-						<dl class="flex flex-col gap-3 text-theme-sm">
+						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div v-for="(field, index) in context.checkout_fields" :key="`${field.group}-${index}`">
-								<dt class="text-theme-xs text-ui-muted">{{ field.label }}</dt>
-								<dd class="break-words text-ui-text">{{ field.value || '—' }}</dd>
+								<dt class="fd:text-theme-xs fd:text-ui-muted">{{ field.label }}</dt>
+								<dd class="fd:break-words fd:text-ui-text">{{ field.value || '—' }}</dd>
 							</div>
 						</dl>
 					</Card>
@@ -401,10 +401,10 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 					<FulfillmentsCard v-if="woo.has('fulfillments') && woo.has('rest-api-v4')" :order-id="order.id" :native-url="context?.native_edit_url ?? ''" />
 
 					<Card v-if="context?.custom_fields?.length" :title="__('Custom fields')">
-						<dl class="flex flex-col gap-3 text-theme-sm">
+						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div v-for="(field, index) in context.custom_fields" :key="`${field.key}-${index}`">
-								<dt class="text-theme-xs text-ui-muted">{{ field.key }}</dt>
-								<dd class="break-words text-ui-text">{{ field.value || '—' }}</dd>
+								<dt class="fd:text-theme-xs fd:text-ui-muted">{{ field.key }}</dt>
+								<dd class="fd:break-words fd:text-ui-text">{{ field.value || '—' }}</dd>
 							</div>
 						</dl>
 					</Card>

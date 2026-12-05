@@ -199,61 +199,61 @@ async function askThenDelete(): Promise<void> {
 }
 
 const rowClass = (itemId: string, hidden?: boolean) => [
-	'flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-start text-theme-sm transition-colors focus-visible:outline-2 focus-visible:outline-ui-primary',
-	selected.value === itemId ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300' : 'text-ui-text hover:bg-ui-surface-muted',
-	hidden ? 'opacity-50' : '',
+	'fd:flex fd:min-h-10 fd:w-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-2 fd:text-start fd:text-theme-sm fd:transition-colors fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary',
+	selected.value === itemId ? 'fd:bg-brand-50 fd:text-brand-700 fd:dark:bg-brand-500/10 fd:dark:text-brand-300' : 'fd:text-ui-text fd:hover:bg-ui-surface-muted',
+	hidden ? 'fd:opacity-50' : '',
 ];
 </script>
 
 <template>
 	<template v-if="!loaded">
 		<Card v-if="menu.error.value">
-			<p class="text-theme-sm text-ui-muted">{{ __('This menu could not be loaded.') }}</p>
+			<p class="fd:text-theme-sm fd:text-ui-muted">{{ __('This menu could not be loaded.') }}</p>
 		</Card>
 		<template v-else>
-			<span class="sr-only" role="status">{{ __('Loading the menu') }}</span>
+			<span class="fd:sr-only" role="status">{{ __('Loading the menu') }}</span>
 			<Skeleton height="2.5rem" width="16rem" />
-			<Skeleton height="24rem" rounded="card" class="mt-4" />
+			<Skeleton height="24rem" rounded="card" class="fd:mt-4" />
 		</template>
 	</template>
 
 	<template v-else>
 		<PageHeader :title="title || __('(No title)')" back @back="router.push('/')">
 			<template #actions>
-				<Button variant="outline" icon="trash" class="w-full text-ui-danger sm:w-auto" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete') }}</Button>
-				<Button icon="save" class="w-full sm:w-auto" :loading="save.isLoading.value" :disabled="!dirty" @click="submit">{{ __('Save') }}</Button>
+				<Button variant="outline" icon="trash" class="fd:w-full fd:text-ui-danger fd:sm:w-auto" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete') }}</Button>
+				<Button icon="save" class="fd:w-full fd:sm:w-auto" :loading="save.isLoading.value" :disabled="!dirty" @click="submit">{{ __('Save') }}</Button>
 			</template>
 		</PageHeader>
 
-		<div class="mt-6 grid gap-6 lg:grid-cols-3">
-			<Card flush :title="__('Items')" class="self-start lg:row-span-3">
+		<div class="fd:mt-6 fd:grid fd:gap-6 fd:lg:grid-cols-3">
+			<Card flush :title="__('Items')" class="fd:self-start fd:lg:row-span-3">
 				<template #actions>
 					<IconButton icon="chevron-up" :label="__('Move up')" size="sm" :disabled="!where" @click="move(-1)" />
 					<IconButton icon="chevron-down" :label="__('Move down')" size="sm" :disabled="!where" @click="move(1)" />
 					<IconButton icon="plus" :label="__('Add a link')" size="sm" @click="addLink" />
 				</template>
 
-				<ul class="flex max-h-[40rem] flex-col gap-0.5 overflow-y-auto border-t border-ui-border p-2" :aria-label="__('Items of this menu')">
+				<ul class="fd:flex fd:max-h-[40rem] fd:flex-col fd:gap-0.5 fd:overflow-y-auto fd:border-t fd:border-ui-border fd:p-2" :aria-label="__('Items of this menu')">
 					<li v-for="item in items" :key="item.id">
 						<!-- WordPress separates groups with an entry that is only a line; given a name, it is the heading of the group below. -->
 						<button v-if="item.type === 'separator'" type="button" :class="rowClass(item.id, item.settings?.hidden)" :aria-current="selected === item.id || undefined" @click="select(item.id)">
-							<span v-if="item.settings?.name" class="min-w-0 flex-1 truncate text-theme-xs font-medium uppercase tracking-wide text-ui-muted">{{ item.settings.name }}</span>
-							<span v-else class="block h-px flex-1 bg-ui-border" aria-hidden="true" />
-							<span class="sr-only">{{ __('Separator') }}</span>
+							<span v-if="item.settings?.name" class="fd:min-w-0 fd:flex-1 fd:truncate fd:text-theme-xs fd:font-medium fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ item.settings.name }}</span>
+							<span v-else class="fd:block fd:h-px fd:flex-1 fd:bg-ui-border" aria-hidden="true" />
+							<span class="fd:sr-only">{{ __('Separator') }}</span>
 						</button>
 						<button v-else type="button" :class="rowClass(item.id, item.settings?.hidden)" :aria-current="selected === item.id || undefined" @click="select(item.id)">
-							<Icon v-if="item.settings?.hidden" icon="eye-slash" :size="18" class="shrink-0 text-ui-muted" />
-							<Icon v-else-if="item.custom && !item.settings?.icon" icon="link" :size="18" class="shrink-0 text-ui-muted" />
-							<span v-else class="flex size-6 shrink-0 items-center justify-center text-ui-muted"><MenuIcon :item="item" /></span>
-							<span class="min-w-0 flex-1 truncate">{{ labelOf(item) || __('(No label)') }}</span>
-							<span v-if="item.submenu?.length" class="shrink-0 text-theme-xs text-ui-muted">{{ item.submenu.length }}</span>
+							<Icon v-if="item.settings?.hidden" icon="eye-slash" :size="18" class="fd:shrink-0 fd:text-ui-muted" />
+							<Icon v-else-if="item.custom && !item.settings?.icon" icon="link" :size="18" class="fd:shrink-0 fd:text-ui-muted" />
+							<span v-else class="fd:flex fd:size-6 fd:shrink-0 fd:items-center fd:justify-center fd:text-ui-muted"><MenuIcon :item="item" /></span>
+							<span class="fd:min-w-0 fd:flex-1 fd:truncate">{{ labelOf(item) || __('(No label)') }}</span>
+							<span v-if="item.submenu?.length" class="fd:shrink-0 fd:text-theme-xs fd:text-ui-muted">{{ item.submenu.length }}</span>
 						</button>
 
-						<ul v-if="item.submenu?.length" class="mt-0.5 flex flex-col gap-0.5 ps-6">
+						<ul v-if="item.submenu?.length" class="fd:mt-0.5 fd:flex fd:flex-col fd:gap-0.5 fd:ps-6">
 							<li v-for="entry in item.submenu" :key="entry.id">
 								<button type="button" :class="rowClass(entry.id, entry.settings?.hidden)" :aria-current="selected === entry.id || undefined" @click="select(entry.id)">
-									<Icon v-if="entry.settings?.hidden" icon="eye-slash" :size="16" class="shrink-0 text-ui-muted" />
-									<span class="min-w-0 flex-1 truncate">{{ labelOf(entry) || __('(No label)') }}</span>
+									<Icon v-if="entry.settings?.hidden" icon="eye-slash" :size="16" class="fd:shrink-0 fd:text-ui-muted" />
+									<span class="fd:min-w-0 fd:flex-1 fd:truncate">{{ labelOf(entry) || __('(No label)') }}</span>
 								</button>
 							</li>
 						</ul>
@@ -261,8 +261,8 @@ const rowClass = (itemId: string, hidden?: boolean) => [
 				</ul>
 			</Card>
 
-			<Card :title="__('Menu')" class="lg:col-span-2">
-				<div class="flex flex-col gap-4">
+			<Card :title="__('Menu')" class="fd:lg:col-span-2">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Name')" :hint="__('Only you see this; it is how you tell your menus apart.')">
 						<Input v-model="title" />
 					</FormField>
@@ -272,22 +272,22 @@ const rowClass = (itemId: string, hidden?: boolean) => [
 				</div>
 			</Card>
 
-			<Card v-if="current && isSeparator" ref="chosenCard" :title="__('Separator')" class="scroll-mt-24 lg:col-span-2">
-				<div class="flex flex-col gap-4">
+			<Card v-if="current && isSeparator" ref="chosenCard" :title="__('Separator')" class="fd:scroll-mt-24 fd:lg:col-span-2">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Group heading')" :hint="__('Empty draws a line. A name turns the line into the heading of the items below it.')">
 						<Input :model-value="current.settings?.name ?? ''" @update:model-value="(value) => changeSettings({ name: String(value) })" />
 					</FormField>
 					<FormField :label="__('Hide this separator')" inline>
 						<Switch :model-value="Boolean(current.settings?.hidden)" @update:model-value="(hidden: boolean) => changeSettings({ hidden })" />
 					</FormField>
-					<div class="border-t border-ui-border pt-4">
-						<Button variant="ghost" size="sm" icon="trash" class="text-ui-danger" @click="removeSelected">{{ __('Remove from this menu') }}</Button>
+					<div class="fd:border-t fd:border-ui-border fd:pt-4">
+						<Button variant="ghost" size="sm" icon="trash" class="fd:text-ui-danger" @click="removeSelected">{{ __('Remove from this menu') }}</Button>
 					</div>
 				</div>
 			</Card>
 
-			<Card v-else-if="current" ref="chosenCard" :title="__('Chosen item')" class="scroll-mt-24 lg:col-span-2">
-				<div class="flex flex-col gap-4">
+			<Card v-else-if="current" ref="chosenCard" :title="__('Chosen item')" class="fd:scroll-mt-24 fd:lg:col-span-2">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Label')" :hint="current.custom ? '' : sprintf(__('WordPress calls it %s.'), htmlToText(current.name ?? ''))">
 						<Input :model-value="current.settings?.name ?? htmlToText(current.name ?? '')" @update:model-value="(value) => changeSettings({ name: String(value) })" />
 					</FormField>
@@ -307,27 +307,27 @@ const rowClass = (itemId: string, hidden?: boolean) => [
 						<Switch :model-value="Boolean(current.settings?.open_new)" @update:model-value="(open_new: boolean) => changeSettings({ open_new })" />
 					</FormField>
 
-					<div class="flex flex-wrap items-center gap-2 border-t border-ui-border pt-4">
+					<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:border-t fd:border-ui-border fd:pt-4">
 						<Button v-if="where?.child === null" variant="outline" size="sm" icon="arrow-right" @click="addChild">{{ __('Add a link under it') }}</Button>
 						<Button variant="ghost" size="sm" icon="undo" @click="change({ settings: {} })">{{ __('Undo my changes to it') }}</Button>
-						<Button variant="ghost" size="sm" icon="trash" class="text-ui-danger" @click="removeSelected">{{ __('Remove from this menu') }}</Button>
+						<Button variant="ghost" size="sm" icon="trash" class="fd:text-ui-danger" @click="removeSelected">{{ __('Remove from this menu') }}</Button>
 					</div>
 				</div>
 			</Card>
 
-			<Card v-else class="lg:col-span-2">
-				<p class="py-6 text-center text-theme-sm text-ui-muted">{{ __('Choose an item to change it.') }}</p>
+			<Card v-else class="fd:lg:col-span-2">
+				<p class="fd:py-6 fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('Choose an item to change it.') }}</p>
 			</Card>
 
-			<Card :title="__('Who gets this menu')" class="lg:col-span-2">
-				<div class="flex flex-col gap-5">
+			<Card :title="__('Who gets this menu')" class="fd:lg:col-span-2">
+				<div class="fd:flex fd:flex-col fd:gap-5">
 					<FormField :label="__('Everyone on this site')" inline>
 						<Switch :model-value="audience.everyone" @update:model-value="(everyone: boolean) => (audience = { ...audience, everyone })" />
 					</FormField>
 
 					<template v-if="!audience.everyone">
 						<FormField :label="__('Roles')" group>
-							<div class="flex flex-wrap gap-x-4 gap-y-2">
+							<div class="fd:flex fd:flex-wrap fd:gap-x-4 fd:gap-y-2">
 								<Checkbox
 									v-for="role in roles.data.value ?? []"
 									:key="role.slug"
@@ -338,7 +338,7 @@ const rowClass = (itemId: string, hidden?: boolean) => [
 							</div>
 						</FormField>
 
-						<div class="grid gap-4 sm:grid-cols-2">
+						<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 							<FormField :label="__('Also these people')" group>
 								<UserPicker v-model="audience.includeUsers" :label="__('Also these people')" :placeholder="__('Nobody in particular')" />
 							</FormField>

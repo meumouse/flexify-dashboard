@@ -51,14 +51,14 @@ const stats = computed(() => {
 	<Notice v-else-if="data._error" tone="warning">{{ data._error }}</Notice>
 	<div v-else>
 		<StatRow :stats="stats" />
-		<dl v-if="variant === 'engagement'" class="grid gap-2 text-theme-sm">
-			<div class="flex justify-between gap-4">
-				<dt class="text-gray-500 dark:text-gray-400">{{ __('Sessions') }}</dt>
-				<dd class="font-medium text-gray-800 dark:text-white/90">{{ compactNumber(data.total_sessions ?? 0) }}</dd>
+		<dl v-if="variant === 'engagement'" class="fd:grid fd:gap-2 fd:text-theme-sm">
+			<div class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-gray-500 fd:dark:text-gray-400">{{ __('Sessions') }}</dt>
+				<dd class="fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ compactNumber(data.total_sessions ?? 0) }}</dd>
 			</div>
-			<div class="flex justify-between gap-4">
-				<dt class="text-gray-500 dark:text-gray-400">{{ __('Pages per session') }}</dt>
-				<dd class="font-medium text-gray-800 dark:text-white/90">{{ (data.avg_pages_per_session ?? 0).toFixed(1) }}</dd>
+			<div class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-gray-500 fd:dark:text-gray-400">{{ __('Pages per session') }}</dt>
+				<dd class="fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ (data.avg_pages_per_session ?? 0).toFixed(1) }}</dd>
 			</div>
 		</dl>
 	</div>

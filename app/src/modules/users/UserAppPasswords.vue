@@ -88,38 +88,38 @@ async function askThenRevoke(password: AppPassword | null): Promise<void> {
 
 <template>
 	<Card :title="__('Application passwords')" :description="__('For apps and scripts that reach the site as this user. They cannot be used to sign in to this panel.')" data-testid="app-passwords">
-		<div class="flex flex-col gap-4">
+		<div class="fd:flex fd:flex-col fd:gap-4">
 			<Notice v-if="created?.password" tone="success" :title="sprintf(__('Password for “%s”'), created.name)" data-testid="app-password-created">
-				<p class="mb-2">{{ __('Copy it now: it is not shown again.') }}</p>
+				<p class="fd:mb-2">{{ __('Copy it now: it is not shown again.') }}</p>
 				<CopyValue :value="created.password" :label="__('Application password')" />
 			</Notice>
 
-			<form class="flex flex-col gap-3 sm:flex-row sm:items-end" @submit.prevent="name.trim() && create.mutate()">
-				<FormField :label="__('New application password')" :hint="__('A name to tell it apart: the app or the script that will use it.')" class="w-full sm:flex-1">
+			<form class="fd:flex fd:flex-col fd:gap-3 fd:sm:flex-row fd:sm:items-end" @submit.prevent="name.trim() && create.mutate()">
+				<FormField :label="__('New application password')" :hint="__('A name to tell it apart: the app or the script that will use it.')" class="fd:w-full fd:sm:flex-1">
 					<Input v-model="name" autocomplete="off" />
 				</FormField>
-				<Button type="submit" variant="outline" icon="plus" class="w-full sm:w-auto max-sm:min-h-11" :loading="create.isLoading.value" :disabled="!name.trim()">{{ __('Create') }}</Button>
+				<Button type="submit" variant="outline" icon="plus" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :loading="create.isLoading.value" :disabled="!name.trim()">{{ __('Create') }}</Button>
 			</form>
 
 			<Notice v-if="passwords.error.value" tone="error">{{ errorMessage(passwords.error.value) }}</Notice>
 			<Skeleton v-else-if="passwords.isPending.value" :lines="2" />
-			<p v-else-if="!passwords.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('None yet.') }}</p>
-			<ul v-else class="flex flex-col divide-y divide-ui-border">
-				<li v-for="password in passwords.data.value" :key="password.uuid" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-					<div class="min-w-0 flex-1 basis-56">
-						<p class="truncate text-theme-sm font-medium text-ui-text">{{ password.name }}</p>
-						<p class="text-theme-xs text-ui-muted">
+			<p v-else-if="!passwords.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('None yet.') }}</p>
+			<ul v-else class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border">
+				<li v-for="password in passwords.data.value" :key="password.uuid" class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-2 fd:py-3">
+					<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+						<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ password.name }}</p>
+						<p class="fd:text-theme-xs fd:text-ui-muted">
 							{{ sprintf(__('Created %s'), formatDateTime(password.created)) }} ·
 							{{ password.last_used ? sprintf(__('last used %s'), formatDateTime(password.last_used)) : __('never used') }}
 						</p>
 					</div>
-					<IconButton icon="trash" :label="sprintf(__('Revoke “%s”'), password.name)" variant="outline" class="max-sm:size-11" @click="askThenRevoke(password)" />
+					<IconButton icon="trash" :label="sprintf(__('Revoke “%s”'), password.name)" variant="outline" class="fd:max-sm:size-11" @click="askThenRevoke(password)" />
 				</li>
 			</ul>
 		</div>
 
 		<template v-if="(passwords.data.value?.length ?? 0) > 1" #footer>
-			<Button variant="outline" size="sm" class="text-ui-danger max-sm:min-h-11" :loading="revoke.isLoading.value" @click="askThenRevoke(null)">{{ __('Revoke all') }}</Button>
+			<Button variant="outline" size="sm" class="fd:text-ui-danger fd:max-sm:min-h-11" :loading="revoke.isLoading.value" @click="askThenRevoke(null)">{{ __('Revoke all') }}</Button>
 		</template>
 	</Card>
 </template>

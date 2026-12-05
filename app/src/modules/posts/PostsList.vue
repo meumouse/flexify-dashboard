@@ -179,7 +179,7 @@ async function askThenEmptyTrash(): Promise<void> {
 	}
 }
 
-const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future: 'bg-brand-500', pending: 'bg-warning-500', trash: 'bg-error-500' };
+const STATUS_DOTS: Record<string, string> = { publish: 'fd:bg-success-500', future: 'fd:bg-brand-500', pending: 'fd:bg-warning-500', trash: 'fd:bg-error-500' };
 </script>
 
 <template>
@@ -198,12 +198,12 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 				@expand-all="setExpandAll"
 			/>
 			<Segmented v-model="layout" :options="modes" :label="__('Layout')" size="md" />
-			<Button :href="newUrl" icon="plus" class="max-sm:min-h-11">{{ screen.postType.labels?.new_item ?? __('Add new') }}</Button>
+			<Button :href="newUrl" icon="plus" class="fd:max-sm:min-h-11">{{ screen.postType.labels?.new_item ?? __('Add new') }}</Button>
 		</template>
 	</PageHeader>
 
-	<div class="mt-6">
-		<Notice v-if="list.error.value && mode !== 'calendar'" tone="error" class="mb-4">{{ errorMessage(list.error.value) }}</Notice>
+	<div class="fd:mt-6">
+		<Notice v-if="list.error.value && mode !== 'calendar'" tone="error" class="fd:mb-4">{{ errorMessage(list.error.value) }}</Notice>
 
 		<PostsCalendar v-if="mode === 'calendar'" :rest-base="screen.postType.rest_base" />
 
@@ -214,70 +214,70 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 			positioned: without a positioned ancestor inside the card, `overflow-hidden` does not clip
 			it, and the labels of the rows below the fold stretch the page past the shell.
 		-->
-		<div v-else-if="mode === 'sidebar'" class="flex h-[calc(100dvh-13.5rem)] min-h-[32rem] gap-6">
-			<Card flush class="relative flex w-96 shrink-0 flex-col overflow-hidden" body-class="flex min-h-0 flex-1 flex-col">
-				<div class="flex flex-col gap-3 p-4">
+		<div v-else-if="mode === 'sidebar'" class="fd:flex fd:h-[calc(100dvh-13.5rem)] fd:min-h-[32rem] fd:gap-6">
+			<Card flush class="fd:relative fd:flex fd:w-96 fd:shrink-0 fd:flex-col fd:overflow-hidden" body-class="fd:flex fd:min-h-0 fd:flex-1 fd:flex-col">
+				<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4">
 					<Input v-model="search" type="search" icon="search" :placeholder="searchLabel" :aria-label="searchLabel" />
 					<Tabs v-model="view" :tabs="tabs" variant="pills" :label="__('Views')">
-						<BulkBar v-if="selected.length" :count="selected.length" class="mb-2" @clear="clear">
+						<BulkBar v-if="selected.length" :count="selected.length" class="fd:mb-2" @clear="clear">
 							<IconButton icon="edit" :label="__('Edit')" size="sm" @click="batchOpen = true" />
 							<IconButton icon="trash" :label="__('Delete')" size="sm" @click="askThenRemove(selectedPosts)" />
 						</BulkBar>
-						<div class="flex items-center justify-between text-theme-xs text-ui-muted">
+						<div class="fd:flex fd:items-center fd:justify-between fd:text-theme-xs fd:text-ui-muted">
 							<span>{{ sprintf(__('Page %1$s of %2$s'), String(filters.page), String(pages)) }}</span>
-							<span class="flex items-center gap-1">
+							<span class="fd:flex fd:items-center fd:gap-1">
 								<IconButton icon="chevron-left" :label="__('Previous page')" size="sm" :disabled="filters.page <= 1" @click="page = filters.page - 1" />
 								<IconButton icon="chevron-right" :label="__('Next page')" size="sm" :disabled="filters.page >= pages" @click="page = filters.page + 1" />
 							</span>
 						</div>
 					</Tabs>
 				</div>
-				<div class="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
-					<div v-if="list.isPending.value" class="flex flex-col gap-2"><Skeleton v-for="index in 6" :key="index" height="3.5rem" rounded="card" /></div>
+				<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:px-4 fd:pb-4">
+					<div v-if="list.isPending.value" class="fd:flex fd:flex-col fd:gap-2"><Skeleton v-for="index in 6" :key="index" height="3.5rem" rounded="card" /></div>
 					<EmptyState v-else-if="!rows.length" icon="file-detail" :title="__('Nothing found')" />
-					<ul v-else class="flex flex-col gap-1">
-						<li v-for="post in rows" :key="post.id" :class="['flex items-start gap-3 rounded-xl p-3', current?.id === post.id ? 'bg-ui-primary/10' : 'hover:bg-ui-surface-muted']">
+					<ul v-else class="fd:flex fd:flex-col fd:gap-1">
+						<li v-for="post in rows" :key="post.id" :class="['fd:flex fd:items-start fd:gap-3 fd:rounded-xl fd:p-3', current?.id === post.id ? 'fd:bg-ui-primary/10' : 'fd:hover:bg-ui-surface-muted']">
 							<Checkbox :model-value="isSelected(post.id)" @update:model-value="(value: boolean) => toggle(post.id, value)">
-								<span class="sr-only">{{ sprintf(__('Select %s'), titleOf(post)) }}</span>
+								<span class="fd:sr-only">{{ sprintf(__('Select %s'), titleOf(post)) }}</span>
 							</Checkbox>
-							<button type="button" class="min-w-0 flex-1 text-left" :aria-current="current?.id === post.id ? 'true' : undefined" @click="currentId = post.id">
-								<span class="block truncate text-theme-sm font-medium text-ui-text">{{ titleOf(post) }}</span>
-								<span class="mt-1 flex items-center gap-2 text-theme-xs text-ui-muted">
-									<span :class="['size-1.5 shrink-0 rounded-full', STATUS_DOTS[post.status?.value ?? ''] ?? 'bg-gray-400']" aria-hidden="true" />
-									<span class="truncate">{{ post.status ? htmlToText(post.status.label) : '' }} · {{ htmlToText(String(post.date ?? '')) }}</span>
+							<button type="button" class="fd:min-w-0 fd:flex-1 fd:text-left" :aria-current="current?.id === post.id ? 'true' : undefined" @click="currentId = post.id">
+								<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ titleOf(post) }}</span>
+								<span class="fd:mt-1 fd:flex fd:items-center fd:gap-2 fd:text-theme-xs fd:text-ui-muted">
+									<span :class="['fd:size-1.5 fd:shrink-0 fd:rounded-full', STATUS_DOTS[post.status?.value ?? ''] ?? 'fd:bg-gray-400']" aria-hidden="true" />
+									<span class="fd:truncate">{{ post.status ? htmlToText(post.status.label) : '' }} · {{ htmlToText(String(post.date ?? '')) }}</span>
 								</span>
 							</button>
 						</li>
 					</ul>
 				</div>
 			</Card>
-			<Card flush class="relative min-w-0 flex-1 overflow-hidden" body-class="h-full">
+			<Card flush class="fd:relative fd:min-w-0 fd:flex-1 fd:overflow-hidden" body-class="fd:h-full">
 				<PostPreview :post="current" :statuses="screen.statuses" @status="(status) => current && changeStatus(current, status)" @action="(action) => current && onRowAction(current, action)" />
 			</Card>
 		</div>
 
 		<Card v-else flush>
-			<div class="flex flex-col gap-4 p-4 md:p-5">
+			<div class="fd:flex fd:flex-col fd:gap-4 fd:p-4 fd:md:p-5">
 				<Tabs v-model="view" :tabs="tabs" :label="__('Views')">
-					<div class="flex flex-col gap-3 @container">
-						<div class="flex flex-wrap items-center gap-3">
-							<Input v-model="search" type="search" icon="search" class="w-full sm:w-72" :placeholder="searchLabel" :aria-label="searchLabel" />
+					<div class="fd:flex fd:flex-col fd:gap-3 fd:@container">
+						<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+							<Input v-model="search" type="search" icon="search" class="fd:w-full fd:sm:w-72" :placeholder="searchLabel" :aria-label="searchLabel" />
 							<Spinner v-if="list.isLoading.value && !list.isPending.value" :size="18" :label="__('Loading…')" />
-							<Checkbox v-if="rows.length" v-model="all" :label="__('Select all')" class="sm:ms-auto" />
-							<Button v-if="view === 'trash' && rows.length" variant="outline" icon="trash" class="w-full sm:w-auto max-sm:min-h-11" :loading="emptyTrash.isLoading.value" @click="askThenEmptyTrash">{{ __('Empty trash') }}</Button>
+							<Checkbox v-if="rows.length" v-model="all" :label="__('Select all')" class="fd:sm:ms-auto" />
+							<Button v-if="view === 'trash' && rows.length" variant="outline" icon="trash" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :loading="emptyTrash.isLoading.value" @click="askThenEmptyTrash">{{ __('Empty trash') }}</Button>
 						</div>
 
 						<BulkBar v-if="selected.length" :count="selected.length" @clear="clear">
-							<Button variant="outline" size="sm" icon="edit" class="max-sm:min-h-11" @click="batchOpen = true">{{ __('Edit') }}</Button>
-							<Button variant="outline" size="sm" icon="check-circle" class="max-sm:min-h-11" :loading="bulk.isLoading.value" @click="runBulk(selectedPosts, publish, __('Items published'))">{{ __('Publish') }}</Button>
-							<Button variant="outline" size="sm" icon="copy" class="max-sm:min-h-11" :loading="bulk.isLoading.value" @click="runBulk(selectedPosts, duplicate, __('Items duplicated'))">{{ __('Duplicate') }}</Button>
-							<Button variant="danger" size="sm" icon="trash" class="max-sm:min-h-11" @click="askThenRemove(selectedPosts)">{{ __('Delete') }}</Button>
+							<Button variant="outline" size="sm" icon="edit" class="fd:max-sm:min-h-11" @click="batchOpen = true">{{ __('Edit') }}</Button>
+							<Button variant="outline" size="sm" icon="check-circle" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="runBulk(selectedPosts, publish, __('Items published'))">{{ __('Publish') }}</Button>
+							<Button variant="outline" size="sm" icon="copy" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="runBulk(selectedPosts, duplicate, __('Items duplicated'))">{{ __('Duplicate') }}</Button>
+							<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" @click="askThenRemove(selectedPosts)">{{ __('Delete') }}</Button>
 						</BulkBar>
 
 						<Table :columns="tableColumns" :rows="rows" row-key="id" :loading="list.isPending.value" :caption="title">
 							<template #cell-fd_select="{ row }">
-								<Checkbox :model-value="isSelected(row.id)" class="max-sm:min-h-11 max-sm:items-center" @update:model-value="(value: boolean) => toggle(row.id, value)">
-									<span class="sr-only">{{ sprintf(__('Select %s'), titleOf(row)) }}</span>
+								<Checkbox :model-value="isSelected(row.id)" class="fd:max-sm:min-h-11 fd:max-sm:items-center" @update:model-value="(value: boolean) => toggle(row.id, value)">
+									<span class="fd:sr-only">{{ sprintf(__('Select %s'), titleOf(row)) }}</span>
 								</Checkbox>
 							</template>
 							<template #cell-title="{ row }">
@@ -287,21 +287,21 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 								<PostStatusMenu :post="row" :statuses="screen.statuses" @change="(status) => changeStatus(row, status)" />
 							</template>
 							<template #cell-author="{ row }">
-								<span class="flex items-center gap-2 whitespace-nowrap text-theme-sm">
+								<span class="fd:flex fd:items-center fd:gap-2 fd:whitespace-nowrap fd:text-theme-sm">
 									<Avatar :src="row.author?.avatar_url" :name="row.author?.name ?? ''" :size="24" />
 									{{ row.author?.name ? htmlToText(row.author.name) : __('Unknown author') }}
 								</span>
 							</template>
 							<template #cell-date="{ row }">
-								<span class="whitespace-nowrap text-theme-sm">{{ htmlToText(String(row.date ?? '')) }}</span>
+								<span class="fd:whitespace-nowrap fd:text-theme-sm">{{ htmlToText(String(row.date ?? '')) }}</span>
 							</template>
 							<template v-for="key in customKeys" :key="key" #[`cell-${key}`]="{ row }">
-								<span v-if="termsOf(row, key)?.length === 0" class="text-ui-muted">—</span>
-								<span v-else-if="termsOf(row, key)" class="flex flex-wrap gap-1.5">
-									<a v-for="term in termsOf(row, key)" :key="term.id" :href="term.url" class="whitespace-nowrap rounded-lg border border-ui-border px-2 py-1 text-theme-xs font-medium text-ui-primary hover:bg-ui-surface-muted">{{ htmlToText(term.title) }}</a>
+								<span v-if="termsOf(row, key)?.length === 0" class="fd:text-ui-muted">—</span>
+								<span v-else-if="termsOf(row, key)" class="fd:flex fd:flex-wrap fd:gap-1.5">
+									<a v-for="term in termsOf(row, key)" :key="term.id" :href="term.url" class="fd:whitespace-nowrap fd:rounded-lg fd:border fd:border-ui-border fd:px-2 fd:py-1 fd:text-theme-xs fd:font-medium fd:text-ui-primary fd:hover:bg-ui-surface-muted">{{ htmlToText(term.title) }}</a>
 								</span>
 								<!-- Rendered by WordPress and the plugins on this site, printed as the markup they produced. -->
-								<span v-else class="text-theme-sm" v-html="String(row[key] ?? '')" />
+								<span v-else class="fd:text-theme-sm" v-html="String(row[key] ?? '')" />
 							</template>
 							<template #cell-fd_actions="{ row }">
 								<PostRowMenu :post="row" @select="(action) => onRowAction(row, action)" />
@@ -313,8 +313,8 @@ const STATUS_DOTS: Record<string, string> = { publish: 'bg-success-500', future:
 							</template>
 						</Table>
 
-						<div class="flex flex-wrap items-center justify-between gap-3">
-							<span class="text-theme-sm text-ui-muted">{{ sprintf(__('Page %1$s of %2$s'), String(filters.page), String(pages)) }}</span>
+						<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-3">
+							<span class="fd:text-theme-sm fd:text-ui-muted">{{ sprintf(__('Page %1$s of %2$s'), String(filters.page), String(pages)) }}</span>
 							<Pagination v-model="page" :total-pages="pages" />
 						</div>
 					</div>

@@ -111,7 +111,7 @@ async function save(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Quick edit')">
-		<form id="fd-posts-quick-edit" class="flex flex-col gap-4" @submit.prevent="save">
+		<form id="fd-posts-quick-edit" class="fd:flex fd:flex-col fd:gap-4" @submit.prevent="save">
 			<template v-if="draft">
 				<FormField :label="__('Title')"><Input v-model="draft.title" autofocus /></FormField>
 				<FormField :label="__('Slug')" :hint="__('The part of the address that names this item.')"><Input v-model="draft.slug" :spellcheck="false" autocapitalize="off" /></FormField>
@@ -130,7 +130,7 @@ async function save(): Promise<void> {
 				</FormField>
 			</template>
 			<template v-else-if="source.error.value">
-				<p class="text-theme-sm text-ui-danger">{{ __('This item could not be loaded.') }}</p>
+				<p class="fd:text-theme-sm fd:text-ui-danger">{{ __('This item could not be loaded.') }}</p>
 			</template>
 			<template v-else>
 				<Skeleton v-for="index in 4" :key="index" height="2.75rem" />
@@ -138,8 +138,8 @@ async function save(): Promise<void> {
 		</form>
 
 		<template #footer>
-			<Button variant="outline" class="max-sm:min-h-11" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button type="submit" form="fd-posts-quick-edit" icon="save" class="max-sm:min-h-11" :loading="update.isLoading.value" :disabled="!hasChanges">{{ __('Save changes') }}</Button>
+			<Button variant="outline" class="fd:max-sm:min-h-11" @click="open = false">{{ __('Cancel') }}</Button>
+			<Button type="submit" form="fd-posts-quick-edit" icon="save" class="fd:max-sm:min-h-11" :loading="update.isLoading.value" :disabled="!hasChanges">{{ __('Save changes') }}</Button>
 		</template>
 	</Modal>
 </template>

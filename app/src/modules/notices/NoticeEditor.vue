@@ -91,15 +91,15 @@ function back(): void {
 <template>
 	<PageHeader :title="title" back @back="back">
 		<template v-if="ready" #actions>
-			<Button v-if="!isNew" variant="outline" icon="trash" class="text-ui-danger max-sm:h-11" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete') }}</Button>
-			<Button icon="save" class="max-sm:h-11" :loading="save.isLoading.value" :disabled="!dirty || !draft.title.trim()" @click="submit">{{ __('Save') }}</Button>
+			<Button v-if="!isNew" variant="outline" icon="trash" class="fd:text-ui-danger fd:max-sm:h-11" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete') }}</Button>
+			<Button icon="save" class="fd:max-sm:h-11" :loading="save.isLoading.value" :disabled="!dirty || !draft.title.trim()" @click="submit">{{ __('Save') }}</Button>
 		</template>
 	</PageHeader>
 
-	<div v-if="ready" class="mt-6 grid gap-6 lg:grid-cols-3">
-		<div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+	<div v-if="ready" class="fd:mt-6 fd:grid fd:gap-6 fd:lg:grid-cols-3">
+		<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:lg:col-span-2">
 			<Card>
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Title')" required>
 						<Input v-model="draft.title" />
 					</FormField>
@@ -117,16 +117,16 @@ function back(): void {
 			</Card>
 		</div>
 
-		<div class="flex flex-col gap-6">
+		<div class="fd:flex fd:flex-col fd:gap-6">
 			<Card :title="__('Kind')">
-				<FormField :label="__('Kind')" group class="[&>legend]:sr-only">
+				<FormField :label="__('Kind')" group class="fd:[&>legend]:sr-only">
 					<RadioGroup v-model="draft.notice_type" :options="typeOptions" />
 				</FormField>
 			</Card>
 
 			<Card :title="__('Who sees it')" :description="__('With nothing chosen, everyone sees it.')">
 				<Skeleton v-if="roles.isPending.value" :lines="4" />
-				<div v-else class="flex flex-col gap-3" role="group" :aria-label="__('Who sees it')">
+				<div v-else class="fd:flex fd:flex-col fd:gap-3" role="group" :aria-label="__('Who sees it')">
 					<Checkbox
 						v-for="role in roles.data.value ?? []"
 						:key="role.slug"
@@ -138,7 +138,7 @@ function back(): void {
 			</Card>
 
 			<Card :title="__('Behaviour')">
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<FormField :label="__('Show this notice')" inline>
 						<Switch v-model="draft.active" />
 					</FormField>
@@ -146,31 +146,31 @@ function back(): void {
 						<FormField :label="__('Can be dismissed')" inline>
 							<Switch v-model="draft.dismissible" />
 						</FormField>
-						<p class="mt-1 text-theme-xs text-ui-muted">{{ __('Once dismissed, that person does not see it again.') }}</p>
+						<p class="fd:mt-1 fd:text-theme-xs fd:text-ui-muted">{{ __('Once dismissed, that person does not see it again.') }}</p>
 					</div>
 					<div>
 						<FormField :label="__('Show as a bar on every screen')" inline>
 							<Switch v-model="draft.bar" />
 						</FormField>
-						<p class="mt-1 text-theme-xs text-ui-muted">{{ __('Besides the notifications panel, it runs across the top of the admin until it is dismissed. For what nobody should miss.') }}</p>
+						<p class="fd:mt-1 fd:text-theme-xs fd:text-ui-muted">{{ __('Besides the notifications panel, it runs across the top of the admin until it is dismissed. For what nobody should miss.') }}</p>
 					</div>
 				</div>
 			</Card>
 
 			<Card v-if="!isNew && notice.data.value?.meta?.seen_by?.length" :title="__('Seen by')">
-				<p class="text-theme-sm text-ui-text">{{ notice.data.value.meta.seen_by.length }}</p>
+				<p class="fd:text-theme-sm fd:text-ui-text">{{ notice.data.value.meta.seen_by.length }}</p>
 			</Card>
 		</div>
 	</div>
 
-	<Card v-else-if="notice.error.value || !id" class="mt-6">
+	<Card v-else-if="notice.error.value || !id" class="fd:mt-6">
 		<EmptyState icon="megaphone" :title="__('This notice could not be loaded.')">
 			<Button variant="outline" @click="router.push('/')">{{ __('Back to notices') }}</Button>
 		</EmptyState>
 	</Card>
 
-	<div v-else class="mt-6 flex flex-col gap-4" role="status">
-		<span class="sr-only">{{ __('Loading') }}</span>
+	<div v-else class="fd:mt-6 fd:flex fd:flex-col fd:gap-4" role="status">
+		<span class="fd:sr-only">{{ __('Loading') }}</span>
 		<Skeleton height="20rem" rounded="card" />
 	</div>
 </template>

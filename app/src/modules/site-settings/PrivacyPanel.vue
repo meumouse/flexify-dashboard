@@ -39,14 +39,14 @@ async function create(): Promise<void> {
 
 <template>
 	<Card :title="page ? page.title : __('No privacy policy page yet')" data-testid="privacy-page">
-		<div class="flex flex-col gap-4">
-			<p v-if="page" class="flex flex-wrap items-center gap-2 text-theme-sm text-ui-muted">
+		<div class="fd:flex fd:flex-col fd:gap-4">
+			<p v-if="page" class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:text-theme-sm fd:text-ui-muted">
 				<Badge v-if="page.status !== 'publish'" tone="warning">{{ __('Not published') }}</Badge>
 				{{ page.status === 'publish' ? __('This page is public and linked from the login screen.') : __('Visitors cannot see this page until it is published.') }}
 			</p>
-			<p v-else class="text-theme-sm text-ui-muted">{{ __('Choose a page above, or start from the template WordPress writes for you.') }}</p>
+			<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('Choose a page above, or start from the template WordPress writes for you.') }}</p>
 
-			<div class="flex flex-wrap gap-3">
+			<div class="fd:flex fd:flex-wrap fd:gap-3">
 				<Button v-if="page?.edit_url" variant="outline" icon="edit" :href="page.edit_url">{{ __('Edit page') }}</Button>
 				<Button v-if="page?.view_url" variant="outline" icon="arrow-up-right" :href="page.view_url">{{ page.status === 'publish' ? __('View page') : __('Preview page') }}</Button>
 				<Button variant="outline" icon="plus" :loading="settings.saving" @click="create">{{ __('Create a new page') }}</Button>
@@ -57,7 +57,7 @@ async function create(): Promise<void> {
 	<Card v-if="guide.length" :title="__('Policy guide')" :description="__('Texts WordPress and your plugins suggest for the policy. Read them, adapt them, and paste what applies into the page.')" data-testid="privacy-guide">
 		<Accordion v-for="(section, index) in guide" :key="index" :title="section.source || __('WordPress')">
 			<!-- eslint-disable-next-line vue/no-v-html -- cleaned by safeHtml -->
-			<div class="text-theme-sm text-ui-text [&_a]:text-ui-primary [&_a]:underline [&_li]:ms-5 [&_li]:list-disc [&_p]:mb-3" v-html="safeHtml(section.content)" />
+			<div class="fd:text-theme-sm fd:text-ui-text fd:[&_a]:text-ui-primary fd:[&_a]:underline fd:[&_li]:ms-5 fd:[&_li]:list-disc fd:[&_p]:mb-3" v-html="safeHtml(section.content)" />
 		</Accordion>
 	</Card>
 </template>

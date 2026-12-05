@@ -9,8 +9,8 @@ defineEmits<{ more: [] }>();
 </script>
 
 <template>
-  <div v-if="shown < total" class="flex flex-col items-center gap-2 pt-2 @md:flex-row @md:justify-between" data-fd-component="load-more">
-    <p class="text-theme-sm text-ui-muted" aria-live="polite">{{ sprintf(__('Showing %1$d of %2$d'), shown, total) }}</p>
+  <div v-if="shown < total" class="fd:flex fd:flex-col fd:items-center fd:gap-2 fd:pt-2 fd:@md:flex-row fd:@md:justify-between" data-fd-component="load-more">
+    <p class="fd:text-theme-sm fd:text-ui-muted" aria-live="polite">{{ sprintf(__('Showing %1$d of %2$d'), shown, total) }}</p>
     <Button variant="outline" size="sm" :loading="loading" @click="$emit('more')">{{ label || __('Load more') }}</Button>
   </div>
 </template>

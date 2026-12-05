@@ -95,23 +95,23 @@ const tone = (value: string) => (value === 'failed' ? 'danger' : value === 'comp
 <template>
 	<Notice v-if="actions.error.value" tone="error">{{ errorMessage(actions.error.value) }}</Notice>
 	<Card v-else flush>
-		<div class="flex flex-col gap-3 p-4">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4">
 			<Tabs v-model="tab" :tabs="tabs" :label="__('Action status')" />
-			<div class="w-full sm:max-w-sm">
+			<div class="fd:w-full fd:sm:max-w-sm">
 				<SearchField :model-value="search" :label="__('Search actions')" @update:model-value="(search = $event), (page = 1)" />
 			</div>
 		</div>
-		<div class="border-t border-ui-border">
+		<div class="fd:border-t fd:border-ui-border">
 			<Table :columns="columns" :rows="actions.data.value?.items ?? []" row-key="id" :loading="actions.isPending.value" :caption="__('Scheduled actions')">
 				<template #cell-hook="{ row }">
-					<p class="break-all font-mono text-theme-xs font-medium text-ui-text">{{ row.hook }}</p>
-					<p v-if="row.group" class="text-theme-xs text-ui-muted">{{ row.group }}</p>
-					<p v-if="row.log.length" class="mt-1 text-theme-xs text-ui-muted">{{ row.log[row.log.length - 1] }}</p>
+					<p class="fd:break-all fd:font-mono fd:text-theme-xs fd:font-medium fd:text-ui-text">{{ row.hook }}</p>
+					<p v-if="row.group" class="fd:text-theme-xs fd:text-ui-muted">{{ row.group }}</p>
+					<p v-if="row.log.length" class="fd:mt-1 fd:text-theme-xs fd:text-ui-muted">{{ row.log[row.log.length - 1] }}</p>
 				</template>
 				<template #cell-status="{ row }"><Badge :tone="tone(row.status)">{{ row.status }}</Badge></template>
 				<template #cell-date="{ row }">{{ row.date ? formatDate(row.date, true) : '—' }}</template>
 				<template #cell-actions="{ row }">
-					<div v-if="row.status === 'pending'" class="flex justify-end gap-2">
+					<div v-if="row.status === 'pending'" class="fd:flex fd:justify-end fd:gap-2">
 						<Button size="sm" variant="outline" :loading="busy === row.id" :aria-label="sprintf(__('Run %s now'), row.hook)" @click="act(row, 'run')">{{ __('Run') }}</Button>
 						<Button size="sm" variant="ghost" :disabled="busy === row.id" :aria-label="sprintf(__('Cancel %s'), row.hook)" @click="act(row, 'cancel')">{{ __('Cancel') }}</Button>
 					</div>
@@ -119,7 +119,7 @@ const tone = (value: string) => (value === 'failed' ? 'danger' : value === 'comp
 				<template #empty><EmptyState icon="clock" :title="__('No actions here')" /></template>
 			</Table>
 		</div>
-		<div v-if="(actions.data.value?.totalPages ?? 1) > 1" class="border-t border-ui-border p-4">
+		<div v-if="(actions.data.value?.totalPages ?? 1) > 1" class="fd:border-t fd:border-ui-border fd:p-4">
 			<Pagination v-model="page" :total-pages="actions.data.value?.totalPages ?? 1" />
 		</div>
 	</Card>

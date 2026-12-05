@@ -14,37 +14,37 @@
 @reference "@/assets/css/tailwind.css";
 
 .fd-bar-item > .ab-item {
-	@apply flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-theme-sm whitespace-nowrap text-gray-600 no-underline transition-colors dark:text-gray-400;
+	@apply fd:flex fd:h-9 fd:shrink-0 fd:items-center fd:gap-1.5 fd:rounded-lg fd:px-2.5 fd:text-theme-sm fd:whitespace-nowrap fd:text-gray-600 fd:no-underline fd:transition-colors fd:dark:text-gray-400;
 }
 
 .fd-bar-item:hover > .ab-item,
 .fd-bar-item:has(:focus-visible) > .ab-item {
-	@apply bg-gray-100 text-gray-800 dark:bg-white/5 dark:text-gray-200;
+	@apply fd:bg-gray-100 fd:text-gray-800 fd:dark:bg-white/5 fd:dark:text-gray-200;
 }
 
 .fd-bar-item > .ab-item:focus-visible {
-	@apply outline-2 outline-offset-2 outline-(--fd-ui-color-primary);
+	@apply fd:outline-2 fd:outline-offset-2 fd:outline-(--fd-ui-color-primary);
 }
 
 .fd-bar-item > .ab-item .ab-icon {
-	@apply font-semibold;
+	@apply fd:font-semibold;
 }
 
 .fd-bar-item > .ab-item small {
-	@apply text-theme-xs;
+	@apply fd:text-theme-xs;
 }
 
 /* The top padding is the bridge between item and list: without it the pointer leaves the item on
    its way down, and the list closes before it is reached. */
 .fd-bar-item > .ab-sub-wrapper {
-	@apply absolute start-0 top-full z-50 hidden pt-1;
+	@apply fd:absolute fd:start-0 fd:top-full fd:z-50 fd:hidden fd:pt-1;
 }
 
 /* Keyboard focus, not `:focus-within`: a link clicked with the mouse keeps focus, and the list
    would stay open over the panel the click just opened. */
 .fd-bar-item:hover > .ab-sub-wrapper,
 .fd-bar-item:has(:focus-visible) > .ab-sub-wrapper {
-	@apply block;
+	@apply fd:block;
 }
 
 /* The bar scrolls sideways at every width (clipped, so it never covers the buttons beside it), and a
@@ -65,32 +65,32 @@
 }
 
 .fd-bar-item .ab-submenu {
-	@apply m-0 list-none p-0;
+	@apply fd:m-0 fd:list-none fd:p-0;
 }
 
 .fd-bar-item > .ab-sub-wrapper > .ab-submenu {
-	@apply max-h-[min(70dvh,36rem)] min-w-44 overflow-y-auto overscroll-contain rounded-2xl border border-(--fd-ui-dropdown-border) bg-(--fd-ui-dropdown-bg) p-1 text-(--fd-ui-color-text) shadow-theme-lg;
+	@apply fd:max-h-[min(70dvh,36rem)] fd:min-w-44 fd:overflow-y-auto fd:overscroll-contain fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-1 fd:text-(--fd-ui-color-text) fd:shadow-theme-lg;
 }
 
 .fd-bar-item .ab-submenu li {
-	@apply m-0;
+	@apply fd:m-0;
 }
 
 .fd-bar-item .ab-submenu .ab-item {
-	@apply flex w-full items-center gap-2 rounded-lg px-3 py-2 text-start text-theme-sm whitespace-nowrap text-(--fd-ui-dropdown-item-text) no-underline transition-colors;
+	@apply fd:flex fd:w-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-2 fd:text-start fd:text-theme-sm fd:whitespace-nowrap fd:text-(--fd-ui-dropdown-item-text) fd:no-underline fd:transition-colors;
 }
 
 .fd-bar-item .ab-submenu .ab-item:hover,
 .fd-bar-item .ab-submenu .ab-item:focus-visible {
-	@apply bg-(--fd-ui-dropdown-item-hover-bg) outline-none;
+	@apply fd:bg-(--fd-ui-dropdown-item-hover-bg) fd:outline-none;
 }
 
 /* A deeper level is a flyout in WordPress. In a list this narrow it reads better indented in place. */
 .fd-bar-item .ab-submenu .ab-sub-wrapper .ab-submenu {
-	@apply ps-3;
+	@apply fd:ps-3;
 }
 
 /* Counts a plugin appends to an item (Query Monitor's `.qm-menu-badge`), drawn as Dropdown draws its own. */
 .fd-bar-item .ab-submenu .ab-item [class*='badge'] {
-	@apply ms-auto min-w-6 rounded-full bg-(--fd-ui-nav-count-bg) px-1.5 py-0.5 text-center text-theme-xs tabular-nums text-(--fd-ui-nav-count-text);
+	@apply fd:ms-auto fd:min-w-6 fd:rounded-full fd:bg-(--fd-ui-nav-count-bg) fd:px-1.5 fd:py-0.5 fd:text-center fd:text-theme-xs fd:tabular-nums fd:text-(--fd-ui-nav-count-text);
 }

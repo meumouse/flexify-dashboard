@@ -24,12 +24,12 @@ function set(field: keyof Address, value: string | number): void {
 </script>
 
 <template>
-	<div class="grid gap-4 @container sm:grid-cols-2">
+	<div class="fd:grid fd:gap-4 fd:@container fd:sm:grid-cols-2">
 		<FormField :label="__('First name')"><Input :model-value="address.first_name" autocomplete="off" @update:model-value="set('first_name', $event)" /></FormField>
 		<FormField :label="__('Last name')"><Input :model-value="address.last_name" autocomplete="off" @update:model-value="set('last_name', $event)" /></FormField>
-		<div class="sm:col-span-2"><FormField :label="__('Company')"><Input :model-value="address.company" autocomplete="off" @update:model-value="set('company', $event)" /></FormField></div>
-		<div class="sm:col-span-2"><FormField :label="__('Address line 1')"><Input :model-value="address.address_1" autocomplete="off" @update:model-value="set('address_1', $event)" /></FormField></div>
-		<div class="sm:col-span-2"><FormField :label="__('Address line 2')"><Input :model-value="address.address_2" autocomplete="off" @update:model-value="set('address_2', $event)" /></FormField></div>
+		<div class="fd:sm:col-span-2"><FormField :label="__('Company')"><Input :model-value="address.company" autocomplete="off" @update:model-value="set('company', $event)" /></FormField></div>
+		<div class="fd:sm:col-span-2"><FormField :label="__('Address line 1')"><Input :model-value="address.address_1" autocomplete="off" @update:model-value="set('address_1', $event)" /></FormField></div>
+		<div class="fd:sm:col-span-2"><FormField :label="__('Address line 2')"><Input :model-value="address.address_2" autocomplete="off" @update:model-value="set('address_2', $event)" /></FormField></div>
 		<FormField :label="__('Country / Region')">
 			<!-- The state is a list of the country, so another country empties it. -->
 			<Select :model-value="address.country" :options="countryOptions" :placeholder="__('Select a country')" @update:model-value="address = { ...address, country: $event, state: '' }" />

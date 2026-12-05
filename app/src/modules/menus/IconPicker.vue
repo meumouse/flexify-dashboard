@@ -34,19 +34,19 @@ function choose(name: string): void {
 </script>
 
 <template>
-	<div class="flex flex-wrap items-center gap-2" data-fd-component="icon-picker">
-		<span class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-ui-border text-ui-text">
+	<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2" data-fd-component="icon-picker">
+		<span class="fd:flex fd:size-10 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg fd:border fd:border-ui-border fd:text-ui-text">
 			<AssetIcon v-if="model" :name="model" size="1.375rem" />
-			<span v-else class="text-theme-2xs text-ui-muted">{{ __('Default') }}</span>
+			<span v-else class="fd:text-theme-2xs fd:text-ui-muted">{{ __('Default') }}</span>
 		</span>
-		<span class="min-w-0 truncate font-mono text-theme-xs text-ui-muted">{{ model || __('The one WordPress gives it') }}</span>
+		<span class="fd:min-w-0 fd:truncate fd:font-mono fd:text-theme-xs fd:text-ui-muted">{{ model || __('The one WordPress gives it') }}</span>
 		<Button variant="outline" size="sm" @click="open = true">{{ __('Choose an icon') }}</Button>
 		<Button v-if="model" variant="ghost" size="sm" @click="model = ''">{{ __('Use the default') }}</Button>
 
 		<Modal v-model:open="open" :title="__('Choose an icon')" :description="sprintf(__('For %s'), props.itemLabel)" size="lg">
-			<div class="flex flex-col gap-4">
+			<div class="fd:flex fd:flex-col fd:gap-4">
 				<Input v-model="search" type="search" icon="search" :aria-label="__('Search icons')" :placeholder="__('Search icons')" autofocus />
-				<ul class="grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-1" :aria-label="__('Icons')">
+				<ul class="fd:grid fd:grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] fd:gap-1" :aria-label="__('Icons')">
 					<li v-for="name in names" :key="name">
 						<button
 							type="button"
@@ -54,8 +54,8 @@ function choose(name: string): void {
 							:aria-pressed="model === name"
 							:title="name"
 							:class="[
-								'flex size-12 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-ui-primary',
-								model === name ? 'bg-ui-primary text-ui-primary-contrast' : 'text-ui-text hover:bg-ui-surface-muted',
+								'fd:flex fd:size-12 fd:items-center fd:justify-center fd:rounded-lg fd:transition-colors fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary',
+								model === name ? 'fd:bg-ui-primary fd:text-ui-primary-contrast' : 'fd:text-ui-text fd:hover:bg-ui-surface-muted',
 							]"
 							@click="choose(name)"
 						>
@@ -63,7 +63,7 @@ function choose(name: string): void {
 						</button>
 					</li>
 				</ul>
-				<p v-if="!names.length" class="text-theme-sm text-ui-muted">{{ __('No icon has that name.') }}</p>
+				<p v-if="!names.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No icon has that name.') }}</p>
 			</div>
 		</Modal>
 	</div>

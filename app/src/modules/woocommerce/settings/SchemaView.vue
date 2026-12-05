@@ -49,11 +49,11 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-	<form class="flex flex-col gap-6" novalidate @submit.prevent="save">
+	<form class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 		<Notice v-for="error in settings.errors" :key="error" tone="error">{{ error }}</Notice>
 
 		<Card v-for="group in groups" :key="group.id" :title="group.title || undefined" :description="group.description ? group.description.replace(/<[^>]+>/g, '') : undefined">
-			<div class="flex flex-col gap-5">
+			<div class="fd:flex fd:flex-col fd:gap-5">
 				<SettingsField
 					v-for="field in group.fields"
 					:key="field.id"

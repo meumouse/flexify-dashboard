@@ -16,19 +16,19 @@ const sections = computed(() => Object.entries(widget.data.value?.sections ?? {}
 	<CardState v-if="widget.isLoading.value" state="loading" />
 	<CardState v-else-if="widget.error.value || !widget.data.value?.plugin?.version" state="empty" icon="search" :message="__('Rank Math is not available on this site.')" />
 	<CardState v-else-if="!sections.length" state="empty" icon="search" :message="__('No Rank Math sections are enabled.')" />
-	<div v-else class="grid gap-5 @2xl:grid-cols-2 @5xl:grid-cols-3">
+	<div v-else class="fd:grid fd:gap-5 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3">
 		<section v-for="[key, section] in sections" :key="key">
-			<div class="mb-3 flex items-start justify-between gap-3">
-				<div class="min-w-0">
-					<h4 class="truncate text-theme-sm font-semibold text-gray-900 dark:text-gray-100">{{ section.title ?? key }}</h4>
-					<p v-if="section.subtitle" class="truncate text-theme-xs text-gray-500 dark:text-gray-400">{{ section.subtitle }}</p>
+			<div class="fd:mb-3 fd:flex fd:items-start fd:justify-between fd:gap-3">
+				<div class="fd:min-w-0">
+					<h4 class="fd:truncate fd:text-theme-sm fd:font-semibold fd:text-gray-900 fd:dark:text-gray-100">{{ section.title ?? key }}</h4>
+					<p v-if="section.subtitle" class="fd:truncate fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">{{ section.subtitle }}</p>
 				</div>
-				<a v-if="section.report_url" :href="section.report_url" class="shrink-0 text-theme-xs font-medium text-ui-primary hover:underline">{{ section.view_report_label ?? __('View report') }}</a>
+				<a v-if="section.report_url" :href="section.report_url" class="fd:shrink-0 fd:text-theme-xs fd:font-medium fd:text-ui-primary fd:hover:underline">{{ section.view_report_label ?? __('View report') }}</a>
 			</div>
-			<dl class="grid gap-2 text-theme-sm">
-				<div v-for="item in section.items ?? []" :key="item.label" class="flex justify-between gap-4">
-					<dt class="truncate text-gray-500 dark:text-gray-400">{{ item.label }}</dt>
-					<dd class="shrink-0 font-medium text-gray-800 dark:text-white/90">{{ item.value }}</dd>
+			<dl class="fd:grid fd:gap-2 fd:text-theme-sm">
+				<div v-for="item in section.items ?? []" :key="item.label" class="fd:flex fd:justify-between fd:gap-4">
+					<dt class="fd:truncate fd:text-gray-500 fd:dark:text-gray-400">{{ item.label }}</dt>
+					<dd class="fd:shrink-0 fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ item.value }}</dd>
 				</div>
 			</dl>
 		</section>

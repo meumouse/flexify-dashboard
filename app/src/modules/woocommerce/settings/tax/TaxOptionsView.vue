@@ -6,7 +6,7 @@ import TaxClasses from './TaxClasses.vue';
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<SchemaView />
 		<TaxClasses />
 	</div>

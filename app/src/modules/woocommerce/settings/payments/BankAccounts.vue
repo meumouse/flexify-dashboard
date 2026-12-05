@@ -75,16 +75,16 @@ async function save(): Promise<void> {
 		</template>
 
 		<Skeleton v-if="accounts.isPending.value" height="8rem" />
-		<form v-else class="flex flex-col gap-4" novalidate @submit.prevent="save">
-			<p v-if="!rows.length" class="text-theme-sm text-ui-muted">{{ __('No bank account yet.') }}</p>
-			<fieldset v-for="(row, index) in rows" :key="index" class="rounded-xl border border-ui-border p-4">
-				<legend class="px-1 text-theme-sm font-medium text-ui-text">{{ sprintf(__('Account %d'), index + 1) }}</legend>
-				<div class="grid gap-4 sm:grid-cols-2">
+		<form v-else class="fd:flex fd:flex-col fd:gap-4" novalidate @submit.prevent="save">
+			<p v-if="!rows.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No bank account yet.') }}</p>
+			<fieldset v-for="(row, index) in rows" :key="index" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+				<legend class="fd:px-1 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ sprintf(__('Account %d'), index + 1) }}</legend>
+				<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 					<FormField v-for="field in FIELDS" :key="field.key" :label="field.label">
 						<Input v-model="row[field.key]" />
 					</FormField>
 				</div>
-				<div class="mt-3 flex justify-end">
+				<div class="fd:mt-3 fd:flex fd:justify-end">
 					<IconButton icon="trash" variant="ghost" :label="sprintf(__('Remove account %d'), index + 1)" @click="rows.splice(index, 1)" />
 				</div>
 			</fieldset>

@@ -99,8 +99,8 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
 
 <template>
   <nav :aria-label="label" data-fd-component="nav-menu">
-    <ul v-if="orientation === 'horizontal'" class="flex flex-row gap-1 overflow-x-auto pb-1">
-      <li v-for="item in flat" :key="item.id" class="shrink-0">
+    <ul v-if="orientation === 'horizontal'" class="fd:flex fd:flex-row fd:gap-1 fd:overflow-x-auto fd:pb-1">
+      <li v-for="item in flat" :key="item.id" class="fd:shrink-0">
         <NavItem
           :label="item.label"
           :to="item.to"
@@ -117,7 +117,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
       </li>
     </ul>
 
-    <div v-else class="flex flex-col">
+    <div v-else class="fd:flex fd:flex-col">
       <div
         v-for="(section, index) in sections"
         :key="`${index}-${section.title}`"
@@ -126,24 +126,24 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
         :aria-label="section.title && (variant === 'icons' || !groups) ? section.title : undefined"
         :class="
           variant === 'divided'
-            ? index > 0 ? 'border-t border-(--fd-ui-nav-group-divider)' : ''
-            : index > 0 ? (variant === 'icons' ? 'mt-2 border-t border-(--fd-ui-nav-group-divider) pt-2' : section.title && groups ? 'mt-4' : 'mt-1') : ''
+            ? index > 0 ? 'fd:border-t fd:border-(--fd-ui-nav-group-divider)' : ''
+            : index > 0 ? (variant === 'icons' ? 'fd:mt-2 fd:border-t fd:border-(--fd-ui-nav-group-divider) fd:pt-2' : section.title && groups ? 'fd:mt-4' : 'fd:mt-1') : ''
         "
       >
         <p
           v-if="section.title && groups && variant !== 'icons'"
           :id="`${uid}-group-${index}`"
 :class="[
-            'text-theme-xs font-semibold uppercase tracking-wider text-(--fd-ui-nav-group-text)',
-            variant === 'divided' ? 'border-b border-(--fd-ui-nav-group-divider) bg-(--fd-ui-nav-group-bg) px-5 py-3' : 'px-3 pb-2',
+            'fd:text-theme-xs fd:font-semibold fd:uppercase fd:tracking-wider fd:text-(--fd-ui-nav-group-text)',
+            variant === 'divided' ? 'fd:border-b fd:border-(--fd-ui-nav-group-divider) fd:bg-(--fd-ui-nav-group-bg) fd:px-5 fd:py-3' : 'fd:px-3 fd:pb-2',
           ]"
           data-fd-component="nav-group"
         >
           {{ section.title }}
         </p>
-        <ul :class="['flex flex-col', variant === 'divided' ? 'divide-y divide-(--fd-ui-nav-group-divider)' : 'gap-1', variant === 'icons' ? 'items-center' : '']">
+        <ul :class="['fd:flex fd:flex-col', variant === 'divided' ? 'fd:divide-y fd:divide-(--fd-ui-nav-group-divider)' : 'fd:gap-1', variant === 'icons' ? 'fd:items-center' : '']">
           <li v-for="item in section.items" :key="item.id">
-            <div class="relative">
+            <div class="fd:relative">
               <NavItem
                 :label="item.label"
                 :to="item.to"
@@ -157,7 +157,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
                 :branch-active="isBranchActive(item)"
                 :variant="variant"
                 :css-class="item.cssClass"
-                :class="item.children?.length && variant !== 'icons' ? 'pr-11' : ''"
+                :class="item.children?.length && variant !== 'icons' ? 'fd:pr-11' : ''"
               />
               <button
                 v-if="item.children?.length && variant !== 'icons'"
@@ -165,13 +165,13 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
                 :aria-expanded="expanded.has(item.id)"
                 :aria-controls="`${uid}-sub-${item.id}`"
                 :aria-label="sprintf(expanded.has(item.id) ? __('Collapse %s') : __('Expand %s'), item.label)"
-                class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-lg text-(--fd-ui-nav-item-text) transition-colors hover:text-(--fd-ui-nav-item-hover-text) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary"
+                class="fd:absolute fd:inset-y-0 fd:right-0 fd:flex fd:w-11 fd:items-center fd:justify-center fd:rounded-lg fd:text-(--fd-ui-nav-item-text) fd:transition-colors fd:hover:text-(--fd-ui-nav-item-hover-text) fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary"
                 @click="toggle(item.id)"
               >
-                <Icon icon="chevron-down" :size="18" :class="['transition-transform duration-(--fd-ui-duration)', expanded.has(item.id) ? 'rotate-180' : '']" />
+                <Icon icon="chevron-down" :size="18" :class="['fd:transition-transform fd:duration-(--fd-ui-duration)', expanded.has(item.id) ? 'fd:rotate-180' : '']" />
               </button>
             </div>
-            <ul v-if="item.children?.length && variant !== 'icons'" v-show="expanded.has(item.id)" :id="`${uid}-sub-${item.id}`" :class="['flex flex-col', variant === 'divided' ? 'border-t border-(--fd-ui-nav-group-divider)' : 'mt-1 gap-0.5']">
+            <ul v-if="item.children?.length && variant !== 'icons'" v-show="expanded.has(item.id)" :id="`${uid}-sub-${item.id}`" :class="['fd:flex fd:flex-col', variant === 'divided' ? 'fd:border-t fd:border-(--fd-ui-nav-group-divider)' : 'fd:mt-1 fd:gap-0.5']">
               <li v-for="child in item.children" :key="child.id">
                 <NavItem
                   :label="child.label"

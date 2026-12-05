@@ -27,7 +27,7 @@ function update(patch: Partial<{ number: string; unit: string }>): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2 sm:flex-row">
+	<div class="fd:flex fd:flex-col fd:gap-2 fd:sm:flex-row">
 		<Input
 			:model-value="value.number"
 			type="number"
@@ -36,7 +36,7 @@ function update(patch: Partial<{ number: string; unit: string }>): void {
 			inputmode="numeric"
 			:placeholder="field.placeholder ?? __('N/A')"
 			:disabled="field.disabled"
-			class="w-full sm:w-32"
+			class="fd:w-full fd:sm:w-32"
 			@update:model-value="update({ number: String($event) })"
 		/>
 		<Select
@@ -44,7 +44,7 @@ function update(patch: Partial<{ number: string; unit: string }>): void {
 			:options="units"
 			:aria-label="__('Unit of time')"
 			:disabled="field.disabled"
-			class="w-full sm:w-40"
+			class="fd:w-full fd:sm:w-40"
 			@update:model-value="update({ unit: $event })"
 		/>
 	</div>

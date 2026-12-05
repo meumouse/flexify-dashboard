@@ -40,7 +40,7 @@ const value = computed<DateRangeValue>({
 </script>
 
 <template>
-	<div class="w-full sm:w-auto">
+	<div class="fd:w-full fd:sm:w-auto">
 		<DateRangePicker v-model="value" :presets="presets" :max="today" align="end" :aria-label="__('Period')" />
 	</div>
 </template>

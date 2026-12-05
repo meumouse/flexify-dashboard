@@ -151,23 +151,23 @@ async function exportCsv(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<Notice v-if="current.error.value" tone="error">{{ errorMessage(current.error.value) }}</Notice>
 
-		<ul class="grid grid-cols-2 gap-3 @3xl:grid-cols-4" :aria-label="__('Totals')">
+		<ul class="fd:grid fd:grid-cols-2 fd:gap-3 fd:@3xl:grid-cols-4" :aria-label="__('Totals')">
 			<li v-for="tile in tiles" :key="tile.key">
 				<button
 					type="button"
 					:aria-pressed="metric === tile.key"
 					:class="[
-						'flex h-full w-full flex-col items-start gap-1 rounded-2xl border bg-(--fd-ui-card-bg) p-4 text-left transition-colors',
-						metric === tile.key ? 'border-ui-primary' : 'border-(--fd-ui-card-border) hover:border-ui-primary/50',
+						'fd:flex fd:h-full fd:w-full fd:flex-col fd:items-start fd:gap-1 fd:rounded-2xl fd:border fd:bg-(--fd-ui-card-bg) fd:p-4 fd:text-left fd:transition-colors',
+						metric === tile.key ? 'fd:border-ui-primary' : 'fd:border-(--fd-ui-card-border) fd:hover:border-ui-primary/50',
 					]"
 					@click="metric = tile.key"
 				>
-					<span class="text-theme-xs text-ui-muted">{{ tile.label }}</span>
+					<span class="fd:text-theme-xs fd:text-ui-muted">{{ tile.label }}</span>
 					<Skeleton v-if="current.isPending.value" width="6rem" />
-					<span v-else class="text-theme-lg font-semibold tabular-nums text-ui-text">{{ format(tile.value, tile.format) }}</span>
+					<span v-else class="fd:text-theme-lg fd:font-semibold fd:tabular-nums fd:text-ui-text">{{ format(tile.value, tile.format) }}</span>
 					<TrendBadge v-if="!compared.isPending.value" :value="tile.change" :inverse="tile.inverse" />
 				</button>
 			</li>
@@ -187,21 +187,21 @@ async function exportCsv(): Promise<void> {
 		</Card>
 
 		<Card flush>
-			<div class="flex flex-wrap items-center gap-3 p-4">
-				<h2 class="font-semibold text-ui-text">{{ report.label }}</h2>
-				<div class="ms-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-					<Select v-if="sortOptions.length" v-model="sort" :options="sortOptions" :aria-label="__('Sort')" class="w-full sm:w-64" />
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:p-4">
+				<h2 class="fd:font-semibold fd:text-ui-text">{{ report.label }}</h2>
+				<div class="fd:ms-auto fd:flex fd:w-full fd:flex-col fd:gap-2 fd:sm:w-auto fd:sm:flex-row">
+					<Select v-if="sortOptions.length" v-model="sort" :options="sortOptions" :aria-label="__('Sort')" class="fd:w-full fd:sm:w-64" />
 					<Button variant="outline" icon="arrow-in-down-square-half" :loading="exporting" @click="exportCsv">{{ __('Download CSV') }}</Button>
 				</div>
 			</div>
-			<div class="border-t border-ui-border">
+			<div class="fd:border-t fd:border-ui-border">
 				<Table :columns="columns" :rows="tableRows" row-key="_key" :loading="tableLoading" :error="tableError" :caption="report.label">
 					<template #empty>
 						<EmptyState icon="bar-chart" :title="__('Nothing in this period')" />
 					</template>
 				</Table>
 			</div>
-			<div v-if="totalPages > 1" class="border-t border-ui-border p-4">
+			<div v-if="totalPages > 1" class="fd:border-t fd:border-ui-border fd:p-4">
 				<Pagination v-model="page" :total-pages="totalPages" />
 			</div>
 		</Card>

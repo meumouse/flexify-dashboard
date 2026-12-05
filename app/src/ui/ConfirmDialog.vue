@@ -15,7 +15,7 @@ defineEmits<{ confirm: [] }>();
 
 <template>
   <Modal v-model:open="open" :title="title" size="sm" :persistent="loading">
-    <p v-if="message" class="text-theme-sm text-ui-muted">{{ message }}</p>
+    <p v-if="message" class="fd:text-theme-sm fd:text-ui-muted">{{ message }}</p>
     <slot />
     <template #footer>
       <!-- In a destructive confirmation the safe action takes the focus (modern-web-guidance, dialog). -->

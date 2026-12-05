@@ -241,7 +241,7 @@ const columns = computed<TableColumn[]>(() => [
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Subscriptions')" :description="__('Recurring purchases, their schedule and their renewals.')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_subscriptions">{{ __('Classic screen') }}</Button>
@@ -253,7 +253,7 @@ const columns = computed<TableColumn[]>(() => [
 
 		<Notice v-if="subscriptions?.site.duplicate" tone="warning" :title="__('This site is a copy of the live store')">
 			<p>{{ sprintf(__('WooCommerce Subscriptions found the store at %s. Here it renews every subscription manually and sends no e-mails, so no customer is charged from this copy.'), subscriptions.site.live_url) }}</p>
-			<div v-if="subscriptions.site.actions?.update" class="mt-3 flex flex-wrap gap-2">
+			<div v-if="subscriptions.site.actions?.update" class="fd:mt-3 fd:flex fd:flex-wrap fd:gap-2">
 				<Button size="sm" variant="outline" :href="subscriptions.site.actions.ignore">{{ __('Keep renewals manual') }}</Button>
 				<Button size="sm" :href="subscriptions.site.actions.update">{{ __('This is the live store: renew automatically') }}</Button>
 			</div>
@@ -285,7 +285,7 @@ const columns = computed<TableColumn[]>(() => [
 				/>
 			</template>
 			<template #tools>
-				<div class="w-full @xl:w-60"><Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" /></div>
+				<div class="fd:w-full fd:@xl:w-60"><Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" /></div>
 			</template>
 			<template #filters>
 				<FormField :label="__('Next payment')">
@@ -313,48 +313,48 @@ const columns = computed<TableColumn[]>(() => [
 				</Button>
 			</template>
 
-			<div v-if="rows.length || firstLoad" class="flex items-center gap-3 px-4 pt-3 @3xl:px-5">
+			<div v-if="rows.length || firstLoad" class="fd:flex fd:items-center fd:gap-3 fd:px-4 fd:pt-3 fd:@3xl:px-5">
 				<Checkbox v-model="allSelected" :label="__('Select all on this page')" :disabled="!rows.length" />
 			</div>
 
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="firstLoad" :error="list.error.value" :caption="__('Subscriptions')">
 				<template #cell-select="{ row }">
 					<Checkbox :model-value="selected.includes(row.id)" @update:model-value="toggleRow(row.id, $event)">
-						<span class="sr-only">{{ sprintf(__('Select subscription #%s'), row.number) }}</span>
+						<span class="fd:sr-only">{{ sprintf(__('Select subscription #%s'), row.number) }}</span>
 					</Checkbox>
 				</template>
 				<template #cell-subscription="{ row }">
-					<span class="flex min-w-0 flex-col">
-						<RouterLink :to="`/subscription/${row.id}`" class="inline-flex min-h-8 items-center font-medium text-ui-text hover:text-ui-primary">#{{ row.number }}</RouterLink>
-						<span class="truncate text-theme-xs text-ui-muted">{{ row.customer.name || row.customer.email || __('Guest') }}</span>
+					<span class="fd:flex fd:min-w-0 fd:flex-col">
+						<RouterLink :to="`/subscription/${row.id}`" class="fd:inline-flex fd:min-h-8 fd:items-center fd:font-medium fd:text-ui-text fd:hover:text-ui-primary">#{{ row.number }}</RouterLink>
+						<span class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.customer.name || row.customer.email || __('Guest') }}</span>
 					</span>
 				</template>
 				<template #cell-status="{ row }">
 					<Badge :tone="subscriptionStatusTone(row.status)">{{ statusLabel(row.status) }}</Badge>
 				</template>
 				<template #cell-items="{ row }">
-					<span class="block max-w-64 truncate">{{ itemsSummary(row.items, __('+%d more')) || '—' }}</span>
+					<span class="fd:block fd:max-w-64 fd:truncate">{{ itemsSummary(row.items, __('+%d more')) || '—' }}</span>
 				</template>
 				<template #cell-total="{ row }">
-					<span class="inline-flex flex-col items-end whitespace-nowrap">
-						<span class="font-medium text-ui-text">{{ row.recurring || woo.price(row.total) }}</span>
-						<span class="text-theme-xs text-ui-muted">{{ row.payment_method_title }}</span>
+					<span class="fd:inline-flex fd:flex-col fd:items-end fd:whitespace-nowrap">
+						<span class="fd:font-medium fd:text-ui-text">{{ row.recurring || woo.price(row.total) }}</span>
+						<span class="fd:text-theme-xs fd:text-ui-muted">{{ row.payment_method_title }}</span>
 					</span>
 				</template>
 				<template #cell-start="{ row }">
-					<span class="whitespace-nowrap">{{ formatDate(row.dates.start) || '—' }}</span>
+					<span class="fd:whitespace-nowrap">{{ formatDate(row.dates.start) || '—' }}</span>
 				</template>
 				<template #cell-next_payment="{ row }">
-					<span class="inline-flex flex-col whitespace-nowrap">
+					<span class="fd:inline-flex fd:flex-col fd:whitespace-nowrap">
 						<span>{{ formatDate(row.dates.next_payment) || '—' }}</span>
 						<Badge v-if="row.overdue" tone="danger">{{ __('Overdue') }}</Badge>
 					</span>
 				</template>
 				<template #cell-end="{ row }">
-					<span class="whitespace-nowrap">{{ formatDate(row.dates.end) || __('When cancelled') }}</span>
+					<span class="fd:whitespace-nowrap">{{ formatDate(row.dates.end) || __('When cancelled') }}</span>
 				</template>
 				<template #cell-orders="{ row }">
-					<span class="tabular-nums">{{ row.orders.toLocaleString() }}</span>
+					<span class="fd:tabular-nums">{{ row.orders.toLocaleString() }}</span>
 				</template>
 				<template #cell-actions="{ row }">
 					<Dropdown :items="rowActions(row)" :label="sprintf(__('Actions for subscription #%s'), row.number)" sheet @select="onRowAction(row, $event)">

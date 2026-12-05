@@ -73,7 +73,7 @@ describe('NavMenu', () => {
   it('keeps the labels for assistive technology in the icon rail', () => {
     const wrapper = render({ variant: 'icons' });
 
-    expect(wrapper.findAll('.sr-only').map((label) => label.text())).toContain('Orders');
+    expect(wrapper.findAll('.fd\\:sr-only').map((label) => label.text())).toContain('Orders');
     expect(wrapper.find('button[aria-expanded]').exists()).toBe(false);
   });
 });

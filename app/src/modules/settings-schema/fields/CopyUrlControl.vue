@@ -17,9 +17,9 @@ const regenerateUrl = computed(() => String(props.field.customAttributes?.['data
 </script>
 
 <template>
-	<div class="flex flex-col items-start gap-3">
+	<div class="fd:flex fd:flex-col fd:items-start fd:gap-3">
 		<CopyValue v-if="url" :value="url" :label="field.label" />
-		<p v-else class="text-theme-sm text-ui-muted">{{ __('Save the settings to create the address.') }}</p>
+		<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('Save the settings to create the address.') }}</p>
 		<Button v-if="regenerateUrl" variant="outline" size="sm" icon="refresh-cw" :href="regenerateUrl">{{ __('Create a new address') }}</Button>
 	</div>
 </template>

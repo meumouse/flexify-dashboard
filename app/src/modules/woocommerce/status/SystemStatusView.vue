@@ -129,14 +129,14 @@ async function copy(): Promise<void> {
 <template>
 	<Notice v-if="status.error.value" tone="error">{{ errorMessage(status.error.value) }}</Notice>
 	<Skeleton v-else-if="status.isPending.value" height="24rem" rounded="card" />
-	<div v-else class="flex flex-col gap-6">
+	<div v-else class="fd:flex fd:flex-col fd:gap-6">
 		<Card>
-			<div class="flex flex-wrap items-center gap-3">
-				<p class="min-w-0 flex-1 text-theme-sm text-ui-muted">{{ __('Paste this report when you ask for support: it says where and how the store runs.') }}</p>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+				<p class="fd:min-w-0 fd:flex-1 fd:text-theme-sm fd:text-ui-muted">{{ __('Paste this report when you ask for support: it says where and how the store runs.') }}</p>
 				<Button icon="copy" @click="copy">{{ __('Copy for support') }}</Button>
 			</div>
 		</Card>
-		<div class="grid gap-6 @5xl:grid-cols-2">
+		<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-2">
 			<Card v-for="section in sections" :key="section.title" :title="section.title">
 				<DescriptionList :items="section.rows" :columns="2" />
 			</Card>

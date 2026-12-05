@@ -63,9 +63,9 @@ function submit(): void {
 </script>
 
 <template>
-	<div class="grid gap-6 lg:grid-cols-3">
-		<Card :title="__('Profile')" :class="self ? 'lg:col-span-3' : 'lg:col-span-2'">
-			<form id="fd-user-profile" class="grid gap-4 sm:grid-cols-2" @submit.prevent="dirty && submit()">
+	<div class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
+		<Card :title="__('Profile')" :class="self ? 'fd:lg:col-span-3' : 'fd:lg:col-span-2'">
+			<form id="fd-user-profile" class="fd:grid fd:gap-4 fd:sm:grid-cols-2" @submit.prevent="dirty && submit()">
 				<FormField :label="__('First name')">
 					<Input v-model="form.first_name" autocomplete="off" />
 				</FormField>
@@ -84,19 +84,19 @@ function submit(): void {
 				<FormField v-if="screen.locales.length > 2" :label="__('Language')" :hint="__('The language this user reads the admin in.')">
 					<Select v-model="form.locale" :options="screen.locales" />
 				</FormField>
-				<FormField :label="__('Biography')" class="sm:col-span-2">
+				<FormField :label="__('Biography')" class="fd:sm:col-span-2">
 					<Textarea v-model="form.description" :rows="4" />
 				</FormField>
 			</form>
 
 			<template #footer>
-				<Button type="submit" form="fd-user-profile" icon="save" :loading="save.isLoading.value" :disabled="!dirty" class="max-sm:h-11 max-sm:w-full">{{ __('Save changes') }}</Button>
+				<Button type="submit" form="fd-user-profile" icon="save" :loading="save.isLoading.value" :disabled="!dirty" class="fd:max-sm:h-11 fd:max-sm:w-full">{{ __('Save changes') }}</Button>
 			</template>
 		</Card>
 
 		<Card v-if="!self" :title="__('Roles')">
 			<Skeleton v-if="roles.isPending.value" :lines="4" />
-			<div v-else class="flex flex-col gap-3" role="group" :aria-label="__('Roles')">
+			<div v-else class="fd:flex fd:flex-col fd:gap-3" role="group" :aria-label="__('Roles')">
 				<Checkbox
 					v-for="role in roles.data.value ?? []"
 					:key="role.slug"

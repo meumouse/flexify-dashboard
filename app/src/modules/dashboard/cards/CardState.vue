@@ -20,12 +20,12 @@ withDefaults(
 </script>
 
 <template>
-	<div v-if="state === 'loading'" class="grid gap-3" role="status" aria-busy="true">
-		<span class="sr-only">{{ __('Loading') }}</span>
+	<div v-if="state === 'loading'" class="fd:grid fd:gap-3" role="status" aria-busy="true">
+		<span class="fd:sr-only">{{ __('Loading') }}</span>
 		<Skeleton v-for="row in rows" :key="row" height="2.5rem" rounded="control" />
 	</div>
-	<div v-else class="py-8 text-center" :role="state === 'error' ? 'alert' : undefined">
-		<Icon :icon="state === 'error' ? 'alert-circle' : icon" :size="32" class="mx-auto mb-3 text-gray-300 dark:text-gray-600" />
-		<p class="text-theme-sm text-gray-500 dark:text-gray-400">{{ message || (state === 'error' ? __('Could not load this card.') : '') }}</p>
+	<div v-else class="fd:py-8 fd:text-center" :role="state === 'error' ? 'alert' : undefined">
+		<Icon :icon="state === 'error' ? 'alert-circle' : icon" :size="32" class="fd:mx-auto fd:mb-3 fd:text-gray-300 fd:dark:text-gray-600" />
+		<p class="fd:text-theme-sm fd:text-gray-500 fd:dark:text-gray-400">{{ message || (state === 'error' ? __('Could not load this card.') : '') }}</p>
 	</div>
 </template>

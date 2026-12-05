@@ -104,29 +104,29 @@ async function save(variation: Variation): Promise<void> {
 
 <template>
 	<SidePanel v-model:open="open" :title="product ? sprintf(__('Variations of %s'), htmlToText(product.name)) : __('Variations')" width="min(44rem, 94vw)">
-		<div class="mb-4 flex items-center justify-between gap-2">
-			<p v-if="!query.error.value || variations.length" class="text-theme-sm text-ui-muted">{{ sprintf(__('%d variations'), variations.length) }}</p>
+		<div class="fd:mb-4 fd:flex fd:items-center fd:justify-between fd:gap-2">
+			<p v-if="!query.error.value || variations.length" class="fd:text-theme-sm fd:text-ui-muted">{{ sprintf(__('%d variations'), variations.length) }}</p>
 			<Button variant="ghost" size="sm" icon="refresh-cw" :disabled="query.isLoading.value" @click="query.refetch()">{{ __('Reload') }}</Button>
 		</div>
 
 		<Skeleton v-if="query.isPending.value" :lines="3" height="3rem" />
 		<!-- A failed load is not a product without variations; the Reload button above tries again. -->
 		<Notice v-else-if="query.error.value && !variations.length" tone="error">{{ errorMessage(query.error.value) }}</Notice>
-		<p v-else-if="!variations.length" class="text-theme-sm text-ui-muted">{{ __('This product has no variations.') }}</p>
-		<ul v-else class="flex flex-col gap-3" :aria-label="__('Variations')">
-			<li v-for="variation in variations" :key="variation.id" class="rounded-xl border border-ui-border p-3 @container">
+		<p v-else-if="!variations.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('This product has no variations.') }}</p>
+		<ul v-else class="fd:flex fd:flex-col fd:gap-3" :aria-label="__('Variations')">
+			<li v-for="variation in variations" :key="variation.id" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-3 fd:@container">
 				<template v-if="drafts[variation.id]">
-					<div class="flex items-center gap-3">
-						<Thumb :src="variation.image?.src" size="size-10" />
-						<div class="min-w-0 flex-1">
-							<h2 class="truncate text-theme-sm font-medium text-ui-text">{{ attributesLabel(variation) }}</h2>
-							<p class="text-theme-xs text-ui-muted">
+					<div class="fd:flex fd:items-center fd:gap-3">
+						<Thumb :src="variation.image?.src" size="fd:size-10" />
+						<div class="fd:min-w-0 fd:flex-1">
+							<h2 class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ attributesLabel(variation) }}</h2>
+							<p class="fd:text-theme-xs fd:text-ui-muted">
 								<span v-if="variation.sku">{{ __('SKU') }}: {{ variation.sku }} · </span>{{ woo.price(variation.price) || '—' }}
 							</p>
 						</div>
 						<Badge v-if="!variation.manage_stock" :tone="stockTone(variation)">{{ stockLabel(variation.stock_status) }}</Badge>
 					</div>
-					<div class="mt-3 grid grid-cols-2 items-end gap-3 @lg:grid-cols-[1fr_1fr_1fr_auto]">
+					<div class="fd:mt-3 fd:grid fd:grid-cols-2 fd:items-end fd:gap-3 fd:@lg:grid-cols-[1fr_1fr_1fr_auto]">
 						<FormField :label="`${__('Regular price')} (${woo.currency.symbol})`">
 							<Input v-model="drafts[variation.id].regular_price" inputmode="decimal" />
 						</FormField>
@@ -140,7 +140,7 @@ async function save(variation: Variation): Promise<void> {
 							:variant="isDirty(variation) ? 'primary' : 'outline'"
 							:disabled="!isDirty(variation)"
 							:loading="savingId === variation.id"
-							class="col-span-2 @lg:col-span-1"
+							class="fd:col-span-2 fd:@lg:col-span-1"
 							@click="save(variation)"
 						>
 							{{ __('Save') }}

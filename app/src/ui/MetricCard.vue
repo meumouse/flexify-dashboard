@@ -39,24 +39,24 @@ const showSparkline = computed(() => props.sparkline.length > 1 && props.sparkli
     :is="tag"
     v-bind="attrs"
     :class="[
-      'flex min-w-0 flex-col gap-5 rounded-2xl border border-(--fd-ui-card-border) bg-(--fd-ui-card-bg) p-5 shadow-(--fd-ui-card-shadow) @xs:p-6',
-      to || href ? 'transition-colors hover:border-(--fd-ui-metric-hover-border) focus-visible:outline-2 focus-visible:outline-ui-primary' : '',
+      'fd:flex fd:min-w-0 fd:flex-col fd:gap-5 fd:rounded-2xl fd:border fd:border-(--fd-ui-card-border) fd:bg-(--fd-ui-card-bg) fd:p-5 fd:shadow-(--fd-ui-card-shadow) fd:@xs:p-6',
+      to || href ? 'fd:transition-colors fd:hover:border-(--fd-ui-metric-hover-border) fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary' : '',
     ]"
     data-fd-component="metric-card"
   >
-    <div class="flex items-start justify-between gap-3">
-      <span v-if="icon" class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--fd-ui-metric-icon-bg) text-(--fd-ui-metric-icon-color)">
+    <div class="fd:flex fd:items-start fd:justify-between fd:gap-3">
+      <span v-if="icon" class="fd:flex fd:size-12 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-xl fd:bg-(--fd-ui-metric-icon-bg) fd:text-(--fd-ui-metric-icon-color)">
         <Icon :icon="icon" :size="24" />
       </span>
       <Sparkline v-if="showSparkline" :values="sparkline" :width="88" :height="30" />
     </div>
-    <div class="flex flex-wrap items-end justify-between gap-2">
-      <div class="min-w-0">
-        <p class="text-theme-sm text-ui-muted">{{ label }}</p>
-        <p class="mt-2 truncate text-title-sm font-bold leading-tight text-ui-text">{{ value }}</p>
+    <div class="fd:flex fd:flex-wrap fd:items-end fd:justify-between fd:gap-2">
+      <div class="fd:min-w-0">
+        <p class="fd:text-theme-sm fd:text-ui-muted">{{ label }}</p>
+        <p class="fd:mt-2 fd:truncate fd:text-title-sm fd:font-bold fd:leading-tight fd:text-ui-text">{{ value }}</p>
       </div>
       <TrendBadge v-if="trend !== null && trend !== undefined" :value="trend" />
     </div>
-    <p v-if="hint || (trendLabel && trend !== null && trend !== undefined)" class="-mt-2 text-theme-xs text-ui-muted">{{ hint || trendLabel }}</p>
+    <p v-if="hint || (trendLabel && trend !== null && trend !== undefined)" class="fd:-mt-2 fd:text-theme-xs fd:text-ui-muted">{{ hint || trendLabel }}</p>
   </component>
 </template>

@@ -44,17 +44,17 @@ async function enable(importer: Importer): Promise<void> {
 	</Card>
 
 	<Card v-else flush :title="__('Import from another system')" :description="__('Posts and comments in another system can be brought into this site. Choose where they are.')">
-		<ul class="flex flex-col divide-y divide-ui-border" data-testid="importers">
-			<li v-for="importer in importers" :key="importer.id" :data-importer="importer.id" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4 md:px-5">
-				<div class="min-w-0 flex-1 basis-64">
-					<p class="flex flex-wrap items-center gap-2 text-theme-sm font-medium text-ui-text">
+		<ul class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border" data-testid="importers">
+			<li v-for="importer in importers" :key="importer.id" :data-importer="importer.id" class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3 fd:p-4 fd:md:px-5">
+				<div class="fd:min-w-0 fd:flex-1 fd:basis-64">
+					<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">
 						{{ importer.name }}
 						<Badge v-if="importer.run_url" tone="success">{{ __('Ready') }}</Badge>
 					</p>
-					<p class="text-theme-xs text-ui-muted">{{ importer.description }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ importer.description }}</p>
 				</div>
-				<Button v-if="importer.run_url" size="sm" variant="outline" icon="arrow-up-right" class="max-sm:min-h-11" :href="importer.run_url">{{ __('Run importer') }}</Button>
-				<Button v-else-if="importer.plugin" size="sm" variant="outline" icon="plus" class="max-sm:min-h-11" :loading="busy === importer.id" :aria-label="sprintf(importer.installed ? __('Activate the %s importer') : __('Install the %s importer'), importer.name)" @click="enable(importer)">
+				<Button v-if="importer.run_url" size="sm" variant="outline" icon="arrow-up-right" class="fd:max-sm:min-h-11" :href="importer.run_url">{{ __('Run importer') }}</Button>
+				<Button v-else-if="importer.plugin" size="sm" variant="outline" icon="plus" class="fd:max-sm:min-h-11" :loading="busy === importer.id" :aria-label="sprintf(importer.installed ? __('Activate the %s importer') : __('Install the %s importer'), importer.name)" @click="enable(importer)">
 					{{ importer.installed ? __('Activate') : __('Install') }}
 				</Button>
 			</li>

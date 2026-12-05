@@ -31,7 +31,7 @@ provide(fieldKey, {
 <template>
   <component
     :is="group ? 'fieldset' : 'div'"
-    :class="inline ? 'flex items-start justify-between gap-4' : 'flex flex-col gap-1.5'"
+    :class="inline ? 'fd:flex fd:items-start fd:justify-between fd:gap-4' : 'fd:flex fd:flex-col fd:gap-1.5'"
     data-fd-component="form-field"
   >
     <component
@@ -39,15 +39,15 @@ provide(fieldKey, {
       v-if="label"
       :id="`${id}-label`"
       :for="group ? undefined : id"
-      class="text-theme-sm font-medium text-(--fd-ui-input-label)"
+      class="fd:text-theme-sm fd:font-medium fd:text-(--fd-ui-input-label)"
     >
-      {{ label }}<span v-if="required" class="text-ui-danger" aria-hidden="true"> *</span>
+      {{ label }}<span v-if="required" class="fd:text-ui-danger" aria-hidden="true"> *</span>
     </component>
-    <div :class="inline ? 'shrink-0' : ''">
+    <div :class="inline ? 'fd:shrink-0' : ''">
       <slot :id="id" />
     </div>
-    <p v-if="hint && !inline" :id="hintId" class="text-theme-xs text-ui-muted">{{ hint }}</p>
+    <p v-if="hint && !inline" :id="hintId" class="fd:text-theme-xs fd:text-ui-muted">{{ hint }}</p>
     <!-- Not a live region: forms move the focus to the first invalid field (focusFirstInvalid), which reads it. -->
-    <p v-if="error" :id="errorId" class="text-theme-xs text-ui-danger">{{ error }}</p>
+    <p v-if="error" :id="errorId" class="fd:text-theme-xs fd:text-ui-danger">{{ error }}</p>
   </component>
 </template>

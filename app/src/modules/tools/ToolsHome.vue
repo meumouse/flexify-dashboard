@@ -28,15 +28,15 @@ const tools = computed(() =>
 </script>
 
 <template>
-	<div class="flex flex-col gap-6" data-testid="tools-home">
+	<div class="fd:flex fd:flex-col fd:gap-6" data-testid="tools-home">
 		<Notice v-if="screen.plugin_tools" tone="info" :title="__('Added by plugins')">
 			{{ __('Plugins add tools of their own to the classic screen.') }}
 			<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 		</Notice>
 
-		<div class="grid gap-6 @2xl:grid-cols-2">
+		<div class="fd:grid fd:gap-6 fd:@2xl:grid-cols-2">
 			<Card v-for="tool in tools" :key="tool.id" :title="tool.title" :description="tool.description" :data-tool="tool.id">
-				<Button variant="outline" icon="arrow-right" class="max-sm:min-h-11" :href="tool.url">{{ __('Open') }}</Button>
+				<Button variant="outline" icon="arrow-right" class="fd:max-sm:min-h-11" :href="tool.url">{{ __('Open') }}</Button>
 			</Card>
 		</div>
 	</div>

@@ -22,11 +22,11 @@ const title = computed(() => screen.tabs.find((tab) => tab.id === screen.view)?.
 
 <template>
 	<PageShell>
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="title" />
 
 			<Card v-if="tabs.length > 1" flush>
-				<div class="p-2">
+				<div class="fd:p-2">
 					<NavMenu :items="tabs" :active-id="screen.view" orientation="horizontal" variant="pills" :label="__('Tools')" />
 				</div>
 			</Card>

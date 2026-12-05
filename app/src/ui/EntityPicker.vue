@@ -46,14 +46,14 @@ function remove(value: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2" data-fd-component="entity-picker">
-		<ul v-if="model.length" class="flex flex-wrap gap-1.5" :aria-label="ariaLabel ?? __('Chosen items')">
+	<div class="fd:flex fd:flex-col fd:gap-2" data-fd-component="entity-picker">
+		<ul v-if="model.length" class="fd:flex fd:flex-wrap fd:gap-1.5" :aria-label="ariaLabel ?? __('Chosen items')">
 			<li
 				v-for="value in model"
 				:key="value"
-				class="inline-flex max-w-full items-center gap-1 rounded-lg border border-(--fd-ui-input-border) bg-(--fd-ui-card-bg) ps-2.5 text-theme-sm text-ui-text"
+				class="fd:inline-flex fd:max-w-full fd:items-center fd:gap-1 fd:rounded-lg fd:border fd:border-(--fd-ui-input-border) fd:bg-(--fd-ui-card-bg) fd:ps-2.5 fd:text-theme-sm fd:text-ui-text"
 			>
-				<span class="truncate">{{ labels.get(value) ?? value }}</span>
+				<span class="fd:truncate">{{ labels.get(value) ?? value }}</span>
 				<IconButton
 					icon="x"
 					size="sm"

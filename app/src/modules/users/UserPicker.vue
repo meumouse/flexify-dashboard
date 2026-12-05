@@ -73,30 +73,30 @@ function remove(id: number): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2" data-fd-component="user-picker">
-		<ul v-if="chosen.length" class="flex flex-wrap gap-2" :aria-label="props.label">
-			<li v-for="user in chosen" :key="user.id" class="inline-flex max-w-full items-center gap-1 rounded-lg border border-ui-border bg-ui-surface-muted py-0.5 ps-2.5 pe-0.5 text-theme-sm text-ui-text">
-				<span class="truncate">{{ user.name }}</span>
+	<div class="fd:flex fd:flex-col fd:gap-2" data-fd-component="user-picker">
+		<ul v-if="chosen.length" class="fd:flex fd:flex-wrap fd:gap-2" :aria-label="props.label">
+			<li v-for="user in chosen" :key="user.id" class="fd:inline-flex fd:max-w-full fd:items-center fd:gap-1 fd:rounded-lg fd:border fd:border-ui-border fd:bg-ui-surface-muted fd:py-0.5 fd:ps-2.5 fd:pe-0.5 fd:text-theme-sm fd:text-ui-text">
+				<span class="fd:truncate">{{ user.name }}</span>
 				<IconButton icon="x" :label="sprintf(__('Remove %s'), user.name)" size="sm" :tooltip="false" @click="remove(user.id)" />
 			</li>
 		</ul>
-		<p v-else-if="placeholder" class="text-theme-xs text-ui-muted">{{ placeholder }}</p>
+		<p v-else-if="placeholder" class="fd:text-theme-xs fd:text-ui-muted">{{ placeholder }}</p>
 
 		<Input :model-value="text" type="search" icon="search" :placeholder="__('Search people')" :aria-label="sprintf(__('Add to %s'), props.label)" autocomplete="off" @update:model-value="onInput" />
 
-		<ul v-if="results.length" class="flex flex-col rounded-xl border border-ui-border p-1" :aria-label="__('People found')">
+		<ul v-if="results.length" class="fd:flex fd:flex-col fd:rounded-xl fd:border fd:border-ui-border fd:p-1" :aria-label="__('People found')">
 			<li v-for="user in results" :key="user.id">
 				<button
 					type="button"
-					class="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-start text-theme-sm text-ui-text transition-colors hover:bg-ui-surface-muted focus-visible:outline-2 focus-visible:outline-ui-primary"
+					class="fd:flex fd:min-h-10 fd:w-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-2 fd:text-start fd:text-theme-sm fd:text-ui-text fd:transition-colors fd:hover:bg-ui-surface-muted fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary"
 					@click="add(user)"
 				>
-					<Icon icon="plus" :size="16" class="text-ui-muted" />
-					<span class="min-w-0 flex-1 truncate">{{ user.name }}</span>
-					<span v-if="user.slug" class="truncate text-theme-xs text-ui-muted">{{ user.slug }}</span>
+					<Icon icon="plus" :size="16" class="fd:text-ui-muted" />
+					<span class="fd:min-w-0 fd:flex-1 fd:truncate">{{ user.name }}</span>
+					<span v-if="user.slug" class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ user.slug }}</span>
 				</button>
 			</li>
 		</ul>
-		<p v-else-if="search && !found.isLoading.value && found.data.value" class="text-theme-xs text-ui-muted">{{ __('Nobody found.') }}</p>
+		<p v-else-if="search && !found.isLoading.value && found.data.value" class="fd:text-theme-xs fd:text-ui-muted">{{ __('Nobody found.') }}</p>
 	</div>
 </template>

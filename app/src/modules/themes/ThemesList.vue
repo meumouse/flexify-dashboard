@@ -167,65 +167,65 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 		<template v-if="can.install" #actions>
 			<Dropdown :items="addItems" :label="__('Add theme')" sheet @select="onAdd">
 				<template #trigger="{ toggle, attrs }">
-					<Button icon="plus" icon-end="chevron-down" class="max-sm:h-11" v-bind="attrs" @click="toggle">{{ __('Add theme') }}</Button>
+					<Button icon="plus" icon-end="chevron-down" class="fd:max-sm:h-11" v-bind="attrs" @click="toggle">{{ __('Add theme') }}</Button>
 				</template>
 			</Dropdown>
 		</template>
 	</PageHeader>
 
-	<Notice v-if="themes.error.value" tone="error" class="mt-6">{{ errorMessage(themes.error.value) }}</Notice>
+	<Notice v-if="themes.error.value" tone="error" class="fd:mt-6">{{ errorMessage(themes.error.value) }}</Notice>
 
-	<div class="mt-6">
+	<div class="fd:mt-6">
 		<Tabs v-model="tab" :tabs="tabs" :label="__('Themes')">
-			<div v-if="tab === 'installed'" class="@container">
-				<div v-if="themes.isPending.value" class="grid gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
+			<div v-if="tab === 'installed'" class="fd:@container">
+				<div v-if="themes.isPending.value" class="fd:grid fd:gap-6 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3">
 					<Skeleton v-for="index in 3" :key="index" height="20rem" rounded="card" />
 				</div>
-				<ul v-else class="grid gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3" data-testid="themes">
-					<li v-for="theme in list" :key="theme.stylesheet" :data-theme="theme.stylesheet" :class="['relative min-w-0', deleting.includes(theme.stylesheet) ? 'overflow-hidden rounded-2xl' : '']" :aria-busy="deleting.includes(theme.stylesheet) || undefined">
+				<ul v-else class="fd:grid fd:gap-6 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" data-testid="themes">
+					<li v-for="theme in list" :key="theme.stylesheet" :data-theme="theme.stylesheet" :class="['fd:relative fd:min-w-0', deleting.includes(theme.stylesheet) ? 'fd:overflow-hidden fd:rounded-2xl' : '']" :aria-busy="deleting.includes(theme.stylesheet) || undefined">
 						<Card
 							flush
 							:class="[
-								'flex h-full flex-col overflow-hidden transition-opacity',
-								theme.active ? 'ring-2 ring-ui-primary' : '',
-								deleting.includes(theme.stylesheet) ? 'border-ui-danger/40 opacity-40 grayscale' : '',
+								'fd:flex fd:h-full fd:flex-col fd:overflow-hidden fd:transition-opacity',
+								theme.active ? 'fd:ring-2 fd:ring-ui-primary' : '',
+								deleting.includes(theme.stylesheet) ? 'fd:border-ui-danger/40 fd:opacity-40 fd:grayscale' : '',
 							]"
 							:inert="deleting.includes(theme.stylesheet)"
 						>
-							<button type="button" class="block w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary" :aria-label="sprintf(__('Details of %s'), theme.name)" @click="detailsOf = theme.stylesheet">
-								<img v-if="theme.screenshot" :src="theme.screenshot" alt="" loading="lazy" class="aspect-[4/3] w-full rounded-t-2xl bg-ui-surface-muted object-cover object-top" />
+							<button type="button" class="fd:block fd:w-full fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary" :aria-label="sprintf(__('Details of %s'), theme.name)" @click="detailsOf = theme.stylesheet">
+								<img v-if="theme.screenshot" :src="theme.screenshot" alt="" loading="lazy" class="fd:aspect-[4/3] fd:w-full fd:rounded-t-2xl fd:bg-ui-surface-muted fd:object-cover fd:object-top" />
 								<!-- A picture, not words: words inside the button would have to be part of its name (WCAG 2.5.3). -->
-								<span v-else class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-ui-surface-muted text-ui-muted"><Icon icon="image" :size="32" /></span>
+								<span v-else class="fd:flex fd:aspect-[4/3] fd:w-full fd:items-center fd:justify-center fd:rounded-t-2xl fd:bg-ui-surface-muted fd:text-ui-muted"><Icon icon="image" :size="32" /></span>
 							</button>
-							<div class="flex flex-1 flex-col gap-3 p-4">
-								<div class="flex items-start justify-between gap-3">
-									<div class="min-w-0">
-										<h3 class="truncate font-medium text-ui-text">{{ theme.name }}</h3>
-										<p class="truncate text-theme-xs text-ui-muted">{{ sprintf(__('Version %1$s · %2$s'), theme.version, theme.author) }}</p>
+							<div class="fd:flex fd:flex-1 fd:flex-col fd:gap-3 fd:p-4">
+								<div class="fd:flex fd:items-start fd:justify-between fd:gap-3">
+									<div class="fd:min-w-0">
+										<h3 class="fd:truncate fd:font-medium fd:text-ui-text">{{ theme.name }}</h3>
+										<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Version %1$s · %2$s'), theme.version, theme.author) }}</p>
 									</div>
 									<Dropdown :items="menuOf(theme)" :label="sprintf(__('Actions for %s'), theme.name)" sheet @select="(id: string) => onMenu(theme, id)">
 										<template #trigger="{ toggle, attrs }">
-											<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), theme.name)" size="sm" class="max-sm:size-11" v-bind="attrs" @click="toggle" />
+											<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), theme.name)" size="sm" class="fd:max-sm:size-11" v-bind="attrs" @click="toggle" />
 										</template>
 									</Dropdown>
 								</div>
-								<div class="flex flex-wrap gap-2">
+								<div class="fd:flex fd:flex-wrap fd:gap-2">
 									<Badge v-if="theme.active" tone="success">{{ __('Active') }}</Badge>
 									<Badge v-else-if="theme.in_use" tone="info">{{ __('Parent of the active theme') }}</Badge>
 									<Badge v-if="theme.parent" tone="neutral">{{ sprintf(__('Child of %s'), theme.parent) }}</Badge>
 									<Badge v-if="theme.update" tone="warning">{{ sprintf(__('Update to %s'), theme.update.version) }}</Badge>
 									<Badge v-if="theme.error" tone="danger">{{ __('Broken') }}</Badge>
 								</div>
-								<p v-if="theme.error" class="text-theme-xs text-ui-danger">{{ theme.error }}</p>
-								<div class="mt-auto flex flex-wrap gap-2 pt-1">
-									<Button v-if="!theme.active && !theme.error" size="sm" class="max-sm:min-h-11" :loading="busy === theme.stylesheet && activate.isLoading.value" @click="askThenActivate(theme)">{{ __('Activate') }}</Button>
-									<Button v-if="theme.customize_url" size="sm" variant="outline" icon="palette" class="max-sm:min-h-11" :href="theme.customize_url">{{ theme.block_theme ? __('Edit site') : __('Customize') }}</Button>
+								<p v-if="theme.error" class="fd:text-theme-xs fd:text-ui-danger">{{ theme.error }}</p>
+								<div class="fd:mt-auto fd:flex fd:flex-wrap fd:gap-2 fd:pt-1">
+									<Button v-if="!theme.active && !theme.error" size="sm" class="fd:max-sm:min-h-11" :loading="busy === theme.stylesheet && activate.isLoading.value" @click="askThenActivate(theme)">{{ __('Activate') }}</Button>
+									<Button v-if="theme.customize_url" size="sm" variant="outline" icon="palette" class="fd:max-sm:min-h-11" :href="theme.customize_url">{{ theme.block_theme ? __('Edit site') : __('Customize') }}</Button>
 									<Button
 										v-if="theme.update && can.update"
 										size="sm"
 										variant="outline"
 										icon="refresh-cw"
-										class="max-sm:min-h-11"
+										class="fd:max-sm:min-h-11"
 										:loading="busy === theme.stylesheet && update.isLoading.value"
 										@click="run(theme.stylesheet, () => update.mutateAsync(theme.stylesheet))"
 									>
@@ -239,30 +239,30 @@ const isInstalled = (theme: RepositoryTheme) => theme.installed || list.value.so
 				</ul>
 			</div>
 
-			<div v-else class="flex flex-col gap-6 @container">
-				<Input v-model="search" type="search" icon="search" class="w-full sm:w-96" :placeholder="__('Search themes on WordPress.org')" :aria-label="__('Search themes on WordPress.org')" />
+			<div v-else class="fd:flex fd:flex-col fd:gap-6 fd:@container">
+				<Input v-model="search" type="search" icon="search" class="fd:w-full fd:sm:w-96" :placeholder="__('Search themes on WordPress.org')" :aria-label="__('Search themes on WordPress.org')" />
 
 				<Notice v-if="repository.error.value" tone="error">{{ errorMessage(repository.error.value) }}</Notice>
-				<div v-else-if="repository.isPending.value" class="grid gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
+				<div v-else-if="repository.isPending.value" class="fd:grid fd:gap-6 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3">
 					<Skeleton v-for="index in 6" :key="index" height="18rem" rounded="card" />
 				</div>
 				<Card v-else-if="!found.length">
 					<EmptyState icon="search" :title="__('No themes found')" :description="__('Try another search.')" />
 				</Card>
-				<ul v-else class="grid gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3" data-testid="repository-themes">
-					<li v-for="theme in found" :key="theme.slug" class="min-w-0">
-						<Card flush class="flex h-full flex-col overflow-hidden">
-							<img v-if="theme.screenshot" :src="theme.screenshot" alt="" loading="lazy" class="aspect-[4/3] w-full rounded-t-2xl bg-ui-surface-muted object-cover object-top" />
-							<div class="flex flex-1 flex-col gap-3 p-4">
-								<div class="min-w-0">
-									<h3 class="truncate font-medium text-ui-text">{{ theme.name }}</h3>
-									<p class="truncate text-theme-xs text-ui-muted">{{ theme.author }}</p>
+				<ul v-else class="fd:grid fd:gap-6 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" data-testid="repository-themes">
+					<li v-for="theme in found" :key="theme.slug" class="fd:min-w-0">
+						<Card flush class="fd:flex fd:h-full fd:flex-col fd:overflow-hidden">
+							<img v-if="theme.screenshot" :src="theme.screenshot" alt="" loading="lazy" class="fd:aspect-[4/3] fd:w-full fd:rounded-t-2xl fd:bg-ui-surface-muted fd:object-cover fd:object-top" />
+							<div class="fd:flex fd:flex-1 fd:flex-col fd:gap-3 fd:p-4">
+								<div class="fd:min-w-0">
+									<h3 class="fd:truncate fd:font-medium fd:text-ui-text">{{ theme.name }}</h3>
+									<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ theme.author }}</p>
 								</div>
-								<p class="line-clamp-3 text-theme-sm text-ui-muted">{{ theme.description }}</p>
-								<div class="mt-auto flex flex-wrap gap-2 pt-1">
+								<p class="fd:line-clamp-3 fd:text-theme-sm fd:text-ui-muted">{{ theme.description }}</p>
+								<div class="fd:mt-auto fd:flex fd:flex-wrap fd:gap-2 fd:pt-1">
 									<Badge v-if="isInstalled(theme)" tone="success">{{ __('Installed') }}</Badge>
-									<Button v-else size="sm" icon="plus" class="max-sm:min-h-11" :loading="busy === theme.slug" @click="run(theme.slug, () => install.mutateAsync(theme.slug))">{{ __('Install') }}</Button>
-									<Button v-if="theme.preview_url" size="sm" variant="outline" icon="arrow-up-right" class="max-sm:min-h-11" :href="theme.preview_url" target="_blank">{{ __('Preview') }}</Button>
+									<Button v-else size="sm" icon="plus" class="fd:max-sm:min-h-11" :loading="busy === theme.slug" @click="run(theme.slug, () => install.mutateAsync(theme.slug))">{{ __('Install') }}</Button>
+									<Button v-if="theme.preview_url" size="sm" variant="outline" icon="arrow-up-right" class="fd:max-sm:min-h-11" :href="theme.preview_url" target="_blank">{{ __('Preview') }}</Button>
 								</div>
 							</div>
 						</Card>

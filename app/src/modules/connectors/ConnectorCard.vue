@@ -85,23 +85,23 @@ async function askThenDisconnect(): Promise<void> {
 </script>
 
 <template>
-	<li class="flex flex-col gap-4 p-4 md:p-5" :data-connector="connector.id" :data-step="step">
-		<div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+	<li class="fd:flex fd:flex-col fd:gap-4 fd:p-4 fd:md:p-5" :data-connector="connector.id" :data-step="step">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-x-4 fd:gap-y-3">
 			<ConnectorLogo :id="connector.id" :url="connector.logo_url" />
 
-			<div class="min-w-0 flex-1 basis-56">
-				<h3 class="flex flex-wrap items-center gap-2 text-theme-sm font-medium text-ui-text">
+			<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+				<h3 class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">
 					{{ connector.name }}
 					<Badge v-if="typeLabel">{{ typeLabel }}</Badge>
 				</h3>
-				<p v-if="connector.description" class="mt-0.5 text-theme-sm text-ui-muted">{{ connector.description }}</p>
+				<p v-if="connector.description" class="fd:mt-0.5 fd:text-theme-sm fd:text-ui-muted">{{ connector.description }}</p>
 			</div>
 
-			<div class="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+			<div class="fd:flex fd:w-full fd:flex-wrap fd:items-center fd:gap-2 fd:sm:w-auto fd:sm:justify-end">
 				<template v-if="step === 'install' || step === 'activate'">
-					<Button variant="outline" class="w-full sm:w-auto max-sm:min-h-11" :loading="setUpPlugin.isLoading.value" @click="setUpPlugin.mutate(connector)">
+					<Button variant="outline" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :loading="setUpPlugin.isLoading.value" @click="setUpPlugin.mutate(connector)">
 						{{ step === 'install' ? __('Install') : __('Activate') }}
-						<span class="sr-only">{{ sprintf(__('the plugin for %s'), connector.name) }}</span>
+						<span class="fd:sr-only">{{ sprintf(__('the plugin for %s'), connector.name) }}</span>
 					</Button>
 				</template>
 
@@ -119,51 +119,51 @@ async function askThenDisconnect(): Promise<void> {
 
 				<template v-else-if="step === 'connected'">
 					<Badge tone="success" icon="check">{{ __('Connected') }}</Badge>
-					<Button variant="outline" class="max-sm:min-h-11 max-sm:flex-1" :loading="disconnect.isLoading.value" @click="askThenDisconnect">
+					<Button variant="outline" class="fd:max-sm:min-h-11 fd:max-sm:flex-1" :loading="disconnect.isLoading.value" @click="askThenDisconnect">
 						{{ __('Disconnect') }}
-						<span class="sr-only">{{ connector.name }}</span>
+						<span class="fd:sr-only">{{ connector.name }}</span>
 					</Button>
 				</template>
 
 				<template v-else>
-					<Button :variant="open ? 'outline' : 'primary'" class="w-full sm:w-auto max-sm:min-h-11" :aria-expanded="open" :aria-controls="formId" @click="toggle">
+					<Button :variant="open ? 'outline' : 'primary'" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :aria-expanded="open" :aria-controls="formId" @click="toggle">
 						{{ open ? __('Cancel') : __('Set up') }}
-						<span class="sr-only">{{ connector.name }}</span>
+						<span class="fd:sr-only">{{ connector.name }}</span>
 					</Button>
 				</template>
 			</div>
 		</div>
 
-		<p v-if="step === 'unavailable' && plugin" class="text-theme-sm text-ui-muted">
+		<p v-if="step === 'unavailable' && plugin" class="fd:text-theme-sm fd:text-ui-muted">
 			{{ plugin.installed ? __('Its plugin is installed but not active, and activating plugins is not yours to do.') : __('Its plugin is not installed, and installing plugins is not possible for you on this site.') }}
 			<Link :href="pluginUrl" target="_blank">{{ __('About the plugin') }}</Link>
 		</p>
 
-		<p v-else-if="step === 'external'" class="text-theme-sm text-ui-muted">{{ externalText }}</p>
+		<p v-else-if="step === 'external'" class="fd:text-theme-sm fd:text-ui-muted">{{ externalText }}</p>
 
-		<p v-else-if="step === 'connected' && connector.hint" class="text-theme-sm text-ui-muted">
+		<p v-else-if="step === 'connected' && connector.hint" class="fd:text-theme-sm fd:text-ui-muted">
 			{{ byPassword ? __('Connected as') : __('Stored key:') }}
-			<span class="font-mono text-ui-text" data-testid="connector-hint">{{ connector.hint }}</span>
+			<span class="fd:font-mono fd:text-ui-text" data-testid="connector-hint">{{ connector.hint }}</span>
 		</p>
 
-		<form v-else-if="step === 'connect' && open" :id="formId" class="flex flex-col gap-3 sm:flex-row sm:items-start" @submit.prevent="submit">
+		<form v-else-if="step === 'connect' && open" :id="formId" class="fd:flex fd:flex-col fd:gap-3 fd:sm:flex-row fd:sm:items-start" @submit.prevent="submit">
 			<template v-if="byPassword">
-				<FormField :label="__('User name')" class="w-full sm:flex-1">
+				<FormField :label="__('User name')" class="fd:w-full fd:sm:flex-1">
 					<Input v-model="typed.username" :name="`${connector.id}-username`" autocomplete="off" :spellcheck="false" autocapitalize="none" autofocus />
 				</FormField>
-				<FormField :label="__('Application password')" :error="refused" class="w-full sm:flex-1">
+				<FormField :label="__('Application password')" :error="refused" class="fd:w-full fd:sm:flex-1">
 					<PasswordInput v-model="typed.password" :name="`${connector.id}-password`" autocomplete="off" />
 				</FormField>
 			</template>
 
-			<FormField v-else :label="__('API key')" :hint="connector.source === 'database' ? __('The stored key is no longer accepted. A new one replaces it.') : ''" :error="refused" class="w-full sm:flex-1">
+			<FormField v-else :label="__('API key')" :hint="connector.source === 'database' ? __('The stored key is no longer accepted. A new one replaces it.') : ''" :error="refused" class="fd:w-full fd:sm:flex-1">
 				<PasswordInput v-model="typed.key" :name="`${connector.id}-api-key`" autocomplete="off" />
 			</FormField>
 
-			<Button type="submit" class="w-full sm:mt-6.5 sm:w-auto max-sm:min-h-11" :loading="connect.isLoading.value" :disabled="!canSubmit(connector, typed)">{{ __('Connect') }}</Button>
+			<Button type="submit" class="fd:w-full fd:sm:mt-6.5 fd:sm:w-auto fd:max-sm:min-h-11" :loading="connect.isLoading.value" :disabled="!canSubmit(connector, typed)">{{ __('Connect') }}</Button>
 		</form>
 
-		<p v-if="step === 'connect' && open && connector.credentials_url" class="text-theme-sm text-ui-muted">
+		<p v-if="step === 'connect' && open && connector.credentials_url" class="fd:text-theme-sm fd:text-ui-muted">
 			{{ byPassword ? __('The application password is created on the other site.') : __('The key is created in your account with the service.') }}
 			<Link :href="connector.credentials_url" target="_blank">{{ byPassword ? __('Create one') : __('Get a key') }}</Link>
 		</p>

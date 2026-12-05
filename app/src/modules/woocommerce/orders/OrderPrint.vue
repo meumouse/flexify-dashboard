@@ -84,7 +84,7 @@ const print = () => window.print();
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<!-- Visibility rather than display: the sheet sits deep inside the shell, and hiding its ancestors with display would hide it too. -->
 		<component :is="'style'">
 			@media print { body * { visibility: hidden !important; } .fd-print-sheet, .fd-print-sheet * { visibility: visible !important; } .fd-print-sheet { position: absolute; inset: 0 auto auto 0;
@@ -95,7 +95,7 @@ const print = () => window.print();
 
 		<Notice v-else-if="!order && orderQuery.error.value && !isNotFound(orderQuery.error.value)" tone="error" :title="__('The order could not be loaded.')">
 			{{ errorMessage(orderQuery.error.value) }}
-			<Button variant="outline" size="sm" icon="refresh-cw" class="mt-3" @click="orderQuery.refetch()">{{ __('Try again') }}</Button>
+			<Button variant="outline" size="sm" icon="refresh-cw" class="fd:mt-3" @click="orderQuery.refetch()">{{ __('Try again') }}</Button>
 		</Notice>
 
 		<Card v-else-if="!order">
@@ -110,28 +110,28 @@ const print = () => window.print();
 				</template>
 			</PageHeader>
 
-			<Card flush tag="article" class="fd-print-sheet mx-auto w-full max-w-3xl">
-				<div class="flex flex-wrap items-start justify-between gap-4 border-b border-ui-border px-6 py-6">
+			<Card flush tag="article" class="fd-print-sheet fd:mx-auto fd:w-full fd:max-w-3xl">
+				<div class="fd:flex fd:flex-wrap fd:items-start fd:justify-between fd:gap-4 fd:border-b fd:border-ui-border fd:px-6 fd:py-6">
 					<div>
-						<h2 class="text-theme-xl font-semibold text-ui-text">{{ orderTitle(order) }}</h2>
-						<p class="mt-1 text-theme-sm text-ui-muted">{{ formatDate(order.date_created, true) }}</p>
+						<h2 class="fd:text-theme-xl fd:font-semibold fd:text-ui-text">{{ orderTitle(order) }}</h2>
+						<p class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">{{ formatDate(order.date_created, true) }}</p>
 					</div>
 					<Badge :tone="statusTone(order.status)">{{ statusLabel(order.status) }}</Badge>
 				</div>
 
-				<div class="grid gap-6 border-b border-ui-border px-6 py-6 sm:grid-cols-2">
+				<div class="fd:grid fd:gap-6 fd:border-b fd:border-ui-border fd:px-6 fd:py-6 fd:sm:grid-cols-2">
 					<div>
-						<h3 class="mb-2 text-theme-xs font-medium uppercase tracking-wide text-ui-muted">{{ __('From') }}</h3>
-						<p class="font-semibold text-ui-text">{{ woo.data.store?.name ?? '' }}</p>
-						<address class="mt-1 flex flex-col gap-0.5 text-theme-sm not-italic text-ui-muted">
+						<h3 class="fd:mb-2 fd:text-theme-xs fd:font-medium fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ __('From') }}</h3>
+						<p class="fd:font-semibold fd:text-ui-text">{{ woo.data.store?.name ?? '' }}</p>
+						<address class="fd:mt-1 fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-sm fd:not-italic fd:text-ui-muted">
 							<span v-for="line in woo.data.store?.address ?? []" :key="line">{{ line }}</span>
 							<span v-if="woo.data.store?.email">{{ woo.data.store.email }}</span>
 						</address>
 					</div>
-					<div class="sm:text-right">
-						<h3 class="mb-2 text-theme-xs font-medium uppercase tracking-wide text-ui-muted">{{ __('To') }}</h3>
-						<p class="font-semibold text-ui-text">{{ customerName(order) }}</p>
-						<address class="mt-1 flex flex-col gap-0.5 text-theme-sm not-italic text-ui-muted">
+					<div class="fd:sm:text-right">
+						<h3 class="fd:mb-2 fd:text-theme-xs fd:font-medium fd:uppercase fd:tracking-wide fd:text-ui-muted">{{ __('To') }}</h3>
+						<p class="fd:font-semibold fd:text-ui-text">{{ customerName(order) }}</p>
+						<address class="fd:mt-1 fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-sm fd:not-italic fd:text-ui-muted">
 							<span v-for="line in address(order.billing)" :key="line">{{ line }}</span>
 							<span v-if="order.billing?.email">{{ order.billing.email }}</span>
 							<span v-if="order.billing?.phone">{{ order.billing.phone }}</span>
@@ -139,41 +139,41 @@ const print = () => window.print();
 					</div>
 				</div>
 
-				<div class="px-6 py-6">
-					<ul class="divide-y divide-ui-border" :aria-label="__('Items')">
-						<li v-for="item in order.line_items" :key="item.id" class="flex items-start justify-between gap-4 py-3 text-theme-sm">
-							<span class="min-w-0 text-ui-text">
+				<div class="fd:px-6 fd:py-6">
+					<ul class="fd:divide-y fd:divide-ui-border" :aria-label="__('Items')">
+						<li v-for="item in order.line_items" :key="item.id" class="fd:flex fd:items-start fd:justify-between fd:gap-4 fd:py-3 fd:text-theme-sm">
+							<span class="fd:min-w-0 fd:text-ui-text">
 								{{ htmlToText(item.name) }}
-								<span v-if="item.sku" class="block text-theme-xs text-ui-muted">{{ sprintf(__('SKU: %s'), item.sku) }}</span>
-								<span class="block text-theme-xs text-ui-muted">{{ item.quantity }} × {{ price(item.price, order) }}</span>
+								<span v-if="item.sku" class="fd:block fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('SKU: %s'), item.sku) }}</span>
+								<span class="fd:block fd:text-theme-xs fd:text-ui-muted">{{ item.quantity }} × {{ price(item.price, order) }}</span>
 							</span>
-							<span class="whitespace-nowrap font-medium text-ui-text">{{ price(item.total, order) }}</span>
+							<span class="fd:whitespace-nowrap fd:font-medium fd:text-ui-text">{{ price(item.total, order) }}</span>
 						</li>
 					</ul>
-					<dl class="ms-auto mt-6 flex w-full flex-col gap-2 text-theme-sm sm:max-w-xs">
+					<dl class="fd:ms-auto fd:mt-6 fd:flex fd:w-full fd:flex-col fd:gap-2 fd:text-theme-sm fd:sm:max-w-xs">
 						<div
 							v-for="row in totals"
 							:key="row.label"
-							:class="row.strong ? 'flex justify-between gap-4 border-t border-ui-border pt-2 text-theme-md font-semibold text-ui-text' : 'flex justify-between gap-4 text-ui-muted'"
+							:class="row.strong ? 'fd:flex fd:justify-between fd:gap-4 fd:border-t fd:border-ui-border fd:pt-2 fd:text-theme-md fd:font-semibold fd:text-ui-text' : 'fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted'"
 						>
 							<dt>{{ row.label }}</dt>
-							<dd :class="row.strong ? '' : 'text-ui-text'">{{ row.value }}</dd>
+							<dd :class="row.strong ? '' : 'fd:text-ui-text'">{{ row.value }}</dd>
 						</div>
 					</dl>
 				</div>
 
-				<div class="grid gap-4 border-t border-ui-border px-6 py-5 text-theme-sm sm:grid-cols-2">
+				<div class="fd:grid fd:gap-4 fd:border-t fd:border-ui-border fd:px-6 fd:py-5 fd:text-theme-sm fd:sm:grid-cols-2">
 					<div>
-						<p class="text-theme-xs text-ui-muted">{{ __('Payment method') }}</p>
-						<p class="text-ui-text">{{ order.payment_method_title || '—' }}</p>
+						<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Payment method') }}</p>
+						<p class="fd:text-ui-text">{{ order.payment_method_title || '—' }}</p>
 					</div>
-					<div v-if="order.shipping_lines?.length" class="sm:text-right">
-						<p class="text-theme-xs text-ui-muted">{{ __('Shipping method') }}</p>
-						<p class="text-ui-text">{{ order.shipping_lines.map((line) => htmlToText(line.method_title)).join(', ') }}</p>
+					<div v-if="order.shipping_lines?.length" class="fd:sm:text-right">
+						<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Shipping method') }}</p>
+						<p class="fd:text-ui-text">{{ order.shipping_lines.map((line) => htmlToText(line.method_title)).join(', ') }}</p>
 					</div>
-					<div v-if="order.customer_note" class="sm:col-span-2">
-						<p class="text-theme-xs text-ui-muted">{{ __('Customer note') }}</p>
-						<p class="whitespace-pre-line text-ui-text">{{ order.customer_note }}</p>
+					<div v-if="order.customer_note" class="fd:sm:col-span-2">
+						<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Customer note') }}</p>
+						<p class="fd:whitespace-pre-line fd:text-ui-text">{{ order.customer_note }}</p>
 					</div>
 				</div>
 			</Card>

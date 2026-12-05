@@ -76,20 +76,20 @@ function choose(item: DropdownItem, close: () => void): void {
   emit('select', item.id);
 }
 
-const countClass = 'ml-auto min-w-6 rounded-full bg-(--fd-ui-nav-count-bg) px-1.5 py-0.5 text-center text-theme-xs tabular-nums text-(--fd-ui-nav-count-text)';
+const countClass = 'fd:ml-auto fd:min-w-6 fd:rounded-full fd:bg-(--fd-ui-nav-count-bg) fd:px-1.5 fd:py-0.5 fd:text-center fd:text-theme-xs fd:tabular-nums fd:text-(--fd-ui-nav-count-text)';
 
 const dotClass: Record<BadgeTone, string> = {
-  neutral: 'bg-ui-muted',
-  success: 'bg-ui-success',
-  info: 'bg-ui-info',
-  warning: 'bg-ui-warning',
-  danger: 'bg-ui-danger',
+  neutral: 'fd:bg-ui-muted',
+  success: 'fd:bg-ui-success',
+  info: 'fd:bg-ui-info',
+  warning: 'fd:bg-ui-warning',
+  danger: 'fd:bg-ui-danger',
 };
 
 const itemClass = (item: DropdownItem) => [
-  'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-theme-sm max-sm:min-h-11 transition-colors focus-visible:outline-none',
-  item.disabled ? 'cursor-not-allowed opacity-50' : '',
-  item.danger ? 'text-ui-danger hover:bg-ui-danger/10 focus-visible:bg-ui-danger/10' : 'text-(--fd-ui-dropdown-item-text) hover:bg-(--fd-ui-dropdown-item-hover-bg) focus-visible:bg-(--fd-ui-dropdown-item-hover-bg)',
+  'fd:flex fd:w-full fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-2 fd:text-left fd:text-theme-sm fd:max-sm:min-h-11 fd:transition-colors fd:focus-visible:outline-none',
+  item.disabled ? 'fd:cursor-not-allowed fd:opacity-50' : '',
+  item.danger ? 'fd:text-ui-danger fd:hover:bg-ui-danger/10 fd:focus-visible:bg-ui-danger/10' : 'fd:text-(--fd-ui-dropdown-item-text) fd:hover:bg-(--fd-ui-dropdown-item-hover-bg) fd:focus-visible:bg-(--fd-ui-dropdown-item-hover-bg)',
 ];
 </script>
 
@@ -102,25 +102,25 @@ const itemClass = (item: DropdownItem) => [
     </template>
     <template #default="{ close }">
       <slot name="header" :close="close" />
-      <ul ref="list" role="menu" :aria-label="label" class="min-w-44 p-1" @keydown="onKeydown">
+      <ul ref="list" role="menu" :aria-label="label" class="fd:min-w-44 fd:p-1" @keydown="onKeydown">
         <template v-for="item in items" :key="item.id">
-          <li v-if="item.separator" role="separator" class="my-1 h-px bg-(--fd-ui-dropdown-border)" />
+          <li v-if="item.separator" role="separator" class="fd:my-1 fd:h-px fd:bg-(--fd-ui-dropdown-border)" />
           <li v-else role="none">
             <RouterLink v-if="item.to" :to="item.to" role="menuitem" :class="itemClass(item)" @click="choose(item, close)">
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
-              <span v-else-if="item.tone" class="flex w-4.5 shrink-0 justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['size-2 rounded-full', dotClass[item.tone]]" /></span>
+              <span v-else-if="item.tone" class="fd:flex fd:w-4.5 fd:shrink-0 fd:justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['fd:size-2 fd:rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}
               <span v-if="item.count" :class="countClass">{{ item.count }}</span>
             </RouterLink>
             <a v-else-if="item.href" :href="item.href" role="menuitem" :target="item.newTab ? '_blank' : undefined" :rel="item.newTab ? 'noopener' : undefined" :class="itemClass(item)" @click="choose(item, close)">
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
-              <span v-else-if="item.tone" class="flex w-4.5 shrink-0 justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['size-2 rounded-full', dotClass[item.tone]]" /></span>
+              <span v-else-if="item.tone" class="fd:flex fd:w-4.5 fd:shrink-0 fd:justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['fd:size-2 fd:rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}
               <span v-if="item.count" :class="countClass">{{ item.count }}</span>
             </a>
             <button v-else type="button" role="menuitem" :aria-disabled="item.disabled ? 'true' : undefined" :class="itemClass(item)" @click="choose(item, close)">
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
-              <span v-else-if="item.tone" class="flex w-4.5 shrink-0 justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['size-2 rounded-full', dotClass[item.tone]]" /></span>
+              <span v-else-if="item.tone" class="fd:flex fd:w-4.5 fd:shrink-0 fd:justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['fd:size-2 fd:rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}
             </button>
           </li>

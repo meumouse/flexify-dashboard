@@ -99,24 +99,24 @@ const open = computed({
 
 <template>
 	<Drawer v-model:open="open" :title="title" :side="phone ? 'bottom' : 'right'" width="min(42rem, 92vw)">
-		<div class="flex flex-col gap-5 p-4">
-			<p v-if="info?.author" class="text-theme-sm text-ui-muted">{{ sprintf(__('By %s'), htmlToText(info.author)) }}</p>
+		<div class="fd:flex fd:flex-col fd:gap-5 fd:p-4">
+			<p v-if="info?.author" class="fd:text-theme-sm fd:text-ui-muted">{{ sprintf(__('By %s'), htmlToText(info.author)) }}</p>
 
-			<div v-if="information.isPending.value && !information.error.value" class="flex flex-col gap-3" role="status">
-				<span class="sr-only">{{ __('Loading') }}</span>
+			<div v-if="information.isPending.value && !information.error.value" class="fd:flex fd:flex-col fd:gap-3" role="status">
+				<span class="fd:sr-only">{{ __('Loading') }}</span>
 				<Skeleton height="8rem" rounded="card" />
 				<Skeleton :lines="6" />
 			</div>
 
-			<p v-else-if="!info" class="text-theme-sm text-ui-muted">{{ __('The details of this plugin could not be loaded.') }}</p>
+			<p v-else-if="!info" class="fd:text-theme-sm fd:text-ui-muted">{{ __('The details of this plugin could not be loaded.') }}</p>
 
 			<template v-else>
-				<img v-if="banner" :src="banner" alt="" class="aspect-[772/250] w-full rounded-xl object-cover" />
+				<img v-if="banner" :src="banner" alt="" class="fd:aspect-[772/250] fd:w-full fd:rounded-xl fd:object-cover" />
 				<PluginIcon v-else :src="current.icon" :dark-src="current.plugin?.icon_dark" :size="64" />
 
-				<div class="rounded-xl border border-ui-border p-4">
+				<div class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
 					<DescriptionList :items="facts" :columns="2" />
-					<div v-if="info.num_ratings" class="mt-3 flex items-center gap-2 text-theme-xs text-ui-muted">
+					<div v-if="info.num_ratings" class="fd:mt-3 fd:flex fd:items-center fd:gap-2 fd:text-theme-xs fd:text-ui-muted">
 						<PluginStars :rating="info.rating" />
 						{{ sprintf(__('%s ratings'), String(info.num_ratings)) }}
 					</div>
@@ -124,12 +124,12 @@ const open = computed({
 
 				<Tabs v-if="tabs.length > 1" v-model="shown" :tabs="tabs" :label="__('Plugin details')" />
 				<!-- Cut down to safe tags by the server (`PluginManager::get_plugin_information`). -->
-				<div v-if="shown" class="fd-plugin-section text-theme-sm text-ui-text" v-html="info.sections[shown]" />
+				<div v-if="shown" class="fd-plugin-section fd:text-theme-sm fd:text-ui-text" v-html="info.sections[shown]" />
 			</template>
 		</div>
 
 		<template v-if="info?.homepage || current.plugin?.has_update || $slots.actions" #footer>
-			<div class="flex flex-wrap justify-end gap-2">
+			<div class="fd:flex fd:flex-wrap fd:justify-end fd:gap-2">
 				<Button v-if="info?.homepage" variant="outline" icon-end="arrow-up-right" :href="info.homepage" target="_blank">{{ __('Plugin homepage') }}</Button>
 				<Button v-if="current.plugin?.has_update" icon="refresh-cw" :loading="update.isLoading.value" @click="update.mutate(current.plugin.slug)">
 					{{ sprintf(__('Update to %s'), current.plugin.new_version ?? '') }}

@@ -142,19 +142,19 @@ const setAutoMajor = useMutation({
 
 <template>
 	<PageShell>
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader
 				:title="__('Updates')"
 				:description="data ? (pendingCount(data) ? sprintf(_n('%d update is waiting.', '%d updates are waiting.', pendingCount(data)), pendingCount(data)) : __('Everything is up to date.')) : ''"
 			>
 				<template #actions>
-					<Button variant="outline" icon="refresh-cw" class="max-sm:min-h-11" :loading="check.isLoading.value" :disabled="running" @click="check.mutate()">{{ __('Check again') }}</Button>
+					<Button variant="outline" icon="refresh-cw" class="fd:max-sm:min-h-11" :loading="check.isLoading.value" :disabled="running" @click="check.mutate()">{{ __('Check again') }}</Button>
 				</template>
 			</PageHeader>
 
 			<Notice v-if="updates.error.value" tone="error">{{ errorMessage(updates.error.value) }}</Notice>
 
-			<div v-else-if="!data" class="flex flex-col gap-4">
+			<div v-else-if="!data" class="fd:flex fd:flex-col fd:gap-4">
 				<Skeleton height="8rem" rounded="card" />
 				<Skeleton height="12rem" rounded="card" />
 			</div>
@@ -166,17 +166,17 @@ const setAutoMajor = useMutation({
 				</Notice>
 
 				<Card v-if="data.core" :title="__('WordPress')" data-testid="updates-core">
-					<div class="flex flex-col gap-4">
-						<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-							<div class="min-w-0 flex-1 basis-64">
-								<p class="flex flex-wrap items-center gap-2 text-theme-sm font-medium text-ui-text">
+					<div class="fd:flex fd:flex-col fd:gap-4">
+						<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-4 fd:gap-y-3">
+							<div class="fd:min-w-0 fd:flex-1 fd:basis-64">
+								<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">
 									{{ sprintf(__('Version %s'), data.core.current) }}
 									<Badge v-if="data.core.latest" tone="warning">{{ sprintf(__('%s is available'), data.core.latest) }}</Badge>
 									<Badge v-else tone="success">{{ __('Latest version') }}</Badge>
 								</p>
-								<p v-if="data.last_checked" class="text-theme-xs text-ui-muted">{{ sprintf(__('Last checked %s'), dateTimeText(data.last_checked)) }}</p>
+								<p v-if="data.last_checked" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Last checked %s'), dateTimeText(data.last_checked)) }}</p>
 							</div>
-							<Button v-if="data.core.latest && data.direct" icon="refresh-cw" class="w-full sm:w-auto max-sm:min-h-11" :loading="updateCore.isLoading.value" :disabled="running" @click="askThenUpdateCore">
+							<Button v-if="data.core.latest && data.direct" icon="refresh-cw" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :loading="updateCore.isLoading.value" :disabled="running" @click="askThenUpdateCore">
 								{{ sprintf(__('Update to %s'), data.core.latest) }}
 							</Button>
 						</div>
@@ -196,19 +196,19 @@ const setAutoMajor = useMutation({
 				</Card>
 
 				<Card v-else flush :title="__('Plugins, themes and translations')" data-testid="updates-tasks">
-					<ul class="flex flex-col divide-y divide-ui-border">
-						<li v-for="task in tasks" :key="task.id" :data-task="task.id" class="flex flex-wrap items-center gap-x-4 gap-y-2 p-4 md:px-5">
-							<Checkbox v-if="!task.blocked && data.direct" :model-value="!unpicked.includes(task.id)" :disabled="running" class="max-sm:min-h-11 max-sm:items-center" @update:model-value="(on: boolean) => toggle(task.id, on)">
-								<span class="sr-only">{{ sprintf(__('Update %s'), label(task)) }}</span>
+					<ul class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border">
+						<li v-for="task in tasks" :key="task.id" :data-task="task.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-x-4 fd:gap-y-2 fd:p-4 fd:md:px-5">
+							<Checkbox v-if="!task.blocked && data.direct" :model-value="!unpicked.includes(task.id)" :disabled="running" class="fd:max-sm:min-h-11 fd:max-sm:items-center" @update:model-value="(on: boolean) => toggle(task.id, on)">
+								<span class="fd:sr-only">{{ sprintf(__('Update %s'), label(task)) }}</span>
 							</Checkbox>
-							<div class="min-w-0 flex-1 basis-56">
-								<p class="flex flex-wrap items-center gap-2 text-theme-sm font-medium text-ui-text">
+							<div class="fd:min-w-0 fd:flex-1 fd:basis-56">
+								<p class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">
 									{{ label(task) }}
 									<Badge tone="neutral">{{ kindLabel(task) }}</Badge>
 								</p>
-								<p v-if="task.versions" class="text-theme-xs text-ui-muted">{{ task.versions }}</p>
-								<p v-if="task.blocked" class="text-theme-xs text-ui-muted">{{ task.blocked }}</p>
-								<p v-else-if="progress[task.id] && !['running', 'done'].includes(progress[task.id]!)" class="text-theme-xs text-ui-danger" role="alert">{{ progress[task.id] }}</p>
+								<p v-if="task.versions" class="fd:text-theme-xs fd:text-ui-muted">{{ task.versions }}</p>
+								<p v-if="task.blocked" class="fd:text-theme-xs fd:text-ui-muted">{{ task.blocked }}</p>
+								<p v-else-if="progress[task.id] && !['running', 'done'].includes(progress[task.id]!)" class="fd:text-theme-xs fd:text-ui-danger" role="alert">{{ progress[task.id] }}</p>
 							</div>
 							<Spinner v-if="progress[task.id] === 'running'" :size="18" :label="sprintf(__('Updating %s'), label(task))" />
 							<Badge v-else-if="progress[task.id] === 'done'" tone="success">{{ __('Updated') }}</Badge>
@@ -217,7 +217,7 @@ const setAutoMajor = useMutation({
 					</ul>
 
 					<template v-if="data.direct && runnable.length" #footer>
-						<Button icon="refresh-cw" class="w-full sm:w-auto max-sm:min-h-11" :loading="running" :disabled="!picked.length" @click="runPicked">
+						<Button icon="refresh-cw" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" :loading="running" :disabled="!picked.length" @click="runPicked">
 							{{ sprintf(_n('Update %d selected', 'Update %d selected', picked.length), picked.length) }}
 						</Button>
 					</template>

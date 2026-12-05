@@ -73,8 +73,8 @@ const tooltip = computed(() => (active.value === null ? null : points.value[acti
 </script>
 
 <template>
-  <div ref="root" class="relative w-full" data-fd-component="chart">
-    <svg v-if="width > 0" :width="width" :height="height" role="img" :aria-labelledby="`${id}-title`" class="block overflow-visible">
+  <div ref="root" class="fd:relative fd:w-full" data-fd-component="chart">
+    <svg v-if="width > 0" :width="width" :height="height" role="img" :aria-labelledby="`${id}-title`" class="fd:block fd:overflow-visible">
       <title :id="`${id}-title`">{{ label }}</title>
       <defs>
         <linearGradient :id="`${id}-fill`" x1="0" x2="0" y1="0" y2="1">
@@ -84,7 +84,7 @@ const tooltip = computed(() => (active.value === null ? null : points.value[acti
       </defs>
       <g v-for="tick in axis" :key="tick">
         <line :x1="AXIS" :x2="width" :y1="y(tick)" :y2="y(tick)" stroke="var(--fd-ui-chart-grid)" stroke-dasharray="3 4" />
-        <text :x="AXIS - 8" :y="y(tick)" text-anchor="end" dominant-baseline="middle" class="fill-(--fd-ui-chart-axis) text-theme-2xs">{{ compactNumber(tick) }}</text>
+        <text :x="AXIS - 8" :y="y(tick)" text-anchor="end" dominant-baseline="middle" class="fd:fill-(--fd-ui-chart-axis) fd:text-theme-2xs">{{ compactNumber(tick) }}</text>
       </g>
       <path :d="area" :fill="`url(#${id}-fill)`" />
       <path :d="line" fill="none" :stroke="color" stroke-width="2.5" stroke-linecap="round" />
@@ -99,21 +99,21 @@ const tooltip = computed(() => (active.value === null ? null : points.value[acti
           stroke-width="2"
         />
         <rect :x="point.x - (plotWidth / Math.max(1, data.length - 1)) / 2" :y="TOP" :width="plotWidth / Math.max(1, data.length - 1)" :height="plotHeight" fill="transparent" @mouseenter="active = point.index" @mouseleave="active = null" />
-        <text v-if="point.index % step === 0" :x="point.x" :y="height - 6" text-anchor="middle" class="fill-(--fd-ui-chart-axis) text-theme-2xs">{{ point.label }}</text>
+        <text v-if="point.index % step === 0" :x="point.x" :y="height - 6" text-anchor="middle" class="fd:fill-(--fd-ui-chart-axis) fd:text-theme-2xs">{{ point.label }}</text>
       </g>
     </svg>
     <div
       v-if="tooltip"
-      class="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg bg-(--fd-ui-chart-tooltip-bg) px-2.5 py-1.5 text-theme-xs text-(--fd-ui-chart-tooltip-text) shadow-lg"
+      class="fd:pointer-events-none fd:absolute fd:z-10 fd:-translate-x-1/2 fd:-translate-y-full fd:whitespace-nowrap fd:rounded-lg fd:bg-(--fd-ui-chart-tooltip-bg) fd:px-2.5 fd:py-1.5 fd:text-theme-xs fd:text-(--fd-ui-chart-tooltip-text) fd:shadow-lg"
       :style="{ left: `${tooltip.x}px`, top: `${tooltip.y - 10}px` }"
       aria-hidden="true"
     >
-      <span class="block text-theme-2xs opacity-75">{{ tooltip.label }}</span>
-      <strong class="font-semibold">{{ tooltip.formatted ?? tooltip.value }}</strong>
+      <span class="fd:block fd:text-theme-2xs fd:opacity-75">{{ tooltip.label }}</span>
+      <strong class="fd:font-semibold">{{ tooltip.formatted ?? tooltip.value }}</strong>
     </div>
     <!-- The wrapper is what hides it: a table ignores `height` and `overflow`, so `sr-only` on the
          table itself leaves it at full height, out of flow, stretching the page past its end. -->
-    <div class="sr-only">
+    <div class="fd:sr-only">
       <table>
         <caption>{{ label }}</caption>
         <tbody>

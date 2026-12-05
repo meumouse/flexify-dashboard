@@ -45,7 +45,7 @@ async function submit(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" :title="__('Add a role')">
-		<form id="fd-create-role" class="flex flex-col gap-4" @submit.prevent="name.trim() && slug && submit()">
+		<form id="fd-create-role" class="fd:flex fd:flex-col fd:gap-4" @submit.prevent="name.trim() && slug && submit()">
 			<FormField :label="__('Name')" :hint="nameHint" required>
 				<Input v-model="name" autofocus />
 			</FormField>

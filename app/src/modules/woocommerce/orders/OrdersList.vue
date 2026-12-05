@@ -414,7 +414,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Orders')" :description="__('Track, fulfil and manage your store orders.')">
 			<template #actions>
 				<Segmented
@@ -458,7 +458,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				<SearchField :model-value="filters.search" :label="__('Search orders')" :placeholder="__('Search order, customer or email')" @update:model-value="applyFilters({ search: $event })" />
 			</template>
 			<template #tools>
-				<div v-if="!board" class="w-full @xl:w-56"><Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" /></div>
+				<div v-if="!board" class="fd:w-full fd:@xl:w-56"><Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" /></div>
 				<IconButton
 					:icon="board ? 'list' : 'columns'"
 					:label="board ? __('List view') : __('Board view')"
@@ -483,8 +483,8 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				</FormField>
 			</template>
 			<template #notice>
-				<div v-if="newOrders" class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-border bg-ui-primary/10 px-4 py-3 text-theme-sm text-ui-text" role="status">
-					<span class="flex items-center gap-2">
+				<div v-if="newOrders" class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-3 fd:border-t fd:border-ui-border fd:bg-ui-primary/10 fd:px-4 fd:py-3 fd:text-theme-sm fd:text-ui-text" role="status">
+					<span class="fd:flex fd:items-center fd:gap-2">
 						<Icon icon="bell-ring" :size="18" />
 						{{ sprintf(_n('%d new order received', '%d new orders received', newOrders), newOrders) }}
 					</span>
@@ -512,30 +512,30 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 
 			<template v-else>
 				<!-- Also there during the first load, so the table does not move down when the rows arrive. -->
-				<div v-if="rows.length || firstLoad" class="flex items-center gap-3 px-4 pt-3 @3xl:px-5">
+				<div v-if="rows.length || firstLoad" class="fd:flex fd:items-center fd:gap-3 fd:px-4 fd:pt-3 fd:@3xl:px-5">
 					<Checkbox v-model="allSelected" :label="__('Select all on this page')" :disabled="!rows.length" />
 				</div>
 
 				<Table :columns="columns" :rows="rows" row-key="id" :loading="firstLoad" :error="orders.error.value" :caption="__('Orders')">
 					<template #cell-select="{ row }">
 						<Checkbox :model-value="selected.includes(row.id)" @update:model-value="toggleRow(row.id, $event)">
-							<span class="sr-only">{{ sprintf(__('Select order #%s'), row.number) }}</span>
+							<span class="fd:sr-only">{{ sprintf(__('Select order #%s'), row.number) }}</span>
 						</Checkbox>
 					</template>
 					<template #cell-order="{ row }">
-						<span class="inline-flex flex-col whitespace-nowrap">
-							<RouterLink :to="`/order/${row.id}`" class="inline-flex min-h-8 items-center font-medium text-ui-text hover:text-ui-primary">#{{ row.number }}</RouterLink>
-							<span class="text-theme-xs text-ui-muted">{{ row.created_via === 'admin' ? __('Created in admin') : __('Online store') }}</span>
-							<Badge v-if="row.flexify_subscription_relation" tone="info" class="mt-1 self-start">{{ labelOf(subscriptionOptions, row.flexify_subscription_relation) }}</Badge>
+						<span class="fd:inline-flex fd:flex-col fd:whitespace-nowrap">
+							<RouterLink :to="`/order/${row.id}`" class="fd:inline-flex fd:min-h-8 fd:items-center fd:font-medium fd:text-ui-text fd:hover:text-ui-primary">#{{ row.number }}</RouterLink>
+							<span class="fd:text-theme-xs fd:text-ui-muted">{{ row.created_via === 'admin' ? __('Created in admin') : __('Online store') }}</span>
+							<Badge v-if="row.flexify_subscription_relation" tone="info" class="fd:mt-1 fd:self-start">{{ labelOf(subscriptionOptions, row.flexify_subscription_relation) }}</Badge>
 						</span>
 					</template>
 					<template #cell-customer="{ row }">
-						<span class="flex min-w-0 items-center gap-3 text-left @3xl:min-w-48">
-							<Avatar :name="customerName(row)" :size="32" class="hidden @3xl:inline-flex" />
-							<span class="min-w-0">
-								<span class="block truncate font-medium text-ui-text">{{ customerName(row) }}</span>
-								<span class="block truncate text-theme-xs text-ui-muted">{{ row.billing?.email || '—' }}</span>
-								<span v-if="row.billing?.phone" class="block truncate text-theme-xs text-ui-muted">{{ row.billing.phone }}</span>
+						<span class="fd:flex fd:min-w-0 fd:items-center fd:gap-3 fd:text-left fd:@3xl:min-w-48">
+							<Avatar :name="customerName(row)" :size="32" class="fd:hidden fd:@3xl:inline-flex" />
+							<span class="fd:min-w-0">
+								<span class="fd:block fd:truncate fd:font-medium fd:text-ui-text">{{ customerName(row) }}</span>
+								<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.billing?.email || '—' }}</span>
+								<span v-if="row.billing?.phone" class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.billing.phone }}</span>
 							</span>
 						</span>
 					</template>
@@ -543,28 +543,28 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 						<Badge :tone="statusTone(row.status)">{{ statusLabel(row.status) }}</Badge>
 					</template>
 					<template #cell-items="{ row }">
-						<span class="font-medium tabular-nums">{{ itemsCount(row) }}</span>
+						<span class="fd:font-medium fd:tabular-nums">{{ itemsCount(row) }}</span>
 					</template>
 					<template #cell-total="{ row }">
-						<span class="inline-flex flex-col items-end whitespace-nowrap">
-							<span class="font-medium text-ui-text">{{ price(row.total, row) }}</span>
-							<span v-if="totalRefunded(row)" class="text-theme-xs text-ui-danger">{{ sprintf(__('%s refunded'), price(totalRefunded(row), row)) }}</span>
+						<span class="fd:inline-flex fd:flex-col fd:items-end fd:whitespace-nowrap">
+							<span class="fd:font-medium fd:text-ui-text">{{ price(row.total, row) }}</span>
+							<span v-if="totalRefunded(row)" class="fd:text-theme-xs fd:text-ui-danger">{{ sprintf(__('%s refunded'), price(totalRefunded(row), row)) }}</span>
 						</span>
 					</template>
 					<template #cell-payment="{ row }">
-						<span class="whitespace-nowrap">{{ row.payment_method_title || '—' }}</span>
+						<span class="fd:whitespace-nowrap">{{ row.payment_method_title || '—' }}</span>
 					</template>
 					<template #cell-shipping="{ row }">
-						<span class="block min-w-32">
-							<span class="block truncate">{{ shippingSummary(row).location || '—' }}</span>
-							<span v-if="shippingSummary(row).method" class="block truncate text-theme-xs text-ui-muted">{{ shippingSummary(row).method }}</span>
+						<span class="fd:block fd:min-w-32">
+							<span class="fd:block fd:truncate">{{ shippingSummary(row).location || '—' }}</span>
+							<span v-if="shippingSummary(row).method" class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ shippingSummary(row).method }}</span>
 						</span>
 					</template>
 					<template #cell-date="{ row }">
-						<time :datetime="row.date_created" :title="formatDate(row.date_created, true)" class="whitespace-nowrap">{{ relativeDate(row.date_created) }}</time>
+						<time :datetime="row.date_created" :title="formatDate(row.date_created, true)" class="fd:whitespace-nowrap">{{ relativeDate(row.date_created) }}</time>
 					</template>
 					<template #cell-actions="{ row }">
-						<div class="flex justify-end gap-1">
+						<div class="fd:flex fd:justify-end fd:gap-1">
 							<IconButton v-if="row.status !== 'trash'" icon="eye" :label="sprintf(__('Quick preview of order #%s'), row.number)" @click="openPreview(row)" />
 							<Dropdown :items="rowActions(row)" :label="sprintf(__('Actions for order #%s'), row.number)" sheet @select="onRowAction(row, $event)">
 								<template #trigger="{ toggle, attrs }">

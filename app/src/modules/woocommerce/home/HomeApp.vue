@@ -18,7 +18,7 @@ const title = computed(() => titles[route.path] ?? __('Store home'));
 
 <template>
 	<PageShell width="full">
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="title" :description="__('WooCommerce')">
 				<template #actions>
 					<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_home">{{ __('Classic screen') }}</Button>

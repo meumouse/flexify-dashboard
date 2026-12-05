@@ -28,18 +28,18 @@ const pages = computed(() => {
 </script>
 
 <template>
-  <nav v-if="totalPages > 1" :aria-label="__('Pagination')" class="flex items-center justify-center gap-1" data-fd-component="pagination">
+  <nav v-if="totalPages > 1" :aria-label="__('Pagination')" class="fd:flex fd:items-center fd:justify-center fd:gap-1" data-fd-component="pagination">
     <IconButton icon="chevron-left" :label="__('Previous page')" size="sm" :disabled="page <= 1" @click="page--" />
     <template v-for="(n, index) in pages" :key="`${n}-${index}`">
-      <span v-if="n === 0" class="px-1 text-ui-muted" aria-hidden="true">…</span>
+      <span v-if="n === 0" class="fd:px-1 fd:text-ui-muted" aria-hidden="true">…</span>
       <button
         v-else
         type="button"
         :aria-current="n === page ? 'page' : undefined"
         :aria-label="sprintf(__('Page %d'), n)"
         :class="[
-          'inline-flex size-8 items-center justify-center rounded-lg text-theme-sm transition-colors',
-          n === page ? 'bg-ui-primary text-ui-primary-contrast' : 'text-ui-muted hover:bg-ui-surface-muted hover:text-ui-text',
+          'fd:inline-flex fd:size-8 fd:items-center fd:justify-center fd:rounded-lg fd:text-theme-sm fd:transition-colors',
+          n === page ? 'fd:bg-ui-primary fd:text-ui-primary-contrast' : 'fd:text-ui-muted fd:hover:bg-ui-surface-muted fd:hover:text-ui-text',
         ]"
         @click="page = n"
       >

@@ -114,11 +114,11 @@ async function startImport(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="fd:flex fd:flex-col fd:gap-6">
 		<Card :title="__('Settings')" :description="__('Which orders count in the reports and which need action.')">
 			<Skeleton v-if="settings.isPending.value" height="10rem" />
 			<Notice v-else-if="settings.error.value" tone="error">{{ errorMessage(settings.error.value) }}</Notice>
-			<form v-else class="flex flex-col gap-5" novalidate @submit.prevent="save">
+			<form v-else class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="save">
 				<SettingsField v-for="field in schema.groups[0].fields" :key="field.id" v-model="values[field.id]" :field="field" classic-url="" />
 				<ActionBar>
 					<Button type="submit" :loading="saving" :disabled="!dirty">{{ __('Save changes') }}</Button>
@@ -127,7 +127,7 @@ async function startImport(): Promise<void> {
 		</Card>
 
 		<Card :title="__('Historical data')" :description="__('Orders placed before Analytics was on are not in the reports until they are imported.')">
-			<div class="flex flex-col gap-4">
+			<div class="fd:flex fd:flex-col fd:gap-4">
 				<Checkbox v-model="skipExisting" :label="__('Skip orders already imported')" :disabled="importing" />
 				<Progress v-if="importing" :value="progress" :label="sprintf(__('Imported %d%%'), progress)" />
 				<ActionBar>

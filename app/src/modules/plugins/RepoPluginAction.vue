@@ -24,7 +24,7 @@ const name = computed(() => htmlToText(props.plugin.name));
 		v-else-if="local"
 		variant="outline"
 		size="sm"
-		class="max-sm:h-11"
+		class="fd:max-sm:h-11"
 		:loading="activate.isLoading.value"
 		:aria-label="sprintf(__('Activate %s'), name)"
 		@click="activate.mutate(local.slug)"
@@ -35,7 +35,7 @@ const name = computed(() => htmlToText(props.plugin.name));
 		v-else
 		size="sm"
 		icon="arrow-in-down-square-half"
-		class="max-sm:h-11"
+		class="fd:max-sm:h-11"
 		:loading="installFromRepo.isLoading.value && installFromRepo.variables.value === plugin.slug"
 		:aria-label="sprintf(__('Install %s'), name)"
 		@click="installFromRepo.mutate(plugin.slug)"

@@ -22,9 +22,9 @@ const attrs = computed(() =>
     :is="tag"
     v-bind="attrs"
     :class="[
-      'inline-flex items-center gap-1 underline-offset-2 transition-colors duration-(--fd-ui-duration) hover:underline',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-primary rounded-sm',
-      muted ? 'text-ui-muted hover:text-ui-text' : 'text-(--fd-ui-link-color) hover:text-(--fd-ui-link-hover-color)',
+      'fd:inline-flex fd:items-center fd:gap-1 fd:underline-offset-2 fd:transition-colors fd:duration-(--fd-ui-duration) fd:hover:underline',
+      'fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary fd:rounded-sm',
+      muted ? 'fd:text-ui-muted fd:hover:text-ui-text' : 'fd:text-(--fd-ui-link-color) fd:hover:text-(--fd-ui-link-hover-color)',
     ]"
     data-fd-component="link"
   >

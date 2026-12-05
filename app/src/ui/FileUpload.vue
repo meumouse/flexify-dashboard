@@ -52,30 +52,30 @@ function onDrop(event: DragEvent): void {
   <Tooltip v-if="variant === 'bare'" :text="label" :describe="false">
     <label
       :for="id"
-      :class="['cursor-pointer', disabled ? 'pointer-events-none opacity-60' : '']"
+      :class="['fd:cursor-pointer', disabled ? 'fd:pointer-events-none fd:opacity-60' : '']"
       data-fd-component="file-upload"
     >
       <slot />
-      <span v-if="label" class="sr-only">{{ label }}</span>
-      <input :id="id" type="file" class="sr-only" :accept="accept" :multiple="multiple" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+      <span v-if="label" class="fd:sr-only">{{ label }}</span>
+      <input :id="id" type="file" class="fd:sr-only" :accept="accept" :multiple="multiple" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
     </label>
   </Tooltip>
   <label
     v-else
     :for="id"
     :class="[
-      'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition-colors',
-      dragging ? 'border-ui-primary bg-ui-primary/5' : 'border-ui-border hover:border-ui-primary',
-      disabled ? 'pointer-events-none opacity-60' : '',
+      'fd:flex fd:cursor-pointer fd:flex-col fd:items-center fd:justify-center fd:gap-2 fd:rounded-2xl fd:border-2 fd:border-dashed fd:p-6 fd:text-center fd:transition-colors',
+      dragging ? 'fd:border-ui-primary fd:bg-ui-primary/5' : 'fd:border-ui-border fd:hover:border-ui-primary',
+      disabled ? 'fd:pointer-events-none fd:opacity-60' : '',
     ]"
     data-fd-component="file-upload"
     @dragover.prevent="dragging = true"
     @dragleave.prevent="dragging = false"
     @drop.prevent="onDrop"
   >
-    <Icon icon="arrow-out-up-square-half" :size="28" class="text-ui-muted" />
-    <span class="text-theme-sm font-medium text-ui-text"><slot>{{ __('Choose a file or drag it here') }}</slot></span>
-    <span v-if="hint" class="text-theme-xs text-ui-muted">{{ hint }}</span>
-    <input :id="id" type="file" class="sr-only" :accept="accept" :multiple="multiple" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+    <Icon icon="arrow-out-up-square-half" :size="28" class="fd:text-ui-muted" />
+    <span class="fd:text-theme-sm fd:font-medium fd:text-ui-text"><slot>{{ __('Choose a file or drag it here') }}</slot></span>
+    <span v-if="hint" class="fd:text-theme-xs fd:text-ui-muted">{{ hint }}</span>
+    <input :id="id" type="file" class="fd:sr-only" :accept="accept" :multiple="multiple" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
   </label>
 </template>

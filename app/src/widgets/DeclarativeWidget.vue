@@ -115,20 +115,20 @@ const empty = computed(() => ['list', 'donut', 'checklist'].includes(props.widge
 
 		<StatRow v-else-if="widget.renderer === 'kpis'" :stats="kpis" />
 
-		<dl v-else-if="widget.renderer === 'facts'" class="grid gap-2 text-theme-sm">
-			<div v-for="fact in facts" :key="fact.label" class="flex justify-between gap-4">
-				<dt class="text-gray-500 dark:text-gray-400">{{ fact.label }}</dt>
-				<dd class="font-medium text-gray-800 dark:text-white/90">{{ fact.value }}</dd>
+		<dl v-else-if="widget.renderer === 'facts'" class="fd:grid fd:gap-2 fd:text-theme-sm">
+			<div v-for="fact in facts" :key="fact.label" class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-gray-500 fd:dark:text-gray-400">{{ fact.label }}</dt>
+				<dd class="fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ fact.value }}</dd>
 			</div>
 		</dl>
 
-		<ul v-else-if="widget.renderer === 'list'" class="grid gap-1">
-			<li v-for="row in rows" :key="row.key" class="flex items-center gap-3 rounded-xl p-3 hover:bg-gray-50 dark:hover:bg-white/5">
-				<span class="min-w-0 flex-1">
-					<component :is="row.url ? 'a' : 'span'" :href="row.url || undefined" class="block truncate text-theme-sm font-medium text-gray-800 hover:text-ui-primary dark:text-white/90">{{ row.title }}</component>
-					<span v-if="row.meta" class="block truncate text-theme-xs text-gray-500 dark:text-gray-400">{{ row.meta }}</span>
+		<ul v-else-if="widget.renderer === 'list'" class="fd:grid fd:gap-1">
+			<li v-for="row in rows" :key="row.key" class="fd:flex fd:items-center fd:gap-3 fd:rounded-xl fd:p-3 fd:hover:bg-gray-50 fd:dark:hover:bg-white/5">
+				<span class="fd:min-w-0 fd:flex-1">
+					<component :is="row.url ? 'a' : 'span'" :href="row.url || undefined" class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-gray-800 fd:hover:text-ui-primary fd:dark:text-white/90">{{ row.title }}</component>
+					<span v-if="row.meta" class="fd:block fd:truncate fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">{{ row.meta }}</span>
 				</span>
-				<span v-if="row.value" class="shrink-0 text-theme-sm font-medium text-gray-800 dark:text-white/90">{{ row.value }}</span>
+				<span v-if="row.value" class="fd:shrink-0 fd:text-theme-sm fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ row.value }}</span>
 			</li>
 		</ul>
 
@@ -143,17 +143,17 @@ const empty = computed(() => ['list', 'donut', 'checklist'].includes(props.widge
 
 		<ChartDonut v-else-if="widget.renderer === 'donut'" :segments="segments" :label="widget.title" />
 
-		<ul v-else-if="widget.renderer === 'checklist'" class="grid gap-2">
-			<li v-for="check in checks" :key="check.label" class="flex items-start gap-2 text-theme-sm">
-				<Icon :icon="check.ok ? 'check-circle' : 'alert-triangle'" :size="18" :class="['mt-0.5 shrink-0', check.ok ? 'text-ui-success' : 'text-ui-warning']" />
-				<span class="min-w-0">
-					<span class="text-gray-800 dark:text-white/90">{{ check.label }}</span>
-					<span v-if="check.hint" class="block text-theme-xs text-gray-500 dark:text-gray-400">{{ check.hint }}</span>
+		<ul v-else-if="widget.renderer === 'checklist'" class="fd:grid fd:gap-2">
+			<li v-for="check in checks" :key="check.label" class="fd:flex fd:items-start fd:gap-2 fd:text-theme-sm">
+				<Icon :icon="check.ok ? 'check-circle' : 'alert-triangle'" :size="18" :class="['fd:mt-0.5 fd:shrink-0', check.ok ? 'fd:text-ui-success' : 'fd:text-ui-warning']" />
+				<span class="fd:min-w-0">
+					<span class="fd:text-gray-800 fd:dark:text-white/90">{{ check.label }}</span>
+					<span v-if="check.hint" class="fd:block fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">{{ check.hint }}</span>
 				</span>
 			</li>
 		</ul>
 
-		<a v-if="widget.link && !answer.isLoading.value" :href="widget.link.url" class="mt-4 inline-flex items-center gap-1 text-theme-sm font-medium text-ui-primary hover:underline">
+		<a v-if="widget.link && !answer.isLoading.value" :href="widget.link.url" class="fd:mt-4 fd:inline-flex fd:items-center fd:gap-1 fd:text-theme-sm fd:font-medium fd:text-ui-primary fd:hover:underline">
 			{{ widget.link.label }}<Icon icon="chevron-right" :size="16" />
 		</a>
 	</div>

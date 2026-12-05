@@ -117,7 +117,7 @@ function setSearch(value: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Product tags')" back @back="goBack('/')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.product_tags">{{ __('Classic screen') }}</Button>
@@ -146,14 +146,14 @@ function setSearch(value: string): void {
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="query.isPending.value" :error="query.error.value" :caption="__('Product tags')">
 				<template #cell-select="{ row }">
 					<Checkbox :model-value="selected.includes(row.id)" @update:model-value="toggleRow(row.id, $event)">
-						<span class="sr-only">{{ sprintf(__('Select %s'), htmlToText(row.name)) }}</span>
+						<span class="fd:sr-only">{{ sprintf(__('Select %s'), htmlToText(row.name)) }}</span>
 					</Checkbox>
 				</template>
 				<template #cell-name="{ row }">
-					<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="openPanel(row)">{{ htmlToText(row.name) }}</button>
+					<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="openPanel(row)">{{ htmlToText(row.name) }}</button>
 				</template>
 				<template #cell-count="{ row }">
-					<span class="font-medium tabular-nums">{{ Number(row.count).toLocaleString() }}</span>
+					<span class="fd:font-medium fd:tabular-nums">{{ Number(row.count).toLocaleString() }}</span>
 				</template>
 				<template #cell-actions="{ row }">
 					<Dropdown :items="actions()" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" sheet @select="onAction(row, $event)">
@@ -169,7 +169,7 @@ function setSearch(value: string): void {
 		</ListPanel>
 
 		<SidePanel v-model:open="panelOpen" :title="form.id ? __('Edit tag') : __('Add tag')">
-			<form id="fd-tag-form" class="flex flex-col gap-5" novalidate @submit.prevent="save">
+			<form id="fd-tag-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="save">
 				<FormField :label="__('Name')" :error="nameError" required><Input v-model="form.name" autofocus /></FormField>
 				<FormField :label="__('Slug')" :hint="__('Leave empty to generate it from the name.')"><Input v-model="form.slug" /></FormField>
 				<FormField :label="__('Description')"><Textarea v-model="form.description" /></FormField>

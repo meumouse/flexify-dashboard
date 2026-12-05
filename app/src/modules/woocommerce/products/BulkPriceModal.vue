@@ -63,7 +63,7 @@ function apply(): void {
 		:title="__('Adjust prices')"
 		:description="sprintf(_n('%d selected product. Variations of variable products are updated too.', '%d selected products. Variations of variable products are updated too.', count), count)"
 	>
-		<form id="fd-bulk-price" class="flex flex-col gap-5" @submit.prevent="apply">
+		<form id="fd-bulk-price" class="fd:flex fd:flex-col fd:gap-5" @submit.prevent="apply">
 			<FormField :label="__('Price')" group>
 				<Segmented
 					v-model="target"

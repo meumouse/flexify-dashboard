@@ -43,14 +43,14 @@ function onKeydown(event: KeyboardEvent, index: number): void {
 </script>
 
 <template>
-  <div class="flex flex-col gap-4" data-fd-component="tabs">
+  <div class="fd:flex fd:flex-col fd:gap-4" data-fd-component="tabs">
     <div
       role="tablist"
       :aria-label="label"
       :class="[
-        'flex max-w-full gap-1 overflow-x-auto [scrollbar-width:none] overflow-y-hidden',
-        variant === 'underline' ? 'border-b border-ui-border' : 'rounded-lg bg-ui-surface-muted p-1',
-        variant === 'pills' && !stretch ? 'self-start' : '',
+        'fd:flex fd:max-w-full fd:gap-1 fd:overflow-x-auto fd:[scrollbar-width:none] fd:overflow-y-hidden',
+        variant === 'underline' ? 'fd:border-b fd:border-ui-border' : 'fd:rounded-lg fd:bg-ui-surface-muted fd:p-1',
+        variant === 'pills' && !stretch ? 'fd:self-start' : '',
       ]"
     >
       <button
@@ -62,16 +62,16 @@ function onKeydown(event: KeyboardEvent, index: number): void {
         :aria-selected="model === tab.value"
         :tabindex="model === tab.value ? 0 : -1"
         :class="[
-          'inline-flex items-center gap-2 whitespace-nowrap py-2 text-theme-sm font-medium transition-colors duration-(--fd-ui-duration)',
-          stretch ? 'flex-1 justify-center px-1.5' : 'px-3',
-          'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary',
+          'fd:inline-flex fd:items-center fd:gap-2 fd:whitespace-nowrap fd:py-2 fd:text-theme-sm fd:font-medium fd:transition-colors fd:duration-(--fd-ui-duration)',
+          stretch ? 'fd:flex-1 fd:justify-center fd:px-1.5' : 'fd:px-3',
+          'fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary',
           variant === 'underline'
             ? model === tab.value
-              ? '-mb-px border-b-2 border-ui-primary text-ui-primary'
-              : '-mb-px border-b-2 border-transparent text-ui-muted hover:text-ui-text'
+              ? 'fd:-mb-px fd:border-b-2 fd:border-ui-primary fd:text-ui-primary'
+              : 'fd:-mb-px fd:border-b-2 fd:border-transparent fd:text-ui-muted fd:hover:text-ui-text'
             : model === tab.value
-              ? 'rounded-lg bg-ui-surface text-ui-text shadow-sm'
-              : 'rounded-lg text-ui-muted hover:text-ui-text',
+              ? 'fd:rounded-lg fd:bg-ui-surface fd:text-ui-text fd:shadow-sm'
+              : 'fd:rounded-lg fd:text-ui-muted fd:hover:text-ui-text',
         ]"
         @click="model = tab.value"
         @keydown="onKeydown($event, index)"
@@ -79,7 +79,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
         <Icon v-if="tab.icon" :icon="tab.icon" :size="18" />
         {{ tab.label }}
         <!-- The selected tab's primary colour is 4.4:1 on this grey, under the 4.5 text needs: its count is in the text colour. -->
-        <span v-if="tab.badge !== undefined" :class="['rounded-full bg-ui-surface-muted px-1.5 text-theme-xs', model === tab.value ? 'text-ui-text' : '']">{{ tab.badge }}</span>
+        <span v-if="tab.badge !== undefined" :class="['fd:rounded-full fd:bg-ui-surface-muted fd:px-1.5 fd:text-theme-xs', model === tab.value ? 'fd:text-ui-text' : '']">{{ tab.badge }}</span>
       </button>
     </div>
     <div :id="`${id}-panel`" role="tabpanel" :aria-labelledby="`${id}-${model}`">

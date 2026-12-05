@@ -139,7 +139,7 @@ async function run(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Import products')" :description="__('Create or update products from a CSV file in WooCommerce’s format.')" back @back="goBack('/')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.product_import">{{ __('Classic importer') }}</Button>
@@ -149,10 +149,10 @@ async function run(): Promise<void> {
 		<Notice v-if="!woo.data.transfer?.import" tone="warning">{{ __('You are not allowed to import products.') }}</Notice>
 		<template v-else>
 			<Card :title="__('File')">
-				<div class="flex flex-col gap-5">
+				<div class="fd:flex fd:flex-col fd:gap-5">
 					<FileUpload accept=".csv,.txt,text/csv" :hint="__('A CSV file, UTF-8, like the one the export makes.')" :disabled="busy" @select="prepare" />
-					<p v-if="file" class="text-theme-sm text-ui-text">{{ file.name }}</p>
-					<div class="grid gap-4 @xl:grid-cols-2">
+					<p v-if="file" class="fd:text-theme-sm fd:text-ui-text">{{ file.name }}</p>
+					<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
 						<FormField :label="__('Column separator')"><Input v-model="delimiter" :maxlength="1" :disabled="busy" /></FormField>
 					</div>
 					<Checkbox
@@ -165,17 +165,17 @@ async function run(): Promise<void> {
 			</Card>
 
 			<Card v-if="prepared" :title="__('Columns')">
-				<p class="text-theme-sm text-ui-muted">
+				<p class="fd:text-theme-sm fd:text-ui-muted">
 					{{ sprintf(__('%1$d of %2$d columns were recognised.'), prepared.mapping.from.length - unmapped.length, prepared.mapping.from.length) }}
 				</p>
-				<Notice v-if="unmapped.length" tone="warning" class="mt-3">
+				<Notice v-if="unmapped.length" tone="warning" class="fd:mt-3">
 					{{ sprintf(__('These columns will be skipped: %s.'), unmapped.join(', ')) }}
 					<Link :href="woo.data.urls.product_import">{{ __('Map them in the classic importer') }}</Link>
 				</Notice>
 			</Card>
 
 			<Card>
-				<div class="flex flex-col gap-4">
+				<div class="fd:flex fd:flex-col fd:gap-4">
 					<Progress v-if="busy && prepared || percentage" :value="percentage" :label="sprintf(__('Imported %d%%'), percentage)" />
 					<Notice v-if="error" tone="error">{{ error }}</Notice>
 					<template v-if="done">

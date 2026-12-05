@@ -36,27 +36,27 @@ withDefaults(
 </script>
 
 <template>
-	<div class="flex flex-col gap-3 rounded-xl border border-ui-border p-4" data-fd-component="upload-row" data-fd-upload-row :data-fd-phase="phase">
-		<div class="flex items-start gap-3">
-			<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-ui-surface-muted text-ui-muted" aria-hidden="true">
+	<div class="fd:flex fd:flex-col fd:gap-3 fd:rounded-xl fd:border fd:border-ui-border fd:p-4" data-fd-component="upload-row" data-fd-upload-row :data-fd-phase="phase">
+		<div class="fd:flex fd:items-start fd:gap-3">
+			<span class="fd:flex fd:size-10 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg fd:bg-ui-surface-muted fd:text-ui-muted" aria-hidden="true">
 				<Icon :icon="icon" :size="20" />
 			</span>
-			<div class="min-w-0 flex-1">
-				<p class="truncate text-theme-sm font-medium text-ui-text">{{ name }}</p>
-				<p v-if="detail" class="text-theme-xs text-ui-muted">{{ detail }}</p>
+			<div class="fd:min-w-0 fd:flex-1">
+				<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ name }}</p>
+				<p v-if="detail" class="fd:text-theme-xs fd:text-ui-muted">{{ detail }}</p>
 			</div>
 			<!-- Buttons of the row: remove, try again. -->
 			<slot name="actions" />
 		</div>
 
 		<Progress v-if="phase === 'uploading'" :value="sent * 100" :label="__('Upload progress')" />
-		<div v-else-if="phase === 'processing'" role="progressbar" :aria-label="status" class="fd-upload-indeterminate h-2 w-full overflow-hidden rounded-full bg-(--fd-ui-progress-track)">
-			<span class="block h-full w-1/3 rounded-full bg-ui-primary" />
+		<div v-else-if="phase === 'processing'" role="progressbar" :aria-label="status" class="fd-upload-indeterminate fd:h-2 fd:w-full fd:overflow-hidden fd:rounded-full fd:bg-(--fd-ui-progress-track)">
+			<span class="fd:block fd:h-full fd:w-1/3 fd:rounded-full fd:bg-ui-primary" />
 		</div>
 		<Progress v-else-if="phase === 'done'" :value="100" tone="success" :label="__('Upload progress')" />
 
 		<p
-			:class="['flex items-center gap-1.5 text-theme-xs', phase === 'done' ? 'text-ui-success' : phase === 'failed' ? 'text-ui-danger' : 'text-ui-muted']"
+			:class="['fd:flex fd:items-center fd:gap-1.5 fd:text-theme-xs', phase === 'done' ? 'fd:text-ui-success' : phase === 'failed' ? 'fd:text-ui-danger' : 'fd:text-ui-muted']"
 			role="status"
 		>
 			<Icon v-if="phase === 'done'" icon="check-circle" :size="14" />

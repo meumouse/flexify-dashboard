@@ -77,19 +77,19 @@ function onDragStart(event: DragEvent, order: Order): void {
 	<section
 		:aria-label="status.label"
 		:class="[
-			'flex w-[min(18rem,80vw)] shrink-0 snap-start flex-col rounded-2xl border bg-ui-surface-muted/50 transition-colors @3xl:w-80',
-			over ? 'border-ui-primary bg-ui-primary/10' : 'border-ui-border',
-			dragging && !accepts ? 'opacity-60' : '',
+			'fd:flex fd:w-[min(18rem,80vw)] fd:shrink-0 fd:snap-start fd:flex-col fd:rounded-2xl fd:border fd:bg-ui-surface-muted/50 fd:transition-colors fd:@3xl:w-80',
+			over ? 'fd:border-ui-primary fd:bg-ui-primary/10' : 'fd:border-ui-border',
+			dragging && !accepts ? 'fd:opacity-60' : '',
 		]"
 		@dragover="onDragOver"
 		@dragleave="onDragLeave"
 		@drop="onDrop"
 	>
-		<header class="flex items-center justify-between gap-2 px-4 py-3">
+		<header class="fd:flex fd:items-center fd:justify-between fd:gap-2 fd:px-4 fd:py-3">
 			<h3><Badge :tone="toneOf(status.color)">{{ status.label }}</Badge></h3>
-			<span class="text-theme-xs font-medium tabular-nums text-ui-muted">{{ total.toLocaleString() }}</span>
+			<span class="fd:text-theme-xs fd:font-medium fd:tabular-nums fd:text-ui-muted">{{ total.toLocaleString() }}</span>
 		</header>
-		<ul class="flex min-h-24 flex-col gap-3 px-3 pb-3">
+		<ul class="fd:flex fd:min-h-24 fd:flex-col fd:gap-3 fd:px-3 fd:pb-3">
 			<template v-if="orders.isPending.value">
 				<li v-for="index in 3" :key="index"><Skeleton height="6rem" rounded="card" /></li>
 			</template>
@@ -98,14 +98,14 @@ function onDragStart(event: DragEvent, order: Order): void {
 				v-else
 				:key="order.id"
 				draggable="true"
-				:class="['cursor-grab rounded-xl border border-ui-border bg-(--fd-ui-card-bg) p-3 shadow-(--fd-ui-card-shadow) active:cursor-grabbing', dragging?.id === order.id ? 'opacity-40' : '']"
+				:class="['fd:cursor-grab fd:rounded-xl fd:border fd:border-ui-border fd:bg-(--fd-ui-card-bg) fd:p-3 fd:shadow-(--fd-ui-card-shadow) fd:active:cursor-grabbing', dragging?.id === order.id ? 'fd:opacity-40' : '']"
 				@dragstart="onDragStart($event, order)"
 				@dragend="emit('dragEnd')"
 			>
-				<div class="flex items-start justify-between gap-2">
-					<button type="button" class="min-h-11 min-w-0 text-left text-theme-sm font-semibold text-ui-text hover:text-ui-primary" @click="emit('open', order)">
+				<div class="fd:flex fd:items-start fd:justify-between fd:gap-2">
+					<button type="button" class="fd:min-h-11 fd:min-w-0 fd:text-left fd:text-theme-sm fd:font-semibold fd:text-ui-text fd:hover:text-ui-primary" @click="emit('open', order)">
 						#{{ order.number }}
-						<span class="block truncate text-theme-xs font-normal text-ui-muted">{{ customerName(order) }}</span>
+						<span class="fd:block fd:truncate fd:text-theme-xs fd:font-normal fd:text-ui-muted">{{ customerName(order) }}</span>
 					</button>
 					<Dropdown :items="statusItems(order.status)" :label="sprintf(__('Move order #%s'), order.number)" sheet @select="emit('move', order, $event)">
 						<template #trigger="{ toggle, attrs }">
@@ -113,15 +113,15 @@ function onDragStart(event: DragEvent, order: Order): void {
 						</template>
 					</Dropdown>
 				</div>
-				<div class="mt-2 flex items-center justify-between gap-2 text-theme-xs text-ui-muted">
+				<div class="fd:mt-2 fd:flex fd:items-center fd:justify-between fd:gap-2 fd:text-theme-xs fd:text-ui-muted">
 					<span>{{ relativeDate(order.date_created) }} · {{ sprintf(_n('%d item', '%d items', itemsCount(order)), itemsCount(order)) }}</span>
-					<span class="text-theme-sm font-semibold text-ui-text">{{ price(order.total, order) }}</span>
+					<span class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ price(order.total, order) }}</span>
 				</div>
 			</li>
 			<!-- A failed load is not an empty column. -->
-			<li v-if="!orders.isPending.value && !rows.length && orders.error.value" class="py-6 text-center text-theme-xs text-ui-danger" role="alert">{{ errorMessage(orders.error.value) }}</li>
-			<li v-else-if="!orders.isPending.value && !rows.length" class="py-6 text-center text-theme-xs text-ui-muted">{{ __('No orders here') }}</li>
-			<li v-if="(orders.data.value?.total ?? 0) > rows.length" class="text-center text-theme-xs text-ui-muted">{{ sprintf(__('Showing the newest %d'), rows.length) }}</li>
+			<li v-if="!orders.isPending.value && !rows.length && orders.error.value" class="fd:py-6 fd:text-center fd:text-theme-xs fd:text-ui-danger" role="alert">{{ errorMessage(orders.error.value) }}</li>
+			<li v-else-if="!orders.isPending.value && !rows.length" class="fd:py-6 fd:text-center fd:text-theme-xs fd:text-ui-muted">{{ __('No orders here') }}</li>
+			<li v-if="(orders.data.value?.total ?? 0) > rows.length" class="fd:text-center fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Showing the newest %d'), rows.length) }}</li>
 		</ul>
 	</section>
 </template>

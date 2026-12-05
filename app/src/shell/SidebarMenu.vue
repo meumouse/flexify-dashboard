@@ -104,25 +104,25 @@ function onRowKeydown(event: KeyboardEvent): void {
 onBeforeUnmount(() => clearTimeout(flyoutTimer));
 
 const rowClass = (active: boolean) => [
-	'group relative flex min-h-10 w-full items-center gap-1 rounded-lg text-theme-sm font-medium transition-colors duration-150',
-	active ? 'active bg-brand-50 text-brand-600 dark:bg-brand-500/[0.12] dark:text-brand-400' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5',
+	'fd:group fd:relative fd:flex fd:min-h-10 fd:w-full fd:items-center fd:gap-1 fd:rounded-lg fd:text-theme-sm fd:font-medium fd:transition-colors fd:duration-150',
+	active ? 'active fd:bg-brand-50 fd:text-brand-600 fd:dark:bg-brand-500/[0.12] fd:dark:text-brand-400' : 'fd:text-gray-700 fd:hover:bg-gray-100 fd:dark:text-gray-300 fd:dark:hover:bg-white/5',
 ];
 
-const iconClass = 'text-gray-500 transition-colors group-hover:text-gray-700 group-[.active]:text-brand-600 dark:text-gray-400 dark:group-hover:text-gray-300 dark:group-[.active]:text-brand-400';
+const iconClass = 'fd:text-gray-500 fd:transition-colors fd:group-hover:text-gray-700 fd:group-[.active]:text-brand-600 fd:dark:text-gray-400 fd:dark:group-hover:text-gray-300 fd:dark:group-[.active]:text-brand-400';
 
 const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(count) > 0 ? String(count) : '');
 </script>
 
 <template>
-	<div class="flex flex-col gap-1" data-fd-component="sidebar-menu">
+	<div class="fd:flex fd:flex-col fd:gap-1" data-fd-component="sidebar-menu">
 		<template v-if="loading && !menu.length">
 			<Skeleton v-for="index in 6" :key="index" height="2.5rem" rounded="control" />
 		</template>
 
 		<template v-for="{ item, active, hasSubmenu, expanded, hasFlyout, children } in rows" :key="item.id">
 			<template v-if="item.type === 'separator'">
-				<p v-if="item.settings?.name && !minified" :id="item.id" class="mb-2 mt-4 px-3 text-theme-xs uppercase leading-5 text-gray-400">{{ item.settings.name }}</p>
-				<hr v-else :id="item.id" class="my-2 w-full border-t border-gray-100 dark:border-gray-800" />
+				<p v-if="item.settings?.name && !minified" :id="item.id" class="fd:mb-2 fd:mt-4 fd:px-3 fd:text-theme-xs fd:uppercase fd:leading-5 fd:text-gray-400">{{ item.settings.name }}</p>
+				<hr v-else :id="item.id" class="fd:my-2 fd:w-full fd:border-t fd:border-gray-100 fd:dark:border-gray-800" />
 			</template>
 
 			<Tooltip v-else-if="minified" :text="name(item)" placement="right" :describe="false">
@@ -130,16 +130,16 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 					:href="formatUrl(item.url)"
 					:aria-label="name(item)"
 					:aria-current="active ? 'page' : undefined"
-					:class="[rowClass(active), 'h-11 justify-center']"
+					:class="[rowClass(active), 'fd:h-11 fd:justify-center']"
 				>
 					<span :class="iconClass"><MenuIcon :item="item" /></span>
-					<span v-if="badge(item.notifications)" class="absolute end-1.5 top-1 size-2 rounded-full bg-error-500" aria-hidden="true" />
+					<span v-if="badge(item.notifications)" class="fd:absolute fd:end-1.5 fd:top-1 fd:size-2 fd:rounded-full fd:bg-error-500" aria-hidden="true" />
 				</a>
 			</Tooltip>
 
 			<div
 				v-else
-				class="relative"
+				class="fd:relative"
 				v-on="
 					hasFlyout
 						? {
@@ -153,17 +153,17 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 				"
 			>
 				<!-- The link and the row's buttons are siblings: a button inside a link is two controls in one. -->
-				<div :class="[rowClass(active), 'pe-1']">
+				<div :class="[rowClass(active), 'fd:pe-1']">
 					<a
 						:id="item.id"
 						:href="formatUrl(item.url)"
 						:target="item.settings?.open_new ? '_blank' : undefined"
 						:aria-current="active && !expanded ? 'page' : undefined"
-						class="flex min-h-10 min-w-0 flex-1 items-center gap-3 rounded-lg py-2 ps-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary"
+						class="fd:flex fd:min-h-10 fd:min-w-0 fd:flex-1 fd:items-center fd:gap-3 fd:rounded-lg fd:py-2 fd:ps-3 fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary"
 					>
 						<span :class="iconClass"><MenuIcon :item="item" /></span>
-						<span class="min-w-0 flex-1 leading-5">{{ name(item) }}</span>
-						<span v-if="badge(item.notifications)" class="inline-flex h-5 min-w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 px-2 text-theme-xs font-medium leading-none text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+						<span class="fd:min-w-0 fd:flex-1 fd:leading-5">{{ name(item) }}</span>
+						<span v-if="badge(item.notifications)" class="fd:inline-flex fd:h-5 fd:min-w-6 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-full fd:bg-brand-50 fd:px-2 fd:text-theme-xs fd:font-medium fd:leading-none fd:text-brand-600 fd:dark:bg-brand-500/15 fd:dark:text-brand-400">
 							{{ badge(item.notifications) }}
 						</span>
 					</a>
@@ -173,7 +173,7 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 						:label="sprintf(__('Add %s to favourites'), name(item))"
 						variant="ghost"
 						size="sm"
-						class="shrink-0 opacity-0 focus-visible:opacity-100 group-hover:opacity-100 max-lg:hidden"
+						class="fd:shrink-0 fd:opacity-0 fd:focus-visible:opacity-100 fd:group-hover:opacity-100 fd:max-lg:hidden"
 						@click="add(item)"
 					/>
 					<IconButton
@@ -183,27 +183,27 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 						:aria-expanded="expanded"
 						variant="ghost"
 						size="sm"
-						:class="['shrink-0 transition-transform duration-200', expanded ? 'rotate-180' : '']"
+						:class="['fd:shrink-0 fd:transition-transform fd:duration-200', expanded ? 'fd:rotate-180' : '']"
 						@click="emit('toggle', item.id)"
 					/>
 					<!-- Hover style: nothing to press, the arrow only says there are pages and where they open. -->
-					<span v-else-if="hasFlyout" class="flex size-8 shrink-0 items-center justify-center text-gray-500 rtl:rotate-180 dark:text-gray-400" aria-hidden="true" data-fd-submenu-arrow>
+					<span v-else-if="hasFlyout" class="fd:flex fd:size-8 fd:shrink-0 fd:items-center fd:justify-center fd:text-gray-500 fd:rtl:rotate-180 fd:dark:text-gray-400" aria-hidden="true" data-fd-submenu-arrow>
 						<Icon icon="chevron-right" :size="16" />
 					</span>
 				</div>
 
 				<SubmenuFlyout v-if="hasFlyout && flyout?.id === item.id" :item="item" :anchor="flyout.anchor" />
 
-				<div v-if="expanded" class="mb-2 ms-11 mt-1 flex flex-col gap-1">
-					<div v-for="{ entry, active: current } in children" :key="entry.id" :class="[rowClass(current), 'pe-1']">
+				<div v-if="expanded" class="fd:mb-2 fd:ms-11 fd:mt-1 fd:flex fd:flex-col fd:gap-1">
+					<div v-for="{ entry, active: current } in children" :key="entry.id" :class="[rowClass(current), 'fd:pe-1']">
 						<a
 							:href="formatUrl(entry.url)"
 							:target="entry.settings?.open_new ? '_blank' : undefined"
 							:aria-current="current ? 'page' : undefined"
-							class="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-lg px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary"
+							class="fd:flex fd:min-h-9 fd:min-w-0 fd:flex-1 fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-1.5 fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary"
 						>
-							<span class="min-w-0 flex-1 truncate">{{ name(entry) }}</span>
-							<span v-if="badge(entry.notifications)" class="inline-flex h-5 min-w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 px-2 text-theme-xs font-medium leading-none text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+							<span class="fd:min-w-0 fd:flex-1 fd:truncate">{{ name(entry) }}</span>
+							<span v-if="badge(entry.notifications)" class="fd:inline-flex fd:h-5 fd:min-w-6 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-full fd:bg-brand-50 fd:px-2 fd:text-theme-xs fd:font-medium fd:leading-none fd:text-brand-600 fd:dark:bg-brand-500/15 fd:dark:text-brand-400">
 								{{ badge(entry.notifications) }}
 							</span>
 						</a>
@@ -213,7 +213,7 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 							:label="sprintf(__('Add %s to favourites'), name(entry))"
 							variant="ghost"
 							size="sm"
-							class="shrink-0 opacity-0 focus-visible:opacity-100 group-hover:opacity-100 max-lg:hidden"
+							class="fd:shrink-0 fd:opacity-0 fd:focus-visible:opacity-100 fd:group-hover:opacity-100 fd:max-lg:hidden"
 							@click="add(entry)"
 						/>
 					</div>

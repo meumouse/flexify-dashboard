@@ -204,10 +204,10 @@ function run(id: number, action: Readonly<ToastAction>): void {
 
 /** Static class names only: Tailwind scans the source and can't see classes built at runtime. */
 const tones: Record<NoticeTone, { icon: string; color: string }> = {
-  success: { icon: 'check-circle', color: 'text-(--fd-ui-toast-success)' },
-  error: { icon: 'alert-circle', color: 'text-(--fd-ui-toast-error)' },
-  info: { icon: 'info-circle', color: 'text-(--fd-ui-toast-info)' },
-  warning: { icon: 'alert-triangle', color: 'text-(--fd-ui-toast-warning)' },
+  success: { icon: 'check-circle', color: 'fd:text-(--fd-ui-toast-success)' },
+  error: { icon: 'alert-circle', color: 'fd:text-(--fd-ui-toast-error)' },
+  info: { icon: 'info-circle', color: 'fd:text-(--fd-ui-toast-info)' },
+  warning: { icon: 'alert-triangle', color: 'fd:text-(--fd-ui-toast-warning)' },
 };
 </script>
 
@@ -219,7 +219,7 @@ const tones: Record<NoticeTone, { icon: string; color: string }> = {
   -->
   <div
     ref="stack"
-    class="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-[100000] w-[min(var(--fd-ui-toast-width),calc(100vw_-_2rem))] sm:bottom-6 sm:right-6"
+    class="fd:fixed fd:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] fd:right-4 fd:z-[100000] fd:w-[min(var(--fd-ui-toast-width),calc(100vw_-_2rem))] fd:sm:bottom-6 fd:sm:right-6"
     role="region"
     :aria-label="__('Notifications')"
     aria-live="polite"
@@ -232,7 +232,7 @@ const tones: Record<NoticeTone, { icon: string; color: string }> = {
     @mousemove="hovered = true"
     @mouseleave="hovered = false"
   >
-    <TransitionGroup enter-from-class="translate-y-full opacity-0" leave-to-class="translate-y-full opacity-0">
+    <TransitionGroup enter-from-class="fd:translate-y-full fd:opacity-0" leave-to-class="fd:translate-y-full fd:opacity-0">
       <!--
         The place in the pile is the inline `transform`; entering, leaving and swiping use the separate
         `translate` property, so the two never overwrite each other. The `after` strip fills the gap
@@ -242,10 +242,10 @@ const tones: Record<NoticeTone, { icon: string; color: string }> = {
         v-for="(toast, index) in toasts"
         :key="toast.id"
         :class="[
-          'absolute inset-x-0 bottom-0 touch-none rounded-xl border border-(--fd-ui-card-border) bg-(--fd-ui-toast-bg) text-(--fd-ui-toast-text) shadow-(--fd-ui-toast-shadow)',
-          'transition-[transform,translate,opacity,height] duration-400 ease-out motion-reduce:transition-none',
-          'after:absolute after:inset-x-0 after:bottom-full after:h-4',
-          layout[index].waiting && 'pointer-events-none',
+          'fd:absolute fd:inset-x-0 fd:bottom-0 fd:touch-none fd:rounded-xl fd:border fd:border-(--fd-ui-card-border) fd:bg-(--fd-ui-toast-bg) fd:text-(--fd-ui-toast-text) fd:shadow-(--fd-ui-toast-shadow)',
+          'fd:transition-[transform,translate,opacity,height] fd:duration-400 fd:ease-out fd:motion-reduce:transition-none',
+          'fd:after:absolute fd:after:inset-x-0 fd:after:bottom-full fd:after:h-4',
+          layout[index].waiting && 'fd:pointer-events-none',
         ]"
         :style="layout[index].style"
         :role="toast.tone === 'error' ? 'alert' : 'status'"
@@ -262,22 +262,22 @@ const tones: Record<NoticeTone, { icon: string; color: string }> = {
         <div
           :ref="observe"
           :class="[
-            'flex items-start gap-3 p-4 transition-opacity duration-400 motion-reduce:transition-none',
-            !expanded && !layout[index].front && 'pointer-events-none opacity-0',
+            'fd:flex fd:items-start fd:gap-3 fd:p-4 fd:transition-opacity fd:duration-400 fd:motion-reduce:transition-none',
+            !expanded && !layout[index].front && 'fd:pointer-events-none fd:opacity-0',
           ]"
         >
-          <Icon :icon="tones[toast.tone].icon" :size="20" :class="['shrink-0', tones[toast.tone].color]" />
-          <div class="min-w-0 flex-1 text-theme-sm break-words">
-            <p class="font-semibold">{{ toast.title || toast.message }}</p>
-            <p v-if="toast.title && toast.message" class="mt-1 text-(--fd-ui-color-muted)">{{ toast.message }}</p>
-            <div v-if="toast.actions.length" class="mt-2 flex flex-wrap gap-x-4">
+          <Icon :icon="tones[toast.tone].icon" :size="20" :class="['fd:shrink-0', tones[toast.tone].color]" />
+          <div class="fd:min-w-0 fd:flex-1 fd:text-theme-sm fd:break-words">
+            <p class="fd:font-semibold">{{ toast.title || toast.message }}</p>
+            <p v-if="toast.title && toast.message" class="fd:mt-1 fd:text-(--fd-ui-color-muted)">{{ toast.message }}</p>
+            <div v-if="toast.actions.length" class="fd:mt-2 fd:flex fd:flex-wrap fd:gap-x-4">
               <button
                 v-for="action in toast.actions"
                 :key="action.label"
                 type="button"
                 :class="[
-                  'inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-0 py-1 text-theme-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-current',
-                  action.primary ? 'text-(--fd-ui-toast-text)' : 'text-(--fd-ui-color-muted)',
+                  'fd:inline-flex fd:cursor-pointer fd:items-center fd:gap-1 fd:rounded-sm fd:border-0 fd:bg-transparent fd:px-0 fd:py-1 fd:text-theme-sm fd:font-semibold fd:hover:underline fd:focus-visible:outline-2 fd:focus-visible:outline-current',
+                  action.primary ? 'fd:text-(--fd-ui-toast-text)' : 'fd:text-(--fd-ui-color-muted)',
                 ]"
                 data-fd-action="toast-action"
                 @click="run(toast.id, action)"
@@ -290,7 +290,7 @@ const tones: Record<NoticeTone, { icon: string; color: string }> = {
           <!-- The icon alone, on the right. The `before` box makes it a 44px touch target. -->
           <button
             type="button"
-            class="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-(--fd-ui-color-muted) before:absolute before:-inset-3 hover:text-(--fd-ui-toast-text) focus-visible:text-(--fd-ui-toast-text) focus-visible:outline-2 focus-visible:outline-current"
+            class="fd:relative fd:flex fd:size-5 fd:shrink-0 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded-sm fd:border-0 fd:bg-transparent fd:p-0 fd:text-(--fd-ui-color-muted) fd:before:absolute fd:before:-inset-3 fd:hover:text-(--fd-ui-toast-text) fd:focus-visible:text-(--fd-ui-toast-text) fd:focus-visible:outline-2 fd:focus-visible:outline-current"
             :aria-label="__('Close')"
             data-fd-action="toast-close"
             @click="close(toast.id)"

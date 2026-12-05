@@ -79,46 +79,46 @@ function onAdd(id: string): void {
 		<template #actions>
 			<Dropdown :items="addItems" :label="__('Add plugin')" sheet @select="onAdd">
 				<template #trigger="{ toggle, attrs }">
-					<Button icon="plus" icon-end="chevron-down" class="max-sm:h-11" v-bind="attrs" @click="toggle">{{ __('Add plugin') }}</Button>
+					<Button icon="plus" icon-end="chevron-down" class="fd:max-sm:h-11" v-bind="attrs" @click="toggle">{{ __('Add plugin') }}</Button>
 				</template>
 			</Dropdown>
 		</template>
 	</PageHeader>
 
-	<Tabs v-model="view" :tabs="tabs" :label="__('Plugins')" class="mt-6">
-		<div class="@container">
+	<Tabs v-model="view" :tabs="tabs" :label="__('Plugins')" class="fd:mt-6">
+		<div class="fd:@container">
 			<PluginRepository v-if="view === 'add'" v-model:search="repositorySearch" v-model:page="repositoryPage" :installed="all" />
 
 			<template v-else>
-				<div class="mb-5">
+				<div class="fd:mb-5">
 					<SearchBox
 						:model-value="filters.search"
 						:label="installedView ? __('Search installed plugins') : __('Search MeuMouse.com extensions')"
 						:delay="0"
-						class="w-full sm:max-w-sm"
+						class="fd:w-full fd:sm:max-w-sm"
 						@update:model-value="(search: string) => setFilters({ search })"
 					/>
 				</div>
 
 				<template v-if="installedView">
-					<div v-if="plugins.isPending.value" class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3" role="status">
-						<span class="sr-only">{{ __('Loading') }}</span>
+					<div v-if="plugins.isPending.value" class="fd:grid fd:gap-4 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" role="status">
+						<span class="fd:sr-only">{{ __('Loading') }}</span>
 						<Skeleton v-for="index in 6" :key="index" height="13rem" rounded="card" />
 					</div>
 					<!-- A failed load is not an empty list. -->
 					<Notice v-else-if="plugins.error.value && !shown.length" tone="error">{{ errorMessage(plugins.error.value) }}</Notice>
 					<EmptyState v-else-if="!shown.length" icon="extension" :title="__('No plugin here matches that.')" />
-					<ul v-else class="defer-offscreen grid gap-4 [--fd-defer-size:15rem] @2xl:grid-cols-2 @5xl:grid-cols-3" :aria-label="__('Installed plugins')">
+					<ul v-else class="fd:defer-offscreen fd:grid fd:gap-4 fd:[--fd-defer-size:15rem] fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" :aria-label="__('Installed plugins')">
 						<PluginCard v-for="plugin in shown" :key="plugin.slug" :plugin="plugin" @details="(section?: string) => (details = { file: plugin.slug, section })" />
 					</ul>
 				</template>
 
 				<template v-else>
-					<Notice v-if="extensions.data.value?.stale && shownExtensions.length" tone="warning" class="mb-4">
+					<Notice v-if="extensions.data.value?.stale && shownExtensions.length" tone="warning" class="fd:mb-4">
 						{{ __('MeuMouse.com did not answer just now: this is the list it gave last time.') }}
 					</Notice>
-					<div v-if="extensions.isPending.value" class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3" role="status">
-						<span class="sr-only">{{ __('Loading') }}</span>
+					<div v-if="extensions.isPending.value" class="fd:grid fd:gap-4 fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" role="status">
+						<span class="fd:sr-only">{{ __('Loading') }}</span>
 						<Skeleton v-for="index in 6" :key="index" height="13rem" rounded="card" />
 					</div>
 					<Notice v-else-if="extensions.error.value && !shownExtensions.length" tone="error">{{ errorMessage(extensions.error.value) }}</Notice>
@@ -127,7 +127,7 @@ function onAdd(id: string): void {
 						icon="extension"
 						:title="extensions.data.value?.stale ? __('The MeuMouse.com catalog could not be reached.') : __('No extension here matches that.')"
 					/>
-					<ul v-else class="defer-offscreen grid gap-4 [--fd-defer-size:15rem] @2xl:grid-cols-2 @5xl:grid-cols-3" :aria-label="__('MeuMouse.com extensions')">
+					<ul v-else class="fd:defer-offscreen fd:grid fd:gap-4 fd:[--fd-defer-size:15rem] fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" :aria-label="__('MeuMouse.com extensions')">
 						<ExtensionCard v-for="extension in shownExtensions" :key="extension.slug" :extension="extension" />
 					</ul>
 				</template>

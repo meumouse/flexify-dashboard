@@ -33,7 +33,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
 </script>
 
 <template>
-  <div role="radiogroup" :aria-label="label" class="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-lg bg-(--fd-ui-segmented-bg) p-0.5" data-fd-component="segmented">
+  <div role="radiogroup" :aria-label="label" class="fd:inline-flex fd:max-w-full fd:gap-0.5 fd:overflow-x-auto fd:rounded-lg fd:bg-(--fd-ui-segmented-bg) fd:p-0.5" data-fd-component="segmented">
     <button
       v-for="(option, index) in options"
       :key="option.value"
@@ -43,9 +43,9 @@ function onKeydown(event: KeyboardEvent, index: number): void {
       :aria-checked="model === option.value"
       :tabindex="model === option.value ? 0 : -1"
       :class="[
-        'shrink-0 whitespace-nowrap rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ui-primary',
-        size === 'sm' ? 'px-3 py-1.5 text-theme-xs' : 'px-4 py-2 text-theme-sm',
-        model === option.value ? 'bg-(--fd-ui-segmented-active-bg) text-(--fd-ui-segmented-active-text) shadow-sm' : 'text-ui-muted hover:text-ui-text',
+        'fd:shrink-0 fd:whitespace-nowrap fd:rounded-lg fd:font-medium fd:transition-colors fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary',
+        size === 'sm' ? 'fd:px-3 fd:py-1.5 fd:text-theme-xs' : 'fd:px-4 fd:py-2 fd:text-theme-sm',
+        model === option.value ? 'fd:bg-(--fd-ui-segmented-active-bg) fd:text-(--fd-ui-segmented-active-text) fd:shadow-sm' : 'fd:text-ui-muted fd:hover:text-ui-text',
       ]"
       @click="model = option.value"
       @keydown="onKeydown($event, index)"

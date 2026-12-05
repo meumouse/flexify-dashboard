@@ -56,8 +56,8 @@ const categoryOptions = computed(() => (categories.data.value ?? []).filter((ite
 
 <template>
 	<Card flush>
-		<div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-end">
-			<div class="w-full sm:flex-1">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4 fd:sm:flex-row fd:sm:items-end">
+			<div class="fd:w-full fd:sm:flex-1">
 				<SearchField :model-value="term" :label="__('Search extensions')" @update:model-value="(term = $event), (page = 1)" />
 			</div>
 			<Select
@@ -65,36 +65,36 @@ const categoryOptions = computed(() => (categories.data.value ?? []).filter((ite
 				:model-value="category"
 				:options="categoryOptions"
 				:aria-label="__('Category')"
-				class="w-full sm:w-72"
+				class="fd:w-full fd:sm:w-72"
 				@update:model-value="(category = $event), (page = 1)"
 			/>
 		</div>
-		<div class="border-t border-ui-border p-4">
+		<div class="fd:border-t fd:border-ui-border fd:p-4">
 			<Notice v-if="results.error.value" tone="error">{{ errorMessage(results.error.value) }}</Notice>
-			<div v-else-if="results.isPending.value" class="grid gap-3 @3xl:grid-cols-2 @6xl:grid-cols-3"><Skeleton v-for="index in 6" :key="index" height="8rem" rounded="card" /></div>
+			<div v-else-if="results.isPending.value" class="fd:grid fd:gap-3 fd:@3xl:grid-cols-2 fd:@6xl:grid-cols-3"><Skeleton v-for="index in 6" :key="index" height="8rem" rounded="card" /></div>
 			<EmptyState v-else-if="!results.data.value?.items.length" icon="extension" :title="__('No extensions found')" />
-			<ul v-else class="grid gap-3 @3xl:grid-cols-2 @6xl:grid-cols-3" :aria-label="__('Extensions')">
-				<li v-for="extension in results.data.value.items" :key="extension.id" class="flex flex-col gap-3 rounded-xl border border-ui-border p-4">
-					<div class="flex items-start gap-3">
-						<img v-if="extension.icon" :src="extension.icon" alt="" class="size-12 rounded-lg" loading="lazy" />
-						<div class="min-w-0 flex-1">
-							<p class="font-medium text-ui-text">{{ extension.title }}</p>
-							<p class="text-theme-xs text-ui-muted">{{ extension.vendor }}</p>
+			<ul v-else class="fd:grid fd:gap-3 fd:@3xl:grid-cols-2 fd:@6xl:grid-cols-3" :aria-label="__('Extensions')">
+				<li v-for="extension in results.data.value.items" :key="extension.id" class="fd:flex fd:flex-col fd:gap-3 fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
+					<div class="fd:flex fd:items-start fd:gap-3">
+						<img v-if="extension.icon" :src="extension.icon" alt="" class="fd:size-12 fd:rounded-lg" loading="lazy" />
+						<div class="fd:min-w-0 fd:flex-1">
+							<p class="fd:font-medium fd:text-ui-text">{{ extension.title }}</p>
+							<p class="fd:text-theme-xs fd:text-ui-muted">{{ extension.vendor }}</p>
 						</div>
 						<Badge v-if="installed.has(extension.slug)" tone="success">{{ __('Installed') }}</Badge>
 					</div>
-					<p class="line-clamp-3 flex-1 text-theme-sm text-ui-muted">{{ extension.excerpt }}</p>
-					<div class="flex items-center justify-between gap-2">
-						<span class="text-theme-sm font-medium text-ui-text">
+					<p class="fd:line-clamp-3 fd:flex-1 fd:text-theme-sm fd:text-ui-muted">{{ extension.excerpt }}</p>
+					<div class="fd:flex fd:items-center fd:justify-between fd:gap-2">
+						<span class="fd:text-theme-sm fd:font-medium fd:text-ui-text">
 							{{ extension.price }}
-							<span v-if="extension.rating" class="text-theme-xs text-ui-muted">· {{ sprintf(__('%1$s ★ (%2$d)'), extension.rating.toFixed(1), extension.reviews_count) }}</span>
+							<span v-if="extension.rating" class="fd:text-theme-xs fd:text-ui-muted">· {{ sprintf(__('%1$s ★ (%2$d)'), extension.rating.toFixed(1), extension.reviews_count) }}</span>
 						</span>
 						<Button size="sm" variant="outline" icon="arrow-up-right" :href="extension.link" target="_blank" :aria-label="sprintf(__('%s on WooCommerce.com'), extension.title)">{{ __('View') }}</Button>
 					</div>
 				</li>
 			</ul>
 		</div>
-		<div v-if="(results.data.value?.totalPages ?? 1) > 1" class="border-t border-ui-border p-4">
+		<div v-if="(results.data.value?.totalPages ?? 1) > 1" class="fd:border-t fd:border-ui-border fd:p-4">
 			<Pagination v-model="page" :total-pages="results.data.value?.totalPages ?? 1" />
 		</div>
 	</Card>

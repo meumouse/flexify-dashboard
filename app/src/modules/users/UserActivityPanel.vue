@@ -40,12 +40,12 @@ const entries = computed(() => (Array.isArray(activity.data.value) ? activity.da
 		<EmptyState icon="history" :title="__('Nothing recorded for this user yet.')" />
 	</Card>
 	<Card v-else :title="__('Recent activity')">
-		<ul class="flex flex-col gap-1">
-			<li v-for="entry in entries" :key="entry.id" class="flex items-start gap-3 rounded-xl p-3">
-				<Icon :icon="lookOf(entry.action).icon" :class="['mt-0.5', lookOf(entry.action).tone]" />
-				<div class="min-w-0 flex-1">
-					<p class="truncate text-theme-sm text-ui-text">{{ htmlToText(subjectOf(entry)) }}</p>
-					<p class="text-theme-xs text-ui-muted">{{ entry.action }} · {{ formatDateTime(entry.created_at) }}</p>
+		<ul class="fd:flex fd:flex-col fd:gap-1">
+			<li v-for="entry in entries" :key="entry.id" class="fd:flex fd:items-start fd:gap-3 fd:rounded-xl fd:p-3">
+				<Icon :icon="lookOf(entry.action).icon" :class="['fd:mt-0.5', lookOf(entry.action).tone]" />
+				<div class="fd:min-w-0 fd:flex-1">
+					<p class="fd:truncate fd:text-theme-sm fd:text-ui-text">{{ htmlToText(subjectOf(entry)) }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ entry.action }} · {{ formatDateTime(entry.created_at) }}</p>
 				</div>
 			</li>
 		</ul>

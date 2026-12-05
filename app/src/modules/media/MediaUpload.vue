@@ -138,12 +138,12 @@ function retry(row: Row): void {
 
 <template>
 	<Modal v-model:open="open" :title="__('Upload files')" size="lg" persistent closable blur>
-		<div class="flex flex-col gap-4">
-			<p class="text-theme-sm text-ui-muted">{{ __('Files can be added to the media library here. Nothing is sent until you ask for it.') }}</p>
+		<div class="fd:flex fd:flex-col fd:gap-4">
+			<p class="fd:text-theme-sm fd:text-ui-muted">{{ __('Files can be added to the media library here. Nothing is sent until you ask for it.') }}</p>
 
 			<FileUpload
 				multiple
-				class="min-h-48"
+				class="fd:min-h-48"
 				:accept="accept || undefined"
 				:max-bytes="rules.max_upload_size"
 				:hint="rules.max_upload_size ? sprintf(__('Up to %s per file'), formatBytes(rules.max_upload_size)) : ''"
@@ -153,12 +153,12 @@ function retry(row: Row): void {
 				{{ __('Choose files or drag them here') }}
 			</FileUpload>
 
-			<section v-if="allowed.length" class="rounded-xl bg-ui-surface-muted p-4" data-fd-allowed-files>
-				<h2 class="text-theme-sm font-medium text-ui-text">{{ __('Allowed files') }}</h2>
-				<dl class="mt-2 flex flex-col gap-1.5 text-theme-xs">
-					<div v-for="group in allowed" :key="group.kind" class="flex flex-col gap-x-3 sm:flex-row">
-						<dt class="shrink-0 font-medium text-ui-text sm:w-24">{{ kindLabels[group.kind] }}</dt>
-						<dd class="text-ui-muted">{{ group.extensions.join(', ') }}</dd>
+			<section v-if="allowed.length" class="fd:rounded-xl fd:bg-ui-surface-muted fd:p-4" data-fd-allowed-files>
+				<h2 class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Allowed files') }}</h2>
+				<dl class="fd:mt-2 fd:flex fd:flex-col fd:gap-1.5 fd:text-theme-xs">
+					<div v-for="group in allowed" :key="group.kind" class="fd:flex fd:flex-col fd:gap-x-3 fd:sm:flex-row">
+						<dt class="fd:shrink-0 fd:font-medium fd:text-ui-text fd:sm:w-24">{{ kindLabels[group.kind] }}</dt>
+						<dd class="fd:text-ui-muted">{{ group.extensions.join(', ') }}</dd>
 					</div>
 				</dl>
 			</section>

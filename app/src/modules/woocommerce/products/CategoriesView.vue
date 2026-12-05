@@ -157,7 +157,7 @@ function onAction(category: CategoryNode, id: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="text.title" back @back="goBack('/')">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="text.classic">{{ __('Classic screen') }}</Button>
@@ -165,21 +165,21 @@ function onAction(category: CategoryNode, id: string): void {
 			</template>
 		</PageHeader>
 
-		<Card flush tag="div" class="@container">
-			<div class="flex flex-wrap items-center gap-3 p-4">
-				<div class="w-full @xl:w-80"><SearchField v-model="search" :label="text.search" :delay="150" /></div>
-				<p class="text-theme-sm text-ui-muted @xl:ms-auto">{{ brands ? sprintf(_n('%d brand', '%d brands', tree.length), tree.length) : sprintf(_n('%d category', '%d categories', tree.length), tree.length) }}</p>
+		<Card flush tag="div" class="fd:@container">
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:p-4">
+				<div class="fd:w-full fd:@xl:w-80"><SearchField v-model="search" :label="text.search" :delay="150" /></div>
+				<p class="fd:text-theme-sm fd:text-ui-muted fd:@xl:ms-auto">{{ brands ? sprintf(_n('%d brand', '%d brands', tree.length), tree.length) : sprintf(_n('%d category', '%d categories', tree.length), tree.length) }}</p>
 			</div>
-			<div class="border-t border-ui-border">
+			<div class="fd:border-t fd:border-ui-border">
 				<Table :columns="columns" :rows="rows" row-key="id" :loading="categoriesQuery.isPending.value" :error="categoriesQuery.error.value" :caption="text.title">
 					<template #cell-name="{ row }">
-						<div class="flex items-center gap-3 text-left" :style="{ paddingInlineStart: `${row.depth * 1.5}rem` }">
-							<Thumb :src="row.image?.src" :icon="brands ? 'diamond' : 'categories'" size="size-10" />
-							<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="openPanel(row)">{{ row.label }}</button>
+						<div class="fd:flex fd:items-center fd:gap-3 fd:text-left" :style="{ paddingInlineStart: `${row.depth * 1.5}rem` }">
+							<Thumb :src="row.image?.src" :icon="brands ? 'diamond' : 'categories'" size="fd:size-10" />
+							<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="openPanel(row)">{{ row.label }}</button>
 						</div>
 					</template>
 					<template #cell-count="{ row }">
-						<span class="font-medium tabular-nums">{{ Number(row.count).toLocaleString() }}</span>
+						<span class="fd:font-medium fd:tabular-nums">{{ Number(row.count).toLocaleString() }}</span>
 					</template>
 					<template #cell-actions="{ row }">
 						<Dropdown :items="actions()" :label="sprintf(__('Actions for %s'), row.label)" sheet @select="onAction(row, $event)">
@@ -196,7 +196,7 @@ function onAction(category: CategoryNode, id: string): void {
 		</Card>
 
 		<SidePanel v-model:open="panelOpen" :title="form.id ? text.edit : text.add">
-			<form id="fd-category-form" class="flex flex-col gap-5" novalidate @submit.prevent="save">
+			<form id="fd-category-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="save">
 				<FormField :label="__('Name')" :error="nameError" required><Input v-model="form.name" autofocus /></FormField>
 				<FormField :label="__('Slug')" :hint="__('Leave empty to generate it from the name.')"><Input v-model="form.slug" /></FormField>
 				<FormField :label="text.parent"><Select v-model="form.parent" :options="parentOptions" /></FormField>

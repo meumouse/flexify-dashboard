@@ -43,7 +43,7 @@ const { handlers } = useModalDialog(
 	computed(() => !props.persistent),
 );
 
-const widths = { sm: 'sm:max-w-sm', md: 'sm:max-w-lg', lg: 'sm:max-w-3xl' } as const;
+const widths = { sm: 'fd:sm:max-w-sm', md: 'fd:sm:max-w-lg', lg: 'fd:sm:max-w-3xl' } as const;
 </script>
 
 <template>
@@ -53,26 +53,26 @@ const widths = { sm: 'sm:max-w-sm', md: 'sm:max-w-lg', lg: 'sm:max-w-3xl' } as c
 		:aria-labelledby="`${id}-title`"
 		:aria-describedby="description ? `${id}-description` : undefined"
 		:class="[
-			'fd-dialog m-0 mt-auto max-h-[92dvh] w-full max-w-full flex-col overflow-hidden border-0 bg-(--fd-ui-modal-bg) p-0 text-ui-text shadow-xl open:flex open:animate-fd-slide-up backdrop:bg-(--fd-ui-modal-overlay)',
-			'rounded-t-2xl pb-[env(safe-area-inset-bottom)] sm:m-auto sm:max-h-[90vh] sm:rounded-2xl sm:pb-0',
+			'fd-dialog fd:m-0 fd:mt-auto fd:max-h-[92dvh] fd:w-full fd:max-w-full fd:flex-col fd:overflow-hidden fd:border-0 fd:bg-(--fd-ui-modal-bg) fd:p-0 fd:text-ui-text fd:shadow-xl fd:open:flex fd:open:animate-fd-slide-up fd:backdrop:bg-(--fd-ui-modal-overlay)',
+			'fd:rounded-t-2xl fd:pb-[env(safe-area-inset-bottom)] fd:sm:m-auto fd:sm:max-h-[90vh] fd:sm:rounded-2xl fd:sm:pb-0',
 			widths[size],
-			blur ? 'backdrop:backdrop-blur-sm' : '',
+			blur ? 'fd:backdrop:backdrop-blur-sm' : '',
 		]"
 		data-fd-component="modal"
 		v-on="handlers"
 	>
 		<template v-if="open">
-			<span aria-hidden="true" class="mx-auto mt-2 block h-1 w-10 shrink-0 rounded-full bg-ui-border sm:hidden" />
-			<header class="flex items-start justify-between gap-4 p-5 pb-3">
+			<span aria-hidden="true" class="fd:mx-auto fd:mt-2 fd:block fd:h-1 fd:w-10 fd:shrink-0 fd:rounded-full fd:bg-ui-border fd:sm:hidden" />
+			<header class="fd:flex fd:items-start fd:justify-between fd:gap-4 fd:p-5 fd:pb-3">
 				<div>
 					<!-- Level 1: a modal dialog is a document of its own while it is open. -->
-					<h1 :id="`${id}-title`" class="text-theme-lg font-(--fd-ui-heading-weight) text-ui-text">{{ title }}</h1>
-					<p v-if="description" :id="`${id}-description`" class="mt-1 text-theme-sm text-ui-muted">{{ description }}</p>
+					<h1 :id="`${id}-title`" class="fd:text-theme-lg fd:font-(--fd-ui-heading-weight) fd:text-ui-text">{{ title }}</h1>
+					<p v-if="description" :id="`${id}-description`" class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">{{ description }}</p>
 				</div>
-				<IconButton v-if="!persistent || closable" icon="x" :label="__('Close')" size="sm" class="-m-1" @click="open = false" />
+				<IconButton v-if="!persistent || closable" icon="x" :label="__('Close')" size="sm" class="fd:-m-1" @click="open = false" />
 			</header>
-			<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5"><slot /></div>
-			<footer v-if="$slots.footer" class="flex flex-wrap justify-end gap-2 border-t border-ui-border px-5 py-4">
+			<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:overscroll-contain fd:px-5 fd:pb-5"><slot /></div>
+			<footer v-if="$slots.footer" class="fd:flex fd:flex-wrap fd:justify-end fd:gap-2 fd:border-t fd:border-ui-border fd:px-5 fd:py-4">
 				<slot name="footer" />
 			</footer>
 		</template>

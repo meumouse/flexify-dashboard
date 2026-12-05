@@ -64,7 +64,7 @@ const translations = {
 const countryButtonLabel = sprintf(__('%1$s %2$s, change country'), '${countryName}', '${dialCode}');
 
 /** The field's look without its horizontal padding: intl-tel-input sets the left one for the dial code. */
-const inputClasses = computed(() => [controlBase.replace('px-3', 'pr-10'), controlSizes[props.size]]);
+const inputClasses = computed(() => [controlBase.replace('fd:px-3', 'fd:pr-10'), controlSizes[props.size]]);
 
 /** The library's colours from the input tokens. */
 const tokens = {
@@ -128,7 +128,7 @@ onMounted(async () => {
     fixDropdownWidth: true,
     autoPlaceholder: 'aggressive',
     validationNumberTypes: props.mobileOnly ? ['MOBILE'] : null,
-    containerClass: 'w-full',
+    containerClass: 'fd:w-full',
     i18n: { ...(i18n ?? {}), selectedCountryAriaLabel: countryButtonLabel },
     loadUtils: () => import('intl-tel-input/utils'),
   });
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative w-full" :style="tokens" data-fd-component="input" data-fd-variant="phone" :data-fd-ready="ready || undefined">
+  <div class="fd:relative fd:w-full" :style="tokens" data-fd-component="input" data-fd-variant="phone" :data-fd-ready="ready || undefined">
     <input
       :id="inputId"
       ref="input"
@@ -189,6 +189,6 @@ onBeforeUnmount(() => {
       :class="inputClasses"
       @input="sync"
     />
-    <Icon icon="phone" :size="18" class="pointer-events-none absolute right-3 top-1/2 z-[2] -translate-y-1/2 text-ui-muted" />
+    <Icon icon="phone" :size="18" class="fd:pointer-events-none fd:absolute fd:right-3 fd:top-1/2 fd:z-[2] fd:-translate-y-1/2 fd:text-ui-muted" />
   </div>
 </template>

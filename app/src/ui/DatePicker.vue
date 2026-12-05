@@ -106,9 +106,9 @@ function commitTime(event: Event): void {
 </script>
 
 <template>
-	<Popover v-model:open="open" align="start" sheet width="26rem" :label="__('Choose a date')" class="w-full" data-fd-component="date-picker">
+	<Popover v-model:open="open" align="start" sheet width="26rem" :label="__('Choose a date')" class="fd:w-full" data-fd-component="date-picker">
 		<template #trigger="{ toggle, attrs }">
-			<div class="relative w-full">
+			<div class="fd:relative fd:w-full">
 				<input
 					:id="inputId"
 					ref="input"
@@ -123,7 +123,7 @@ function commitTime(event: Event): void {
 					:aria-invalid="field?.invalid.value || undefined"
 					:aria-describedby="field?.describedBy.value"
 					:aria-label="ariaLabel"
-					:class="[controlBase, controlSizes[size], 'pr-10']"
+					:class="[controlBase, controlSizes[size], 'fd:pr-10']"
 					@change="commitText"
 					@click="open = true"
 					@keydown.down.prevent="open = true"
@@ -133,7 +133,7 @@ function commitTime(event: Event): void {
 					v-bind="attrs"
 					:disabled="disabled"
 					:aria-label="__('Open the calendar')"
-					class="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-ui-muted hover:text-ui-text focus-visible:outline-2 focus-visible:outline-ui-primary disabled:cursor-not-allowed"
+					class="fd:absolute fd:right-1 fd:top-1/2 fd:flex fd:size-8 fd:-translate-y-1/2 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded-lg fd:text-ui-muted fd:hover:text-ui-text fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:disabled:cursor-not-allowed"
 					@click="toggle"
 				>
 					<Icon icon="calendar" :size="18" />
@@ -142,20 +142,20 @@ function commitTime(event: Event): void {
 		</template>
 
 		<template #default="{ close }">
-			<div class="flex flex-col gap-3 p-3">
+			<div class="fd:flex fd:flex-col fd:gap-3 fd:p-3">
 				<Calendar v-model:month="view" :start="day" :end="day" :min="min" :max="max" @pick="pick($event, close)" />
 
-				<div v-if="time" class="flex items-center justify-between gap-3 border-t border-ui-border pt-3">
-					<label :for="timeId" class="text-theme-sm font-medium text-(--fd-ui-input-label)">{{ __('Time') }}</label>
-					<div class="w-24">
-						<input :id="timeId" type="text" inputmode="numeric" autocomplete="off" placeholder="hh:mm" :value="timeOfDay" :disabled="!day" :class="[controlBase, controlSizes.sm, 'text-center']" @change="commitTime" />
+				<div v-if="time" class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:border-t fd:border-ui-border fd:pt-3">
+					<label :for="timeId" class="fd:text-theme-sm fd:font-medium fd:text-(--fd-ui-input-label)">{{ __('Time') }}</label>
+					<div class="fd:w-24">
+						<input :id="timeId" type="text" inputmode="numeric" autocomplete="off" placeholder="hh:mm" :value="timeOfDay" :disabled="!day" :class="[controlBase, controlSizes.sm, 'fd:text-center']" @change="commitTime" />
 					</div>
 				</div>
 
-				<div class="flex items-center justify-between gap-2 border-t border-ui-border pt-3">
+				<div class="fd:flex fd:items-center fd:justify-between fd:gap-2 fd:border-t fd:border-ui-border fd:pt-3">
 					<Button v-if="!field?.required.value" variant="ghost" size="sm" :disabled="!model" @click="set(''), close(true)">{{ __('Clear') }}</Button>
 					<span v-else />
-					<div class="flex items-center gap-2">
+					<div class="fd:flex fd:items-center fd:gap-2">
 						<Button variant="ghost" size="sm" :disabled="!isDayAllowed(today, min, max)" @click="pick(today, () => close(true))">{{ __('Today') }}</Button>
 						<Button v-if="time" size="sm" @click="close(true)">{{ __('Done') }}</Button>
 					</div>

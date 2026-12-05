@@ -27,7 +27,7 @@ const print = (screen: TaxonomyScreen) =>
 			`<script type="application/json" id="fd-screen">${JSON.stringify({ classic_url: '/wp-admin/edit-tags.php?taxonomy=category&fd_classic=1', help: { tabs: [], sidebar: '' } })}</script>`,
 	);
 
-const names = () => [...document.querySelectorAll('tbody tr')].map((row) => row.querySelector('a, span.truncate')?.textContent?.trim());
+const names = () => [...document.querySelectorAll('tbody tr')].map((row) => row.querySelector('a, span.fd\\:truncate')?.textContent?.trim());
 
 afterEach(() => {
 	vi.unstubAllGlobals();

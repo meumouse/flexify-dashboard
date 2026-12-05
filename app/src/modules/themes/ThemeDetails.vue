@@ -65,18 +65,18 @@ const open = computed({
 
 <template>
 	<Drawer v-model:open="open" :title="current?.name ?? ''" :side="phone ? 'bottom' : 'right'" width="min(42rem, 92vw)">
-		<div v-if="current" class="flex flex-col gap-5 p-4" data-testid="theme-details">
-			<p v-if="current.author" class="text-theme-sm text-ui-muted">{{ sprintf(__('By %s'), current.author) }}</p>
+		<div v-if="current" class="fd:flex fd:flex-col fd:gap-5 fd:p-4" data-testid="theme-details">
+			<p v-if="current.author" class="fd:text-theme-sm fd:text-ui-muted">{{ sprintf(__('By %s'), current.author) }}</p>
 
-			<img v-if="current.screenshot" :src="current.screenshot" alt="" class="w-full rounded-xl border border-ui-border" />
+			<img v-if="current.screenshot" :src="current.screenshot" alt="" class="fd:w-full fd:rounded-xl fd:border fd:border-ui-border" />
 
-			<div class="rounded-xl border border-ui-border p-4">
+			<div class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4">
 				<DescriptionList :items="facts" :columns="2" />
 			</div>
 
-			<p v-if="current.error" class="text-theme-sm text-ui-danger">{{ current.error }}</p>
-			<p class="text-theme-sm text-ui-text">{{ current.description || __('This theme has no description.') }}</p>
-			<p v-if="current.tags.length" class="flex flex-wrap gap-2">
+			<p v-if="current.error" class="fd:text-theme-sm fd:text-ui-danger">{{ current.error }}</p>
+			<p class="fd:text-theme-sm fd:text-ui-text">{{ current.description || __('This theme has no description.') }}</p>
+			<p v-if="current.tags.length" class="fd:flex fd:flex-wrap fd:gap-2">
 				<Badge v-for="tag in current.tags" :key="tag" tone="neutral">{{ tag }}</Badge>
 			</p>
 
@@ -90,8 +90,8 @@ const open = computed({
 		</div>
 
 		<template v-if="current && (canRemove || canActivate || current.customize_url)" #footer>
-			<div class="flex flex-wrap justify-end gap-2">
-				<Button v-if="canRemove" variant="outline" class="text-ui-danger" icon="trash" @click="emit('remove', current)">{{ __('Delete') }}</Button>
+			<div class="fd:flex fd:flex-wrap fd:justify-end fd:gap-2">
+				<Button v-if="canRemove" variant="outline" class="fd:text-ui-danger" icon="trash" @click="emit('remove', current)">{{ __('Delete') }}</Button>
 				<Button v-if="current.customize_url" variant="outline" icon="palette" :href="current.customize_url">{{ current.block_theme ? __('Edit site') : __('Customize') }}</Button>
 				<Button v-if="canActivate" @click="emit('activate', current)">{{ __('Activate') }}</Button>
 			</div>

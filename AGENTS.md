@@ -146,6 +146,16 @@ Ir de uma tela nossa para outra **não carrega um documento**: a casca troca a t
 
 ## 5. Visual
 
+### Prefixo `fd:`
+
+**Toda classe utilitária do Tailwind leva o prefixo `fd:`**, antes de qualquer variante: `fd:flex`, `fd:rounded-lg`, `fd:dark:hover:bg-white/5`, `fd:group` com `fd:group-hover:…`. Vale em template, em string de script e em `@apply`. O prefixo é ligado num lugar só (`prefix(fd)` em `app/src/assets/css/tailwind.css`) e o build **só gera classe prefixada**: uma classe escrita sem ele não desenha nada, e não avisa.
+
+O motivo é o CSS dos outros. Um plugin que carrega utilitários sem escopo e com `!important` (Tailwind com `important: true`, os utilitários do Bootstrap) ganha de qualquer regra nossa, em qualquer ordem de camada: com `!important` a ordem das camadas se inverte, e a `wordpress-base`, que é a mais baixa, passa a ser a mais forte. Foi assim que o `.bg-white` de um plugin deixou a sidebar branca no modo escuro. Contra isso não há camada que resolva; o que resolve é o seletor deles não casar com o nosso elemento, e `.bg-white` não casa com `fd:bg-white`.
+
+O que **não** leva prefixo: nome de classe nosso que não é utilitário (`fd-topbar`, `flexify-dashboard-isolation`, `active`), a classe `dark` do esquema de cor e classe de terceiros (`dashicons`, `ab-icon`).
+
+Neste documento os nomes aparecem sem o prefixo, para caberem nas tabelas: onde se lê `rounded-lg`, escreve-se `fd:rounded-lg`.
+
 ### Raios
 
 Quatro valores. Mais que isso é ruído.
@@ -290,6 +300,7 @@ Alguns padrões aqui são verificados por teste, porque comentário não segura 
 - controle HTML cru, ou classe que estiliza controle nativo, fora de `app/src/ui`;
 - campo de data do navegador (`type="date"` e parentes), direto ou pelo `Input`;
 - raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
+- classe utilitária sem o prefixo `fd:` — o teste pergunta ao próprio Tailwind se o nome é um utilitário, então pega template e script;
 - `sr-only` direto num `<table>`: tabela ignora `height` e `overflow`, fica com a altura inteira fora do fluxo e o documento rola além do fim da página. A classe vai num `div` em volta;
 - atributo SVG camelCase escrito em kebab-case (`path-length`, `view-box`…): o Vue repassa o nome como está e o navegador o ignora sem aviso;
 - sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`, ids `ag-`);

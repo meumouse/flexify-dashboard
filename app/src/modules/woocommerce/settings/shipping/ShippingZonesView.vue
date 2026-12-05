@@ -112,7 +112,7 @@ function onAction(zone: ShippingZone, id: string): void {
 
 		<Table :columns="columns" :rows="zones.data.value ?? []" row-key="id" :loading="zones.isPending.value" :error="zones.error.value" :caption="__('Shipping zones')">
 			<template #cell-name="{ row }">
-				<Link :to="`/zone/${row.id}`" class="font-medium">{{ row.id === 0 ? __('Everywhere else') : row.name }}</Link>
+				<Link :to="`/zone/${row.id}`" class="fd:font-medium">{{ row.id === 0 ? __('Everywhere else') : row.name }}</Link>
 			</template>
 			<template #cell-regions="{ row }">
 				<ZoneSummary :zone-id="row.id" :labels="labels" part="regions" />

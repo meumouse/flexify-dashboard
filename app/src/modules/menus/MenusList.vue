@@ -73,21 +73,21 @@ function onAction(menu: CustomMenu, action: string): void {
 <template>
 	<PageHeader :title="__('Admin menus')" :description="__('A menu replaces the one WordPress builds, for the people it is meant for.')">
 		<template #actions>
-			<Button variant="outline" icon="refresh-cw" :loading="flushCache.isLoading.value" class="w-full sm:w-auto" @click="flushCache.mutate()">{{ __('Apply to everyone now') }}</Button>
-			<Button icon="plus" :loading="save.isLoading.value" class="w-full sm:w-auto" @click="create">{{ __('Add menu') }}</Button>
+			<Button variant="outline" icon="refresh-cw" :loading="flushCache.isLoading.value" class="fd:w-full fd:sm:w-auto" @click="flushCache.mutate()">{{ __('Apply to everyone now') }}</Button>
+			<Button icon="plus" :loading="save.isLoading.value" class="fd:w-full fd:sm:w-auto" @click="create">{{ __('Add menu') }}</Button>
 		</template>
 	</PageHeader>
 
-	<Card flush class="mt-6 @container">
-		<div class="flex flex-wrap items-center gap-3 border-b border-ui-border p-4">
-			<SearchBox :model-value="filters.search" :label="__('Search menus')" class="w-full sm:w-64" @update:model-value="(search: string) => setFilters({ search, page: 1 })" />
+	<Card flush class="fd:mt-6 fd:@container">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:border-b fd:border-ui-border fd:p-4">
+			<SearchBox :model-value="filters.search" :label="__('Search menus')" class="fd:w-full fd:sm:w-64" @update:model-value="(search: string) => setFilters({ search, page: 1 })" />
 		</div>
 
 		<Table :columns="columns" :rows="rows" row-key="id" :loading="list.isPending.value" :error="list.error.value" :caption="__('Admin menus')">
 			<template #cell-title="{ row }">
-				<div class="min-w-0 text-left">
-					<Link :to="`/menu/${row.id}`" class="font-medium">{{ titleOf(row) }}</Link>
-					<p class="truncate text-theme-xs text-ui-muted">{{ sprintf(__('%d item(s)'), row.meta?.menu_items?.length ?? 0) }}</p>
+				<div class="fd:min-w-0 fd:text-left">
+					<Link :to="`/menu/${row.id}`" class="fd:font-medium">{{ titleOf(row) }}</Link>
+					<p class="fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('%d item(s)'), row.meta?.menu_items?.length ?? 0) }}</p>
 				</div>
 			</template>
 			<template #cell-audience="{ row }">{{ describeAudience(row.meta?.menu_settings) }}</template>
@@ -114,7 +114,7 @@ function onAction(menu: CustomMenu, action: string): void {
 			</template>
 		</Table>
 
-		<div v-if="totalPages > 1" class="border-t border-ui-border p-4">
+		<div v-if="totalPages > 1" class="fd:border-t fd:border-ui-border fd:p-4">
 			<Pagination v-model="page" :total-pages="totalPages" />
 		</div>
 	</Card>

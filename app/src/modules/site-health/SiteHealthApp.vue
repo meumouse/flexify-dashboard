@@ -25,11 +25,11 @@ const tabs = computed<NavMenuItem[]>(() => [
 
 <template>
 	<PageShell>
-		<div class="flex flex-col gap-6 @container">
+		<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 			<PageHeader :title="__('Site Health')" :description="screen.view === 'info' ? __('What WordPress knows about this site and its server.') : __('What WordPress checked, and what deserves attention.')" />
 
 			<Card flush>
-				<div class="p-2">
+				<div class="fd:p-2">
 					<NavMenu :items="tabs" :active-id="screen.view" orientation="horizontal" variant="pills" :label="__('Site Health views')" />
 				</div>
 			</Card>

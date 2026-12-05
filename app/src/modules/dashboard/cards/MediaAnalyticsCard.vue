@@ -41,18 +41,18 @@ const stats = computed(() => {
 	<CardState v-else-if="media.error.value || !media.data.value" state="error" />
 	<div v-else>
 		<StatRow :stats="stats" />
-		<dl class="grid gap-2 text-theme-sm">
-			<div class="flex justify-between gap-4">
-				<dt class="text-gray-500 dark:text-gray-400">{{ __('Unused media') }}</dt>
-				<dd class="font-medium text-gray-800 dark:text-white/90">{{ compactNumber(media.data.value.unused_media ?? 0) }}</dd>
+		<dl class="fd:grid fd:gap-2 fd:text-theme-sm">
+			<div class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-gray-500 fd:dark:text-gray-400">{{ __('Unused media') }}</dt>
+				<dd class="fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ compactNumber(media.data.value.unused_media ?? 0) }}</dd>
 			</div>
-			<div class="flex justify-between gap-4">
-				<dt class="text-gray-500 dark:text-gray-400">{{ __('Large files') }}</dt>
-				<dd class="font-medium text-gray-800 dark:text-white/90">{{ compactNumber(media.data.value.large_files_estimate ?? 0) }}</dd>
+			<div class="fd:flex fd:justify-between fd:gap-4">
+				<dt class="fd:text-gray-500 fd:dark:text-gray-400">{{ __('Large files') }}</dt>
+				<dd class="fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ compactNumber(media.data.value.large_files_estimate ?? 0) }}</dd>
 			</div>
 		</dl>
-		<div v-if="media.data.value.file_types?.length" class="mt-4 flex flex-wrap gap-2">
-			<span v-for="type in media.data.value.file_types" :key="type.file_type" class="rounded-full bg-gray-100 px-2.5 py-1 text-theme-xs text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+		<div v-if="media.data.value.file_types?.length" class="fd:mt-4 fd:flex fd:flex-wrap fd:gap-2">
+			<span v-for="type in media.data.value.file_types" :key="type.file_type" class="fd:rounded-full fd:bg-gray-100 fd:px-2.5 fd:py-1 fd:text-theme-xs fd:text-gray-600 fd:dark:bg-gray-800 fd:dark:text-gray-400">
 				{{ type.file_type }} · {{ compactNumber(Number(type.count)) }}
 			</span>
 		</div>

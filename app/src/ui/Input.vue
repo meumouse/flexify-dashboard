@@ -65,8 +65,8 @@ const inputId = computed(() => props.id ?? field?.id);
 </script>
 
 <template>
-  <div class="relative" data-fd-component="input">
-    <Icon v-if="icon" :icon="icon" :size="18" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui-muted" />
+  <div class="fd:relative" data-fd-component="input">
+    <Icon v-if="icon" :icon="icon" :size="18" class="fd:pointer-events-none fd:absolute fd:left-3 fd:top-1/2 fd:-translate-y-1/2 fd:text-ui-muted" />
     <input
       :id="inputId"
       v-model="model"
@@ -90,9 +90,9 @@ const inputId = computed(() => props.id ?? field?.id);
       :aria-describedby="field?.describedBy.value"
       :aria-label="ariaLabel"
       :autofocus="autofocus"
-      :class="[controlBase, controlSizes[size], icon ? 'pl-10' : '', $slots.end ? 'pr-11' : '']"
+      :class="[controlBase, controlSizes[size], icon ? 'fd:pl-10' : '', $slots.end ? 'fd:pr-11' : '']"
     />
-    <div v-if="$slots.end" class="absolute right-1 top-1/2 -translate-y-1/2">
+    <div v-if="$slots.end" class="fd:absolute fd:right-1 fd:top-1/2 fd:-translate-y-1/2">
       <slot name="end" />
     </div>
   </div>

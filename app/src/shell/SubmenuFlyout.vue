@@ -38,11 +38,11 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 		popover="manual"
 		role="group"
 		:aria-label="label"
-		class="m-0 max-h-[calc(100dvh-1rem)] w-56 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border border-(--fd-ui-dropdown-border) bg-(--fd-ui-dropdown-bg) p-2 text-ui-text shadow-(--fd-ui-dropdown-shadow) animate-fd-fade-in"
+		class="fd:m-0 fd:max-h-[calc(100dvh-1rem)] fd:w-56 fd:max-w-[calc(100vw-1.5rem)] fd:overflow-y-auto fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-2 fd:text-ui-text fd:shadow-(--fd-ui-dropdown-shadow) fd:animate-fd-fade-in"
 		data-fd-component="submenu-flyout"
 	>
-		<p class="px-3 py-1 text-theme-xs uppercase leading-5 text-gray-500 dark:text-gray-400" aria-hidden="true">{{ label }}</p>
-		<div class="flex flex-col gap-1">
+		<p class="fd:px-3 fd:py-1 fd:text-theme-xs fd:uppercase fd:leading-5 fd:text-gray-500 fd:dark:text-gray-400" aria-hidden="true">{{ label }}</p>
+		<div class="fd:flex fd:flex-col fd:gap-1">
 			<a
 				v-for="{ entry, name, active } in pages"
 				:key="entry.id"
@@ -50,12 +50,12 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 				:target="entry.settings?.open_new ? '_blank' : undefined"
 				:aria-current="active ? 'page' : undefined"
 				:class="[
-					'flex min-h-9 items-center gap-2 rounded-lg px-3 py-1.5 text-theme-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ui-primary',
-					active ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/[0.12] dark:text-brand-400' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5',
+					'fd:flex fd:min-h-9 fd:items-center fd:gap-2 fd:rounded-lg fd:px-3 fd:py-1.5 fd:text-theme-sm fd:font-medium fd:transition-colors fd:duration-150 fd:focus-visible:outline-2 fd:focus-visible:outline-offset-[-2px] fd:focus-visible:outline-ui-primary',
+					active ? 'fd:bg-brand-50 fd:text-brand-600 fd:dark:bg-brand-500/[0.12] fd:dark:text-brand-400' : 'fd:text-gray-700 fd:hover:bg-gray-100 fd:dark:text-gray-300 fd:dark:hover:bg-white/5',
 				]"
 			>
-				<span class="min-w-0 flex-1 truncate">{{ name }}</span>
-				<span v-if="badge(entry.notifications)" class="inline-flex h-5 min-w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 px-2 text-theme-xs font-medium leading-none text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+				<span class="fd:min-w-0 fd:flex-1 fd:truncate">{{ name }}</span>
+				<span v-if="badge(entry.notifications)" class="fd:inline-flex fd:h-5 fd:min-w-6 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-full fd:bg-brand-50 fd:px-2 fd:text-theme-xs fd:font-medium fd:leading-none fd:text-brand-600 fd:dark:bg-brand-500/15 fd:dark:text-brand-400">
 					{{ badge(entry.notifications) }}
 				</span>
 			</a>

@@ -24,14 +24,14 @@ const list = computed(() => comments.data.value ?? []);
 	<CardState v-if="comments.isLoading.value" state="loading" />
 	<CardState v-else-if="comments.error.value" state="error" />
 	<CardState v-else-if="!list.length" state="empty" icon="message" :message="__('No comments in this period.')" />
-	<ul v-else class="grid gap-1">
-		<li v-for="comment in list" :key="comment.id" class="rounded-xl p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
-			<div class="flex items-center justify-between gap-3">
-				<p class="truncate text-theme-sm font-medium text-gray-900 dark:text-gray-100">{{ comment.author_name }}</p>
-				<span class="shrink-0 text-theme-xs text-gray-500 dark:text-gray-400">{{ shortDate(comment.date) }}</span>
+	<ul v-else class="fd:grid fd:gap-1">
+		<li v-for="comment in list" :key="comment.id" class="fd:rounded-xl fd:p-3 fd:transition-colors fd:hover:bg-gray-50 fd:dark:hover:bg-white/5">
+			<div class="fd:flex fd:items-center fd:justify-between fd:gap-3">
+				<p class="fd:truncate fd:text-theme-sm fd:font-medium fd:text-gray-900 fd:dark:text-gray-100">{{ comment.author_name }}</p>
+				<span class="fd:shrink-0 fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">{{ shortDate(comment.date) }}</span>
 			</div>
-			<p class="mt-1 line-clamp-2 text-theme-xs text-gray-600 dark:text-gray-400">{{ htmlToText(comment.content.rendered) }}</p>
-			<a :href="comment.link" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-theme-xs font-medium text-ui-primary hover:underline">{{ __('View comment') }}</a>
+			<p class="fd:mt-1 fd:line-clamp-2 fd:text-theme-xs fd:text-gray-600 fd:dark:text-gray-400">{{ htmlToText(comment.content.rendered) }}</p>
+			<a :href="comment.link" target="_blank" rel="noopener noreferrer" class="fd:mt-1 fd:inline-block fd:text-theme-xs fd:font-medium fd:text-ui-primary fd:hover:underline">{{ __('View comment') }}</a>
 		</li>
 	</ul>
 </template>

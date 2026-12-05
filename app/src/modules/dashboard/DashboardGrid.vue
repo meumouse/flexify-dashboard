@@ -370,7 +370,7 @@ function cardStyle(card: DashboardCard): Record<string, string | number> {
 </script>
 
 <template>
-	<div ref="grid" class="relative grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6" data-fd-component="dashboard-grid">
+	<div ref="grid" class="fd:relative fd:grid fd:grid-cols-1 fd:gap-4 fd:md:grid-cols-12 fd:md:gap-6" data-fd-component="dashboard-grid">
 		<section
 			v-for="(card, index) in cards"
 			:id="card.metadata.id"
@@ -378,22 +378,22 @@ function cardStyle(card: DashboardCard): Record<string, string | number> {
 			:key="card.metadata.id"
 			:aria-labelledby="`${card.metadata.id}-title`"
 			:class="[
-				'group/card @container relative min-w-0 rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 md:col-span-(--fd-card-span) md:p-6',
+				'fd:group/card fd:@container fd:relative fd:min-w-0 fd:rounded-2xl fd:border fd:border-gray-200 fd:bg-white fd:p-5 fd:dark:border-gray-800 fd:md:col-span-(--fd-card-span) fd:md:p-6',
 				index > 5 && drag?.id !== card.metadata.id ? 'fd-deferred' : '',
 				// Held, it floats over other cards, so it needs a solid background in the dark too.
-				drag?.id === card.metadata.id ? 'pointer-events-none z-20 shadow-theme-xl ring-2 ring-brand-500/40 dark:bg-gray-900' : 'dark:bg-white/[0.03]',
-				resizing === card.metadata.id ? 'ring-2 ring-brand-500/40' : '',
+				drag?.id === card.metadata.id ? 'fd:pointer-events-none fd:z-20 fd:shadow-theme-xl fd:ring-2 fd:ring-brand-500/40 fd:dark:bg-gray-900' : 'fd:dark:bg-white/[0.03]',
+				resizing === card.metadata.id ? 'fd:ring-2 fd:ring-brand-500/40' : '',
 			]"
 			:style="cardStyle(card)"
 			data-fd-component="dashboard-card"
 			:data-fd-dragging="drag?.id === card.metadata.id ? '' : undefined"
 		>
-			<header class="mb-4 flex items-start justify-between gap-3">
-				<h3 :id="`${card.metadata.id}-title`" class="text-theme-md font-semibold text-gray-800 dark:text-white/90">{{ card.metadata.title }}</h3>
+			<header class="fd:mb-4 fd:flex fd:items-start fd:justify-between fd:gap-3">
+				<h3 :id="`${card.metadata.id}-title`" class="fd:text-theme-md fd:font-semibold fd:text-gray-800 fd:dark:text-white/90">{{ card.metadata.title }}</h3>
 				<Tooltip :text="__('Drag to reorder, or use the arrow keys')" :describe="false">
 					<button
 						type="button"
-						class="flex size-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-gray-400 opacity-0 transition-opacity select-none focus-visible:opacity-100 group-hover/card:opacity-100 max-md:hidden"
+						class="fd:flex fd:size-8 fd:shrink-0 fd:cursor-grab fd:touch-none fd:items-center fd:justify-center fd:rounded-lg fd:text-gray-400 fd:opacity-0 fd:transition-opacity fd:select-none fd:focus-visible:opacity-100 fd:group-hover/card:opacity-100 fd:max-md:hidden"
 						:aria-label="sprintf(__('Move %s'), String(card.metadata.title))"
 						:aria-keyshortcuts="'ArrowUp ArrowDown'"
 						@pointerdown="startDrag($event, card)"
@@ -418,7 +418,7 @@ function cardStyle(card: DashboardCard): Record<string, string | number> {
 				:aria-valuemax="MAX_CARD_WIDTH"
 				:aria-valuenow="card.metadata.width"
 				:aria-label="sprintf(__('Width of %s'), String(card.metadata.title))"
-				class="absolute inset-y-4 end-0 hidden w-2 cursor-col-resize rounded-full opacity-0 transition-opacity hover:bg-brand-500/30 focus-visible:bg-brand-500/40 focus-visible:opacity-100 group-hover/card:opacity-100 md:block"
+				class="fd:absolute fd:inset-y-4 fd:end-0 fd:hidden fd:w-2 fd:cursor-col-resize fd:rounded-full fd:opacity-0 fd:transition-opacity fd:hover:bg-brand-500/30 fd:focus-visible:bg-brand-500/40 fd:focus-visible:opacity-100 fd:group-hover/card:opacity-100 fd:md:block"
 				@pointerdown="startResize($event, card)"
 				@keydown.left.prevent="emit('resize', card.metadata.id, card.metadata.width - 1)"
 				@keydown.right.prevent="emit('resize', card.metadata.id, card.metadata.width + 1)"
@@ -430,7 +430,7 @@ function cardStyle(card: DashboardCard): Record<string, string | number> {
 			v-if="drag"
 			ref="slot"
 			aria-hidden="true"
-			class="rounded-2xl border-2 border-dashed border-brand-500/60 bg-brand-500/5 md:col-span-(--fd-card-span)"
+			class="fd:rounded-2xl fd:border-2 fd:border-dashed fd:border-brand-500/60 fd:bg-brand-500/5 fd:md:col-span-(--fd-card-span)"
 			:style="{
 				'--fd-card-span': cards.find((card) => card.metadata.id === drag?.id)?.metadata.width ?? GRID_COLUMNS,
 				order: drag.order.indexOf(drag.id),

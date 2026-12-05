@@ -73,18 +73,18 @@ function move(item: PaymentProvider, step: -1 | 1): void {
 	<Card v-else-if="!groups.length">
 		<EmptyState icon="credit-card" :title="__('No payment methods')" />
 	</Card>
-	<div v-else class="flex flex-col gap-6">
+	<div v-else class="fd:flex fd:flex-col fd:gap-6">
 		<Card v-for="group in groups" :key="group.id" :title="group.title" :description="group.id === 'online' ? __('Checkout offers the methods that are on, in this order.') : undefined">
-			<ul class="divide-y divide-ui-border" :aria-label="group.title">
-				<li v-for="(item, index) in group.items" :key="item.id" class="flex flex-wrap items-center gap-3 py-3">
+			<ul class="fd:divide-y fd:divide-ui-border" :aria-label="group.title">
+				<li v-for="(item, index) in group.items" :key="item.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-3">
 					<Switch :model-value="item.state?.enabled === true" :label="sprintf(__('%s enabled'), name(item))" @update:model-value="setEnabled(item, $event)" />
-					<div class="min-w-0 flex-1">
-						<p class="truncate font-medium text-ui-text">{{ name(item) }}</p>
-						<p class="line-clamp-2 text-theme-xs text-ui-muted">{{ htmlToText(item.description) }}</p>
-						<Badge v-if="item.state?.needs_setup" tone="warning" class="mt-1">{{ __('Needs setup') }}</Badge>
-						<Badge v-if="item.state?.test_mode" tone="info" class="mt-1">{{ __('Test mode') }}</Badge>
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:truncate fd:font-medium fd:text-ui-text">{{ name(item) }}</p>
+						<p class="fd:line-clamp-2 fd:text-theme-xs fd:text-ui-muted">{{ htmlToText(item.description) }}</p>
+						<Badge v-if="item.state?.needs_setup" tone="warning" class="fd:mt-1">{{ __('Needs setup') }}</Badge>
+						<Badge v-if="item.state?.test_mode" tone="info" class="fd:mt-1">{{ __('Test mode') }}</Badge>
 					</div>
-					<div class="flex items-center gap-1">
+					<div class="fd:flex fd:items-center fd:gap-1">
 						<IconButton icon="arrow-up" variant="ghost" :disabled="index === 0" :label="sprintf(__('Move %s up'), name(item))" @click="move(item, -1)" />
 						<IconButton icon="arrow-down" variant="ghost" :disabled="index === group.items.length - 1" :label="sprintf(__('Move %s down'), name(item))" @click="move(item, 1)" />
 						<Button size="sm" variant="outline" :to="`/gateway/${item.id}`" :aria-label="sprintf(__('Manage %s'), name(item))">{{ __('Manage') }}</Button>

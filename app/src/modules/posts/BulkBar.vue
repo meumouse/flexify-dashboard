@@ -15,8 +15,8 @@ defineEmits<{ clear: [] }>();
 </script>
 
 <template>
-	<div role="toolbar" :aria-label="__('Bulk actions')" class="flex flex-wrap items-center gap-2 rounded-xl bg-ui-surface-muted px-3 py-2" data-fd-component="bulk-bar">
-		<span class="me-auto text-theme-sm font-medium text-ui-text" aria-live="polite">{{ sprintf(__('%s selected'), String(count)) }}</span>
+	<div role="toolbar" :aria-label="__('Bulk actions')" class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2" data-fd-component="bulk-bar">
+		<span class="fd:me-auto fd:text-theme-sm fd:font-medium fd:text-ui-text" aria-live="polite">{{ sprintf(__('%s selected'), String(count)) }}</span>
 		<slot />
 		<IconButton icon="x" :label="__('Clear selection')" size="sm" @click="$emit('clear')" />
 	</div>

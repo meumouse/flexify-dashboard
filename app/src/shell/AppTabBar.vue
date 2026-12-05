@@ -24,7 +24,7 @@ const typing = useTypingFocus();
 <template>
 	<nav
 		v-show="!typing"
-		class="fixed inset-x-0 bottom-0 z-[9] flex border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-gray-800 dark:bg-gray-900/95 sm:hidden"
+		class="fd:fixed fd:inset-x-0 fd:bottom-0 fd:z-[9] fd:flex fd:border-t fd:border-gray-200 fd:bg-white/95 fd:pb-[env(safe-area-inset-bottom)] fd:backdrop-blur fd:dark:border-gray-800 fd:dark:bg-gray-900/95 fd:sm:hidden"
 		:aria-label="__('Main sections')"
 		data-fd-component="tab-bar"
 	>
@@ -34,23 +34,23 @@ const typing = useTypingFocus();
 			:href="formatUrl(tab.url)"
 			:aria-current="isCurrentLocationMatch(tab.url) ? 'page' : undefined"
 			:class="[
-				'relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-theme-2xs font-medium',
-				isCurrentLocationMatch(tab.url) ? 'text-brand-600 dark:text-brand-400' : 'text-gray-500 dark:text-gray-400',
+				'fd:relative fd:flex fd:min-h-14 fd:flex-1 fd:flex-col fd:items-center fd:justify-center fd:gap-0.5 fd:text-theme-2xs fd:font-medium',
+				isCurrentLocationMatch(tab.url) ? 'fd:text-brand-600 fd:dark:text-brand-400' : 'fd:text-gray-500 fd:dark:text-gray-400',
 			]"
 		>
-			<span :class="['flex h-7 w-12 items-center justify-center rounded-full', isCurrentLocationMatch(tab.url) ? 'bg-brand-50 dark:bg-brand-500/15' : '']">
+			<span :class="['fd:flex fd:h-7 fd:w-12 fd:items-center fd:justify-center fd:rounded-full', isCurrentLocationMatch(tab.url) ? 'fd:bg-brand-50 fd:dark:bg-brand-500/15' : '']">
 				<Icon :icon="tab.icon" :size="22" />
 			</span>
-			<span class="max-w-full truncate px-1">{{ tab.label }}</span>
-			<span v-if="tab.notifications" class="absolute end-[calc(50%-1.25rem)] top-1.5 size-2 rounded-full bg-error-500" aria-hidden="true" />
+			<span class="fd:max-w-full fd:truncate fd:px-1">{{ tab.label }}</span>
+			<span v-if="tab.notifications" class="fd:absolute fd:end-[calc(50%-1.25rem)] fd:top-1.5 fd:size-2 fd:rounded-full fd:bg-error-500" aria-hidden="true" />
 		</a>
 		<button
 			type="button"
-			class="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-theme-2xs font-medium text-gray-500 dark:text-gray-400"
+			class="fd:flex fd:min-h-14 fd:flex-1 fd:flex-col fd:items-center fd:justify-center fd:gap-0.5 fd:text-theme-2xs fd:font-medium fd:text-gray-500 fd:dark:text-gray-400"
 			aria-haspopup="dialog"
 			@click="emit('more')"
 		>
-			<span class="flex h-7 w-12 items-center justify-center"><Icon icon="menu" :size="22" /></span>
+			<span class="fd:flex fd:h-7 fd:w-12 fd:items-center fd:justify-center"><Icon icon="menu" :size="22" /></span>
 			{{ __('More') }}
 		</button>
 	</nav>

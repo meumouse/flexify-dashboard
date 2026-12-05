@@ -308,10 +308,10 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-	<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]" data-fd-component="image-editor">
-		<Card flush class="min-w-0">
-			<div class="flex flex-col gap-4 p-4">
-				<div class="flex flex-wrap items-center gap-2" role="toolbar" :aria-label="__('Image tools')">
+	<div class="fd:grid fd:gap-6 fd:lg:grid-cols-[minmax(0,1fr)_20rem]" data-fd-component="image-editor">
+		<Card flush class="fd:min-w-0">
+			<div class="fd:flex fd:flex-col fd:gap-4 fd:p-4">
+				<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2" role="toolbar" :aria-label="__('Image tools')">
 					<IconButton icon="rotate-ccw" :label="__('Rotate left')" variant="outline" :disabled="cropping" @click="rotate(-90)" />
 					<IconButton icon="rotate-cw" :label="__('Rotate right')" variant="outline" :disabled="cropping" @click="rotate(90)" />
 					<IconButton icon="reflect-horizontal" :label="__('Flip horizontally')" variant="outline" :disabled="cropping" @click="edits.flipHorizontal = !edits.flipHorizontal" />
@@ -319,24 +319,24 @@ async function save(): Promise<void> {
 
 					<template v-if="cropping">
 						<Segmented v-model="ratio" :options="ratioOptions" :label="__('Crop shape')" />
-						<Button size="sm" icon="crop" class="max-sm:min-h-11" :disabled="!selection" @click="applyCrop">{{ __('Apply crop') }}</Button>
-						<Button variant="ghost" size="sm" class="max-sm:min-h-11" @click="stopCropping">{{ __('Cancel') }}</Button>
+						<Button size="sm" icon="crop" class="fd:max-sm:min-h-11" :disabled="!selection" @click="applyCrop">{{ __('Apply crop') }}</Button>
+						<Button variant="ghost" size="sm" class="fd:max-sm:min-h-11" @click="stopCropping">{{ __('Cancel') }}</Button>
 					</template>
-					<Button v-else variant="outline" size="sm" icon="crop" class="max-sm:min-h-11" @click="cropping = true">{{ __('Crop') }}</Button>
+					<Button v-else variant="outline" size="sm" icon="crop" class="fd:max-sm:min-h-11" @click="cropping = true">{{ __('Crop') }}</Button>
 
-					<Button variant="ghost" size="sm" icon="compare" class="ms-auto max-sm:min-h-11" :aria-pressed="comparing" @click="comparing = !comparing">{{ __('Compare') }}</Button>
+					<Button variant="ghost" size="sm" icon="compare" class="fd:ms-auto fd:max-sm:min-h-11" :aria-pressed="comparing" @click="comparing = !comparing">{{ __('Compare') }}</Button>
 				</div>
 
-				<p v-if="cropping" class="text-theme-xs text-ui-muted">{{ __('Drag over the image to choose what stays.') }}</p>
+				<p v-if="cropping" class="fd:text-theme-xs fd:text-ui-muted">{{ __('Drag over the image to choose what stays.') }}</p>
 
-				<div class="flex items-center justify-center overflow-hidden rounded-xl bg-ui-surface-muted">
+				<div class="fd:flex fd:items-center fd:justify-center fd:overflow-hidden fd:rounded-xl fd:bg-ui-surface-muted">
 					<canvas
 						ref="canvas"
 						:width="CANVAS_WIDTH"
 						:height="CANVAS_HEIGHT"
 						role="img"
 						:aria-label="comparing ? __('The original image') : __('Preview of the edited image')"
-						:class="['h-auto max-w-full', cropping ? 'cursor-crosshair touch-none' : '']"
+						:class="['fd:h-auto fd:max-w-full', cropping ? 'fd:cursor-crosshair fd:touch-none' : '']"
 						@pointerdown="onPointerDown"
 						@pointermove="onPointerMove"
 						@pointerup="dragFrom = null"
@@ -345,27 +345,27 @@ async function save(): Promise<void> {
 			</div>
 		</Card>
 
-		<div class="flex min-w-0 flex-col gap-4">
+		<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-4">
 			<Card :title="__('Size')">
-				<div class="grid grid-cols-2 gap-3">
+				<div class="fd:grid fd:grid-cols-2 fd:gap-3">
 					<FormField :label="__('Width')"><Input v-model="width" type="number" size="sm" :min="1" /></FormField>
 					<FormField :label="__('Height')"><Input v-model="height" type="number" size="sm" :min="1" /></FormField>
 				</div>
-				<FormField inline :label="__('Lock aspect ratio')" class="mt-3"><Switch v-model="lockRatio" /></FormField>
+				<FormField inline :label="__('Lock aspect ratio')" class="fd:mt-3"><Switch v-model="lockRatio" /></FormField>
 			</Card>
 
 			<Card :title="__('Adjustments')">
-				<div class="flex max-h-[30rem] flex-col gap-4 overflow-y-auto pe-1">
+				<div class="fd:flex fd:max-h-[30rem] fd:flex-col fd:gap-4 fd:overflow-y-auto fd:pe-1">
 					<FormField v-for="slider in SLIDERS" :key="slider.key" :label="slider.label" :hint="slider.hint">
 						<Slider v-model="edits[slider.key]" :min="slider.min" :max="slider.max" />
 					</FormField>
 				</div>
 			</Card>
 
-			<div class="flex flex-wrap items-center gap-2">
-				<Button variant="outline" size="sm" icon="refresh-cw" class="max-sm:min-h-11" :disabled="!changed" @click="reset">{{ __('Reset') }}</Button>
-				<Button variant="ghost" size="sm" class="max-sm:min-h-11" @click="emit('cancel')">{{ __('Cancel') }}</Button>
-				<Button size="sm" icon="save" class="ms-auto max-sm:min-h-11" :loading="saving || exporting" :disabled="!changed" @click="save">{{ __('Save') }}</Button>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+				<Button variant="outline" size="sm" icon="refresh-cw" class="fd:max-sm:min-h-11" :disabled="!changed" @click="reset">{{ __('Reset') }}</Button>
+				<Button variant="ghost" size="sm" class="fd:max-sm:min-h-11" @click="emit('cancel')">{{ __('Cancel') }}</Button>
+				<Button size="sm" icon="save" class="fd:ms-auto fd:max-sm:min-h-11" :loading="saving || exporting" :disabled="!changed" @click="save">{{ __('Save') }}</Button>
 			</div>
 		</div>
 	</div>

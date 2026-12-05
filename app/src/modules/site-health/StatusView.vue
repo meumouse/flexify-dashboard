@@ -64,20 +64,20 @@ onMounted(async () => {
 	}
 });
 
-const prose = 'text-theme-sm text-ui-text [&_a]:text-ui-primary [&_a]:underline [&_li]:ms-5 [&_li]:list-disc [&_p]:mb-3';
+const prose = 'fd:text-theme-sm fd:text-ui-text fd:[&_a]:text-ui-primary fd:[&_a]:underline fd:[&_li]:ms-5 fd:[&_li]:list-disc fd:[&_p]:mb-3';
 </script>
 
 <template>
-	<div class="flex flex-col gap-6" data-testid="health-status">
+	<div class="fd:flex fd:flex-col fd:gap-6" data-testid="health-status">
 		<Card>
-			<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-x-6 fd:gap-y-4">
 				<Progress variant="ring" :value="score" :size="88" :tone="healthy ? 'success' : counts.critical ? 'danger' : 'warning'" :label="__('Site health score')" />
-				<div class="min-w-0 flex-1 basis-64">
-					<h2 class="font-medium text-ui-text" data-testid="health-verdict">{{ healthy ? __('Good') : __('Should be improved') }}</h2>
-					<p class="mt-1 text-theme-sm text-ui-muted">
+				<div class="fd:min-w-0 fd:flex-1 fd:basis-64">
+					<h2 class="fd:font-medium fd:text-ui-text" data-testid="health-verdict">{{ healthy ? __('Good') : __('Should be improved') }}</h2>
+					<p class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">
 						{{ __('The checks below look at the configuration of the site and of the server it runs on, and point at what deserves attention.') }}
 					</p>
-					<p v-if="running" class="mt-2 text-theme-sm text-ui-muted" role="status">{{ sprintf(__('Running the slower tests… %1$d of %2$d'), done, pending.length) }}</p>
+					<p v-if="running" class="fd:mt-2 fd:text-theme-sm fd:text-ui-muted" role="status">{{ sprintf(__('Running the slower tests… %1$d of %2$d'), done, pending.length) }}</p>
 				</div>
 			</div>
 		</Card>
@@ -92,8 +92,8 @@ const prose = 'text-theme-sm text-ui-text [&_a]:text-ui-primary [&_a]:underline 
 				<!-- eslint-disable-next-line vue/no-v-html -- cleaned by safeHtml -->
 				<div :class="prose" v-html="safeHtml(result.description)" />
 				<!-- eslint-disable-next-line vue/no-v-html -- cleaned by safeHtml -->
-				<div v-if="result.actions" :class="['mt-2', prose]" v-html="safeHtml(result.actions)" />
-				<Badge v-if="group.status !== 'good'" :tone="group.tone" class="mt-2">{{ group.status === 'critical' ? __('Critical') : __('Recommended') }}</Badge>
+				<div v-if="result.actions" :class="['fd:mt-2', prose]" v-html="safeHtml(result.actions)" />
+				<Badge v-if="group.status !== 'good'" :tone="group.tone" class="fd:mt-2">{{ group.status === 'critical' ? __('Critical') : __('Recommended') }}</Badge>
 			</Accordion>
 		</Card>
 	</div>

@@ -124,15 +124,15 @@ async function submit(): Promise<void> {
 
 <template>
 	<Modal v-model:open="open" size="lg" :title="__('Refund order')" :description="sprintf(__('Available to refund: %s'), price(available, order))" persistent>
-		<div class="flex flex-col gap-5">
+		<div class="fd:flex fd:flex-col fd:gap-5">
 			<Notice v-if="error" tone="error" :title="error" />
-			<ul v-if="lines.length" class="divide-y divide-ui-border rounded-xl border border-ui-border" :aria-label="__('Items to refund')">
-				<li v-for="line in lines" :key="line.id" class="flex flex-wrap items-center gap-3 px-3 py-3">
-					<div class="min-w-0 flex-1">
-						<p class="text-theme-sm text-ui-text">{{ line.name }}</p>
-						<p class="text-theme-xs text-ui-muted">{{ price(line.unit, order) }} · {{ sprintf(__('%d available'), line.max) }}</p>
+			<ul v-if="lines.length" class="fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border" :aria-label="__('Items to refund')">
+				<li v-for="line in lines" :key="line.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:px-3 fd:py-3">
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:text-theme-sm fd:text-ui-text">{{ line.name }}</p>
+						<p class="fd:text-theme-xs fd:text-ui-muted">{{ price(line.unit, order) }} · {{ sprintf(__('%d available'), line.max) }}</p>
 					</div>
-					<div class="w-24">
+					<div class="fd:w-24">
 						<Input
 							:model-value="String(line.quantity)"
 							type="number"
@@ -146,11 +146,11 @@ async function submit(): Promise<void> {
 					</div>
 				</li>
 			</ul>
-			<div class="grid gap-4 sm:grid-cols-2">
+			<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 				<FormField :label="sprintf(__('Refund amount (%s)'), woo.currency.symbol)" required><Input v-model="form.amount" inputmode="decimal" /></FormField>
 				<FormField :label="__('Reason (optional)')"><Input v-model="form.reason" /></FormField>
 			</div>
-			<div class="flex flex-col gap-3">
+			<div class="fd:flex fd:flex-col fd:gap-3">
 				<Checkbox v-model="form.restock" :label="__('Restock refunded items')" />
 				<Checkbox v-if="supportsGatewayRefund" v-model="form.manual" :label="__('Refund manually')" :description="__('Record the refund without sending it to the payment gateway.')" />
 				<Notice v-else :title="__('Manual refund')">{{ __('The payment method does not support automatic refunds. Remember to return the money to the customer manually.') }}</Notice>

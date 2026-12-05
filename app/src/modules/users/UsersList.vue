@@ -145,62 +145,62 @@ function exportPage(): void {
 <template>
 	<PageHeader :title="__('Users')" :description="sprintf(__('%s user(s)'), String(total))">
 		<template #actions>
-			<Button variant="outline" icon="arrow-out-up-square-half" class="max-sm:h-11" @click="importOpen = true">{{ __('Import') }}</Button>
-			<Button variant="outline" icon="arrow-in-down-square-half" class="max-sm:h-11" @click="exportPage">{{ __('Export') }}</Button>
-			<Button icon="user-plus" class="max-sm:h-11" @click="createOpen = true">{{ __('Add user') }}</Button>
+			<Button variant="outline" icon="arrow-out-up-square-half" class="fd:max-sm:h-11" @click="importOpen = true">{{ __('Import') }}</Button>
+			<Button variant="outline" icon="arrow-in-down-square-half" class="fd:max-sm:h-11" @click="exportPage">{{ __('Export') }}</Button>
+			<Button icon="user-plus" class="fd:max-sm:h-11" @click="createOpen = true">{{ __('Add user') }}</Button>
 		</template>
 	</PageHeader>
 
-	<Card flush class="mt-6">
-		<div class="flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center">
-			<SearchBox :model-value="filters.search" :label="__('Search users')" class="w-full sm:max-w-xs" @update:model-value="(search: string) => apply({ search })" />
-			<Select :model-value="filters.role" :options="roleOptions" :aria-label="__('Role')" class="w-full sm:w-48" @update:model-value="(role: string) => apply({ role })" />
-			<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" class="w-full sm:w-52" />
+	<Card flush class="fd:mt-6">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4 fd:sm:flex-row fd:sm:flex-wrap fd:sm:items-center">
+			<SearchBox :model-value="filters.search" :label="__('Search users')" class="fd:w-full fd:sm:max-w-xs" @update:model-value="(search: string) => apply({ search })" />
+			<Select :model-value="filters.role" :options="roleOptions" :aria-label="__('Role')" class="fd:w-full fd:sm:w-48" @update:model-value="(role: string) => apply({ role })" />
+			<Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" class="fd:w-full fd:sm:w-52" />
 		</div>
 
-		<FilterChips :chips="chips" class="px-4 pb-3" @clear="apply({ role: 'all', search: '' })" />
+		<FilterChips :chips="chips" class="fd:px-4 fd:pb-3" @clear="apply({ role: 'all', search: '' })" />
 
-		<div v-if="rows.length" class="flex flex-wrap items-center gap-3 border-t border-ui-border px-4 py-3">
+		<div v-if="rows.length" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:border-t fd:border-ui-border fd:px-4 fd:py-3">
 			<Checkbox v-model="allSelected" :label="__('Select all on this page')" />
 			<template v-if="selected.length">
-				<span class="text-theme-sm text-ui-muted" aria-live="polite">{{ sprintf(__('%d selected'), selected.length) }}</span>
-				<div class="flex gap-2 sm:ms-auto">
-					<Button variant="outline" size="sm" icon="edit" class="max-sm:h-11" @click="bulkOpen = true">{{ __('Edit') }}</Button>
-					<Button variant="outline" size="sm" icon="trash" class="text-ui-danger max-sm:h-11" @click="askDelete(selected)">{{ __('Delete') }}</Button>
+				<span class="fd:text-theme-sm fd:text-ui-muted" aria-live="polite">{{ sprintf(__('%d selected'), selected.length) }}</span>
+				<div class="fd:flex fd:gap-2 fd:sm:ms-auto">
+					<Button variant="outline" size="sm" icon="edit" class="fd:max-sm:h-11" @click="bulkOpen = true">{{ __('Edit') }}</Button>
+					<Button variant="outline" size="sm" icon="trash" class="fd:text-ui-danger fd:max-sm:h-11" @click="askDelete(selected)">{{ __('Delete') }}</Button>
 				</div>
 			</template>
 		</div>
 
-		<div class="@container border-t border-ui-border" :aria-busy="users.isLoading.value">
+		<div class="fd:@container fd:border-t fd:border-ui-border" :aria-busy="users.isLoading.value">
 			<Table :columns="columns" :rows="rows" row-key="id" :loading="users.isPending.value" :error="users.error.value" :caption="__('Users')">
 				<template #cell-select="{ row }">
 					<Checkbox :model-value="selected.includes(row.id)" @update:model-value="(checked: boolean) => toggle(row.id, checked)">
-						<span class="sr-only">{{ sprintf(__('Select %s'), htmlToText(row.name)) }}</span>
+						<span class="fd:sr-only">{{ sprintf(__('Select %s'), htmlToText(row.name)) }}</span>
 					</Checkbox>
 				</template>
 				<template #cell-name="{ row }">
-					<RouterLink :to="`/user/${row.id}`" class="flex min-h-11 min-w-0 items-center gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-ui-primary">
+					<RouterLink :to="`/user/${row.id}`" class="fd:flex fd:min-h-11 fd:min-w-0 fd:items-center fd:gap-3 fd:rounded-lg fd:text-left fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary">
 						<Avatar :src="row.avatar_urls?.['96']" :name="htmlToText(row.name)" :size="36" />
-						<span class="min-w-0">
-							<span class="block truncate text-theme-sm font-medium text-ui-text">{{ htmlToText(row.name) }}</span>
-							<span class="block truncate text-theme-xs text-ui-muted">{{ row.slug }}</span>
+						<span class="fd:min-w-0">
+							<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ htmlToText(row.name) }}</span>
+							<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ row.slug }}</span>
 						</span>
 					</RouterLink>
 				</template>
 				<template #cell-email="{ row }">
-					<span class="break-all text-theme-sm">{{ row.email }}</span>
+					<span class="fd:break-all fd:text-theme-sm">{{ row.email }}</span>
 				</template>
 				<template #cell-roles="{ row }">
-					<span v-if="row.roles.length" class="inline-flex flex-wrap justify-end gap-1.5 @3xl:justify-start">
+					<span v-if="row.roles.length" class="fd:inline-flex fd:flex-wrap fd:justify-end fd:gap-1.5 fd:@3xl:justify-start">
 						<Badge v-for="role in row.roles" :key="role" tone="info">{{ roleName(role) }}</Badge>
 					</span>
-					<span v-else class="text-ui-muted">—</span>
+					<span v-else class="fd:text-ui-muted">—</span>
 				</template>
 				<template #cell-registered_date="{ row }">
-					<span class="whitespace-nowrap text-theme-sm">{{ formatDate(row.registered_date) }}</span>
+					<span class="fd:whitespace-nowrap fd:text-theme-sm">{{ formatDate(row.registered_date) }}</span>
 				</template>
 				<template #cell-actions="{ row }">
-					<span class="flex justify-end">
+					<span class="fd:flex fd:justify-end">
 						<Dropdown :items="actions(row)" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" sheet @select="(id: string) => onAction(row, id)" />
 					</span>
 				</template>

@@ -162,7 +162,7 @@ async function move(index: number, offset: number): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Subscription plans')" :description="__('Plans customers can subscribe any product with, in the order the store shows them.')" back @back="$router.push('/')">
 			<template #actions>
 				<Button icon="plus" @click="openEditor()">{{ __('Add plan') }}</Button>
@@ -170,19 +170,19 @@ async function move(index: number, offset: number): Promise<void> {
 		</PageHeader>
 
 		<Card flush>
-			<div v-if="plansQuery.isPending.value" class="flex flex-col gap-3 p-5"><Skeleton height="3rem" /><Skeleton height="3rem" /></div>
+			<div v-if="plansQuery.isPending.value" class="fd:flex fd:flex-col fd:gap-3 fd:p-5"><Skeleton height="3rem" /><Skeleton height="3rem" /></div>
 			<EmptyState v-else-if="!plans.length" icon="refresh-cw" :title="__('No storewide plans yet')" :description="__('Products can still have plans of their own, set in the product editor.')" />
-			<ul v-else class="divide-y divide-ui-border" :aria-label="__('Subscription plans')">
-				<li v-for="(plan, index) in plans" :key="plan.id" class="flex flex-wrap items-center gap-3 px-5 py-4">
-					<div class="min-w-0 flex-1">
-						<p class="font-medium text-ui-text">{{ describe(plan) }}</p>
-						<p class="text-theme-xs text-ui-muted">
+			<ul v-else class="fd:divide-y fd:divide-ui-border" :aria-label="__('Subscription plans')">
+				<li v-for="(plan, index) in plans" :key="plan.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:px-5 fd:py-4">
+					<div class="fd:min-w-0 fd:flex-1">
+						<p class="fd:font-medium fd:text-ui-text">{{ describe(plan) }}</p>
+						<p class="fd:text-theme-xs fd:text-ui-muted">
 							{{ discount(plan) }}
 							<template v-if="Number(plan.subscription_signup_fee)"> · {{ sprintf(__('%s sign-up fee'), woo.price(plan.subscription_signup_fee)) }}</template>
 						</p>
 					</div>
 					<Badge v-if="index === 0" tone="info">{{ __('Default') }}</Badge>
-					<div class="flex gap-1">
+					<div class="fd:flex fd:gap-1">
 						<IconButton icon="chevron-up" :label="sprintf(__('Move %s up'), describe(plan))" :disabled="index === 0" @click="move(index, -1)" />
 						<IconButton icon="chevron-down" :label="sprintf(__('Move %s down'), describe(plan))" :disabled="index === plans.length - 1" @click="move(index, 1)" />
 						<IconButton icon="edit" :label="sprintf(__('Edit %s'), describe(plan))" @click="openEditor(plan)" />
@@ -193,7 +193,7 @@ async function move(index: number, offset: number): Promise<void> {
 		</Card>
 
 		<SidePanel v-model:open="editorOpen" :title="form.id ? __('Edit plan') : __('Add plan')" width="min(36rem, 94vw)">
-			<div class="grid gap-4 sm:grid-cols-2">
+			<div class="fd:grid fd:gap-4 fd:sm:grid-cols-2">
 				<FormField :label="__('Billing interval')"><Select v-model="form.subscription_period_interval" :options="intervalOptions" /></FormField>
 				<FormField :label="__('Billing period')"><Select v-model="form.subscription_period" :options="periodOptions" /></FormField>
 				<FormField :label="__('Stop renewing after')" :hint="__('Number of billing periods; 0 renews until cancelled.')">

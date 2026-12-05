@@ -26,7 +26,7 @@ const path = computed(() => {
 </script>
 
 <template>
-  <svg :width="width" :height="height" :viewBox="`0 0 ${width} ${height}`" aria-hidden="true" class="block overflow-visible" data-fd-component="sparkline">
+  <svg :width="width" :height="height" :viewBox="`0 0 ${width} ${height}`" aria-hidden="true" class="fd:block fd:overflow-visible" data-fd-component="sparkline">
     <path :d="path" fill="none" :stroke="color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 </template>

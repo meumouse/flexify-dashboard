@@ -104,10 +104,10 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
-		<div class="flex flex-wrap items-center gap-3">
+	<div class="fd:flex fd:flex-col fd:gap-6">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 			<Button variant="ghost" size="sm" icon="arrow-left" to="/">{{ __('All payment methods') }}</Button>
-			<h2 class="min-w-0 flex-1 truncate font-semibold text-ui-text">{{ htmlToText(gateway.data.value?.method_title ?? '') || __('Payment method') }}</h2>
+			<h2 class="fd:min-w-0 fd:flex-1 fd:truncate fd:font-semibold fd:text-ui-text">{{ htmlToText(gateway.data.value?.method_title ?? '') || __('Payment method') }}</h2>
 		</div>
 
 		<Skeleton v-if="gateway.isPending.value" height="20rem" rounded="card" />
@@ -119,9 +119,9 @@ async function save(): Promise<void> {
 				<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 			</Notice>
 
-			<form class="flex flex-col gap-6" novalidate @submit.prevent="save">
+			<form class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="save">
 				<Card :title="__('At checkout')" :description="htmlToText(gateway.data.value.method_description)">
-					<div class="flex flex-col gap-5">
+					<div class="fd:flex fd:flex-col fd:gap-5">
 						<FormField :label="__('Offer this payment method at checkout')" inline>
 							<Switch v-model="form.enabled" />
 						</FormField>
@@ -131,7 +131,7 @@ async function save(): Promise<void> {
 				</Card>
 
 				<Card v-if="schema.groups[0].fields.length" :title="__('Settings')">
-					<div class="flex flex-col gap-5">
+					<div class="fd:flex fd:flex-col fd:gap-5">
 						<SettingsField v-for="field in schema.groups[0].fields" :key="field.id" v-model="values[field.id]" :field="field" :classic-url="classicUrl" />
 					</div>
 				</Card>

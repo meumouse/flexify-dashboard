@@ -200,24 +200,24 @@ function onAction(attribute: Attribute, id: string): void {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6 @container">
+	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
 		<PageHeader :title="__('Attributes')" :description="__('Global attributes such as size or color can be reused across products and variations.')" back @back="goBack('/')">
 			<template #actions>
 				<Button icon="plus" @click="openEditor()">{{ __('Add attribute') }}</Button>
 			</template>
 		</PageHeader>
 
-		<Card flush tag="div" class="@container">
+		<Card flush tag="div" class="fd:@container">
 			<Table :columns="columns" :rows="attributesQuery.data.value ?? []" row-key="id" :loading="attributesQuery.isPending.value" :error="attributesQuery.error.value" :caption="__('Attributes')">
 				<template #cell-name="{ row }">
-					<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="openTerms(row)">{{ row.name }}</button>
+					<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="openTerms(row)">{{ row.name }}</button>
 				</template>
 				<template #cell-slug="{ row }">
-					<code class="rounded-sm bg-ui-surface-muted px-1.5 py-0.5 text-theme-xs text-ui-muted">{{ row.slug }}</code>
+					<code class="fd:rounded-sm fd:bg-ui-surface-muted fd:px-1.5 fd:py-0.5 fd:text-theme-xs fd:text-ui-muted">{{ row.slug }}</code>
 				</template>
 				<template #cell-order_by="{ row }">{{ orderLabel(row.order_by) }}</template>
 				<template #cell-has_archives="{ row }">
-					<Icon :icon="row.has_archives ? 'check' : 'minus'" :label="row.has_archives ? __('Yes') : __('No')" :class="row.has_archives ? 'text-ui-success' : 'text-ui-muted'" />
+					<Icon :icon="row.has_archives ? 'check' : 'minus'" :label="row.has_archives ? __('Yes') : __('No')" :class="row.has_archives ? 'fd:text-ui-success' : 'fd:text-ui-muted'" />
 				</template>
 				<template #cell-actions="{ row }">
 					<Dropdown :items="actions()" :label="sprintf(__('Actions for %s'), row.name)" sheet @select="onAction(row, $event)">
@@ -233,7 +233,7 @@ function onAction(attribute: Attribute, id: string): void {
 		</Card>
 
 		<SidePanel v-model:open="editorOpen" :title="form.id ? __('Edit attribute') : __('Add attribute')">
-			<form id="fd-attribute-form" class="flex flex-col gap-5" novalidate @submit.prevent="save">
+			<form id="fd-attribute-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="save">
 				<FormField :label="__('Name')" :error="nameError" required><Input v-model="form.name" autofocus /></FormField>
 				<FormField :label="__('Slug')" :hint="__('Unique identifier with up to 28 characters.')"><Input v-model="form.slug" :maxlength="28" /></FormField>
 				<FormField :label="__('Default sort order')"><Select v-model="form.order_by" :options="orderOptions" /></FormField>
@@ -246,23 +246,23 @@ function onAction(attribute: Attribute, id: string): void {
 		</SidePanel>
 
 		<SidePanel v-model:open="terms.open" :title="terms.attribute?.name ?? __('Values')">
-			<p class="mb-4 text-theme-sm text-ui-muted">{{ __('Values available for this attribute.') }}</p>
-			<form class="mb-5 flex gap-2" @submit.prevent="addTerm">
-				<div class="min-w-0 flex-1"><Input v-model="newTerm" :aria-label="__('New value')" :placeholder="__('New value')" /></div>
+			<p class="fd:mb-4 fd:text-theme-sm fd:text-ui-muted">{{ __('Values available for this attribute.') }}</p>
+			<form class="fd:mb-5 fd:flex fd:gap-2" @submit.prevent="addTerm">
+				<div class="fd:min-w-0 fd:flex-1"><Input v-model="newTerm" :aria-label="__('New value')" :placeholder="__('New value')" /></div>
 				<Button type="submit" icon="plus">{{ __('Add') }}</Button>
 			</form>
 			<Skeleton v-if="terms.loading" :lines="5" height="2.75rem" />
-			<p v-else-if="!terms.items.length" class="text-center text-theme-sm text-ui-muted">{{ __('No values yet.') }}</p>
-			<ul v-else class="divide-y divide-ui-border rounded-xl border border-ui-border">
-				<li v-for="term in terms.items" :key="term.id" class="flex items-center gap-2 px-3 py-2">
-					<form v-if="editingTerm?.id === term.id" class="flex flex-1 items-center gap-2" @submit.prevent="saveTerm(term)">
-						<div class="min-w-0 flex-1"><Input v-model="editingTerm.name" size="sm" :aria-label="__('Value name')" autofocus /></div>
+			<p v-else-if="!terms.items.length" class="fd:text-center fd:text-theme-sm fd:text-ui-muted">{{ __('No values yet.') }}</p>
+			<ul v-else class="fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border">
+				<li v-for="term in terms.items" :key="term.id" class="fd:flex fd:items-center fd:gap-2 fd:px-3 fd:py-2">
+					<form v-if="editingTerm?.id === term.id" class="fd:flex fd:flex-1 fd:items-center fd:gap-2" @submit.prevent="saveTerm(term)">
+						<div class="fd:min-w-0 fd:flex-1"><Input v-model="editingTerm.name" size="sm" :aria-label="__('Value name')" autofocus /></div>
 						<IconButton type="submit" icon="check" :label="__('Save')" variant="primary" />
 						<IconButton icon="x" :label="__('Cancel')" @click="editingTerm = null" />
 					</form>
 					<template v-else>
-						<span class="min-w-0 flex-1 truncate text-theme-sm text-ui-text">{{ term.name }}</span>
-						<span class="text-theme-xs text-ui-muted">{{ sprintf(_n('%d product', '%d products', term.count || 0), term.count || 0) }}</span>
+						<span class="fd:min-w-0 fd:flex-1 fd:truncate fd:text-theme-sm fd:text-ui-text">{{ term.name }}</span>
+						<span class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(_n('%d product', '%d products', term.count || 0), term.count || 0) }}</span>
 						<IconButton icon="edit" :label="sprintf(__('Rename %s'), term.name)" @click="editingTerm = { id: term.id, name: term.name }" />
 						<IconButton icon="trash" :label="sprintf(__('Delete %s'), term.name)" @click="removeTerm(term)" />
 					</template>

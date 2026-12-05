@@ -129,9 +129,9 @@ const permissionLabel = (value: string) => permissionOptions.find((option) => op
 		<Notice v-if="keys.error.value" tone="error">{{ errorMessage(keys.error.value) }}</Notice>
 		<Table v-else :columns="columns" :rows="keys.data.value ?? []" row-key="id" :loading="keys.isPending.value" :caption="__('REST API keys')">
 			<template #cell-description="{ row }">
-				<button type="button" class="min-h-11 text-left font-medium text-ui-text hover:text-ui-primary" @click="open(row)">{{ row.description }}</button>
+				<button type="button" class="fd:min-h-11 fd:text-left fd:font-medium fd:text-ui-text fd:hover:text-ui-primary" @click="open(row)">{{ row.description }}</button>
 			</template>
-			<template #cell-truncated_key="{ row }"><code class="text-theme-xs">{{ row.truncated_key }}</code></template>
+			<template #cell-truncated_key="{ row }"><code class="fd:text-theme-xs">{{ row.truncated_key }}</code></template>
 			<template #cell-user="{ row }">{{ row.user?.name ?? '—' }}</template>
 			<template #cell-permissions="{ row }"><Badge :tone="row.permissions === 'read' ? 'neutral' : 'warning'">{{ permissionLabel(row.permissions) }}</Badge></template>
 			<template #cell-last_access="{ row }">{{ row.last_access ? formatDate(row.last_access, true) : __('Never') }}</template>
@@ -142,7 +142,7 @@ const permissionLabel = (value: string) => permissionOptions.find((option) => op
 		</Table>
 
 		<SidePanel v-model:open="panelOpen" :title="form.id ? __('Edit key') : __('Add key')">
-			<form id="fd-api-key-form" class="flex flex-col gap-5" novalidate @submit.prevent="save">
+			<form id="fd-api-key-form" class="fd:flex fd:flex-col fd:gap-5" novalidate @submit.prevent="save">
 				<FormField :label="__('Description')" :error="error" required><Input v-model="form.description" /></FormField>
 				<FormField v-if="!form.id" :label="__('User')" :hint="__('The key acts as this user, with what they may do.')">
 					<Select v-model="form.user_id" :options="userOptions" />
@@ -156,7 +156,7 @@ const permissionLabel = (value: string) => permissionOptions.find((option) => op
 		</SidePanel>
 
 		<Modal v-model:open="createdOpen" :title="__('Key created')" :description="__('Copy the secret now: it is not shown again.')">
-			<div v-if="created" class="flex flex-col gap-4">
+			<div v-if="created" class="fd:flex fd:flex-col fd:gap-4">
 				<FormField :label="__('Consumer key')"><CopyValue :value="created.consumer_key" /></FormField>
 				<FormField :label="__('Consumer secret')"><CopyValue :value="created.consumer_secret" /></FormField>
 			</div>

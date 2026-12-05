@@ -269,7 +269,7 @@ describe('brand panel', () => {
 
 		// The gradient itself is asideBackground()'s, checked above: happy-dom drops a `background`
 		// that holds `var()`. Here, no photo means no darkening layer.
-		expect(aside.find('.bg-gray-900\\/45').exists()).toBe(false);
+		expect(aside.find('.fd\\:bg-gray-900\\/45').exists()).toBe(false);
 		expect(aside.findAll('img[src="https://site.test/grid.svg"]')).toHaveLength(2);
 	});
 });

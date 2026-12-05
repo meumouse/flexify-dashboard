@@ -74,41 +74,41 @@ onBeforeUnmount(() => preview?.remove());
 </script>
 
 <template>
-	<div class="flex flex-col gap-4">
+	<div class="fd:flex fd:flex-col fd:gap-4">
 		<Select
 			:model-value="source"
 			:options="sources"
 			:aria-label="__('Where the font comes from')"
-			class="w-full sm:max-w-xs"
+			class="fd:w-full fd:sm:max-w-xs"
 			@update:model-value="(next: string) => emit('change', { custom_font_source: next })"
 		/>
 
 		<template v-if="source === 'google'">
-			<Select :model-value="family" :options="families" :aria-label="__('Font')" class="w-full sm:max-w-xs" @update:model-value="chooseFamily" />
+			<Select :model-value="family" :options="families" :aria-label="__('Font')" class="fd:w-full fd:sm:max-w-xs" @update:model-value="chooseFamily" />
 
 			<FormField :label="__('Weights')" group>
-				<div class="flex flex-wrap gap-x-4 gap-y-2">
+				<div class="fd:flex fd:flex-wrap fd:gap-x-4 fd:gap-y-2">
 					<Checkbox v-for="weight in FONT_WEIGHTS" :key="weight" :model-value="weights.includes(weight)" :label="weight" @update:model-value="toggle(weight)" />
 				</div>
 			</FormField>
 
-			<p v-if="family" class="rounded-xl border border-ui-border p-4 text-theme-xl text-ui-text" :style="{ fontFamily: `'${family}', sans-serif` }">
+			<p v-if="family" class="fd:rounded-xl fd:border fd:border-ui-border fd:p-4 fd:text-theme-xl fd:text-ui-text" :style="{ fontFamily: `'${family}', sans-serif` }">
 				{{ __('The quick brown fox jumps over the lazy dog') }}
 			</p>
 		</template>
 
-		<FormField v-if="source === 'url'" :label="__('Stylesheet address')" class="w-full sm:max-w-xl">
+		<FormField v-if="source === 'url'" :label="__('Stylesheet address')" class="fd:w-full fd:sm:max-w-xl">
 			<Input :model-value="url" type="url" placeholder="https://example.com/fonts.css" @update:model-value="(value: string | number) => emit('change', { custom_font_url: String(value) })" />
 		</FormField>
 
-		<div v-if="source === 'upload'" class="flex flex-col gap-2 sm:flex-row sm:items-end">
-			<FormField :label="__('Font file')" class="w-full sm:max-w-xl">
+		<div v-if="source === 'upload'" class="fd:flex fd:flex-col fd:gap-2 fd:sm:flex-row fd:sm:items-end">
+			<FormField :label="__('Font file')" class="fd:w-full fd:sm:max-w-xl">
 				<Input :model-value="url" type="url" placeholder="https://…/font.woff2" @update:model-value="(value: string | number) => emit('change', { custom_font_url: String(value) })" />
 			</FormField>
-			<Button variant="outline" size="sm" icon="arrow-out-up-square-half" class="self-start sm:self-auto" @click="chooseFile">{{ __('Choose') }}</Button>
+			<Button variant="outline" size="sm" icon="arrow-out-up-square-half" class="fd:self-start fd:sm:self-auto" @click="chooseFile">{{ __('Choose') }}</Button>
 		</div>
 
-		<FormField v-if="source !== 'system'" :label="__('Font family name')" :hint="__('The name the stylesheet gives it.')" class="w-full sm:max-w-sm">
+		<FormField v-if="source !== 'system'" :label="__('Font family name')" :hint="__('The name the stylesheet gives it.')" class="fd:w-full fd:sm:max-w-sm">
 			<Input :model-value="family" @update:model-value="(value: string | number) => emit('change', { custom_font_family: String(value) })" />
 		</FormField>
 	</div>

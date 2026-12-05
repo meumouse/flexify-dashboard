@@ -46,33 +46,33 @@ const order = (row: Record<string, unknown>) => row as Order;
 	<CardState v-else-if="error" state="error" />
 	<Table v-else plain :columns="columns" :rows="rows" row-key="id" :loading="loading" :caption="__('Recent orders')">
 		<template #cell-product="{ row }">
-			<span class="flex min-w-0 items-center gap-3 text-left">
-				<span class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
-					<img v-if="order(row).product?.image" :src="order(row).product!.image" alt="" class="size-full object-cover" loading="lazy" width="48" height="48" />
-					<Icon v-else icon="package" :size="20" class="text-gray-400" />
+			<span class="fd:flex fd:min-w-0 fd:items-center fd:gap-3 fd:text-left">
+				<span class="fd:flex fd:size-12 fd:shrink-0 fd:items-center fd:justify-center fd:overflow-hidden fd:rounded-lg fd:bg-gray-100 fd:dark:bg-gray-800">
+					<img v-if="order(row).product?.image" :src="order(row).product!.image" alt="" class="fd:size-full fd:object-cover" loading="lazy" width="48" height="48" />
+					<Icon v-else icon="package" :size="20" class="fd:text-gray-400" />
 				</span>
-				<span class="min-w-0">
-					<span class="block truncate text-theme-sm font-medium text-gray-800 dark:text-white/90">{{ htmlToText(order(row).product?.name ?? '') }}</span>
-					<span v-if="order(row).items" class="block text-theme-xs text-gray-500 dark:text-gray-400">
+				<span class="fd:min-w-0">
+					<span class="fd:block fd:truncate fd:text-theme-sm fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ htmlToText(order(row).product?.name ?? '') }}</span>
+					<span v-if="order(row).items" class="fd:block fd:text-theme-xs fd:text-gray-500 fd:dark:text-gray-400">
 						{{ sprintf(_n('%s item', '%s items', order(row).items!), order(row).items!.toLocaleString()) }}
 					</span>
 				</span>
 			</span>
 		</template>
 		<template #cell-category="{ row }">
-			<span class="text-gray-500 dark:text-gray-400">{{ htmlToText(order(row).category ?? order(row).product?.category ?? '') }}</span>
+			<span class="fd:text-gray-500 fd:dark:text-gray-400">{{ htmlToText(order(row).category ?? order(row).product?.category ?? '') }}</span>
 		</template>
 		<template #cell-number="{ row }">
-			<a :href="order(row).url" class="font-medium text-gray-800 hover:text-ui-primary dark:text-white/90">#{{ order(row).number || order(row).id }}</a>
+			<a :href="order(row).url" class="fd:font-medium fd:text-gray-800 fd:hover:text-ui-primary fd:dark:text-white/90">#{{ order(row).number || order(row).id }}</a>
 		</template>
 		<template #cell-customer_name="{ row }">
-			<span class="text-gray-500 dark:text-gray-400">{{ order(row).customer_name }}</span>
+			<span class="fd:text-gray-500 fd:dark:text-gray-400">{{ order(row).customer_name }}</span>
 		</template>
 		<template #cell-status="{ row }">
 			<Badge :tone="STATUS_TONES[order(row).status.slug] ?? 'neutral'">{{ order(row).status.label }}</Badge>
 		</template>
 		<template #cell-total="{ row }">
-			<span class="font-medium text-gray-800 dark:text-white/90">{{ money(Number(order(row).total), currency) }}</span>
+			<span class="fd:font-medium fd:text-gray-800 fd:dark:text-white/90">{{ money(Number(order(row).total), currency) }}</span>
 		</template>
 		<template #empty>
 			<CardState state="empty" icon="cart" :message="__('No orders in this period.')" />

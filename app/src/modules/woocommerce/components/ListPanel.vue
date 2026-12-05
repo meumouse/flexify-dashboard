@@ -54,24 +54,24 @@ const perPageOptions = [10, 20, 50, 100].map((value) => ({ value: String(value),
 </script>
 
 <template>
-	<Card flush tag="div" class="@container" data-fd-component="list-panel">
-		<div class="flex flex-col gap-3 p-4 @3xl:px-5">
+	<Card flush tag="div" class="fd:@container" data-fd-component="list-panel">
+		<div class="fd:flex fd:flex-col fd:gap-3 fd:p-4 fd:@3xl:px-5">
 			<slot name="tabs" />
-			<div class="flex flex-wrap items-center gap-2">
-				<div class="w-full @xl:w-auto @xl:min-w-72 @xl:flex-1 @3xl:max-w-sm"><slot name="search" /></div>
-				<div class="flex flex-wrap items-center gap-2 @xl:ms-auto">
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+				<div class="fd:w-full fd:@xl:w-auto fd:@xl:min-w-72 fd:@xl:flex-1 fd:@3xl:max-w-sm"><slot name="search" /></div>
+				<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:@xl:ms-auto">
 					<Button v-if="$slots.filters" variant="outline" icon="filter" @click="filtersOpen = true">
 						{{ __('Filters') }}
-						<span v-if="activeFilters.length" class="rounded-full bg-ui-primary px-1.5 text-theme-xs text-ui-primary-contrast">{{ activeFilters.length }}</span>
+						<span v-if="activeFilters.length" class="fd:rounded-full fd:bg-ui-primary fd:px-1.5 fd:text-theme-xs fd:text-ui-primary-contrast">{{ activeFilters.length }}</span>
 					</Button>
 					<slot name="tools" />
 				</div>
 			</div>
-			<ul v-if="activeFilters.length" class="flex flex-wrap items-center gap-2" :aria-label="__('Filters in use')">
+			<ul v-if="activeFilters.length" class="fd:flex fd:flex-wrap fd:items-center fd:gap-2" :aria-label="__('Filters in use')">
 				<li v-for="filter in activeFilters" :key="filter.key">
 					<button
 						type="button"
-						class="inline-flex min-h-8 items-center gap-1 rounded-full border border-ui-border bg-ui-surface-muted py-1 ps-3 pe-2 text-theme-xs text-ui-text hover:border-ui-primary"
+						class="fd:inline-flex fd:min-h-8 fd:items-center fd:gap-1 fd:rounded-full fd:border fd:border-ui-border fd:bg-ui-surface-muted fd:py-1 fd:ps-3 fd:pe-2 fd:text-theme-xs fd:text-ui-text fd:hover:border-ui-primary"
 						:aria-label="sprintf(__('Remove filter: %s'), filter.label)"
 						@click="emit('remove-filter', filter.key)"
 					>
@@ -89,24 +89,24 @@ const perPageOptions = [10, 20, 50, 100].map((value) => ({ value: String(value),
 
 		<div
 			v-if="selected > 0"
-			class="flex flex-wrap items-center gap-2 border-y border-ui-border bg-ui-surface-muted px-4 py-2 @3xl:px-5"
+			class="fd:flex fd:flex-wrap fd:items-center fd:gap-2 fd:border-y fd:border-ui-border fd:bg-ui-surface-muted fd:px-4 fd:py-2 fd:@3xl:px-5"
 			role="region"
 			:aria-label="__('Bulk actions')"
 		>
-			<span class="text-theme-sm font-medium text-ui-text">{{ sprintf(_n('%d selected', '%d selected', selected), selected) }}</span>
+			<span class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ sprintf(_n('%d selected', '%d selected', selected), selected) }}</span>
 			<slot name="bulk" />
-			<Button variant="ghost" size="sm" class="ms-auto" @click="emit('clear-selection')">{{ __('Clear selection') }}</Button>
+			<Button variant="ghost" size="sm" class="fd:ms-auto" @click="emit('clear-selection')">{{ __('Clear selection') }}</Button>
 		</div>
 
-		<div :aria-busy="busy || undefined" :class="['border-t border-ui-border transition-opacity', busy ? 'opacity-70' : '']">
+		<div :aria-busy="busy || undefined" :class="['fd:border-t fd:border-ui-border fd:transition-opacity', busy ? 'fd:opacity-70' : '']">
 			<slot />
 		</div>
 
 		<template v-if="totalPages > 0" #footer>
-			<div class="flex w-full flex-wrap items-center justify-between gap-3">
-				<p class="text-theme-sm text-ui-muted">{{ sprintf(_n('%s item', '%s items', total), total.toLocaleString()) }}</p>
+			<div class="fd:flex fd:w-full fd:flex-wrap fd:items-center fd:justify-between fd:gap-3">
+				<p class="fd:text-theme-sm fd:text-ui-muted">{{ sprintf(_n('%s item', '%s items', total), total.toLocaleString()) }}</p>
 				<Pagination v-model="pageModel" :total-pages="totalPages" />
-				<div class="w-40">
+				<div class="fd:w-40">
 					<Select
 						:model-value="String(perPage)"
 						:options="perPageOptions"
@@ -120,7 +120,7 @@ const perPageOptions = [10, 20, 50, 100].map((value) => ({ value: String(value),
 	</Card>
 
 	<SidePanel v-if="$slots.filters" v-model:open="filtersOpen" :title="__('Filters')" width="min(24rem, 92vw)">
-		<div class="flex flex-col gap-4"><slot name="filters" /></div>
+		<div class="fd:flex fd:flex-col fd:gap-4"><slot name="filters" /></div>
 		<template #footer>
 			<Button variant="ghost" @click="emit('clear-filters')">{{ __('Clear filters') }}</Button>
 			<Button @click="filtersOpen = false">{{ __('Show results') }}</Button>

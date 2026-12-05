@@ -67,39 +67,39 @@ const orderUrl = (order: Order) => `${session.urls.admin}admin.php?page=wc-order
 		<EmptyState icon="cart" :title="__('This user is not a customer of the store.')" />
 	</Card>
 
-	<div v-else class="grid gap-6 lg:grid-cols-3">
-		<Card :title="__('Customer')" class="lg:col-span-2">
-			<dl class="mb-5 grid grid-cols-2 gap-4">
+	<div v-else class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
+		<Card :title="__('Customer')" class="fd:lg:col-span-2">
+			<dl class="fd:mb-5 fd:grid fd:grid-cols-2 fd:gap-4">
 				<div>
-					<dt class="text-theme-xs text-ui-muted">{{ __('Orders') }}</dt>
-					<dd class="text-title-xs font-bold text-ui-text">{{ customer.data.value.orders_count ?? 0 }}</dd>
+					<dt class="fd:text-theme-xs fd:text-ui-muted">{{ __('Orders') }}</dt>
+					<dd class="fd:text-title-xs fd:font-bold fd:text-ui-text">{{ customer.data.value.orders_count ?? 0 }}</dd>
 				</div>
 				<div>
-					<dt class="text-theme-xs text-ui-muted">{{ __('Total spent') }}</dt>
-					<dd class="text-title-xs font-bold text-ui-text">{{ customer.data.value.total_spent ?? '0' }}</dd>
+					<dt class="fd:text-theme-xs fd:text-ui-muted">{{ __('Total spent') }}</dt>
+					<dd class="fd:text-title-xs fd:font-bold fd:text-ui-text">{{ customer.data.value.total_spent ?? '0' }}</dd>
 				</div>
 			</dl>
 
-			<h4 class="mb-2 text-theme-sm font-semibold text-ui-text">{{ __('Recent orders') }}</h4>
+			<h4 class="fd:mb-2 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Recent orders') }}</h4>
 			<Skeleton v-if="orders.isPending.value" :lines="3" />
-			<p v-else-if="!orders.data.value?.length" class="text-theme-sm text-ui-muted">{{ __('No orders yet.') }}</p>
-			<ul v-else class="flex flex-col gap-1">
+			<p v-else-if="!orders.data.value?.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No orders yet.') }}</p>
+			<ul v-else class="fd:flex fd:flex-col fd:gap-1">
 				<li v-for="order in orders.data.value" :key="order.id">
-					<a :href="orderUrl(order)" class="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl p-2 text-theme-sm hover:bg-ui-surface-muted focus-visible:outline-2 focus-visible:outline-ui-primary">
-						<span class="font-medium text-ui-text">#{{ order.number }}</span>
+					<a :href="orderUrl(order)" class="fd:flex fd:min-h-11 fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-3 fd:gap-y-1 fd:rounded-xl fd:p-2 fd:text-theme-sm fd:hover:bg-ui-surface-muted fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary">
+						<span class="fd:font-medium fd:text-ui-text">#{{ order.number }}</span>
 						<Badge tone="info">{{ order.status }}</Badge>
-						<span class="text-ui-muted">{{ formatDate(order.date_created) }}</span>
-						<span class="font-medium text-ui-text">{{ order.total }}</span>
+						<span class="fd:text-ui-muted">{{ formatDate(order.date_created) }}</span>
+						<span class="fd:font-medium fd:text-ui-text">{{ order.total }}</span>
 					</a>
 				</li>
 			</ul>
 		</Card>
 
 		<Card :title="__('Billing address')">
-			<address v-if="address.length" class="text-theme-sm not-italic text-ui-text">
+			<address v-if="address.length" class="fd:text-theme-sm fd:not-italic fd:text-ui-text">
 				<template v-for="(line, index) in address" :key="index">{{ line }}<br v-if="index < address.length - 1" /></template>
 			</address>
-			<p v-else class="text-theme-sm text-ui-muted">{{ __('No billing address on file.') }}</p>
+			<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No billing address on file.') }}</p>
 		</Card>
 	</div>
 </template>

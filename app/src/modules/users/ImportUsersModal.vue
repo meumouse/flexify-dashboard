@@ -110,24 +110,24 @@ function onOpenChange(value: boolean): void {
 			{{ __('Choose a CSV file') }}
 		</FileUpload>
 
-		<div v-else-if="result" class="flex flex-col gap-4">
+		<div v-else-if="result" class="fd:flex fd:flex-col fd:gap-4">
 			<Notice :tone="result.failed.length ? 'warning' : 'success'" :title="sprintf(__('%d user(s) imported'), result.created)" />
 			<div v-if="result.failed.length">
-				<p class="mb-2 text-theme-sm font-medium text-ui-text">{{ sprintf(__('%d row(s) were not imported'), result.failed.length) }}</p>
-				<ul class="max-h-48 space-y-1 overflow-y-auto text-theme-xs text-ui-muted">
+				<p class="fd:mb-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ sprintf(__('%d row(s) were not imported'), result.failed.length) }}</p>
+				<ul class="fd:max-h-48 fd:space-y-1 fd:overflow-y-auto fd:text-theme-xs fd:text-ui-muted">
 					<li v-for="line in result.failed" :key="line">{{ line }}</li>
 				</ul>
 			</div>
 		</div>
 
-		<div v-else class="flex flex-col gap-4">
-			<p class="text-theme-sm text-ui-muted">{{ sprintf(__('%1$s columns, %2$s rows.'), String(parsed.headers.length), String(parsed.rows.length)) }}</p>
+		<div v-else class="fd:flex fd:flex-col fd:gap-4">
+			<p class="fd:text-theme-sm fd:text-ui-muted">{{ sprintf(__('%1$s columns, %2$s rows.'), String(parsed.headers.length), String(parsed.rows.length)) }}</p>
 
-			<ul class="flex flex-col divide-y divide-ui-border rounded-xl border border-ui-border">
-				<li v-for="header in parsed.headers" :key="header" class="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
-					<span class="min-w-0">
-						<span class="block truncate text-theme-sm text-ui-text">{{ header }}</span>
-						<span class="block truncate text-theme-xs text-ui-muted">{{ parsed.rows[0]?.[header] }}</span>
+			<ul class="fd:flex fd:flex-col fd:divide-y fd:divide-ui-border fd:rounded-xl fd:border fd:border-ui-border">
+				<li v-for="header in parsed.headers" :key="header" class="fd:flex fd:flex-col fd:gap-2 fd:p-3 fd:sm:flex-row fd:sm:items-center fd:sm:justify-between">
+					<span class="fd:min-w-0">
+						<span class="fd:block fd:truncate fd:text-theme-sm fd:text-ui-text">{{ header }}</span>
+						<span class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ parsed.rows[0]?.[header] }}</span>
 					</span>
 					<Select
 						:model-value="mapping[header] ?? ''"
@@ -135,7 +135,7 @@ function onOpenChange(value: boolean): void {
 						:placeholder="__('Ignore')"
 						:aria-label="sprintf(__('What %s means'), header)"
 						size="sm"
-						class="w-full sm:w-52"
+						class="fd:w-full fd:sm:w-52"
 						@update:model-value="(field: string) => setField(header, field)"
 					/>
 				</li>

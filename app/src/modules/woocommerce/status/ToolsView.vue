@@ -56,11 +56,11 @@ async function run(tool: Tool): Promise<void> {
 	<Notice v-if="tools.error.value" tone="error">{{ errorMessage(tools.error.value) }}</Notice>
 	<Skeleton v-else-if="tools.isPending.value" height="24rem" rounded="card" />
 	<Card v-else>
-		<ul class="divide-y divide-ui-border" :aria-label="__('Tools')">
-			<li v-for="tool in tools.data.value" :key="tool.id" class="flex flex-wrap items-center gap-3 py-3">
-				<div class="min-w-0 flex-1">
-					<p class="font-medium text-ui-text">{{ htmlToText(tool.name) }}</p>
-					<p class="text-theme-xs text-ui-muted">{{ htmlToText(tool.description) }}</p>
+		<ul class="fd:divide-y fd:divide-ui-border" :aria-label="__('Tools')">
+			<li v-for="tool in tools.data.value" :key="tool.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-3 fd:py-3">
+				<div class="fd:min-w-0 fd:flex-1">
+					<p class="fd:font-medium fd:text-ui-text">{{ htmlToText(tool.name) }}</p>
+					<p class="fd:text-theme-xs fd:text-ui-muted">{{ htmlToText(tool.description) }}</p>
 				</div>
 				<Button size="sm" variant="outline" :loading="running[tool.id]" @click="run(tool)">{{ htmlToText(tool.action) }}</Button>
 			</li>

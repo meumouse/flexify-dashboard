@@ -66,7 +66,7 @@ defineExpose({ toggle });
 
 <template>
 	<Drawer v-if="phone" v-model:open="drawerOpen" :title="__('Notifications')" side="right" width="min(28rem, 92vw)">
-		<NotificationsList class="p-4" :wp-notices="wpNotices" @dismiss-wp-notice="emit('dismissWpNotice', $event)" />
+		<NotificationsList class="fd:p-4" :wp-notices="wpNotices" @dismiss-wp-notice="emit('dismissWpNotice', $event)" />
 	</Drawer>
 
 	<div
@@ -77,15 +77,15 @@ defineExpose({ toggle });
 		role="dialog"
 		:aria-labelledby="`${id}-title`"
 		tabindex="-1"
-		class="flex max-h-[min(36rem,calc(100dvh-6rem))] w-[min(26rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-(--fd-ui-dropdown-border) bg-(--fd-ui-dropdown-bg) p-0 text-ui-text shadow-(--fd-ui-dropdown-shadow) outline-none animate-fd-fade-in backdrop:bg-(--fd-ui-modal-overlay)"
-		:class="anchor ? '' : 'fixed inset-auto end-4 top-20 m-0'"
+		class="fd:flex fd:max-h-[min(36rem,calc(100dvh-6rem))] fd:w-[min(26rem,calc(100vw-1.5rem))] fd:flex-col fd:overflow-hidden fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-0 fd:text-ui-text fd:shadow-(--fd-ui-dropdown-shadow) fd:outline-none fd:animate-fd-fade-in fd:backdrop:bg-(--fd-ui-modal-overlay)"
+		:class="anchor ? '' : 'fd:fixed fd:inset-auto fd:end-4 fd:top-20 fd:m-0'"
 		data-fd-component="notifications-panel"
 	>
-		<header class="flex items-center justify-between gap-3 border-b border-ui-border px-4 py-3">
-			<h2 :id="`${id}-title`" class="text-theme-md font-(--fd-ui-heading-weight) text-ui-text">{{ __('Notifications') }}</h2>
+		<header class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:border-b fd:border-ui-border fd:px-4 fd:py-3">
+			<h2 :id="`${id}-title`" class="fd:text-theme-md fd:font-(--fd-ui-heading-weight) fd:text-ui-text">{{ __('Notifications') }}</h2>
 			<IconButton icon="x" :label="__('Close')" size="sm" @click="open = false" />
 		</header>
-		<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
+		<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:overscroll-contain fd:p-4">
 			<NotificationsList :wp-notices="wpNotices" @dismiss-wp-notice="emit('dismissWpNotice', $event)" />
 		</div>
 	</div>

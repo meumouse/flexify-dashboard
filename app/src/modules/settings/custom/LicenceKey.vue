@@ -78,16 +78,16 @@ async function activate(): Promise<void> {
 
 	<Notice v-else-if="state?.status === 'not_required'" tone="info">{{ __('This site does not need a licence.') }}</Notice>
 
-	<div v-else-if="state?.active" class="flex flex-col items-start gap-3">
-		<div class="flex flex-wrap items-center gap-3">
+	<div v-else-if="state?.active" class="fd:flex fd:flex-col fd:items-start fd:gap-3">
+		<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
 			<Badge tone="success">{{ __('Active') }}</Badge>
 			<!-- Only the last characters: the rest is a secret, and the server never sends it. -->
-			<span v-if="state.license_key" class="font-mono text-theme-sm text-ui-muted">{{ state.license_key }}</span>
-			<span v-if="state.plan" class="text-theme-xs text-ui-muted">{{ state.plan }}</span>
-			<span v-if="expires" class="text-theme-xs text-ui-muted">{{ sprintf(__('Until %s'), expires) }}</span>
+			<span v-if="state.license_key" class="fd:font-mono fd:text-theme-sm fd:text-ui-muted">{{ state.license_key }}</span>
+			<span v-if="state.plan" class="fd:text-theme-xs fd:text-ui-muted">{{ state.plan }}</span>
+			<span v-if="expires" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Until %s'), expires) }}</span>
 		</div>
-		<p v-if="!state.updates_allowed" class="text-theme-xs text-ui-muted">{{ __('This licence does not include updates.') }}</p>
-		<div class="flex flex-wrap gap-2">
+		<p v-if="!state.updates_allowed" class="fd:text-theme-xs fd:text-ui-muted">{{ __('This licence does not include updates.') }}</p>
+		<div class="fd:flex fd:flex-wrap fd:gap-2">
 			<Button variant="outline" size="sm" icon="refresh-cw" :loading="action.isLoading.value && action.variables.value?.route === 'validate'" @click="action.mutate({ route: 'validate' })">
 				{{ __('Check now') }}
 			</Button>
@@ -97,17 +97,17 @@ async function activate(): Promise<void> {
 		</div>
 	</div>
 
-	<div v-else class="flex flex-col gap-3">
+	<div v-else class="fd:flex fd:flex-col fd:gap-3">
 		<Notice v-if="problem" :tone="state?.status === 'expired' ? 'warning' : 'error'">
 			{{ problem }}
-			<Link v-if="state?.renew_url" :href="state.renew_url" target="_blank" class="ms-1">{{ __('Renew the licence') }}</Link>
+			<Link v-if="state?.renew_url" :href="state.renew_url" target="_blank" class="fd:ms-1">{{ __('Renew the licence') }}</Link>
 		</Notice>
-		<p v-if="state?.previous_key && key === state.previous_key" class="text-theme-xs text-ui-muted">
+		<p v-if="state?.previous_key && key === state.previous_key" class="fd:text-theme-xs fd:text-ui-muted">
 			{{ __('This is the key from the previous licence server. Activate it to move it to the new one.') }}
 		</p>
-		<div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-			<Input v-model="key" :placeholder="__('Your licence key')" :aria-label="__('Licence key')" autocomplete="off" :spellcheck="false" class="w-full sm:max-w-sm" />
-			<Button size="sm" class="self-start sm:self-auto" :loading="action.isLoading.value" :disabled="!key.trim()" @click="activate">{{ __('Activate') }}</Button>
+		<div class="fd:flex fd:flex-col fd:gap-2 fd:sm:flex-row fd:sm:items-center">
+			<Input v-model="key" :placeholder="__('Your licence key')" :aria-label="__('Licence key')" autocomplete="off" :spellcheck="false" class="fd:w-full fd:sm:max-w-sm" />
+			<Button size="sm" class="fd:self-start fd:sm:self-auto" :loading="action.isLoading.value" :disabled="!key.trim()" @click="activate">{{ __('Activate') }}</Button>
 		</div>
 	</div>
 </template>

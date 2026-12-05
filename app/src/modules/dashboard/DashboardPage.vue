@@ -72,7 +72,7 @@ const section = computed({ get: () => category.value ?? '', set: (value: string)
 			</template>
 		</PageHeader>
 
-		<Tabs v-if="tabs.length > 1" v-model="section" :tabs="tabs" :label="__('Dashboard sections')" class="mb-6 mt-4" />
+		<Tabs v-if="tabs.length > 1" v-model="section" :tabs="tabs" :label="__('Dashboard sections')" class="fd:mb-6 fd:mt-4" />
 
 		<DashboardGrid v-if="visibleCards.length" :cards="visibleCards" :date-range="range" @move="move" @step="step" @resize="resize" />
 
@@ -87,7 +87,7 @@ const section = computed({ get: () => category.value ?? '', set: (value: string)
 		</Card>
 
 		<Modal v-model:open="visibilityOpen" :title="__('Cards on the dashboard')" :description="__('Pick what this section shows.')">
-			<div class="grid gap-3">
+			<div class="fd:grid fd:gap-3">
 				<Checkbox
 					v-for="card in cards"
 					:key="card.metadata.id"
@@ -95,7 +95,7 @@ const section = computed({ get: () => category.value ?? '', set: (value: string)
 					:label="String(card.metadata.title ?? card.metadata.id)"
 					@update:model-value="(checked: boolean) => setVisible(card.metadata.id, checked)"
 				/>
-				<p v-if="!cards.length" class="text-theme-sm text-ui-muted">{{ __('No cards registered for this section.') }}</p>
+				<p v-if="!cards.length" class="fd:text-theme-sm fd:text-ui-muted">{{ __('No cards registered for this section.') }}</p>
 			</div>
 		</Modal>
 	</PageShell>

@@ -71,10 +71,10 @@ async function verify(code?: string): Promise<void> {
 </script>
 
 <template>
-	<div class="flex flex-col gap-4" data-fd-component="whatsapp-login" :data-fd-step="flow.step.value">
+	<div class="fd:flex fd:flex-col fd:gap-4" data-fd-component="whatsapp-login" :data-fd-step="flow.step.value">
 		<Notice v-if="flow.message.value" tone="error">{{ flow.message.value }}</Notice>
 
-		<form v-if="flow.step.value === 'phone'" class="flex flex-col gap-4" novalidate @submit.prevent="send">
+		<form v-if="flow.step.value === 'phone'" class="fd:flex fd:flex-col fd:gap-4" novalidate @submit.prevent="send">
 			<FormField :label="__('WhatsApp')" :hint="__('Use the WhatsApp number saved in your profile.')" :error="flow.errors.value.phone">
 				<PhoneInput v-model="flow.phone.value" :default-country="config.defaultCountry" size="lg" />
 			</FormField>
@@ -84,8 +84,8 @@ async function verify(code?: string): Promise<void> {
 			</Button>
 		</form>
 
-		<form v-else class="flex flex-col gap-4" novalidate @submit.prevent="verify()">
-			<p class="text-theme-sm text-ui-muted" aria-live="polite">{{ sentTo }}</p>
+		<form v-else class="fd:flex fd:flex-col fd:gap-4" novalidate @submit.prevent="verify()">
+			<p class="fd:text-theme-sm fd:text-ui-muted" aria-live="polite">{{ sentTo }}</p>
 			<FormField :label="__('Verification code')" :error="flow.errors.value.code">
 				<OtpInput ref="otp" v-model="flow.code.value" :length="codeLength" size="lg" :disabled="flow.busy.value" @complete="verify" />
 			</FormField>
@@ -93,9 +93,9 @@ async function verify(code?: string): Promise<void> {
 			<Button type="submit" block size="lg" :loading="flow.busy.value" :disabled="flow.code.value.length < codeLength">
 				{{ __('Sign in') }}
 			</Button>
-			<div class="flex flex-wrap items-center justify-center gap-2">
-				<Button variant="ghost" size="sm" class="max-sm:h-11" :disabled="flow.wait.value > 0 || flow.busy.value" @click="send">{{ resendLabel }}</Button>
-				<Button variant="ghost" size="sm" class="max-sm:h-11" :disabled="flow.busy.value" @click="flow.changeNumber()">{{ __('Change number') }}</Button>
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:justify-center fd:gap-2">
+				<Button variant="ghost" size="sm" class="fd:max-sm:h-11" :disabled="flow.wait.value > 0 || flow.busy.value" @click="send">{{ resendLabel }}</Button>
+				<Button variant="ghost" size="sm" class="fd:max-sm:h-11" :disabled="flow.busy.value" @click="flow.changeNumber()">{{ __('Change number') }}</Button>
 			</div>
 		</form>
 

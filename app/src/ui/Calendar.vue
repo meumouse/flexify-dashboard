@@ -173,42 +173,42 @@ watch(month, (value) => {
 </script>
 
 <template>
-	<div class="flex min-w-0 flex-col gap-2" data-fd-component="calendar">
-		<div class="flex items-center justify-between gap-2">
+	<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-2" data-fd-component="calendar">
+		<div class="fd:flex fd:items-center fd:justify-between fd:gap-2">
 			<button
 				v-if="previous"
 				type="button"
-				class="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ui-muted hover:bg-ui-surface-muted hover:text-ui-text focus-visible:outline-2 focus-visible:outline-ui-primary max-sm:size-11"
+				class="fd:flex fd:size-9 fd:shrink-0 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded-lg fd:text-ui-muted fd:hover:bg-ui-surface-muted fd:hover:text-ui-text fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:max-sm:size-11"
 				:aria-label="__('Previous month')"
 				@click="month = addMonths(month, -1)"
 			>
 				<Icon icon="chevron-left" :size="18" />
 			</button>
-			<span v-else class="size-9 shrink-0 max-sm:size-11" />
-			<div class="flex min-w-0 flex-1 items-center justify-center gap-2">
-				<div class="min-w-0 flex-1">
+			<span v-else class="fd:size-9 fd:shrink-0 fd:max-sm:size-11" />
+			<div class="fd:flex fd:min-w-0 fd:flex-1 fd:items-center fd:justify-center fd:gap-2">
+				<div class="fd:min-w-0 fd:flex-1">
 					<Select :model-value="String(month.getMonth())" :options="monthOptions" size="sm" :searchable="false" :aria-label="__('Month')" @update:model-value="month = new Date(month.getFullYear(), Number($event), 1)" />
 				</div>
-				<div class="w-24 shrink-0">
+				<div class="fd:w-24 fd:shrink-0">
 					<Select :model-value="String(month.getFullYear())" :options="yearOptions" size="sm" :aria-label="__('Year')" @update:model-value="month = new Date(Number($event), month.getMonth(), 1)" />
 				</div>
 			</div>
 			<button
 				v-if="next"
 				type="button"
-				class="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ui-muted hover:bg-ui-surface-muted hover:text-ui-text focus-visible:outline-2 focus-visible:outline-ui-primary max-sm:size-11"
+				class="fd:flex fd:size-9 fd:shrink-0 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded-lg fd:text-ui-muted fd:hover:bg-ui-surface-muted fd:hover:text-ui-text fd:focus-visible:outline-2 fd:focus-visible:outline-ui-primary fd:max-sm:size-11"
 				:aria-label="__('Next month')"
 				@click="month = addMonths(month, 1)"
 			>
 				<Icon icon="chevron-right" :size="18" />
 			</button>
-			<span v-else class="size-9 shrink-0 max-sm:size-11" />
+			<span v-else class="fd:size-9 fd:shrink-0 fd:max-sm:size-11" />
 		</div>
 
-		<table ref="grid" role="grid" class="w-full table-fixed border-separate border-spacing-x-0 border-spacing-y-0.5" :aria-label="monthLabel.format(month)" @keydown="onKeydown" @mouseleave="emit('hover', '')">
+		<table ref="grid" role="grid" class="fd:w-full fd:table-fixed fd:border-separate fd:border-spacing-x-0 fd:border-spacing-y-0.5" :aria-label="monthLabel.format(month)" @keydown="onKeydown" @mouseleave="emit('hover', '')">
 			<thead>
 				<tr>
-					<th v-for="weekday in weekdays" :key="weekday.long" scope="col" class="h-9 p-0 text-center text-theme-xs font-medium text-ui-muted" :abbr="weekday.long">
+					<th v-for="weekday in weekdays" :key="weekday.long" scope="col" class="fd:h-9 fd:p-0 fd:text-center fd:text-theme-xs fd:font-medium fd:text-ui-muted" :abbr="weekday.long">
 						{{ weekday.short.slice(0, 1).toUpperCase() }}
 					</th>
 				</tr>
@@ -221,10 +221,10 @@ watch(month, (value) => {
 						role="gridcell"
 						:aria-selected="day.inMonth ? isEndpoint(day.iso) || inSpan(day.iso) : undefined"
 						:class="[
-							'p-0 text-center',
-							day.inMonth && inSpan(day.iso) ? 'bg-ui-primary/15' : '',
-							day.inMonth && inSpan(day.iso) && (day.iso === span.from || column === 0 || day.date.getDate() === 1) ? 'rounded-s-lg' : '',
-							day.inMonth && inSpan(day.iso) && (day.iso === span.to || column === 6 || !week[column + 1]?.inMonth) ? 'rounded-e-lg' : '',
+							'fd:p-0 fd:text-center',
+							day.inMonth && inSpan(day.iso) ? 'fd:bg-ui-primary/15' : '',
+							day.inMonth && inSpan(day.iso) && (day.iso === span.from || column === 0 || day.date.getDate() === 1) ? 'fd:rounded-s-lg' : '',
+							day.inMonth && inSpan(day.iso) && (day.iso === span.to || column === 6 || !week[column + 1]?.inMonth) ? 'fd:rounded-e-lg' : '',
 						]"
 					>
 						<button
@@ -236,9 +236,9 @@ watch(month, (value) => {
 							:aria-label="dayLabel.format(day.date)"
 							:aria-current="day.iso === today ? 'date' : undefined"
 							:class="[
-								'h-10 w-full cursor-pointer rounded-lg text-theme-sm transition-colors duration-(--fd-ui-duration) focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ui-primary disabled:cursor-not-allowed disabled:opacity-40 max-sm:h-11',
-								isEndpoint(day.iso) ? 'bg-ui-primary font-semibold text-ui-primary-contrast' : 'text-ui-text hover:bg-ui-surface-muted',
-								day.iso === today && !isEndpoint(day.iso) ? 'font-semibold text-ui-primary' : '',
+								'fd:h-10 fd:w-full fd:cursor-pointer fd:rounded-lg fd:text-theme-sm fd:transition-colors fd:duration-(--fd-ui-duration) fd:focus-visible:outline-2 fd:focus-visible:outline-offset-1 fd:focus-visible:outline-ui-primary fd:disabled:cursor-not-allowed fd:disabled:opacity-40 fd:max-sm:h-11',
+								isEndpoint(day.iso) ? 'fd:bg-ui-primary fd:font-semibold fd:text-ui-primary-contrast' : 'fd:text-ui-text fd:hover:bg-ui-surface-muted',
+								day.iso === today && !isEndpoint(day.iso) ? 'fd:font-semibold fd:text-ui-primary' : '',
 							]"
 							@click="emit('pick', day.iso)"
 							@mouseenter="emit('hover', day.iso)"
@@ -247,7 +247,7 @@ watch(month, (value) => {
 							{{ day.date.getDate() }}
 						</button>
 						<!-- Days of the neighbouring months only fill the week: they belong to the month they are picked in. -->
-						<span v-else aria-hidden="true" class="flex h-10 items-center justify-center text-theme-sm text-ui-muted max-sm:h-11">{{ day.date.getDate() }}</span>
+						<span v-else aria-hidden="true" class="fd:flex fd:h-10 fd:items-center fd:justify-center fd:text-theme-sm fd:text-ui-muted fd:max-sm:h-11">{{ day.date.getDate() }}</span>
 					</td>
 				</tr>
 			</tbody>

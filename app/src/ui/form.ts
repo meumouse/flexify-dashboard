@@ -46,15 +46,15 @@ export function isCommitEnter(event: KeyboardEvent): boolean {
 
 /** Shared look of text-like controls; every value reads an input token (`--fd-ui-input-*`). */
 export const controlBase =
-  'block w-full rounded-lg border border-(--fd-ui-input-border) bg-(--fd-ui-input-bg) text-(--fd-ui-input-text) ' +
-  'px-3 text-theme-sm transition-colors duration-(--fd-ui-duration) placeholder:text-(--fd-ui-input-placeholder) ' +
-  'focus:outline-none focus:border-2 focus:border-(--fd-ui-input-focus-border) focus:shadow-none ' +
-  'disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-ui-danger';
+  'fd:block fd:w-full fd:rounded-lg fd:border fd:border-(--fd-ui-input-border) fd:bg-(--fd-ui-input-bg) fd:text-(--fd-ui-input-text) ' +
+  'fd:px-3 fd:text-theme-sm fd:transition-colors fd:duration-(--fd-ui-duration) fd:placeholder:text-(--fd-ui-input-placeholder) ' +
+  'fd:focus:outline-none fd:focus:border-2 fd:focus:border-(--fd-ui-input-focus-border) fd:focus:shadow-none ' +
+  'fd:disabled:cursor-not-allowed fd:disabled:opacity-60 fd:aria-invalid:border-ui-danger';
 
 export const controlSizes = {
-  sm: 'h-8',
-  md: 'h-10',
-  lg: 'h-12',
+  sm: 'fd:h-8',
+  md: 'fd:h-10',
+  lg: 'fd:h-12',
 } as const;
 
 export type ControlSize = keyof typeof controlSizes;
