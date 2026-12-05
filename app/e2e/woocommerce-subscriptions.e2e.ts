@@ -154,11 +154,16 @@ test.describe('with WooCommerce Subscriptions', () => {
 		expect(saved.customer_note).toBe('E2E nota da assinatura');
 	});
 
-	test('a date out of order is refused next to the field', async ({ page }) => {
+	test('a date out of order is refused next to the field', async ({ page, isMobile }) => {
+		// On a phone the kit's date field is picked on its calendar, never typed: the past date is typed where it can be.
+		test.skip(isMobile, 'the date field takes no typing on a phone');
+
 		const id = data.subscriptions.active;
+		const end = page.getByLabel('End', { exact: true });
 
 		await openAdmin(page, `${PATH}#/subscription/${id}/edit`);
-		await page.getByLabel('End', { exact: true }).fill('2020-01-01T10:00');
+		await end.fill('01/01/2020 10:00');
+		await end.blur();
 		await page.getByRole('button', { name: 'Save subscription' }).click();
 
 		await expect(page.getByText('Choose a date at least an hour from now.')).toBeVisible();
