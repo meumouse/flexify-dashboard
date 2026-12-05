@@ -81,7 +81,7 @@ function flexify_dashboard_e2e_acf_off(): void {
 		wp_delete_term( $term->term_id, $term->taxonomy );
 	}
 
-	$menu = wp_get_nav_menu_object( 'E2E ACF menu' );
+	$menu = wp_get_nav_menu_object( 'ACF E2E menu' );
 
 	if ( $menu ) {
 		wp_delete_nav_menu( $menu->term_id );
@@ -176,7 +176,7 @@ switch ( $args[0] ?? '' ) {
 		}
 
 		// A menu with one link, and the groups located at that menu and at its items.
-		$menu = (int) wp_create_nav_menu( 'E2E ACF menu' );
+		$menu = (int) wp_create_nav_menu( 'ACF E2E menu' );
 		$menu_item = (int) wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'E2E ACF link', 'menu-item-url' => 'https://example.test/', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish' ) );
 
 		foreach ( $fixture['menu_groups']( $menu ) as $group ) {

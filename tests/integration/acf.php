@@ -297,6 +297,8 @@ $check( 'a required field of the post is asked for', $call( 'POST', 'acf/validat
 $call( 'POST', 'acf/values', $as_post + array( 'values' => array( 'field_fd_post_subtitle' => 'A subtitle', 'field_fd_post_badge' => 'hot' ) ) );
 $check( 'a post stores its fields as post meta', array( get_post_meta( $article, 'fd_post_subtitle', true ), get_post_meta( $article, 'fd_post_badge', true ) ), array( 'A subtitle', 'hot' ) );
 
+$check( 'a draft that unticked its last category loses the groups before it is saved', $call( 'GET', 'acf/form', $as_post + array( 'context' => array( 'post_type' => 'post', 'post_terms' => array( 'category' => '' ) ) ) )->get_data()['groups'], array() );
+
 $rest = new WP_REST_Request( 'POST', '/wp/v2/posts/' . $article );
 $rest->set_header( 'Content-Type', 'application/json' );
 $rest->set_body( wp_json_encode( array( 'title' => 'Changed', 'status' => 'publish' ) ) );

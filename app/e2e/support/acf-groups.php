@@ -219,6 +219,8 @@ return array(
 			'labels'       => array( 'name' => 'E2E Books', 'singular_name' => 'E2E Book', 'menu_name' => 'E2E Books' ),
 			'public'       => true,
 			'show_in_rest' => true,
+			// The panel's list reads a post type through its REST route, which needs a base.
+			'rest_base'    => 'fd-e2e-books',
 			'supports'     => array( 'title', 'editor' ),
 			'taxonomies'   => array( 'fd_e2e_genre' ),
 		),

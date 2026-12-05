@@ -45,6 +45,12 @@ export function targetQuery(target: AcfTarget): string {
 		}
 
 		for (const [sub, list] of Object.entries(value as Record<string, number[]>)) {
+			// An empty list is said too: left out, the server would look at the terms stored for
+			// the post, and a group would stay after its category was unticked.
+			if (!list.length) {
+				search.append(`context[${key}][${sub}]`, '');
+			}
+
 			list.forEach((item) => search.append(`context[${key}][${sub}][]`, String(item)));
 		}
 	}

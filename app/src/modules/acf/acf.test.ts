@@ -232,4 +232,10 @@ describe('targetQuery', () => {
 		expect(query.has('context[post_status]')).toBe(false);
 		expect(query.getAll('context[post_terms][category][]')).toEqual(['3', '4']);
 	});
+
+	it('says that a draft has no term of a taxonomy, instead of leaving the taxonomy out', () => {
+		const query = new URLSearchParams(targetQuery({ object: 'post', id: 7, context: { post_type: 'post', post_terms: { category: [] } } }));
+
+		expect(query.get('context[post_terms][category]')).toBe('');
+	});
 });

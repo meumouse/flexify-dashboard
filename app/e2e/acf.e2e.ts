@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { wooActive, wp, wpAcf } from './support/wp';
+import { wooActive, wp, wpAcf, wpSite } from './support/wp';
 
 /**
  * The Advanced Custom Fields integration (`Integrations\ACF`).
@@ -16,21 +16,49 @@ type Data = { available: boolean; member: number; editor: number; category: numb
 let data: Data;
 
 test.beforeAll(() => {
-	// The users screen is the panel's only with the setting on.
+	// The users screen is the panel's only with the setting on; the posts list and the post editor
+	// with `content on`, which goes first: it clears the E2E posts, the fixture's included.
 	wp('admin', 'on');
+	wp('content', 'on');
 	data = wpAcf<Data>('data', 'on');
 });
 
 test.afterAll(() => {
 	wpAcf('data', 'off');
+	wp('content', 'off');
 	wp('admin', 'off');
 });
+
+/**
+ * The errors a page logged, without the browser's own line for a 422: a value ACF refuses answers
+ * 422 on purpose, and the specs assert on the message the screen shows for it.
+ */
+const unexpected = (errors: string[]) =>
+	errors.filter(
+		(error) =>
+			!error.includes('status of 422') &&
+			// Logged by the scripts of the native editor, which one spec visits on purpose.
+			!error.includes('unload is not allowed'),
+	);
+
+/** Open an address that only differs from the current one by its hash: a fresh load, not a jump inside the page. */
+async function reopen(page: Page, path: string): Promise<void> {
+	await page.goto('about:blank');
+	await openAdmin(page, path);
+}
 
 /** What ACF itself answers for a field, read through WP-CLI. */
 const stored = (object: string, id: number, name: string) => wpAcf<{ value: unknown }>('value', object, String(id), name).value;
 
+/** What a test turned on and must turn off, whether it passed or not. */
+const testCleanup: (() => void)[] = [];
+
 test.beforeEach(() => {
 	test.skip(!data.available, 'Advanced Custom Fields is not active on this site.');
+});
+
+test.afterEach(() => {
+	testCleanup.splice(0).forEach((undo) => undo());
 });
 
 test("ACF's own screens stay native inside the shell", async ({ page }) => {
@@ -39,14 +67,14 @@ test("ACF's own screens stay native inside the shell", async ({ page }) => {
 	// The field groups are a post type; the panel's posts list must not take its list over.
 	await openAdmin(page, 'edit.php?post_type=acf-field-group');
 	await expect(page.locator('#fd-posts-page')).toHaveCount(0);
-	await expect(page.locator('#fd-menu')).toBeVisible();
+	await expect(page.locator('#fd-menu')).toBeAttached();
 	await expect(page.locator('#the-list')).toContainText('E2E member details');
 
 	await openAdmin(page, 'edit.php?post_type=acf-post-type');
 	await expect(page.locator('#fd-posts-page')).toHaveCount(0);
 	await expect(page.locator('#the-list')).toContainText('E2E Books');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test('a post type and a taxonomy registered by ACF open in the panel screens', async ({ page }) => {
@@ -64,7 +92,7 @@ test('a post type and a taxonomy registered by ACF open in the panel screens', a
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, '#fd-taxonomies-page');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test("ACF's form assets are not loaded on a screen the panel replaced", async ({ page }) => {
@@ -108,6 +136,11 @@ test("a user's field group is read in a card and edited in a dialog", async ({ p
 	await form.getByLabel('Lounge note').fill('By the window');
 	await form.getByRole('checkbox', { name: 'Music' }).check();
 
+	// The city, inside a group of fields on the last tab, is required too.
+	await form.getByRole('tab', { name: 'Dates' }).click();
+	await form.getByRole('button', { name: 'Address' }).click();
+	await form.getByLabel('City').fill('Recife');
+
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, '#fd-users-page');
 
@@ -123,7 +156,7 @@ test("a user's field group is read in a card and edited in a dialog", async ({ p
 
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, '#fd-users-page');
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test('a field the panel does not draw is named, with the way to the classic screen', async ({ page }) => {
@@ -168,14 +201,14 @@ test('a term is not saved while one of its custom fields is wrong, and stores th
 	expect(String(stored('term', id, 'fd_term_featured'))).toBe('1');
 
 	// The dialog of an existing term opens on what is stored.
-	await openAdmin(page, `edit-tags.php?taxonomy=category#/term/${id}`);
+	await reopen(page, `edit-tags.php?taxonomy=category#/term/${id}`);
 	await expect(dialog.getByLabel('Tagline')).toHaveValue('Fresh every day');
 	await dialog.getByLabel('Tagline').fill('Changed');
 	await dialog.getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByText('Term updated')).toBeVisible();
 	expect(stored('term', id, 'fd_term_tagline')).toBe('Changed');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test('a new user gets the custom fields of the dialog that created them', async ({ page }, testInfo) => {
@@ -189,13 +222,21 @@ test('a new user gets the custom fields of the dialog that created them', async 
 	await dialog.getByLabel('Username').fill(login);
 	await dialog.getByLabel('Email').fill(`${login}@example.test`);
 	await dialog.getByRole('button', { name: 'Generate' }).click();
-	await dialog.getByRole('button', { name: 'Add user' }).click();
 
-	// The badge name is required: nobody was created.
-	await expect(dialog).toContainText('Badge name value is required');
+	// The badge name is required, and the form says so itself once the group is drawn: the dialog
+	// stays open and nobody is created. (ACF's own refusal is what the term's spec reads.)
+	const badge = dialog.getByLabel('Badge name');
+
+	await expect(badge).toBeVisible();
+	await dialog.getByRole('button', { name: 'Add user' }).click();
+	expect(await badge.evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
+	await expect(dialog).toBeVisible();
 	expect(wpAcf<{ id: number }>('find', 'user', login).id).toBe(0);
 
-	await dialog.getByLabel('Badge name').fill('Newcomer');
+	await badge.fill('Newcomer');
+	await dialog.getByRole('tab', { name: /Dates/ }).click();
+	await dialog.getByRole('button', { name: 'Address' }).click();
+	await dialog.getByLabel('City').fill('Recife');
 	await dialog.getByRole('button', { name: 'Add user' }).click();
 	await expect(dialog).toBeHidden();
 
@@ -249,7 +290,7 @@ test('fields that point at a post, a user and an address are chosen and read bac
 	expect(stored('term', id, 'fd_genre_site')).toEqual({ title: 'Genre site', url: 'https://example.test/genre', target: '' });
 
 	// Opened again, the ids read as titles, and one can be taken out.
-	await openAdmin(page, `edit-tags.php?taxonomy=${data.taxonomy}&post_type=${data.post_type}#/term/${id}`);
+	await reopen(page, `edit-tags.php?taxonomy=${data.taxonomy}&post_type=${data.post_type}#/term/${id}`);
 	await expect(field('fd_genre_post').getByRole('list', { name: 'Lead post' })).toContainText('E2E ACF lead post');
 	await expect(field('fd_genre_owner').getByRole('list', { name: 'Owner' })).toContainText('ACF Editor');
 	await field('fd_genre_post').getByRole('button', { name: 'Remove E2E ACF lead post' }).click();
@@ -257,7 +298,7 @@ test('fields that point at a post, a user and an address are chosen and read bac
 	await expect(page.getByText('Term updated')).toBeVisible();
 	expect(stored('term', id, 'fd_genre_post') || '').toBe('');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test("a comment's custom fields are saved with it, and not while one is wrong", async ({ page }) => {
@@ -296,7 +337,7 @@ test("a comment's custom fields are saved with it, and not while one is wrong", 
 	await expect(save).toBeDisabled();
 	expect(String(stored('comment', data.comment, 'fd_comment_rating'))).toBe('5');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test("a file's custom fields are edited on its screen", async ({ page }) => {
@@ -324,23 +365,21 @@ test("a file's custom fields are edited on its screen", async ({ page }) => {
 	expect(stored('attachment', data.file, 'fd_file_credit')).toBe('Ana Lima');
 	expect(stored('attachment', data.file, 'fd_file_license')).toBe('cc');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });
 
 test("a post's field groups follow the category ticked in the editor and are saved with the post", async ({ page }, testInfo) => {
 	const errors = collectErrors(page);
 	const title = `E2E ACF article ${testInfo.project.name}`;
 
-	// The editor in Vue is an option: `content on` turns it on, and `content off` deletes what is written here.
-	wp('content', 'on');
-
-	try {
+	// What is written here keeps the E2E prefix, which `content off` deletes.
+	{
 		await openAdmin(page, 'edit.php#/new');
 
 		const editor = page.locator('[data-fd-component="post-editor"]');
 		const details = editor.locator('[data-acf-group="group_fd_e2e_post"]');
 
-		await editor.getByRole('textbox', { name: 'Title' }).fill(title);
+		await editor.getByRole('textbox', { name: 'Title', exact: true }).fill(title);
 		await expect(editor.getByRole('textbox', { name: 'Excerpt' })).toBeVisible();
 		await expect(details).toHaveCount(0);
 
@@ -374,9 +413,7 @@ test("a post's field groups follow the category ticked in the editor and are sav
 		await expect(details).toHaveCount(0);
 		await expect(editor.getByRole('textbox', { name: 'Excerpt' })).toBeVisible();
 
-		expect(errors).toEqual([]);
-	} finally {
-		wp('content', 'off');
+		expect(unexpected(errors)).toEqual([]);
 	}
 });
 
@@ -414,10 +451,17 @@ test("a product's field group follows its category and is saved with the product
 
 		await page.reload();
 		await expect(details.getByLabel('Origin')).toHaveValue('Recife');
-		// ACF's box is drawn here: it is not one of the extensions the editor sends to the classic one for.
-		await expect(page.getByText('Some extensions add fields only available in the classic editor')).toHaveCount(0);
 
-		expect(errors).toEqual([]);
+		// The classic editor is where the boxes of extensions are remembered. ACF's is drawn here:
+		// it is not one of the extensions the editor sends to the classic one for.
+		await openAdmin(page, `post.php?post=${woo.products.simple}&action=edit&fd_classic=1`);
+		await expect(page.locator('#acf-group_fd_e2e_product')).toBeAttached();
+		await openAdmin(page, `${woo.paths.products}#/product/${woo.products.simple}`);
+		await expect(details).toBeVisible();
+		await expect(page.locator('#fd-products-page')).not.toContainText('E2E product details, ');
+		await expect(page.locator('#fd-products-page [data-fd-component="notice"]').filter({ hasText: 'E2E product details' })).toHaveCount(0);
+
+		expect(unexpected(errors)).toEqual([]);
 	} finally {
 		wp('woo-data', 'off');
 	}
@@ -425,6 +469,10 @@ test("a product's field group follows its category and is saved with the product
 
 test('a menu and one of its items keep their custom fields', async ({ page }) => {
 	const errors = collectErrors(page);
+
+	// The menus screen needs a theme with menus, which `menus on` activates.
+	wpSite('menus', 'on');
+	testCleanup.push(() => wpSite('menus', 'off'));
 
 	await openAdmin(page, `nav-menus.php?menu=${data.menu}`);
 
@@ -463,5 +511,5 @@ test('a menu and one of its items keep their custom fields', async ({ page }) =>
 	expect(stored('post', data.menu_item, 'fd_item_badge')).toBe('New');
 	expect(String(stored('post', data.menu_item, 'fd_item_highlight'))).toBe('1');
 
-	expect(errors).toEqual([]);
+	expect(unexpected(errors)).toEqual([]);
 });

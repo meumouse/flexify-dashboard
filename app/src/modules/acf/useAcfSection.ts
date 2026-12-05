@@ -1,8 +1,8 @@
-import { computed, ref, toValue, watch, type MaybeRefOrGetter } from 'vue';
+import { computed, nextTick, ref, toValue, watch, type MaybeRefOrGetter } from 'vue';
 import { useToasts } from '@/composables/useToasts';
 import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
-import { useAcfForm, useSaveAcf, useValidateAcf, type AcfTarget } from './api';
+import { useAcfActive, useAcfForm, useSaveAcf, useValidateAcf, type AcfTarget } from './api';
 import { provideAcfContext } from './context';
 import type { AcfValues } from './types';
 import { cloneValues, drawnGroups, payloadOf } from './values';
@@ -27,6 +27,7 @@ import { cloneValues, drawnGroups, payloadOf } from './values';
  * @param target The object, or `null` while there is none (a dialog that is closed).
  */
 export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
+	const active = useAcfActive();
 	const form = useAcfForm(target);
 	const validation = useValidateAcf();
 	const saving = useSaveAcf();
@@ -101,8 +102,23 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 		}
 	}
 
+	/**
+	 * Wait for the form of the object. A screen can be submitted before the form arrived (a dialog
+	 * filled in fast, a slow connection): with no groups yet, both steps would answer `true` and
+	 * the object would be saved past a required field.
+	 */
+	async function ready(): Promise<void> {
+		if (active && toValue(target) && form.data.value === undefined) {
+			await form.refresh().catch(() => undefined);
+			// The draft takes the form's values in a watcher, which runs after this.
+			await nextTick();
+		}
+	}
+
 	/** Check the values without storing them. `false` when one was refused. */
 	async function validate(): Promise<boolean> {
+		await ready();
+
 		const current = toValue(target);
 
 		return !current || !groups.value.length || run(() => validation.mutateAsync({ target: current, values: payload() }));
@@ -114,6 +130,8 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 	 * @param id Id of the object, now that it is saved.
 	 */
 	async function save(id: number): Promise<boolean> {
+		await ready();
+
 		const current = toValue(target);
 
 		if (!current || !groups.value.length) {
