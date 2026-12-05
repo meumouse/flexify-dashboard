@@ -47,8 +47,23 @@
 }
 
 /* RichText.vue */
-.fd-richtext .ProseMirror {
+/*
+ * The writing area grows with the text and can be dragged taller or shorter by its corner, the way
+ * a textarea can. Dragging gives it a fixed height, and the text scrolls inside from then on.
+ * `relative` keeps what the editor positions (the image handles) scrolling with the text.
+ */
+.fd-richtext {
+	position: relative;
+	display: flex;
+	flex-direction: column;
 	min-height: var(--fd-richtext-min, 12rem);
+	overflow: auto;
+	resize: vertical;
+}
+
+/* Fills the area at any height, so a click below the last line still lands in the text. */
+.fd-richtext .ProseMirror {
+	flex: 1 0 auto;
 }
 
 .fd-richtext .ProseMirror p.is-editor-empty:first-child::before {

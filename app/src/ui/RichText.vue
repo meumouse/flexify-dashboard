@@ -28,6 +28,9 @@ import { useFieldContext } from './form';
  *
  * Inside a FormField the writing area takes the field's label; alone, pass `ariaLabel`. Images come
  * from the media picker (`useMediaPicker`), never from a URL typed by hand.
+ *
+ * The writing area grows with the text and is resizable by its corner, vertically; `minHeight` is
+ * the least it can be.
  */
 const model = defineModel<string>({ default: '' });
 

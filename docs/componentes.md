@@ -38,7 +38,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Slider` | `number` | `min`, `max`, `step`, `format` | |
 | `ColorPicker` | `string` | | Seletor do sistema. |
 | `FileUpload` | — | `accept`, `maxBytes`, `multiple`, `variant`, `label`, `hint` | Arrastar ou clicar; arquivo fora do `accept` ou do tamanho é recusado com aviso. |
-| `RichText` | `string` (HTML) | `placeholder`, `minHeight`, `ariaLabel` | Tiptap, carregado só pelas telas que o usam (o orçamento de bundle confere). |
+| `RichText` | `string` (HTML) | `placeholder`, `minHeight`, `ariaLabel` | Tiptap, carregado só pelas telas que o usam (o orçamento de bundle confere). A área cresce com o texto e pode ser redimensionada na vertical pelo canto, como um `textarea`; `minHeight` é o piso. |
 | `SearchBox` | `string` | `label`, `delay` | Mostra o que se digita na hora e avisa a lista depois da pausa (`delay` 0 para lista filtrada em memória). |
 
 ## Ações e navegação
