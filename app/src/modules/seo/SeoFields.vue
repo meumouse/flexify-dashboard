@@ -1,16 +1,22 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { useMediaPicker } from '@/composables/useMediaPicker';
 import { __, sprintf } from '@/core/i18n';
+import Button from '@/ui/Button.vue';
+import Checkbox from '@/ui/Checkbox.vue';
 import FormField from '@/ui/FormField.vue';
 import Input from '@/ui/Input.vue';
 import Link from '@/ui/Link.vue';
 import Notice from '@/ui/Notice.vue';
+import Select from '@/ui/Select.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Switch from '@/ui/Switch.vue';
+import Tabs from '@/ui/Tabs.vue';
 import Textarea from '@/ui/Textarea.vue';
 import SeoSnippet from './SeoSnippet.vue';
+import { ROBOTS_FLAGS, type SeoSectionName } from './types';
 import type { SeoSection } from './useSeoSection';
-import { DESCRIPTION_LENGTH, TITLE_LENGTH, lengthTone } from './values';
+import { DESCRIPTION_LENGTH, TITLE_LENGTH, flagsEditable, lengthTone } from './values';
 
 /**
  * The fields of the site's SEO plugin inside the form that edits an object. The values are the
@@ -43,6 +49,58 @@ const descriptionCounter = computed(() => counter(props.seo.preview.value.descri
 const keywordHint = computed(() =>
 	props.seo.plugin.value?.id === 'rank-math' ? __('Separate keywords with commas; the first is the main one.') : __('The search this page should answer.'),
 );
+
+/** The parts of the form, in the order of the plugins' own editors; only the ones this user edits. */
+const tabs = computed(() =>
+	(
+		[
+			{ value: 'general', label: __('General') },
+			{ value: 'advanced', label: __('Advanced') },
+			{ value: 'social', label: __('Social') },
+		] satisfies { value: SeoSectionName; label: string }[]
+	).filter((tab) => props.seo.sections.value[tab.value]),
+);
+
+const chosenTab = ref<string>('general');
+/** The part on screen: the first one while the chosen is not among the user's. */
+const tab = computed({
+	get: () => (tabs.value.some((item) => item.value === chosenTab.value) ? chosenTab.value : (tabs.value[0]?.value ?? 'general')),
+	set: (value: string) => {
+		chosenTab.value = value;
+	},
+});
+
+const indexOptions = computed(() => [
+	{ value: 'default', label: __('Default of the content type') },
+	{ value: 'index', label: __('Show in search results') },
+	{ value: 'noindex', label: __('Hide from search results') },
+]);
+
+const flagLabels: Record<(typeof ROBOTS_FLAGS)[number], { label: string; description: string }> = {
+	nofollow: { label: __('No follow'), description: __('Search engines do not follow the links of the page.') },
+	noarchive: { label: __('No archive'), description: __('Search engines keep no cached copy of the page.') },
+	nosnippet: { label: __('No snippet'), description: __('Results show no passage of the page.') },
+	noimageindex: { label: __('No image index'), description: __('The images of the page are left out of image search.') },
+};
+
+/** Under a default that covers every directive the flags are the content type's, not the object's. */
+const flagsLocked = computed(() => !flagsEditable(draft.value.robots.index, props.seo.features.value.robots_inherit));
+
+const pickMedia = useMediaPicker();
+
+async function chooseImage(): Promise<void> {
+	const [image] = await pickMedia({ title: __('Image for social networks'), type: 'image' });
+
+	if (image) {
+		draft.value.social.image = image.url;
+		draft.value.social.image_id = image.id;
+	}
+}
+
+function removeImage(): void {
+	draft.value.social.image = '';
+	draft.value.social.image_id = 0;
+}
 </script>
 
 <template>
@@ -69,25 +127,67 @@ const keywordHint = computed(() =>
 
 			<SeoSnippet :preview="seo.preview.value" />
 
-			<template v-if="seo.sections.value.general">
-				<FormField :label="__('SEO title')" :hint="__('Left empty, it follows the template of the SEO plugin.')">
-					<Input v-model="draft.title" :placeholder="seo.templates.value.title" data-testid="seo-title" />
-				</FormField>
-				<p :class="['fd:-mt-3 fd:text-theme-xs', titleCounter.tone]" data-testid="seo-title-counter">{{ titleCounter.label }}</p>
+			<Tabs v-model="tab" :tabs="tabs" :label="__('SEO settings')">
+				<template #default="{ active }">
+					<div v-if="active === 'general'" class="fd:flex fd:flex-col fd:gap-5" data-testid="seo-general">
+						<FormField :label="__('SEO title')" :hint="__('Left empty, it follows the template of the SEO plugin.')">
+							<Input v-model="draft.title" :placeholder="seo.templates.value.title" data-testid="seo-title" />
+						</FormField>
+						<p :class="['fd:-mt-3 fd:text-theme-xs', titleCounter.tone]" data-testid="seo-title-counter">{{ titleCounter.label }}</p>
 
-				<FormField :label="__('Meta description')" :hint="__('Left empty, search engines get the excerpt or the start of the text.')">
-					<Textarea v-model="draft.description" :rows="3" :placeholder="seo.templates.value.description" data-testid="seo-description" />
-				</FormField>
-				<p :class="['fd:-mt-3 fd:text-theme-xs', descriptionCounter.tone]" data-testid="seo-description-counter">{{ descriptionCounter.label }}</p>
+						<FormField :label="__('Meta description')" :hint="__('Left empty, search engines get the excerpt or the start of the text.')">
+							<Textarea v-model="draft.description" :rows="3" :placeholder="seo.templates.value.description" data-testid="seo-description" />
+						</FormField>
+						<p :class="['fd:-mt-3 fd:text-theme-xs', descriptionCounter.tone]" data-testid="seo-description-counter">{{ descriptionCounter.label }}</p>
 
-				<FormField v-if="seo.features.value.focus_keyword" :label="__('Focus keyword')" :hint="keywordHint">
-					<Input v-model="draft.focus_keyword" data-testid="seo-focus-keyword" />
-				</FormField>
+						<FormField v-if="seo.features.value.focus_keyword" :label="__('Focus keyword')" :hint="keywordHint">
+							<Input v-model="draft.focus_keyword" data-testid="seo-focus-keyword" />
+						</FormField>
 
-				<FormField v-if="seo.features.value.cornerstone" :label="__('Cornerstone content')" inline>
-					<Switch v-model="draft.cornerstone" data-testid="seo-cornerstone" />
-				</FormField>
-			</template>
+						<FormField v-if="seo.features.value.cornerstone" :label="__('Cornerstone content')" inline>
+							<Switch v-model="draft.cornerstone" data-testid="seo-cornerstone" />
+						</FormField>
+					</div>
+
+					<div v-else-if="active === 'advanced'" class="fd:flex fd:flex-col fd:gap-5" data-testid="seo-advanced">
+						<FormField :label="__('Canonical URL')" :hint="__('Left empty, it is the address of the page itself.')">
+							<Input v-model="draft.canonical" type="url" :placeholder="seo.preview.value.url" data-testid="seo-canonical" />
+						</FormField>
+
+						<FormField :label="__('Search engines')" :hint="__('Whether this page may show in search results.')">
+							<Select v-model="draft.robots.index" :options="indexOptions" data-testid="seo-index" />
+						</FormField>
+
+						<fieldset v-if="seo.features.value.robots_flags" class="fd:m-0 fd:flex fd:min-w-0 fd:flex-col fd:gap-3 fd:border-0 fd:p-0" data-testid="seo-robots-flags">
+							<legend class="fd:mb-3 fd:p-0 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Robots directives') }}</legend>
+							<Checkbox v-for="flag in ROBOTS_FLAGS" :key="flag" v-model="draft.robots[flag]" :label="flagLabels[flag].label" :description="flagLabels[flag].description" :disabled="flagsLocked" />
+							<p v-if="flagsLocked" class="fd:text-theme-xs fd:text-ui-muted">{{ __('With the default of the content type, the directives are the ones set for it in the SEO plugin.') }}</p>
+						</fieldset>
+					</div>
+
+					<div v-else-if="active === 'social'" class="fd:flex fd:flex-col fd:gap-5" data-testid="seo-social">
+						<FormField :label="__('Social title')" :hint="__('Left empty, a shared link shows the SEO title.')">
+							<Input v-model="draft.social.title" data-testid="seo-social-title" />
+						</FormField>
+
+						<FormField :label="__('Social description')" :hint="__('Left empty, a shared link shows the meta description.')">
+							<Textarea v-model="draft.social.description" :rows="3" data-testid="seo-social-description" />
+						</FormField>
+
+						<div class="fd:flex fd:flex-col fd:gap-2">
+							<p class="fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ __('Social image') }}</p>
+							<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+								<img v-if="draft.social.image" :src="draft.social.image" alt="" class="fd:h-16 fd:w-28 fd:shrink-0 fd:rounded-lg fd:border fd:border-ui-border fd:object-cover" data-testid="seo-social-image" />
+								<span class="fd:flex fd:gap-2">
+									<Button variant="outline" size="sm" icon="image" @click="chooseImage">{{ draft.social.image ? __('Replace') : __('Choose an image') }}</Button>
+									<Button v-if="draft.social.image" variant="ghost" size="sm" icon="x" @click="removeImage">{{ __('Remove') }}</Button>
+								</span>
+							</div>
+							<p class="fd:text-theme-xs fd:text-ui-muted">{{ __('Left empty, a shared link shows the featured image.') }}</p>
+						</div>
+					</div>
+				</template>
+			</Tabs>
 
 			<p class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(/* translators: %s: name of the SEO plugin */ __('These fields are stored by %s.'), pluginName) }}</p>
 		</template>

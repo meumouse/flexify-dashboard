@@ -79,6 +79,16 @@ for (const plugin of PLUGINS) {
 
 			await card.getByRole('textbox', { name: 'Focus keyword' }).fill('panel');
 
+			// What robots may do and what a shared link shows are behind tabs of the same card.
+			await card.getByRole('tab', { name: 'Advanced' }).click();
+			await card.getByRole('textbox', { name: 'Canonical URL' }).fill('https://example.test/original');
+			await card.getByRole('combobox', { name: 'Search engines' }).click();
+			await page.getByRole('option', { name: 'Hide from search results' }).click();
+			await card.getByText('No follow', { exact: true }).click();
+
+			await card.getByRole('tab', { name: 'Social' }).click();
+			await card.getByRole('textbox', { name: 'Social title' }).fill('Shared from the panel');
+
 			await expectNoHorizontalScroll(page);
 			await expectAccessible(page, '#fd-posts-page');
 
@@ -89,12 +99,24 @@ for (const plugin of PLUGINS) {
 
 			const id = Number(/#\/edit\/(\d+)/.exec(page.url())?.[1] ?? 0);
 
-			expect(stored('post', id)).toMatchObject({ title: `Read ${plugin.variable} today`, description: 'A description typed in the panel.', focus_keyword: 'panel' });
+			expect(stored('post', id)).toMatchObject({
+				title: `Read ${plugin.variable} today`,
+				description: 'A description typed in the panel.',
+				focus_keyword: 'panel',
+				canonical: 'https://example.test/original',
+				robots: { index: 'noindex', nofollow: true },
+				social: { title: 'Shared from the panel' },
+			});
 
 			// Opened again, the fields hold what the plugin stored and the result shows it.
 			await page.reload();
 			await expect(card.getByRole('textbox', { name: 'SEO title' })).toHaveValue(`Read ${plugin.variable} today`);
 			await expect(snippetTitle).toHaveText(`Read ${title} today`);
+
+			await card.getByRole('tab', { name: 'Advanced' }).click();
+			await expect(card.getByRole('textbox', { name: 'Canonical URL' })).toHaveValue('https://example.test/original');
+			await expect(card.getByRole('combobox', { name: 'Search engines' })).toContainText('Hide from search results');
+			await card.getByRole('tab', { name: 'General' }).click();
 
 			// Emptied, the title goes back to the template.
 			await card.getByRole('textbox', { name: 'SEO title' }).fill('');
@@ -104,7 +126,8 @@ for (const plugin of PLUGINS) {
 			await page.getByRole('button', { name: 'Save draft' }).click();
 			await expect(page.getByText('Draft saved')).toBeVisible();
 
-			expect(stored('post', id)).toMatchObject({ title: '', description: 'A description typed in the panel.' });
+			// Only the title was sent: the rest is as it was stored.
+			expect(stored('post', id)).toMatchObject({ title: '', description: 'A description typed in the panel.', canonical: 'https://example.test/original', robots: { index: 'noindex' } });
 			expect(errors).toEqual([]);
 		});
 	});

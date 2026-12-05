@@ -39,7 +39,7 @@ export function useSeoSection(target: MaybeRefOrGetter<SeoTarget | null>, object
 	const data = computed(() => (toValue(target) ? form.data.value : undefined));
 	const plugin = computed(() => data.value?.plugin ?? null);
 	const sections = computed(() => data.value?.sections ?? { general: false, advanced: false, social: false });
-	const features = computed(() => data.value?.features ?? { focus_keyword: false, cornerstone: false, robots_inherit: 'all' as const });
+	const features = computed(() => data.value?.features ?? { focus_keyword: false, cornerstone: false, robots_inherit: 'all' as const, robots_flags: false });
 
 	const state = computed<'none' | 'loading' | 'unsupported' | 'ready'>(() => {
 		if (!active || !toValue(target)) {
