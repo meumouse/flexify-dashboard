@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useConfirm } from '@/composables/useConfirm';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { useToasts } from '@/composables/useToasts';
 import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
@@ -11,6 +12,7 @@ import { useRouteFilters } from '@/composables/useRouteFilters';
 import { useSearchDraft } from '@/composables/useSearchDraft';
 import { useSelection } from '@/composables/useSelection';
 import Badge from '@/ui/Badge.vue';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -50,6 +52,15 @@ const items = computed(() => (library.data.value?.pages ?? []).flatMap((page) =>
 const total = computed(() => library.data.value?.pages[0]?.total ?? 0);
 const view = computed(() => (filters.value.view === 'list' ? 'list' : 'grid'));
 const { selected, all, toggle, clear } = useSelection(() => items.value.map((item) => item.id));
+
+// The bulk actions other plugins add to WordPress's library. A grid has no columns to add to.
+const extensions = useListExtensions({ list: 'media' }, () => items.value.map((item) => item.id), {
+	columns: false,
+	onDone: () => {
+		clear();
+		void library.refetch();
+	},
+});
 
 function apply(patch: Partial<LibraryFilters>): void {
 	clear();
@@ -253,6 +264,7 @@ async function download(): Promise<void> {
 						<BulkBar v-if="selected.length" :count="selected.length" @clear="clear">
 							<Button variant="outline" size="sm" icon="edit" class="fd:max-sm:min-h-11" @click="bulkEditOpen = true">{{ __('Edit') }}</Button>
 							<Button variant="outline" size="sm" icon="arrow-in-down-square-half" class="fd:max-sm:min-h-11" @click="download">{{ __('Download') }}</Button>
+							<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 							<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" @click="askThenDelete">{{ __('Delete') }}</Button>
 						</BulkBar>
 

@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { useSelection } from '@/composables/useSelection';
 import { __, sprintf } from '@/core/i18n';
 import Badge from '@/ui/Badge.vue';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
 import FormField from '@/ui/FormField.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Notice from '@/ui/Notice.vue';
@@ -21,7 +24,7 @@ import SearchField from '../components/SearchField.vue';
 import { formatDate } from '../orders/orderFormat';
 import { useRouteFilters } from '../shared/routeFilters';
 import { useWooStore } from '../store';
-import { useSubscriptions, useSubscriptionsSummary } from './queries';
+import { subscriptionKeys, useSubscriptions, useSubscriptionsSummary } from './queries';
 import { ACTION_ICONS, actionLabel, useSubscriptionStatusActions } from './useSubscriptionActions';
 
 /**
@@ -96,6 +99,15 @@ const rows = computed(() => list.data.value?.items ?? []);
 const firstLoad = computed(() => list.isPending.value);
 const isTrash = computed(() => filters.value.status === 'trash');
 const { selected, all: allSelected, toggle: toggleRow, clear: clearSelection } = useSelection(() => rows.value.map((row) => row.id));
+
+// What other plugins add to the native list of subscriptions.
+const extensions = useListExtensions({ list: 'subscriptions' }, () => rows.value.map((row) => row.id), {
+	rootKey: subscriptionKeys.root,
+	onDone: () => {
+		clearSelection();
+		void list.refetch();
+	},
+});
 
 const statusLabels = new Map((subscriptions?.statuses ?? []).map((status) => [status.value, status.label]));
 const statusLabel = (status: string) => statusLabels.get(status) ?? status;
@@ -236,6 +248,7 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'next_payment', label: __('Next payment') },
 	{ key: 'end', label: __('End'), hideOnMobile: true },
 	{ key: 'orders', label: __('Orders'), align: 'center', hideOnMobile: true },
+	...extensions.columns.value.map<TableColumn>((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
 </script>
@@ -311,6 +324,7 @@ const columns = computed<TableColumn[]>(() => [
 				>
 					{{ actionLabel(action) }}
 				</Button>
+				<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 			</template>
 
 			<div v-if="rows.length || firstLoad" class="fd:flex fd:items-center fd:gap-3 fd:px-4 fd:pt-3 fd:@3xl:px-5">
@@ -355,6 +369,9 @@ const columns = computed<TableColumn[]>(() => [
 				</template>
 				<template #cell-orders="{ row }">
 					<span class="fd:tabular-nums">{{ row.orders.toLocaleString() }}</span>
+				</template>
+				<template v-for="column in extensions.columns.value" #[`cell-${column.slot}`]="{ row }">
+					<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
 				</template>
 				<template #cell-actions="{ row }">
 					<Dropdown :items="rowActions(row)" :label="sprintf(__('Actions for subscription #%s'), row.number)" sheet @select="onRowAction(row, $event)">

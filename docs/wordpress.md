@@ -24,6 +24,33 @@ Ficam no menu do usuário, na barra superior, e aparecem sozinhas em toda tela s
 
 A tela de plugins fica ao lado da nativa, não por cima dela (`admin.php?page=plugin-manager`); por isso imprime `#fd-screen` por conta própria, apontando para `plugins.php`.
 
+### O que outros plugins acrescentam às listas
+
+As listas do painel mostram as **colunas** e as **ações em massa** que outros plugins acrescentam à lista nativa correspondente, sem que o plugin precise fazer nada novo: valem os ganchos do WordPress e do WooCommerce.
+
+| Lista | Colunas e células | Ações em massa |
+|---|---|---|
+| Pedidos | `manage_woocommerce_page_wc-orders_columns` / `_custom_column`, `woocommerce_shop_order_list_table_columns` / `_custom_column` (HPOS); `manage_edit-shop_order_columns`, `manage_shop_order_posts_custom_column` (posts) | `bulk_actions-{tela}` e `handle_bulk_actions-{tela}`, com a tela do armazenamento em uso |
+| Assinaturas | Os mesmos, com `shop_subscription` | Idem |
+| Produtos | `manage_posts_columns`, `manage_product_posts_columns`, `manage_edit-product_columns`; `manage_posts_custom_column`, `manage_product_posts_custom_column` | `bulk_actions-edit-product`, `handle_bulk_actions-edit-product` |
+| Posts e tipos personalizados | Vêm com as linhas, de `Rest\PostsTables` | `bulk_actions-edit-{tipo}`, `handle_bulk_actions-edit-{tipo}` |
+| Usuários | `manage_users_columns`, `manage_users_custom_column` | `bulk_actions-users`, `handle_bulk_actions-users` |
+| Comentários | `manage_edit-comments_columns`, `manage_comments_custom_column` | `bulk_actions-edit-comments`, `handle_bulk_actions-edit-comments` |
+| Termos | `manage_edit-{taxonomia}_columns`, `manage_{taxonomia}_custom_column` | `bulk_actions-edit-{taxonomia}`, `handle_bulk_actions-edit-{taxonomia}` |
+| Mídia | — (a biblioteca é uma grade) | `bulk_actions-upload`, `handle_bulk_actions-upload` |
+
+- **Não é rota REST**, pelo motivo da seção 1 do AGENTS.md: os plugins registram esses ganchos em classes que só carregam com `is_admin()`. Quem responde é uma página do admin que devolve só JSON (`Rest\ListExtensions`, `admin.php?page=flexify-dashboard-list-extensions&list=…`): `GET` com os ids das linhas na tela devolve `columns`, `cells` e `bulk_actions`; `POST` com `{ action, ids }` executa uma ação em massa.
+- **O que a célula guarda:** o que o plugin imprimiu, reduzido no servidor (`wp_kses`) a formatação, links e imagens — `style` fica, porque é com ele que os plugins desenham os badges. Script, botão e campo saem: o script que os ligaria não está na tela.
+- **O que não se repete:** as colunas e as ações da própria lista nativa, que o painel já desenha a seu modo, inclusive `mark_{status}` de qualquer status de pedido (o menu *Alterar status* já os tem) e as colunas de taxonomia.
+- **Ações em massa:** aparecem no menu *Mais ações*, com as linhas selecionadas. Só é executada uma ação que um plugin registrou para aquela lista, nas linhas que o usuário pode editar; depois a lista é lida de novo.
+- **No cliente:** `useListExtensions( { list, type }, ids )` (`@/composables`) dá as colunas, a célula de cada linha, as ações e quem as executa; `ExtensionCell` e `BulkActionsMenu` (`@/ui`) desenham.
+
+O que **não** é atendido, e por quê:
+
+- **O aviso que o plugin mostraria depois da ação.** Na lista nativa ele vem dos argumentos do redirecionamento, lidos na página seguinte; aqui não há página seguinte. O painel diz em quantos itens a ação foi aplicada, e avisos gravados pelo plugin aparecem no painel de notificações na próxima tela.
+- **Ação em massa tratada fora do filtro.** Um plugin que lê a requisição em `load-edit.php`, em vez de usar `handle_bulk_actions-{tela}`, não é chamado.
+- **Cupons, avaliações e a lista de plugins** ainda não têm suas colunas e ações de terceiros.
+
 ## Formulário de configurações por esquema
 
 O formulário que desenha uma seção de configurações a partir de dados mora em lugar neutro, porque o WooCommerce é opcional e as configurações do WordPress não são:
@@ -87,7 +114,7 @@ O formulário que desenha uma seção de configurações a partir de dados mora 
 - **De onde vêm os termos:** `wp/v2/{rest_base}` quando a taxonomia tem `show_in_rest`; `flexify-dashboard/v1/terms/{taxonomia}` (`Rest\Terms`) quando não tem. As duas respondem um termo do mesmo jeito, e a tela não sabe com qual está falando — o PHP diz qual é em `#fd-taxonomies-page-data`.
 - **Árvore:** uma taxonomia com níveis é lida inteira (100 por requisição, até 3.000 termos) e paginada no navegador, porque uma árvore não se desenha a partir de uma página dela. Uma sem níveis é paginada pelo servidor: tags chegam aos milhares. As regras da árvore (ordem, descendentes, quem pode ser pai de quem) estão em `shared/wp/termTree.ts`.
 - **Termo padrão:** a categoria padrão (e o `default_term_{taxonomia}` das outras) aparece marcada, sem caixa de seleção e com "Excluir" desligado, e a tela diz onde trocar o padrão.
-- **O que os plugins acrescentam:** campos ecoados no formulário (`{taxonomia}_edit_form_fields`) e colunas (`manage_edit-{taxonomia}_columns`) não são desenhados; a tela diz que existem, nomeia as colunas e leva à tela clássica.
+- **O que os plugins acrescentam:** as colunas (`manage_edit-{taxonomia}_columns`) e as ações em massa entram na lista (veja [O que outros plugins acrescentam às listas](#o-que-outros-plugins-acrescentam-às-listas)). Campos ecoados no formulário (`{taxonomia}_edit_form_fields`) não são desenhados; a tela diz que existem e leva à tela clássica.
 - **Opção:** `use_modern_taxonomies`, ligada por padrão (sem interruptor ainda, pelo mesmo motivo de `use_modern_site_settings`).
 
 ## Conteúdo: revisões, lixeira e links nativos

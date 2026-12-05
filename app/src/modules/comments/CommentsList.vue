@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useConfirm } from '@/composables/useConfirm';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { __, sprintf } from '@/core/i18n';
 import BulkBar from '@/modules/posts/BulkBar.vue';
 import { dateTimeText } from '@/core/tasks';
@@ -9,11 +10,13 @@ import { useSearchDraft } from '@/composables/useSearchDraft';
 import { useSelection } from '@/composables/useSelection';
 import Avatar from '@/ui/Avatar.vue';
 import Badge from '@/ui/Badge.vue';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
 import PageHeader from '@/ui/PageHeader.vue';
@@ -41,6 +44,14 @@ const rows = computed(() => comments.data.value?.items ?? []);
 const total = computed(() => comments.data.value?.total ?? 0);
 const inTrash = computed(() => filters.value.status === 'trash');
 const { selected, all, toggle, clear, isSelected } = useSelection(() => rows.value.map((row) => row.id));
+
+// What other plugins add to WordPress's list of comments.
+const extensions = useListExtensions({ list: 'comments' }, () => rows.value.map((row) => row.id), {
+	onDone: () => {
+		clear();
+		void comments.refetch();
+	},
+});
 
 function apply(patch: Partial<typeof LIST_DEFAULTS>): void {
 	clear();
@@ -77,15 +88,16 @@ const tabs = computed(() => [
 	}),
 ]);
 
-const columns: TableColumn[] = [
+const columns = computed<TableColumn[]>(() => [
 	{ key: 'select', label: __('Select'), srOnly: true },
 	{ key: 'author', label: __('Author') },
 	{ key: 'content', label: __('Comment') },
 	{ key: 'post', label: __('In reply to'), hideOnMobile: true },
 	{ key: 'status', label: __('Status') },
+	...extensions.columns.value.map<TableColumn>((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'date', label: __('Date') },
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
-];
+]);
 
 function run(ids: number[], action: (id: number) => Promise<unknown>, message: string): void {
 	bulk.mutate({ ids, action, message });
@@ -153,6 +165,7 @@ function onRowAction(comment: Comment, id: string): void {
 						<Button variant="outline" size="sm" icon="check-circle" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="run(selected, setStatus('approved'), __('Comments approved'))">{{ __('Approve') }}</Button>
 						<Button variant="outline" size="sm" icon="clock" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="run(selected, setStatus('hold'), __('Comments held for moderation'))">{{ __('Unapprove') }}</Button>
 						<Button variant="outline" size="sm" icon="alert-triangle" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="run(selected, setStatus('spam'), __('Comments marked as spam'))">{{ __('Spam') }}</Button>
+						<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 						<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" @click="askThenRemove(selected, inTrash)">{{ inTrash ? __('Delete permanently') : __('Move to the trash') }}</Button>
 					</BulkBar>
 
@@ -180,6 +193,9 @@ function onRowAction(comment: Comment, id: string): void {
 						</template>
 						<template #cell-status="{ row }">
 							<Badge :tone="STATUS_TONES[row.status] ?? 'neutral'">{{ labels[row.status] ?? row.status }}</Badge>
+						</template>
+						<template v-for="column in extensions.columns.value" #[`cell-${column.slot}`]="{ row }">
+							<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
 						</template>
 						<template #cell-date="{ row }">
 							<span class="fd:whitespace-nowrap fd:text-theme-sm">{{ dateTimeText(row.date) }}</span>

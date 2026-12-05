@@ -2,11 +2,13 @@
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { errorMessage } from '@/core/errors';
 import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
 import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -66,6 +68,15 @@ const expanded = ref<number[]>([]);
 const rows = computed(() => flattenPosts(payload.value?.items ?? [], expanded.value, expandAll.value));
 const { selected, all, toggle, clear, isSelected } = useSelection(() => rows.value.map((row) => row.id));
 const selectedPosts = computed(() => rows.value.filter((row) => selected.value.includes(row.id)));
+
+// The bulk actions other plugins add to WordPress's list. Their columns come with the rows.
+const extensions = useListExtensions({ list: 'posts', type: screen.postType.name }, () => rows.value.map((row) => row.id), {
+	columns: false,
+	onDone: () => {
+		clear();
+		void list.refetch();
+	},
+});
 
 const batchOpen = ref(false);
 const quickOpen = ref(false);
@@ -271,6 +282,7 @@ const STATUS_DOTS: Record<string, string> = { publish: 'fd:bg-success-500', futu
 							<Button variant="outline" size="sm" icon="edit" class="fd:max-sm:min-h-11" @click="batchOpen = true">{{ __('Edit') }}</Button>
 							<Button variant="outline" size="sm" icon="check-circle" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="runBulk(selectedPosts, publish, __('Items published'))">{{ __('Publish') }}</Button>
 							<Button variant="outline" size="sm" icon="copy" class="fd:max-sm:min-h-11" :loading="bulk.isLoading.value" @click="runBulk(selectedPosts, duplicate, __('Items duplicated'))">{{ __('Duplicate') }}</Button>
+							<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 							<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" @click="askThenRemove(selectedPosts)">{{ __('Delete') }}</Button>
 						</BulkBar>
 

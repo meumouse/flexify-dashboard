@@ -324,6 +324,7 @@ Cada regra é uma função pura que roda duas vezes: sobre violações escritas 
 | API de cartões do painel | [docs/dashboard-card-api.md](docs/dashboard-card-api.md) |
 | WooCommerce | [docs/woocommerce.md](docs/woocommerce.md) |
 | WordPress (telas do núcleo) | [docs/wordpress.md](docs/wordpress.md) |
+| Ganchos do WordPress e do WooCommerce nas telas | [docs/mapeamento-hooks.md](docs/mapeamento-hooks.md) |
 | Plano de padronização | [docs/planejamento-padronizacao-ui-api.md](docs/planejamento-padronizacao-ui-api.md) |
 | Navegação sem recarregar (concluído) | [docs/planejamento-spa.md](docs/planejamento-spa.md) |
 | Plano da 2.1.0 em Vue (concluído) | [docs/planejamento-frontend-vue.md](docs/planejamento-frontend-vue.md) |

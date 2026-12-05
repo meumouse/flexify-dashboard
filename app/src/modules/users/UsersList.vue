@@ -3,16 +3,19 @@ import { computed, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { __, sprintf } from '@/core/i18n';
 import { htmlToText } from '@/core/html';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { useToasts } from '@/composables/useToasts';
 import { exportUsersToCSV } from '@/shared/exportUsersToCSV.js';
 import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
 import Badge from '@/ui/Badge.vue';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Pagination from '@/ui/Pagination.vue';
 import Select from '@/ui/Select.vue';
@@ -60,6 +63,14 @@ const deleting = ref<number[]>([]);
 const rows = computed(() => users.data.value?.items ?? []);
 const total = computed(() => users.data.value?.total ?? 0);
 const roleList = computed(() => roles.data.value ?? []);
+
+// What other plugins add to WordPress's list of users.
+const extensions = useListExtensions({ list: 'users' }, () => rows.value.map((user) => user.id), {
+	onDone: () => {
+		selected.value = [];
+		refresh();
+	},
+});
 const roleName = (slug: string) => roleList.value.find((role) => role.slug === slug)?.name ?? slug;
 const filtered = computed(() => filters.value.search !== '' || filters.value.role !== 'all');
 
@@ -107,6 +118,7 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'email', label: __('Email'), hideOnMobile: true },
 	{ key: 'roles', label: __('Roles') },
 	{ key: 'registered_date', label: __('Registered'), hideOnMobile: true },
+	...extensions.columns.value.map<TableColumn>((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
 
@@ -169,6 +181,7 @@ function exportPage(): void {
 				<span class="fd:text-theme-sm fd:text-ui-muted" aria-live="polite">{{ sprintf(__('%d selected'), selected.length) }}</span>
 				<div class="fd:flex fd:gap-2 fd:sm:ms-auto">
 					<Button variant="outline" size="sm" icon="edit" class="fd:max-sm:h-11" @click="bulkOpen = true">{{ __('Edit') }}</Button>
+					<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 					<Button variant="outline" size="sm" icon="trash" class="fd:text-ui-danger fd:max-sm:h-11" @click="askDelete(selected)">{{ __('Delete') }}</Button>
 				</div>
 			</template>
@@ -201,6 +214,9 @@ function exportPage(): void {
 				</template>
 				<template #cell-registered_date="{ row }">
 					<span class="fd:whitespace-nowrap fd:text-theme-sm">{{ formatDate(row.registered_date) }}</span>
+				</template>
+				<template v-for="column in extensions.columns.value" #[`cell-${column.slot}`]="{ row }">
+					<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
 				</template>
 				<template #cell-actions="{ row }">
 					<span class="fd:flex fd:justify-end">

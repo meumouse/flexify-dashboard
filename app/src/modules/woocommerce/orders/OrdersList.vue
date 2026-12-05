@@ -16,15 +16,17 @@ import IconButton from '@/ui/IconButton.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Segmented from '@/ui/Segmented.vue';
 import Select from '@/ui/Select.vue';
-import Skeleton from '@/ui/Skeleton.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
 import Tabs from '@/ui/Tabs.vue';
 import type { Order } from '@/shared/woo/types';
 import { activeOrderFilters, cleanOrderFilters, orderFilterDefaults, orderFilterKey, orderFilterParams } from '@/shared/woo/orderFilters';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
+import { EXTENSION_COLUMN, useListExtensions } from '@/composables/useListExtensions';
 import ListPanel, { type ActiveFilter } from '../components/ListPanel.vue';
 import SearchField from '../components/SearchField.vue';
 import StatStrip, { type StatItem } from '../components/StatStrip.vue';
-import { useOrderColumns, useOrders, useOrdersBulk, useOrdersSummary } from '../queries';
+import { orderKeys, useOrders, useOrdersBulk, useOrdersSummary } from '../queries';
 import { useRouteFilters } from '../shared/routeFilters';
 import { useHiddenColumns } from '../shared/useHiddenColumns';
 import { useWooStore } from '../store';
@@ -65,7 +67,6 @@ const POLL_INTERVAL = 60_000;
 /** Columns the user may hide; the order and its customer always show. */
 const TOGGLEABLE_COLUMNS = ['status', 'items', 'total', 'payment', 'shipping', 'date'];
 /** What the table calls a column another plugin added: its key is the plugin's to choose, and one called `status` would take our cell. */
-const PLUGIN_COLUMN = 'plugin-';
 
 const woo = useWooStore();
 const router = useRouter();
@@ -74,7 +75,7 @@ const toasts = useToasts();
 const { price, classicUrl, statusItems, statusLabel, statusTone } = useOrderHelpers();
 const extensionFilters = cleanOrderFilters(woo.data.order_filters);
 const { filters, setFilters } = useRouteFilters<Filters>({ ...DEFAULT_FILTERS, ...orderFilterDefaults(extensionFilters) });
-const { hidden, toggle: toggleColumn } = useHiddenColumns('fd-orders-hidden-columns', (key) => TOGGLEABLE_COLUMNS.includes(key) || key.startsWith(PLUGIN_COLUMN));
+const { hidden, toggle: toggleColumn } = useHiddenColumns('fd-orders-hidden-columns', (key) => TOGGLEABLE_COLUMNS.includes(key) || key.startsWith(EXTENSION_COLUMN));
 
 const selected = ref<number[]>([]);
 const preview = ref<Order | null>(null);
@@ -121,7 +122,7 @@ const bulk = useOrdersBulk();
 
 const rows = computed(() => orders.data.value?.items ?? []);
 // The board has no columns to add to.
-const pluginColumns = useOrderColumns(() => (board.value ? [] : rows.value.map((order) => order.id)));
+const extensions = useListExtensions({ list: 'orders' }, () => (board.value ? [] : rows.value.map((order) => order.id)), { rootKey: orderKeys.ordersRoot, onDone: refresh });
 const summary = computed(() => summaryQuery.data.value);
 const isTrash = computed(() => filters.value.status === 'trash');
 const firstLoad = computed(() => orders.isPending.value);
@@ -165,7 +166,7 @@ function refresh(): void {
 	selected.value = [];
 	void orders.refetch();
 	void summaryQuery.refetch();
-	void pluginColumns.refetch();
+	extensions.refetch();
 }
 
 function showNewOrders(): void {
@@ -317,9 +318,7 @@ function exportCsv(): void {
 }
 
 /** The columns other plugins added to WooCommerce's list. */
-const extraColumns = computed(() => (pluginColumns.data.value?.columns ?? []).map((column) => ({ ...column, slot: `${PLUGIN_COLUMN}${column.key}` })));
-
-const extraCell = (order: Order, key: string) => pluginColumns.data.value?.cells[order.id]?.[key];
+const extraColumns = extensions.columns;
 
 const allColumns = computed<TableColumn[]>(() => [
 	{ key: 'select', label: __('Select'), srOnly: true },
@@ -339,7 +338,7 @@ const columns = computed(() => allColumns.value.filter((column) => !hidden.value
 
 const columnItems = computed<DropdownItem[]>(() =>
 	allColumns.value
-		.filter((column) => TOGGLEABLE_COLUMNS.includes(column.key) || column.key.startsWith(PLUGIN_COLUMN))
+		.filter((column) => TOGGLEABLE_COLUMNS.includes(column.key) || column.key.startsWith(EXTENSION_COLUMN))
 		.map((column) => ({ id: column.key, label: column.label, icon: hidden.value.includes(column.key) ? 'minus' : 'check' })),
 );
 
@@ -542,6 +541,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 							<Button size="sm" variant="outline" icon-end="chevron-down" :loading="bulk.isLoading.value" v-bind="attrs" @click="toggle">{{ __('Change status') }}</Button>
 						</template>
 					</Dropdown>
+					<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 					<Button size="sm" variant="outline" icon="arrow-in-down-square-half" @click="exportCsv">{{ __('Export CSV') }}</Button>
 					<Button v-if="woo.can('delete_shop_orders')" size="sm" variant="danger" icon="trash" @click="confirmDelete('trash')">{{ __('Trash') }}</Button>
 				</template>
@@ -600,11 +600,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 						</span>
 					</template>
 					<template v-for="column in extraColumns" #[`cell-${column.slot}`]="{ row }">
-						<!-- eslint-disable-next-line vue/no-v-html -- cut down by wp_kses on the server (WooCommerceOrderColumns) -->
-						<span v-if="extraCell(row, column.key)" class="fd:block fd:text-theme-sm fd:[&_a]:text-ui-primary fd:[&_a]:underline" :data-order-column="column.key" v-html="extraCell(row, column.key)" />
-						<!-- A page that just arrived still waits for its cells. -->
-						<Skeleton v-else-if="extraCell(row, column.key) === undefined && pluginColumns.isLoading.value" />
-						<span v-else aria-hidden="true">—</span>
+						<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
 					</template>
 					<template #cell-date="{ row }">
 						<time :datetime="row.date_created" :title="formatDate(row.date_created, true)" class="fd:whitespace-nowrap">{{ relativeDate(row.date_created) }}</time>

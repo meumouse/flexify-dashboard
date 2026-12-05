@@ -20,7 +20,7 @@ export interface TaxonomyScreen {
 	posts_url: string;
 	query_var: string;
 	/** What plugins add to the native screen that is not drawn here. */
-	plugin_extras: { fields: boolean; columns: string[] };
+	plugin_extras: { fields: boolean };
 }
 
 const EMPTY: TaxonomyScreen = {
@@ -33,7 +33,7 @@ const EMPTY: TaxonomyScreen = {
 	public: false,
 	posts_url: '',
 	query_var: '',
-	plugin_extras: { fields: false, columns: [] },
+	plugin_extras: { fields: false },
 };
 
 /** The taxonomy of this page. */

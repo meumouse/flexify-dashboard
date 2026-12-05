@@ -23,7 +23,10 @@ import ListPanel, { type ActiveFilter } from '../components/ListPanel.vue';
 import SearchField from '../components/SearchField.vue';
 import StatStrip, { type StatItem } from '../components/StatStrip.vue';
 import Thumb from '../components/Thumb.vue';
-import { useBrands, useCategories, useDuplicateProduct, useProducts, useProductsBulk, useProductsSummary, useTags, useUpdateProduct } from '../queries';
+import { useBrands, useCategories, useDuplicateProduct, useProducts, useProductsBulk, useProductsSummary, useTags, useUpdateProduct, wooKeys } from '../queries';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
+import { EXTENSION_COLUMN, useListExtensions } from '@/composables/useListExtensions';
 import { useRouteFilters } from '../shared/routeFilters';
 import { useHiddenColumns } from '../shared/useHiddenColumns';
 import { useWooStore } from '../store';
@@ -66,7 +69,7 @@ const confirm = useConfirm();
 const toasts = useToasts();
 
 const { filters, setFilters } = useRouteFilters(DEFAULT_FILTERS);
-const { hidden, toggle } = useHiddenColumns('fd-products-hidden-columns', TOGGLEABLE_COLUMNS);
+const { hidden, toggle } = useHiddenColumns('fd-products-hidden-columns', (key) => TOGGLEABLE_COLUMNS.includes(key) || key.startsWith(EXTENSION_COLUMN));
 
 const selected = ref<number[]>([]);
 const quickEdit = ref<Product | null>(null);
@@ -86,6 +89,8 @@ const duplicate = useDuplicateProduct();
 const updateProduct = useUpdateProduct();
 
 const rows = computed(() => products.data.value?.items ?? []);
+// What other plugins add to WooCommerce's list of products.
+const extensions = useListExtensions({ list: 'products' }, () => rows.value.map((product) => product.id), { rootKey: wooKeys.productsRoot, onDone: refresh });
 const summary = computed(() => summaryQuery.data.value);
 const categories = computed(() => categoriesQuery.data.value ?? []);
 const categoryChoices = computed(() => categoryOptions(categories.value));
@@ -111,6 +116,7 @@ function refresh(): void {
 	selected.value = [];
 	void products.refetch();
 	void summaryQuery.refetch();
+	extensions.refetch();
 }
 
 const statusTabs = computed(() => {
@@ -251,6 +257,7 @@ const allColumns = computed<TableColumn[]>(() => [
 	{ key: 'price', label: __('Price') },
 	{ key: 'stock', label: __('Stock') },
 	{ key: 'status', label: __('Status') },
+	...extensions.columns.value.map<TableColumn>((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'date', label: __('Date'), hideOnMobile: true },
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
@@ -259,7 +266,7 @@ const columns = computed(() => allColumns.value.filter((column) => !hidden.value
 
 const columnItems = computed<DropdownItem[]>(() =>
 	allColumns.value
-		.filter((column) => TOGGLEABLE_COLUMNS.includes(column.key))
+		.filter((column) => TOGGLEABLE_COLUMNS.includes(column.key) || column.key.startsWith(EXTENSION_COLUMN))
 		.map((column) => ({ id: column.key, label: column.label, icon: hidden.value.includes(column.key) ? 'minus' : 'check' })),
 );
 
@@ -467,6 +474,7 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 							<Button size="sm" variant="outline" icon-end="chevron-down" v-bind="attrs" @click="open">{{ __('More') }}</Button>
 						</template>
 					</Dropdown>
+					<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 					<Button v-if="woo.can('delete_products')" size="sm" variant="danger" icon="trash" @click="confirmBulk('trash')">{{ __('Trash') }}</Button>
 				</template>
 			</template>
@@ -520,6 +528,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				</template>
 				<template #cell-status="{ row }">
 					<Badge :tone="badges[row.status]?.tone ?? 'neutral'">{{ badges[row.status]?.label ?? row.status }}</Badge>
+				</template>
+				<template v-for="column in extensions.columns.value" #[`cell-${column.slot}`]="{ row }">
+					<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
 				</template>
 				<template #cell-date="{ row }">
 					<span class="fd:whitespace-nowrap">{{ formatDate(row.date_created) }}</span>

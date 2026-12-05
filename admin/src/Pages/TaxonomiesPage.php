@@ -225,26 +225,15 @@ class TaxonomiesPage extends ModernScreen {
 
 	/**
 	 * What plugins add to the native screen that the panel cannot draw: form fields echoed by a
-	 * hook, and columns whose cells are markup.
+	 * hook. The columns they add are drawn by the list (`Rest\ListExtensions`).
 	 *
 	 * @since 2.1.0
 	 * @param WP_Taxonomy $taxonomy Taxonomy.
-	 * @return array { @type bool $fields Whether a plugin adds form fields. @type string[] $columns Titles of added columns. }
+	 * @return array { @type bool $fields Whether a plugin adds form fields. }
 	 */
 	private static function get_plugin_extras( WP_Taxonomy $taxonomy ) {
-		$native = array( 'cb', 'name', 'description', 'slug', 'posts', 'links' );
-		$columns = array();
-
-		/** This filter is documented in wp-admin/includes/class-wp-list-table.php */
-		foreach ( (array) apply_filters( "manage_edit-{$taxonomy->name}_columns", array() ) as $key => $title ) {
-			if ( ! in_array( $key, $native, true ) && '' !== trim( wp_strip_all_tags( (string) $title ) ) ) {
-				$columns[] = wp_strip_all_tags( (string) $title );
-			}
-		}
-
 		return array(
-			'fields'  => has_action( "{$taxonomy->name}_add_form_fields" ) || has_action( "{$taxonomy->name}_edit_form_fields" ) || has_action( "{$taxonomy->name}_edit_form" ),
-			'columns' => $columns,
+			'fields' => has_action( "{$taxonomy->name}_add_form_fields" ) || has_action( "{$taxonomy->name}_edit_form_fields" ) || has_action( "{$taxonomy->name}_edit_form" ),
 		);
 	}
 

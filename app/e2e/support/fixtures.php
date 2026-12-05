@@ -1153,6 +1153,8 @@ function flexify_dashboard_e2e_order_extras( string $mode, int $order_id = 0, in
 			wp_delete_file( $file );
 		}
 
+		delete_option( 'flexify_dashboard_e2e_runs' );
+
 		$was = get_option( $backup, null );
 
 		if ( null !== $was ) {
@@ -1194,13 +1196,18 @@ add_action( 'rest_api_init', function () {
 
 // A column in WooCommerce's orders list, registered as extensions do: in an admin request only.
 if ( is_admin() ) {
-	$add_column = fn( $columns ) => $columns + array( 'e2e_erp' => 'E2E ERP' );
+	$add_column = fn( $columns ) => $columns + array( 'e2e_erp' => 'E2E ERP', 'e2e_runs' => 'E2E Runs' );
 	$draw_column = function ( $column, $order ) {
-		if ( 'e2e_erp' === $column ) {
-			$id = is_object( $order ) ? $order->get_id() : $order;
+		$id = is_object( $order ) ? $order->get_id() : $order;
 
+		if ( 'e2e_erp' === $column ) {
 			// The badge is what the list keeps; the handler, the script and the button are not.
 			echo '<span style="padding:2px 8px;color:#fff;background:#0a6b2a" onclick="window.e2eLeak = 1">ERP ' . (int) $id . '</span><script>window.e2eLeak = 1</script><button type="button">Send</button>';
+		}
+
+		// How many times the bulk action below was run on the order.
+		if ( 'e2e_runs' === $column ) {
+			echo 'Runs ' . (int) ( get_option( 'flexify_dashboard_e2e_runs', array() )[ (int) $id ] ?? 0 );
 		}
 	};
 
@@ -1208,6 +1215,37 @@ if ( is_admin() ) {
 	add_filter( 'manage_edit-shop_order_columns', $add_column );
 	add_action( 'manage_woocommerce_page_wc-orders_custom_column', $draw_column, 10, 2 );
 	add_action( 'manage_shop_order_posts_custom_column', $draw_column, 10, 2 );
+
+	// A bulk action in the same list, registered and handled by the hooks of the native one.
+	$add_action = fn( $actions ) => $actions + array( 'e2e_send' => 'E2E Send to ERP' );
+	$run_action = function ( $redirect, $action, $ids ) {
+		if ( 'e2e_send' === $action ) {
+			$runs = (array) get_option( 'flexify_dashboard_e2e_runs', array() );
+
+			foreach ( (array) $ids as $id ) {
+				$runs[ (int) $id ] = (int) ( $runs[ (int) $id ] ?? 0 ) + 1;
+			}
+
+			update_option( 'flexify_dashboard_e2e_runs', $runs, false );
+		}
+
+		return $redirect;
+	};
+
+	add_filter( 'bulk_actions-woocommerce_page_wc-orders', $add_action );
+	add_filter( 'bulk_actions-edit-shop_order', $add_action );
+	add_filter( 'handle_bulk_actions-woocommerce_page_wc-orders', $run_action, 10, 3 );
+	add_filter( 'handle_bulk_actions-edit-shop_order', $run_action, 10, 3 );
+
+	// A column in WooCommerce's products list and one in WordPress's users list.
+	add_filter( 'manage_edit-product_columns', fn( $columns ) => $columns + array( 'e2e_stockist' => 'E2E Stockist' ) );
+	add_action( 'manage_product_posts_custom_column', function ( $column, $id ) {
+		if ( 'e2e_stockist' === $column ) {
+			echo 'Stockist ' . (int) $id;
+		}
+	}, 10, 2 );
+	add_filter( 'manage_users_columns', fn( $columns ) => $columns + array( 'e2e_tier' => 'E2E Tier' ) );
+	add_filter( 'manage_users_custom_column', fn( $value, $column, $id ) => 'e2e_tier' === $column ? 'Tier ' . (int) $id : $value, 10, 3 );
 }
 
 add_filter( 'flexify-dashboard/woocommerce/order-panels', function ( $panels, $order ) {

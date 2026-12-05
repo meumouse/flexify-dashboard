@@ -5,9 +5,10 @@ import { wooActive, wp } from './support/wp';
 /**
  * What an order shows from WooCommerce's newer features (Vue): the additional fields of the block
  * checkout an extension registered, the cost of goods with the margin, the customer history and the
- * order attribution, and an extension's order panel; and, in the list, the column an extension adds
- * to WooCommerce's orders list. The fixture registers the field, the panel and the column, fills the
- * processing order and turns cost of goods on for the run.
+ * order attribution, and an extension's order panel; and, in the lists, what an extension adds with
+ * the hooks of the native ones: columns in orders, products and users, and a bulk action in orders.
+ * The fixture registers the field, the panel, the columns and the action, fills the processing
+ * order and turns cost of goods on for the run.
  */
 
 const ROOT = '#fd-orders-page';
@@ -15,7 +16,7 @@ const ROOT = '#fd-orders-page';
 interface WooData {
 	products: { simple: number };
 	orders: { processing: number };
-	paths: { orders: string };
+	paths: { orders: string; products: string };
 }
 
 let data: WooData;
@@ -79,14 +80,14 @@ test.describe('with WooCommerce', () => {
 		await openAdmin(page, data.paths.orders);
 
 		// The table and the phone's cards are both in the page; only one of them shows.
-		const cells = page.locator(`${ROOT} [data-order-column="e2e_erp"]:visible`);
+		const cells = page.locator(`${ROOT} [data-extension-column="e2e_erp"]:visible`);
 
 		await expect(page.locator(ROOT).getByText('E2E ERP').locator('visible=true').first()).toBeVisible();
 		await expect(cells.first()).toHaveText(/^ERP \d+$/);
 		await expect(cells.first().locator('span')).toHaveCSS('background-color', 'rgb(10, 107, 42)');
 
 		// What the extension printed besides formatting did not come along.
-		await expect(page.locator(`${ROOT} [data-order-column="e2e_erp"] button`)).toHaveCount(0);
+		await expect(page.locator(`${ROOT} [data-extension-column="e2e_erp"] button`)).toHaveCount(0);
 		await cells.first().click();
 		expect(await page.evaluate(() => (window as unknown as { e2eLeak?: number }).e2eLeak)).toBeUndefined();
 
@@ -99,8 +100,45 @@ test.describe('with WooCommerce', () => {
 		await expect(cells).toHaveCount(0);
 
 		await page.reload();
-		await expect(page.locator(`${ROOT} [data-order-column]:visible`).first()).toBeVisible();
+		await expect(page.locator(`${ROOT} [data-extension-column]:visible`).first()).toBeVisible();
 		await expect(cells).toHaveCount(0);
+
+		expect(errors).toEqual([]);
+	});
+
+	test("the list runs the bulk action an extension added to WooCommerce's orders list", async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, data.paths.orders);
+
+		// The fixture's column counts the runs on each order, so the action is seen by its effect.
+		const runs = page.locator(`${ROOT} [data-extension-column="e2e_runs"]:visible`).first();
+
+		await expect(runs).toHaveText(/^Runs \d+$/);
+
+		const before = Number((await runs.textContent())?.replace(/\D/g, ''));
+
+		await page.locator(ROOT).getByRole('checkbox', { name: /^Select order #/ }).locator('visible=true').first().check();
+		await page.locator(ROOT).getByRole('button', { name: 'More actions' }).click();
+		await page.getByRole('menuitem', { name: 'E2E Send to ERP' }).click();
+
+		await expect(page.locator('[data-fd-component="toast"]').filter({ hasText: 'Applied to 1 item' })).toBeVisible();
+		await expect(runs).toHaveText(`Runs ${before + 1}`);
+
+		await expectNoHorizontalScroll(page);
+		expect(errors).toEqual([]);
+	});
+
+	test('the products and the users lists show the columns extensions added to the native ones', async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, data.paths.products);
+		await expect(page.locator('[data-extension-column="e2e_stockist"]:visible').first()).toHaveText(/^Stockist \d+$/);
+		await expectNoHorizontalScroll(page);
+
+		await openAdmin(page, 'users.php');
+		await expect(page.locator('[data-extension-column="e2e_tier"]:visible').first()).toHaveText(/^Tier \d+$/);
+		await expectNoHorizontalScroll(page);
 
 		expect(errors).toEqual([]);
 	});

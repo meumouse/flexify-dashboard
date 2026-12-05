@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryCache, type EntryKey } from '@pinia/colada';
 import { toValue, type MaybeRefOrGetter } from 'vue';
-import { useApi, useNamespace } from '@/core/api';
+import { useNamespace } from '@/core/api';
 import { errorMessage } from '@/core/errors';
 import { useToasts } from '@/composables/useToasts';
-import { useSessionStore } from '@/stores/session';
 import type {
 	Attribute,
 	BulkResult,
@@ -22,7 +21,6 @@ import type {
 } from '@/shared/woo/types';
 import { cleanParams, fetchAll, useWooApi, withQuery } from './api';
 import { refreshQueries } from '@/core/queries';
-import { buildOrderColumnsUrl, readOrderColumns, type OrderColumns } from './orders/orderColumns';
 
 /**
  * Server data of the WooCommerce screens, cached by Pinia Colada.
@@ -377,25 +375,6 @@ export function useOrders(params: MaybeRefOrGetter<Record<string, unknown>>) {
 	return useQuery<ListPage<Order>>({
 		key: () => orderKeys.orders(current()),
 		query: () => wc.requestPage<Order>(withQuery('orders', { ...current(), _fields: ORDER_FIELDS })),
-		placeholderData: (previous) => previous,
-	});
-}
-
-/**
- * The columns other plugins add to WooCommerce's orders list, with their cells for the given orders
- * (see `buildOrderColumnsUrl`). The key sits under the orders root, so whatever refreshes the orders
- * refreshes these too.
- *
- * @param ids The orders on screen; with none, nothing is asked.
- */
-export function useOrderColumns(ids: MaybeRefOrGetter<number[]>) {
-	const { wp } = useApi();
-	const session = useSessionStore();
-
-	return useQuery<OrderColumns>({
-		key: () => [...orderKeys.ordersRoot, 'columns', toValue(ids).join(',')],
-		enabled: () => toValue(ids).length > 0,
-		query: async () => readOrderColumns(await wp.requestUrl<unknown>('GET', buildOrderColumnsUrl(session.urls.admin, session.rest.nonce, toValue(ids)))),
 		placeholderData: (previous) => previous,
 	});
 }

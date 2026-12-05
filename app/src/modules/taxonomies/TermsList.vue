@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { useRouteFilters } from '@/composables/useRouteFilters';
 import { useSearchDraft } from '@/composables/useSearchDraft';
 import { useSelection } from '@/composables/useSelection';
@@ -11,11 +12,13 @@ import BulkBar from '@/modules/posts/BulkBar.vue';
 import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { flattenTree, searchTerms, type Term, type TermRow } from '@/shared/wp/termTree';
 import Badge from '@/ui/Badge.vue';
+import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
 import Link from '@/ui/Link.vue';
@@ -76,6 +79,14 @@ const source = computed(() => (screen.hierarchical ? whole : paged));
 const deletable = (term: Term) => screen.can.delete && term.id !== screen.default_term;
 const { selected, all, toggle, clear, isSelected } = useSelection(() => rows.value.filter(deletable).map((row) => row.id));
 
+// What other plugins add to WordPress's list of the terms of this taxonomy.
+const extensions = useListExtensions({ list: 'terms', type: screen.name }, () => rows.value.map((row) => row.id), {
+	onDone: () => {
+		clear();
+		void source.value.refetch();
+	},
+});
+
 function apply(patch: Partial<typeof DEFAULTS>): void {
 	clear();
 	setFilters({ ...patch, page: patch.page ?? 1 });
@@ -101,6 +112,7 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'description', label: __('Description'), hideOnMobile: true },
 	{ key: 'slug', label: __('Slug'), hideOnMobile: true },
 	{ key: 'count', label: __('Count') },
+	...extensions.columns.value.map<TableColumn>((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
 
@@ -147,7 +159,7 @@ function onRowAction(term: Term, id: string): void {
 	}
 }
 
-const extras = computed(() => [...(screen.plugin_extras.fields ? [__('fields in the form')] : []), ...screen.plugin_extras.columns]);
+const extras = computed(() => (screen.plugin_extras.fields ? [__('fields in the form')] : []));
 </script>
 
 <template>
@@ -171,6 +183,7 @@ const extras = computed(() => [...(screen.plugin_extras.fields ? [__('fields in 
 			</div>
 
 			<BulkBar v-if="selected.length" :count="selected.length" @clear="clear">
+				<BulkActionsMenu :actions="extensions.bulkActions.value" :loading="extensions.isRunning.value" @select="extensions.run($event, selected)" />
 				<Button variant="danger" size="sm" icon="trash" class="fd:max-sm:min-h-11" :loading="remove.isLoading.value" @click="askThenRemove(selected)">{{ __('Delete') }}</Button>
 			</BulkBar>
 
@@ -203,6 +216,9 @@ const extras = computed(() => [...(screen.plugin_extras.fields ? [__('fields in 
 				<template #cell-count="{ row }">
 					<a v-if="row.count && postsWithTerm(screen, row.slug)" :href="postsWithTerm(screen, row.slug)" class="fd:text-theme-sm fd:text-ui-primary fd:hover:underline">{{ row.count }}</a>
 					<span v-else class="fd:text-theme-sm fd:text-ui-muted">{{ row.count }}</span>
+				</template>
+				<template v-for="column in extensions.columns.value" #[`cell-${column.slot}`]="{ row }">
+					<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
 				</template>
 				<template #cell-actions="{ row }">
 					<Dropdown v-if="rowItems(row).length" :items="rowItems(row)" :label="sprintf(__('Actions for %s'), row.name)" sheet @select="(id: string) => onRowAction(row, id)">

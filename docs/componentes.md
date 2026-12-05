@@ -49,6 +49,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `IconButton` | `icon`, `label`, `variant`, `size`, `round`, `tooltip` | `label` é o nome acessível e o tooltip. |
 | `Link` | `to` / `href`, `target`, `muted` | |
 | `Dropdown` | `items` (`DropdownItem`), `label`, `icon`, `align`, `width`, `sheet` | Menu em `popover` com setas, Home/End. Item com `tone` ganha um ponto da cor do status antes do rótulo. Slot `trigger` para o próprio botão; `sheet` vira painel de baixo no celular. |
+| `BulkActionsMenu` | `actions` (`{ id, label }`), `loading`; evento `select` | O menu *Mais ações* de uma lista: as ações em massa que ela não escreveu, registradas por outros plugins. Não desenha nada quando não há nenhuma. |
 | `Popover` | `v-model:open`, `align`, `placement`, `width`, `role`, `label`, `sheet` | Para conteúdo que não é menu. |
 | `Tabs` | `v-model`, `tabs`, `variant`, `stretch`, `label` | Navegação por setas. |
 | `NavMenu`, `NavItem` | `items`, `activeId`, `orientation`, `variant`, `groups` | Usados pela casca. |
@@ -66,6 +67,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Section` | `title`, `description`; slot `actions` | `h2`. |
 | `Card` | `title`, `description`, `flush`, `tag`; slots `actions`, `footer` | `h3`. |
 | `Table` | `columns` (`TableColumn`), `rows`, `rowKey`, `loading`, `caption`, `error`; slots `cell-<key>`, `empty` | Tabela de verdade a partir de `@3xl` do contêiner; abaixo disso, lista de cartões (`hideOnMobile` tira uma coluna do cartão). `error` diz por que as linhas não vieram, e sem linhas toma o lugar do estado vazio. |
+| `ExtensionCell` | `column`, `html`, `loading` | A célula que outro plugin imprimiu numa coluna que ele acrescentou à lista: HTML já reduzido pelo servidor, esqueleto enquanto não chega, travessão quando vazia. |
 | `List` | `items`, `divided`; slot `item` | |
 | `DescriptionList` | `items`, `columns` | Pares rótulo/valor de um detalhe. |
 | `Timeline` | `items`; slot `item` | |
@@ -111,6 +113,7 @@ Comportamentos reaproveitáveis, em `app/src/composables`:
 | `useGoBack()` | Volta para a lista de onde se veio, ou para `fallback` quando a página abriu direto no detalhe. |
 | `useUnsavedChanges(dirty, { message, confirmRouteLeave })` | Pergunta antes de perder uma edição: ao sair da página e, por padrão, ao trocar de rota. |
 | `useSelection(visible)` | Linhas marcadas para ação em massa, entre as visíveis. |
+| `useListExtensions({ list, type }, ids, { rootKey, columns, onDone })` | O que outros plugins acrescentam à lista nativa: `columns`, `cell(id, key)`, `bulkActions` e `run(id, ids)`. Desenhe com `ExtensionCell` e `BulkActionsMenu`. Veja [wordpress.md](wordpress.md#o-que-outros-plugins-acrescentam-às-listas). |
 | `useSearchDraft(read, write)` | Caixa de busca que escreve no filtro depois da pausa e segue o filtro quando ele muda por fora. |
 | `useMediaQuery`, `useModalDialog`, `useAnchoredPopover`, `useTypingFocus` | Peças dos componentes do kit. |
 

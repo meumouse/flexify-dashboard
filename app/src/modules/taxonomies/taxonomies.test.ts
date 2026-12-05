@@ -18,7 +18,7 @@ const categories: TaxonomyScreen = {
 	public: true,
 	posts_url: 'https://site.test/wp-admin/edit.php?post_type=post',
 	query_var: 'category_name',
-	plugin_extras: { fields: false, columns: [] },
+	plugin_extras: { fields: false },
 };
 
 const print = (screen: TaxonomyScreen) =>
@@ -95,12 +95,12 @@ describe('taxonomy screen', () => {
 
 	it('names what plugins add to the native screen', async () => {
 		stubFetch(() => [], 0);
-		print({ ...categories, plugin_extras: { fields: true, columns: ['SEO score'] } });
+		print({ ...categories, plugin_extras: { fields: true } });
 		await mountScreen(TaxonomyApp, routes);
 
 		const notice = document.querySelector('[data-testid="plugin-extras"]')!;
 
-		expect(notice.textContent).toContain('SEO score');
+		expect(notice.textContent).toContain('fields in the form');
 		expect(notice.querySelector('a')?.getAttribute('href')).toContain('fd_classic=1');
 	});
 });

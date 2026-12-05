@@ -199,14 +199,13 @@ Com o PixelYourSite (edição gratuita) ativo, `Integrations\PixelYourSite` traz
 
 Cada peça respeita a capacidade que o PYS pede (`manage_pys_reports`, `manage_pys`) e o interruptor da superfície equivalente nas configurações do PYS (widget do painel, lista de pedidos, página do pedido). As rotas ficam em `flexify-dashboard/v1/pixelyoursite/` (`summary`, `audit`, `sources`, `summary-email`). O desenho e as decisões estão em [planejamento-pixelyoursite.md](planejamento-pixelyoursite.md).
 
-#### Colunas de extensões na lista de pedidos
+#### Colunas e ações em massa de extensões nas listas
 
-A lista de pedidos mostra as colunas que outros plugins acrescentam à lista do WooCommerce (o estado no ERP, o código de rastreio), sem que a extensão precise fazer nada: valem os ganchos da própria lista — `manage_woocommerce_page_wc-orders_columns` e `manage_woocommerce_page_wc-orders_custom_column` (ou `woocommerce_shop_order_list_table_columns` e `woocommerce_shop_order_list_table_custom_column`) com HPOS, `manage_edit-shop_order_columns` e `manage_shop_order_posts_custom_column` sem ele.
+As listas de pedidos, assinaturas e produtos mostram as colunas que outros plugins acrescentam à lista do WooCommerce (o estado no ERP, o código de rastreio) e oferecem as ações em massa que eles registram, sem que a extensão precise fazer nada: valem os ganchos da própria lista. A peça é a mesma das listas do WordPress, e os ganchos de cada lista, o que a célula guarda e o que fica de fora estão em [wordpress.md](wordpress.md#o-que-outros-plugins-acrescentam-às-listas).
 
-- **Não é rota REST**, pelo motivo da seção 1 do AGENTS.md: as extensões registram esses ganchos em classes que só carregam com `is_admin()`. Quem responde é uma página do admin que devolve só JSON (`Rest\WooCommerceOrderColumns`), pedida com os ids dos pedidos na tela, depois que a lista chega.
-- **O que a célula guarda:** o que a extensão imprimiu, reduzido no servidor (`wp_kses`) a formatação, links e imagens — `style` fica, porque é com ele que as extensões desenham os badges. Script, botão e campo saem: o script que os ligaria não está na tela.
-- **Colunas que a lista já desenha** não se repetem: as do próprio WooCommerce e a relação com assinatura (`subscription_relationship`), que é o badge sob o número do pedido.
-- As colunas entram antes da data e podem ser ocultadas em *Colunas visíveis*, junto com as nossas; a escolha fica no navegador.
+- **Colunas que a lista já desenha** não se repetem: as do próprio WooCommerce e, em pedidos, a relação com assinatura (`subscription_relationship`), que é o badge sob o número do pedido.
+- Em pedidos e produtos as colunas entram antes da data e podem ser ocultadas em *Colunas visíveis*, junto com as nossas; a escolha fica no navegador.
+- As ações em massa aparecem em *Mais ações*, ao lado das nossas.
 
 #### Boxes de extensões no pedido
 
