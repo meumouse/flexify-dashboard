@@ -2,6 +2,8 @@
 
 namespace MeuMouse\Flexify_Dashboard\Rest;
 
+use MeuMouse\Flexify_Dashboard\Integrations\SEO\Providers;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -9,6 +11,10 @@ defined('ABSPATH') || exit;
  *
  * Output SEO meta tags for singular content and adjust document title when
  * custom SEO fields are available.
+ *
+ * Silent while an SEO plugin runs: Rank Math, Yoast SEO and All in One SEO print the same tags
+ * from what they store, and a second description or canonical on the page is worse than none.
+ * The editor then edits the plugin's fields instead of these (`Integrations\SEO`).
  *
  * @since 2.0.0
  * @package MeuMouse\Flexify_Dashboard\Rest
@@ -127,7 +133,7 @@ class PostEditorSEO {
 	 * @return \WP_Post|null
 	 */
 	private static function get_current_singular_post() {
-		if ( ! is_singular() ) {
+		if ( ! is_singular() || Providers::running() ) {
 			return null;
 		}
 
