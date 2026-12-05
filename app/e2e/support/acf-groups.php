@@ -188,6 +188,29 @@ return array(
 			),
 		),
 	),
+	// The groups of a menu and of its items are located at one menu, whose id is only known once
+	// the fixture created it.
+	'menu_groups'  => function ( $menu_id ) use ( $field, $at ) {
+		return array(
+			array(
+				'key'      => 'group_fd_e2e_menu',
+				'title'    => 'E2E menu details',
+				'location' => $at( 'nav_menu', (string) $menu_id ),
+				'fields'   => array(
+					$field( 'menu_note', 'text', 'Menu note' ),
+				),
+			),
+			array(
+				'key'      => 'group_fd_e2e_menu_item',
+				'title'    => 'E2E menu item details',
+				'location' => $at( 'nav_menu_item', (string) $menu_id ),
+				'fields'   => array(
+					$field( 'item_badge', 'text', 'Badge', array( 'required' => 1 ) ),
+					$field( 'item_highlight', 'true_false', 'Highlight' ),
+				),
+			),
+		);
+	},
 	'post_types'   => array(
 		array(
 			'key'          => 'post_type_fd_e2e_book',

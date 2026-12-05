@@ -144,8 +144,6 @@ export interface AcfContext {
 	page_parent?: number;
 	/** Terms of a draft, by taxonomy. */
 	post_terms?: Record<string, number[]>;
-	nav_menu?: number;
-	depth?: number;
 }
 
 /** Types that only arrange the form: they hold no value. */

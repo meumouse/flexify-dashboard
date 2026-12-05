@@ -7,6 +7,8 @@ import { bootJson } from '@/core/boot';
 import { errorMessage } from '@/core/errors';
 import { htmlToText } from '@/core/html';
 import { __, _n, sprintf } from '@/core/i18n';
+import { AcfSections } from '@/modules/acf/lazy';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
 import { canMove, indentRow, menuChanged, moveRow, outdentRow, removeRow, toRows, type MenuRow } from '@/shared/wp/navMenu';
 import PageShell from '@/shell/PageShell.vue';
 import Badge from '@/ui/Badge.vue';
@@ -24,6 +26,7 @@ import SearchBox from '@/ui/SearchBox.vue';
 import Segmented from '@/ui/Segmented.vue';
 import Select from '@/ui/Select.vue';
 import Skeleton from '@/ui/Skeleton.vue';
+import NavMenuItemFields from './NavMenuItemFields.vue';
 import { useCandidates, useMenuItems, useMenuLocations, useMenuMutations, useMenus, type Candidate, type NavMenu } from './api';
 
 /**
@@ -75,7 +78,13 @@ watch([() => items.data.value, menuId, list], load);
 
 const stored = computed(() => list.value.find((item) => item.id === menuId.value));
 const settingsChanged = computed(() => Boolean(draft.value && stored.value && JSON.stringify({ ...draft.value, locations: [...draft.value.locations].sort() }) !== JSON.stringify({ ...stored.value, locations: [...stored.value.locations].sort() })));
-const dirty = computed(() => settingsChanged.value || menuChanged(original.value, rows.value));
+/** The menu or its rows changed: what "Save menu" stores a request at a time. */
+const menuDirty = computed(() => settingsChanged.value || menuChanged(original.value, rows.value));
+
+// The fields Advanced Custom Fields adds to the menu itself; the ones of an item are in its row.
+const acf = useAcfSection(() => (menuId.value ? { object: 'nav_menu', id: menuId.value } : null));
+
+const dirty = computed(() => menuDirty.value || acf.dirty.value);
 
 useUnsavedChanges(dirty, { confirmRouteLeave: false });
 
@@ -162,12 +171,18 @@ async function askThenDelete(): Promise<void> {
 }
 
 async function saveMenu(): Promise<void> {
-	if (!draft.value) {
+	// Nothing is stored while one of the menu's custom fields is refused.
+	if (!draft.value || !(await acf.validate())) {
 		return;
 	}
 
 	try {
-		const failed = await save.mutateAsync({ menu: draft.value, original: original.value, rows: rows.value });
+		// Only the custom fields changed: the rows are not all sent again for that.
+		const failed = menuDirty.value ? await save.mutateAsync({ menu: draft.value, original: original.value, rows: rows.value }) : 0;
+
+		if (acf.dirty.value && !(await acf.save(draft.value.id))) {
+			return;
+		}
 
 		if (failed) {
 			toasts.error(sprintf(_n('%d item could not be saved.', '%d items could not be saved.', failed), failed));
@@ -280,6 +295,7 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 										<FormField :label="__('Title attribute')"><Input v-model="row.attr_title" /></FormField>
 										<FormField :label="__('CSS classes')"><Input v-model="row.classes" :spellcheck="false" /></FormField>
 										<Checkbox :model-value="row.target === '_blank'" :label="__('Open link in a new tab')" class="fd:sm:col-span-2" @update:model-value="(on: boolean) => (row.target = on ? '_blank' : '')" />
+										<NavMenuItemFields v-if="row.id" :item="row.id" class="fd:sm:col-span-2" />
 										<div class="fd:sm:col-span-2">
 											<Button variant="outline" size="sm" icon="trash" class="fd:text-ui-danger fd:max-sm:min-h-11" @click="act(indexOf(row.key), removeRow)">{{ __('Remove from the menu') }}</Button>
 										</div>
@@ -305,11 +321,13 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 									</div>
 								</FormField>
 								<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('The active theme has no menu locations: a menu is shown through a widget or a block.') }}</p>
+
+								<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" />
 							</div>
 
 							<template #footer>
 								<Button variant="outline" class="fd:text-ui-danger fd:max-sm:min-h-11" icon="trash" :loading="remove.isLoading.value" @click="askThenDelete">{{ __('Delete menu') }}</Button>
-								<Button icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty || !settings.name.trim()" @click="saveMenu">{{ __('Save menu') }}</Button>
+								<Button icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value || acf.busy.value" :disabled="!dirty || !settings.name.trim()" @click="saveMenu">{{ __('Save menu') }}</Button>
 							</template>
 						</Card>
 					</div>

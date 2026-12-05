@@ -81,7 +81,13 @@ function flexify_dashboard_e2e_acf_off(): void {
 		wp_delete_term( $term->term_id, $term->taxonomy );
 	}
 
-	foreach ( $fixture['field_groups'] as $group ) {
+	$menu = wp_get_nav_menu_object( 'E2E ACF menu' );
+
+	if ( $menu ) {
+		wp_delete_nav_menu( $menu->term_id );
+	}
+
+	foreach ( array_merge( $fixture['field_groups'], $fixture['menu_groups']( 0 ) ) as $group ) {
 		if ( acf_get_field_group_post( $group['key'] ) ) {
 			acf_delete_field_group( $group['key'] );
 		}
@@ -169,6 +175,14 @@ switch ( $args[0] ?? '' ) {
 			}
 		}
 
+		// A menu with one link, and the groups located at that menu and at its items.
+		$menu = (int) wp_create_nav_menu( 'E2E ACF menu' );
+		$menu_item = (int) wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'E2E ACF link', 'menu-item-url' => 'https://example.test/', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish' ) );
+
+		foreach ( $fixture['menu_groups']( $menu ) as $group ) {
+			acf_import_field_group( $group );
+		}
+
 		// A comment on a post of the fixture's type, and a file of the type its group is located at.
 		$book = (int) wp_insert_post( array( 'post_title' => 'E2E ACF book', 'post_status' => 'publish', 'post_type' => $fixture['post_types'][0]['post_type'] ) );
 		update_post_meta( $book, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
@@ -187,6 +201,8 @@ switch ( $args[0] ?? '' ) {
 				'category'  => $category,
 				'lead'      => $lead,
 				'comment'   => $comment,
+				'menu'      => $menu,
+				'menu_item' => $menu_item,
 				'file'      => $file,
 				'post_type' => $fixture['post_types'][0]['post_type'],
 				'taxonomy'  => $fixture['taxonomies'][0]['taxonomy'],
@@ -195,7 +211,7 @@ switch ( $args[0] ?? '' ) {
 		break;
 
 	case 'value':
-		$ids = array( 'user' => 'user_', 'term' => 'term_', 'comment' => 'comment_' );
+		$ids = array( 'user' => 'user_', 'term' => 'term_', 'nav_menu' => 'term_', 'comment' => 'comment_' );
 		$id  = ( $ids[ $args[1] ?? '' ] ?? '' ) . absint( $args[2] ?? 0 );
 
 		flexify_dashboard_e2e_acf_out( array( 'value' => function_exists( 'get_field' ) ? get_field( (string) ( $args[3] ?? '' ), $id, false ) : null ) );

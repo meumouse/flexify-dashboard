@@ -322,6 +322,33 @@ if ( taxonomy_exists( 'product_cat' ) ) {
 	$check( 'saving the product through WooCommerce keeps the fields', get_post_meta( $item, 'fd_product_origin', true ), 'Recife' );
 }
 
+echo "Menus\n";
+
+$menu = (int) wp_create_nav_menu( 'FD ACF menu' );
+$other_menu = (int) wp_create_nav_menu( 'FD ACF other menu' );
+$menu_item = (int) wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'FD ACF link', 'menu-item-url' => 'https://example.test/', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish' ) );
+$other_item = (int) wp_update_nav_menu_item( $other_menu, 0, array( 'menu-item-title' => 'FD ACF other link', 'menu-item-url' => 'https://example.test/', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish' ) );
+
+foreach ( $fixture['menu_groups']( $menu ) as $group ) {
+	acf_add_local_field_group( $group );
+}
+
+$check( 'a menu has the groups located at it', wp_list_pluck( $call( 'GET', 'acf/form', array( 'object' => 'nav_menu', 'id' => $menu ) )->get_data()['groups'], 'key' ), array( 'group_fd_e2e_menu' ) );
+$check( 'another menu has none', $call( 'GET', 'acf/form', array( 'object' => 'nav_menu', 'id' => $other_menu ) )->get_data()['groups'], array() );
+$check( 'an item has the groups located at the items of its menu', wp_list_pluck( $call( 'GET', 'acf/form', array( 'object' => 'nav_menu_item', 'id' => $menu_item ) )->get_data()['groups'], 'key' ), array( 'group_fd_e2e_menu_item' ) );
+$check( 'an item of another menu has none', $call( 'GET', 'acf/form', array( 'object' => 'nav_menu_item', 'id' => $other_item ) )->get_data()['groups'], array() );
+$check( 'a post is not a menu item', $call( 'GET', 'acf/form', array( 'object' => 'nav_menu_item', 'id' => $lead ) )->get_status(), 404 );
+
+$call( 'POST', 'acf/values', array( 'object' => 'nav_menu', 'id' => $menu, 'values' => array( 'field_fd_menu_note' => 'Main' ) ) );
+$check( 'a menu stores its fields as term meta', get_term_meta( $menu, 'fd_menu_note', true ), 'Main' );
+
+$check( "an item's required field is asked for", $call( 'POST', 'acf/values', array( 'object' => 'nav_menu_item', 'id' => $menu_item, 'values' => array( 'field_fd_item_badge' => '' ) ) )->get_status(), 422 );
+$call( 'POST', 'acf/values', array( 'object' => 'nav_menu_item', 'id' => $menu_item, 'values' => array( 'field_fd_item_badge' => 'New', 'field_fd_item_highlight' => true ) ) );
+$check( 'an item stores its fields as post meta', array( get_post_meta( $menu_item, 'fd_item_badge', true ), (string) get_post_meta( $menu_item, 'fd_item_highlight', true ) ), array( 'New', '1' ) );
+
+wp_update_nav_menu_item( $menu, $menu_item, array( 'menu-item-title' => 'Renamed', 'menu-item-url' => 'https://example.test/', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish' ) );
+$check( 'updating the item through WordPress keeps the fields', get_post_meta( $menu_item, 'fd_item_badge', true ), 'New' );
+
 echo "Permissions\n";
 
 wp_set_current_user( $member );

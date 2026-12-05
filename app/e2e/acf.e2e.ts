@@ -11,7 +11,7 @@ import { wooActive, wp, wpAcf } from './support/wp';
  * edit; `data off` deletes all of it.
  */
 
-type Data = { available: boolean; member: number; editor: number; category: number; lead: number; comment: number; file: number; post_type: string; taxonomy: string };
+type Data = { available: boolean; member: number; editor: number; category: number; lead: number; comment: number; file: number; menu: number; menu_item: number; post_type: string; taxonomy: string };
 
 let data: Data;
 
@@ -421,4 +421,47 @@ test("a product's field group follows its category and is saved with the product
 	} finally {
 		wp('woo-data', 'off');
 	}
+});
+
+test('a menu and one of its items keep their custom fields', async ({ page }) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, `nav-menus.php?menu=${data.menu}`);
+
+	const root = page.locator('#fd-nav-menus-page');
+	const settings = root.getByTestId('menu-settings');
+	const saveMenu = root.getByRole('button', { name: 'Save menu' });
+
+	// The menu's own group sits with its settings and is saved by "Save menu".
+	await expect(settings.locator('[data-acf-group="group_fd_e2e_menu"]')).toBeVisible();
+	await expect(saveMenu).toBeDisabled();
+	await settings.getByLabel('Menu note').fill('Shown in the footer');
+	await saveMenu.click();
+	await expect(page.getByText('Menu saved')).toBeVisible();
+	expect(stored('nav_menu', data.menu, 'fd_menu_note')).toBe('Shown in the footer');
+
+	// An item's group is in its open row, with a button of its own.
+	await root.getByRole('button', { name: 'Edit “E2E ACF link”' }).click();
+
+	const fields = root.getByTestId('menu-item-acf');
+	const saveFields = fields.getByRole('button', { name: 'Save fields' });
+
+	await expect(fields.locator('[data-acf-group="group_fd_e2e_menu_item"]')).toBeVisible();
+	// The menu's group is not repeated in each of its items.
+	await expect(fields.locator('[data-acf-group="group_fd_e2e_menu"]')).toHaveCount(0);
+
+	// The badge is required: the switch alone is refused.
+	await fields.getByRole('switch', { name: 'Highlight' }).click();
+	await saveFields.click();
+	await expect(fields).toContainText('Badge value is required');
+
+	await fields.getByLabel('Badge').fill('New');
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '#fd-nav-menus-page');
+	await saveFields.click();
+	await expect(page.getByText('Fields saved')).toBeVisible();
+	expect(stored('post', data.menu_item, 'fd_item_badge')).toBe('New');
+	expect(String(stored('post', data.menu_item, 'fd_item_highlight'))).toBe('1');
+
+	expect(errors).toEqual([]);
 });

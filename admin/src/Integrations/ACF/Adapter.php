@@ -458,13 +458,27 @@ class Adapter {
 					return $missing;
 				}
 
+				// The menu and the depth are the ones stored, not ones the request names. The menu
+				// is not part of the screen: with it there, the groups of the menu itself would be
+				// located at each of its items. ACF's own form hands it over apart (`nav_menu_id`).
+				$menus = wp_get_object_terms( $id, 'nav_menu', array( 'fields' => 'ids' ) );
+				$depth = 0;
+				$seen = array( $id => true );
+				$parent = (int) get_post_meta( $id, '_menu_item_menu_item_parent', true );
+
+				while ( $parent && ! isset( $seen[ $parent ] ) ) {
+					$seen[ $parent ] = true;
+					++$depth;
+					$parent = (int) get_post_meta( $parent, '_menu_item_menu_item_parent', true );
+				}
+
 				return array(
 					'acf_id' => $id,
+					'nav_menu_id' => is_array( $menus ) && $menus ? (int) $menus[0] : 0,
 					'screen' => array(
 						'nav_menu_item' => (string) get_post_meta( $id, '_menu_item_type', true ),
 						'nav_menu_item_id' => $id,
-						'nav_menu_item_depth' => absint( $context['depth'] ?? 0 ),
-						'nav_menu' => absint( $context['nav_menu'] ?? 0 ),
+						'nav_menu_item_depth' => $depth,
 					),
 				);
 		}
@@ -518,6 +532,11 @@ class Adapter {
 	 * @return array
 	 */
 	private static function located_groups( array $target ) {
+		// The location rules of a menu item read the menu from here.
+		if ( isset( $target['nav_menu_id'] ) && function_exists( 'acf_set_data' ) ) {
+			acf_set_data( 'nav_menu_id', $target['nav_menu_id'] );
+		}
+
 		$groups = acf_get_field_groups( $target['screen'] );
 
 		return is_array( $groups ) ? $groups : array();
