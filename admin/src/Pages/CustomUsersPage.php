@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
+use MeuMouse\Flexify_Dashboard\Integrations\ACF\ACF;
 use MeuMouse\Flexify_Dashboard\Options\Settings;
 use MeuMouse\Flexify_Dashboard\Security\WhatsappLogin;
 
@@ -170,7 +171,8 @@ class CustomUsersPage extends ModernScreen {
             // Country the phone field opens on.
             'default_country' => WhatsappLogin::default_country(),
             // Fields a plugin echoes into the profile form (WooCommerce's addresses, for one).
-            'plugin_fields' => has_action( 'show_user_profile' ) || has_action( 'edit_user_profile' ) || has_action( 'personal_options' ),
+            // ACF's own form is on these hooks on every site; its fields are drawn by the profile.
+            'plugin_fields' => ACF::has_foreign_callbacks( 'show_user_profile' ) || ACF::has_foreign_callbacks( 'edit_user_profile' ) || ACF::has_foreign_callbacks( 'personal_options' ),
         );
     }
 

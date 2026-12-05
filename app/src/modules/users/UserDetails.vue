@@ -26,6 +26,9 @@ import UserCommercePanel from './UserCommercePanel.vue';
 import UserCustomFields from './UserCustomFields.vue';
 import UserProfileForm from './UserProfileForm.vue';
 import UserSecurity from './UserSecurity.vue';
+import { useAcfForm } from '@/modules/acf/api';
+import { drawnGroups } from '@/modules/acf/values';
+import UserAcfGroup from './UserAcfGroup.vue';
 import { useUserAddresses } from './addressesApi';
 import { useRoles, useUser } from './api';
 import { useUserFields } from './fieldsApi';
@@ -49,6 +52,10 @@ const fields = useUserFields(id);
 // The addresses are the store's: asked only where there is one, by who may manage it.
 const hasStore = computed(() => session.isPluginActive('woocommerce/woocommerce.php') && session.can('manage_woocommerce'));
 const addresses = useUserAddresses(id, hasStore);
+// The field groups Advanced Custom Fields locates at this user; never asked without the plugin.
+const acf = useAcfForm(() => (id.value ? { object: 'user', id: id.value } : null));
+/** Fields of ACF the panel does not draw: they are still edited on the classic screen. */
+const undrawn = computed(() => (acf.data.value?.undrawn ?? []).map((field) => field.label).join(', '));
 const tab = ref('details');
 const deleteOpen = ref(false);
 
@@ -127,8 +134,13 @@ function back(): void {
 						{{ __('Plugins add fields to this profile that are edited on the classic screen.') }}
 						<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 					</Notice>
+					<Notice v-if="undrawn" tone="info" :title="__('Edited on the classic screen')" data-testid="acf-undrawn">
+						{{ sprintf(/* translators: %s: list of field names */ __('These custom fields are not drawn here yet: %s.'), undrawn) }}
+						<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
+					</Notice>
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
 					<UserCustomFields v-if="fields.data.value && (fields.data.value.fields.length || canManageFields)" :user-id="user.data.value.id" :fields="fields.data.value.fields" :can-manage="canManageFields" />
+					<UserAcfGroup v-for="group in drawnGroups(acf.data.value?.groups)" :key="group.key" :user-id="user.data.value.id" :group="group" :values="acf.data.value?.values ?? {}" />
 					<div v-if="addresses.data.value?.length" class="fd:grid fd:gap-6 fd:lg:grid-cols-2" data-testid="user-addresses">
 						<UserAddressCard v-for="address in addresses.data.value" :key="address.type" :user-id="user.data.value.id" :address="address" />
 					</div>
