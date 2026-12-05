@@ -233,7 +233,8 @@ const rowClass = (itemId: string, hidden?: boolean) => [
 					<IconButton icon="plus" :label="__('Add a link')" size="sm" @click="addLink" />
 				</template>
 
-				<ul class="fd:flex fd:max-h-[40rem] fd:flex-col fd:gap-0.5 fd:overflow-y-auto fd:border-t fd:border-ui-border fd:p-2" :aria-label="__('Items of this menu')">
+				<!-- `relative` keeps the rows' `sr-only` labels inside the scroller: positioned against the page instead, they stay where the unscrolled list would end and the document scrolls past the screen. -->
+				<ul class="fd:relative fd:flex fd:max-h-[40rem] fd:flex-col fd:gap-0.5 fd:overflow-y-auto fd:border-t fd:border-ui-border fd:p-2" :aria-label="__('Items of this menu')">
 					<li v-for="item in items" :key="item.id">
 						<!-- WordPress separates groups with an entry that is only a line; given a name, it is the heading of the group below. -->
 						<button v-if="item.type === 'separator'" type="button" :class="rowClass(item.id, item.settings?.hidden)" :aria-current="selected === item.id || undefined" @click="select(item.id)">

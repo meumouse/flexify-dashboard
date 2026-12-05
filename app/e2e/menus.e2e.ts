@@ -37,6 +37,17 @@ test('a menu is created, an item renamed and saved, and the menu deleted', async
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, ROOT);
 
+	// The list scrolls inside its card. Its screen-reader labels used to be placed against the
+	// page, where the unscrolled list would end, and the document scrolled thousands of pixels
+	// past the screen into nothing.
+	const pastTheScreen = await page.evaluate((selector) => {
+		const screen = document.querySelector(selector)!.getBoundingClientRect();
+
+		return document.documentElement.scrollHeight - Math.max(window.innerHeight, screen.bottom + window.scrollY);
+	}, ROOT);
+
+	expect(pastTheScreen).toBeLessThan(200);
+
 	await root.getByLabel('Name', { exact: true }).fill('E2E menu');
 	await root.getByRole('button', { name: 'Add a link' }).click();
 	await root.getByLabel('Label', { exact: true }).fill('E2E link');
