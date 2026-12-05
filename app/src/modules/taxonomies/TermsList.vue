@@ -134,6 +134,7 @@ function rowItems(term: Term): DropdownItem[] {
 		...(screen.can.edit ? [{ id: 'edit', label: __('Edit'), icon: 'edit' }] : []),
 		...(screen.public && term.link ? [{ id: 'view', label: __('View on the site'), icon: 'arrow-up-right', href: term.link, newTab: true }] : []),
 		...(screen.can.delete ? [{ id: 'separator', label: '', separator: true }, { id: 'delete', label: __('Delete'), icon: 'trash', danger: true, disabled: term.id === screen.default_term }] : []),
+		...extensions.rowActions(term.id),
 	];
 }
 

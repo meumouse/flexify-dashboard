@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useFragments } from '@/composables/useFragments';
 import { bootJson } from '@/core/boot';
 import { __ } from '@/core/i18n';
 import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import Link from '@/ui/Link.vue';
 import Notice from '@/ui/Notice.vue';
 import { toolsScreen } from './screen';
@@ -13,6 +15,9 @@ import { toolsScreen } from './screen';
 
 const screen = toolsScreen();
 const classicUrl = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null)).classicUrl;
+
+// What plugins print on `tool_box`, for reading: a tool that is a form is used on the classic screen.
+const fragments = useFragments({ region: 'tools' }, { enabled: () => Boolean(screen.plugin_tools) });
 
 const NAMES: Record<string, { title: string; description: string }> = {
 	import: { title: __('Import'), description: __('Bring posts and comments from another system, or from another WordPress site.') },
@@ -39,5 +44,9 @@ const tools = computed(() =>
 				<Button variant="outline" icon="arrow-right" class="fd:max-sm:min-h-11" :href="tool.url">{{ __('Open') }}</Button>
 			</Card>
 		</div>
+
+		<Card v-if="fragments.slot('tool_box')" :title="__('From plugins')" data-testid="tools-plugins">
+			<ExtensionFragment name="tool_box" :html="fragments.slot('tool_box')" />
+		</Card>
 	</div>
 </template>

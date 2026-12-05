@@ -7,7 +7,7 @@ export const LIST_EXTENSIONS_PAGE = 'flexify-dashboard-list-extensions';
 
 /** A list the server knows how to extend (`Rest\ListExtensions::describe`). */
 export interface ExtendedList {
-	list: 'orders' | 'subscriptions' | 'products' | 'posts' | 'users' | 'comments' | 'terms' | 'media';
+	list: 'orders' | 'subscriptions' | 'products' | 'coupons' | 'posts' | 'users' | 'comments' | 'terms' | 'media';
 	/** Post type of `posts`, taxonomy of `terms`. */
 	type?: string;
 }
@@ -24,16 +24,27 @@ export interface ExtensionBulkAction {
 	label: string;
 }
 
+/** A link a plugin added to the actions of a row. */
+export interface ExtensionRowAction {
+	id: string;
+	label: string;
+	url: string;
+}
+
 /** What the extensions page answers with. */
 export interface ListExtensions {
 	columns: ExtensionColumn[];
 	/** Row id → column key → HTML, already cut down to formatting, links and images by the server. */
 	cells: Record<string, Record<string, string>>;
 	bulk_actions: ExtensionBulkAction[];
+	/** Row id → the links plugins add to its actions. */
+	row_actions: Record<string, ExtensionRowAction[]>;
+	/** Row id → the labels plugins put next to its title. */
+	states: Record<string, string[]>;
 }
 
 /** What a list has when no plugin adds anything to it. */
-export const NO_EXTENSIONS: ListExtensions = { columns: [], cells: {}, bulk_actions: [] };
+export const NO_EXTENSIONS: ListExtensions = { columns: [], cells: {}, bulk_actions: [], row_actions: {}, states: {} };
 
 /**
  * The address of the extensions page for a list and the rows on screen.
@@ -80,5 +91,7 @@ export function readListExtensions(body: unknown): ListExtensions {
 		columns: payload.columns,
 		cells: payload.cells ?? {},
 		bulk_actions: Array.isArray(payload.bulk_actions) ? payload.bulk_actions : [],
+		row_actions: payload.row_actions && !Array.isArray(payload.row_actions) ? payload.row_actions : {},
+		states: payload.states && !Array.isArray(payload.states) ? payload.states : {},
 	};
 }

@@ -27,6 +27,7 @@ import Segmented from '@/ui/Segmented.vue';
 import Select from '@/ui/Select.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import NavMenuItemFields from './NavMenuItemFields.vue';
+import ExtensionFieldsCard from '@/ui/ExtensionFieldsCard.vue';
 import { useCandidates, useMenuItems, useMenuLocations, useMenuMutations, useMenus, type Candidate, type NavMenu } from './api';
 
 /**
@@ -296,6 +297,7 @@ const menuName = (id: number) => list.value.find((menu) => menu.id === id)?.name
 										<FormField :label="__('CSS classes')"><Input v-model="row.classes" :spellcheck="false" /></FormField>
 										<Checkbox :model-value="row.target === '_blank'" :label="__('Open link in a new tab')" class="fd:sm:col-span-2" @update:model-value="(on: boolean) => (row.target = on ? '_blank' : '')" />
 										<NavMenuItemFields v-if="row.id" :item="row.id" class="fd:sm:col-span-2" />
+										<ExtensionFieldsCard v-if="row.id" :target="{ scope: 'nav-menu-item', id: row.id }" plain class="fd:border-t fd:border-ui-border fd:pt-3 fd:sm:col-span-2" />
 										<div class="fd:sm:col-span-2">
 											<Button variant="outline" size="sm" icon="trash" class="fd:text-ui-danger fd:max-sm:min-h-11" @click="act(indexOf(row.key), removeRow)">{{ __('Remove from the menu') }}</Button>
 										</div>

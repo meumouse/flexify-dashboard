@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useFragments } from '@/composables/useFragments';
 import { __, sprintf } from '@/core/i18n';
+import { dashboardRegistry } from '@/shared/dashboard/registry.js';
 import PageShell from '@/shell/PageShell.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
@@ -21,6 +23,22 @@ import { useDashboardLayout } from './useDashboardLayout';
  * reload.
  */
 const { categories, category, cards, visibleCards, hiddenIds, move, step, resize, setVisible } = useDashboardLayout();
+
+// The classic widgets other plugins register with `wp_add_dashboard_widget()`: each becomes a card
+// with what the widget printed, for reading. A widget its own script draws arrives without it.
+const widgets = useFragments({ region: 'dashboard' });
+
+watch(
+	widgets.tabs,
+	(list) =>
+		list.forEach((widget) =>
+			dashboardRegistry.registerCard(
+				{ id: `wp-widget-${widget.id}`, title: widget.label, category: 'overview', width: 4, mobileWidth: 12, priority: 900, framework: 'html', component: widgets.slot(widget.id) },
+				`wp-widget:${widget.id}`,
+			),
+		),
+	{ immediate: true },
+);
 
 const initialRange = (): [Date, Date] => {
 	const params = new URLSearchParams(window.location.search);

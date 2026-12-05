@@ -6,6 +6,8 @@ import { bootJson } from '@/core/boot';
 import { __ } from '@/core/i18n';
 import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
+import { useExtensionFields } from '@/composables/useExtensionFields';
+import ExtensionFields from '@/ui/ExtensionFields.vue';
 import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { parentChoices, type Term } from '@/shared/wp/termTree';
 import Button from '@/ui/Button.vue';
@@ -38,6 +40,9 @@ const classicUrl = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null)).classi
 // The fields Advanced Custom Fields adds to the terms of this taxonomy; asked while the dialog is open.
 const acf = useAcfSection(() => (open.value ? { object: 'term', id: props.term?.id ?? 0, context: { taxonomy: screen.name } } : null));
 
+// The fields other plugins describe for the terms of this taxonomy (`flexify-dashboard/fields/term`).
+const extra = useExtensionFields(() => (open.value ? { scope: 'term', id: props.term?.id ?? 0, type: screen.name } : null));
+
 const name = ref('');
 const slug = ref('');
 const parent = ref('0');
@@ -60,6 +65,7 @@ watch(
 		nameError.value = '';
 		failure.value = '';
 		acf.reset();
+		extra.reset();
 	},
 	{ immediate: true },
 );
@@ -79,7 +85,7 @@ async function submit(): Promise<void> {
 
 		const term = await save.mutateAsync({ id: props.term?.id ?? 0, draft: { name: name.value.trim(), slug: slug.value.trim(), description: description.value, parent: Number(parent.value) || 0 } });
 
-		if (await acf.save(term.id)) {
+		if ((await acf.save(term.id)) && (await extra.save(term.id))) {
 			open.value = false;
 		}
 	} catch (error) {
@@ -113,12 +119,14 @@ async function submit(): Promise<void> {
 				<Textarea v-model="description" :rows="4" />
 			</FormField>
 
+			<ExtensionFields v-model="extra.draft.value" :groups="extra.groups.value" :classic-url="classicUrl" />
+
 			<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
 		</form>
 
 		<template #footer>
 			<Button variant="outline" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button type="submit" form="fd-term-form" :loading="save.isLoading.value || acf.busy.value" :disabled="!name.trim()">{{ term ? __('Save changes') : __('Add') }}</Button>
+			<Button type="submit" form="fd-term-form" :loading="save.isLoading.value || acf.busy.value || extra.busy.value" :disabled="!name.trim()">{{ term ? __('Save changes') : __('Add') }}</Button>
 		</template>
 	</Modal>
 </template>

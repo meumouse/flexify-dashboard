@@ -23,12 +23,14 @@ defined('ABSPATH') || exit;
  * - `GET admin.php?page=flexify-dashboard-list-extensions&list=orders&ids=1,2,3&_wpnonce=<wp_rest nonce>`
  *   answers `columns` (`key`, `label`, in the order the plugins placed them, without the ones the
  *   native list draws itself), `cells` (row id → column key → HTML, cut down to inline formatting,
- *   links and images) and `bulk_actions` (`id`, `label`).
+ *   links and images), `bulk_actions` (`id`, `label`), `row_actions` (row id → list of `id`,
+ *   `label`, `url`: the links plugins add to a row) and `states` (row id → the labels plugins put
+ *   next to its title).
  * - `POST` to the same address with `{ "action": "…", "ids": [ … ] }` runs a bulk action through
  *   `handle_bulk_actions-{screen}` and answers `done`, the number of rows handed to it.
  *
- * `list` is one of `orders`, `subscriptions`, `products`, `posts`, `users`, `comments`, `terms` and
- * `media`; `type` is the post type of `posts` and the taxonomy of `terms`.
+ * `list` is one of `orders`, `subscriptions`, `products`, `coupons`, `posts`, `users`, `comments`,
+ * `terms` and `media`; `type` is the post type of `posts` and the taxonomy of `terms`.
  *
  * A plugin needs nothing new to show up here: the hooks are the ones of the native list.
  *
@@ -147,14 +149,27 @@ class ListExtensions {
 		$ids = array_slice( wp_parse_id_list( isset( $_GET['ids'] ) ? sanitize_text_field( wp_unslash( $_GET['ids'] ) ) : '' ), 0, self::LIMIT );
 		$columns = $this->get_columns( $list );
 		$cells = array();
+		$row_actions = array();
+		$states = array();
 
-		foreach ( $columns ? $ids : array() as $id ) {
+		foreach ( $ids as $id ) {
 			if ( ! call_user_func( $list['can'], $id ) ) {
 				continue;
 			}
 
 			foreach ( $columns as $column ) {
 				$cells[ $id ][ $column['key'] ] = $this->render_cell( $list, $column['key'], $id );
+			}
+
+			$actions = empty( $list['row_actions'] ) ? array() : $this->get_row_actions( $list, $id );
+			$labels = empty( $list['states'] ) ? array() : $this->get_states( $list, $id );
+
+			if ( $actions ) {
+				$row_actions[ $id ] = $actions;
+			}
+
+			if ( $labels ) {
+				$states[ $id ] = $labels;
 			}
 		}
 
@@ -163,7 +178,89 @@ class ListExtensions {
 			// An object even when empty: an empty PHP array would be a JSON list.
 			'cells' => (object) $cells,
 			'bulk_actions' => $this->get_bulk_actions( $list ),
+			'row_actions' => (object) $row_actions,
+			'states' => (object) $states,
 		);
+	}
+
+
+	/**
+	 * The links plugins add to a row.
+	 *
+	 * A filter of row actions answers each one as the HTML of a link, or (the orders list) as an
+	 * array with `url` and `name`. Either way only the address and the text are kept: the menu of
+	 * the row draws them.
+	 *
+	 * @since 2.1.0
+	 * @param array $list The list, as `describe()` returns it.
+	 * @param int   $id Row id.
+	 * @return array List of `id`, `label`, `url`.
+	 */
+	private function get_row_actions( array $list, $id ) {
+		ob_start();
+
+		try {
+			$all = (array) call_user_func( $list['row_actions'], $id );
+		} catch ( \Throwable $error ) {
+			$all = array();
+		}
+
+		ob_end_clean();
+
+		$actions = array();
+
+		foreach ( $all as $key => $action ) {
+			if ( in_array( (string) $key, $list['core_row_actions'] ?? array(), true ) ) {
+				continue;
+			}
+
+			if ( is_array( $action ) ) {
+				$url = (string) ( $action['url'] ?? '' );
+				$label = (string) ( $action['name'] ?? '' );
+			} else {
+				$url = preg_match( '#<a\b[^>]*\bhref=(["\'])(.*?)\1#is', (string) $action, $match ) ? html_entity_decode( $match[2], ENT_QUOTES ) : '';
+				$label = (string) $action;
+			}
+
+			$url = esc_url_raw( $url );
+			$label = trim( wp_strip_all_tags( $label ) );
+
+			// A link that goes nowhere is a control a script of the native list would answer: not here.
+			if ( '' === $label || '' === $url || '#' === $url[0] ) {
+				continue;
+			}
+
+			$actions[] = array(
+				'id' => (string) $key,
+				'label' => $label,
+				'url' => $url,
+			);
+		}
+
+		return $actions;
+	}
+
+
+	/**
+	 * The labels plugins put next to the title of a row ("Elementor", "Front page" of a builder).
+	 *
+	 * @since 2.1.0
+	 * @param array $list The list, as `describe()` returns it.
+	 * @param int   $id Row id.
+	 * @return string[]
+	 */
+	private function get_states( array $list, $id ) {
+		ob_start();
+
+		try {
+			$all = (array) call_user_func( $list['states'], $id );
+		} catch ( \Throwable $error ) {
+			$all = array();
+		}
+
+		ob_end_clean();
+
+		return array_values( array_filter( array_map( fn( $label ) => trim( wp_strip_all_tags( (string) $label ) ), $all ), 'strlen' ) );
 	}
 
 
@@ -237,17 +334,8 @@ class ListExtensions {
 	 * @return string
 	 */
 	private function render_cell( array $list, $key, $id ) {
-		ob_start();
-
 		// An action echoes its cell and a filter returns it; `cell` may do either.
-		$returned = call_user_func( $list['cell'], $key, $id );
-		$html = (string) ob_get_clean() . ( is_string( $returned ) ? $returned : '' );
-
-		// wp_kses drops a tag and keeps what was between its ends: the code of a script, the label of
-		// a button nothing on this screen would answer.
-		$html = preg_replace( '#<(script|style|button|select|textarea)\b[^>]*>.*?</\1>#is', '', $html );
-
-		return trim( wp_kses( (string) $html, self::allowed_html() ) );
+		return Fragment::capture( fn() => call_user_func( $list['cell'], $key, $id ), false );
 	}
 
 
@@ -299,6 +387,9 @@ class ListExtensions {
 	 *     @type callable      $cell Receives a column key and a row id; echoes or returns the cell.
 	 *     @type callable      $can Whether the user may see and act on a row id.
 	 *     @type string[]      $core_actions Bulk actions of the native list.
+	 *     @type callable      $row_actions Optional. Receives a row id; returns what plugins add to the actions of the row.
+	 *     @type string[]      $core_row_actions Optional. Row actions the plugin's list has its own controls for.
+	 *     @type callable      $states Optional. Receives a row id; returns the labels plugins put next to its title.
 	 * }
 	 */
 	private function describe( $name, $type ) {
@@ -311,6 +402,9 @@ class ListExtensions {
 
 			case 'products':
 				return WooCommerce::is_active() ? $this->describe_posts( 'product', true ) : null;
+
+			case 'coupons':
+				return WooCommerce::is_active() ? $this->describe_posts( 'shop_coupon', true ) : null;
 
 			case 'posts':
 				// The columns of a posts list come with its rows, from `PostsTables`.
@@ -328,6 +422,8 @@ class ListExtensions {
 					'cell' => fn( $key, $id ) => apply_filters( 'manage_users_custom_column', '', $key, $id ),
 					'can' => fn( $id ) => get_userdata( $id ) && current_user_can( 'edit_user', $id ),
 					'core_actions' => array( 'delete', 'remove', 'resetpassword' ),
+					/** This filter is documented in wp-admin/includes/class-wp-users-list-table.php */
+					'row_actions' => fn( $id ) => apply_filters( 'user_row_actions', array(), get_userdata( $id ) ),
 				);
 
 			case 'comments':
@@ -347,6 +443,8 @@ class ListExtensions {
 					},
 					'can' => fn( $id ) => current_user_can( 'edit_comment', $id ),
 					'core_actions' => array( 'unapprove', 'approve', 'spam', 'unspam', 'trash', 'untrash', 'delete' ),
+					/** This filter is documented in wp-admin/includes/class-wp-comments-list-table.php */
+					'row_actions' => fn( $id ) => apply_filters( 'comment_row_actions', array(), get_comment( $id ) ),
 				);
 
 			case 'terms':
@@ -368,6 +466,15 @@ class ListExtensions {
 					'cell' => fn( $key, $id ) => apply_filters( "manage_{$type}_custom_column", '', $key, $id ),
 					'can' => fn( $id ) => (bool) term_exists( $id, $type ),
 					'core_actions' => array( 'delete' ),
+					'row_actions' => function ( $id ) use ( $type ) {
+						$term = get_term( $id, $type );
+
+						/** This filter is documented in wp-admin/includes/class-wp-terms-list-table.php */
+						$actions = apply_filters( 'tag_row_actions', array(), $term );
+
+						/** This filter is documented in wp-admin/includes/class-wp-terms-list-table.php */
+						return apply_filters( "{$type}_row_actions", $actions, $term ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+					},
 				);
 
 			case 'media':
@@ -381,6 +488,10 @@ class ListExtensions {
 					'cell' => '__return_empty_string',
 					'can' => fn( $id ) => 'attachment' === get_post_type( $id ) && current_user_can( 'edit_post', $id ),
 					'core_actions' => array( 'delete', 'trash', 'untrash', 'attach', 'detach' ),
+					/** This filter is documented in wp-admin/includes/class-wp-media-list-table.php */
+					'row_actions' => fn( $id ) => apply_filters( 'media_row_actions', array(), get_post( $id ), false ),
+					/** This filter is documented in wp-admin/includes/template.php */
+					'states' => fn( $id ) => apply_filters( 'display_media_states', array(), get_post( $id ) ),
 				);
 		}
 
@@ -409,8 +520,8 @@ class ListExtensions {
 			'screen' => "edit-{$type}",
 			'capability' => $object->cap->edit_posts,
 			'url' => admin_url( 'edit.php?post_type=' . $type ),
-			// WordPress's columns, and the ones WooCommerce gives its products through the same filters.
-			'core_columns' => array( 'cb', 'title', 'author', 'categories', 'tags', 'comments', 'date', 'thumb', 'name', 'sku', 'global_unique_id', 'is_in_stock', 'price', 'cogs_value', 'product_cat', 'product_tag', 'featured' ),
+			// WordPress's columns, and the ones WooCommerce gives its products and coupons through the same filters.
+			'core_columns' => array( 'cb', 'title', 'author', 'categories', 'tags', 'comments', 'date', 'thumb', 'name', 'sku', 'global_unique_id', 'is_in_stock', 'price', 'cogs_value', 'product_cat', 'product_tag', 'featured', 'coupon_code', 'type', 'amount', 'description', 'products', 'usage', 'expiry_date' ),
 			'columns' => ! $with_columns ? null : function ( $core ) use ( $type ) {
 				/** This filter is documented in wp-admin/includes/class-wp-posts-list-table.php */
 				$columns = apply_filters( 'manage_posts_columns', $core, $type );
@@ -433,6 +544,17 @@ class ListExtensions {
 			},
 			'can' => fn( $id ) => get_post_type( $id ) === $type && current_user_can( 'edit_post', $id ),
 			'core_actions' => array( 'edit', 'trash', 'untrash', 'delete' ),
+			// The posts list has the actions of its rows from `PostsTables`; the products list asks here.
+			'row_actions' => ! $with_columns ? null : function ( $id ) use ( $type ) {
+				$post = get_post( $id );
+
+				/** This filter is documented in wp-admin/includes/class-wp-posts-list-table.php */
+				return apply_filters( is_post_type_hierarchical( $type ) ? 'page_row_actions' : 'post_row_actions', array(), $post );
+			},
+			// `id` is the number WooCommerce prints first in the row of a product, and `duplicate` its own action.
+			'core_row_actions' => array( 'id', 'edit', 'inline hide-if-no-js', 'trash', 'untrash', 'delete', 'view', 'duplicate' ),
+			/** This filter is documented in wp-admin/includes/template.php */
+			'states' => fn( $id ) => apply_filters( 'display_post_states', array(), get_post( $id ) ),
 		);
 	}
 
@@ -507,43 +629,17 @@ class ListExtensions {
 				$is_order ? array() : array( 'active', 'on-hold', 'cancelled', 'trash_subscriptions', 'untrash_subscriptions', 'delete_subscriptions' ),
 				$is_order ? array() : array_keys( (array) apply_filters( 'woocommerce_subscription_bulk_actions', array() ) )
 			),
+			'row_actions' => function ( $id ) use ( $is_order ) {
+				$order = wc_get_order( $id );
+
+				return $is_order
+					/** This filter is documented in woocommerce/src/Internal/Admin/Orders/ListTable.php */
+					? apply_filters( 'woocommerce_admin_order_actions', array(), $order )
+					/** This filter is documented in woocommerce-subscriptions/includes/core/admin/class-wcs-admin-post-types.php */
+					: apply_filters( 'woocommerce_subscription_list_table_actions', array(), $order );
+			},
+			'core_row_actions' => array( 'processing', 'complete', 'view', 'active', 'on-hold', 'cancelled', 'trash', 'untrash', 'delete' ),
 		);
 	}
 
-
-	/**
-	 * What a cell may hold: inline formatting, links and images. Controls and scripts are dropped,
-	 * since the script that would wire them is not on the screen.
-	 *
-	 * `style` stays (filtered by `safecss_filter_attr`): plugins draw their badges with it.
-	 *
-	 * @since 2.1.0
-	 * @return array
-	 */
-	private static function allowed_html() {
-		$common = array(
-			'class' => true,
-			'style' => true,
-			'title' => true,
-			'aria-label' => true,
-			'aria-hidden' => true,
-		);
-
-		$allowed = array_fill_keys( array( 'span', 'div', 'p', 'br', 'strong', 'b', 'em', 'i', 'small', 'mark', 'code', 'abbr', 'ul', 'ol', 'li' ), $common );
-
-		$allowed['a'] = $common + array(
-			'href' => true,
-			'target' => true,
-			'rel' => true,
-		);
-		$allowed['time'] = $common + array( 'datetime' => true );
-		$allowed['img'] = $common + array(
-			'src' => true,
-			'alt' => true,
-			'width' => true,
-			'height' => true,
-		);
-
-		return $allowed;
-	}
 }

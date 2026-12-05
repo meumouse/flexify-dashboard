@@ -285,7 +285,8 @@ describe('what the legacy table shows', () => {
 		await mountForTest(PluginsApp, routes);
 
 		expect(row('hello/hello.php').textContent).toContain('Hello Dolly');
-		expect(fetch).not.toHaveBeenCalled();
+		// The only request is for what other plugins print under a row, which the list does not wait for.
+		expect(fetch.mock.calls.filter(([url]) => !String(url).includes('flexify-dashboard-fragments'))).toEqual([]);
 	});
 });
 

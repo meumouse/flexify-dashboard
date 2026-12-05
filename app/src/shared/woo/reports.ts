@@ -210,6 +210,53 @@ export function reportDefinitions(t: (text: string) => string): ReportDefinition
 	];
 }
 
+/** What an extension adds to a report: totals above the chart and columns of the table. */
+export interface ReportExtension {
+	metrics?: unknown;
+	columns?: unknown;
+}
+
+const FORMATS: ReportFormat[] = ['currency', 'number', 'date', 'text', 'percent'];
+
+/** The entries of a list an extension declared that are usable: a key and a label, a known format, a key not taken yet. */
+function usable<T extends { key: string; label: string; format: ReportFormat }>(declared: unknown, taken: string[]): T[] {
+	const seen = new Set(taken);
+
+	return (Array.isArray(declared) ? declared : []).flatMap((entry: unknown) => {
+		const item = entry as Partial<T> | null;
+
+		if (!item || typeof item.key !== 'string' || !item.key || typeof item.label !== 'string' || !item.label || seen.has(item.key)) {
+			return [];
+		}
+
+		seen.add(item.key);
+
+		return [{ ...item, format: FORMATS.includes(item.format as ReportFormat) ? item.format : 'text' } as T];
+	});
+}
+
+/**
+ * A report with what an extension adds to it: totals and columns, after the report's own.
+ *
+ * The values come from the same `wc-analytics` answer the report reads: the extension puts them
+ * there with WooCommerce's own filters (`woocommerce_rest_prepare_report_*`,
+ * `woocommerce_analytics_*_select_query`), and names here where they are and how they are written.
+ * An entry without a key or a label, or with a key the report already has, is left out.
+ *
+ * @param report The report.
+ * @param extension What the extension declared: `metrics` and `columns`, as in `ReportDefinition`.
+ */
+export function extendReport(report: ReportDefinition, extension?: ReportExtension | null): ReportDefinition {
+	if (!extension || typeof extension !== 'object') {
+		return report;
+	}
+
+	const metrics = usable<ReportMetric>(extension.metrics, report.metrics.map((metric) => metric.key));
+	const columns = usable<ReportColumn>(extension.columns, report.columns.map((column) => column.key));
+
+	return metrics.length || columns.length ? { ...report, metrics: [...report.metrics, ...metrics], columns: [...report.columns, ...columns] } : report;
+}
+
 /** A value at a dot path of a row (`extended_info.name`), or undefined. */
 export function valueAt(row: unknown, path: string): unknown {
 	return path.split('.').reduce<unknown>((value, key) => (value && typeof value === 'object' ? (value as Record<string, unknown>)[key] : undefined), row);

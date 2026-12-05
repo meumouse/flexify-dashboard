@@ -11,6 +11,7 @@ import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionFieldsCard from '@/ui/ExtensionFieldsCard.vue';
 import Link from '@/ui/Link.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
@@ -143,6 +144,8 @@ function back(): void {
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
 					<UserCustomFields v-if="fields.data.value && (fields.data.value.fields.length || canManageFields)" :user-id="user.data.value.id" :fields="fields.data.value.fields" :can-manage="canManageFields" />
 					<UserAcfGroup v-for="group in drawnGroups(acf.data.value?.groups)" :key="group.key" :user-id="user.data.value.id" :group="group" :values="acf.data.value?.values ?? {}" :refs="acf.data.value?.refs" />
+					<ExtensionFieldsCard :target="{ scope: 'user', id: user.data.value.id }" :classic-url="classicUrl" />
+					<ExtensionFieldsCard v-if="hasStore" :target="{ scope: 'customer', id: user.data.value.id }" :title="__('Customer data from extensions')" :classic-url="classicUrl" />
 					<div v-if="addresses.data.value?.length" class="fd:grid fd:gap-6 fd:lg:grid-cols-2" data-testid="user-addresses">
 						<UserAddressCard v-for="address in addresses.data.value" :key="address.type" :user-id="user.data.value.id" :address="address" />
 					</div>

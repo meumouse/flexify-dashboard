@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import { useConfirm } from '@/composables/useConfirm';
+import { useListExtensions } from '@/composables/useListExtensions';
 import { useToasts } from '@/composables/useToasts';
 import { __, sprintf } from '@/core/i18n';
 import Badge, { type BadgeTone } from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
+import ExtensionFieldsCard from '@/ui/ExtensionFieldsCard.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
@@ -14,6 +16,7 @@ import IconButton from '@/ui/IconButton.vue';
 import Input from '@/ui/Input.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Select from '@/ui/Select.vue';
+import ExtensionCell from '@/ui/ExtensionCell.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
 import Textarea from '@/ui/Textarea.vue';
 import type { Coupon } from '@/shared/woo/types';
@@ -41,6 +44,8 @@ const errors = ref<Partial<Record<'code' | 'amount', string>>>({});
 
 const query = useCoupons(() => ({ page: page.value, per_page: perPage.value, search: search.value, orderby: 'date', order: 'desc' }));
 const rows = computed(() => query.data.value?.items ?? []);
+// The columns and the row links other plugins add to WooCommerce's list of coupons.
+const extensions = useListExtensions({ list: 'coupons' }, () => rows.value.map((coupon) => coupon.id), { rootKey: wooKeys.couponsRoot });
 
 const saveCoupon = useWooMutation<Coupon, { id: number | null; data: Record<string, unknown> }>(
 	({ id, data }) => wc.request<Coupon>(id ? 'PUT' : 'POST', id ? `coupons/${id}` : 'coupons', data),
@@ -68,6 +73,7 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'usage', label: __('Usage'), hideOnMobile: true },
 	{ key: 'expires', label: __('Expires') },
 	{ key: 'status', label: __('Status') },
+	...extensions.columns.value.map<TableColumn>((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
 
@@ -184,8 +190,11 @@ function setSearch(value: string): void {
 				<template #cell-status="{ row }">
 					<Badge :tone="stateTone[couponState(row)]">{{ stateLabel(row) }}</Badge>
 				</template>
+				<template v-for="column in extensions.columns.value" #[`cell-${column.slot}`]="{ row }">
+					<ExtensionCell :column="column.key" :html="extensions.cell(row.id, column.key)" :loading="extensions.isLoading.value" />
+				</template>
 				<template #cell-actions="{ row }">
-					<Dropdown :items="actions()" :label="sprintf(__('Actions for %s'), row.code)" sheet @select="onAction(row, $event)">
+					<Dropdown :items="[...actions(), ...extensions.rowActions(row.id)]" :label="sprintf(__('Actions for %s'), row.code)" sheet @select="onAction(row, $event)">
 						<template #trigger="{ toggle, attrs }">
 							<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), row.code)" v-bind="attrs" @click="toggle" />
 						</template>
@@ -242,6 +251,7 @@ function setSearch(value: string): void {
 						<FormField :label="__('Usage limit per user')"><Input v-model="form.usage_limit_per_user" type="number" min="0" step="1" :placeholder="__('Unlimited')" /></FormField>
 					</div>
 				</section>
+				<ExtensionFieldsCard :target="editorOpen && form.id ? { scope: 'coupon', id: form.id } : null" :title="__('From extensions')" plain class="fd:border-t fd:border-ui-border fd:pt-6" />
 			</form>
 			<template #footer>
 				<Button variant="outline" @click="editorOpen = false">{{ __('Cancel') }}</Button>

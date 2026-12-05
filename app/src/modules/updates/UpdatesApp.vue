@@ -2,6 +2,7 @@
 import { useMutation, useQuery, useQueryCache } from '@pinia/colada';
 import { computed, reactive, ref } from 'vue';
 import { useConfirm } from '@/composables/useConfirm';
+import { useFragments } from '@/composables/useFragments';
 import { useToasts } from '@/composables/useToasts';
 import { useApi } from '@/core/api';
 import { bootJson } from '@/core/boot';
@@ -15,6 +16,7 @@ import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import FormField from '@/ui/FormField.vue';
 import Link from '@/ui/Link.vue';
 import Notice from '@/ui/Notice.vue';
@@ -37,6 +39,9 @@ const toasts = useToasts();
 const confirm = useConfirm();
 const cache = useQueryCache();
 const classicUrl = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null)).classicUrl;
+
+// What plugins print above the updates on the classic screen (`core_upgrade_preamble`).
+const fragments = useFragments({ region: 'updates' });
 
 const updates = useQuery({ key: KEY, query: ({ signal }) => panel.request<UpdatesAnswer>('GET', 'updates', undefined, { signal }) });
 const data = computed(() => updates.data.value);
@@ -160,6 +165,10 @@ const setAutoMajor = useMutation({
 			</div>
 
 			<template v-else>
+				<Card v-if="fragments.slot('preamble')" :title="__('From plugins')" data-testid="updates-plugins">
+					<ExtensionFragment name="preamble" :html="fragments.slot('preamble')" />
+				</Card>
+
 				<Notice v-if="!data.direct" tone="warning" :title="__('This site asks for FTP credentials')" data-testid="updates-ftp">
 					{{ __('WordPress cannot write its own files here without them, so updates are run on the classic screen, which asks for them.') }}
 					<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>

@@ -5,6 +5,7 @@ import { errorMessage } from '@/core/errors';
 import { _n, sprintf } from '@/core/i18n';
 import { buildListExtensionsUrl, readListExtensions, type ExtendedList, type ExtensionBulkAction, type ListExtensions } from '@/shared/wp/listExtensions';
 import { useSessionStore } from '@/stores/session';
+import type { DropdownItem } from '@/ui/Dropdown.vue';
 import { useToasts } from './useToasts';
 
 /** Prefix of the table column key of a plugin's column, so it never meets one of the list's own. */
@@ -25,7 +26,7 @@ export interface ListExtensionsOptions {
 	 * what plugins show for its rows too.
 	 */
 	rootKey?: EntryKey;
-	/** Whether the list has columns to add to. Without them the rows are not sent: only the bulk actions are asked. */
+	/** Whether the list has columns to add to. Without them no column is drawn, whatever plugins registered. */
 	columns?: boolean;
 	/** Called after a bulk action ran, to read the list again. */
 	onDone?: () => void;
@@ -47,7 +48,7 @@ export function useListExtensions(target: MaybeRefOrGetter<ExtendedList>, ids: M
 	const session = useSessionStore();
 	const toasts = useToasts();
 	const withColumns = options.columns ?? true;
-	const sentIds = () => (withColumns ? toValue(ids) : []);
+	const sentIds = () => toValue(ids);
 	const address = (rows: number[] = []) => buildListExtensionsUrl(session.urls.admin, session.rest.nonce, toValue(target), rows);
 
 	const query = useQuery<ListExtensions>({
@@ -67,7 +68,7 @@ export function useListExtensions(target: MaybeRefOrGetter<ExtendedList>, ids: M
 		onError: (error) => toasts.error(errorMessage(error)),
 	});
 
-	const columns: ComputedRef<ExtensionTableColumn[]> = computed(() => (query.data.value?.columns ?? []).map((column) => ({ ...column, slot: `${EXTENSION_COLUMN}${column.key}` })));
+	const columns: ComputedRef<ExtensionTableColumn[]> = computed(() => (withColumns ? (query.data.value?.columns ?? []) : []).map((column) => ({ ...column, slot: `${EXTENSION_COLUMN}${column.key}` })));
 	const bulkActions = computed(() => query.data.value?.bulk_actions ?? []);
 
 	return {
@@ -78,6 +79,23 @@ export function useListExtensions(target: MaybeRefOrGetter<ExtendedList>, ids: M
 		 * while the cells of a page that just arrived are still on their way.
 		 */
 		cell: (id: number, key: string): string | undefined => query.data.value?.cells[id]?.[key],
+		/**
+		 * The links plugins add to the actions of a row, as items of its menu: each one is an address
+		 * the plugin answers, so the menu follows it and the list has nothing to run.
+		 *
+		 * @param id The row.
+		 * @param separator Whether a separator comes first, for a menu that has items of its own before.
+		 */
+		rowActions(id: number, separator = true): DropdownItem[] {
+			const actions = query.data.value?.row_actions[id] ?? [];
+
+			return [
+				...(separator && actions.length ? [{ id: 'extension-separator', label: '', separator: true }] : []),
+				...actions.map((action) => ({ id: `extension:${action.id}`, label: action.label, icon: 'bolt', href: action.url })),
+			];
+		},
+		/** The labels plugins put next to the title of a row. */
+		states: (id: number): string[] => query.data.value?.states[id] ?? [],
 		/** Whether cells are being fetched. */
 		isLoading: query.isLoading,
 		/** Read the extensions of the rows on screen again. */

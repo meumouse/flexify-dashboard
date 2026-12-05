@@ -49,7 +49,51 @@ O que **não** é atendido, e por quê:
 
 - **O aviso que o plugin mostraria depois da ação.** Na lista nativa ele vem dos argumentos do redirecionamento, lidos na página seguinte; aqui não há página seguinte. O painel diz em quantos itens a ação foi aplicada, e avisos gravados pelo plugin aparecem no painel de notificações na próxima tela.
 - **Ação em massa tratada fora do filtro.** Um plugin que lê a requisição em `load-edit.php`, em vez de usar `handle_bulk_actions-{tela}`, não é chamado.
-- **Cupons, avaliações e a lista de plugins** ainda não têm suas colunas e ações de terceiros.
+- **Avaliações, mídia e a lista de plugins** não têm colunas de terceiros (não são tabelas), e a lista de plugins não tem ações em massa (não tem seleção).
+
+**Links de linha e selos.** A mesma resposta traz `row_actions` (os links que plugins acrescentam ao menu de cada linha por `user_row_actions`, `comment_row_actions`, `{taxonomia}_row_actions`, `post_row_actions`, `woocommerce_admin_order_actions` e `woocommerce_subscription_list_table_actions`) e `states` (os selos de `display_post_states`). Só entram links com endereço, e os do próprio núcleo ficam de fora, porque o menu do painel já os tem. No cliente: `extensions.rowActions( id )` devolve itens de `Dropdown` e `extensions.states( id )` os rótulos.
+
+### O que outros plugins imprimem nas telas
+
+Um gancho que só **mostra** algo (uma linha sob o plugin, um bloco em *Ferramentas*) é disparado no servidor dentro de `ob_start()`, reduzido a formatação, links, imagens e tabelas (`Rest\Fragment`), e desenhado no lugar que a tela do painel reserva para ele. Campo, botão, formulário e script saem: nada os ligaria.
+
+| Região | Ganchos | Onde aparece |
+|---|---|---|
+| `plugins` | `after_plugin_row`, `after_plugin_row_{arquivo}`, `in_plugin_update_message-{arquivo}` | No cartão do plugin |
+| `tools` | `tool_box` | Cartão *Dos plugins* em *Ferramentas* |
+| `updates` | `core_upgrade_preamble` | Cartão acima das atualizações |
+| `site-health` | `site_health_navigation_tabs` | Abas de terceiros, como links para a tela nativa |
+| `dashboard` | `wp_dashboard_setup` + `wp_add_dashboard_widget()` | Um cartão por widget clássico, na categoria *Visão geral* |
+| `order`, `woo-status` | Veja [woocommerce.md](woocommerce.md#pontos-de-extensão) | Detalhe do pedido e da assinatura, *Status* |
+
+Quem responde é `Rest\ScreenFragments` (`admin.php?page=flexify-dashboard-fragments&region=…`), página do admin que devolve JSON pelo mesmo motivo das listas. No cliente: `useFragments( { region, id } )` dá `slot( nome )` e `tabs`; `ExtensionFragment` desenha, e não rende nada quando o gancho não imprimiu nada.
+
+### Os campos que outros plugins acrescentam aos formulários
+
+Um gancho que **edita** ecoa campos e outro gancho os grava de `$_POST`; nenhum dos dois alcança um formulário que grava por REST. `Rest\ObjectFields` (`admin.php?page=flexify-dashboard-object-fields&scope=…&id=…`) entrega esses campos como dados, que o formulário do painel desenha com o kit e grava.
+
+- **Sem mudar o plugin**, onde o gancho nativo já é dado: `user_contactmethods` (escopo `user`), `attachment_fields_to_edit` de tipo `text` e `textarea` (`attachment`), `woocommerce_customer_meta_fields` (`customer`) e `woocommerce_admin_billing_fields` / `…_shipping_fields` (`order-billing`, `order-shipping`).
+- **Pelo descritor**, onde o plugin só sabe ecoar:
+
+```php
+add_filter( 'flexify-dashboard/fields/term', function ( $groups, $term, $context ) {
+    if ( 'product_cat' === $context['type'] ) {
+        $groups[] = array(
+            'id'     => 'meu-plugin',
+            'title'  => 'Meu plugin',
+            'fields' => array(
+                array( 'id' => 'meu_meta', 'type' => 'text', 'label' => 'Código' ),
+            ),
+            // Opcional: sem ele cada valor vai para a meta com o id do campo.
+            'save_callback' => function ( $term, $values ) { /* … */ },
+        );
+    }
+
+    return $groups;
+}, 10, 3 );
+```
+
+Os escopos são `term`, `user`, `customer`, `attachment`, `nav-menu-item`, `order-billing`, `order-shipping`, `variation`, `coupon` e `product-quick-edit`. Um campo é declarado como em `flexify-dashboard/woocommerce/product-data-panels` (tipos `text`, `email`, `url`, `tel`, `number`, `integer`, `date`, `textarea`, `checkbox`, `radio`, `select`); outro tipo é listado com um link para a tela clássica. No cliente: `ExtensionFieldsCard` é a seção que grava sozinha (detalhe do usuário, da mídia, item de menu, edição rápida, variação, cupom) e `ExtensionFields` + `useExtensionFields` entram num formulário que grava tudo de uma vez (termo, endereço do pedido).
 
 ## Formulário de configurações por esquema
 

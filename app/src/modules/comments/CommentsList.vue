@@ -130,6 +130,7 @@ function rowItems(comment: Comment): DropdownItem[] {
 		...moves.filter((move) => move.status !== comment.status).map((move) => ({ id: move.status, label: move.label, icon: move.icon })),
 		{ id: 'separator', label: '', separator: true },
 		{ id: 'remove', label: comment.status === 'trash' ? __('Delete permanently') : __('Move to the trash'), icon: 'trash', danger: true },
+		...extensions.rowActions(comment.id),
 	];
 }
 

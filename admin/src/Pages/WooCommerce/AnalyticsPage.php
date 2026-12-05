@@ -104,7 +104,61 @@ class AnalyticsPage extends WooAdminScreen {
 			'path' => $path,
 			'customers_url' => admin_url( 'admin.php?page=wc-admin&path=/customers' ),
 			'stock_url' => admin_url( 'edit.php?post_type=product#/stock' ),
+			'reports' => (object) self::get_report_extensions(),
 		);
+	}
+
+
+	/**
+	 * What extensions add to the reports: totals above the chart and columns of the table.
+	 *
+	 * The React app of WooCommerce, where extensions register these with `@wordpress/hooks`, is not
+	 * on this screen. The data side is unchanged: the extension still puts its values in the
+	 * `wc-analytics` answer with WooCommerce's filters, and names here where each one is.
+	 *
+	 *     add_filter( 'flexify-dashboard/woocommerce/analytics-reports', function ( $reports ) {
+	 *         $reports['orders']['metrics'][] = array( 'key' => 'my_total', 'label' => 'My total', 'format' => 'currency' );
+	 *         $reports['orders']['columns'][] = array( 'key' => 'extended_info.my_value', 'label' => 'My value', 'format' => 'text' );
+	 *
+	 *         return $reports;
+	 *     } );
+	 *
+	 * @since 2.1.0
+	 * @return array Report key => `metrics` and `columns`, each a list of `key`, `label`, `format`.
+	 */
+	private static function get_report_extensions() {
+		/**
+		 * The totals and columns extensions add to the Analytics reports.
+		 *
+		 * @since 2.1.0
+		 * @param array $reports Report key (`revenue`, `orders`, `products`…) => `metrics` and `columns`.
+		 */
+		$declared = apply_filters( 'flexify-dashboard/woocommerce/analytics-reports', array() ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+		$reports = array();
+
+		foreach ( is_array( $declared ) ? $declared : array() as $key => $report ) {
+			$entry = array();
+
+			foreach ( array( 'metrics', 'columns' ) as $part ) {
+				foreach ( (array) ( $report[ $part ] ?? array() ) as $item ) {
+					if ( ! is_array( $item ) || empty( $item['key'] ) || empty( $item['label'] ) ) {
+						continue;
+					}
+
+					$entry[ $part ][] = array(
+						'key' => sanitize_text_field( (string) $item['key'] ),
+						'label' => wp_strip_all_tags( (string) $item['label'] ),
+						'format' => sanitize_key( (string) ( $item['format'] ?? 'text' ) ),
+					);
+				}
+			}
+
+			if ( $entry ) {
+				$reports[ sanitize_key( (string) $key ) ] = $entry;
+			}
+		}
+
+		return $reports;
 	}
 
 

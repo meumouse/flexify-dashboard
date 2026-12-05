@@ -68,6 +68,9 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `Card` | `title`, `description`, `flush`, `tag`; slots `actions`, `footer` | `h3`. |
 | `Table` | `columns` (`TableColumn`), `rows`, `rowKey`, `loading`, `caption`, `error`; slots `cell-<key>`, `empty` | Tabela de verdade a partir de `@3xl` do contêiner; abaixo disso, lista de cartões (`hideOnMobile` tira uma coluna do cartão). `error` diz por que as linhas não vieram, e sem linhas toma o lugar do estado vazio. |
 | `ExtensionCell` | `column`, `html`, `loading` | A célula que outro plugin imprimiu numa coluna que ele acrescentou à lista: HTML já reduzido pelo servidor, esqueleto enquanto não chega, travessão quando vazia. |
+| `ExtensionFragment` | `name`, `html`, `as` | O que outro plugin imprimiu, para leitura, num gancho da tela nativa: HTML já reduzido pelo servidor. Não rende nada quando vazio. Dentro de `ul` use `as="li"`; nunca dentro de `dl`. |
+| `ExtensionFields` | `v-model` (valores), `groups`, `classicUrl`, `columns` | Os campos que outros plugins acrescentam a um objeto, desenhados com o kit dentro de um formulário que grava tudo junto. |
+| `ExtensionFieldsCard` | `target` (`{ scope, id, type }` ou `null`), `title`, `classicUrl`, `plain`; evento `saved` | Os mesmos campos como seção que grava sozinha. `plain` tira o cartão, para uso dentro de um diálogo. Não rende nada sem campos. |
 | `List` | `items`, `divided`; slot `item` | |
 | `DescriptionList` | `items`, `columns` | Pares rótulo/valor de um detalhe. |
 | `Timeline` | `items`; slot `item` | |
@@ -113,7 +116,9 @@ Comportamentos reaproveitáveis, em `app/src/composables`:
 | `useGoBack()` | Volta para a lista de onde se veio, ou para `fallback` quando a página abriu direto no detalhe. |
 | `useUnsavedChanges(dirty, { message, confirmRouteLeave })` | Pergunta antes de perder uma edição: ao sair da página e, por padrão, ao trocar de rota. |
 | `useSelection(visible)` | Linhas marcadas para ação em massa, entre as visíveis. |
-| `useListExtensions({ list, type }, ids, { rootKey, columns, onDone })` | O que outros plugins acrescentam à lista nativa: `columns`, `cell(id, key)`, `bulkActions` e `run(id, ids)`. Desenhe com `ExtensionCell` e `BulkActionsMenu`. Veja [wordpress.md](wordpress.md#o-que-outros-plugins-acrescentam-às-listas). |
+| `useListExtensions({ list, type }, ids, { rootKey, columns, onDone })` | O que outros plugins acrescentam à lista nativa: `columns`, `cell(id, key)`, `bulkActions`, `run(id, ids)`, `rowActions(id)` e `states(id)`. Desenhe com `ExtensionCell` e `BulkActionsMenu`. Veja [wordpress.md](wordpress.md#o-que-outros-plugins-acrescentam-às-listas). |
+| `useFragments({ region, id, tab }, { rootKey, enabled })` | O que outros plugins imprimem nos ganchos de leitura de uma tela: `slot(name)`, `tabs`, `refetch`. Desenhe com `ExtensionFragment`. Veja [wordpress.md](wordpress.md#o-que-outros-plugins-imprimem-nas-telas). |
+| `useExtensionFields(target)` | Os campos de terceiros de um objeto: `groups`, `draft`, `dirty`, `busy`, `reset` e `save(id?)`. Desenhe com `ExtensionFields`. |
 | `useSearchDraft(read, write)` | Caixa de busca que escreve no filtro depois da pausa e segue o filtro quando ele muda por fora. |
 | `useMediaQuery`, `useModalDialog`, `useAnchoredPopover`, `useTypingFocus` | Peças dos componentes do kit. |
 

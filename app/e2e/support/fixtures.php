@@ -1154,6 +1154,8 @@ function flexify_dashboard_e2e_order_extras( string $mode, int $order_id = 0, in
 		}
 
 		delete_option( 'flexify_dashboard_e2e_runs' );
+		delete_metadata( 'user', 0, 'e2e_handle', '', true );
+		delete_metadata( 'term', 0, 'e2e_term_code', '', true );
 
 		$was = get_option( $backup, null );
 
@@ -1246,7 +1248,78 @@ if ( is_admin() ) {
 	}, 10, 2 );
 	add_filter( 'manage_users_columns', fn( $columns ) => $columns + array( 'e2e_tier' => 'E2E Tier' ) );
 	add_filter( 'manage_users_custom_column', fn( $value, $column, $id ) => 'e2e_tier' === $column ? 'Tier ' . (int) $id : $value, 10, 3 );
+
+	// What an extension prints inside the order's native screen: under the billing address, in the totals.
+	add_action( 'woocommerce_admin_order_data_after_billing_address', function ( $order ) {
+		echo '<p class="form-field"><strong>E2E Tax ID:</strong> ID-' . (int) $order->get_id() . '</p><script>window.e2eLeak = 1</script><input type="text" name="e2e_leak" />';
+	} );
+	add_action( 'woocommerce_admin_order_totals_after_total', function ( $order_id ) {
+		echo '<tr><td class="label">E2E Points:</td><td width="1%"></td><td class="total">Points ' . (int) $order_id . '</td></tr>';
+	} );
+
+	// A field in the order's billing address, and a contact method of a user: both are data already.
+	add_filter( 'woocommerce_admin_billing_fields', fn( $fields ) => $fields + array( 'e2e_doc' => array( 'label' => 'E2E Document', 'show' => false ) ) );
+	add_filter( 'user_contactmethods', fn( $methods ) => $methods + array( 'e2e_handle' => 'E2E Handle' ) );
+
+	// Links in the rows of the orders and the users lists, and a state beside a product's name.
+	add_filter( 'woocommerce_admin_order_actions', function ( $actions, $order ) {
+		$actions['e2e_label'] = array( 'url' => admin_url( 'admin.php?page=e2e-label&order=' . $order->get_id() ), 'name' => 'E2E Print label', 'action' => 'e2e_label' );
+
+		return $actions;
+	}, 10, 2 );
+	add_filter( 'user_row_actions', function ( $actions, $user ) {
+		$actions['e2e_audit'] = '<a href="' . esc_url( admin_url( 'admin.php?page=e2e-audit&user=' . $user->ID ) ) . '">E2E Audit</a>';
+
+		return $actions;
+	}, 10, 2 );
+	add_filter( 'display_post_states', function ( $states, $post ) {
+		if ( 'product' === $post->post_type ) {
+			$states['e2e_synced'] = 'E2E Synced';
+		}
+
+		return $states;
+	}, 10, 2 );
+
+	// What an extension prints on WordPress's screens: under a plugin, in Tools, above the updates.
+	add_action( 'after_plugin_row', function ( $file ) {
+		if ( 0 === strpos( $file, 'flexify-dashboard/' ) ) {
+			echo '<tr class="plugin-update-tr"><td colspan="4"><div class="notice inline"><p>E2E licence note for ' . esc_html( $file ) . '</p></div></td></tr>';
+		}
+	} );
+	add_action( 'tool_box', function () {
+		echo '<div class="card"><h2 class="title">E2E Exporter</h2><p>E2E exports everything.</p><form><button>Run</button></form></div>';
+	} );
+	add_action( 'core_upgrade_preamble', function () {
+		echo '<p>E2E updates are managed by the agency.</p>';
+	} );
+
+	// A classic dashboard widget.
+	add_action( 'wp_dashboard_setup', function () {
+		wp_add_dashboard_widget( 'e2e_classic', 'E2E Classic widget', function () {
+			echo '<p>E2E classic widget content</p>';
+		} );
+	} );
 }
+
+// A field in the form of a term, which a plugin can only echo on the native screen: described instead.
+add_filter( 'flexify-dashboard/fields/term', function ( $groups, $term, $context ) {
+	if ( 'category' === ( $context['type'] ?? '' ) ) {
+		$groups[] = array(
+			'id' => 'e2e-term',
+			'title' => 'E2E Term data',
+			'fields' => array( array( 'id' => 'e2e_term_code', 'type' => 'text', 'label' => 'E2E Code' ) ),
+		);
+	}
+
+	return $groups;
+}, 10, 3 );
+
+// A column of the orders report in Analytics: the value is already in WooCommerce's answer.
+add_filter( 'flexify-dashboard/woocommerce/analytics-reports', function ( $reports ) {
+	$reports['orders']['columns'][] = array( 'key' => 'order_id', 'label' => 'E2E Order ID', 'format' => 'text' );
+
+	return $reports;
+} );
 
 add_filter( 'flexify-dashboard/woocommerce/order-panels', function ( $panels, $order ) {
 	$request = array( 'namespace' => 'flexify-e2e/v1', 'route' => 'orders/' . $order->get_id() . '/ping' );

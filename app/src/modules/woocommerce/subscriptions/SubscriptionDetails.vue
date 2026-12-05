@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
+import { useFragments } from '@/composables/useFragments';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage, isNotFound } from '@/core/errors';
 import { htmlToText } from '@/core/html';
@@ -12,6 +13,7 @@ import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
@@ -24,7 +26,7 @@ import { formatDate } from '../orders/orderFormat';
 import { useCountries } from '../queries';
 import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
-import { useSubscription, useSubscriptionAction, useSubscriptionContext } from './queries';
+import { subscriptionKeys, useSubscription, useSubscriptionAction, useSubscriptionContext } from './queries';
 import { ACTION_ICONS, actionLabel, useSubscriptionStatusActions } from './useSubscriptionActions';
 
 /**
@@ -44,6 +46,9 @@ const subscriptionQuery = useSubscription(id);
 const contextQuery = useSubscriptionContext(id);
 const countriesQuery = useCountries();
 const subscriptionAction = useSubscriptionAction(id);
+
+// What extensions print on the hooks of the native subscription screen, which are the order's.
+const fragments = useFragments(() => ({ region: 'order', id: id.value }), { rootKey: () => subscriptionKeys.subscription(id.value), enabled: () => id.value > 0 });
 
 const subscription = computed(() => subscriptionQuery.data.value ?? null);
 const context = computed(() => contextQuery.data.value ?? null);
@@ -242,6 +247,8 @@ async function onAction(itemId: string): Promise<void> {
 								<div class="fd:min-w-0 fd:flex-1">
 									<span class="fd:font-medium fd:text-ui-text">{{ htmlToText(item.name) }}</span>
 									<p v-if="item.sku" class="fd:text-theme-xs fd:text-ui-muted">{{ __('SKU') }}: {{ item.sku }}</p>
+									<ExtensionFragment :name="`item_${item.id}_before`" :html="fragments.slot(`item_${item.id}_before`)" class="fd:mt-1" />
+									<ExtensionFragment :name="`item_${item.id}_after`" :html="fragments.slot(`item_${item.id}_after`)" class="fd:mt-1" />
 									<p class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">{{ woo.price(item.price) }} × {{ item.quantity }}</p>
 								</div>
 								<span class="fd:whitespace-nowrap fd:text-right fd:font-medium fd:text-ui-text">{{ woo.price(item.total) }}</span>
@@ -269,6 +276,8 @@ async function onAction(itemId: string): Promise<void> {
 								<dd>{{ row?.recurring || woo.price(subscription.total) }}</dd>
 							</div>
 						</dl>
+						<!-- Table rows, which a description list cannot hold. -->
+						<ExtensionFragment name="totals_after_total" :html="fragments.slot('totals_after_total')" class="fd:px-5 fd:pb-5 fd:@3xl:ms-auto fd:@3xl:w-full fd:@3xl:max-w-xs" />
 					</Card>
 
 					<Card :title="__('Related orders')" flush>
@@ -282,6 +291,10 @@ async function onAction(itemId: string): Promise<void> {
 							</li>
 						</ul>
 						<p v-else class="fd:border-t fd:border-ui-border fd:px-5 fd:py-4 fd:text-theme-sm fd:text-ui-muted">{{ contextQuery.isPending.value ? __('Loading…') : __('No orders yet.') }}</p>
+					</Card>
+
+					<Card v-if="fragments.slot('after_order_details')" :title="__('More about this subscription')">
+						<ExtensionFragment name="after_order_details" :html="fragments.slot('after_order_details')" />
 					</Card>
 
 					<Card v-if="subscription.customer_note" :title="__('Customer note')">
@@ -361,6 +374,7 @@ async function onAction(itemId: string): Promise<void> {
 							<span v-for="(line, index) in addressLines(subscription.billing)" :key="index">{{ line }}</span>
 						</address>
 						<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No billing address.') }}</p>
+						<ExtensionFragment name="after_billing_address" :html="fragments.slot('after_billing_address')" class="fd:mt-3" />
 					</Card>
 
 					<Card :title="__('Shipping address')">
@@ -368,6 +382,7 @@ async function onAction(itemId: string): Promise<void> {
 							<span v-for="(line, index) in addressLines(subscription.shipping)" :key="index">{{ line }}</span>
 						</address>
 						<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No shipping address set.') }}</p>
+						<ExtensionFragment name="after_shipping_address" :html="fragments.slot('after_shipping_address')" class="fd:mt-3" />
 					</Card>
 				</div>
 			</div>

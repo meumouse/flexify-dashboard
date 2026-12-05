@@ -12,6 +12,7 @@ import { useSessionStore } from '@/stores/session';
 import { useGoBack } from '@/composables/useRouteFilters';
 import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import Button from '@/ui/Button.vue';
+import ExtensionFieldsCard from '@/ui/ExtensionFieldsCard.vue';
 import Card from '@/ui/Card.vue';
 import DescriptionList from '@/ui/DescriptionList.vue';
 import FileUpload from '@/ui/FileUpload.vue';
@@ -208,6 +209,8 @@ async function askThenDelete(): Promise<void> {
 					<FormField :label="__('Description')"><Textarea v-model="draft.description" :rows="4" /></FormField>
 				</div>
 			</Card>
+
+			<ExtensionFieldsCard :target="item ? { scope: 'attachment', id: item.id } : null" />
 
 			<Card v-if="acf.groups.value.length || acf.undrawn.value.length" :title="__('Custom fields')" data-testid="media-acf">
 				<div class="fd:flex fd:flex-col fd:gap-4">

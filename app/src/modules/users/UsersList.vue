@@ -127,6 +127,7 @@ const actions = (user: User): DropdownItem[] => [
 	{ id: 'view', label: __('View profile'), icon: 'eye', href: user.link, newTab: true },
 	{ id: 'separator', label: '', separator: true },
 	{ id: 'delete', label: __('Delete'), icon: 'trash', danger: true },
+	...extensions.rowActions(user.id),
 ];
 
 function onAction(user: User, id: string): void {

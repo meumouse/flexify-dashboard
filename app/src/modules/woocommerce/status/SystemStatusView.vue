@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useQuery } from '@pinia/colada';
 import { computed } from 'vue';
+import { useFragments } from '@/composables/useFragments';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import DescriptionList from '@/ui/DescriptionList.vue';
+import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import Notice from '@/ui/Notice.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import { statusReportText, statusValue, type StatusSection } from '@/shared/woo/systemStatus';
@@ -38,6 +40,9 @@ const toasts = useToasts();
 const status = useQuery<SystemStatus>({ key: ['woo', 'system-status'], query: () => wc.request('GET', 'system_status') });
 
 const value = (input: unknown) => statusValue(input, __('Yes'), __('No'));
+
+// The sections extensions print under the report on the classic screen (`woocommerce_system_status_report`).
+const fragments = useFragments({ region: 'woo-status' }, { rootKey: ['woo', 'status'] });
 
 const sections = computed<StatusSection[]>(() => {
 	const data = status.data.value;
@@ -141,5 +146,8 @@ async function copy(): Promise<void> {
 				<DescriptionList :items="section.rows" :columns="2" />
 			</Card>
 		</div>
+		<Card v-if="fragments.slot('report')" :title="__('From extensions')" data-testid="status-extensions">
+			<ExtensionFragment name="report" :html="fragments.slot('report')" />
+		</Card>
 	</div>
 </template>

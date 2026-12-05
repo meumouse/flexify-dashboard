@@ -286,6 +286,7 @@ function rowActions(order: Order): DropdownItem[] {
 		{ id: 'sep', label: '', separator: true },
 		{ id: 'classic', label: __('Open in classic editor'), icon: 'arrow-up-right', href: classicUrl(order.id) },
 		...(woo.can('delete_shop_orders') ? [{ id: 'trash', label: __('Move to trash'), icon: 'trash', danger: true }] : []),
+		...extensions.rowActions(order.id),
 	];
 }
 

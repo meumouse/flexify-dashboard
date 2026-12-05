@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useFragments } from '@/composables/useFragments';
 import { __ } from '@/core/i18n';
 import PageShell from '@/shell/PageShell.vue';
 import Card from '@/ui/Card.vue';
@@ -17,9 +18,20 @@ import StatusView from './StatusView.vue';
 
 const screen = siteHealthScreen();
 
+// Tabs plugins add (`site_health_navigation_tabs`): each keeps the native screen, where its content is.
+const fragments = useFragments({ region: 'site-health' });
+const tabUrl = (tab: string): string => {
+	const url = new URL(screen.status_url, window.location.href);
+
+	url.searchParams.set('tab', tab);
+
+	return url.toString();
+};
+
 const tabs = computed<NavMenuItem[]>(() => [
 	{ id: 'status', label: __('Status'), href: screen.status_url, icon: toIconRef('check-circle') },
 	{ id: 'info', label: __('Info'), href: screen.info_url, icon: toIconRef('info-circle') },
+	...fragments.tabs.value.map((tab) => ({ id: `plugin-${tab.id}`, label: tab.label, href: tabUrl(tab.id) })),
 ]);
 </script>
 

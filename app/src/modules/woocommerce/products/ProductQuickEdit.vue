@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, reactive, ref, watch } from 'vue';
 import { useToasts } from '@/composables/useToasts';
 import { htmlToText } from '@/core/html';
 import { __ } from '@/core/i18n';
@@ -22,6 +22,9 @@ import { tagsPayload } from './productFormat';
  * The fields of a product that change most (name, prices, stock, shipping, categories, tags), in a
  * side panel over the list, without opening the full editor.
  */
+// Only a store with a plugin that adds fields here needs this form: it arrives when the panel opens.
+const ExtensionFieldsCard = defineAsyncComponent(() => import('@/ui/ExtensionFieldsCard.vue'));
+
 const open = defineModel<boolean>('open', { default: false });
 
 const props = defineProps<{ product: Product | null; categories: Category[] }>();
@@ -252,6 +255,7 @@ async function save(): Promise<void> {
 				<CategoryChecklist v-model="form.categories" :categories="categories" :label="__('Categories')" />
 				<FormField :label="__('Tags')" :hint="__('Separate tags with commas.')"><Input v-model="form.tags" /></FormField>
 			</section>
+			<ExtensionFieldsCard :target="open && product ? { scope: 'product-quick-edit', id: product.id } : null" :title="__('From extensions')" :classic-url="editUrl" plain class="fd:border-t fd:border-ui-border fd:pt-6" />
 		</form>
 		<template #footer>
 			<Button variant="outline" @click="open = false">{{ __('Cancel') }}</Button>

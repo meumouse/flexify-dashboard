@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reportCsv, reportDefinitions, valueAt } from './reports';
+import { extendReport, reportCsv, reportDefinitions, valueAt } from './reports';
 
 const reports = reportDefinitions((text) => text);
 
@@ -46,5 +46,30 @@ describe('report values', () => {
 		const csv = reportCsv(columns, [{ extended_info: { name: 'Kit, "azul"' }, net_revenue: 10 }], (value, kind) => (kind === 'currency' ? `R$ ${value}` : String(value ?? '')));
 
 		expect(csv.split('\n')).toEqual(['Product,Net sales', '"Kit, ""azul""",R$ 10']);
+	});
+});
+
+describe('extendReport', () => {
+	const report = reportDefinitions((text) => text)[0]!;
+
+	it('adds the totals and the columns an extension declared, after the own ones', () => {
+		const extended = extendReport(report, {
+			metrics: [{ key: 'erp_fees', label: 'ERP fees', format: 'currency' }],
+			columns: [{ key: 'subtotals.erp_fees', label: 'ERP fees', format: 'currency' }, { key: 'extended_info.channel', label: 'Channel', format: 'odd' }],
+		});
+
+		expect(extended.metrics.at(-1)).toEqual({ key: 'erp_fees', label: 'ERP fees', format: 'currency' });
+		expect(extended.columns.slice(-2)).toEqual([
+			{ key: 'subtotals.erp_fees', label: 'ERP fees', format: 'currency' },
+			{ key: 'extended_info.channel', label: 'Channel', format: 'text' },
+		]);
+		expect(extended.columns.length).toBe(report.columns.length + 2);
+	});
+
+	it('leaves out what has no key or label, and what the report already has', () => {
+		const extended = extendReport(report, { metrics: [{ key: report.metrics[0]!.key, label: 'Again', format: 'number' }, { label: 'No key' }, null], columns: 'nope' });
+
+		expect(extended).toBe(report);
+		expect(extendReport(report, null)).toBe(report);
 	});
 });

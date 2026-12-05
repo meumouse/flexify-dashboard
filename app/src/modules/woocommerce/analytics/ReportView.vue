@@ -7,6 +7,7 @@ import { useToasts } from '@/composables/useToasts';
 import { downloadText } from '@/core/download';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
+import { applyFilters } from '@/shared/hooks.js';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import EmptyState from '@/ui/EmptyState.vue';
@@ -17,9 +18,10 @@ import Skeleton from '@/ui/Skeleton.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
 import TrendBadge from '@/ui/TrendBadge.vue';
 import { percentChange, rangeParams } from '@/shared/woo/reportPeriods';
-import { reportCsv, reportDefinitions, valueAt } from '@/shared/woo/reports';
+import { extendReport, reportCsv, reportDefinitions, valueAt, type ReportExtension } from '@/shared/woo/reports';
 import { fetchAll, useWooApi, withQuery } from '../api';
 import type { ListPage } from '../queries';
+import { analyticsBoot } from './boot';
 import { useReportFormat } from './format';
 import { usePeriod } from './usePeriod';
 
@@ -40,7 +42,28 @@ const { analytics } = useWooApi();
 const format = useReportFormat();
 const { range, previous, interval } = usePeriod();
 
-const report = computed(() => reportDefinitions(__).find((item) => item.key === route.params.report) ?? reportDefinitions(__)[0]);
+const boot = analyticsBoot();
+const own = computed(() => reportDefinitions(__).find((item) => item.key === route.params.report) ?? reportDefinitions(__)[0]);
+
+// What extensions add to this report: declared in PHP (`flexify-dashboard/woocommerce/analytics-reports`)
+// or by a script (`flexify-dashboard/analytics/report`). The values are in the `wc-analytics` answer.
+const scripted = ref<ReportExtension | null>(null);
+
+watch(
+	() => own.value.key,
+	async (key) => {
+		scripted.value = null;
+
+		const declared: unknown = await applyFilters('flexify-dashboard/analytics/report', { metrics: [], columns: [] }, { report: key });
+
+		if (own.value.key === key) {
+			scripted.value = declared as ReportExtension;
+		}
+	},
+	{ immediate: true },
+);
+
+const report = computed(() => extendReport(extendReport(own.value, boot.reports?.[own.value.key]), scripted.value));
 const metric = ref('');
 
 watch(report, (value) => (metric.value = value.metrics[0].key), { immediate: true });

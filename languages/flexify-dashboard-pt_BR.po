@@ -14463,3 +14463,49 @@ msgstr "Escreva e edite posts do blog no painel. Posts escritos com blocos conti
 #: app/src/modules/posts/editor/PostEditor.vue:105
 msgid "Your changes to this post have not been saved."
 msgstr "Suas alterações neste post não foram salvas."
+
+#: app/src/composables/useListExtensions.ts
+msgid "Applied to %d item"
+msgid_plural "Applied to %d items"
+msgstr[0] "Aplicada a %d item"
+msgstr[1] "Aplicada a %d itens"
+
+#: app/src/modules/woocommerce/orders/OrderDetails.vue
+msgid "More about this order"
+msgstr "Mais sobre este pedido"
+
+#: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue
+msgid "More about this subscription"
+msgstr "Mais sobre esta assinatura"
+
+#: app/src/modules/tools/ToolsHome.vue
+msgid "From plugins"
+msgstr "Dos plugins"
+
+#: app/src/modules/woocommerce/status/SystemStatusView.vue
+msgid "From extensions"
+msgstr "Das extensões"
+
+#: app/src/modules/users/UserDetails.vue
+msgid "Customer data from extensions"
+msgstr "Dados do cliente vindos de extensões"
+
+#: app/src/ui/ExtensionFieldsCard.vue
+msgid "Added by plugins"
+msgstr "Acrescentado por plugins"
+
+#: app/src/ui/ExtensionFieldsCard.vue
+msgid "Changes saved"
+msgstr "Alterações salvas"
+
+#: app/src/ui/ExtensionFieldsCard.vue
+msgid "Save these fields"
+msgstr "Salvar estes campos"
+
+#: app/src/ui/ExtensionFields.vue
+msgid "edited on the classic screen."
+msgstr "editado na tela clássica."
+
+#: admin/src/Rest/ObjectFields.php
+msgid "Contact info"
+msgstr "Informações de contato"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage } from '@/core/errors';
 import { htmlToText } from '@/core/html';
@@ -20,6 +20,9 @@ import { useWooStore } from '../store';
  * The variations of a variable product, opened from the list: prices and stock of each one, saved
  * one variation at a time. The full set of fields is in the product editor.
  */
+// Only a store with a plugin that adds fields here needs this form: it arrives when the panel opens.
+const ExtensionFieldsCard = defineAsyncComponent(() => import('@/ui/ExtensionFieldsCard.vue'));
+
 const open = defineModel<boolean>('open', { default: false });
 
 const props = defineProps<{ product: Product | null }>();
@@ -146,6 +149,7 @@ async function save(variation: Variation): Promise<void> {
 							{{ __('Save') }}
 						</Button>
 					</div>
+					<ExtensionFieldsCard :target="{ scope: 'variation', id: variation.id }" plain class="fd:mt-3 fd:border-t fd:border-ui-border fd:pt-3" />
 				</template>
 			</li>
 		</ul>

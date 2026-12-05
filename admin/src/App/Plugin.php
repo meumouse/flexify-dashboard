@@ -74,6 +74,8 @@ use MeuMouse\Flexify_Dashboard\Rest\PostEditorContent;
 use MeuMouse\Flexify_Dashboard\Rest\PostEditorMeta;
 use MeuMouse\Flexify_Dashboard\Rest\PostEditorSEO;
 use MeuMouse\Flexify_Dashboard\Rest\ListExtensions;
+use MeuMouse\Flexify_Dashboard\Rest\ScreenFragments;
+use MeuMouse\Flexify_Dashboard\Rest\ObjectFields;
 use MeuMouse\Flexify_Dashboard\Rest\PostsTables;
 use MeuMouse\Flexify_Dashboard\Rest\WpNotices;
 use MeuMouse\Flexify_Dashboard\Rest\RankMathDashboardWidget;
@@ -255,6 +257,8 @@ class Plugin {
         new PostsList();
         new PostsTables();
         new ListExtensions();
+        new ScreenFragments();
+        new ObjectFields();
         new AdminBar();
         new AdminMenu();
         new AdminNotices();

@@ -6,6 +6,8 @@ export interface AnalyticsBoot {
 	path: string;
 	customers_url: string;
 	stock_url: string;
+	/** What extensions add to a report, by report key (`flexify-dashboard/woocommerce/analytics-reports`). */
+	reports?: Record<string, { metrics?: unknown; columns?: unknown }>;
 }
 
 export const ANALYTICS_BOOT_ID = 'fd-analytics-page-data';

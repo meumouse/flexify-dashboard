@@ -164,6 +164,8 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 | `flexify-dashboard/woocommerce/js-data` | Dados da loja enviados ao Vue. A chave `order_filters` descreve filtros de extensões para a lista de pedidos; veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-context` | `( array $context, WC_Order $order )` — dados extras exibidos no detalhe do pedido. |
 | `flexify-dashboard/woocommerce/order-panels` | `( array $panels, WC_Order $order )` — boxes de extensões no pedido descritos como dados, que o detalhe do pedido desenha na lateral. Veja a seção abaixo. |
+| `flexify-dashboard/woocommerce/analytics-reports` | `( array $reports )` — totais e colunas que extensões acrescentam a um relatório do Analytics: chave do relatório (`revenue`, `orders`, `products`…) => `metrics` e `columns`, cada item com `key` (caminho do valor na resposta da `wc-analytics`), `label` e `format` (`currency`, `number`, `date`, `text`, `percent`). O valor continua vindo dos filtros do WooCommerce (`woocommerce_rest_prepare_report_*`). |
+| `flexify-dashboard/fields/{escopo}` | `( array $groups, $object, array $context )` — campos de extensões em formulários de objetos (`order-billing`, `order-shipping`, `customer`, `variation`, `coupon`, `product-quick-edit`…). Veja [wordpress.md](wordpress.md#os-campos-que-outros-plugins-acrescentam-aos-formulários). |
 | `flexify-dashboard/woocommerce/order-custom-fields` | `( array $fields, WC_Order $order )` — campos personalizados (meta sem `_`) exibidos somente leitura no detalhe do pedido. |
 
 #### Filtros de extensões na lista de pedidos
@@ -297,6 +299,18 @@ window.flexifyDashboard.addFilter('flexify-dashboard/orders/detail/sidebar', (ca
 ```
 
 O componente recebe as props `order` (resposta da `wc/v3`) e `context` (endpoint `orders/{id}/context`).
+
+Um relatório do Analytics aceita totais e colunas também por script, com o mesmo formato do filtro PHP `analytics-reports`:
+
+```js
+window.flexifyDashboard.addFilter('flexify-dashboard/analytics/report', (extension, { report }) =>
+  report === 'orders' ? { ...extension, columns: [...extension.columns, { key: 'extended_info.my_value', label: 'Meu valor', format: 'text' }] } : extension,
+);
+```
+
+### Ganchos nativos atendidos no pedido
+
+O detalhe do pedido (e o da assinatura) desenha o que extensões imprimem, para leitura, nos ganchos da tela nativa, sem que a extensão mude: `woocommerce_admin_order_data_header_right`, `…_after_order_details`, `…_after_billing_address`, `…_after_shipping_address`, `…_after_payment_info`, `woocommerce_admin_order_items_after_*`, `woocommerce_admin_order_totals_after_*`, `woocommerce_before_order_itemmeta`, `woocommerce_after_order_itemmeta`, `woocommerce_after_order_fee_item_name` e `woocommerce_order_actions_start` / `…_end`. Campos, botões e scripts são tirados (`Rest\Fragment`); o que edita entra pelos campos descritos. O formulário de endereço desenha e grava os campos de `woocommerce_admin_billing_fields` e `woocommerce_admin_shipping_fields`; o perfil do cliente, os de `woocommerce_customer_meta_fields`. Em *Status*, `woocommerce_system_status_report` aparece sob o relatório e as abas de `woocommerce_admin_status_tabs` viram links para a tela nativa. O mapa completo está em [mapeamento-hooks.md](mapeamento-hooks.md).
 
 ## Assinaturas (WooCommerce Subscriptions)
 

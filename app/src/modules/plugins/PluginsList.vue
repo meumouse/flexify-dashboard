@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import SearchBox from '@/ui/SearchBox.vue';
+import { useFragments } from '@/composables/useFragments';
 import { useRouteFilters } from '@/composables/useRouteFilters';
 import Button from '@/ui/Button.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
@@ -30,6 +31,8 @@ const DEFAULTS = { view: 'installed', search: '', page: 1 };
 
 const { filters, setFilters } = useRouteFilters(DEFAULTS);
 const plugins = usePlugins();
+// What plugins print under a row of the classic list, and in the notice of an update of theirs.
+const fragments = useFragments({ region: 'plugins' });
 const extensions = useExtensions(() => filters.value.view === 'meumouse');
 const uploadOpen = ref(false);
 /** Kept by file, so the card follows the list when an update changes the plugin under it. */
@@ -109,7 +112,7 @@ function onAdd(id: string): void {
 					<Notice v-else-if="plugins.error.value && !shown.length" tone="error">{{ errorMessage(plugins.error.value) }}</Notice>
 					<EmptyState v-else-if="!shown.length" icon="extension" :title="__('No plugin here matches that.')" />
 					<ul v-else class="fd:defer-offscreen fd:grid fd:gap-4 fd:[--fd-defer-size:15rem] fd:@2xl:grid-cols-2 fd:@5xl:grid-cols-3" :aria-label="__('Installed plugins')">
-						<PluginCard v-for="plugin in shown" :key="plugin.slug" :plugin="plugin" @details="(section?: string) => (details = { file: plugin.slug, section })" />
+						<PluginCard v-for="plugin in shown" :key="plugin.slug" :plugin="plugin" :row-html="fragments.slot(`row:${plugin.slug}`)" :update-html="fragments.slot(`update:${plugin.slug}`)" @details="(section?: string) => (details = { file: plugin.slug, section })" />
 					</ul>
 				</template>
 

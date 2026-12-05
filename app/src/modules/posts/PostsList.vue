@@ -8,6 +8,7 @@ import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
 import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
+import Badge from '@/ui/Badge.vue';
 import BulkActionsMenu from '@/ui/BulkActionsMenu.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
@@ -294,6 +295,9 @@ const STATUS_DOTS: Record<string, string> = { publish: 'fd:bg-success-500', futu
 							</template>
 							<template #cell-title="{ row }">
 								<PostTitleCell :post="row" :hierarchical="screen.hierarchical" :expanded="expandAll || expanded.includes(row.id)" @toggle="toggleExpanded(row.id)" />
+								<p v-if="extensions.states(row.id).length" class="fd:mt-1 fd:flex fd:flex-wrap fd:gap-1" data-extension-states>
+									<Badge v-for="state in extensions.states(row.id)" :key="state">{{ state }}</Badge>
+								</p>
 							</template>
 							<template #cell-status="{ row }">
 								<PostStatusMenu :post="row" :statuses="screen.statuses" @change="(status) => changeStatus(row, status)" />

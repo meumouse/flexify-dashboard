@@ -3,6 +3,7 @@ import { useQueryCache } from '@pinia/colada';
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
+import { useFragments } from '@/composables/useFragments';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage, isNotFound } from '@/core/errors';
 import { htmlToText } from '@/core/html';
@@ -15,6 +16,7 @@ import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
+import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import IconButton from '@/ui/IconButton.vue';
 import Notice from '@/ui/Notice.vue';
@@ -45,6 +47,12 @@ const SubscriptionsCard = defineAsyncComponent(() => import('../subscriptions/Su
 const STATUSES_WITHOUT_REFUND = ['pending', 'failed', 'cancelled', 'checkout-draft', 'trash'];
 const EDITABLE_ITEM_STATUSES = ['pending', 'on-hold', 'checkout-draft'];
 
+/** Hooks of WooCommerce's totals, in its order: what they print is drawn under the panel's own totals. */
+const TOTAL_SLOTS = ['totals_after_discount', 'totals_after_shipping', 'totals_after_tax', 'totals_after_total', 'totals_after_refunded'];
+
+/** Hooks of WooCommerce's items table that print between its groups of rows, in its order. */
+const ITEM_SLOTS = ['items_after_line_items', 'items_after_fees', 'items_after_shipping', 'items_after_refunds'];
+
 const woo = useWooStore();
 const session = useSessionStore();
 const route = useRoute();
@@ -70,6 +78,9 @@ const bulk = useOrdersBulk();
 const refundOpen = ref(false);
 const addressModal = ref<{ open: boolean; type: 'billing' | 'shipping' }>({ open: false, type: 'billing' });
 const extensionCards = ref<ExtensionCardData[]>([]);
+
+// What extensions print on the hooks of WooCommerce's own order screen, each in the place of its hook.
+const fragments = useFragments(() => ({ region: 'order', id: id.value }), { rootKey: () => orderKeys.order(id.value), enabled: () => id.value > 0 });
 
 /** Pull the order, its context and the notes again after something changed them. */
 function reload(): void {
@@ -237,6 +248,8 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 				<span class="fd:flex fd:items-center fd:gap-1.5"><Icon icon="shopping-bag" :size="16" />{{ sprintf(_n('%d item', '%d items', itemsCount(order)), itemsCount(order)) }}</span>
 			</p>
 
+			<ExtensionFragment name="header_right" :html="fragments.slot('header_right')" />
+
 			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
 				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
 					<Card :title="__('Items')" flush>
@@ -253,6 +266,8 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 											<dd>{{ entry.value }}</dd>
 										</div>
 									</dl>
+									<ExtensionFragment :name="`item_${item.id}_before`" :html="fragments.slot(`item_${item.id}_before`)" class="fd:mt-1" />
+									<ExtensionFragment :name="`item_${item.id}_after`" :html="fragments.slot(`item_${item.id}_after`)" class="fd:mt-1" />
 									<p class="fd:mt-1 fd:text-theme-sm fd:text-ui-muted">
 										{{ price(item.price, order) }} × {{ item.quantity }}
 										<span v-if="Number(itemContext(item)?.refunded_qty)" class="fd:text-ui-danger"><bdi>-{{ itemContext(item)?.refunded_qty }}</bdi></span>
@@ -264,15 +279,22 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 								</span>
 							</li>
 							<li v-for="fee in order.fee_lines" :key="`fee-${fee.id}`" class="fd:flex fd:items-center fd:justify-between fd:gap-3 fd:px-5 fd:py-3 fd:text-theme-sm">
-								<span class="fd:flex fd:items-center fd:gap-2 fd:text-ui-text"><Icon icon="plus" :size="16" class="fd:text-ui-muted" />{{ htmlToText(fee.name) }}</span>
+								<span class="fd:flex fd:min-w-0 fd:flex-col">
+									<span class="fd:flex fd:items-center fd:gap-2 fd:text-ui-text"><Icon icon="plus" :size="16" class="fd:text-ui-muted" />{{ htmlToText(fee.name) }}</span>
+									<ExtensionFragment :name="`item_${fee.id}_after`" :html="fragments.slot(`item_${fee.id}_after`)" />
+								</span>
 								<span class="fd:whitespace-nowrap fd:text-ui-text">{{ price(fee.total, order) }}</span>
 							</li>
+							<template v-for="slot in ITEM_SLOTS" :key="slot">
+								<ExtensionFragment v-if="fragments.slot(slot)" as="li" :name="slot" :html="fragments.slot(slot)" class="fd:px-5 fd:py-3" />
+							</template>
 						</ul>
 						<div class="fd:flex fd:flex-col fd:gap-6 fd:border-t fd:border-ui-border fd:px-5 fd:py-5 fd:@3xl:flex-row fd:@3xl:justify-between">
 							<div class="fd:flex fd:flex-wrap fd:content-start fd:gap-2">
 								<Badge v-for="coupon in order.coupon_lines" :key="coupon.id" icon="tag">{{ coupon.code }}</Badge>
 							</div>
-							<dl class="fd:flex fd:w-full fd:flex-col fd:gap-2.5 fd:text-theme-sm fd:@3xl:max-w-xs">
+							<div class="fd:flex fd:w-full fd:flex-col fd:gap-2.5 fd:@3xl:max-w-xs">
+							<dl class="fd:flex fd:w-full fd:flex-col fd:gap-2.5 fd:text-theme-sm">
 								<div class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted"><dt>{{ __('Items subtotal') }}</dt><dd class="fd:text-ui-text">{{ price(itemsSubtotal(order), order) }}</dd></div>
 								<div v-if="Number(order.discount_total)" class="fd:flex fd:justify-between fd:gap-4 fd:text-ui-muted">
 									<dt>{{ __('Coupons') }}</dt>
@@ -296,6 +318,9 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 									</div>
 								</template>
 							</dl>
+							<!-- The rows plugins print in the native totals come as table rows, which a description list cannot hold: they follow it. -->
+							<ExtensionFragment v-for="slot in TOTAL_SLOTS" :key="slot" :name="slot" :html="fragments.slot(slot)" />
+							</div>
 						</div>
 						<div v-if="order.refunds?.length" class="fd:border-t fd:border-ui-border fd:px-5 fd:py-4">
 							<h4 class="fd:mb-2 fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Refunds') }}</h4>
@@ -305,6 +330,14 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 									<span class="fd:whitespace-nowrap fd:text-ui-danger">{{ price(refund.total, order) }}</span>
 								</li>
 							</ul>
+						</div>
+					</Card>
+
+					<Card v-if="fragments.slot('after_order_details') || fragments.slot('actions_start') || fragments.slot('actions_end')" :title="__('More about this order')">
+						<div class="fd:flex fd:flex-col fd:gap-3">
+							<ExtensionFragment name="after_order_details" :html="fragments.slot('after_order_details')" />
+							<ExtensionFragment name="actions_start" :html="fragments.slot('actions_start')" />
+							<ExtensionFragment name="actions_end" :html="fragments.slot('actions_end')" />
 						</div>
 					</Card>
 
@@ -349,6 +382,7 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							<span v-for="(line, index) in addressLines(order.billing)" :key="index">{{ line }}</span>
 						</address>
 						<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No billing address.') }}</p>
+						<ExtensionFragment name="after_billing_address" :html="fragments.slot('after_billing_address')" class="fd:mt-3" />
 					</Card>
 
 					<Card :title="__('Shipping address')">
@@ -364,6 +398,7 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							<Icon icon="truck" :size="16" class="fd:shrink-0 fd:text-ui-muted" />
 							<span class="fd:truncate">{{ htmlToText(line.method_title) }}</span>
 						</p>
+						<ExtensionFragment name="after_shipping_address" :html="fragments.slot('after_shipping_address')" class="fd:mt-3" />
 					</Card>
 
 					<Card :title="__('Payment')">
@@ -381,6 +416,7 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 								</dd>
 							</div>
 						</dl>
+						<ExtensionFragment name="after_payment_info" :html="fragments.slot('after_payment_info')" class="fd:mt-3" />
 					</Card>
 
 					<AttributionCard v-if="context?.attribution || context?.customer?.ip_address" :attribution="context.attribution" :ip-address="context.customer?.ip_address" />

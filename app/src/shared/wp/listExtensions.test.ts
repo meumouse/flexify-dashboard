@@ -27,13 +27,15 @@ describe('readListExtensions', () => {
 			columns: [{ key: 'erp', label: 'ERP' }],
 			cells: { 12: { erp: '<span>Sent</span>' } },
 			bulk_actions: [{ id: 'send_to_erp', label: 'Send to the ERP' }],
+			row_actions: { 12: [{ id: 'invoice', label: 'Invoice', url: 'https://shop.test/wp-admin/admin-ajax.php?action=invoice' }] },
+			states: { 12: ['Synced'] },
 		};
 
 		expect(readListExtensions(payload)).toEqual(payload);
 	});
 
-	it('answers no bulk actions for a payload without them', () => {
-		expect(readListExtensions({ columns: [], cells: {} }).bulk_actions).toEqual([]);
+	it('answers no bulk actions, row actions or states for a payload without them', () => {
+		expect(readListExtensions({ columns: [], cells: {} })).toEqual(NO_EXTENSIONS);
 	});
 
 	it('answers nothing added for anything that is not the payload', () => {

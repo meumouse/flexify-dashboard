@@ -234,6 +234,7 @@ function rowActions(product: Product): DropdownItem[] {
 		{ id: 'duplicate', label: __('Duplicate'), icon: 'copy' },
 		...(product.permalink ? [{ id: 'view', label: __('View in store'), icon: 'arrow-up-right', href: product.permalink, newTab: true }] : []),
 		...(woo.can('delete_products') ? [{ id: 'sep', label: '', separator: true }, { id: 'trash', label: __('Move to trash'), icon: 'trash', danger: true }] : []),
+		...extensions.rowActions(product.id),
 	];
 }
 
@@ -508,6 +509,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 								<span v-if="row.sku">{{ __('SKU') }}: {{ row.sku }}</span>
 								<span>{{ typeLabel(row.type) }}</span>
 								<span v-if="row.variations?.length">{{ sprintf(_n('%d variation', '%d variations', row.variations.length), row.variations.length) }}</span>
+							</p>
+							<p v-if="extensions.states(row.id).length" class="fd:mt-1 fd:flex fd:flex-wrap fd:gap-1" data-extension-states>
+								<Badge v-for="state in extensions.states(row.id)" :key="state">{{ state }}</Badge>
 							</p>
 						</div>
 					</div>

@@ -177,4 +177,136 @@ test.describe('with WooCommerce', () => {
 		await expectAccessible(page, ROOT);
 		expect(errors).toEqual([]);
 	});
+
+	test('the order shows what an extension prints in the native screen, without its fields and scripts', async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, `${data.paths.orders}#/order/${data.orders.processing}`);
+
+		const billing = page.locator(`${ROOT} [data-extension-slot="after_billing_address"]`);
+
+		// Other plugins of the site may print in the same place.
+		await expect(billing).toContainText(`E2E Tax ID: ID-${data.orders.processing}`);
+		await expect(billing.locator('input')).toHaveCount(0);
+		expect(await page.evaluate(() => (window as unknown as { e2eLeak?: number }).e2eLeak)).toBeUndefined();
+		await expect(page.locator(`${ROOT} [data-extension-slot="totals_after_total"]`)).toContainText(`Points ${data.orders.processing}`);
+
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+		expect(errors).toEqual([]);
+	});
+
+	test("the address form draws and saves the field an extension added to the order's billing address", async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, `${data.paths.orders}#/order/${data.orders.processing}`);
+		await page.locator(ROOT).getByRole('button', { name: 'Edit billing address' }).click();
+
+		const dialog = page.getByRole('dialog', { name: 'Edit billing address' });
+
+		await dialog.getByLabel('E2E Document').fill('DOC-778');
+		await expectAccessible(page, 'dialog[open]');
+		await dialog.getByRole('button', { name: 'Save address' }).click();
+		await expect(page.getByText('Billing address updated')).toBeVisible();
+		await expect(dialog).toBeHidden();
+
+		await page.reload();
+		await page.locator(ROOT).getByRole('button', { name: 'Edit billing address' }).click();
+		await expect(page.getByRole('dialog', { name: 'Edit billing address' }).getByLabel('E2E Document')).toHaveValue('DOC-778');
+
+		await expectNoHorizontalScroll(page);
+		expect(errors).toEqual([]);
+	});
+
+	test('the rows carry the links and the states extensions add to the native lists', async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, data.paths.orders);
+		await page.locator(ROOT).getByRole('button', { name: /^Actions for order #/ }).locator('visible=true').first().click();
+		await expect(page.getByRole('menuitem', { name: 'E2E Print label' })).toHaveAttribute('href', /page=e2e-label&order=\d+/);
+		await page.keyboard.press('Escape');
+
+		await openAdmin(page, data.paths.products);
+		await expect(page.locator('[data-extension-states]:visible').first()).toHaveText('E2E Synced');
+		await expectNoHorizontalScroll(page);
+
+		await openAdmin(page, 'users.php');
+		await page.locator('#fd-users-page').getByRole('button', { name: /^Actions for / }).locator('visible=true').first().click();
+		await expect(page.getByRole('menuitem', { name: 'E2E Audit' })).toHaveAttribute('href', /page=e2e-audit&user=\d+/);
+
+		expect(errors).toEqual([]);
+	});
+
+	test("a user's contact method and a term's described field are drawn and saved", async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, 'users.php');
+
+		const user = (await page.locator('[data-extension-column="e2e_tier"]:visible').first().textContent())?.replace(/\D/g, '');
+
+		await openAdmin(page, `users.php#/user/${user}`);
+
+		const card = page.locator('[data-extension-scope="user"]');
+
+		await card.getByLabel('E2E Handle').fill('@e2e-handle');
+		await card.getByRole('button', { name: 'Save these fields' }).click();
+		await expect(page.getByText('Changes saved')).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-users-page');
+
+		await page.reload();
+		await expect(page.locator('[data-extension-scope="user"]').getByLabel('E2E Handle')).toHaveValue('@e2e-handle');
+
+		await openAdmin(page, 'edit-tags.php?taxonomy=category#/term/1');
+
+		const dialog = page.getByRole('dialog');
+
+		await dialog.getByLabel('E2E Code').fill('CAT-9');
+		await expectAccessible(page, 'dialog[open]');
+		await dialog.getByRole('button', { name: 'Save changes' }).click();
+		await expect(dialog).toBeHidden();
+
+		await openAdmin(page, 'edit-tags.php?taxonomy=category#/term/1');
+		await expect(page.getByRole('dialog').getByLabel('E2E Code')).toHaveValue('CAT-9');
+
+		expect(errors).toEqual([]);
+	});
+
+	test("WordPress's screens show what extensions print on the classic ones", async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, 'plugins.php');
+		await expect(page.locator('#fd-plugins-page [data-extension-slot="row"]').first()).toHaveText(/^E2E licence note for flexify-dashboard\//);
+		await expectNoHorizontalScroll(page);
+
+		await openAdmin(page, 'tools.php');
+
+		const tools = page.getByTestId('tools-plugins');
+
+		await expect(tools.getByText('E2E Exporter')).toBeVisible();
+		await expect(tools.getByText('E2E exports everything.')).toBeVisible();
+		await expect(tools.locator('button, form')).toHaveCount(0);
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-tools-page');
+
+		await openAdmin(page, 'update-core.php');
+		await expect(page.getByTestId('updates-plugins')).toContainText('E2E updates are managed by the agency.');
+		await expectNoHorizontalScroll(page);
+
+		await openAdmin(page, '?dashboard_category=overview');
+		await expect(page.locator('#fd-dashboard-page').getByText('E2E classic widget content')).toBeVisible();
+		await expectNoHorizontalScroll(page);
+
+		expect(errors).toEqual([]);
+	});
+
+	test('the orders report shows the column an extension declared', async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, 'admin.php?page=wc-admin&path=/analytics/orders');
+		await expect(page.locator('#fd-analytics-page').getByText('E2E Order ID').locator('visible=true').first()).toBeVisible();
+		await expectNoHorizontalScroll(page);
+
+		expect(errors).toEqual([]);
+	});
 });

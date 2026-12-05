@@ -6,6 +6,7 @@ import { useConfirm } from '@/composables/useConfirm';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import DeletingOverlay from '@/ui/DeletingOverlay.vue';
+import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import Link from '@/ui/Link.vue';
@@ -24,7 +25,13 @@ import { requirementBadge, siteHost, type Plugin } from './plugins';
  * inert until the list drops it, so nothing can switch on or update a plugin whose files are going.
  */
 
-const props = defineProps<{ plugin: Plugin }>();
+const props = defineProps<{
+	plugin: Plugin;
+	/** What plugins print in the row under this one on the classic screen (`after_plugin_row`). */
+	rowHtml?: string;
+	/** What its author adds to the notice of an update (`in_plugin_update_message-{file}`). */
+	updateHtml?: string;
+}>();
 
 const emit = defineEmits<{ details: [section?: string] }>();
 
@@ -132,7 +139,10 @@ function setActive(active: boolean): void {
 					<span>{{ plugin.new_version ? sprintf(__('Version %s available'), plugin.new_version) : __('Update available') }}</span>
 					<Button variant="secondary" size="sm" icon="refresh-cw" class="fd:max-sm:h-11" :loading="update.isLoading.value" :aria-label="sprintf(__('Update %s now'), name)" @click="update.mutate(plugin.slug)">{{ __('Update now') }}</Button>
 				</span>
+				<ExtensionFragment name="update" :html="updateHtml" class="fd:mt-2" />
 			</Notice>
+
+			<ExtensionFragment name="row" :html="rowHtml" class="fd:rounded-xl fd:bg-ui-surface-muted fd:px-3 fd:py-2" />
 
 			<ul v-if="requirements.length" class="fd:mt-auto fd:flex fd:flex-wrap fd:items-center fd:gap-1.5" :aria-label="__('Required plugins')" data-fd-requires>
 				<li class="fd:text-theme-xs fd:text-ui-muted" aria-hidden="true">{{ __('Requires') }}</li>

@@ -199,6 +199,7 @@ function rowActions(row: SubscriptionRow): DropdownItem[] {
 		...filtersOf,
 		...(row.actions.length ? [{ id: 'sep', label: '', separator: true }] : []),
 		...row.actions.map((action) => ({ id: `action:${action}`, label: actionLabel(action, row), icon: ACTION_ICONS[action], danger: isDestructiveAction(action) || action === 'trash' })),
+		...extensions.rowActions(row.id),
 	];
 }
 
