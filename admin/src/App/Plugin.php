@@ -96,6 +96,7 @@ use MeuMouse\Flexify_Dashboard\Rest\UserAccount;
 use MeuMouse\Flexify_Dashboard\Rest\UserFields;
 use MeuMouse\Flexify_Dashboard\Integrations\AccountGenius\AccountGenius;
 use MeuMouse\Flexify_Dashboard\Integrations\PixelYourSite\PixelYourSite;
+use MeuMouse\Flexify_Dashboard\Integrations\ACF\ACF;
 use MeuMouse\Flexify_Dashboard\Rest\UserSessions;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceCustomer;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceAddresses;
@@ -218,6 +219,7 @@ class Plugin {
         new UserFields();
         new AccountGenius();
         new PixelYourSite();
+        new ACF();
         new ThemeManager();
         new PrivacyRequests();
         new Connectors();

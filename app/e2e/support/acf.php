@@ -1,0 +1,176 @@
+<?php
+/**
+ * End-to-end fixtures of the Advanced Custom Fields integration, run through WP-CLI:
+ *
+ *   wp eval-file wp-content/plugins/flexify-dashboard/app/e2e/support/acf.php <command> [args]
+ *
+ * Commands:
+ *   data on    import the field groups, the post type and the taxonomy of `acf-groups.php`, and
+ *              create the users, the term and the post the specs edit
+ *   data off   delete all of that
+ *   check      print whether the integration reads this site's ACF
+ *   value <object> <id> <field name>   print what ACF answers for a field (`get_field()`)
+ *
+ * ACF is not installed by the specs: without it `data on` answers `available: false` and the specs
+ * skip. Every command prints one JSON line.
+ */
+
+use MeuMouse\Flexify_Dashboard\Integrations\ACF\Adapter;
+
+defined( 'ABSPATH' ) || exit;
+
+const FLEXIFY_DASHBOARD_E2E_ACF_MARK = '_flexify_dashboard_e2e_acf';
+
+/**
+ * Print the answer as the last line, where the test helper looks for it.
+ *
+ * @param array $data Answer.
+ */
+function flexify_dashboard_e2e_acf_out( array $data ): void {
+	echo "\n" . wp_json_encode( $data ) . "\n";
+}
+
+/**
+ * Does the integration read the ACF of this site?
+ *
+ * @return bool
+ */
+function flexify_dashboard_e2e_acf_available(): bool {
+	return class_exists( Adapter::class ) && Adapter::is_available();
+}
+
+/**
+ * Delete what `data on` created.
+ */
+function flexify_dashboard_e2e_acf_off(): void {
+	$fixture = require __DIR__ . '/acf-groups.php';
+
+	foreach ( get_users( array( 'meta_key' => FLEXIFY_DASHBOARD_E2E_ACF_MARK, 'fields' => 'ID' ) ) as $user_id ) { // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- test fixture.
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		wp_delete_user( (int) $user_id );
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'   => 'any',
+			'post_status' => 'any',
+			'numberposts' => -1,
+			'meta_key'    => FLEXIFY_DASHBOARD_E2E_ACF_MARK, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- test fixture.
+			'fields'      => 'ids',
+		)
+	);
+
+	foreach ( $posts as $post_id ) {
+		wp_delete_post( $post_id, true );
+	}
+
+	$terms = get_terms(
+		array(
+			'hide_empty' => false,
+			'meta_key'   => FLEXIFY_DASHBOARD_E2E_ACF_MARK, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- test fixture.
+		)
+	);
+
+	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+		wp_delete_term( $term->term_id, $term->taxonomy );
+	}
+
+	foreach ( $fixture['field_groups'] as $group ) {
+		if ( acf_get_field_group_post( $group['key'] ) ) {
+			acf_delete_field_group( $group['key'] );
+		}
+	}
+
+	foreach ( $fixture['post_types'] as $post_type ) {
+		acf_delete_post_type( $post_type['key'] );
+	}
+
+	foreach ( $fixture['taxonomies'] as $taxonomy ) {
+		acf_delete_taxonomy( $taxonomy['key'] );
+	}
+}
+
+/**
+ * Create a user of the specs.
+ *
+ * @param string $login Login.
+ * @param string $role  Role.
+ * @return int
+ */
+function flexify_dashboard_e2e_acf_user( string $login, string $role ): int {
+	$user_id = wp_insert_user(
+		array(
+			'user_login'   => $login,
+			'user_email'   => $login . '@example.test',
+			'user_pass'    => wp_generate_password(),
+			'display_name' => 'ACF ' . ucfirst( $role ),
+			'role'         => $role,
+		)
+	);
+
+	update_user_meta( $user_id, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+
+	return (int) $user_id;
+}
+
+$args = isset( $args ) && is_array( $args ) ? $args : array();
+
+switch ( $args[0] ?? '' ) {
+	case 'data':
+		if ( ! flexify_dashboard_e2e_acf_available() ) {
+			flexify_dashboard_e2e_acf_out( array( 'available' => false ) );
+			break;
+		}
+
+		flexify_dashboard_e2e_acf_off();
+
+		if ( 'on' !== ( $args[1] ?? '' ) ) {
+			flexify_dashboard_e2e_acf_out( array( 'available' => true, 'data' => false ) );
+			break;
+		}
+
+		$fixture = require __DIR__ . '/acf-groups.php';
+
+		foreach ( $fixture['field_groups'] as $group ) {
+			acf_import_field_group( $group );
+		}
+
+		foreach ( $fixture['post_types'] as $post_type ) {
+			acf_import_post_type( $post_type );
+		}
+
+		foreach ( $fixture['taxonomies'] as $taxonomy ) {
+			acf_import_taxonomy( $taxonomy );
+		}
+
+		$member = flexify_dashboard_e2e_acf_user( 'fd_e2e_acf_member', 'subscriber' );
+		$editor = flexify_dashboard_e2e_acf_user( 'fd_e2e_acf_editor', 'editor' );
+
+		$category = wp_insert_term( 'E2E ACF category', 'category' );
+		$category = is_wp_error( $category ) ? 0 : (int) $category['term_id'];
+		update_term_meta( $category, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+
+		flexify_dashboard_e2e_acf_out(
+			array(
+				'available' => true,
+				'data'      => true,
+				'member'    => $member,
+				'editor'    => $editor,
+				'category'  => $category,
+				'post_type' => $fixture['post_types'][0]['post_type'],
+				'taxonomy'  => $fixture['taxonomies'][0]['taxonomy'],
+			)
+		);
+		break;
+
+	case 'value':
+		$ids = array( 'user' => 'user_', 'term' => 'term_', 'comment' => 'comment_' );
+		$id  = ( $ids[ $args[1] ?? '' ] ?? '' ) . absint( $args[2] ?? 0 );
+
+		flexify_dashboard_e2e_acf_out( array( 'value' => function_exists( 'get_field' ) ? get_field( (string) ( $args[3] ?? '' ), $id, false ) : null ) );
+		break;
+
+	case 'check':
+		flexify_dashboard_e2e_acf_out( array( 'available' => flexify_dashboard_e2e_acf_available() ) );
+		break;
+}

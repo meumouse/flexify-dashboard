@@ -70,6 +70,16 @@ export function wpPixelYourSite<T = Record<string, unknown>>(...args: string[]):
 	return run<T>(fixtures.replace(/fixtures\.php$/, 'pixelyoursite.php'), args);
 }
 
+/**
+ * Run a command of the Advanced Custom Fields integration's fixtures (`acf.php`): `data on|off`,
+ * `check`, `value <object> <id> <field name>`.
+ *
+ * @param args Command and arguments.
+ */
+export function wpAcf<T = Record<string, unknown>>(...args: string[]): T {
+	return run<T>(fixtures.replace(/fixtures\.php$/, 'acf.php'), args);
+}
+
 function run<T>(file: string, args: string[]): T {
 	const cli = process.env.FLEXIFY_DASHBOARD_WP_CLI;
 

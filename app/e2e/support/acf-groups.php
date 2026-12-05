@@ -1,0 +1,143 @@
+<?php
+/**
+ * The field groups, the post type and the taxonomy the specs and the integration test of the
+ * Advanced Custom Fields integration work with. Included by `acf.php` (end-to-end fixtures) and by
+ * `tests/integration/acf.php`; answers them as ACF exports them.
+ *
+ * Every key starts with `group_fd_e2e_` or `field_fd_`, so `acf.php data off` finds what to delete.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$choices = array(
+	'red'   => 'Red',
+	'green' => 'Green',
+	'blue'  => 'Blue',
+);
+
+/**
+ * A field with the settings every field has.
+ *
+ * @param string $name     Name of the field; its key is `field_fd_<name>`.
+ * @param string $type     Field type.
+ * @param string $label    Label.
+ * @param array  $settings Settings of the type.
+ * @return array
+ */
+$field = function ( $name, $type, $label, array $settings = array() ) {
+	return array_merge(
+		array(
+			'key'   => 'field_fd_' . $name,
+			'name'  => 'fd_' . $name,
+			'label' => $label,
+			'type'  => $type,
+		),
+		$settings
+	);
+};
+
+/**
+ * A location that is one rule.
+ *
+ * @param string $param Rule.
+ * @param string $value Value it is compared with.
+ * @return array
+ */
+$at = function ( $param, $value ) {
+	return array( array( array( 'param' => $param, 'operator' => '==', 'value' => $value ) ) );
+};
+
+return array(
+	'field_groups' => array(
+		// Every simple type, on the user's profile.
+		array(
+			'key'      => 'group_fd_e2e_user',
+			'title'    => 'E2E member details',
+			'location' => $at( 'user_form', 'all' ),
+			'fields'   => array(
+				$field( 'tab_basic', 'tab', 'Basics' ),
+				$field( 'nickname', 'text', 'Badge name', array( 'required' => 1, 'instructions' => 'Printed on the badge.', 'maxlength' => 20, 'wrapper' => array( 'width' => '50' ) ) ),
+				$field( 'contact', 'email', 'Contact e-mail', array( 'wrapper' => array( 'width' => '50' ) ) ),
+				$field( 'site', 'url', 'Portfolio' ),
+				$field( 'bio', 'textarea', 'Short bio', array( 'rows' => 3 ) ),
+				$field( 'seats', 'number', 'Seats', array( 'min' => 1, 'max' => 10, 'default_value' => 2 ) ),
+				$field( 'level', 'range', 'Level', array( 'min' => 0, 'max' => 5, 'step' => 1 ) ),
+				$field( 'pin', 'password', 'Locker PIN' ),
+				$field( 'tab_choices', 'tab', 'Choices' ),
+				$field( 'color', 'select', 'Favourite colour', array( 'choices' => $choices, 'allow_null' => 1 ) ),
+				$field( 'colors', 'select', 'Other colours', array( 'choices' => $choices, 'multiple' => 1 ) ),
+				$field( 'tags', 'checkbox', 'Interests', array( 'choices' => array( 'music' => 'Music', 'sport' => 'Sport', 'film' => 'Film' ) ) ),
+				$field( 'size', 'radio', 'Shirt size', array( 'choices' => array( 's' => 'Small', 'm' => 'Medium', 'l' => 'Large' ), 'default_value' => 'm' ) ),
+				$field( 'plan', 'button_group', 'Plan', array( 'choices' => array( 'free' => 'Free', 'pro' => 'Pro' ), 'default_value' => 'free' ) ),
+				$field( 'vip', 'true_false', 'VIP', array( 'message' => 'Gets the lounge', 'ui' => 1 ) ),
+				$field(
+					'vip_note',
+					'text',
+					'Lounge note',
+					array( 'conditional_logic' => array( array( array( 'field' => 'field_fd_vip', 'operator' => '==', 'value' => '1' ) ) ) )
+				),
+				$field( 'tab_dates', 'tab', 'Dates' ),
+				$field( 'joined', 'date_picker', 'Joined on', array( 'display_format' => 'd/m/Y', 'return_format' => 'd/m/Y' ) ),
+				$field( 'meeting', 'date_time_picker', 'Next meeting' ),
+				$field( 'alarm', 'time_picker', 'Alarm' ),
+				$field( 'accent', 'color_picker', 'Accent colour', array( 'default_value' => '#3366ff' ) ),
+				$field( 'help', 'message', 'About these fields', array( 'message' => 'Fields of the <strong>e2e</strong> fixture.' ) ),
+				$field( 'more', 'accordion', 'Address' ),
+				$field(
+					'address',
+					'group',
+					'Address',
+					array(
+						'sub_fields' => array(
+							$field( 'street', 'text', 'Street' ),
+							$field( 'city', 'text', 'City', array( 'required' => 1 ) ),
+						),
+					)
+				),
+			),
+		),
+		// A field the panel does not draw, only for editors: the notice that sends to the classic screen.
+		array(
+			'key'        => 'group_fd_e2e_undrawn',
+			'title'      => 'E2E map',
+			'menu_order' => 1,
+			'location' => $at( 'user_role', 'editor' ),
+			'fields'   => array(
+				$field( 'place', 'google_map', 'Place' ),
+			),
+		),
+		// Terms of a core taxonomy.
+		array(
+			'key'      => 'group_fd_e2e_term',
+			'title'    => 'E2E category details',
+			'location' => $at( 'taxonomy', 'category' ),
+			'fields'   => array(
+				$field( 'term_tagline', 'text', 'Tagline', array( 'required' => 1 ) ),
+				$field( 'term_featured', 'true_false', 'Featured' ),
+			),
+		),
+	),
+	'post_types'   => array(
+		array(
+			'key'          => 'post_type_fd_e2e_book',
+			'title'        => 'E2E Books',
+			'post_type'    => 'fd_e2e_book',
+			'labels'       => array( 'name' => 'E2E Books', 'singular_name' => 'E2E Book', 'menu_name' => 'E2E Books' ),
+			'public'       => true,
+			'show_in_rest' => true,
+			'supports'     => array( 'title', 'editor' ),
+			'taxonomies'   => array( 'fd_e2e_genre' ),
+		),
+	),
+	'taxonomies'   => array(
+		array(
+			'key'          => 'taxonomy_fd_e2e_genre',
+			'title'        => 'E2E Genres',
+			'taxonomy'     => 'fd_e2e_genre',
+			'labels'       => array( 'name' => 'E2E Genres', 'singular_name' => 'E2E Genre', 'menu_name' => 'E2E Genres' ),
+			'object_type'  => array( 'fd_e2e_book' ),
+			'public'       => true,
+			'show_in_rest' => true,
+		),
+	),
+);
