@@ -13862,3 +13862,6 @@ msgstr "Informe uma data válida."
 
 msgid "Choose one of the options."
 msgstr "Escolha uma das opções."
+
+msgid "Manage fields"
+msgstr "Gerenciar campos"

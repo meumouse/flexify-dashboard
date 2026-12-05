@@ -220,8 +220,12 @@ describe('profile fields', () => {
 		expect(ring.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('67');
 		expect(ring.textContent).toContain('Profile incomplete');
 		expect(ring.textContent).toContain('Missing: Phone');
-		// A site with no fields of its own has no card for them.
-		expect(document.querySelector('[data-testid="user-custom-fields"]')).toBeNull();
+		// With no fields yet, whoever manages the site is shown where to add them.
+		const card = document.querySelector('[data-testid="user-custom-fields"]')!;
+
+		expect(card.textContent).toContain('No profile fields yet');
+		expect(card.querySelector('a')?.getAttribute('href')).toBe('/fields');
+		expect(card.querySelector('form')).toBeNull();
 	});
 
 	it('saves the fields of the site as the route takes them, by key', async () => {

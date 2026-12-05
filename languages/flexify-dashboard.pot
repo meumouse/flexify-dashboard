@@ -1116,7 +1116,7 @@ msgid "Active users"
 msgstr ""
 
 #: admin/src/Pages/CustomDashboardPage.php:156
-#: app/src/modules/users/UserDetails.vue:60
+#: app/src/modules/users/UserDetails.vue:63
 msgid "Activity"
 msgstr ""
 
@@ -1268,6 +1268,7 @@ msgstr ""
 #: app/src/modules/users/ProfileFieldModal.vue:126
 #: app/src/modules/users/ProfileFieldsManager.vue:87
 #: app/src/modules/users/ProfileFieldsManager.vue:101
+#: app/src/modules/users/UserCustomFields.vue:84
 msgid "Add field"
 msgstr ""
 
@@ -1455,6 +1456,7 @@ msgid "Add webhook"
 msgstr ""
 
 #: app/src/modules/users/ProfileFieldsManager.vue:100
+#: app/src/modules/users/UserCustomFields.vue:83
 msgid ""
 "Add what the site needs to know about its users: a document number, a birth "
 "date, a company."
@@ -1471,7 +1473,7 @@ msgstr ""
 #: app/src/modules/site-settings/SiteSettingsApp.vue:101
 #: app/src/modules/taxonomies/TermsList.vue:160
 #: app/src/modules/tools/ToolsHome.vue:32
-#: app/src/modules/users/UserDetails.vue:118
+#: app/src/modules/users/UserDetails.vue:121
 msgid "Added by plugins"
 msgstr ""
 
@@ -1488,7 +1490,7 @@ msgid "Added:"
 msgstr ""
 
 #: admin/src/Integrations/AccountGenius/AccountGenius.php:69
-#: app/src/modules/users/UserCustomFields.vue:72
+#: app/src/modules/users/UserCustomFields.vue:78
 msgid "Additional information"
 msgstr ""
 
@@ -2240,7 +2242,7 @@ msgstr ""
 msgid "Back to the log"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:147
+#: app/src/modules/users/UserDetails.vue:150
 msgid "Back to users"
 msgstr ""
 
@@ -3213,7 +3215,7 @@ msgstr ""
 msgid "Comments to display at the top of each page"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:61
+#: app/src/modules/users/UserDetails.vue:64
 msgid "Commerce"
 msgstr ""
 
@@ -3856,7 +3858,7 @@ msgid ""
 msgstr ""
 
 #: app/src/modules/settings/SettingsScreen.vue:132
-#: app/src/modules/users/UserDetails.vue:126
+#: app/src/modules/users/UserDetails.vue:129
 msgid "Danger zone"
 msgstr ""
 
@@ -4238,11 +4240,11 @@ msgstr[1] ""
 msgid "Delete this theme?"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:129
+#: app/src/modules/users/UserDetails.vue:132
 msgid "Delete this user"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:132
+#: app/src/modules/users/UserDetails.vue:135
 msgid "Delete user"
 msgstr ""
 
@@ -4322,7 +4324,7 @@ msgstr ""
 
 #: app/src/modules/media/MediaDetails.vue:174
 #: app/src/modules/themes/ThemesList.vue:138
-#: app/src/modules/users/UserDetails.vue:59
+#: app/src/modules/users/UserDetails.vue:62
 msgid "Details"
 msgstr ""
 
@@ -7078,7 +7080,7 @@ msgstr ""
 #: app/src/modules/plugins/PluginsList.vue:105
 #: app/src/modules/plugins/PluginsList.vue:121
 #: app/src/modules/roles/RoleDetails.vue:154
-#: app/src/modules/users/UserDetails.vue:152
+#: app/src/modules/users/UserDetails.vue:155
 #: app/src/modules/users/UserSecurity.vue:75
 msgid "Loading"
 msgstr ""
@@ -7240,6 +7242,10 @@ msgstr ""
 msgid "Manage %s"
 msgstr ""
 
+#: app/src/modules/users/UserCustomFields.vue:80
+msgid "Manage fields"
+msgstr ""
+
 #: app/src/modules/woocommerce/orders/FulfillmentsCard.vue:55
 msgid "Manage shipments on the classic screen"
 msgstr ""
@@ -7385,7 +7391,7 @@ msgstr ""
 msgid "Medium size"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:73
+#: app/src/modules/users/UserDetails.vue:76
 msgid "Member since %s"
 msgstr ""
 
@@ -8353,6 +8359,7 @@ msgid "No products yet"
 msgstr ""
 
 #: app/src/modules/users/ProfileFieldsManager.vue:100
+#: app/src/modules/users/UserCustomFields.vue:83
 msgid "No profile fields yet"
 msgstr ""
 
@@ -8529,7 +8536,7 @@ msgid "Nobody yet"
 msgstr ""
 
 #: app/src/modules/taxonomies/TermModal.vue:59
-#: app/src/modules/users/UserCustomFields.vue:49
+#: app/src/modules/users/UserCustomFields.vue:55
 #: app/src/modules/woocommerce/products/CategoriesView.vue:97
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:295
 #: app/src/modules/woocommerce/settings/shipping/PickupLocationView.vue:85
@@ -8982,7 +8989,7 @@ msgstr ""
 #: app/src/modules/taxonomies/TermsList.vue:162
 #: app/src/modules/tools/ToolsHome.vue:34
 #: app/src/modules/updates/UpdatesApp.vue:165
-#: app/src/modules/users/UserDetails.vue:120
+#: app/src/modules/users/UserDetails.vue:123
 #: app/src/modules/woocommerce/settings/emails/EmailView.vue:122
 #: app/src/modules/woocommerce/settings/payments/GatewayView.vue:119
 #: app/src/shell/AppTopbar.vue:63
@@ -9825,7 +9832,7 @@ msgstr ""
 msgid "Plugins"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:119
+#: app/src/modules/users/UserDetails.vue:122
 msgid "Plugins add fields to this profile that are edited on the classic screen."
 msgstr ""
 
@@ -11446,7 +11453,7 @@ msgstr ""
 #: app/src/modules/taxonomies/TermModal.vue:103
 #: app/src/modules/users/BulkEditUsersModal.vue:67
 #: app/src/modules/users/ProfileFieldModal.vue:126
-#: app/src/modules/users/UserCustomFields.vue:89
+#: app/src/modules/users/UserCustomFields.vue:102
 #: app/src/modules/users/UserProfileForm.vue:93
 #: app/src/modules/woocommerce/analytics/AnalyticsSettingsView.vue:124
 #: app/src/modules/woocommerce/customers/CustomerView.vue:255
@@ -13973,7 +13980,7 @@ msgstr ""
 msgid "The zone needs a name."
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:130
+#: app/src/modules/users/UserDetails.vue:133
 msgid "Their account goes. You choose who keeps what they wrote."
 msgstr ""
 
@@ -14353,7 +14360,7 @@ msgid ""
 "months to help you test the analytics features."
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:146
+#: app/src/modules/users/UserDetails.vue:149
 msgid "This user could not be loaded."
 msgstr ""
 
@@ -15149,11 +15156,11 @@ msgstr ""
 msgid "User not found"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:93
+#: app/src/modules/users/UserDetails.vue:96
 msgid "User profile"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:115
+#: app/src/modules/users/UserDetails.vue:118
 msgid "User sections"
 msgstr ""
 
@@ -15184,7 +15191,7 @@ msgstr ""
 #: app/src/modules/dashboard/register.ts:56
 #: app/src/modules/roles/roles.ts:29
 #: app/src/modules/settings/categories.ts:43
-#: app/src/modules/users/UserDetails.vue:78
+#: app/src/modules/users/UserDetails.vue:81
 #: app/src/modules/users/UsersList.vue:148
 #: app/src/modules/users/UsersList.vue:178
 #: app/src/shell/useGlobalSearch.ts:48
@@ -15384,7 +15391,7 @@ msgstr ""
 msgid "View products"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:95
+#: app/src/modules/users/UserDetails.vue:98
 #: app/src/modules/users/UsersList.vue:115
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:321
 msgid "View profile"
@@ -16213,7 +16220,7 @@ msgstr ""
 msgid "Your password"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:93
+#: app/src/modules/users/UserDetails.vue:96
 msgid "Your profile"
 msgstr ""
 

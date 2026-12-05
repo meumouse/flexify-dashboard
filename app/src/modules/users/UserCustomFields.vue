@@ -8,6 +8,7 @@ import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
 import DatePicker from '@/ui/DatePicker.vue';
+import EmptyState from '@/ui/EmptyState.vue';
 import FormField from '@/ui/FormField.vue';
 import Input from '@/ui/Input.vue';
 import Select from '@/ui/Select.vue';
@@ -24,6 +25,11 @@ import { valuesOf, type ProfileFieldValue } from './profileFields';
 const props = defineProps<{
 	userId: number;
 	fields: ProfileFieldValue[];
+	/**
+	 * The viewer decides which fields a profile has: the card links to where that is done, and is
+	 * shown with no fields at all, since nothing else on this page says they can exist.
+	 */
+	canManage?: boolean;
 }>();
 
 const save = useSaveUserFields();
@@ -70,7 +76,14 @@ async function submit(): Promise<void> {
 
 <template>
 	<Card :title="__('Additional information')" data-testid="user-custom-fields">
-		<form id="fd-user-fields" class="fd:grid fd:gap-4 fd:sm:grid-cols-2" novalidate @submit.prevent="dirty && submit()">
+		<template v-if="canManage && fields.length" #actions>
+			<Button variant="outline" size="sm" icon="list" to="/fields">{{ __('Manage fields') }}</Button>
+		</template>
+
+		<EmptyState v-if="!fields.length" icon="list" :title="__('No profile fields yet')" :description="__('Add what the site needs to know about its users: a document number, a birth date, a company.')">
+			<Button icon="plus" to="/fields">{{ __('Add field') }}</Button>
+		</EmptyState>
+		<form v-else id="fd-user-fields" class="fd:grid fd:gap-4 fd:sm:grid-cols-2" novalidate @submit.prevent="dirty && submit()">
 			<template v-for="field in fields" :key="field.key">
 				<!-- A field drawn in a row has no room for its hint, so a switch with one is stacked. -->
 				<FormField v-if="field.type === 'toggle'" :label="field.label" :hint="field.hint" :error="errors[field.key]" :inline="!field.hint" class="fd:sm:col-span-2">
@@ -85,7 +98,7 @@ async function submit(): Promise<void> {
 			</template>
 		</form>
 
-		<template #footer>
+		<template v-if="fields.length" #footer>
 			<Button type="submit" form="fd-user-fields" icon="save" :loading="save.isLoading.value" :disabled="!dirty" class="fd:max-sm:h-11 fd:max-sm:w-full">{{ __('Save changes') }}</Button>
 		</template>
 	</Card>

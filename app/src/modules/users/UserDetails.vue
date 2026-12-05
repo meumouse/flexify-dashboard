@@ -55,6 +55,9 @@ const isSelf = computed(() => id.value === (screen.me || session.user.id));
 /** What someone else did and bought is for who manages users, not for the user looking at themself. */
 const canManage = computed(() => session.can('list_users'));
 
+/** Which fields a profile has is decided on a screen of the users list, which `profile.php` does not have. */
+const canManageFields = computed(() => !screen.profile && session.can('manage_options'));
+
 const tabs = computed(() => [
 	{ value: 'details', label: __('Details') },
 	...(canManage.value ? [{ value: 'activity', label: __('Activity') }] : []),
@@ -120,7 +123,7 @@ function back(): void {
 						<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 					</Notice>
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
-					<UserCustomFields v-if="fields.data.value?.fields.length" :user-id="user.data.value.id" :fields="fields.data.value.fields" />
+					<UserCustomFields v-if="fields.data.value && (fields.data.value.fields.length || canManageFields)" :user-id="user.data.value.id" :fields="fields.data.value.fields" :can-manage="canManageFields" />
 					<div class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
 						<UserSecurity :user="user.data.value" :class="isSelf ? 'fd:lg:col-span-3' : 'fd:lg:col-span-2'" />
 						<Card v-if="!isSelf" :title="__('Danger zone')" class="fd:border-ui-danger/40">
