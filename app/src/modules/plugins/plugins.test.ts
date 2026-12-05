@@ -199,6 +199,24 @@ describe('plugins screen', () => {
 		expect(menuItems().some((item) => item.textContent?.trim() === 'Update to 2.0.0')).toBe(true);
 	});
 
+	it('says on the card that a new version is out, and updates the plugin from there', async () => {
+		const calls = stubFetch(respond);
+		await mountForTest(PluginsApp, routes);
+
+		const notice = (file: string) => row(file).querySelector('[data-fd-update]');
+
+		expect(notice('woocommerce/woocommerce.php')).toBeNull();
+		expect(notice('wordpress-seo/wp-seo.php')?.textContent).toContain('Version 2.0.0 available');
+
+		button('Update Yoast SEO now', row('wordpress-seo/wp-seo.php')).click();
+		await settle();
+
+		const writes = calls.filter((call) => call.method === 'POST');
+
+		expect(writes).toHaveLength(1);
+		expect(writes[0].url).toMatch(/plugin\/update\/wordpress-seo(\?|$)/);
+	});
+
 	it('filters by view from the address', async () => {
 		stubFetch(respond);
 		await mountForTest(PluginsApp, routes, '/?view=updates');
@@ -431,7 +449,7 @@ describe('deleting a plugin', () => {
 		const card = row('wordpress-seo/wp-seo.php');
 
 		expect(card.getAttribute('aria-busy')).toBe('true');
-		expect(card.querySelector('[role="status"]')?.textContent).toContain('Deleting Yoast SEO');
+		expect(card.querySelector('[data-fd-component="deleting-overlay"]')?.textContent).toContain('Deleting Yoast SEO');
 		expect([...card.querySelectorAll('[inert]')]).toHaveLength(2);
 
 		finish();

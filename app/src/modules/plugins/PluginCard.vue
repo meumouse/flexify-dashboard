@@ -9,14 +9,15 @@ import DeletingOverlay from '@/ui/DeletingOverlay.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import Link from '@/ui/Link.vue';
+import Notice from '@/ui/Notice.vue';
 import Switch from '@/ui/Switch.vue';
 import PluginIcon from './PluginIcon.vue';
 import { usePluginActions } from './api';
 import { requirementBadge, siteHost, type Plugin } from './plugins';
 
 /**
- * One installed plugin as a card: its icon and the site it comes from on top, what it does, the
- * plugins it requires, and at the foot "Manage" (its own links, details, updates, deletion) and the switch that turns it on or
+ * One installed plugin as a card: its icon and the site it comes from on top, what it does, a
+ * notice when a new version is out, the plugins it requires, and at the foot "Manage" (its own links, details, updates, deletion) and the switch that turns it on or
  * off. The card is the grid's list item, so a screen reader still hears "list, N items".
  *
  * While the plugin is being deleted the card says so and takes no other action: its controls go
@@ -122,12 +123,16 @@ function setActive(active: boolean): void {
 					<span class="fd:min-w-0 fd:break-words">{{ name }}</span>
 					<span class="fd:text-theme-xs fd:font-normal fd:text-ui-muted">{{ plugin.Version }}</span>
 				</h3>
-				<p v-if="plugin.has_update" class="fd:mt-1">
-					<Badge tone="warning">{{ plugin.new_version ? sprintf(__('Version %s available'), plugin.new_version) : __('Update available') }}</Badge>
-				</p>
 			</div>
 
 			<p class="fd:line-clamp-3 fd:text-theme-sm fd:text-ui-muted">{{ htmlToText(plugin.Description) }}</p>
+
+			<Notice v-if="plugin.has_update" tone="warning" data-fd-update>
+				<span class="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-3 fd:gap-y-2">
+					<span>{{ plugin.new_version ? sprintf(__('Version %s available'), plugin.new_version) : __('Update available') }}</span>
+					<Button variant="secondary" size="sm" icon="refresh-cw" class="fd:max-sm:h-11" :loading="update.isLoading.value" :aria-label="sprintf(__('Update %s now'), name)" @click="update.mutate(plugin.slug)">{{ __('Update now') }}</Button>
+				</span>
+			</Notice>
 
 			<ul v-if="requirements.length" class="fd:mt-auto fd:flex fd:flex-wrap fd:items-center fd:gap-1.5" :aria-label="__('Required plugins')" data-fd-requires>
 				<li class="fd:text-theme-xs fd:text-ui-muted" aria-hidden="true">{{ __('Requires') }}</li>
