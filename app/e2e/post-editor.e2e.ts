@@ -38,8 +38,10 @@ test('"Add post" opens the editor, which is accessible and within the width', as
 
 	await expect(page).toHaveURL(/edit\.php#\/new$/);
 	await expect(page.getByRole('heading', { name: 'Add post', level: 1 })).toBeVisible();
-	await expect(editor(page).getByRole('textbox', { name: 'Title' })).toBeVisible();
-	await expect(editor(page).getByRole('textbox', { name: 'Content' })).toBeVisible();
+	await expect(editor(page).getByRole('textbox', { name: 'Title', exact: true })).toBeVisible();
+	await expect(editor(page).getByRole('textbox', { name: 'Content', exact: true })).toBeVisible();
+	// The writing area can be dragged taller, like a textarea.
+	await expect(editor(page).locator('.fd-richtext')).toHaveCSS('resize', 'vertical');
 
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, ROOT);
@@ -58,12 +60,12 @@ test('a post is written, saved as a draft and then published', async ({ page }, 
 	const title = `E2E Written ${info.project.name}`;
 
 	await openAdmin(page, 'edit.php#/new');
-	await editor(page).getByRole('textbox', { name: 'Title' }).fill(title);
-	await editor(page).getByRole('textbox', { name: 'Content' }).click();
+	await editor(page).getByRole('textbox', { name: 'Title', exact: true }).fill(title);
+	await editor(page).getByRole('textbox', { name: 'Content', exact: true }).click();
 	await page.keyboard.type('First paragraph.');
 	await page.keyboard.press('Enter');
 	await page.keyboard.type('Second paragraph.');
-	await editor(page).getByRole('textbox', { name: 'Tags' }).fill('e2e-editor, E2E-Editor');
+	await editor(page).getByRole('textbox', { name: 'Tags', exact: true }).fill('e2e-editor, E2E-Editor');
 
 	await root(page).getByRole('button', { name: 'Save draft' }).click();
 
@@ -87,9 +89,9 @@ test('a post is written, saved as a draft and then published', async ({ page }, 
 
 	// What was saved is what a reload brings back, the tag (written twice, created once) included.
 	await page.reload();
-	await expect(editor(page).getByRole('textbox', { name: 'Title' })).toHaveValue(title);
-	await expect(editor(page).getByRole('textbox', { name: 'Tags' })).toHaveValue('e2e-editor');
-	await expect(editor(page).getByRole('textbox', { name: 'Content' })).toContainText('Second paragraph.');
+	await expect(editor(page).getByRole('textbox', { name: 'Title', exact: true })).toHaveValue(title);
+	await expect(editor(page).getByRole('textbox', { name: 'Tags', exact: true })).toHaveValue('e2e-editor');
+	await expect(editor(page).getByRole('textbox', { name: 'Content', exact: true })).toContainText('Second paragraph.');
 
 	await expectNoHorizontalScroll(page);
 });
@@ -106,8 +108,8 @@ test('the native edit link of a post without blocks lands in the editor', async 
 	await openAdmin(page, `post.php?post=${content.published}&action=edit`);
 
 	await expect(page).toHaveURL(new RegExp(`edit\\.php#/edit/${content.published}$`));
-	await expect(editor(page).getByRole('textbox', { name: 'Title' })).toHaveValue('E2E Published post');
-	await expect(editor(page).getByRole('textbox', { name: 'Content' })).toContainText('E2E content.');
+	await expect(editor(page).getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('E2E Published post');
+	await expect(editor(page).getByRole('textbox', { name: 'Content', exact: true })).toContainText('E2E content.');
 	await expect(root(page).getByRole('button', { name: 'Update' })).toBeVisible();
 });
 
