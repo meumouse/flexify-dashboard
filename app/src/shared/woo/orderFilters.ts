@@ -3,7 +3,7 @@ import type { Option } from './types';
 /**
  * Filters other plugins add to the orders list, described as data.
  *
- * On the native list an extension prints a `<select>` above the table and reads its value from the
+ * On the native list an extension prints a dropdown above the table and reads its value from the
  * request. The orders screen draws no markup of others, so the extension describes the filter
  * instead: PHP adds it to `order_filters` in the store data (the `flexify-dashboard/woocommerce/js-data`
  * filter), the list draws a `Select` for it, and the chosen value travels to `wc/v3/orders` in the
