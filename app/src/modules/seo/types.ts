@@ -61,6 +61,8 @@ export interface SeoFeatures {
 	cornerstone: boolean;
 	/** What following the default takes along: every directive, or only indexing. */
 	robots_inherit: 'all' | 'index';
+	/** Whether an object of this kind has directives beyond indexing or not. */
+	robots_flags: boolean;
 }
 
 /** The answer of `seo/form`. */

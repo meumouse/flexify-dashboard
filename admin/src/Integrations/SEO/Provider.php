@@ -107,11 +107,12 @@ abstract class Provider {
 	 * What the plugin has a place for.
 	 *
 	 * `robots_inherit` says what following the default takes along: `all` when the flags are then
-	 * the post type's too, `index` when only indexing is.
+	 * the post type's too, `index` when only indexing is. `robots_flags` is whether an object of
+	 * that kind has the flags at all.
 	 *
 	 * @since 2.1.0
 	 * @param string $object One of `OBJECTS`.
-	 * @return array{focus_keyword: bool, cornerstone: bool, robots_inherit: string}
+	 * @return array{focus_keyword: bool, cornerstone: bool, robots_inherit: string, robots_flags: bool}
 	 */
 	abstract public function features( $object );
 

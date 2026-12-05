@@ -22,7 +22,10 @@ type Values = {
 };
 
 /** Each plugin, and how it writes "the title of the post" in a template. */
-const PLUGINS = [{ id: 'rank-math', name: 'Rank Math', variable: '%title%' }];
+const PLUGINS = [
+	{ id: 'rank-math', name: 'Rank Math', variable: '%title%' },
+	{ id: 'yoast', name: 'Yoast SEO', variable: '%%title%%' },
+];
 
 /** What the plugin itself stores for an object, read through WP-CLI. */
 const stored = (object: 'post' | 'term', id: number) => wpSeo<{ values: Values }>('stored', object, String(id)).values;

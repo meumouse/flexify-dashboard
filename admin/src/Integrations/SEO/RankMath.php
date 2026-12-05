@@ -109,6 +109,7 @@ class RankMath extends Provider {
 			'cornerstone' => 'post' === $object,
 			// No robots of its own is "follow the post type" for every directive at once.
 			'robots_inherit' => 'all',
+			'robots_flags' => true,
 		);
 	}
 
