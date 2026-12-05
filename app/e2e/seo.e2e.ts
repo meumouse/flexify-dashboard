@@ -25,6 +25,7 @@ type Values = {
 const PLUGINS = [
 	{ id: 'rank-math', name: 'Rank Math', variable: '%title%' },
 	{ id: 'yoast', name: 'Yoast SEO', variable: '%%title%%' },
+	{ id: 'aioseo', name: 'All in One SEO', variable: '#post_title' },
 ];
 
 /** What the plugin itself stores for an object, read through WP-CLI. */
