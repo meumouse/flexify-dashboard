@@ -244,7 +244,10 @@ test.describe('with WooCommerce', () => {
 
 		const user = (await page.locator('[data-extension-column="e2e_tier"]:visible').first().textContent())?.replace(/\D/g, '');
 
-		await openAdmin(page, `users.php#/user/${user}`);
+		// Same document, another route: nothing is requested, so there is no answer for openAdmin to check.
+		await page.evaluate((id) => {
+			window.location.hash = `#/user/${id}`;
+		}, user);
 
 		const card = page.locator('[data-extension-scope="user"]');
 
@@ -266,7 +269,10 @@ test.describe('with WooCommerce', () => {
 		await dialog.getByRole('button', { name: 'Save changes' }).click();
 		await expect(dialog).toBeHidden();
 
-		await openAdmin(page, 'edit-tags.php?taxonomy=category#/term/1');
+		await page.reload();
+		await page.evaluate(() => {
+			window.location.hash = '#/term/1';
+		});
 		await expect(page.getByRole('dialog').getByLabel('E2E Code')).toHaveValue('CAT-9');
 
 		expect(errors).toEqual([]);
@@ -275,7 +281,7 @@ test.describe('with WooCommerce', () => {
 	test("WordPress's screens show what extensions print on the classic ones", async ({ page }) => {
 		const errors = collectErrors(page);
 
-		await openAdmin(page, 'plugins.php');
+		await openAdmin(page, 'admin.php?page=plugin-manager');
 		await expect(page.locator('#fd-plugins-page [data-extension-slot="row"]').first()).toHaveText(/^E2E licence note for flexify-dashboard\//);
 		await expectNoHorizontalScroll(page);
 

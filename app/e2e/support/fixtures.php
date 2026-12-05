@@ -1258,7 +1258,8 @@ if ( is_admin() ) {
 	} );
 
 	// A field in the order's billing address, and a contact method of a user: both are data already.
-	add_filter( 'woocommerce_admin_billing_fields', fn( $fields ) => $fields + array( 'e2e_doc' => array( 'label' => 'E2E Document', 'show' => false ) ) );
+	// Late, as a plugin of the site may answer this filter with a list of its own.
+	add_filter( 'woocommerce_admin_billing_fields', fn( $fields ) => $fields + array( 'e2e_doc' => array( 'label' => 'E2E Document', 'show' => false ) ), 999 );
 	add_filter( 'user_contactmethods', fn( $methods ) => $methods + array( 'e2e_handle' => 'E2E Handle' ) );
 
 	// Links in the rows of the orders and the users lists, and a state beside a product's name.
