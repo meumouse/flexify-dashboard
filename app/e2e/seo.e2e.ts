@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { wp, wpSeo } from './support/wp';
+import { wooActive, wp, wpSeo } from './support/wp';
 
 /**
  * The SEO plugins integration (`Integrations\SEO`): the same specs against each plugin the panel
@@ -129,6 +129,39 @@ for (const plugin of PLUGINS) {
 			// Only the title was sent: the rest is as it was stored.
 			expect(stored('post', id)).toMatchObject({ title: '', description: 'A description typed in the panel.', canonical: 'https://example.test/original', robots: { index: 'noindex' } });
 			expect(errors).toEqual([]);
+		});
+
+		test("a product's SEO fields are a card of its editor, saved with the product", async ({ page }) => {
+			test.skip(!wooActive(), 'WooCommerce is off in this pass');
+
+			const errors = collectErrors(page);
+			const data = wp<{ products: { simple: number }; paths: { products: string } }>('woo-data', 'on');
+
+			try {
+				await openAdmin(page, `${data.paths.products}#/product/${data.products.simple}`);
+
+				const card = page.getByTestId('product-seo');
+				const snippetTitle = card.getByTestId('seo-snippet-title');
+
+				await expect(card.locator(`[data-seo-plugin="${plugin.id}"]`)).toBeVisible();
+				await expect(snippetTitle).toContainText('E2E Camiseta');
+
+				await card.getByRole('textbox', { name: 'SEO title' }).fill(`Buy ${plugin.variable}`);
+				await expect(snippetTitle).toHaveText('Buy E2E Camiseta');
+				await expect(page.getByText('Unsaved changes')).toBeVisible();
+
+				await expectNoHorizontalScroll(page);
+				await expectAccessible(page, '#fd-products-page');
+
+				await page.getByRole('button', { name: 'Update' }).click();
+				await expect(page.getByText(/^Product saved/)).toBeVisible();
+				await expect(page.getByText('Unsaved changes')).toHaveCount(0);
+
+				expect(stored('post', data.products.simple)).toMatchObject({ title: `Buy ${plugin.variable}` });
+				expect(errors).toEqual([]);
+			} finally {
+				wp('woo-data', 'off');
+			}
 		});
 	});
 }

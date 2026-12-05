@@ -10,6 +10,8 @@ import { errorMessage, isNotFound } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
+import { SeoFields } from '@/modules/seo/lazy';
+import { useSeoSection } from '@/modules/seo/useSeoSection';
 import { useSessionStore } from '@/stores/session';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
@@ -98,8 +100,15 @@ const acf = useAcfSection(() =>
 		: { object: 'post', id: id.value, context: { post_type: 'product', post_status: form.status, post_terms: { product_cat: form.categories } } },
 );
 
+// What the site's SEO plugin stores for this product, when there is one. Its variables read the
+// product as the form holds it; the start of the description is enough for the ones that quote it.
+const seo = useSeoSection(
+	() => (loading.value || notFound.value || loadError.value ? null : { object: 'post', id: id.value, type: 'product' }),
+	() => ({ title: form.name, excerpt: form.short_description, content: form.description.slice(0, 2000), slug: form.slug }),
+);
+
 const snapshot = computed(() => JSON.stringify(form));
-const isDirty = computed(() => snapshot.value !== savedSnapshot.value || variationsDirty.value || acf.dirty.value);
+const isDirty = computed(() => snapshot.value !== savedSnapshot.value || variationsDirty.value || acf.dirty.value || seo.dirty.value);
 const shape = computed(() => productShape(form));
 const attributesDirty = computed(() => JSON.stringify(form.attributes) !== JSON.stringify((JSON.parse(savedSnapshot.value) as ProductForm).attributes));
 const featuredImage = computed(() => form.images[0] ?? null);
@@ -189,6 +198,8 @@ async function save(status = form.status): Promise<void> {
 		// The custom fields go after the product, which has an id by now. A failure there is
 		// toasted by the section; the product itself is saved.
 		await acf.save(data.id);
+		// So do the SEO plugin's fields.
+		await seo.save(data.id);
 
 		fill(data);
 		variationsDirty.value = false;
@@ -345,6 +356,7 @@ const layout = useScreenLayout(
 		{ id: 'advanced', label: __('Advanced'), column: 'main' },
 		...typePanels.value.map((panel) => ({ id: `panel:${panel.id}`, label: panel.title, column: 'main' as const })),
 		...acf.groups.value.filter((group) => group.position !== 'side').map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'main' as const })),
+		...(seo.state.value !== 'none' ? [{ id: 'seo', label: __('Search engines'), column: 'main' as const }] : []),
 		{ id: 'publish', label: __('Publish'), column: 'side', fixed: true },
 		...acf.groups.value.filter((group) => group.position === 'side').map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'side' as const })),
 		{ id: 'images', label: __('Images'), column: 'side' },
@@ -592,6 +604,12 @@ const layout = useScreenLayout(
 
 				<template v-for="panel in typePanels" :key="panel.id" #[`panel:${panel.id}`]>
 					<ProductDataPanels v-model="form.panels" :panels="[panel]" :type="form.type" :classic-url="classicUrl" />
+				</template>
+
+				<template #seo>
+					<Card :title="__('Search engines')" data-testid="product-seo">
+						<SeoFields :seo="seo" :classic-url="classicUrl" />
+					</Card>
 				</template>
 
 				<template v-for="group in acf.groups.value" :key="group.key" #[`acf:${group.key}`]>
