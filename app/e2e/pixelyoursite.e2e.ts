@@ -81,6 +81,28 @@ test('the dashboard shows the purchases tracked, where they were sent and how th
 	expect(errors).toEqual([]);
 });
 
+test('the dashboard adds up the sales by where the buyer came from', async ({ page }) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, '?dashboard_category=ecommerce');
+	await expect(page.locator(DASHBOARD)).toBeVisible();
+
+	// The visit of the order counts, not the first one: the tracked order came back from Instagram.
+	const sources = await widgetCard(page, 'pixelyoursite-sources');
+	await expect(sources.getByRole('listitem').filter({ hasText: 'instagram.com' })).toBeVisible();
+	await expect(sources.getByRole('listitem').filter({ hasText: 'google.com' })).toHaveCount(0);
+
+	const campaigns = await widgetCard(page, 'pixelyoursite-campaigns');
+	await expect(campaigns.getByRole('listitem').filter({ hasText: 'E2E Spring' })).toBeVisible();
+
+	const landings = await widgetCard(page, 'pixelyoursite-landings');
+	await expect(landings.getByRole('listitem').filter({ hasText: '/e2e-offer' })).toBeVisible();
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, DASHBOARD);
+	expect(errors).toEqual([]);
+});
+
 test("the setup widget leads to the plugin's tools and sends the summary e-mail to whoever asks", async ({ page }) => {
 	const errors = collectErrors(page);
 

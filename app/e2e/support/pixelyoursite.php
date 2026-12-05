@@ -56,6 +56,8 @@ function flexify_dashboard_e2e_pys_meta_tag() {
  */
 function flexify_dashboard_e2e_pys_forget_summary(): void {
 	delete_transient( 'pys_purchase_report_widget' );
+	// The panel's own sales by origin, read from the same orders.
+	delete_transient( 'flexify_dashboard_pys_sources' );
 }
 
 /**

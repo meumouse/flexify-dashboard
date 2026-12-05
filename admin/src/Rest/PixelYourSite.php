@@ -72,11 +72,28 @@ class PixelYourSite {
 			'permission_callback' => array( Adapter::class, 'can_view_settings' ),
 		) );
 
+		register_rest_route( self::NAMESPACE, '/pixelyoursite/sources', array(
+			'methods' => WP_REST_Server::READABLE,
+			'callback' => array( $this, 'get_sources' ),
+			'permission_callback' => array( Adapter::class, 'can_view_reports' ),
+		) );
+
 		register_rest_route( self::NAMESPACE, '/pixelyoursite/summary-email', array(
 			'methods' => WP_REST_Server::CREATABLE,
 			'callback' => array( $this, 'send_summary_email' ),
 			'permission_callback' => array( Adapter::class, 'can_send_summary' ),
 		) );
+	}
+
+
+	/**
+	 * Where the paid orders of the report's window came from.
+	 *
+	 * @since 2.1.0
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_sources() {
+		return self::answer( Adapter::sources() );
 	}
 
 

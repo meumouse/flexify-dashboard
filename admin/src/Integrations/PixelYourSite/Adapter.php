@@ -343,6 +343,147 @@ class Adapter {
 
 
 	/**
+	 * Transient that keeps the sales by origin.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const SOURCES_TRANSIENT = 'flexify_dashboard_pys_sources';
+
+	/**
+	 * Most orders read for the sales by origin: the newest of the window.
+	 *
+	 * @since 2.1.0
+	 * @var int
+	 */
+	const SOURCES_LIMIT = 500;
+
+
+	/**
+	 * Where the paid orders of the report's window came from: revenue and orders by traffic
+	 * source, by campaign and by landing page.
+	 *
+	 * The plugin stores the visit with each order (`pys_enrich_data`) and shows it one order at a
+	 * time; it has no report across orders in this edition. The visit read here is the one of the
+	 * order, falling back to the first when the last is empty. Orders without visit data are
+	 * counted and left out of the lists. Kept for fifteen minutes: it reads every order.
+	 *
+	 * @since 2.1.0
+	 * @param bool $fresh Read the orders again.
+	 * @return array{days: int, currency: string, orders: int, with_data: int, without_data: int, capped: bool, sources: array, campaigns: array, landings: array}|null
+	 */
+	public static function sources( $fresh = false ) {
+		if ( ! self::is_available() || ! self::has( self::REPORT_ORDER_DATA, 'visit' ) || ! function_exists( 'wc_get_orders' ) ) {
+			return null;
+		}
+
+		$cached = $fresh ? false : get_transient( self::SOURCES_TRANSIENT );
+
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+
+		$days = self::window_days();
+		$currency = get_woocommerce_currency();
+		$ids = wc_get_orders( array(
+			'type' => 'shop_order',
+			'status' => array_map( fn( $status ) => 'wc-' . $status, wc_get_is_paid_statuses() ),
+			'date_created' => '>' . ( time() - $days * DAY_IN_SECONDS ),
+			'orderby' => 'date',
+			'order' => 'DESC',
+			'limit' => self::SOURCES_LIMIT + 1,
+			'return' => 'ids',
+		) );
+		$capped = count( $ids ) > self::SOURCES_LIMIT;
+		$ids = array_slice( $ids, 0, self::SOURCES_LIMIT );
+		$groups = array( 'sources' => array(), 'campaigns' => array(), 'landings' => array() );
+		$with_data = 0;
+
+		foreach ( $ids as $id ) {
+			$visit = self::call( self::REPORT_ORDER_DATA, 'visit', array( 'woo', $id ) );
+
+			if ( ! is_array( $visit ) || empty( $visit['present'] ) || ! empty( $visit['renewal'] ) ) {
+				continue;
+			}
+
+			$order = wc_get_order( $id );
+
+			if ( ! $order ) {
+				continue;
+			}
+
+			++$with_data;
+
+			// Amounts in another currency cannot be added to the store's: the order still counts.
+			$revenue = $order->get_currency() === $currency ? (float) $order->get_total() : 0.0;
+			$read = function ( $field ) use ( $visit ) {
+				foreach ( array( 'last', 'first' ) as $part ) {
+					$value = $visit[ $part ][ $field ] ?? '';
+
+					if ( $value ) {
+						return $value;
+					}
+				}
+
+				return '';
+			};
+			$utm = (array) $read( 'utm' );
+			$landing = (string) $read( 'landing' );
+			$path = $landing ? (string) ( self::call( self::REPORT_ORDER_DATA, 'path', array( $landing ) ) ?? $landing ) : '';
+			$labels = array(
+				'sources' => (string) $read( 'source' ) ?: __( 'Direct', 'flexify-dashboard' ),
+				'campaigns' => isset( $utm['utm_campaign'] ) ? (string) $utm['utm_campaign'] : '',
+				'landings' => $path,
+			);
+
+			foreach ( $labels as $group => $label ) {
+				if ( '' === $label ) {
+					continue;
+				}
+
+				$groups[ $group ][ $label ] = $groups[ $group ][ $label ] ?? array( 'orders' => 0, 'revenue' => 0.0 );
+				++$groups[ $group ][ $label ]['orders'];
+				$groups[ $group ][ $label ]['revenue'] += $revenue;
+			}
+		}
+
+		$rank = function ( array $group ) {
+			$rows = array();
+
+			foreach ( $group as $label => $totals ) {
+				$rows[] = array(
+					'label' => (string) $label,
+					'orders' => $totals['orders'],
+					'revenue' => round( $totals['revenue'], wc_get_price_decimals() ),
+					/* translators: %d: number of orders */
+					'detail' => sprintf( _n( '%d order', '%d orders', $totals['orders'], 'flexify-dashboard' ), $totals['orders'] ),
+				);
+			}
+
+			usort( $rows, fn( $a, $b ) => array( $b['revenue'], $b['orders'] ) <=> array( $a['revenue'], $a['orders'] ) );
+
+			return array_slice( $rows, 0, 20 );
+		};
+
+		$data = array(
+			'days' => $days,
+			'currency' => $currency,
+			'orders' => count( $ids ),
+			'with_data' => $with_data,
+			'without_data' => count( $ids ) - $with_data,
+			'capped' => $capped,
+			'sources' => $rank( $groups['sources'] ),
+			'campaigns' => $rank( $groups['campaigns'] ),
+			'landings' => $rank( $groups['landings'] ),
+		);
+
+		set_transient( self::SOURCES_TRANSIENT, $data, 15 * MINUTE_IN_SECONDS );
+
+		return $data;
+	}
+
+
+	/**
 	 * May the current user send themselves the summary e-mail? The plugin asks both capabilities
 	 * of whoever presses its own "Send test" button.
 	 *

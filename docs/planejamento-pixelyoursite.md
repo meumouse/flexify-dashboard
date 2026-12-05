@@ -50,5 +50,5 @@ Plano para mostrar no painel o que o [PixelYourSite](https://wordpress.org/plugi
 | 2 | Feito. `order_filters` no payload da loja (`shared/woo/orderFilters`), desenhado pela lista; o veredito chega em `fd_pys_purchase` e vira `post__in`. Sem contagem ao lado das opções: o resumo do PYS fica uma hora em cache e conta pedidos na lixeira, então o número discordaria da lista. |
 | 3 | Feito. `OrderPanel` descreve a caixa do PYS pelo descritor de painéis: veredito, uma linha por tag, primeira e última visita, identificadores (inteiros só para `manage_options`) e a receita líquida do Meta. |
 | 4 | Feito. Os widgets declarativos ganharam `actions` (link ou chamada REST); o de configuração traz atalhos para o UTM Builder e o System Report e o envio do e-mail de resumo de teste (`POST pixelyoursite/summary-email`, para quem pediu, como o botão do PYS). Os avisos do PYS na central de avisos não foram conferidos: o site não tem nenhum aberto. |
-| 5 | — |
+| 5 | Feito. `Adapter::sources()` soma os pedidos pagos da janela por origem, campanha e página de entrada (a visita do pedido; a primeira quando a última está vazia), em cache por 15 minutos e limitado aos 500 pedidos mais novos. Rota `pixelyoursite/sources` e três widgets de lista. No site local nenhum pedido real tem dados de visita: as listas só se enchem com a fixture. |
 | 6 | — |

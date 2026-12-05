@@ -232,6 +232,31 @@ class PixelYourSite {
 			);
 		}
 
+		// Revenue by where the buyer came from: the visit the plugin stores with each order.
+		$origins = array(
+			/* translators: %d: number of days */
+			'sources' => __( 'Sales by traffic source (%d days)', 'flexify-dashboard' ),
+			/* translators: %d: number of days */
+			'campaigns' => __( 'Sales by campaign (%d days)', 'flexify-dashboard' ),
+			/* translators: %d: number of days */
+			'landings' => __( 'Sales by landing page (%d days)', 'flexify-dashboard' ),
+		);
+
+		foreach ( $origins as $list => $title ) {
+			$widgets[] = array(
+				'id' => 'pixelyoursite-' . $list,
+				'title' => sprintf( $title, $days ),
+				'category' => 'ecommerce',
+				'width' => 4,
+				'plugin' => Adapter::PLUGIN,
+				'capability' => Adapter::REPORTS_CAPABILITY,
+				'source' => $source( 'sources' ),
+				'currency' => '@currency',
+				'renderer' => 'list',
+				'fields' => array( 'items' => $list, 'title' => 'label', 'meta' => 'detail', 'value' => 'revenue', 'value_format' => 'money', 'limit' => 6 ),
+			);
+		}
+
 		$widgets[] = array(
 			'id' => 'pixelyoursite-audit',
 			'title' => __( 'Tracking setup', 'flexify-dashboard' ),
