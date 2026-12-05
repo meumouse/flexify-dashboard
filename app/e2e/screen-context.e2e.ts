@@ -60,7 +60,7 @@ test('a redirect is answered as an address, fragment included', async ({ page })
 });
 
 test('a screen the panel does not draw answers with its page, as always', async ({ page }) => {
-	for (const path of ['users.php?fd_classic=1', 'post-new.php']) {
+	for (const path of ['users.php?fd_classic=1', 'post-new.php?post_type=page']) {
 		const response = await ask(page, path);
 
 		expect(response.headers()['content-type'], path).toContain('text/html');

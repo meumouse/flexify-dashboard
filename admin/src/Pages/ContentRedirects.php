@@ -10,7 +10,8 @@ defined('ABSPATH') || exit;
  * Class ContentRedirects
  *
  * Sends the native single-item screens the panel has a place for to that place: the revisions of a
- * post (`revision.php`) and the edit screen of a comment (`comment.php`).
+ * post (`revision.php`), the edit screen of a comment (`comment.php`) and the editor of a blog post
+ * (`post-new.php`, `post.php`).
  *
  * Links to both are all over WordPress and plugins — the editor's "Revisions" panel, the comment
  * e-mails — and they should land where the rest of the work happens. `fd_classic=1` keeps the
@@ -31,6 +32,31 @@ class ContentRedirects {
 	public function __construct() {
 		add_action( 'load-revision.php', array( $this, 'maybe_redirect_revision' ) );
 		add_action( 'load-comment.php', array( $this, 'maybe_redirect_comment' ) );
+		add_action( 'load-post-new.php', array( $this, 'maybe_redirect_new_post' ) );
+		add_action( 'load-post.php', array( $this, 'maybe_redirect_post' ) );
+	}
+
+
+	/**
+	 * Whether blog posts are written in the panel's own editor.
+	 *
+	 * On unless turned off: the editor only takes posts it can keep whole (see
+	 * `maybe_redirect_post()`), and the native one stays a link away. It lives inside the posts
+	 * list, so a site that keeps the native list keeps the native editor too.
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public static function is_post_editor_enabled() {
+		$enabled = false !== Settings::get_setting( 'use_modern_post_editor', true ) && ! Settings::is_enabled( 'use_classic_post_tables' );
+
+		/**
+		 * Filter whether the panel's post editor is enabled.
+		 *
+		 * @since 2.1.0
+		 * @param bool $enabled Whether the editor is enabled.
+		 */
+		return (bool) apply_filters( 'flexify-dashboard/post-editor-enabled', $enabled );
 	}
 
 
@@ -108,6 +134,52 @@ class ContentRedirects {
 		}
 
 		wp_safe_redirect( admin_url( 'edit-comments.php' ) . '#/comment/' . $comment_id );
+		exit;
+	}
+
+
+	/**
+	 * Send "Add post" to the panel's editor.
+	 *
+	 * It runs before `post-new.php` creates its auto-draft, so a visit that ends in the panel
+	 * leaves nothing behind.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function maybe_redirect_new_post() {
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : 'post'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'post' !== $post_type || ! $this->is_plain_visit( array( '' ) ) || ! self::is_post_editor_enabled() || ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+
+		wp_safe_redirect( admin_url( 'edit.php' ) . '#/new' );
+		exit;
+	}
+
+
+	/**
+	 * Send the editor of a blog post to the panel's editor, when the post can be edited there.
+	 *
+	 * A post written with blocks stays in the block editor: the panel's editor writes plain HTML,
+	 * and saving would flatten every block into it.
+	 *
+	 * @since 2.1.0
+	 * @return void
+	 */
+	public function maybe_redirect_post() {
+		if ( ! $this->is_plain_visit( array( 'edit' ) ) || ! self::is_post_editor_enabled() ) {
+			return;
+		}
+
+		$post = get_post( isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( ! $post || 'post' !== $post->post_type || 'trash' === $post->post_status || has_blocks( $post ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+			return;
+		}
+
+		wp_safe_redirect( admin_url( 'edit.php' ) . '#/edit/' . $post->ID );
 		exit;
 	}
 }

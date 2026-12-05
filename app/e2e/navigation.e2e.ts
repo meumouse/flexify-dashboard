@@ -250,8 +250,8 @@ test('a screen the panel does not host still loads as a page', async ({ page }) 
 	await openAdmin(page, 'edit-comments.php');
 	await mark(page);
 
-	// The post editor is WordPress's own page, scripts and all.
-	await follow(page, 'post-new.php');
+	// The page editor is WordPress's own page, scripts and all (a blog post is written in the panel).
+	await follow(page, 'post-new.php?post_type=page');
 
 	await expect(page).toHaveURL(/post-new\.php/);
 	expect(await sameDocument(page)).toBe(false);

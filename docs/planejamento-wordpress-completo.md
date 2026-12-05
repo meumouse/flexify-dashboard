@@ -340,7 +340,7 @@ Aprovadas em 02/12/2026 com as recomendações abaixo.
 | # | Tema | Recomendação | Alternativa |
 |---|---|---|---|
 | WP1 | Como gravar as configurações do site | **Rota nossa com esquema declarado** e `sanitize_option()`: uma via só, com os efeitos colaterais da seção 2.2 tratados | Registrar as opções que faltam em `wp/v2/settings` — mais "do núcleo", mas não cobre e-mail, idioma nem links permanentes, e deixa duas vias |
-| WP2 | Editor de posts | **Fica o Gutenberg.** Reescrever um editor de blocos não é gestão, é outro produto; plugins de SEO, campos e construtores dependem dele | Editor próprio para tipos simples |
+| WP2 | Editor de posts | **Fica o Gutenberg.** Reescrever um editor de blocos não é gestão, é outro produto; plugins de SEO, campos e construtores dependem dele | Editor próprio para tipos simples. **Revisto em 05/12/2026:** posts do blog sem blocos passam a ser escritos no painel (HTML, `RichText`); o Gutenberg continua para posts com blocos, páginas e demais tipos — ver *Editor de posts do blog* em [wordpress.md](wordpress.md) |
 | WP3 | Editor do site, Padrões, Personalizar, Widgets, Fontes, Conectores | **Ficam nativos** dentro da casca. São editores, ou React do próprio núcleo que muda a cada versão | Reescrever Conectores e Fontes, que são telas pequenas |
 | WP4 | Editores de arquivos de tema e plugin | **Fazer por último**, respeitando `DISALLOW_FILE_EDIT` | Manter nativos; ou não oferecer |
 | WP5 | Atualizar o núcleo do WordPress | **Em Vue quando o sistema de arquivos é direto**, com confirmação; tela clássica quando pede credenciais | Sempre na tela clássica |

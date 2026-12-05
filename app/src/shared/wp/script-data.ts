@@ -114,6 +114,10 @@ export const readPageData = (tags: (Element | null)[]): Record<string, unknown> 
 		if (tag.hasAttribute('supports_tags')) {
 			pageData.supportsTags = bool(tag, 'supports_tags');
 		}
+
+		if (tag.hasAttribute('modern_editor')) {
+			pageData.modernEditor = bool(tag, 'modern_editor');
+		}
 	});
 
 	return pageData;

@@ -73,8 +73,8 @@ $pending = array(
 
 // Native on purpose (section 6 of the plan): file => why.
 $native = array(
-	'post.php'                  => 'WP2: the block editor stays',
-	'post-new.php'              => 'WP2: the block editor stays',
+	'post.php'                  => 'WP2: the block editor stays; a blog post without blocks is sent to the panel editor',
+	'post-new.php'              => 'WP2: the block editor stays; a new blog post is sent to the panel editor',
 	'site-editor.php'           => 'WP3: an editor',
 	'font-library.php'          => 'WP3: core React screen',
 	'customize.php'             => 'WP3: an editor',

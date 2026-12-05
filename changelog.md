@@ -22,6 +22,7 @@ Versão 2.1.0 (02/12/2026)
 * Recurso adicionado: Configurações do WordPress (Geral, Escrita, Leitura, Discussão, Mídia, Links permanentes e Privacidade) em telas do painel, gravadas pelo próprio WordPress
 * Recurso adicionado: Categorias, tags e demais taxonomias em árvore, com criação e edição num diálogo
 * Recurso adicionado: Revisões de posts com comparação linha a linha e restauração; fixar post, página-mãe e ordem na edição rápida; esvaziar a lixeira
+* Recurso adicionado: Editor de posts do blog no painel (texto formatado, imagem destacada, categorias, tags, agendamento e SEO). Posts escritos com blocos continuam no editor do WordPress
 * Recurso adicionado: Perfil do próprio usuário, idioma por usuário, senhas de aplicativo e envio do link de redefinição de senha
 * Recurso adicionado: Temas (ativar, atualizar, excluir, instalar do WordPress.org ou de um .zip) e menus de navegação
 * Recurso adicionado: Ferramentas (exportar, importar), Saúde do site, pedidos de exportação e de exclusão de dados pessoais

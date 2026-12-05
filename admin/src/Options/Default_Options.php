@@ -88,7 +88,7 @@ class Default_Options {
             'use_modern_store_home'                      => true,
             'use_modern_subscriptions_page'              => true,
             'monthly_revenue_target'                     => 0,
-            'use_modern_post_editor'                     => false,
+            'use_modern_post_editor'                     => true,
             'enable_realtime_collaboration'              => false,
             'enable_svg_uploads'                         => false,
             'enable_font_uploads'                        => true,

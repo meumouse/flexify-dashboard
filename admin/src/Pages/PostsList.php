@@ -146,6 +146,8 @@ class PostsList extends ModernScreen {
 			'supports_categories' => is_object_in_taxonomy( $post_type, 'category' ) ? 'true' : 'false',
 			'supports_tags'       => is_object_in_taxonomy( $post_type, 'post_tag' ) ? 'true' : 'false',
 			'post_statuses'       => wp_json_encode( self::get_post_type_statuses( $post_type ) ),
+			// Only blog posts are written in the panel's editor; every other type keeps its own.
+			'modern_editor'       => 'post' === $post_type && ContentRedirects::is_post_editor_enabled() ? 'true' : 'false',
 		);
 	}
 

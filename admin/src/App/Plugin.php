@@ -70,6 +70,7 @@ use MeuMouse\Flexify_Dashboard\Rest\MediaBulk;
 use MeuMouse\Flexify_Dashboard\Rest\MediaReplace;
 use MeuMouse\Flexify_Dashboard\Rest\MediaTags;
 use MeuMouse\Flexify_Dashboard\Rest\PluginManager;
+use MeuMouse\Flexify_Dashboard\Rest\PostEditorContent;
 use MeuMouse\Flexify_Dashboard\Rest\PostEditorMeta;
 use MeuMouse\Flexify_Dashboard\Rest\PostEditorSEO;
 use MeuMouse\Flexify_Dashboard\Rest\PostsTables;
@@ -314,6 +315,7 @@ class Plugin {
         new WooCommerceSubscriptionProducts();
         new WooCommerceSubscriptionOrders();
         new WooCommerceSubscriptionReports();
+        new PostEditorContent();
         new PostEditorMeta();
         new PostEditorSEO();
         new Collaboration();

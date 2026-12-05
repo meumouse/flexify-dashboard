@@ -12,6 +12,8 @@ export interface PostsScreen {
 	statuses: PostStatus[];
 	supportsCategories: boolean;
 	supportsTags: boolean;
+	/** Posts of this type are written in the panel's editor (`#/new`, `#/edit/<id>`). */
+	modernEditor: boolean;
 }
 
 /** The selector of the page tag, which the entry reads first. */
@@ -34,5 +36,6 @@ export function postsScreen(search = typeof window === 'undefined' ? '' : window
 		statuses: (page.postStatuses as PostStatus[] | undefined) ?? [],
 		supportsCategories: page.supportsCategories === true,
 		supportsTags: page.supportsTags === true,
+		modernEditor: page.modernEditor === true,
 	};
 }

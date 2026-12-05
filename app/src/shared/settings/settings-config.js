@@ -677,22 +677,22 @@ export const settingsConfig = [
     },
   },
 
-  /*{
+  {
     id: 'use_modern_post_editor',
     category: 'posts',
     type: 'toggle',
     label: __('Modern Post Editor', 'flexify-dashboard'),
     description: __(
-      'Replace the built-in WordPress editor with a modern, enhanced post editor interface.',
+      'Write and edit blog posts in the panel. Posts written with blocks keep opening in the WordPress editor.',
       'flexify-dashboard'
     ),
     requiresActivation: false,
     componentProps: {
-      class: 'max-w-[300px]',
+      class: 'fd:max-w-[300px]',
     },
   },
 
-  {
+  /*{
     id: 'enable_realtime_collaboration',
     category: 'posts',
     type: 'toggle',

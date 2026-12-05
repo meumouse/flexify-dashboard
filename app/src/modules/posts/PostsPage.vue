@@ -2,8 +2,8 @@
 import PageShell from '@/shell/PageShell.vue';
 
 /**
- * The posts screen inside the page frame. It has one view; the router is there so the filters live in
- * the address bar (`#/?view=draft`) the way they do on the other screens.
+ * The posts screen inside the page frame: the list, with its filters in the address bar
+ * (`#/?view=draft`), the revisions of a post and the editor of a blog post.
  */
 </script>
 

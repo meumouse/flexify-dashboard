@@ -299,6 +299,13 @@ function flexify_dashboard_e2e_delete_content(): void {
 		}
 	}
 
+	// The tag the post editor spec creates by typing its name.
+	$tag = get_term_by( 'slug', 'e2e-editor', 'post_tag' );
+
+	if ( $tag ) {
+		wp_delete_term( $tag->term_id, 'post_tag' );
+	}
+
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture, one read.
 	$comments = $wpdb->get_col( $wpdb->prepare( "SELECT comment_ID FROM {$wpdb->comments} WHERE comment_author LIKE %s OR comment_content LIKE %s", 'E2E%', 'E2E%' ) );
 
@@ -317,7 +324,7 @@ function flexify_dashboard_e2e_delete_content(): void {
  */
 function flexify_dashboard_e2e_content_screens( bool $on ): void {
 	// The media spec turns image conversion on through the settings screen; `off` puts it back too.
-	$keys     = array( 'use_modern_media_page', 'use_modern_comments_page', 'use_classic_post_tables', 'image_conversion_format' );
+	$keys     = array( 'use_modern_media_page', 'use_modern_comments_page', 'use_classic_post_tables', 'use_modern_post_editor', 'image_conversion_format' );
 	$settings = (array) get_option( 'flexify_dashboard_settings', array() );
 	$saved    = get_option( 'flexify_e2e_content_settings' );
 
@@ -326,7 +333,7 @@ function flexify_dashboard_e2e_content_screens( bool $on ): void {
 			add_option( 'flexify_e2e_content_settings', array_intersect_key( $settings, array_flip( $keys ) ), '', false );
 		}
 
-		$settings = array_merge( $settings, array( 'use_modern_media_page' => true, 'use_modern_comments_page' => true, 'use_classic_post_tables' => false ) );
+		$settings = array_merge( $settings, array( 'use_modern_media_page' => true, 'use_modern_comments_page' => true, 'use_classic_post_tables' => false, 'use_modern_post_editor' => true ) );
 	} elseif ( is_array( $saved ) ) {
 		$settings = array_merge( array_diff_key( $settings, array_flip( $keys ) ), $saved );
 		delete_option( 'flexify_e2e_content_settings' );
@@ -339,7 +346,7 @@ function flexify_dashboard_e2e_content_screens( bool $on ): void {
 
 /**
  * Create the content the posts, media and comments specs work on, after deleting what an earlier run
- * may have left: a published post, a draft, a post scheduled two days ahead, a comment awaiting
+ * may have left: a published post, a draft, a post written with blocks, a post scheduled two days ahead, a comment awaiting
  * moderation on the published post, and an image in the library.
  *
  * @return array What was created: ids, and the day of the scheduled post (`Y-m-d`).
@@ -355,6 +362,7 @@ function flexify_dashboard_e2e_content(): array {
 
 	$published = wp_insert_post( array( 'post_title' => 'E2E Published post', 'post_status' => 'publish', 'post_author' => $author_id, 'post_content' => 'E2E content.' ) );
 	$draft     = wp_insert_post( array( 'post_title' => 'E2E Draft post', 'post_status' => 'draft', 'post_author' => $author_id ) );
+	$blocks    = wp_insert_post( array( 'post_title' => 'E2E Block post', 'post_status' => 'draft', 'post_author' => $author_id, 'post_content' => "<!-- wp:paragraph -->\n<p>E2E block.</p>\n<!-- /wp:paragraph -->" ) );
 	$future    = wp_insert_post(
 		array(
 			'post_title'    => 'E2E Scheduled post',
@@ -410,6 +418,7 @@ function flexify_dashboard_e2e_content(): array {
 	return array(
 		'published' => $published,
 		'draft'     => $draft,
+		'blocks'    => $blocks,
 		'scheduled' => $future,
 		'day'       => $scheduled->format( 'Y-m-d' ),
 		'comment'   => $comment,

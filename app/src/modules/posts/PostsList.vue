@@ -198,7 +198,7 @@ const STATUS_DOTS: Record<string, string> = { publish: 'fd:bg-success-500', futu
 				@expand-all="setExpandAll"
 			/>
 			<Segmented v-model="layout" :options="modes" :label="__('Layout')" size="md" />
-			<Button :href="newUrl" icon="plus" class="fd:max-sm:min-h-11">{{ screen.postType.labels?.new_item ?? __('Add new') }}</Button>
+			<Button v-bind="screen.modernEditor ? { to: '/new' } : { href: newUrl }" icon="plus" class="fd:max-sm:min-h-11">{{ screen.postType.labels?.new_item ?? __('Add new') }}</Button>
 		</template>
 	</PageHeader>
 

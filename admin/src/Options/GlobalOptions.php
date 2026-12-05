@@ -24,12 +24,42 @@ class GlobalOptions {
     public function __construct() {
         add_action( 'admin_init', array( __CLASS__, 'create_global_option' ) );
         add_action( 'rest_api_init', array( __CLASS__, 'create_global_option' ) );
+        add_action( 'admin_init', array( __CLASS__, 'enable_post_editor_once' ) );
 
         new TextReplacement();
         new AdminFavicon();
         new LoginOptions();
         new MediaOptions();
         new ImageConversion();
+    }
+
+
+    /**
+     * Turn the post editor on, once, on a site that saved its settings before the editor existed.
+     *
+     * The key has been among the defaults since 2.0.0 as `false`, with no screen behind it and no
+     * switch to change it: every site that ever saved its settings stores a `false` nobody chose,
+     * and "on by default" would only be true of a new install. The flag keeps this to one time —
+     * a `false` saved after it is somebody's choice.
+     *
+     * @since 2.1.0
+     * @return void
+     */
+    public static function enable_post_editor_once(): void {
+        if ( get_option( 'flexify_dashboard_post_editor_default_applied' ) ) {
+            return;
+        }
+
+        $settings = get_option( 'flexify_dashboard_settings' );
+
+        if ( is_array( $settings ) && isset( $settings['use_modern_post_editor'] ) && false === $settings['use_modern_post_editor'] ) {
+            $settings['use_modern_post_editor'] = true;
+
+            update_option( 'flexify_dashboard_settings', $settings );
+            Settings::clear_cache();
+        }
+
+        update_option( 'flexify_dashboard_post_editor_default_applied', 1, false );
     }
 
 
@@ -315,7 +345,7 @@ class GlobalOptions {
                 ),
                 'use_modern_post_editor' => array(
                     'type'    => 'boolean',
-                    'default' => false,
+                    'default' => true,
                 ),
                 'enable_realtime_collaboration' => array(
                     'type'    => 'boolean',
