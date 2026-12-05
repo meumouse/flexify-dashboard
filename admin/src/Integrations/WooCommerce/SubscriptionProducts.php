@@ -16,7 +16,7 @@ defined('ABSPATH') || exit;
  *
  * The plugin prints its product fields (price, period, trial, sign-up fee, limit) inside the "General"
  * and "Advanced" tabs and saves them from `$_POST`, behind a nonce of its own. The editor reads and
- * writes products through the REST API, so the fields are described to it as two panels of
+ * writes products through the REST API, so the fields are described to it as one panel of
  * `ProductDataPanels`, and saved here the way `WC_Subscriptions_Admin::save_subscription_meta()`
  * saves them: the regular price follows the subscription price, and the trial and the length stay
  * within the ranges the plugin offers for the period.
@@ -87,14 +87,19 @@ class SubscriptionProducts {
 
 		$panels['flexify_subscription_pricing'] = array(
 			'title' => __( 'Subscription', 'flexify-dashboard' ),
-			'types' => array( 'subscription' ),
-			'save_callback' => array( __CLASS__, 'save_pricing' ),
+			'types' => array( 'subscription', 'variable-subscription' ),
+			'columns' => 2,
+			'save_callback' => array( __CLASS__, 'save_fields' ),
 			'groups' => array(
 				array(
 					'id' => 'pricing',
 					'title' => __( 'Price and billing', 'flexify-dashboard' ),
+					// A variable subscription is priced on each variation.
+					'types' => array( 'subscription' ),
 					'fields' => array(
+						// In pairs, as the two columns draw them: what is charged, then how often.
 						array( 'id' => '_subscription_price', 'type' => 'number', 'label' => __( 'Subscription price', 'flexify-dashboard' ), 'min' => 0, 'step' => 'any' ),
+						array( 'id' => '_subscription_sign_up_fee', 'type' => 'number', 'label' => __( 'Sign-up fee', 'flexify-dashboard' ), 'min' => 0, 'step' => 'any' ),
 						array( 'id' => '_subscription_period_interval', 'type' => 'select', 'label' => __( 'Billing interval', 'flexify-dashboard' ), 'options' => $intervals, 'default' => '1' ),
 						array( 'id' => '_subscription_period', 'type' => 'select', 'label' => __( 'Billing period', 'flexify-dashboard' ), 'options' => $periods, 'default' => 'month' ),
 						array(
@@ -105,26 +110,20 @@ class SubscriptionProducts {
 							'min' => 0,
 							'default' => '0',
 						),
-						array( 'id' => '_subscription_sign_up_fee', 'type' => 'number', 'label' => __( 'Sign-up fee', 'flexify-dashboard' ), 'min' => 0, 'step' => 'any' ),
 					),
 				),
 				array(
 					'id' => 'trial',
 					'title' => __( 'Free trial', 'flexify-dashboard' ),
+					'types' => array( 'subscription' ),
 					'fields' => array(
 						array( 'id' => '_subscription_trial_length', 'type' => 'integer', 'label' => __( 'Trial length', 'flexify-dashboard' ), 'description' => __( '0 for no trial.', 'flexify-dashboard' ), 'min' => 0, 'default' => '0' ),
 						array( 'id' => '_subscription_trial_period', 'type' => 'select', 'label' => __( 'Trial period', 'flexify-dashboard' ), 'options' => $periods, 'default' => 'day' ),
 					),
 				),
-			),
-		);
-
-		$panels['flexify_subscription_options'] = array(
-			'title' => __( 'Subscription options', 'flexify-dashboard' ),
-			'types' => array( 'subscription', 'variable-subscription' ),
-			'groups' => array(
 				array(
 					'id' => 'options',
+					'title' => __( 'Options', 'flexify-dashboard' ),
 					'fields' => array(
 						array(
 							'id' => '_subscription_limit',
@@ -150,6 +149,34 @@ class SubscriptionProducts {
 		);
 
 		return $panels;
+	}
+
+
+	/**
+	 * Save the fields of the panel: the options of any subscription product, and the price and billing
+	 * of a simple one.
+	 *
+	 * @since 2.1.0
+	 * @param WC_Product $product Product.
+	 * @param array $values Changed values, by meta key.
+	 * @return void
+	 */
+	public static function save_fields( WC_Product $product, array $values ) {
+		foreach ( array( '_subscription_limit', '_subscription_one_time_shipping' ) as $key ) {
+			if ( array_key_exists( $key, $values ) ) {
+				$product->update_meta_data( $key, $values[ $key ] );
+			}
+		}
+
+		// The editor only draws the price for a simple subscription; a request that sends it for another
+		// type would set a regular price on a product priced by its variations.
+		if ( $product->is_type( 'subscription' ) ) {
+			self::save_pricing( $product, $values );
+
+			return;
+		}
+
+		$product->save_meta_data();
 	}
 
 

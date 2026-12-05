@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { customFields, productPayload, productToForm } from '@/modules/woocommerce/products/editor/productForm';
 import type { SettingsField } from '@/shared/settings/schema';
-import { panelMetaKeys, panelShowsFor, panelsPayload, panelValues, type ProductDataPanel } from './productPanels';
+import { groupShowsFor, panelMetaKeys, panelShowsFor, panelsPayload, panelValues, type ProductDataPanel } from './productPanels';
 import type { Product } from './types';
 
 /** A field as the PHP side prints it. */
@@ -56,6 +56,15 @@ describe('product data panels', () => {
 		expect(panelShowsFor(PANEL, 'grouped')).toBe(false);
 		expect(panelShowsFor({ ...PANEL, show: ['variable'], hide: [] }, 'simple')).toBe(false);
 		expect(panelShowsFor({ ...PANEL, show: ['variable'], hide: [] }, 'variable')).toBe(true);
+	});
+
+	it('keep a group to the product types it names', () => {
+		const [group] = PANEL.groups;
+
+		expect(groupShowsFor(group, 'simple')).toBe(true);
+		expect(groupShowsFor({ ...group, show: [] }, 'simple')).toBe(true);
+		expect(groupShowsFor({ ...group, show: ['subscription'] }, 'subscription')).toBe(true);
+		expect(groupShowsFor({ ...group, show: ['subscription'] }, 'variable-subscription')).toBe(false);
 	});
 
 	it('start with the stored values, and with the field values where nothing is stored', () => {

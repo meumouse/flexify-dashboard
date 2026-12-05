@@ -17,6 +17,12 @@ export interface ProductDataPanelNotice {
 	link: { url: string; label: string; new_tab: boolean } | null;
 }
 
+/** A group of a panel, which may belong to only some of the product types the panel shows for. */
+export interface ProductDataPanelGroup extends SettingsGroup {
+	/** Product types the group is limited to; empty or absent for every type of the panel. */
+	show?: string[];
+}
+
 /** One extension's panel: its tab's title, the types it shows for, and groups of settings fields. */
 export interface ProductDataPanel {
 	/** The key of the product data tab. */
@@ -26,9 +32,11 @@ export interface ProductDataPanel {
 	show: string[];
 	/** Product types the panel is kept out of (`hide_if_*` on the tab). */
 	hide: string[];
+	/** How many columns the fields take where the card is wide enough; one when absent. */
+	columns?: 1 | 2;
 	notices: ProductDataPanelNotice[];
 	/** Each field's `id` is the product meta key; its `value` is what a new product starts with. */
-	groups: SettingsGroup[];
+	groups: ProductDataPanelGroup[];
 }
 
 /** Values of every panel, by panel and field. */
@@ -41,6 +49,11 @@ export function panelShowsFor(panel: ProductDataPanel, type: string): boolean {
 	}
 
 	return panel.show.length === 0 || panel.show.includes(type);
+}
+
+/** Whether a group of a panel applies to a product type. */
+export function groupShowsFor(group: ProductDataPanelGroup, type: string): boolean {
+	return !group.show?.length || group.show.includes(type);
 }
 
 /**

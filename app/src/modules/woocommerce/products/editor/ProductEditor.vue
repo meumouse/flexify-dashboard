@@ -591,7 +591,7 @@ const layout = useScreenLayout(
 				</template>
 
 				<template v-for="panel in typePanels" :key="panel.id" #[`panel:${panel.id}`]>
-					<ProductDataPanels v-model="form.panels" :panels="[panel]" :classic-url="classicUrl" />
+					<ProductDataPanels v-model="form.panels" :panels="[panel]" :type="form.type" :classic-url="classicUrl" />
 				</template>
 
 				<template v-for="group in acf.groups.value" :key="group.key" #[`acf:${group.key}`]>

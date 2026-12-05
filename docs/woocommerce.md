@@ -270,7 +270,7 @@ add_filter( 'flexify-dashboard/woocommerce/product-data-panels', function ( $pan
 } );
 ```
 
-- **Título e tipos de produto vêm da aba**: o `label` dela e as classes `show_if_*` / `hide_if_*`. Declarados uma vez só. Campos que a extensão imprime dentro de uma aba do núcleo (a *Geral*, por exemplo) não têm aba própria: o painel usa uma chave qualquer que não seja de aba do núcleo e declara `title` e `types` (os tipos de produto em que aparece).
+- **Título e tipos de produto vêm da aba**: o `label` dela e as classes `show_if_*` / `hide_if_*`. Declarados uma vez só. Campos que a extensão imprime dentro de uma aba do núcleo (a *Geral*, por exemplo) não têm aba própria: o painel usa uma chave qualquer que não seja de aba do núcleo e declara `title` e `types` (os tipos de produto em que aparece). Um grupo também aceita `types`, para campos que só parte dos tipos do painel tem, e o painel aceita `columns => 2`, que põe os campos lado a lado quando o cartão tem largura para isso (container query; em cartão estreito continuam empilhados).
 - **O `id` do campo é a chave da meta do produto.** Fora isso: `type` (`text`, `email`, `url`, `tel`, `number`, `integer`, `date`, `textarea`, `checkbox`, `radio`, `select`; outro tipo aparece com um link para o editor clássico e nunca é gravado), `label`, `description`, `options` (`valor => rótulo`), `placeholder`, `default`, `min`, `max`, `step`, `disabled` (aparece e nunca é gravado — é como um campo bloqueado se apresenta) e `depends_on` (`campo => valor`, um campo; um checkbox vale `yes` ou `no`).
 - **Os valores viajam com o produto**, no campo `flexify_product_data` de `wc/v3/products` (`{ aba: { campo: valor } }`): lidos no mesmo `GET` e gravados no mesmo `POST`/`PUT` que o resto, só para quem pode editar o produto. O editor só envia os campos que mudaram.
 - **Gravação**: cada valor é conferido contra o campo — checkbox vira `yes`/`no`, select só aceita uma das opções, número só número ou vazio, texto passa por `sanitize_text_field` — e vai para a meta com o mesmo nome. Uma extensão que precisa gravar do seu jeito passa `save_callback( WC_Product $product, array $values )` no painel. `woocommerce_process_product_meta` **não** é disparado: os handlers das extensões leem `$_POST`, que está vazio numa requisição REST, e apagariam o que não encontram.
@@ -346,7 +346,7 @@ A aba Assinaturas sai do motor de esquema. Duas peculiaridades do plugin tratada
 
 ### Produtos e cupons
 
-Os campos do produto de assinatura entram no editor pela API de painéis (`flexify-dashboard/woocommerce/product-data-panels`), salvos por `SubscriptionProducts::save_pricing()`. Os tipos de cupom do plugin e o limite de pagamentos (`_wcs_number_payments`) estão no formulário de cupons.
+Os campos do produto de assinatura entram no editor pela API de painéis (`flexify-dashboard/woocommerce/product-data-panels`), num cartão só ("Assinatura", em duas colunas): preço e cobrança e teste grátis para `subscription`, opções (limite, frete único) também para `variable-subscription`. São salvos por `SubscriptionProducts::save_fields()`. Os tipos de cupom do plugin e o limite de pagamentos (`_wcs_number_payments`) estão no formulário de cupons.
 
 ### Testes
 

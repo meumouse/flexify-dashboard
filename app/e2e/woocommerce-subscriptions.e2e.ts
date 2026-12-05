@@ -236,6 +236,40 @@ test.describe('with WooCommerce Subscriptions', () => {
 		await expect(page.getByRole('list', { name: 'Subscription plans' })).toContainText('10% off');
 	});
 
+	test('the product editor keeps the subscription fields and options in one card, side by side where they fit', async ({ page }, testInfo) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, `edit.php?post_type=product#/product/${data.product}`);
+
+		const panel = page.locator('[data-product-panel="flexify_subscription_pricing"]');
+
+		await expect(panel.getByRole('heading', { name: 'Subscription', level: 3 })).toBeVisible();
+		await expect(panel.getByRole('heading', { name: 'Price and billing', level: 4 })).toBeVisible();
+		await expect(panel.getByRole('heading', { name: 'Options', level: 4 })).toBeVisible();
+		await expect(page.locator('[data-product-panel="flexify_subscription_options"]')).toHaveCount(0);
+
+		// The columns follow the card, not the window: a phone stacks the fields.
+		const columns = await panel
+			.getByTestId('product-panel-fields')
+			.first()
+			.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+
+		expect(columns).toBe(testInfo.project.name === 'phone' ? 1 : 2);
+
+		await panel.getByRole('combobox', { name: 'Limit subscription' }).click();
+		await page.getByRole('option', { name: 'Limit to one active subscription' }).click();
+
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-products-page');
+
+		await page.getByRole('button', { name: 'Update' }).click();
+		await expect(page.getByText(/^Product saved/)).toBeVisible();
+
+		await page.reload();
+		await expect(page.locator('[data-product-panel="flexify_subscription_pricing"]').getByRole('combobox', { name: 'Limit subscription' })).toContainText('Limit to one active subscription');
+		expect(errors).toEqual([]);
+	});
+
 	test('a recurring coupon lasts a number of payments', async ({ page }) => {
 		await openAdmin(page, 'edit.php?post_type=shop_coupon');
 		await page.getByRole('button', { name: 'Add coupon' }).first().click();

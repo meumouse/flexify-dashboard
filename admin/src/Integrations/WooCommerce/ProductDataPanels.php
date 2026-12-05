@@ -39,7 +39,9 @@ defined('ABSPATH') || exit;
  * The title and the product types the panel shows for come from the tab itself (its `label` and its
  * `show_if_*` / `hide_if_*` classes), so they are declared once. Fields an extension prints inside a
  * core tab have no tab of their own: their panel takes any key that is not a core tab's and declares
- * `title` and `types` (the product types it shows for) itself. A field's `id` is the product meta
+ * `title` and `types` (the product types it shows for) itself. A group may carry `types` too, for
+ * fields that only some of the panel's types have, and a panel `columns => 2`, to draw its fields side
+ * by side where the card is wide enough. A field's `id` is the product meta
  * key it reads and writes. Besides `id`, `type` and `label`, a field may carry `description`,
  * `options` (`value => label`), `placeholder`, `default`, `min`, `max`, `step`, `disabled` (shown
  * and never written) and `depends_on` (`array( other_id => value )`: shown only while that field
@@ -145,7 +147,7 @@ class ProductDataPanels {
 	 * The panels extensions describe, keyed by tab, each with what its tab says about it.
 	 *
 	 * @since 2.1.0
-	 * @return array Tab key => { id, title, show, hide, notices, groups, save_callback }.
+	 * @return array Tab key => { id, title, show, hide, columns, notices, groups, save_callback }.
 	 */
 	public static function get_panels() {
 		if ( null !== self::$panels ) {
@@ -222,6 +224,7 @@ class ProductDataPanels {
 					'id' => sanitize_key( $group['id'] ?? 'group-' . $index ),
 					'title' => wp_strip_all_tags( (string) ( $group['title'] ?? '' ) ),
 					'description' => wp_strip_all_tags( (string) ( $group['description'] ?? '' ) ),
+					'show' => array_values( array_map( 'sanitize_key', (array) ( $group['types'] ?? array() ) ) ),
 					'fields' => $fields,
 				);
 			}
@@ -232,6 +235,7 @@ class ProductDataPanels {
 			'title' => wp_strip_all_tags( (string) $title ),
 			'show' => $types['show'],
 			'hide' => $types['hide'],
+			'columns' => 2 === (int) ( $panel['columns'] ?? 1 ) ? 2 : 1,
 			'notices' => self::normalize_notices( $panel['notices'] ?? array() ),
 			'groups' => $groups,
 			'save_callback' => isset( $panel['save_callback'] ) && is_callable( $panel['save_callback'] ) ? $panel['save_callback'] : null,
@@ -383,6 +387,8 @@ class ProductDataPanels {
 				'id' => $group['id'],
 				'title' => $group['title'],
 				'description' => $group['description'],
+				// Order panels come through here too, and have neither group types nor columns.
+				'show' => $group['show'] ?? array(),
 				'fields' => $fields,
 			);
 		}
@@ -392,6 +398,7 @@ class ProductDataPanels {
 			'title' => $panel['title'],
 			'show' => $panel['show'],
 			'hide' => $panel['hide'],
+			'columns' => $panel['columns'] ?? 1,
 			'notices' => $panel['notices'],
 			'groups' => $groups,
 		);
