@@ -125,6 +125,12 @@ class WooCommerceStatus {
 			),
 		) );
 
+		register_rest_route( self::NAMESPACE, '/woocommerce/logs/(?P<file>[A-Za-z0-9._-]+)/download', array(
+			'methods' => WP_REST_Server::READABLE,
+			'callback' => array( $this, 'download_log' ),
+			'permission_callback' => $can,
+		) );
+
 		register_rest_route( self::NAMESPACE, '/woocommerce/fatal-errors', array(
 			'methods' => WP_REST_Server::READABLE,
 			'callback' => array( $this, 'get_fatal_errors' ),
@@ -346,6 +352,40 @@ class WooCommerceStatus {
 		$response->header( 'X-WP-TotalPages', $pages );
 
 		return $response;
+	}
+
+
+	/**
+	 * A whole log file, to be saved by the browser, under the name WooCommerce's own export gives it.
+	 *
+	 * Answered as JSON like every other route: a link the browser follows by itself cannot carry
+	 * the REST nonce in a header, and the file is plain text the page can hand over as it is.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function download_log( WP_REST_Request $request ) {
+		$files = $this->files();
+
+		if ( is_wp_error( $files ) ) {
+			return $files;
+		}
+
+		$file = $files->get_file_by_id( (string) $request['file'] );
+
+		if ( is_wp_error( $file ) || ! $file || ! $file->is_readable() ) {
+			return new WP_Error( 'flexify_dashboard_log_not_found', __( 'This log file does not exist.', 'flexify-dashboard' ), array( 'status' => 404 ) );
+		}
+
+		$content = file_get_contents( $file->get_path() ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- a local log file, read whole.
+
+		return new WP_REST_Response(
+			array(
+				'name' => $file->get_file_id() . '.log',
+				'content' => is_string( $content ) ? $content : '',
+			)
+		);
 	}
 
 

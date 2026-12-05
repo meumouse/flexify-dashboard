@@ -3,6 +3,7 @@ import { useQuery, useQueryCache } from '@pinia/colada';
 import { computed, ref } from 'vue';
 import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
+import { downloadText } from '@/core/download';
 import { errorMessage } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import { refreshQueries } from '@/core/queries';
@@ -83,6 +84,16 @@ function read(file: LogFile): void {
 	search.value = '';
 }
 
+async function download(file: LogFile): Promise<void> {
+	try {
+		const data = await fd<{ name: string; content: string }>('GET', `logs/${file.id}/download`);
+
+		downloadText(data.name, data.content, 'text/plain;charset=utf-8');
+	} catch (error) {
+		toasts.error(errorMessage(error));
+	}
+}
+
 async function remove(file: LogFile): Promise<void> {
 	if (!(await confirm({ title: sprintf(__('Delete the log %s?'), file.source), message: __('The file is deleted for good.'), confirmLabel: __('Delete'), danger: true }))) {
 		return;
@@ -115,7 +126,10 @@ async function remove(file: LogFile): Promise<void> {
 				<template #cell-modified="{ row }">{{ row.modified ? formatDate(row.modified, true) : '—' }}</template>
 				<template #cell-size="{ row }"><span class="fd:tabular-nums">{{ size(row.size) }}</span></template>
 				<template #cell-actions="{ row }">
-					<IconButton icon="trash" variant="ghost" :label="sprintf(__('Delete %s'), row.id)" @click="remove(row)" />
+					<div class="fd:flex fd:justify-end fd:gap-1">
+						<IconButton icon="arrow-in-down-square-half" variant="ghost" :label="sprintf(__('Download %s'), row.id)" @click="download(row)" />
+						<IconButton icon="trash" variant="ghost" :label="sprintf(__('Delete %s'), row.id)" @click="remove(row)" />
+					</div>
 				</template>
 				<template #empty><EmptyState icon="file" :title="__('No logs')" /></template>
 			</Table>
@@ -127,7 +141,10 @@ async function remove(file: LogFile): Promise<void> {
 
 	<SidePanel v-model:open="panelOpen" :title="open?.source ?? ''" width="min(56rem, 96vw)">
 		<div class="fd:flex fd:flex-col fd:gap-3">
-			<SearchField :model-value="search" :label="__('Search this log')" @update:model-value="(search = $event), (linePage = 1)" />
+			<div class="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+				<div class="fd:w-full fd:sm:w-auto fd:sm:grow"><SearchField :model-value="search" :label="__('Search this log')" @update:model-value="(search = $event), (linePage = 1)" /></div>
+				<Button v-if="open" size="sm" variant="outline" icon="arrow-in-down-square-half" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" @click="download(open)">{{ __('Download') }}</Button>
+			</div>
 			<Skeleton v-if="lines.isPending.value" height="20rem" />
 			<pre v-else class="fd:max-h-[60dvh] fd:overflow-auto fd:rounded-xl fd:bg-ui-surface-muted fd:p-3 fd:font-mono fd:text-theme-xs fd:whitespace-pre-wrap fd:break-words fd:text-ui-text">{{ (lines.data.value?.items ?? []).join('\n') || __('Nothing here.') }}</pre>
 			<div class="fd:flex fd:justify-between fd:gap-2">

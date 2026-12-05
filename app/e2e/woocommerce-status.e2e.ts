@@ -54,6 +54,26 @@ test.describe('with WooCommerce', () => {
 		await expectAccessible(page, '#fd-status-page');
 	});
 
+	test('a log file is downloaded whole', async ({ page }) => {
+		await openAdmin(page, `${STATUS}&tab=logs`);
+
+		const saved = page.waitForEvent('download');
+
+		await page.locator('#fd-status-page').getByRole('button', { name: /^Download e2e-flexify/ }).filter({ visible: true }).first().click();
+
+		const file = await saved;
+		const stream = await file.createReadStream();
+		let content = '';
+
+		for await (const chunk of stream) {
+			content += chunk;
+		}
+
+		expect(file.suggestedFilename()).toMatch(/^e2e-flexify-.*\.log$/);
+		expect(content).toContain('E2E log line');
+		await expectNoHorizontalScroll(page);
+	});
+
 	test('a logged fatal error waits in the notifications until it is dismissed', async ({ page }) => {
 		await openAdmin(page, STATUS);
 

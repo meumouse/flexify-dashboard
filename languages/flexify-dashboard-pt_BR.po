@@ -3470,6 +3470,11 @@ msgstr "%s abaixo"
 msgid "Download"
 msgstr "Download"
 
+#. translators: %s: log file name
+#: app/src/modules/woocommerce/status/LogsView.vue:131
+msgid "Download %s"
+msgstr "Baixar %s"
+
 #: app/src/modules/woocommerce/analytics/ReportView.vue:192
 msgid "Download CSV"
 msgstr "Baixar CSV"
