@@ -7,6 +7,9 @@
         "lang": "pt_BR",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
+      "#%s (not found)": [
+        "#%s (não encontrado)"
+      ],
       "%1$d of %2$d columns were recognised.": [
         "%1$d de %2$d colunas foram reconhecidas."
       ],
@@ -474,6 +477,9 @@
       "A short summary shown next to the product image…": [
         "Um resumo curto exibido ao lado da imagem do produto…"
       ],
+      "A short summary, shown in lists and search results. Left empty, WordPress takes the start of the post.": [
+        "Um resumo curto, mostrado em listas e resultados de busca. Vazio, o WordPress usa o começo do post."
+      ],
       "A stylesheet of my own": [
         "Uma folha de estilo minha"
       ],
@@ -759,6 +765,9 @@
       "Add plugin": [
         "Adicionar plugin"
       ],
+      "Add post": [
+        "Adicionar post"
+      ],
       "Add product": [
         "Adicionar produto"
       ],
@@ -785,6 +794,9 @@
       ],
       "Add the site": [
         "Adicionar o site"
+      ],
+      "Add title": [
+        "Adicionar título"
       ],
       "Add to %s": [
         "Adicionar a %s"
@@ -950,6 +962,9 @@
       ],
       "Allow backorders?": [
         "Permitir encomendas?"
+      ],
+      "Allow comments": [
+        "Permitir comentários"
       ],
       "Allow dragging the sidebar edge to change its width. When disabled the sidebar uses the default width.": [
         "Permite arrastar a borda da barra lateral para alterar a largura. Quando desativado, a barra lateral usa a largura padrão."
@@ -1206,6 +1221,9 @@
       "Back to orders": [
         "Voltar para pedidos"
       ],
+      "Back to posts": [
+        "Voltar para os posts"
+      ],
       "Back to products": [
         "Voltar para produtos"
       ],
@@ -1416,6 +1434,9 @@
       "Cannot delete role. There are %d user(s) with this role. Please reassign users to another role first.": [
         "Não é possível excluir a função. Existem %d usuários com essa função. Por favor, reatribua os usuários a outra função primeiro."
       ],
+      "Canonical URL": [
+        "URL canônica"
+      ],
       "Capabilities": [
         "Permissões"
       ],
@@ -1533,6 +1554,9 @@
       "Child theme": [
         "Tema filho"
       ],
+      "Choices": [
+        "Opções"
+      ],
       "Choose": [
         "Escolher"
       ],
@@ -1547,6 +1571,9 @@
       ],
       "Choose a date at least an hour from now.": [
         "Escolha uma data a pelo menos uma hora de agora."
+      ],
+      "Choose a file": [
+        "Escolher um arquivo"
       ],
       "Choose a file or drag it here": [
         "Escolha um arquivo ou arraste-o para cá"
@@ -2457,6 +2484,9 @@
       "Draft": [
         "Rascunho"
       ],
+      "Draft saved": [
+        "Rascunho salvo"
+      ],
       "Drafts": [
         "Rascunhos"
       ],
@@ -2577,6 +2607,9 @@
       "Edit “%s”": [
         "Editar “%s”"
       ],
+      "Edited on the classic screen": [
+        "Editados na tela clássica"
+      ],
       "Email": [
         "E-mail"
       ],
@@ -2594,6 +2627,9 @@
       ],
       "Empty draws a line. A name turns the line into the heading of the items below it.": [
         "Vazio, desenha uma linha. Com nome, a linha vira o título dos itens abaixo dela."
+      ],
+      "Empty publishes right away; a date ahead schedules the post.": [
+        "Vazio publica na hora; uma data à frente agenda o post."
       ],
       "Empty: renews until cancelled.": [
         "Vazio: renova até ser cancelada."
@@ -2796,6 +2832,9 @@
       "Except these people": [
         "Exceto estas pessoas"
       ],
+      "Excerpt": [
+        "Resumo"
+      ],
       "Exclude sale items": [
         "Excluir itens em promoção"
       ],
@@ -2922,6 +2961,9 @@
       "Favourites": [
         "Favoritos"
       ],
+      "Featured image": [
+        "Imagem destacada"
+      ],
       "Featured only": [
         "Somente destaques"
       ],
@@ -2952,11 +2994,17 @@
       "Fields added to every user’s profile, in the order they are shown.": [
         "Campos adicionados ao perfil de todos os usuários, na ordem em que aparecem."
       ],
+      "Fields saved": [
+        "Campos salvos"
+      ],
       "Fields that extensions keep on products.": [
         "Campos que extensões guardam nos produtos."
       ],
       "File": [
         "Arquivo"
+      ],
+      "File #%s": [
+        "Arquivo #%s"
       ],
       "File URL": [
         "URL do arquivo"
@@ -3645,6 +3693,9 @@
       "It cannot be restored.": [
         "Ela não pode ser restaurada."
       ],
+      "It has markup this editor does not keep: %s.": [
+        "Ele tem marcação que este editor não mantém: %s."
+      ],
       "It is published under your name, as an approved comment.": [
         "Ela é publicada em seu nome, como comentário aprovado."
       ],
@@ -3942,6 +3993,9 @@
       "Link": [
         "Link"
       ],
+      "Link text": [
+        "Texto do link"
+      ],
       "Linked products": [
         "Produtos vinculados"
       ],
@@ -4205,6 +4259,9 @@
       ],
       "Meta click ID (fbc)": [
         "ID de clique do Meta (fbc)"
+      ],
+      "Meta description": [
+        "Meta descrição"
       ],
       "Meta net revenue": [
         "Receita líquida do Meta"
@@ -4589,6 +4646,9 @@
       ],
       "No categories found.": [
         "Nenhuma categoria encontrada."
+      ],
+      "No categories yet.": [
+        "Nenhuma categoria ainda."
       ],
       "No channels yet": [
         "Nenhum canal ainda"
@@ -5094,6 +5154,9 @@
       "Only the methods whose gateway lets an admin change it are listed.": [
         "Só aparecem os métodos cujo gateway permite a troca pelo administrador."
       ],
+      "Only when this post is a copy of a page at another address.": [
+        "Só quando este post é cópia de uma página em outro endereço."
+      ],
       "Only you see it, e.g. “South region” or “Local delivery”.": [
         "Só você vê, por exemplo “Região Sul” ou “Entrega local”."
       ],
@@ -5132,6 +5195,9 @@
       ],
       "Open in classic screen": [
         "Abrir na tela clássica"
+      ],
+      "Open in the WordPress editor": [
+        "Abrir no editor do WordPress"
       ],
       "Open modal": [
         "Abrir modal"
@@ -5397,6 +5463,9 @@
       "Part of its setup happens on its own screen.": [
         "Parte da configuração acontece na tela própria dele."
       ],
+      "Part of this post would be lost if saved here": [
+        "Parte deste post seria perdida se ele fosse salvo aqui"
+      ],
       "Password": [
         "Senha"
       ],
@@ -5631,8 +5700,29 @@
       "Popular Tags": [
         "Tags populares"
       ],
+      "Post": [
+        "Post"
+      ],
+      "Post moved to the trash": [
+        "Post movido para a lixeira"
+      ],
+      "Post not found": [
+        "Post não encontrado"
+      ],
+      "Post published": [
+        "Post publicado"
+      ],
+      "Post scheduled": [
+        "Post agendado"
+      ],
+      "Post sent for review": [
+        "Post enviado para revisão"
+      ],
       "Post type used for the flexify-dashboards menus": [
         "Tipo de postagem usado para os menus flexify-dashboards"
+      ],
+      "Post updated": [
+        "Post atualizado"
       ],
       "Postcode / ZIP": [
         "CEP"
@@ -5861,6 +5951,9 @@
       ],
       "Publish": [
         "Publicar"
+      ],
+      "Publish on": [
+        "Publicar em"
       ],
       "Published": [
         "Publicado"
@@ -6146,6 +6239,9 @@
       ],
       "Remove customer": [
         "Remover cliente"
+      ],
+      "Remove featured image": [
+        "Remover a imagem destacada"
       ],
       "Remove fee": [
         "Remover taxa"
@@ -6438,6 +6534,9 @@
       "Reviews to moderate": [
         "Avaliações a moderar"
       ],
+      "Revisions": [
+        "Revisões"
+      ],
       "Revoke": [
         "Revogar"
       ],
@@ -6537,6 +6636,9 @@
       "Runs on": [
         "Funciona em"
       ],
+      "SEO title": [
+        "Título de SEO"
+      ],
       "SKU": [
         "SKU"
       ],
@@ -6594,6 +6696,9 @@
       "Save draft": [
         "Salvar rascunho"
       ],
+      "Save fields": [
+        "Salvar campos"
+      ],
       "Save items": [
         "Salvar itens"
       ],
@@ -6611,6 +6716,9 @@
       ],
       "Save subscription": [
         "Salvar assinatura"
+      ],
+      "Save the item before its fields.": [
+        "Salve o item antes dos campos dele."
       ],
       "Save the keys": [
         "Salvar as chaves"
@@ -6713,6 +6821,9 @@
       ],
       "Search customers by name or email": [
         "Buscar clientes por nome ou e-mail"
+      ],
+      "Search engines": [
+        "Mecanismos de busca"
       ],
       "Search extensions": [
         "Buscar extensões"
@@ -7008,6 +7119,9 @@
       "Set an alternative logo to use in dark mode. If one isn't set it will fall back to the standard logo.": [
         "Defina um logotipo alternativo para usar no modo escuro. Se nenhum for definido, o logotipo padrão será usado."
       ],
+      "Set featured image": [
+        "Definir imagem destacada"
+      ],
       "Set product image": [
         "Definir imagem do produto"
       ],
@@ -7284,6 +7398,9 @@
       "Some fields may only be available in the classic editor.": [
         "Alguns campos podem estar disponíveis somente no editor clássico."
       ],
+      "Some fields need your attention.": [
+        "Alguns campos precisam da sua atenção."
+      ],
       "Some files could not be updated.": [
         "Alguns arquivos não puderam ser atualizados."
       ],
@@ -7356,6 +7473,9 @@
       "Start date for chart data (YYYY-MM-DD or ISO 8601)": [
         "Data inicial dos dados do gráfico (AAAA-MM-DD ou ISO 8601)"
       ],
+      "Start writing…": [
+        "Comece a escrever…"
+      ],
       "State": [
         "Estado"
       ],
@@ -7376,6 +7496,9 @@
       ],
       "Status: %s": [
         "Status: %s"
+      ],
+      "Stick to the top of the blog": [
+        "Fixar no topo do blog"
       ],
       "Stock": [
         "Estoque"
@@ -7445,6 +7568,9 @@
       ],
       "Submenu style": [
         "Estilo de submenu"
+      ],
+      "Submit for review": [
+        "Enviar para revisão"
       ],
       "Subscription": [
         "Assinatura"
@@ -7818,6 +7944,9 @@
       "The import started": [
         "A importação começou"
       ],
+      "The item was not found.": [
+        "O item não foi encontrado."
+      ],
       "The key acts as this user, with what they may do.": [
         "A chave age como este usuário, com o que ele pode fazer."
       ],
@@ -7880,6 +8009,12 @@
       ],
       "The plugins screen": [
         "A tela de plugins"
+      ],
+      "The post could not be loaded.": [
+        "Não foi possível carregar o post."
+      ],
+      "The post may have been deleted or you do not have permission to edit it.": [
+        "O post pode ter sido excluído ou você não tem permissão para editá-lo."
       ],
       "The posts list could not be read. Reload the page and try again.": [
         "Não foi possível ler a lista de posts. Recarregue a página e tente novamente."
@@ -7956,6 +8091,9 @@
       "The store keeps its logs in the database; they are on the classic screen.": [
         "A loja guarda os logs no banco de dados; eles estão na tela clássica."
       ],
+      "The stored content with its paragraphs written out, for an HTML editor.": [
+        "O conteúdo armazenado com os parágrafos escritos, para um editor de HTML."
+      ],
       "The stored credentials are removed from this site. The data stays with Google.": [
         "As credenciais guardadas são removidas deste site. Os dados continuam no Google."
       ],
@@ -7979,6 +8117,9 @@
       ],
       "The tag name is required.": [
         "O nome da tag é obrigatório."
+      ],
+      "The title search engines show. Left empty, the post title is used.": [
+        "O título que os mecanismos de busca mostram. Vazio, usa-se o título do post."
       ],
       "The tool could not run.": [
         "A ferramenta não pôde ser executada."
@@ -8010,11 +8151,17 @@
       "Themes": [
         "Temas"
       ],
+      "There are more: type to narrow them down.": [
+        "Há mais: digite para filtrar."
+      ],
       "There is nothing to export.": [
         "Não há nada para exportar."
       ],
       "These columns will be skipped: %s.": [
         "Estas colunas serão ignoradas: %s."
+      ],
+      "These custom fields are not drawn here yet: %s.": [
+        "Estes campos personalizados ainda não são exibidos aqui: %s."
       ],
       "They will have to sign in again wherever they were.": [
         "A pessoa vai precisar entrar de novo em todos os lugares."
@@ -8046,6 +8193,9 @@
       "This date must not be before the end of the trial.": [
         "Esta data não pode ser antes do fim do teste."
       ],
+      "This editor writes plain formatted text, and saving here would flatten the blocks. Edit the post in the WordPress editor.": [
+        "Este editor grava texto formatado simples, e salvar aqui achataria os blocos. Edite o post no editor do WordPress."
+      ],
       "This entry could not be loaded.": [
         "Não foi possível carregar esta entrada."
       ],
@@ -8060,6 +8210,12 @@
       ],
       "This field is required.": [
         "Este campo é obrigatório."
+      ],
+      "This field takes up to %d.": [
+        "Este campo aceita até %d."
+      ],
+      "This field was not found.": [
+        "Este campo não foi encontrado."
       ],
       "This file could not be loaded.": [
         "Não foi possível carregar este arquivo."
@@ -8096,6 +8252,9 @@
       ],
       "This key belongs to WordPress. Choose another.": [
         "Esta chave pertence ao WordPress. Escolha outra."
+      ],
+      "This kind of item has no custom fields.": [
+        "Este tipo de item não tem campos personalizados."
       ],
       "This licence does not include updates.": [
         "Esta licença não inclui atualizações."
@@ -8135,6 +8294,9 @@
       ],
       "This payment method needs setup": [
         "Este método de pagamento precisa ser configurado"
+      ],
+      "This post was written with blocks": [
+        "Este post foi escrito com blocos"
       ],
       "This product has no variations.": [
         "Este produto não tem variações."
@@ -8772,6 +8934,9 @@
       "View order": [
         "Ver pedido"
       ],
+      "View post": [
+        "Ver post"
+      ],
       "View product": [
         "Ver produto"
       ],
@@ -9099,6 +9264,12 @@
       "Write": [
         "Escrita"
       ],
+      "Write a title or some content first.": [
+        "Escreva um título ou algum conteúdo primeiro."
+      ],
+      "Write and edit blog posts in the panel. Posts written with blocks keep opening in the WordPress editor.": [
+        "Escreva e edite posts do blog no painel. Posts escritos com blocos continuam abrindo no editor do WordPress."
+      ],
       "Write something…": [
         "Escreva alguma coisa…"
       ],
@@ -9179,6 +9350,9 @@
       ],
       "Your changes to this order have not been saved.": [
         "Suas alterações neste pedido não foram salvas."
+      ],
+      "Your changes to this post have not been saved.": [
+        "Suas alterações neste post não foram salvas."
       ],
       "Your changes to this product have not been saved.": [
         "As alterações neste produto não foram salvas."

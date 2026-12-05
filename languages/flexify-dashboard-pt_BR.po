@@ -14269,3 +14269,184 @@ msgstr "Este campo não foi encontrado."
 #: admin/src/Integrations/ACF/Adapter.php
 msgid "This kind of item has no custom fields."
 msgstr "Este tipo de item não tem campos personalizados."
+
+#: app/src/modules/posts/editor/PostEditor.vue:371
+msgid "A short summary, shown in lists and search results. Left empty, WordPress takes the start of the post."
+msgstr "Um resumo curto, mostrado em listas e resultados de busca. Vazio, o WordPress usa o começo do post."
+
+#: app/src/modules/posts/editor/PostEditor.vue:261
+msgid "Add post"
+msgstr "Adicionar post"
+
+#: app/src/modules/posts/editor/PostEditor.vue:357
+msgid "Add title"
+msgstr "Adicionar título"
+
+#: app/src/modules/posts/editor/PostEditor.vue:410
+msgid "Allow comments"
+msgstr "Permitir comentários"
+
+#: app/src/modules/posts/editor/PostEditor.vue:320
+msgid "Back to posts"
+msgstr "Voltar para os posts"
+
+#: app/src/modules/posts/editor/PostEditor.vue:380
+msgid "Canonical URL"
+msgstr "URL canônica"
+
+#: app/src/modules/posts/editor/PostEditor.vue:175
+msgid "Draft saved"
+msgstr "Rascunho salvo"
+
+#: app/src/modules/posts/editor/PostEditor.vue:400
+msgid "Empty publishes right away; a date ahead schedules the post."
+msgstr "Vazio publica na hora; uma data à frente agenda o post."
+
+#: admin/src/Options/SiteSettingsSchema.php:755
+#: app/src/modules/posts/editor/PostEditor.vue:370
+#: app/src/modules/posts/editor/PostEditor.vue:371
+#: app/src/modules/posts/PostRevisions.vue:97
+msgid "Excerpt"
+msgstr "Resumo"
+
+#: app/src/modules/posts/editor/PostEditor.vue:220
+#: app/src/modules/posts/editor/PostEditor.vue:421
+msgid "Featured image"
+msgstr "Imagem destacada"
+
+#: app/src/modules/posts/editor/PostEditor.vue:349
+msgid "It has markup this editor does not keep: %s."
+msgstr "Ele tem marcação que este editor não mantém: %s."
+
+#: app/src/modules/posts/editor/PostEditor.vue:379
+msgid "Meta description"
+msgstr "Meta descrição"
+
+#: app/src/modules/posts/editor/PostEditor.vue:442
+msgid "No categories yet."
+msgstr "Nenhuma categoria ainda."
+
+#: app/src/modules/posts/editor/PostEditor.vue:380
+msgid "Only when this post is a copy of a page at another address."
+msgstr "Só quando este post é cópia de uma página em outro endereço."
+
+#: app/src/modules/posts/editor/PostEditor.vue:291
+#: app/src/modules/posts/editor/PostEditor.vue:329
+#: app/src/modules/posts/editor/PostEditor.vue:350
+msgid "Open in the WordPress editor"
+msgstr "Abrir no editor do WordPress"
+
+#: app/src/modules/posts/editor/PostEditor.vue:348
+msgid "Part of this post would be lost if saved here"
+msgstr "Parte deste post seria perdida se ele fosse salvo aqui"
+
+#: app/src/modules/nav-menus/NavMenusApp.vue:114
+#: app/src/modules/posts/editor/PostEditor.vue:309
+#: app/src/modules/posts/editor/PostEditor.vue:326
+msgid "Post"
+msgstr "Post"
+
+#: app/src/modules/posts/editor/PostEditor.vue:253
+msgid "Post moved to the trash"
+msgstr "Post movido para a lixeira"
+
+#: app/src/modules/posts/editor/PostEditor.vue:317
+#: app/src/modules/posts/editor/PostEditor.vue:319
+msgid "Post not found"
+msgstr "Post não encontrado"
+
+#: app/src/modules/posts/editor/PostEditor.vue:175
+msgid "Post published"
+msgstr "Post publicado"
+
+#: app/src/modules/posts/editor/PostEditor.vue:168
+msgid "Post scheduled"
+msgstr "Post agendado"
+
+#: app/src/modules/posts/editor/PostEditor.vue:172
+msgid "Post sent for review"
+msgstr "Post enviado para revisão"
+
+#: app/src/modules/posts/editor/PostEditor.vue:175
+msgid "Post updated"
+msgstr "Post atualizado"
+
+#: app/src/modules/posts/editor/PostEditor.vue:400
+msgid "Publish on"
+msgstr "Publicar em"
+
+#: app/src/modules/posts/editor/PostEditor.vue:435
+msgid "Remove featured image"
+msgstr "Remover a imagem destacada"
+
+#: app/src/modules/posts/editor/PostEditor.vue:290
+#: app/src/modules/posts/PostRevisions.vue:135
+#: app/src/modules/posts/PostRowMenu.vue:40
+msgid "Revisions"
+msgstr "Revisões"
+
+#: app/src/modules/posts/editor/PostEditor.vue:376
+msgid "Search engines"
+msgstr "Mecanismos de busca"
+
+#: app/src/modules/posts/editor/PostEditor.vue:378
+msgid "SEO title"
+msgstr "Título de SEO"
+
+#: app/src/modules/posts/editor/PostEditor.vue:220
+#: app/src/modules/posts/editor/PostEditor.vue:429
+msgid "Set featured image"
+msgstr "Definir imagem destacada"
+
+#: app/src/modules/posts/editor/PostEditor.vue:359
+msgid "Start writing…"
+msgstr "Comece a escrever…"
+
+#: app/src/modules/posts/editor/PostEditor.vue:409
+#: app/src/modules/posts/QuickEditModal.vue:128
+msgid "Stick to the top of the blog"
+msgstr "Fixar no topo do blog"
+
+#: app/src/modules/posts/editor/PostEditor.vue:273
+msgid "Submit for review"
+msgstr "Enviar para revisão"
+
+#: app/src/modules/posts/editor/PostEditor.vue:310
+msgid "The post could not be loaded."
+msgstr "Não foi possível carregar o post."
+
+#: app/src/modules/posts/editor/PostEditor.vue:319
+msgid "The post may have been deleted or you do not have permission to edit it."
+msgstr "O post pode ter sido excluído ou você não tem permissão para editá-lo."
+
+#: admin/src/Rest/PostEditorContent.php:57
+msgid "The stored content with its paragraphs written out, for an HTML editor."
+msgstr "O conteúdo armazenado com os parágrafos escritos, para um editor de HTML."
+
+#: app/src/modules/posts/editor/PostEditor.vue:378
+msgid "The title search engines show. Left empty, the post title is used."
+msgstr "O título que os mecanismos de busca mostram. Vazio, usa-se o título do post."
+
+#: app/src/modules/posts/editor/PostEditor.vue:328
+msgid "This editor writes plain formatted text, and saving here would flatten the blocks. Edit the post in the WordPress editor."
+msgstr "Este editor grava texto formatado simples, e salvar aqui achataria os blocos. Edite o post no editor do WordPress."
+
+#: app/src/modules/posts/editor/PostEditor.vue:328
+msgid "This post was written with blocks"
+msgstr "Este post foi escrito com blocos"
+
+#: app/src/modules/posts/editor/PostEditor.vue:289
+msgid "View post"
+msgstr "Ver post"
+
+#: app/src/modules/posts/editor/postForm.ts:185
+msgid "Write a title or some content first."
+msgstr "Escreva um título ou algum conteúdo primeiro."
+
+#: app/src/shared/settings/settings-config.js:685
+msgid "Write and edit blog posts in the panel. Posts written with blocks keep opening in the WordPress editor."
+msgstr "Escreva e edite posts do blog no painel. Posts escritos com blocos continuam abrindo no editor do WordPress."
+
+#: app/src/modules/posts/editor/PostEditor.vue:105
+msgid "Your changes to this post have not been saved."
+msgstr "Suas alterações neste post não foram salvas."
