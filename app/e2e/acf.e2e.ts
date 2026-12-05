@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { wp, wpAcf } from './support/wp';
+import { wooActive, wp, wpAcf } from './support/wp';
 
 /**
  * The Advanced Custom Fields integration (`Integrations\ACF`).
@@ -377,5 +377,48 @@ test("a post's field groups follow the category ticked in the editor and are sav
 		expect(errors).toEqual([]);
 	} finally {
 		wp('content', 'off');
+	}
+});
+
+test("a product's field group follows its category and is saved with the product", async ({ page }) => {
+	test.skip(!wooActive(), 'WooCommerce is off in this pass');
+
+	const errors = collectErrors(page);
+	const woo = wp<{ products: { simple: number }; paths: { products: string } }>('woo-data', 'on');
+
+	try {
+		await openAdmin(page, `${woo.paths.products}#/product/${woo.products.simple}`);
+
+		const details = page.locator('[data-acf-group="group_fd_e2e_product"]');
+
+		await expect(page.getByRole('textbox', { name: 'Product name', exact: true })).toHaveValue(/E2E/);
+		await expect(details).toHaveCount(0);
+
+		// The group is located at a product category: ticking it brings the group in.
+		await page.getByRole('checkbox', { name: 'E2E ACF shelf' }).check();
+		await expect(details).toBeVisible();
+
+		// The origin is required: the product is not saved without it.
+		await page.getByRole('button', { name: 'Update' }).click();
+		await expect(details).toContainText('Origin value is required');
+
+		await details.getByLabel('Origin').fill('Recife');
+		await details.getByRole('switch', { name: 'Fragile' }).click();
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-products-page');
+		await page.getByRole('button', { name: 'Update' }).click();
+		await expect(page.getByText(/^Product saved/)).toBeVisible();
+
+		expect(stored('post', woo.products.simple, 'fd_product_origin')).toBe('Recife');
+		expect(String(stored('post', woo.products.simple, 'fd_product_fragile'))).toBe('1');
+
+		await page.reload();
+		await expect(details.getByLabel('Origin')).toHaveValue('Recife');
+		// ACF's box is drawn here: it is not one of the extensions the editor sends to the classic one for.
+		await expect(page.getByText('Some extensions add fields only available in the classic editor')).toHaveCount(0);
+
+		expect(errors).toEqual([]);
+	} finally {
+		wp('woo-data', 'off');
 	}
 });

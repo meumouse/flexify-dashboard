@@ -138,6 +138,16 @@ return array(
 				$field( 'post_badge', 'select', 'Badge', array( 'choices' => array( 'new' => 'New', 'hot' => 'Hot' ), 'allow_null' => 1 ) ),
 			),
 		),
+		// Products of one category of the fixture, for the same reason.
+		array(
+			'key'      => 'group_fd_e2e_product',
+			'title'    => 'E2E product details',
+			'location' => $at( 'post_taxonomy', 'product_cat:e2e-acf-shelf' ),
+			'fields'   => array(
+				$field( 'product_origin', 'text', 'Origin', array( 'required' => 1 ) ),
+				$field( 'product_fragile', 'true_false', 'Fragile' ),
+			),
+		),
 		// Comments on the fixture's post type, and files of one type: nothing else on the site
 		// meets these groups.
 		array(

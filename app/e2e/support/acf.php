@@ -160,6 +160,15 @@ switch ( $args[0] ?? '' ) {
 		$lead = (int) wp_insert_post( array( 'post_title' => 'E2E ACF lead post', 'post_status' => 'publish', 'post_type' => 'post' ) );
 		update_post_meta( $lead, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
 
+		// The product category the product group is located at, where the store is there.
+		if ( taxonomy_exists( 'product_cat' ) ) {
+			$shelf = wp_insert_term( 'E2E ACF shelf', 'product_cat' );
+
+			if ( ! is_wp_error( $shelf ) ) {
+				update_term_meta( (int) $shelf['term_id'], FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+			}
+		}
+
 		// A comment on a post of the fixture's type, and a file of the type its group is located at.
 		$book = (int) wp_insert_post( array( 'post_title' => 'E2E ACF book', 'post_status' => 'publish', 'post_type' => $fixture['post_types'][0]['post_type'] ) );
 		update_post_meta( $book, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );

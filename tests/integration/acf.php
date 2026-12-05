@@ -302,6 +302,26 @@ $rest->set_header( 'Content-Type', 'application/json' );
 $rest->set_body( wp_json_encode( array( 'title' => 'Changed', 'status' => 'publish' ) ) );
 $check( 'saving the post through the REST API keeps the fields', array( rest_do_request( $rest )->get_status(), get_post_meta( $article, 'fd_post_subtitle', true ) ), array( 200, 'A subtitle' ) );
 
+if ( taxonomy_exists( 'product_cat' ) ) {
+	echo "Products\n";
+
+	$shelf = get_term_by( 'slug', 'e2e-acf-shelf', 'product_cat' );
+	$shelf = $shelf ? (int) $shelf->term_id : (int) wp_insert_term( 'E2E ACF shelf', 'product_cat' )['term_id'];
+	$item = wp_insert_post( array( 'post_title' => 'FD ACF product', 'post_status' => 'draft', 'post_type' => 'product' ) );
+
+	$check( 'a product being created in the category has the group', wp_list_pluck( $call( 'GET', 'acf/form', array( 'object' => 'post', 'id' => 0, 'context' => array( 'post_type' => 'product', 'post_terms' => array( 'product_cat' => array( $shelf ) ) ) ) )->get_data()['groups'], 'key' ), array( 'group_fd_e2e_product' ) );
+	$check( 'and one outside it does not', $call( 'GET', 'acf/form', array( 'object' => 'post', 'id' => $item ) )->get_data()['groups'], array() );
+
+	wp_set_object_terms( $item, array( $shelf ), 'product_cat' );
+	$call( 'POST', 'acf/values', array( 'object' => 'post', 'id' => $item, 'values' => array( 'field_fd_product_origin' => 'Recife', 'field_fd_product_fragile' => true ) ) );
+	$check( 'a product stores its fields as post meta', array( get_post_meta( $item, 'fd_product_origin', true ), (string) get_post_meta( $item, 'fd_product_fragile', true ) ), array( 'Recife', '1' ) );
+
+	$wc_product = wc_get_product( $item );
+	$wc_product->set_regular_price( '10' );
+	$wc_product->save();
+	$check( 'saving the product through WooCommerce keeps the fields', get_post_meta( $item, 'fd_product_origin', true ), 'Recife' );
+}
+
 echo "Permissions\n";
 
 wp_set_current_user( $member );

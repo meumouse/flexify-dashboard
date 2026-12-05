@@ -7,6 +7,8 @@ import { useMediaPicker } from '@/composables/useMediaPicker';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage, isNotFound } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
+import { AcfSections } from '@/modules/acf/lazy';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
 import { useSessionStore } from '@/stores/session';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
@@ -85,8 +87,19 @@ const categoriesQuery = useCategories();
 const shippingClassesQuery = useShippingClasses();
 const categories = computed(() => categoriesQuery.data.value ?? []);
 
+// The fields Advanced Custom Fields adds to this product. Its location rules look at what the form
+// holds: a group located at a product category shows as soon as the category is ticked.
+const acf = useAcfSection(() =>
+	loading.value || notFound.value || loadError.value
+		? null
+		: { object: 'post', id: id.value, context: { post_type: 'product', post_status: form.status, post_terms: { product_cat: form.categories } } },
+);
+/** The groups by where ACF puts them: beside the form when their position is `side`, in it otherwise. */
+const acfMain = computed(() => acf.groups.value.filter((group) => group.position !== 'side'));
+const acfSide = computed(() => acf.groups.value.filter((group) => group.position === 'side'));
+
 const snapshot = computed(() => JSON.stringify(form));
-const isDirty = computed(() => snapshot.value !== savedSnapshot.value || variationsDirty.value);
+const isDirty = computed(() => snapshot.value !== savedSnapshot.value || variationsDirty.value || acf.dirty.value);
 const shape = computed(() => productShape(form));
 const attributesDirty = computed(() => JSON.stringify(form.attributes) !== JSON.stringify((JSON.parse(savedSnapshot.value) as ProductForm).attributes));
 const featuredImage = computed(() => form.images[0] ?? null);
@@ -151,6 +164,11 @@ async function save(status = form.status): Promise<void> {
 		return;
 	}
 
+	// The product is not saved while one of its custom fields is refused.
+	if (!(await acf.validate())) {
+		return;
+	}
+
 	saving.value = true;
 
 	try {
@@ -167,6 +185,10 @@ async function save(status = form.status): Promise<void> {
 		});
 		const data = isNew.value ? await wc.request<Product>('POST', 'products', payload) : await wc.request<Product>('PUT', `products/${id.value}`, payload);
 		const created = isNew.value;
+
+		// The custom fields go after the product, which has an id by now. A failure there is
+		// toasted by the section; the product itself is saved.
+		await acf.save(data.id);
 
 		fill(data);
 		variationsDirty.value = false;
@@ -517,6 +539,15 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 					</Card>
 
 					<ProductDataPanels v-model="form.panels" :panels="typePanels" :classic-url="classicUrl" />
+
+					<Card v-for="group in acfMain" :key="group.key" :title="group.title" data-testid="product-acf">
+						<div class="fd:flex fd:flex-col fd:gap-4">
+							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
+						</div>
+					</Card>
+
+					<!-- The fields of a type the panel does not draw: named, with the way to the editor that has them. -->
+					<AcfSections v-if="acf.undrawn.value.length" v-model="acf.draft.value" :groups="[]" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
 				</div>
 
 				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
@@ -526,6 +557,12 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							<FormField :label="__('Catalog visibility')"><Select v-model="form.catalog_visibility" :options="visibilityOptions" /></FormField>
 							<FormField :label="__('Featured product')" inline><Switch v-model="form.featured" /></FormField>
 							<p v-if="lastModified" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
+						</div>
+					</Card>
+
+					<Card v-for="group in acfSide" :key="group.key" :title="group.title" data-testid="product-acf">
+						<div class="fd:flex fd:flex-col fd:gap-4">
+							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
 						</div>
 					</Card>
 

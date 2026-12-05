@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Flexify_Dashboard\Pages\WooCommerce;
 
+use MeuMouse\Flexify_Dashboard\Integrations\ACF\Adapter as ACF_Adapter;
 use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\WooCommerce;
 
 use WP_Screen;
@@ -255,11 +256,18 @@ class ProductsPage extends ModernScreen {
 		);
 
 		$found = array();
+		// A field group of Advanced Custom Fields is a box named `acf-<group key>`. The product
+		// editor draws those itself, and names the fields it cannot draw in a notice of its own.
+		$draws_acf = ACF_Adapter::is_available();
 
 		foreach ( (array) ( $wp_meta_boxes['product'] ?? array() ) as $context ) {
 			foreach ( (array) $context as $priority ) {
 				foreach ( (array) $priority as $id => $box ) {
 					if ( empty( $box ) || in_array( $id, $core, true ) ) {
+						continue;
+					}
+
+					if ( $draws_acf && 0 === strpos( (string) $id, 'acf-group_' ) ) {
 						continue;
 					}
 
