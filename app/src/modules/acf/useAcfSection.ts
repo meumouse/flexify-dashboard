@@ -17,6 +17,9 @@ import { cloneValues, drawnGroups, payloadOf } from './values';
  *     const term = await save(...);
  *     await acf.save(term.id);                  // after, with the id
  *
+ * A screen that edits an object that already exists reads `dirty` beside its own changes, and
+ * skips the second step when it is `false`.
+ *
  * A value ACF refuses stops at the first step, with its message under the field, and the object
  * is not saved with half of its fields. Without ACF, or with no field group at the object, both
  * steps answer `true` and ask nothing.
@@ -50,7 +53,11 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 	watch(() => form.data.value, reset, { immediate: true });
 
 	/** What a save sends: every group's fields that are drawn, editable and showing. */
-	const payload = (): AcfValues => groups.value.reduce<AcfValues>((values, group) => Object.assign(values, payloadOf(group.fields, draft.value)), {});
+	const payloadFrom = (values: AcfValues): AcfValues => groups.value.reduce<AcfValues>((all, group) => Object.assign(all, payloadOf(group.fields, values)), {});
+	const payload = (): AcfValues => payloadFrom(draft.value);
+
+	/** Whether the form holds something that is not stored: for a screen that warns before leaving. */
+	const dirty = computed(() => groups.value.length > 0 && JSON.stringify(payload()) !== JSON.stringify(payloadFrom(form.data.value?.values ?? {})));
 
 	/** Run a request. A refusal leaves its messages under the fields; any other failure is toasted. */
 	async function run(request: () => Promise<unknown>): Promise<boolean> {
@@ -88,7 +95,7 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 
 	const busy = computed(() => validation.isLoading.value || saving.isLoading.value);
 
-	return { groups, undrawn, draft, errors, reset, validate, save, busy };
+	return { groups, undrawn, draft, errors, dirty, reset, validate, save, busy };
 }
 
 /** What {@link useAcfSection} answers. */

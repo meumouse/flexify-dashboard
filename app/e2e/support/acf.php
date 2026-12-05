@@ -160,6 +160,15 @@ switch ( $args[0] ?? '' ) {
 		$lead = (int) wp_insert_post( array( 'post_title' => 'E2E ACF lead post', 'post_status' => 'publish', 'post_type' => 'post' ) );
 		update_post_meta( $lead, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
 
+		// A comment on a post of the fixture's type, and a file of the type its group is located at.
+		$book = (int) wp_insert_post( array( 'post_title' => 'E2E ACF book', 'post_status' => 'publish', 'post_type' => $fixture['post_types'][0]['post_type'] ) );
+		update_post_meta( $book, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+
+		$comment = (int) wp_insert_comment( array( 'comment_post_ID' => $book, 'comment_author' => 'E2E ACF reader', 'comment_author_email' => 'reader@example.test', 'comment_content' => 'E2E ACF review', 'comment_approved' => 1 ) );
+
+		$file = (int) wp_insert_attachment( array( 'post_title' => 'E2E ACF document', 'post_mime_type' => 'application/pdf', 'post_status' => 'inherit' ) );
+		update_post_meta( $file, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+
 		flexify_dashboard_e2e_acf_out(
 			array(
 				'available' => true,
@@ -168,6 +177,8 @@ switch ( $args[0] ?? '' ) {
 				'editor'    => $editor,
 				'category'  => $category,
 				'lead'      => $lead,
+				'comment'   => $comment,
+				'file'      => $file,
 				'post_type' => $fixture['post_types'][0]['post_type'],
 				'taxonomy'  => $fixture['taxonomies'][0]['taxonomy'],
 			)

@@ -11,7 +11,7 @@ import { wp, wpAcf } from './support/wp';
  * edit; `data off` deletes all of it.
  */
 
-type Data = { available: boolean; member: number; editor: number; category: number; lead: number; post_type: string; taxonomy: string };
+type Data = { available: boolean; member: number; editor: number; category: number; lead: number; comment: number; file: number; post_type: string; taxonomy: string };
 
 let data: Data;
 
@@ -256,6 +256,73 @@ test('fields that point at a post, a user and an address are chosen and read bac
 	await dialog.getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByText('Term updated')).toBeVisible();
 	expect(stored('term', id, 'fd_genre_post') || '').toBe('');
+
+	expect(errors).toEqual([]);
+});
+
+test("a comment's custom fields are saved with it, and not while one is wrong", async ({ page }) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, `edit-comments.php#/comment/${data.comment}`);
+
+	const card = page.getByTestId('comment-acf');
+	const save = page.getByRole('button', { name: 'Save changes' });
+
+	await expect(card.locator('[data-acf-group="group_fd_e2e_comment"]')).toBeVisible();
+	await expect(save).toBeDisabled();
+
+	// Out of the range of the field: ACF refuses it and nothing is stored.
+	await card.getByLabel('Rating').fill('9');
+	await save.click();
+	await expect(card).toContainText('5');
+	expect(stored('comment', data.comment, 'fd_comment_rating') || '').toBe('');
+
+	await card.getByLabel('Rating').fill('4');
+	await card.getByRole('switch', { name: 'Verified reader' }).click();
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '#fd-comments-page');
+	await save.click();
+	await expect(page.getByText('Comment updated')).toBeVisible();
+	expect(String(stored('comment', data.comment, 'fd_comment_rating'))).toBe('4');
+	expect(String(stored('comment', data.comment, 'fd_comment_verified'))).toBe('1');
+	// Saved: there is nothing left to save or to warn about.
+	await expect(save).toBeDisabled();
+
+	// A field is saved together with a change to the comment itself.
+	await page.getByLabel('Comment', { exact: true }).fill('E2E ACF review, edited');
+	await card.getByLabel('Rating').fill('5');
+	await save.click();
+	await expect(page.getByText('Comment updated').first()).toBeVisible();
+	await expect(save).toBeDisabled();
+	expect(String(stored('comment', data.comment, 'fd_comment_rating'))).toBe('5');
+
+	expect(errors).toEqual([]);
+});
+
+test("a file's custom fields are edited on its screen", async ({ page }) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, `upload.php#/file/${data.file}`);
+
+	const card = page.getByTestId('media-acf');
+	const save = page.getByRole('button', { name: 'Save changes' });
+
+	await expect(card.locator('[data-acf-group="group_fd_e2e_file"]')).toBeVisible();
+
+	// The credit is required: a license alone is refused.
+	await card.getByLabel('License').click();
+	await page.getByRole('option', { name: 'Creative Commons' }).click();
+	await save.click();
+	await expect(card).toContainText('Credit value is required');
+	expect(stored('attachment', data.file, 'fd_file_license') || '').toBe('');
+
+	await card.getByLabel('Credit').fill('Ana Lima');
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '#fd-media-page');
+	await save.click();
+	await expect(page.getByText('File updated')).toBeVisible();
+	expect(stored('attachment', data.file, 'fd_file_credit')).toBe('Ana Lima');
+	expect(stored('attachment', data.file, 'fd_file_license')).toBe('cc');
 
 	expect(errors).toEqual([]);
 });

@@ -2,7 +2,11 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
+import { useToasts } from '@/composables/useToasts';
 import { __ } from '@/core/i18n';
+import { AcfSections } from '@/modules/acf/lazy';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
+import { useSessionStore } from '@/stores/session';
 import { dateTimeText } from '@/core/tasks';
 import { useGoBack } from '@/composables/useRouteFilters';
 import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
@@ -31,13 +35,20 @@ const labels = statusLabels();
 const id = computed(() => Number(route.params.id) || 0);
 const comment = useComment(id);
 const { save, bulk, reply, remove } = useCommentMutations();
+const toasts = useToasts();
+const session = useSessionStore();
+
+// The fields Advanced Custom Fields adds to the comments of this post type.
+const acf = useAcfSection(() => (comment.data.value ? { object: 'comment', id: comment.data.value.id } : null));
+const classicUrl = computed(() => `${session.urls.admin}comment.php?action=editcomment&c=${id.value}`);
 
 const draft = ref<CommentDraft | null>(null);
 const replyText = ref('');
 
 const original = computed(() => (comment.data.value ? draftOf(comment.data.value) : null));
 const changes = computed(() => (draft.value && original.value ? changedFields(draft.value, original.value) : {}));
-const dirty = computed(() => Object.keys(changes.value).length > 0 || replyText.value.trim() !== '');
+const changed = computed(() => Object.keys(changes.value).length > 0);
+const dirty = computed(() => changed.value || acf.dirty.value || replyText.value.trim() !== '');
 
 watch(original, (value) => (draft.value = value ? { ...value } : null), { immediate: true });
 
@@ -47,9 +58,23 @@ const inTrash = computed(() => comment.data.value?.status === 'trash');
 const statusOptions = STATUSES.map((value) => ({ value, label: labels[value] }));
 const title = computed(() => comment.data.value?.author_name || __('Anonymous'));
 
-function onSave(): void {
-	if (comment.data.value) {
-		save.mutate({ id: comment.data.value.id, data: changes.value });
+/** The comment first, then its custom fields; neither while one of the fields is refused. */
+async function onSave(): Promise<void> {
+	const current = comment.data.value;
+
+	if (!current || !(await acf.validate())) {
+		return;
+	}
+
+	const withComment = changed.value;
+
+	if (withComment && !(await save.mutateAsync({ id: current.id, data: changes.value }).then(() => true, () => false))) {
+		return;
+	}
+
+	// The comment's own save says it was updated; fields saved alone say so themselves.
+	if (acf.dirty.value && (await acf.save(current.id)) && !withComment) {
+		toasts.success(__('Comment updated'));
 	}
 }
 
@@ -94,7 +119,7 @@ async function askThenRemove(): Promise<void> {
 	<PageHeader :title="title" back @back="goBack('/')">
 		<template #actions>
 			<Button v-if="comment.data.value" variant="outline" icon="trash" class="fd:max-sm:min-h-11" @click="askThenRemove">{{ inTrash ? __('Delete permanently') : __('Move to the trash') }}</Button>
-			<Button v-if="draft" icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="Object.keys(changes).length === 0" @click="onSave">{{ __('Save changes') }}</Button>
+			<Button v-if="draft" icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value || acf.busy.value" :disabled="!changed && !acf.dirty.value" @click="onSave">{{ __('Save changes') }}</Button>
 		</template>
 	</PageHeader>
 
@@ -111,6 +136,12 @@ async function askThenRemove(): Promise<void> {
 				<FormField :label="__('Comment')">
 					<Textarea v-model="draft.content" :rows="8" />
 				</FormField>
+			</Card>
+
+			<Card v-if="acf.groups.value.length || acf.undrawn.value.length" :title="__('Custom fields')" data-testid="comment-acf">
+				<div class="fd:flex fd:flex-col fd:gap-4">
+					<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
+				</div>
 			</Card>
 
 			<Card :title="__('Reply')">

@@ -244,6 +244,35 @@ $call( 'POST', 'acf/values', $at_genre + array( 'values' => array( 'field_fd_gen
 remove_filter( 'acf/allow_unfiltered_html', '__return_false' );
 $check( 'a script is cut out for whoever may not post it', get_term_meta( $genre, 'fd_genre_about', true ), '<p>Safe</p>alert(1)' );
 
+echo "Comments and files\n";
+
+register_post_type( 'fd_e2e_book', array( 'public' => true ) );
+
+$book = wp_insert_post( array( 'post_title' => 'FD ACF book', 'post_status' => 'publish', 'post_type' => 'fd_e2e_book' ) );
+$review = wp_insert_comment( array( 'comment_post_ID' => $book, 'comment_content' => 'FD ACF review', 'comment_approved' => 1 ) );
+$plain = wp_insert_comment( array( 'comment_post_ID' => $lead, 'comment_content' => 'FD ACF plain', 'comment_approved' => 1 ) );
+$pdf = wp_insert_attachment( array( 'post_title' => 'FD ACF pdf', 'post_mime_type' => 'application/pdf', 'post_status' => 'inherit' ) );
+
+$check( 'a comment has the groups of the post type it is on', wp_list_pluck( $call( 'GET', 'acf/form', array( 'object' => 'comment', 'id' => $review ) )->get_data()['groups'], 'key' ), array( 'group_fd_e2e_comment' ) );
+$check( 'a comment on another post type has none', $call( 'GET', 'acf/form', array( 'object' => 'comment', 'id' => $plain ) )->get_data()['groups'], array() );
+$check( 'a rating out of range is refused', $call( 'POST', 'acf/values', array( 'object' => 'comment', 'id' => $review, 'values' => array( 'field_fd_comment_rating' => '9' ) ) )->get_status(), 422 );
+
+$call( 'POST', 'acf/values', array( 'object' => 'comment', 'id' => $review, 'values' => array( 'field_fd_comment_rating' => '4', 'field_fd_comment_verified' => true ) ) );
+$check( 'a comment stores its fields as comment meta', array( get_comment_meta( $review, 'fd_comment_rating', true ), (string) get_comment_meta( $review, 'fd_comment_verified', true ) ), array( '4', '1' ) );
+
+wp_update_comment( array( 'comment_ID' => $review, 'comment_content' => 'Changed' ) );
+$check( 'updating the comment through WordPress keeps the fields', get_comment_meta( $review, 'fd_comment_rating', true ), '4' );
+
+$check( 'a file has the groups of its type', wp_list_pluck( $call( 'GET', 'acf/form', array( 'object' => 'attachment', 'id' => $pdf ) )->get_data()['groups'], 'key' ), array( 'group_fd_e2e_file' ) );
+$check( 'a file of another type has none', $call( 'GET', 'acf/form', array( 'object' => 'attachment', 'id' => $image ) )->get_data()['groups'], array() );
+$check( 'a post is not a file', $call( 'GET', 'acf/form', array( 'object' => 'attachment', 'id' => $lead ) )->get_status(), 404 );
+
+$call( 'POST', 'acf/values', array( 'object' => 'attachment', 'id' => $pdf, 'values' => array( 'field_fd_file_credit' => 'Ana', 'field_fd_file_license' => 'cc' ) ) );
+$check( 'a file stores its fields as post meta', array( get_post_meta( $pdf, 'fd_file_credit', true ), get_post_meta( $pdf, 'fd_file_license', true ) ), array( 'Ana', 'cc' ) );
+
+wp_update_post( array( 'ID' => $pdf, 'post_title' => 'Changed' ) );
+$check( 'updating the file through WordPress keeps the fields', get_post_meta( $pdf, 'fd_file_credit', true ), 'Ana' );
+
 echo "Permissions\n";
 
 wp_set_current_user( $member );

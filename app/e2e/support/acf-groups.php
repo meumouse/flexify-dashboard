@@ -116,6 +116,26 @@ return array(
 				$field( 'term_featured', 'true_false', 'Featured' ),
 			),
 		),
+		// Comments on the fixture's post type, and files of one type: nothing else on the site
+		// meets these groups.
+		array(
+			'key'      => 'group_fd_e2e_comment',
+			'title'    => 'E2E review details',
+			'location' => $at( 'comment', 'fd_e2e_book' ),
+			'fields'   => array(
+				$field( 'comment_rating', 'number', 'Rating', array( 'required' => 1, 'min' => 1, 'max' => 5 ) ),
+				$field( 'comment_verified', 'true_false', 'Verified reader' ),
+			),
+		),
+		array(
+			'key'      => 'group_fd_e2e_file',
+			'title'    => 'E2E document details',
+			'location' => $at( 'attachment', 'application/pdf' ),
+			'fields'   => array(
+				$field( 'file_credit', 'text', 'Credit', array( 'required' => 1 ) ),
+				$field( 'file_license', 'select', 'License', array( 'choices' => array( 'cc' => 'Creative Commons', 'all' => 'All rights reserved' ), 'allow_null' => 1 ) ),
+			),
+		),
 		// The types that hold formatted text, a file, or the id of something else, on the terms of
 		// the fixture's own taxonomy so no other screen meets them.
 		array(

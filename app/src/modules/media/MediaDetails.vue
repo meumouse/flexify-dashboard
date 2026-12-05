@@ -5,7 +5,10 @@ import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
 import { htmlToText } from '@/core/html';
 import { __, sprintf } from '@/core/i18n';
+import { AcfSections } from '@/modules/acf/lazy';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
 import ChoiceList from '@/modules/posts/ChoiceList.vue';
+import { useSessionStore } from '@/stores/session';
 import { useGoBack } from '@/composables/useRouteFilters';
 import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import Button from '@/ui/Button.vue';
@@ -38,6 +41,11 @@ const media = useMediaItem(id);
 const usage = useMediaUsage(id);
 const tags = useMediaTags();
 const { save, replace, bulk, remove, setTags } = useMediaMutations();
+const session = useSessionStore();
+
+// The fields Advanced Custom Fields adds to this file (by its type, or to every attachment).
+const acf = useAcfSection(() => (media.data.value ? { object: 'attachment', id: media.data.value.id } : null));
+const classicUrl = computed(() => `${session.urls.admin}post.php?post=${id.value}&action=edit`);
 
 const draft = ref<MediaDraft | null>(null);
 const size = ref('full');
@@ -50,7 +58,8 @@ const changes = computed(() => {
 
 	return Object.fromEntries((Object.keys(draft.value) as (keyof MediaDraft)[]).filter((key) => draft.value![key] !== original.value![key]).map((key) => [key, draft.value![key]]));
 });
-const dirty = computed(() => Object.keys(changes.value).length > 0);
+const changed = computed(() => Object.keys(changes.value).length > 0);
+const dirty = computed(() => changed.value || acf.dirty.value);
 
 watch(original, (value) => (draft.value = value ? { ...value } : null), { immediate: true });
 
@@ -100,6 +109,26 @@ function addTag(): void {
 	}
 }
 
+/** The file's details first, then its custom fields; neither while one of the fields is refused. */
+async function onSave(): Promise<void> {
+	const current = item.value;
+
+	if (!current || !(await acf.validate())) {
+		return;
+	}
+
+	const withDetails = changed.value;
+
+	if (withDetails && !(await save.mutateAsync({ id: current.id, data: changes.value }).then(() => true, () => false))) {
+		return;
+	}
+
+	// The details' own save says the file was updated; fields saved alone say so themselves.
+	if (acf.dirty.value && (await acf.save(current.id)) && !withDetails) {
+		toasts.success(__('File updated'));
+	}
+}
+
 async function copy(value: string): Promise<void> {
 	try {
 		await navigator.clipboard.writeText(value);
@@ -137,7 +166,7 @@ async function askThenDelete(): Promise<void> {
 		<template #actions>
 			<Button v-if="item && isImage" variant="outline" icon="crop" :to="`/file/${item.id}/edit`" class="fd:max-sm:min-h-11">{{ __('Edit image') }}</Button>
 			<Button v-if="item" variant="outline" icon="trash" class="fd:max-sm:min-h-11" @click="askThenDelete">{{ __('Delete') }}</Button>
-			<Button v-if="item" icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value" :disabled="!dirty" @click="save.mutate({ id: item.id, data: changes })">{{ __('Save changes') }}</Button>
+			<Button v-if="item" icon="save" class="fd:max-sm:min-h-11" :loading="save.isLoading.value || acf.busy.value" :disabled="!dirty" @click="onSave">{{ __('Save changes') }}</Button>
 		</template>
 	</PageHeader>
 
@@ -177,6 +206,12 @@ async function askThenDelete(): Promise<void> {
 					<FormField v-if="isImage" :label="__('Alternative text')" :hint="__('What the image shows, for people who cannot see it.')"><Input v-model="draft.alt_text" /></FormField>
 					<FormField :label="__('Caption')"><Input v-model="draft.caption" /></FormField>
 					<FormField :label="__('Description')"><Textarea v-model="draft.description" :rows="4" /></FormField>
+				</div>
+			</Card>
+
+			<Card v-if="acf.groups.value.length || acf.undrawn.value.length" :title="__('Custom fields')" data-testid="media-acf">
+				<div class="fd:flex fd:flex-col fd:gap-4">
+					<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
 				</div>
 			</Card>
 		</div>
