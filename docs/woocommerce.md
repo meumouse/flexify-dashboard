@@ -166,6 +166,15 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 | `flexify-dashboard/woocommerce/order-panels` | `( array $panels, WC_Order $order )` — boxes de extensões no pedido descritos como dados, que o detalhe do pedido desenha na lateral. Veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-custom-fields` | `( array $fields, WC_Order $order )` — campos personalizados (meta sem `_`) exibidos somente leitura no detalhe do pedido. |
 
+#### Colunas de extensões na lista de pedidos
+
+A lista de pedidos mostra as colunas que outros plugins acrescentam à lista do WooCommerce (o estado no ERP, o código de rastreio), sem que a extensão precise fazer nada: valem os ganchos da própria lista — `manage_woocommerce_page_wc-orders_columns` e `manage_woocommerce_page_wc-orders_custom_column` (ou `woocommerce_shop_order_list_table_columns` e `woocommerce_shop_order_list_table_custom_column`) com HPOS, `manage_edit-shop_order_columns` e `manage_shop_order_posts_custom_column` sem ele.
+
+- **Não é rota REST**, pelo motivo da seção 1 do AGENTS.md: as extensões registram esses ganchos em classes que só carregam com `is_admin()`. Quem responde é uma página do admin que devolve só JSON (`Rest\WooCommerceOrderColumns`), pedida com os ids dos pedidos na tela, depois que a lista chega.
+- **O que a célula guarda:** o que a extensão imprimiu, reduzido no servidor (`wp_kses`) a formatação, links e imagens — `style` fica, porque é com ele que as extensões desenham os badges. Script, botão e campo saem: o script que os ligaria não está na tela.
+- **Colunas que a lista já desenha** não se repetem: as do próprio WooCommerce e a relação com assinatura (`subscription_relationship`), que é o badge sob o número do pedido.
+- As colunas entram antes da data e podem ser ocultadas em *Colunas visíveis*, junto com as nossas; a escolha fica no navegador.
+
 #### Boxes de extensões no pedido
 
 O que uma extensão põe na tela de edição do pedido é um metabox (`add_meta_boxes`) com botões ligados por um script dela. O detalhe do pedido lê tudo pela API, e levar aquele markup para dentro dele é o que a seção 1 do AGENTS.md proíbe. Por isso a extensão **descreve** o box, pedido a pedido:

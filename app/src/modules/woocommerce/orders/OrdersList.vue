@@ -16,14 +16,16 @@ import IconButton from '@/ui/IconButton.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Segmented from '@/ui/Segmented.vue';
 import Select from '@/ui/Select.vue';
+import Skeleton from '@/ui/Skeleton.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
 import Tabs from '@/ui/Tabs.vue';
 import type { Order } from '@/shared/woo/types';
 import ListPanel, { type ActiveFilter } from '../components/ListPanel.vue';
 import SearchField from '../components/SearchField.vue';
 import StatStrip, { type StatItem } from '../components/StatStrip.vue';
-import { useOrders, useOrdersBulk, useOrdersSummary } from '../queries';
+import { useOrderColumns, useOrders, useOrdersBulk, useOrdersSummary } from '../queries';
 import { useRouteFilters } from '../shared/routeFilters';
+import { useHiddenColumns } from '../shared/useHiddenColumns';
 import { useWooStore } from '../store';
 import OrderPreview from './OrderPreview.vue';
 import OrdersBoard from './OrdersBoard.vue';
@@ -58,12 +60,18 @@ type Filters = typeof DEFAULT_FILTERS;
 
 const POLL_INTERVAL = 60_000;
 
+/** Columns the user may hide; the order and its customer always show. */
+const TOGGLEABLE_COLUMNS = ['status', 'items', 'total', 'payment', 'shipping', 'date'];
+/** What the table calls a column another plugin added: its key is the plugin's to choose, and one called `status` would take our cell. */
+const PLUGIN_COLUMN = 'plugin-';
+
 const woo = useWooStore();
 const router = useRouter();
 const confirm = useConfirm();
 const toasts = useToasts();
 const { price, classicUrl, statusItems, statusLabel, statusTone } = useOrderHelpers();
 const { filters, setFilters } = useRouteFilters(DEFAULT_FILTERS);
+const { hidden, toggle: toggleColumn } = useHiddenColumns('fd-orders-hidden-columns', (key) => TOGGLEABLE_COLUMNS.includes(key) || key.startsWith(PLUGIN_COLUMN));
 
 const selected = ref<number[]>([]);
 const preview = ref<Order | null>(null);
@@ -108,6 +116,8 @@ const summaryQuery = useOrdersSummary(summaryParams);
 const bulk = useOrdersBulk();
 
 const rows = computed(() => orders.data.value?.items ?? []);
+// The board has no columns to add to.
+const pluginColumns = useOrderColumns(() => (board.value ? [] : rows.value.map((order) => order.id)));
 const summary = computed(() => summaryQuery.data.value);
 const isTrash = computed(() => filters.value.status === 'trash');
 const firstLoad = computed(() => orders.isPending.value);
@@ -151,6 +161,7 @@ function refresh(): void {
 	selected.value = [];
 	void orders.refetch();
 	void summaryQuery.refetch();
+	void pluginColumns.refetch();
 }
 
 function showNewOrders(): void {
@@ -301,7 +312,12 @@ function exportCsv(): void {
 	URL.revokeObjectURL(link.href);
 }
 
-const columns = computed<TableColumn[]>(() => [
+/** The columns other plugins added to WooCommerce's list. */
+const extraColumns = computed(() => (pluginColumns.data.value?.columns ?? []).map((column) => ({ ...column, slot: `${PLUGIN_COLUMN}${column.key}` })));
+
+const extraCell = (order: Order, key: string) => pluginColumns.data.value?.cells[order.id]?.[key];
+
+const allColumns = computed<TableColumn[]>(() => [
 	{ key: 'select', label: __('Select'), srOnly: true },
 	{ key: 'order', label: __('Order') },
 	{ key: 'customer', label: __('Customer') },
@@ -310,9 +326,18 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'total', label: __('Total'), align: 'right' },
 	{ key: 'payment', label: __('Payment'), hideOnMobile: true },
 	{ key: 'shipping', label: __('Shipping'), hideOnMobile: true },
+	...extraColumns.value.map((column) => ({ key: column.slot, label: column.label })),
 	{ key: 'date', label: __('Date') },
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
+
+const columns = computed(() => allColumns.value.filter((column) => !hidden.value.includes(column.key)));
+
+const columnItems = computed<DropdownItem[]>(() =>
+	allColumns.value
+		.filter((column) => TOGGLEABLE_COLUMNS.includes(column.key) || column.key.startsWith(PLUGIN_COLUMN))
+		.map((column) => ({ id: column.key, label: column.label, icon: hidden.value.includes(column.key) ? 'minus' : 'check' })),
+);
 
 const pageLinks = computed<DropdownItem[]>(() => [
 	{ id: 'export', label: __('Export current page (CSV)'), icon: 'arrow-in-down-square-half' },
@@ -459,8 +484,13 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 			</template>
 			<template #tools>
 				<div v-if="!board" class="fd:w-full fd:@xl:w-56"><Select v-model="sort" :options="sortOptions" :aria-label="__('Sort by')" /></div>
+				<Dropdown v-if="!board" :items="columnItems" :label="__('Visible columns')" @select="toggleColumn">
+					<template #trigger="{ toggle, attrs }">
+						<IconButton icon="columns" :label="__('Visible columns')" variant="outline" v-bind="attrs" @click="toggle" />
+					</template>
+				</Dropdown>
 				<IconButton
-					:icon="board ? 'list' : 'columns'"
+					:icon="board ? 'list' : 'layout'"
 					:label="board ? __('List view') : __('Board view')"
 					variant="outline"
 					@click="setFilters({ view: board ? 'list' : 'board' })"
@@ -559,6 +589,13 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 							<span class="fd:block fd:truncate">{{ shippingSummary(row).location || '—' }}</span>
 							<span v-if="shippingSummary(row).method" class="fd:block fd:truncate fd:text-theme-xs fd:text-ui-muted">{{ shippingSummary(row).method }}</span>
 						</span>
+					</template>
+					<template v-for="column in extraColumns" #[`cell-${column.slot}`]="{ row }">
+						<!-- eslint-disable-next-line vue/no-v-html -- cut down by wp_kses on the server (WooCommerceOrderColumns) -->
+						<span v-if="extraCell(row, column.key)" class="fd:block fd:text-theme-sm fd:[&_a]:text-ui-primary fd:[&_a]:underline" :data-order-column="column.key" v-html="extraCell(row, column.key)" />
+						<!-- A page that just arrived still waits for its cells. -->
+						<Skeleton v-else-if="extraCell(row, column.key) === undefined && pluginColumns.isLoading.value" />
+						<span v-else aria-hidden="true">—</span>
 					</template>
 					<template #cell-date="{ row }">
 						<time :datetime="row.date_created" :title="formatDate(row.date_created, true)" class="fd:whitespace-nowrap">{{ relativeDate(row.date_created) }}</time>

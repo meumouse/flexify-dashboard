@@ -1113,8 +1113,9 @@ PHP;
 /**
  * Extras of an order the order specs read: an additional checkout field (registered by a must-use
  * plugin, as an extension would) filled in on the processing order, cost of goods turned on with a
- * cost on the simple product, an order attribution from a campaign, and an extension's order panel
- * (`flexify-dashboard/woocommerce/order-panels`) whose buttons call a route of the same plugin.
+ * cost on the simple product, an order attribution from a campaign, an extension's order panel
+ * (`flexify-dashboard/woocommerce/order-panels`) whose buttons call a route of the same plugin, and
+ * a column an extension adds to WooCommerce's orders list.
  * `off` removes the plugin and puts the feature back as it was.
  *
  * @param string $mode `on` or `off`.
@@ -1170,6 +1171,24 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+
+// A column in WooCommerce's orders list, registered as extensions do: in an admin request only.
+if ( is_admin() ) {
+	$add_column = fn( $columns ) => $columns + array( 'e2e_erp' => 'E2E ERP' );
+	$draw_column = function ( $column, $order ) {
+		if ( 'e2e_erp' === $column ) {
+			$id = is_object( $order ) ? $order->get_id() : $order;
+
+			// The badge is what the list keeps; the handler, the script and the button are not.
+			echo '<span style="padding:2px 8px;color:#fff;background:#0a6b2a" onclick="window.e2eLeak = 1">ERP ' . (int) $id . '</span><script>window.e2eLeak = 1</script><button type="button">Send</button>';
+		}
+	};
+
+	add_filter( 'manage_woocommerce_page_wc-orders_columns', $add_column );
+	add_filter( 'manage_edit-shop_order_columns', $add_column );
+	add_action( 'manage_woocommerce_page_wc-orders_custom_column', $draw_column, 10, 2 );
+	add_action( 'manage_shop_order_posts_custom_column', $draw_column, 10, 2 );
+}
 
 add_filter( 'flexify-dashboard/woocommerce/order-panels', function ( $panels, $order ) {
 	$request = array( 'namespace' => 'flexify-e2e/v1', 'route' => 'orders/' . $order->get_id() . '/ping' );

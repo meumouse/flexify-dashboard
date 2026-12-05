@@ -5,8 +5,9 @@ import { wooActive, wp } from './support/wp';
 /**
  * What an order shows from WooCommerce's newer features (Vue): the additional fields of the block
  * checkout an extension registered, the cost of goods with the margin, the customer history and the
- * order attribution, and an extension's order panel. The fixture registers the field and the panel,
- * fills the processing order and turns cost of goods on for the run.
+ * order attribution, and an extension's order panel; and, in the list, the column an extension adds
+ * to WooCommerce's orders list. The fixture registers the field, the panel and the column, fills the
+ * processing order and turns cost of goods on for the run.
  */
 
 const ROOT = '#fd-orders-page';
@@ -69,6 +70,38 @@ test.describe('with WooCommerce', () => {
 
 		await expectNoHorizontalScroll(page);
 		await expectAccessible(page, ROOT);
+		expect(errors).toEqual([]);
+	});
+
+	test("the list shows the column an extension added to WooCommerce's orders list", async ({ page }) => {
+		const errors = collectErrors(page);
+
+		await openAdmin(page, data.paths.orders);
+
+		// The table and the phone's cards are both in the page; only one of them shows.
+		const cells = page.locator(`${ROOT} [data-order-column="e2e_erp"]:visible`);
+
+		await expect(page.locator(ROOT).getByText('E2E ERP').locator('visible=true').first()).toBeVisible();
+		await expect(cells.first()).toHaveText(/^ERP \d+$/);
+		await expect(cells.first().locator('span')).toHaveCSS('background-color', 'rgb(10, 107, 42)');
+
+		// What the extension printed besides formatting did not come along.
+		await expect(page.locator(`${ROOT} [data-order-column="e2e_erp"] button`)).toHaveCount(0);
+		await cells.first().click();
+		expect(await page.evaluate(() => (window as unknown as { e2eLeak?: number }).e2eLeak)).toBeUndefined();
+
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, ROOT);
+
+		// The column is one of those the list lets the user hide, and the choice outlives the visit.
+		await page.locator(ROOT).getByRole('button', { name: 'Visible columns' }).click();
+		await page.getByRole('menuitem', { name: 'E2E ERP' }).click();
+		await expect(cells).toHaveCount(0);
+
+		await page.reload();
+		await expect(page.locator(`${ROOT} [data-order-column]:visible`).first()).toBeVisible();
+		await expect(cells).toHaveCount(0);
+
 		expect(errors).toEqual([]);
 	});
 

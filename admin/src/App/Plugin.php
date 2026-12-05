@@ -95,6 +95,7 @@ use MeuMouse\Flexify_Dashboard\Rest\UserAccount;
 use MeuMouse\Flexify_Dashboard\Rest\UserSessions;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceCustomer;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceDashboard;
+use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrderColumns;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommercePayments;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceStatus;
@@ -295,6 +296,7 @@ class Plugin {
         new WooCommerceProductTransfer();
         new WooCommerceProductDataPanels();
         new WooCommerceOrders();
+        new WooCommerceOrderColumns();
         new WooCommercePayments();
         new WooCommerceStatus();
         new WooCommerceMarketplace();
