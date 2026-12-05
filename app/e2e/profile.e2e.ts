@@ -90,3 +90,17 @@ test('the native profile stays one argument away', async ({ page }) => {
 	await expect(page.locator(ROOT)).toHaveCount(0);
 	await expect(page.locator('#your-profile')).toBeAttached();
 });
+
+test("WordPress's own Edit user link opens that user's page", async ({ page }) => {
+	await openAdmin(page, 'users.php');
+
+	const href = await page.getByRole('link', { name: /E2E Member/ }).first().getAttribute('href');
+	const id = /user\/(\d+)/.exec(href ?? '')?.[1];
+
+	expect(id).toBeTruthy();
+
+	await openAdmin(page, `user-edit.php?user_id=${id}`);
+
+	await expect(page).toHaveURL(new RegExp(`users\\.php#/user/${id}$`));
+	await expect(page.getByRole('heading', { name: 'E2E Member', level: 2 })).toBeVisible();
+});

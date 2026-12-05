@@ -104,6 +104,7 @@ O formulário que desenha uma seção de configurações a partir de dados mora 
 - **Senhas de aplicativo** (`UserAppPasswords.vue`, sobre `wp/v2/users/{id}/application-passwords`): criar com um nome, ver a senha **uma vez**, revogar uma ou todas. O cartão só aparece onde o WordPress as permite (HTTPS). `authorize-application.php` continua nativa: é um fluxo de consentimento.
 - **Link de redefinição de senha**: `POST flexify-dashboard/v1/users/{id}/password-reset` (`Rest\UserAccount`), com a capacidade `edit_user` — a tela nativa faz o mesmo por um admin-ajax preso a um nonce dela.
 - **`user-new.php`** vai para `users.php#/new`, que é a lista com o diálogo "Adicionar usuário" aberto (o diálogo virou rota).
+- **`user-edit.php?user_id=12`** vai para `users.php#/user/12`: cada usuário tem um endereço só, com a lista por trás para o "Voltar". Sem `user_id`, em POST ou com `fd_classic` a tela nativa responde.
 - **Campos de plugins** no perfil (`show_user_profile`, `edit_user_profile`, `personal_options`): a tela avisa que existem e leva à tela clássica.
 - O esquema de cores do admin, da tela nativa, não se aplica dentro do painel e não é oferecido.
 

@@ -35,7 +35,7 @@ class CustomUsersPage extends ModernScreen {
      */
     public function __construct() {
         add_action( 'load-users.php', array( $this, 'init_users_page' ) );
-        add_action( 'load-user-edit.php', array( $this, 'init_users_page' ) );
+        add_action( 'load-user-edit.php', array( $this, 'maybe_redirect_user_edit' ) );
         add_action( 'load-profile.php', array( $this, 'init_profile_page' ) );
         add_action( 'load-user-new.php', array( $this, 'maybe_redirect_new_user' ) );
     }
@@ -103,6 +103,37 @@ class CustomUsersPage extends ModernScreen {
         }
 
         wp_safe_redirect( admin_url( 'users.php' ) . '#/new' );
+        exit;
+    }
+
+
+    /**
+     * Send WordPress's own "Edit user" address to that user's page inside the users screen.
+     *
+     * One user has one address (`users.php#/user/12`), with the list behind it: served from
+     * `user-edit.php` itself, the screen would open on the list and "Back" would have nowhere to go.
+     *
+     * @since 2.1.0
+     * @return void
+     */
+    public function maybe_redirect_user_edit() {
+        if ( self::is_classic_requested() || is_network_admin() || ! Settings::is_enabled( 'use_modern_users_page' ) || ! current_user_can( 'list_users' ) ) {
+            return;
+        }
+
+        // The native form posts to this same file; let WordPress handle it.
+        if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' !== $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            return;
+        }
+
+        $user_id = isset( $_GET['user_id'] ) ? absint( wp_unslash( $_GET['user_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+        // Without a user WordPress says so itself.
+        if ( ! $user_id ) {
+            return;
+        }
+
+        wp_safe_redirect( admin_url( 'users.php' ) . '#/user/' . $user_id );
         exit;
     }
 
