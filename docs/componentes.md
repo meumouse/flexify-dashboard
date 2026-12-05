@@ -28,6 +28,7 @@ Todo campo vai dentro de um `FormField`, que dá rótulo, dica, erro e obrigator
 | `PhoneInput` | `string` (E.164, `+5511961234567`) | `defaultCountry`, `mobileOnly`, `size`; `v-model:valid` | Sobre o intl-tel-input, carregado por `import()` com o CSS e os dados de validação. |
 | `OtpInput` | `string` | `length`, `size`, `disabled` | Uma caixa por dígito sobre um campo só (`one-time-code`). Emite `complete` com o código. |
 | `Textarea` | `string` | `rows`, `maxlength`, `monospace` | |
+| `CodeEditor` | `string` | `filename`, `minHeight`, `disabled`, `ariaLabel` | CodeMirror 6, carregado por `import()` com um chunk por linguagem. O editor é escuro nos dois esquemas do painel. A extensão de `filename` escolhe o realce: PHP, CSS, JS, JSX/TSX, TypeScript, Vue e HTML; qualquer outra (e `.txt`) é texto puro no mesmo editor. Enquanto a biblioteca não chega, ou se ela falhar, o conteúdo fica num `Textarea`. |
 | `Select` | `string` | `options` (`{ value, label, meta? }`), `placeholder`, `searchable`, `size` | Lista própria em `popover`, não `<select>`. |
 | `EntityPicker` | `string[]` | `options`, `placeholder` | Escolher vários de uma lista conhecida. Para buscar no servidor, veja `UserPicker` em `modules/users`. |
 | `Checkbox` | `boolean` | `label`, `description`, `disabled` | |

@@ -12,13 +12,13 @@ import { __, sprintf } from '@/core/i18n';
 import PageShell from '@/shell/PageShell.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import CodeEditor from '@/ui/CodeEditor.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import FormField from '@/ui/FormField.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Select from '@/ui/Select.vue';
 import Skeleton from '@/ui/Skeleton.vue';
-import Textarea from '@/ui/Textarea.vue';
 
 /**
  * The file editor of themes and plugins: pick one, pick a file, change it, save.
@@ -67,13 +67,30 @@ const files = computed(() => list.data.value?.files ?? []);
 watch(
 	files,
 	(names) => {
-		if (!names.includes(file.value)) {
+		// Before the list arrives there is nothing to compare with: the file the address asked for stays.
+		if (names.length && !names.includes(file.value)) {
 			// A plugin opens on its main file, a theme on its stylesheet: where the native editors open.
 			file.value = (screen.type === 'plugin' && names.includes(target.value) ? target.value : names.find((name) => name.endsWith('style.css'))) ?? names.find((name) => name.endsWith('.php')) ?? names[0] ?? '';
 		}
 	},
 	{ immediate: true },
 );
+
+// The address names what is open, with the arguments of the native editors (`theme` or `plugin`, and
+// `file`): a reload or a copied link comes back to the same file. Replaced, not pushed: moving between
+// files is not a trail the back button should walk.
+watch([target, file], ([currentTarget, currentFile]) => {
+	if (currentTarget === '' || currentFile === '') {
+		return;
+	}
+
+	const params = new URLSearchParams(window.location.search);
+
+	params.set(screen.type, currentTarget);
+	params.set('file', currentFile);
+
+	window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+});
 
 const opened = useQuery({
 	key: () => ['files', screen.type, target.value, file.value],
@@ -119,6 +136,7 @@ const save = useMutation({
 	onError: (error) => (failure.value = errorMessage(error)),
 });
 
+// Each file gets an editor of its own (the `key` below): the undo history of one must not reach into the next.
 const fileOptions = computed(() => files.value.map((name) => ({ value: name, label: name })));
 const title = screen.type === 'theme' ? __('Theme file editor') : __('Plugin file editor');
 </script>
@@ -156,8 +174,8 @@ const title = screen.type === 'theme' ? __('Theme file editor') : __('Plugin fil
 						<Notice v-if="!writable" tone="warning">{{ __('WordPress cannot write this file. Change its permissions on the server to edit it here.') }}</Notice>
 						<Notice v-if="failure" tone="error" :title="__('The file was not saved')" data-testid="editor-failure">{{ failure }}</Notice>
 
-						<Skeleton v-if="opened.isPending.value" height="24rem" />
-						<Textarea v-else v-model="content" :rows="24" monospace spellcheck="false" autocapitalize="off" :aria-label="sprintf(__('Content of %s'), file)" :disabled="!writable" />
+						<Skeleton v-if="opened.isPending.value" height="max(24rem, 60dvh)" />
+						<CodeEditor v-else :key="`${target}/${file}`" v-model="content" :filename="file" :aria-label="sprintf(__('Content of %s'), file)" :disabled="!writable" />
 					</div>
 
 					<template #footer>
