@@ -28,7 +28,8 @@ test('the profile page is the current user, without what is not theirs to change
 	await openAdmin(page, 'profile.php');
 	await expect(page).toHaveURL(new RegExp(`profile\\.php#/user/${fixture().user.id}$`));
 	await expect(page.getByRole('heading', { name: 'Your profile', level: 1 })).toBeVisible();
-	await expect(root(page).getByLabel('Display name')).toHaveValue('E2E Admin');
+	// The profile is read in cards; a form opens from "Edit".
+	await expect(page.getByTestId('user-profile')).toContainText('E2E Admin');
 
 	// Nobody re-roles or deletes themself from their own profile.
 	await expect(root(page).getByRole('group', { name: 'Roles' })).toHaveCount(0);
@@ -40,15 +41,23 @@ test('the profile page is the current user, without what is not theirs to change
 });
 
 test('a change to the own profile is saved', async ({ page }, testInfo) => {
-	// One value per width: the three projects share the user, and typing what is already stored
-	// changes nothing — the form stays clean and its save button disabled.
+	// One value per width: the three projects share the user, and the card has to show what this
+	// run saved rather than what another left there.
 	const lastName = `Profile ${testInfo.project.name}`;
 
 	await openAdmin(page, 'profile.php');
 
-	await root(page).getByLabel('Last name').fill(lastName);
-	await root(page).getByRole('button', { name: 'Save changes' }).click();
+	await page.getByTestId('user-profile').getByRole('button', { name: 'Edit', exact: true }).click();
+
+	const form = page.getByRole('dialog', { name: 'Edit personal information' });
+
+	// The phone is kept in the international form, whatever country the field opens on.
+	await form.getByLabel('Phone').fill('+5511961234567');
+	await form.getByLabel('Last name').fill(lastName);
+	await form.getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByText('User updated')).toBeVisible();
+	await expect(page.getByTestId('user-profile')).toContainText(lastName);
+	await expect(page.getByTestId('user-profile')).toContainText('+5511961234567');
 
 	expect(wpSite<{ value: string }>('user-meta', String(fixture().user.id), 'last_name').value).toBe(lastName);
 });

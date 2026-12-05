@@ -19,6 +19,7 @@ const screen = (extra: Partial<UsersScreen> = {}): UsersScreen => ({
 	],
 	app_passwords: true,
 	plugin_fields: false,
+	default_country: 'BR',
 	...extra,
 });
 
@@ -41,24 +42,36 @@ describe('profile routes', () => {
 });
 
 describe('own profile form', () => {
-	it('offers the language and leaves the roles out of the form and of the save', async () => {
+	it('reads the profile in a card, and edits it in a dialog without the roles', async () => {
 		const sent = stubFetch(() => user);
 
 		print(screen());
-		await mountScreen(UserProfileForm, blank, { props: { user, self: true } });
+		await mountScreen(UserProfileForm, blank, { props: { user: { ...user, phone: '+5511961234567' }, self: true } });
 
-		expect(document.body.textContent).toContain('Language');
-		expect(document.body.textContent).not.toContain('Roles');
+		const card = document.querySelector('[data-testid="user-profile"]')!;
 
-		typeInto(document.querySelector<HTMLInputElement>('#fd-user-profile input')!, 'Maria');
-		await vi.waitFor(() => expect(button('Save changes').disabled).toBe(false));
-		document.querySelector<HTMLFormElement>('#fd-user-profile')!.requestSubmit();
+		// What is on file is read, not typed over: the form is not there until "Edit".
+		expect(card.querySelector('dl')?.textContent).toContain('+5511961234567');
+		expect(card.querySelector('dl')?.textContent).toContain('Site default');
+		expect(document.querySelector('#fd-user-profile')).toBeNull();
+
+		button('Edit', card).click();
+		await vi.waitFor(() => expect(document.querySelector('#fd-user-profile')).not.toBeNull());
+
+		const form = document.querySelector<HTMLFormElement>('#fd-user-profile')!;
+
+		expect(form.textContent).toContain('Language');
+		expect(form.textContent).toContain('Phone');
+		expect(form.textContent).not.toContain('Roles');
+
+		typeInto(form.querySelector<HTMLInputElement>('input')!, 'Maria');
+		form.requestSubmit();
 
 		await vi.waitFor(() => expect(sent.some((request) => request.method === 'POST')).toBe(true));
 
 		const body = sent.find((request) => request.method === 'POST')!.body as Record<string, unknown>;
 
-		expect(body).toMatchObject({ first_name: 'Maria', locale: '' });
+		expect(body).toMatchObject({ first_name: 'Maria', locale: '', phone: '+5511961234567' });
 		expect('roles' in body).toBe(false);
 	});
 });

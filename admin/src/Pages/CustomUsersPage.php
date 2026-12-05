@@ -3,6 +3,7 @@
 namespace MeuMouse\Flexify_Dashboard\Pages;
 
 use MeuMouse\Flexify_Dashboard\Options\Settings;
+use MeuMouse\Flexify_Dashboard\Security\WhatsappLogin;
 
 defined('ABSPATH') || exit;
 
@@ -166,6 +167,8 @@ class CustomUsersPage extends ModernScreen {
             'me'            => get_current_user_id(),
             'locales'       => $locales,
             'app_passwords' => wp_is_application_passwords_available(),
+            // Country the phone field opens on.
+            'default_country' => WhatsappLogin::default_country(),
             // Fields a plugin echoes into the profile form (WooCommerce's addresses, for one).
             'plugin_fields' => has_action( 'show_user_profile' ) || has_action( 'edit_user_profile' ) || has_action( 'personal_options' ),
         );

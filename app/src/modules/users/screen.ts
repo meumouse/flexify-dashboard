@@ -15,9 +15,11 @@ export interface UsersScreen {
 	app_passwords: boolean;
 	/** Whether a plugin echoes fields into the native profile form, which is not drawn here. */
 	plugin_fields: boolean;
+	/** Country a phone field opens on (ISO code): the site's. */
+	default_country: string;
 }
 
-const EMPTY: UsersScreen = { profile: false, me: 0, locales: [], app_passwords: false, plugin_fields: false };
+const EMPTY: UsersScreen = { profile: false, me: 0, locales: [], app_passwords: false, plugin_fields: false, default_country: '' };
 
 /** The users page as the PHP printed it. */
 export function usersScreen(): UsersScreen {

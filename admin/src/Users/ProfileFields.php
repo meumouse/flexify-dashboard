@@ -31,6 +31,14 @@ class ProfileFields {
 	public const OPTION = 'flexify_dashboard_user_fields';
 
 	/**
+	 * User meta holding the phone of the account, in international form (`+5511961234567`).
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	public const PHONE_META = 'user_phone';
+
+	/**
 	 * Field types. Each one is a type the form of Account Genius draws too, by the same name.
 	 *
 	 * @since 2.1.0
@@ -47,7 +55,7 @@ class ProfileFields {
 	private const RESERVED = array(
 		'nickname', 'first_name', 'last_name', 'description', 'rich_editing', 'syntax_highlighting', 'comment_shortcuts',
 		'admin_color', 'use_ssl', 'show_admin_bar_front', 'locale', 'session_tokens', 'dismissed_wp_pointers',
-		'default_password_nag', 'profile_pic',
+		'default_password_nag', 'profile_pic', self::PHONE_META,
 	);
 
 
@@ -205,20 +213,56 @@ class ProfileFields {
 
 
 	/**
-	 * The phone of the account: the one Account Genius keeps, else the billing one.
+	 * The phone of the account, in international form: the `user_phone` meta, which is the one
+	 * Account Genius keeps too, else the billing one.
 	 *
 	 * @since 2.1.0
 	 * @param int $user_id User ID.
 	 * @return string
 	 */
-	private static function phone( $user_id ) {
+	public static function phone( $user_id ) {
 		if ( class_exists( '\MeuMouse\Account_Genius\Customer\Phone' ) ) {
 			return (string) \MeuMouse\Account_Genius\Customer\Phone::get( $user_id );
 		}
 
-		$phone = (string) get_user_meta( $user_id, 'user_phone', true );
+		// A number that was removed is stored empty, so the billing phone does not come back in its place.
+		if ( metadata_exists( 'user', $user_id, self::PHONE_META ) ) {
+			return (string) get_user_meta( $user_id, self::PHONE_META, true );
+		}
 
-		return '' !== $phone ? $phone : (string) get_user_meta( $user_id, 'billing_phone', true );
+		return (string) get_user_meta( $user_id, 'billing_phone', true );
+	}
+
+
+	/**
+	 * Store the phone of the account. An empty one removes it.
+	 *
+	 * With Account Genius active the number goes through its own setter, so what listens to a
+	 * customer changing their number there hears this change too.
+	 *
+	 * @since 2.1.0
+	 * @param int    $user_id User ID.
+	 * @param string $phone Number as typed, in any punctuation.
+	 * @return true|WP_Error
+	 */
+	public static function set_phone( $user_id, $phone ) {
+		$phone = trim( (string) $phone );
+		$digits = preg_replace( '/\D+/', '', $phone );
+
+		// E.164: up to fifteen digits, country code included. Fewer than eight is no number anywhere.
+		if ( '' !== $phone && ( strlen( $digits ) < 8 || strlen( $digits ) > 15 ) ) {
+			return new WP_Error( 'rest_invalid_phone', __( 'Enter a valid phone number, with the country code.', 'flexify-dashboard' ), array( 'status' => 400 ) );
+		}
+
+		$number = '' === $phone ? '' : '+' . $digits;
+
+		if ( class_exists( '\MeuMouse\Account_Genius\Customer\Phone' ) && is_callable( array( '\MeuMouse\Account_Genius\Customer\Phone', 'set' ) ) ) {
+			\MeuMouse\Account_Genius\Customer\Phone::set( $user_id, $number );
+		} else {
+			update_user_meta( $user_id, self::PHONE_META, $number );
+		}
+
+		return true;
 	}
 
 

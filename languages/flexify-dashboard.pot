@@ -558,6 +558,10 @@ msgstr ""
 msgid "%s is available"
 msgstr ""
 
+#: admin/src/Rest/WooCommerceAddresses.php:214
+msgid "%s is not valid."
+msgstr ""
+
 #: app/src/modules/woocommerce/settings/payments/PaymentsView.vue:56
 msgid "%s is off"
 msgstr ""
@@ -775,7 +779,7 @@ msgstr ""
 msgid "A line under the field, to say what goes in it."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:310
+#: admin/src/Users/ProfileFields.php:354
 msgid "A list needs at least one option."
 msgstr ""
 
@@ -1116,7 +1120,7 @@ msgid "Active users"
 msgstr ""
 
 #: admin/src/Pages/CustomDashboardPage.php:156
-#: app/src/modules/users/UserDetails.vue:63
+#: app/src/modules/users/UserDetails.vue:68
 msgid "Activity"
 msgstr ""
 
@@ -1268,7 +1272,7 @@ msgstr ""
 #: app/src/modules/users/ProfileFieldModal.vue:126
 #: app/src/modules/users/ProfileFieldsManager.vue:87
 #: app/src/modules/users/ProfileFieldsManager.vue:101
-#: app/src/modules/users/UserCustomFields.vue:84
+#: app/src/modules/users/UserCustomFields.vue:65
 msgid "Add field"
 msgstr ""
 
@@ -1456,7 +1460,7 @@ msgid "Add webhook"
 msgstr ""
 
 #: app/src/modules/users/ProfileFieldsManager.vue:100
-#: app/src/modules/users/UserCustomFields.vue:83
+#: app/src/modules/users/UserCustomFields.vue:64
 msgid ""
 "Add what the site needs to know about its users: a document number, a birth "
 "date, a company."
@@ -1473,7 +1477,7 @@ msgstr ""
 #: app/src/modules/site-settings/SiteSettingsApp.vue:101
 #: app/src/modules/taxonomies/TermsList.vue:160
 #: app/src/modules/tools/ToolsHome.vue:32
-#: app/src/modules/users/UserDetails.vue:121
+#: app/src/modules/users/UserDetails.vue:126
 msgid "Added by plugins"
 msgstr ""
 
@@ -1490,7 +1494,8 @@ msgid "Added:"
 msgstr ""
 
 #: admin/src/Integrations/AccountGenius/AccountGenius.php:69
-#: app/src/modules/users/UserCustomFields.vue:78
+#: app/src/modules/users/UserCustomFields.vue:63
+#: app/src/modules/users/UserCustomFields.vue:71
 msgid "Additional information"
 msgstr ""
 
@@ -1511,6 +1516,10 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/AddressFields.vue:32
 msgid "Address line 2"
+msgstr ""
+
+#: app/src/modules/users/addressesApi.ts:71
+msgid "Address updated"
 msgstr ""
 
 #: app/src/modules/woocommerce/customers/CustomerView.vue:237
@@ -1870,7 +1879,7 @@ msgstr ""
 msgid "Another account already uses this number."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:306
+#: admin/src/Users/ProfileFields.php:350
 #: app/src/modules/users/ProfileFieldModal.vue:71
 msgid "Another field already uses this key."
 msgstr ""
@@ -2242,7 +2251,7 @@ msgstr ""
 msgid "Back to the log"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:150
+#: app/src/modules/users/UserDetails.vue:158
 msgid "Back to users"
 msgstr ""
 
@@ -2302,7 +2311,8 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:191
+#: admin/src/Users/ProfileFields.php:199
+#: app/src/modules/users/UserAddressCard.vue:112
 #: app/src/modules/users/UserCommercePanel.vue:98
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:344
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:450
@@ -2328,7 +2338,8 @@ msgstr ""
 
 #: app/src/modules/users/BulkEditUsersModal.vue:60
 #: app/src/modules/users/CreateUserModal.vue:75
-#: app/src/modules/users/UserProfileForm.vue:87
+#: app/src/modules/users/UserProfileForm.vue:72
+#: app/src/modules/users/UserProfileForm.vue:135
 #: app/src/modules/users/users.ts:41
 msgid "Biography"
 msgstr ""
@@ -2522,6 +2533,7 @@ msgstr ""
 #: app/src/modules/users/DeleteUsersModal.vue:69
 #: app/src/modules/users/ImportUsersModal.vue:155
 #: app/src/modules/users/ProfileFieldModal.vue:125
+#: app/src/modules/users/ProfileSection.vue:56
 #: app/src/modules/users/UserSecurity.vue:167
 #: app/src/modules/users/UserWhatsapp.vue:112
 #: app/src/modules/woocommerce/orders/AddressModal.vue:57
@@ -2768,7 +2780,8 @@ msgstr ""
 msgid "Check the dates of the schedule."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:157
+#: admin/src/Rest/WooCommerceAddresses.php:224
+#: admin/src/Users/ProfileFields.php:165
 msgid "Check the highlighted fields."
 msgstr ""
 
@@ -2925,7 +2938,7 @@ msgstr ""
 msgid "Choose image"
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:357
+#: admin/src/Users/ProfileFields.php:401
 msgid "Choose one of the options."
 msgstr ""
 
@@ -3215,7 +3228,7 @@ msgstr ""
 msgid "Comments to display at the top of each page"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:64
+#: app/src/modules/users/UserDetails.vue:69
 msgid "Commerce"
 msgstr ""
 
@@ -3858,7 +3871,7 @@ msgid ""
 msgstr ""
 
 #: app/src/modules/settings/SettingsScreen.vue:132
-#: app/src/modules/users/UserDetails.vue:129
+#: app/src/modules/users/UserDetails.vue:137
 msgid "Danger zone"
 msgstr ""
 
@@ -4240,11 +4253,11 @@ msgstr[1] ""
 msgid "Delete this theme?"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:132
+#: app/src/modules/users/UserDetails.vue:140
 msgid "Delete this user"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:135
+#: app/src/modules/users/UserDetails.vue:143
 msgid "Delete user"
 msgstr ""
 
@@ -4324,7 +4337,7 @@ msgstr ""
 
 #: app/src/modules/media/MediaDetails.vue:174
 #: app/src/modules/themes/ThemesList.vue:138
-#: app/src/modules/users/UserDetails.vue:62
+#: app/src/modules/users/UserDetails.vue:67
 msgid "Details"
 msgstr ""
 
@@ -4468,7 +4481,8 @@ msgid "Display location"
 msgstr ""
 
 #: app/src/modules/users/CreateUserModal.vue:66
-#: app/src/modules/users/UserProfileForm.vue:75
+#: app/src/modules/users/UserProfileForm.vue:66
+#: app/src/modules/users/UserProfileForm.vue:119
 #: app/src/modules/users/users.ts:37
 msgid "Display name"
 msgstr ""
@@ -4656,6 +4670,7 @@ msgstr ""
 #: app/src/modules/posts/PostsList.vue:271
 #: app/src/modules/roles/RolesList.vue:33
 #: app/src/modules/taxonomies/TermsList.vue:122
+#: app/src/modules/users/ProfileSection.vue:42
 #: app/src/modules/users/UsersList.vue:114
 #: app/src/modules/users/UsersList.vue:171
 #: app/src/modules/woocommerce/products/AttributesView.vue:188
@@ -4679,6 +4694,10 @@ msgstr ""
 msgid "Edit %s"
 msgstr ""
 
+#: app/src/modules/users/UserCustomFields.vue:73
+msgid "Edit additional information"
+msgstr ""
+
 #: admin/src/Pages/MenuBuilder.php:362
 msgid "Edit Admin Menu"
 msgstr ""
@@ -4691,6 +4710,7 @@ msgstr ""
 msgid "Edit attribute"
 msgstr ""
 
+#: app/src/modules/users/UserAddressCard.vue:114
 #: app/src/modules/woocommerce/orders/AddressModal.vue:51
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:346
 msgid "Edit billing address"
@@ -4742,6 +4762,10 @@ msgstr ""
 msgid "Edit page"
 msgstr ""
 
+#: app/src/modules/users/UserProfileForm.vue:106
+msgid "Edit personal information"
+msgstr ""
+
 #: app/src/modules/woocommerce/subscriptions/PlansView.vue:195
 msgid "Edit plan"
 msgstr ""
@@ -4750,6 +4774,7 @@ msgstr ""
 msgid "Edit profile"
 msgstr ""
 
+#: app/src/modules/users/UserAddressCard.vue:114
 #: app/src/modules/woocommerce/orders/AddressModal.vue:51
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:357
 msgid "Edit shipping address"
@@ -4793,7 +4818,8 @@ msgstr ""
 #: app/src/modules/users/CreateUserModal.vue:57
 #: app/src/modules/users/ProfileFieldModal.vue:55
 #: app/src/modules/users/ProfileFieldsManager.vue:41
-#: app/src/modules/users/UserProfileForm.vue:78
+#: app/src/modules/users/UserProfileForm.vue:67
+#: app/src/modules/users/UserProfileForm.vue:122
 #: app/src/modules/users/users.ts:35
 #: app/src/modules/users/UsersList.vue:77
 #: app/src/modules/users/UsersList.vue:107
@@ -4960,7 +4986,7 @@ msgstr ""
 msgid "Enter a licence key."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:341
+#: admin/src/Users/ProfileFields.php:385
 msgid "Enter a number."
 msgstr ""
 
@@ -4976,11 +5002,11 @@ msgstr ""
 msgid "Enter a URL starting with http:// or https://."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:349
+#: admin/src/Users/ProfileFields.php:393
 msgid "Enter a valid address."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:354
+#: admin/src/Users/ProfileFields.php:398
 msgid "Enter a valid date."
 msgstr ""
 
@@ -4988,8 +5014,13 @@ msgstr ""
 msgid "Enter a valid e-mail address."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:344
+#: admin/src/Users/ProfileFields.php:388
 msgid "Enter a valid email address."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:254
+#: app/src/modules/users/UserProfileForm.vue:82
+msgid "Enter a valid phone number, with the country code."
 msgstr ""
 
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:137
@@ -5551,7 +5582,8 @@ msgstr ""
 msgid "Finish the navigation"
 msgstr ""
 
-#: app/src/modules/users/UserProfileForm.vue:69
+#: app/src/modules/users/UserProfileForm.vue:64
+#: app/src/modules/users/UserProfileForm.vue:113
 #: app/src/modules/users/users.ts:38
 #: app/src/modules/woocommerce/customers/CustomerView.vue:232
 #: app/src/modules/woocommerce/orders/AddressFields.vue:28
@@ -5797,7 +5829,7 @@ msgstr ""
 msgid "Give every fee a name."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:293
+#: admin/src/Users/ProfileFields.php:337
 msgid "Give the field a label."
 msgstr ""
 
@@ -6710,7 +6742,8 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: app/src/modules/users/UserProfileForm.vue:84
+#: app/src/modules/users/UserProfileForm.vue:70
+#: app/src/modules/users/UserProfileForm.vue:132
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:62
 msgid "Language"
 msgstr ""
@@ -6777,7 +6810,8 @@ msgstr ""
 msgid "Last month"
 msgstr ""
 
-#: app/src/modules/users/UserProfileForm.vue:72
+#: app/src/modules/users/UserProfileForm.vue:65
+#: app/src/modules/users/UserProfileForm.vue:116
 #: app/src/modules/users/users.ts:39
 #: app/src/modules/woocommerce/customers/CustomerView.vue:233
 #: app/src/modules/woocommerce/orders/AddressFields.vue:29
@@ -7080,7 +7114,7 @@ msgstr ""
 #: app/src/modules/plugins/PluginsList.vue:105
 #: app/src/modules/plugins/PluginsList.vue:121
 #: app/src/modules/roles/RoleDetails.vue:154
-#: app/src/modules/users/UserDetails.vue:155
+#: app/src/modules/users/UserDetails.vue:163
 #: app/src/modules/users/UserSecurity.vue:75
 msgid "Loading"
 msgstr ""
@@ -7391,7 +7425,7 @@ msgstr ""
 msgid "Medium size"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:76
+#: app/src/modules/users/UserDetails.vue:81
 msgid "Member since %s"
 msgstr ""
 
@@ -7785,7 +7819,7 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:186
+#: admin/src/Users/ProfileFields.php:194
 #: app/src/modules/comments/CommentDetails.vue:139
 #: app/src/modules/menus/MenuEditor.vue:267
 #: app/src/modules/roles/CreateRoleModal.vue:49
@@ -8049,6 +8083,8 @@ msgid "Next step"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:136
+#: app/src/modules/users/UserAddressCard.vue:34
+#: app/src/modules/users/UserCustomFields.vue:46
 #: app/src/modules/woocommerce/products/AttributesView.vue:218
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:40
 #: app/src/shared/settings/settings-config.js:674
@@ -8359,7 +8395,7 @@ msgid "No products yet"
 msgstr ""
 
 #: app/src/modules/users/ProfileFieldsManager.vue:100
-#: app/src/modules/users/UserCustomFields.vue:83
+#: app/src/modules/users/UserCustomFields.vue:64
 msgid "No profile fields yet"
 msgstr ""
 
@@ -8536,7 +8572,7 @@ msgid "Nobody yet"
 msgstr ""
 
 #: app/src/modules/taxonomies/TermModal.vue:59
-#: app/src/modules/users/UserCustomFields.vue:55
+#: app/src/modules/users/DynamicField.vue:33
 #: app/src/modules/woocommerce/products/CategoriesView.vue:97
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:295
 #: app/src/modules/woocommerce/settings/shipping/PickupLocationView.vue:85
@@ -8989,7 +9025,7 @@ msgstr ""
 #: app/src/modules/taxonomies/TermsList.vue:162
 #: app/src/modules/tools/ToolsHome.vue:34
 #: app/src/modules/updates/UpdatesApp.vue:165
-#: app/src/modules/users/UserDetails.vue:123
+#: app/src/modules/users/UserDetails.vue:128
 #: app/src/modules/woocommerce/settings/emails/EmailView.vue:122
 #: app/src/modules/woocommerce/settings/payments/GatewayView.vue:119
 #: app/src/shell/AppTopbar.vue:63
@@ -9617,16 +9653,26 @@ msgstr ""
 msgid "Personal data tools"
 msgstr ""
 
+#: app/src/modules/users/UserProfileForm.vue:104
+msgid "Personal information"
+msgstr ""
+
 #: admin/src/Options/SiteScreens/Discussion.php:142
 msgid "PG &#8212; Possibly offensive, usually for audiences 13 and above"
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:187
+#: admin/src/Users/ProfileFields.php:195
 #: app/src/modules/users/ProfileFieldModal.vue:56
 #: app/src/modules/users/ProfileFieldsManager.vue:42
+#: app/src/modules/users/UserProfileForm.vue:68
+#: app/src/modules/users/UserProfileForm.vue:125
 #: app/src/modules/woocommerce/orders/AddressFields.vue:44
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 msgid "Phone"
+msgstr ""
+
+#: admin/src/Rest/UserFields.php:67
+msgid "Phone of the account, in international form."
 msgstr ""
 
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:70
@@ -9832,7 +9878,7 @@ msgstr ""
 msgid "Plugins"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:122
+#: app/src/modules/users/UserDetails.vue:127
 msgid "Plugins add fields to this profile that are edited on the classic screen."
 msgstr ""
 
@@ -10221,10 +10267,6 @@ msgstr ""
 msgid "Products with errors"
 msgstr ""
 
-#: app/src/modules/users/UserProfileForm.vue:67
-msgid "Profile"
-msgstr ""
-
 #: app/src/modules/users/ProfileCompletion.vue:22
 msgid "Profile complete"
 msgstr ""
@@ -10242,7 +10284,7 @@ msgstr ""
 msgid "Profile incomplete"
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:195
+#: admin/src/Users/ProfileFields.php:203
 msgid "Profile picture"
 msgstr ""
 
@@ -11313,8 +11355,8 @@ msgstr ""
 #: app/src/modules/menus/MenuEditor.vue:330
 #: app/src/modules/roles/RolesList.vue:60
 #: app/src/modules/roles/RolesList.vue:68
-#: app/src/modules/users/UserProfileForm.vue:97
-#: app/src/modules/users/UserProfileForm.vue:99
+#: app/src/modules/users/UserProfileForm.vue:71
+#: app/src/modules/users/UserProfileForm.vue:138
 #: app/src/modules/users/users.ts:42
 #: app/src/modules/users/UsersList.vue:108
 msgid "Roles"
@@ -11453,8 +11495,7 @@ msgstr ""
 #: app/src/modules/taxonomies/TermModal.vue:103
 #: app/src/modules/users/BulkEditUsersModal.vue:67
 #: app/src/modules/users/ProfileFieldModal.vue:126
-#: app/src/modules/users/UserCustomFields.vue:102
-#: app/src/modules/users/UserProfileForm.vue:93
+#: app/src/modules/users/ProfileSection.vue:57
 #: app/src/modules/woocommerce/analytics/AnalyticsSettingsView.vue:124
 #: app/src/modules/woocommerce/customers/CustomerView.vue:255
 #: app/src/modules/woocommerce/products/CategoriesView.vue:203
@@ -12243,6 +12284,7 @@ msgid "Shipping"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:351
+#: app/src/modules/users/UserAddressCard.vue:112
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:354
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:453
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:366
@@ -12520,7 +12562,7 @@ msgstr ""
 msgid "Site Address (URL)"
 msgstr ""
 
-#: admin/src/Pages/CustomUsersPage.php:153
+#: admin/src/Pages/CustomUsersPage.php:154
 msgid "Site default"
 msgstr ""
 
@@ -12640,7 +12682,7 @@ msgstr ""
 msgid "Some extensions add fields only available in the classic editor"
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:91
+#: admin/src/Users/ProfileFields.php:99
 msgid "Some fields could not be saved."
 msgstr ""
 
@@ -12664,7 +12706,7 @@ msgstr ""
 msgid "Some terms could not be deleted."
 msgstr ""
 
-#: app/src/modules/users/api.ts:172
+#: app/src/modules/users/api.ts:174
 msgid "Some users could not be updated."
 msgstr ""
 
@@ -13610,7 +13652,7 @@ msgstr ""
 msgid "The key is created in your account with the service."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:297
+#: admin/src/Users/ProfileFields.php:341
 msgid ""
 "The key takes lowercase letters, numbers and underscores, and starts with a "
 "letter or a number."
@@ -13620,7 +13662,7 @@ msgstr ""
 msgid "The language pack could not be downloaded."
 msgstr ""
 
-#: app/src/modules/users/UserProfileForm.vue:84
+#: app/src/modules/users/UserProfileForm.vue:132
 msgid "The language this user reads the admin in."
 msgstr ""
 
@@ -13980,7 +14022,7 @@ msgstr ""
 msgid "The zone needs a name."
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:133
+#: app/src/modules/users/UserDetails.vue:141
 msgid "Their account goes. You choose who keeps what they wrote."
 msgstr ""
 
@@ -14053,6 +14095,10 @@ msgstr ""
 msgid "This action is not available for this subscription."
 msgstr ""
 
+#: admin/src/Rest/WooCommerceAddresses.php:460
+msgid "This address does not exist."
+msgstr ""
+
 #: admin/src/Options/SiteSettingsSchema.php:548
 msgid ""
 "This address is used for admin purposes. If you change this, an email will "
@@ -14104,7 +14150,7 @@ msgstr ""
 msgid "This extension needs a licence: get it on MeuMouse.com."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:150
+#: admin/src/Users/ProfileFields.php:158
 msgid "This field is required."
 msgstr ""
 
@@ -14167,7 +14213,7 @@ msgstr ""
 msgid "This item will be deleted for good. There is no undo."
 msgstr ""
 
-#: admin/src/Users/ProfileFields.php:302
+#: admin/src/Users/ProfileFields.php:346
 msgid "This key belongs to WordPress. Choose another."
 msgstr ""
 
@@ -14360,13 +14406,13 @@ msgid ""
 "months to help you test the analytics features."
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:149
+#: app/src/modules/users/UserDetails.vue:157
 msgid "This user could not be loaded."
 msgstr ""
 
 #: admin/src/Rest/UserAccount.php:100
-#: admin/src/Rest/UserFields.php:179
-#: admin/src/Rest/UserFields.php:202
+#: admin/src/Rest/UserFields.php:199
+#: admin/src/Rest/UserFields.php:222
 msgid "This user does not exist."
 msgstr ""
 
@@ -14909,6 +14955,10 @@ msgstr ""
 msgid "Update Tag"
 msgstr ""
 
+#: app/src/modules/users/UserProfileForm.vue:107
+msgid "Update the details to keep this profile up to date."
+msgstr ""
+
 #: app/src/modules/plugins/PluginCard.vue:57
 #: app/src/modules/plugins/PluginDetails.vue:135
 #: app/src/modules/themes/ThemesList.vue:216
@@ -15140,7 +15190,7 @@ msgstr ""
 msgid "User cannot edit this post"
 msgstr ""
 
-#: app/src/modules/users/api.ts:136
+#: app/src/modules/users/api.ts:138
 msgid "User created"
 msgstr ""
 
@@ -15156,15 +15206,15 @@ msgstr ""
 msgid "User not found"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:96
+#: app/src/modules/users/UserDetails.vue:101
 msgid "User profile"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:118
+#: app/src/modules/users/UserDetails.vue:123
 msgid "User sections"
 msgstr ""
 
-#: app/src/modules/users/api.ts:145
+#: app/src/modules/users/api.ts:147
 #: app/src/modules/users/fieldsApi.ts:44
 msgid "User updated"
 msgstr ""
@@ -15191,7 +15241,7 @@ msgstr ""
 #: app/src/modules/dashboard/register.ts:56
 #: app/src/modules/roles/roles.ts:29
 #: app/src/modules/settings/categories.ts:43
-#: app/src/modules/users/UserDetails.vue:81
+#: app/src/modules/users/UserDetails.vue:86
 #: app/src/modules/users/UsersList.vue:148
 #: app/src/modules/users/UsersList.vue:178
 #: app/src/shell/useGlobalSearch.ts:48
@@ -15391,7 +15441,7 @@ msgstr ""
 msgid "View products"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:98
+#: app/src/modules/users/UserDetails.vue:103
 #: app/src/modules/users/UsersList.vue:115
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:321
 msgid "View profile"
@@ -15569,7 +15619,8 @@ msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:141
 #: app/src/modules/users/CreateUserModal.vue:72
-#: app/src/modules/users/UserProfileForm.vue:81
+#: app/src/modules/users/UserProfileForm.vue:69
+#: app/src/modules/users/UserProfileForm.vue:129
 #: app/src/modules/users/users.ts:40
 msgid "Website"
 msgstr ""
@@ -16046,6 +16097,8 @@ msgid "Years"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:136
+#: app/src/modules/users/UserAddressCard.vue:34
+#: app/src/modules/users/UserCustomFields.vue:46
 #: app/src/modules/woocommerce/products/AttributesView.vue:218
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:40
 #: app/src/shared/settings/settings-config.js:675
@@ -16056,7 +16109,7 @@ msgstr ""
 msgid "Yesterday"
 msgstr ""
 
-#: admin/src/Rest/UserFields.php:127
+#: admin/src/Rest/UserFields.php:147
 #: app/src/modules/users/ProfileFieldsManager.vue:92
 msgid "You are not allowed to change the profile fields."
 msgstr ""
@@ -16102,7 +16155,8 @@ msgid "You are not allowed to edit this product."
 msgstr ""
 
 #: admin/src/Rest/UserAccount.php:85
-#: admin/src/Rest/UserFields.php:139
+#: admin/src/Rest/UserFields.php:159
+#: admin/src/Rest/WooCommerceAddresses.php:128
 msgid "You are not allowed to edit this user."
 msgstr ""
 
@@ -16139,7 +16193,7 @@ msgstr ""
 msgid "You are not allowed to publish products."
 msgstr ""
 
-#: admin/src/Rest/UserFields.php:116
+#: admin/src/Rest/UserFields.php:136
 msgid "You are not allowed to see the profile fields."
 msgstr ""
 
@@ -16220,7 +16274,7 @@ msgstr ""
 msgid "Your password"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:96
+#: app/src/modules/users/UserDetails.vue:101
 msgid "Your profile"
 msgstr ""
 

@@ -51,6 +51,26 @@ class UserFields {
 	 * @return void
 	 */
 	public function register_routes() {
+		// The phone of the account travels with the user it belongs to: `wp/v2/users` reads and
+		// writes it as `phone`, so the profile form saves it in the same request as the name.
+		register_rest_field(
+			'user',
+			'phone',
+			array(
+				'get_callback'    => function ( $user ) {
+					return ProfileFields::phone( (int) $user['id'] );
+				},
+				'update_callback' => function ( $value, $user ) {
+					return ProfileFields::set_phone( (int) $user->ID, is_scalar( $value ) ? (string) $value : '' );
+				},
+				'schema'          => array(
+					'description' => __( 'Phone of the account, in international form.', 'flexify-dashboard' ),
+					'type'        => 'string',
+					'context'     => array( 'edit' ),
+				),
+			)
+		);
+
 		register_rest_route(
 			self::REST_NAMESPACE,
 			'/user-fields',

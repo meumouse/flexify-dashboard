@@ -96,6 +96,7 @@ use MeuMouse\Flexify_Dashboard\Rest\UserFields;
 use MeuMouse\Flexify_Dashboard\Integrations\AccountGenius\AccountGenius;
 use MeuMouse\Flexify_Dashboard\Rest\UserSessions;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceCustomer;
+use MeuMouse\Flexify_Dashboard\Rest\WooCommerceAddresses;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceDashboard;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrderColumns;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceOrders;
@@ -287,6 +288,7 @@ class Plugin {
         new ActivityHooks();
         new RestActivityLog();
         new WooCommerceCustomer();
+        new WooCommerceAddresses();
         new WooCommerceDashboard();
         new WooCommerce();
         new WooCommerceProducts();

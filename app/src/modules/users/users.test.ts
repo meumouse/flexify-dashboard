@@ -4,6 +4,8 @@ import { useConfirmStore } from '@/composables/useConfirm';
 import Select from '@/ui/Select.vue';
 import UsersApp from './UsersApp.vue';
 import type { User } from './api';
+import UserAddressCard from './UserAddressCard.vue';
+import type { UserAddress } from './addressesApi';
 import type { ProfileField, UserFields } from './profileFields';
 import { routes } from './routes';
 import { button, mountForTest, printBootPage, settle, stubFetch, typeInto } from './testing';
@@ -50,6 +52,30 @@ const userFields = (): UserFields => ({
 /** The fields the site defines; a test that saves them sees the list it sent. */
 let definitions: ProfileField[] = [];
 
+/** A billing address as the store answers it; in Brazil, with a field an extension added. */
+const billing = (country = 'BR'): UserAddress => ({
+	type: 'billing',
+	country,
+	fields: [
+		{
+			key: 'billing_country',
+			label: 'Country',
+			type: 'select',
+			required: true,
+			placeholder: '',
+			width: 'full',
+			options: [
+				{ value: 'BR', label: 'Brazil' },
+				{ value: 'PT', label: 'Portugal' },
+			],
+			value: country,
+			reload: true,
+		},
+		{ key: 'billing_city', label: 'City', type: 'text', required: true, placeholder: '', width: 'full', options: [], value: 'Recife', reload: false },
+		...(country === 'BR' ? [{ key: 'billing_cpf', label: 'CPF', type: 'text', required: false, placeholder: '', width: 'half' as const, options: [], value: '', reload: false }] : []),
+	],
+});
+
 /** The REST API of the users screen, answered from the lists above. */
 const respond = ({ url, method, body }: { url: string; method: string; body?: unknown }) => {
 	if (url.includes('user-roles')) {
@@ -62,6 +88,10 @@ const respond = ({ url, method, body }: { url: string; method: string; body?: un
 		}
 
 		return { fields: definitions };
+	}
+
+	if (url.includes('/addresses')) {
+		return url.includes('/addresses/') ? billing(url.match(/country=(\w+)/)?.[1]) : [billing()];
 	}
 
 	if (url.includes('/fields')) {
@@ -237,10 +267,15 @@ describe('profile fields', () => {
 
 		const card = document.querySelector('[data-testid="user-custom-fields"]')!;
 
-		expect(card.textContent).toContain('CPF');
-		expect(button('Save changes', card).disabled).toBe(true);
+		// The values are read in the card: a switch that is off says so.
+		expect(card.querySelector('dl')?.textContent).toContain('CPF');
+		expect(card.querySelector('dl')?.textContent).toContain('No');
+		expect(card.querySelector('form')).toBeNull();
 
-		typeInto(card.querySelector<HTMLInputElement>('input')!, '123.456.789-00');
+		button('Edit', card).click();
+		await settle();
+
+		typeInto(card.querySelector<HTMLInputElement>('form input')!, '123.456.789-00');
 		await nextTick();
 		card.querySelector<HTMLFormElement>('form')!.requestSubmit();
 		await settle();
@@ -248,6 +283,48 @@ describe('profile fields', () => {
 		const saved = sent.find((request) => request.method === 'POST' && request.url.includes('users/2/fields'))!;
 
 		expect(saved.body).toEqual({ cpf: '123.456.789-00', vip: false });
+	});
+
+	it('edits an address with the fields of its country, the ones extensions add included', async () => {
+		const sent = stubFetch(respond);
+
+		printBootPage(`active-plugins='[{"path":"woocommerce/woocommerce.php","slug":"woocommerce"}]' current-user='{"ID":1}' user-allcaps='{"manage_woocommerce":true,"list_users":true}'`);
+
+		const { wrapper } = await mountForTest(UsersApp, routes, '/user/2');
+		const card = document.querySelector('[data-testid="user-address-billing"]')!;
+
+		expect(card.querySelector('dl')?.textContent).toContain('Brazil');
+		expect(card.querySelector('dl')?.textContent).toContain('CPF');
+
+		button('Edit', card).click();
+		await settle();
+
+		const form = card.querySelector<HTMLFormElement>('form')!;
+
+		expect(form.textContent).toContain('CPF');
+
+		// Another country has other fields: Portugal has no CPF, and the city on file stays.
+		wrapper.findComponent(UserAddressCard).findComponent(Select).vm.$emit('update:modelValue', 'PT');
+		await settle();
+
+		expect(sent.some((request) => request.url.includes('users/2/addresses/billing?country=PT'))).toBe(true);
+		expect(form.textContent).not.toContain('CPF');
+
+		form.requestSubmit();
+		await settle();
+
+		const saved = sent.find((request) => request.method === 'POST' && request.url.includes('users/2/addresses/billing'))!;
+
+		expect(saved.body).toEqual({ billing_country: 'PT', billing_city: 'Recife' });
+	});
+
+	it('leaves the addresses out where there is no store', async () => {
+		const sent = stubFetch(respond);
+
+		await mountForTest(UsersApp, routes, '/user/2');
+
+		expect(document.querySelector('[data-testid="user-addresses"]')).toBeNull();
+		expect(sent.some((request) => request.url.includes('/addresses'))).toBe(false);
 	});
 
 	it('adds a field with a key made from its label', async () => {

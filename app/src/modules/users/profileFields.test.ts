@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyField, keyFromLabel, missingLabels, moveField, optionsFromText, optionsToText, valuesOf, type ProfileFieldValue } from './profileFields';
+import { displayValue, emptyField, keyFromLabel, missingLabels, moveField, optionsFromText, optionsToText, valuesOf, type ProfileFieldValue } from './profileFields';
 
 describe('profile field keys', () => {
 	it('come out of the label as a meta key the server accepts', () => {
@@ -47,5 +47,21 @@ describe('profile completion', () => {
 		const completion = { percent: 33, checks: [{ id: 'name', label: 'Name', done: true }, { id: 'phone', label: 'Phone', done: false }, { id: 'billing', label: 'Billing address', done: false }] };
 
 		expect(missingLabels(completion)).toEqual(['Phone', 'Billing address']);
+	});
+});
+
+describe('a value as it is read', () => {
+	const words = { yes: 'Yes', no: 'No' };
+	const field = (extra: Partial<ProfileFieldValue> = {}): ProfileFieldValue => ({ ...emptyField(), value: '', ...extra });
+
+	it('is the label of the choice, a word for a switch, and nothing when empty', () => {
+		const state = field({ type: 'select', options: [{ value: 'PE', label: 'Pernambuco' }] });
+
+		expect(displayValue(state, 'PE', words)).toBe('Pernambuco');
+		expect(displayValue(state, 'XX', words)).toBe('XX');
+		expect(displayValue(field({ type: 'toggle' }), true, words)).toBe('Yes');
+		expect(displayValue({ ...field(), type: 'checkbox' }, '', words)).toBe('No');
+		expect(displayValue(field(), '  ', words)).toBeNull();
+		expect(displayValue(field({ type: 'date' }), '2026-01-10', words)).toContain('2026');
 	});
 });

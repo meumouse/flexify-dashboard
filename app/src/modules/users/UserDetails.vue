@@ -19,12 +19,14 @@ import Skeleton from '@/ui/Skeleton.vue';
 import Tabs from '@/ui/Tabs.vue';
 import DeleteUsersModal from './DeleteUsersModal.vue';
 import ProfileCompletion from './ProfileCompletion.vue';
+import UserAddressCard from './UserAddressCard.vue';
 import UserActivityPanel from './UserActivityPanel.vue';
 import UserAppPasswords from './UserAppPasswords.vue';
 import UserCommercePanel from './UserCommercePanel.vue';
 import UserCustomFields from './UserCustomFields.vue';
 import UserProfileForm from './UserProfileForm.vue';
 import UserSecurity from './UserSecurity.vue';
+import { useUserAddresses } from './addressesApi';
 import { useRoles, useUser } from './api';
 import { useUserFields } from './fieldsApi';
 import { usersScreen } from './screen';
@@ -44,6 +46,9 @@ const user = useUser(id);
 const roles = useRoles();
 // The fields the site adds to a profile, and how complete this one is.
 const fields = useUserFields(id);
+// The addresses are the store's: asked only where there is one, by who may manage it.
+const hasStore = computed(() => session.isPluginActive('woocommerce/woocommerce.php') && session.can('manage_woocommerce'));
+const addresses = useUserAddresses(id, hasStore);
 const tab = ref('details');
 const deleteOpen = ref(false);
 
@@ -124,6 +129,9 @@ function back(): void {
 					</Notice>
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
 					<UserCustomFields v-if="fields.data.value && (fields.data.value.fields.length || canManageFields)" :user-id="user.data.value.id" :fields="fields.data.value.fields" :can-manage="canManageFields" />
+					<div v-if="addresses.data.value?.length" class="fd:grid fd:gap-6 fd:lg:grid-cols-2" data-testid="user-addresses">
+						<UserAddressCard v-for="address in addresses.data.value" :key="address.type" :user-id="user.data.value.id" :address="address" />
+					</div>
 					<div class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
 						<UserSecurity :user="user.data.value" :class="isSelf ? 'fd:lg:col-span-3' : 'fd:lg:col-span-2'" />
 						<Card v-if="!isSelf" :title="__('Danger zone')" class="fd:border-ui-danger/40">

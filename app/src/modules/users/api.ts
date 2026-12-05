@@ -30,6 +30,8 @@ export interface User {
 	meta?: Record<string, unknown>;
 	/** The language the user reads the admin in (`context=edit`); '' follows the site. */
 	locale?: string;
+	/** Their phone in E.164 form (`context=edit`), kept in the `user_phone` meta; '' when none. */
+	phone?: string;
 }
 
 /** A role, by the slug WordPress stores and the name people read. */

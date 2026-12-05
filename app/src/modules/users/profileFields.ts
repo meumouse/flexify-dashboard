@@ -56,6 +56,56 @@ export interface UserFields {
 	completion: Completion;
 }
 
+/**
+ * A field drawn from its definition rather than written into a screen: a profile field of the site,
+ * or an address field WooCommerce and its extensions define. `type` is text because the address
+ * fields have types the profile fields do not (`radio`, `checkbox`, `hidden`).
+ */
+export interface FormFieldShape {
+	key: string;
+	label: string;
+	type: string;
+	required: boolean;
+	/** Line under the control. */
+	hint?: string;
+	placeholder: string;
+	options: FieldOption[];
+	/** How much of the form's row it takes; half when absent. */
+	width?: 'half' | 'full';
+}
+
+/**
+ * A field's value as a person reads it: the label of the chosen option rather than its value, the
+ * date in the page's language. `null` when nothing is on file, which the list shows as a dash.
+ *
+ * @param field The field.
+ * @param value Its value.
+ * @param text Words for a switch that is on and one that is off.
+ */
+export function displayValue(field: FormFieldShape, value: string | boolean | null | undefined, text: { yes: string; no: string }): string | null {
+	if (field.type === 'toggle' || field.type === 'checkbox') {
+		return value === true || value === '1' ? text.yes : text.no;
+	}
+
+	const raw = String(value ?? '').trim();
+
+	if (raw === '') {
+		return null;
+	}
+
+	if (field.options.length) {
+		return field.options.find((option) => option.value === raw)?.label ?? raw;
+	}
+
+	if (field.type === 'date') {
+		const date = new Date(`${raw}T00:00:00`);
+
+		return Number.isNaN(date.getTime()) ? raw : new Intl.DateTimeFormat(document.documentElement.lang || undefined, { dateStyle: 'medium' }).format(date);
+	}
+
+	return raw;
+}
+
 /** A field with nothing filled in, for the "Add field" dialog. */
 export function emptyField(): ProfileField {
 	return { key: '', label: '', type: 'text', required: false, hint: '', placeholder: '', options: [], customer: true };

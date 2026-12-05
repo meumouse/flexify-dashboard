@@ -13865,3 +13865,27 @@ msgstr "Escolha uma das opções."
 
 msgid "Manage fields"
 msgstr "Gerenciar campos"
+
+msgid "Personal information"
+msgstr "Informações pessoais"
+
+msgid "Edit personal information"
+msgstr "Editar informações pessoais"
+
+msgid "Update the details to keep this profile up to date."
+msgstr "Atualize os dados para manter este perfil em dia."
+
+msgid "Edit additional information"
+msgstr "Editar informações adicionais"
+
+msgid "Address updated"
+msgstr "Endereço atualizado"
+
+msgid "Enter a valid phone number, with the country code."
+msgstr "Informe um número de telefone válido, com o código do país."
+
+msgid "%s is not valid."
+msgstr "%s não é válido."
+
+msgid "This address does not exist."
+msgstr "Este endereço não existe."

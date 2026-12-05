@@ -271,6 +271,9 @@
       "%s is active": [
         "%s está ativo"
       ],
+      "%s is not valid.": [
+        "%s não é válido."
+      ],
       "%s is off": [
         "%s desligado"
       ],
@@ -800,6 +803,9 @@
       ],
       "Address line 2": [
         "Complemento"
+      ],
+      "Address updated": [
+        "Endereço atualizado"
       ],
       "Addresses": [
         "Endereços"
@@ -2448,6 +2454,9 @@
       "Edit Tag": [
         "Editar etiqueta"
       ],
+      "Edit additional information": [
+        "Editar informações adicionais"
+      ],
       "Edit attribute": [
         "Editar atributo"
       ],
@@ -2483,6 +2492,9 @@
       ],
       "Edit my profile": [
         "Editar meu perfil"
+      ],
+      "Edit personal information": [
+        "Editar informações pessoais"
       ],
       "Edit plan": [
         "Editar plano"
@@ -2639,6 +2651,9 @@
       ],
       "Enter a valid email address.": [
         "Informe um e-mail válido."
+      ],
+      "Enter a valid phone number, with the country code.": [
+        "Informe um número de telefone válido, com o código do país."
       ],
       "Enter a valid quantity.": [
         "Informe uma quantidade válida."
@@ -5358,6 +5373,9 @@
       "Person: %s": [
         "Pessoa: %s"
       ],
+      "Personal information": [
+        "Informações pessoais"
+      ],
       "Phone": [
         "Telefone"
       ],
@@ -7812,6 +7830,9 @@
       "This action is not available for this subscription.": [
         "Esta ação não está disponível para esta assinatura."
       ],
+      "This address does not exist.": [
+        "Este endereço não existe."
+      ],
       "This attribute has no values yet.": [
         "Este atributo ainda não tem valores."
       ],
@@ -8252,6 +8273,9 @@
       ],
       "Update status": [
         "Atualizar status"
+      ],
+      "Update the details to keep this profile up to date.": [
+        "Atualize os dados para manter este perfil em dia."
       ],
       "Update to %s": [
         "Atualizar para %s"

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { wp } from './support/wp';
+import { wooActive, wp } from './support/wp';
 
 /**
  * The users screen: the list in cards on a phone and a table elsewhere, a user's page stacked on top
@@ -30,7 +30,8 @@ test('the users screen renders the list, accessible and within the width', async
 });
 
 test('a user opens on top of the list, and back returns to it', async ({ page }) => {
-	await openAdmin(page, 'users.php');
+	// Another screen of the same page: the address changes and no document is requested.
+	await page.goto('/wp-admin/users.php#/');
 	await page.getByRole('link', { name: /E2E Member/ }).click();
 
 	await expect(page).toHaveURL(/#\/user\/\d+/);
@@ -77,9 +78,17 @@ test('a user can be added and then deleted, their content kept', async ({ page }
 	await expect(page.getByRole('link', { name: /fd_e2e_created/ })).toHaveCount(0);
 });
 
-test('a profile field is added, filled in on a user and removed', async ({ page }) => {
+test('a profile field is added and filled in on a user, whose address is edited too', async ({ page }, testInfo) => {
 	await openAdmin(page, 'users.php#/fields');
 	await expect(page.getByRole('heading', { name: 'Profile fields', level: 1 })).toBeVisible();
+	await expect(page.getByText('No profile fields yet').or(page.getByTestId('profile-fields'))).toBeVisible();
+
+	// A run that stopped half way left its field behind, and a key cannot be added twice.
+	if (await page.getByRole('button', { name: 'Remove “E2E Document”' }).count()) {
+		await page.getByRole('button', { name: 'Remove “E2E Document”' }).click();
+		await page.getByRole('dialog', { name: 'Remove “E2E Document”?' }).getByRole('button', { name: 'Remove', exact: true }).click();
+		await expect(page.getByText('No profile fields yet')).toBeVisible();
+	}
 
 	await page.locator(ROOT).getByRole('button', { name: 'Add field', exact: true }).first().click();
 
@@ -104,16 +113,41 @@ test('a profile field is added, filled in on a user and removed', async ({ page 
 
 	const card = page.getByTestId('user-custom-fields');
 
-	await card.getByLabel('E2E Document').fill('123.456.789-00');
-	await card.getByRole('button', { name: 'Save changes' }).click();
+	// The values are read in the card; "Edit" opens the form.
+	await card.getByRole('button', { name: 'Edit', exact: true }).click();
+
+	const form = page.getByRole('dialog', { name: 'Edit additional information' });
+
+	await form.getByLabel('E2E Document').fill('123.456.789-00');
+	await form.getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByText('User updated')).toBeVisible();
+	await expect(form).toBeHidden();
 
 	await page.reload();
-	await expect(page.getByTestId('user-custom-fields').getByLabel('E2E Document')).toHaveValue('123.456.789-00');
+	await expect(page.getByTestId('user-custom-fields')).toContainText('123.456.789-00');
+
+	// The store's addresses are edited the same way, with the fields the store has for the country.
+	const billing = page.getByTestId('user-address-billing');
+
+	if (wooActive()) {
+		const city = `Recife ${testInfo.project.name}`;
+
+		await billing.getByRole('button', { name: 'Edit', exact: true }).click();
+
+		const address = page.getByRole('dialog', { name: 'Edit billing address' });
+
+		await address.getByLabel(/city/i).fill(city);
+		await address.getByRole('button', { name: 'Save changes' }).click();
+		await expect(page.getByText('Address updated')).toBeVisible();
+		await expect(billing).toContainText(city);
+	} else {
+		// No store, no addresses.
+		await expect(billing).toHaveCount(0);
+	}
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, ROOT);
 
-	await openAdmin(page, 'users.php#/fields');
+	await page.goto('/wp-admin/users.php#/fields');
 	await page.getByRole('button', { name: 'Remove “E2E Document”' }).click();
 	await page.getByRole('dialog', { name: 'Remove “E2E Document”?' }).getByRole('button', { name: 'Remove', exact: true }).click();
 	await expect(page.getByText('No profile fields yet')).toBeVisible();
