@@ -46,7 +46,7 @@ Plano para mostrar no painel o que o [PixelYourSite](https://wordpress.org/plugi
 | Fase | Situação |
 |---|---|
 | 0 | Feito. As duas rotas respondem no site local (`summary` e `audit`); sem pixel configurado a auditoria aponta "Tags" e o resumo traz 0% rastreado. |
-| 1 | — |
+| 1 | Feito. Três widgets, registrados pelo filtro `flexify_dashboard/widgets`: compras rastreadas, envios por tag e configuração do rastreamento. Rotas conferidas com a fixture ligada. |
 | 2 | — |
 | 3 | — |
 | 4 | — |

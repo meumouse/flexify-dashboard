@@ -1,0 +1,82 @@
+import { expect, test, type Page } from '@playwright/test';
+import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
+import { wpPixelYourSite } from './support/wp';
+
+/**
+ * What the panel shows of PixelYourSite's purchase report (`Integrations\PixelYourSite`).
+ *
+ * The specs do not install the plugin: on a site without it, or in the pass without WooCommerce,
+ * the fixture answers `available: false` and everything here is skipped. With it, the fixture gives
+ * the Meta tag an ID and creates two orders: one whose thank-you page sent the Purchase and one
+ * that never did.
+ *
+ * Titles and labels are read from what the page prints, never written here: the site's language
+ * decides them.
+ */
+
+type Data = { available: boolean; tracked: number; untracked: number; pixel: string };
+
+/** A widget as the dashboard page prints it in `#fd-dashboard-widgets`. */
+type Printed = { id: string; title: string };
+
+const DASHBOARD = '#fd-dashboard-page';
+
+let data: Data;
+
+test.beforeAll(() => {
+	data = wpPixelYourSite<Data>('data', 'on');
+});
+
+test.afterAll(() => {
+	wpPixelYourSite('data', 'off');
+});
+
+test.beforeEach(async ({ page }) => {
+	test.skip(!data.available, 'PixelYourSite, or WooCommerce, is not active on this site.');
+
+	// Every test starts from the default layout, with no card hidden.
+	await page.addInitScript(() => {
+		localStorage.removeItem('flexify-dashboard:dashboard-layout:v1');
+		localStorage.removeItem('flexify-dashboard:dashboard-visibility:v2');
+	});
+});
+
+/** The card of one of the integration's widgets, by the title the page printed for it. */
+async function widgetCard(page: Page, id: string) {
+	const printed = await page.evaluate(() => JSON.parse(document.getElementById('fd-dashboard-widgets')?.textContent || '[]') as Printed[]);
+	const widget = printed.find((entry) => entry.id === id);
+
+	expect(widget, `${id} is printed`).toBeTruthy();
+
+	const card = page.locator(`${DASHBOARD} section`, { has: page.getByRole('heading', { name: widget!.title, exact: true }) });
+
+	await card.scrollIntoViewIfNeeded();
+	await expect(card.locator('[data-fd-component="declarative-widget"]'), id).toBeVisible();
+	await expect(card.locator('[data-fd-component="declarative-widget"] [data-fd-component="notice"]'), id).toHaveCount(0);
+
+	return card;
+}
+
+test('the dashboard shows the purchases tracked, where they were sent and how the tracking is set up', async ({ page }) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, '?dashboard_category=ecommerce');
+	await expect(page.locator(DASHBOARD)).toBeVisible();
+
+	// One of the fixture's two orders was tracked, so the share is a number above zero.
+	const purchases = await widgetCard(page, 'pixelyoursite-purchases');
+	await expect(purchases).toContainText(/[1-9]\d*([.,]\d+)?\s?%/);
+
+	// The tracked order went to the only tag with an ID.
+	const platforms = await widgetCard(page, 'pixelyoursite-platforms');
+	await expect(platforms.getByRole('listitem').filter({ hasText: 'Meta' })).toBeVisible();
+
+	// The Meta tag has no Conversion API token: at least one check is listed.
+	const audit = await widgetCard(page, 'pixelyoursite-audit');
+	expect(await audit.getByRole('listitem').count()).toBeGreaterThan(0);
+	await expect(audit.getByRole('listitem').filter({ hasText: 'Meta' })).toBeVisible();
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, DASHBOARD);
+	expect(errors).toEqual([]);
+});

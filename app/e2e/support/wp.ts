@@ -61,6 +61,15 @@ export function wpSubscriptions<T = Record<string, unknown>>(...args: string[]):
 	return run<T>(fixtures.replace(/fixtures\.php$/, 'subscriptions.php'), args);
 }
 
+/**
+ * Run a command of the PixelYourSite integration's fixtures (`pixelyoursite.php`): `data on|off`, `check`.
+ *
+ * @param args Command and arguments.
+ */
+export function wpPixelYourSite<T = Record<string, unknown>>(...args: string[]): T {
+	return run<T>(fixtures.replace(/fixtures\.php$/, 'pixelyoursite.php'), args);
+}
+
 function run<T>(file: string, args: string[]): T {
 	const cli = process.env.FLEXIFY_DASHBOARD_WP_CLI;
 
