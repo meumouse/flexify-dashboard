@@ -82,6 +82,11 @@ describe('what goes to the server', () => {
 		expect(fromStored({ custom_css: '&lt;style&gt; a &gt; b {}' }).custom_css).toBe('<style> a > b {}');
 	});
 
+	it('takes the sidebar as resizable on a site that never chose', () => {
+		expect(fromStored({}).sidebar_resizable).toBe(true);
+		expect(fromStored({ sidebar_resizable: false }).sidebar_resizable).toBe(false);
+	});
+
 	it('only counts a real difference as a change', () => {
 		expect(hasChanges({ a: [1, 2] }, { a: [1, 2] })).toBe(false);
 		expect(hasChanges({ a: [2, 1] }, { a: [1, 2] })).toBe(true);

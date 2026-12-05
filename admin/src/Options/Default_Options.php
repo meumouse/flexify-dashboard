@@ -63,7 +63,7 @@ class Default_Options {
             'submenu_style'                              => 'click',
             'sidebar_theme'                              => 'dark',
             'enable_admin_menu_search'                   => false,
-            'sidebar_resizable'                          => false,
+            'sidebar_resizable'                          => true,
             'hide_language_selector'                     => false,
             'use_classic_post_tables'                    => false,
             'use_modern_plugin_page'                     => false,

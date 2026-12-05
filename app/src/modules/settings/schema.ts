@@ -135,7 +135,8 @@ function decodeEntities(value: string): string {
  * The settings as the REST API returned them, ready for the screen.
  *
  * The CSS comes back with its angle brackets escaped, and an editor has to show what was written,
- * not what WordPress stored.
+ * not what WordPress stored. A site saved before the resizable sidebar existed has no value for it,
+ * and the shell takes that as on: the switch has to say the same.
  *
  * @param stored `flexify_dashboard_settings` from `GET wp/v2/settings`.
  */
@@ -144,6 +145,10 @@ export function fromStored(stored: Settings | null | undefined): Settings {
 
 	if (typeof settings.custom_css === 'string') {
 		settings.custom_css = decodeEntities(settings.custom_css);
+	}
+
+	if (typeof settings.sidebar_resizable !== 'boolean') {
+		settings.sidebar_resizable = true;
 	}
 
 	return settings;

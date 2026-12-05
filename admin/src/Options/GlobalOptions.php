@@ -215,7 +215,7 @@ class GlobalOptions {
                 ),
                 'sidebar_resizable' => array(
                     'type'    => 'boolean',
-                    'default' => false,
+                    'default' => true,
                 ),
                 'hide_language_selector' => array(
                     'type'    => 'boolean',

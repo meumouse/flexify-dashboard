@@ -89,7 +89,8 @@ const readCollapsed = (): boolean => {
 };
 
 const collapsed = ref(readCollapsed());
-const resizable = settings.sidebar_resizable === true;
+// On unless the site turned it off; a site saved before the option existed gets the default.
+const resizable = settings.sidebar_resizable !== false;
 const sidebarWidth = ref(resizable ? readSidebarWidth() : DEFAULT_WIDTH);
 // Dark unless the site chose to follow the theme; a site saved before the option existed gets the default.
 const sidebarDark = computed(() => isDark.value || settings.sidebar_theme !== 'auto');

@@ -74,7 +74,7 @@ As variáveis `--fd-accent-*`, `--fd-base-*` e `--fd-font-sans` são públicas e
 
 | Área | Implementação | Regras |
 |---|---|---|
-| Sidebar | `shell/AppSidebar.vue`, `shell/SidebarMenu.vue` | 290 px expandida / 90 px recolhida; recolhida expande ao passar o mouse (sobrepõe o conteúdo). Abaixo de `lg` vira gaveta. Com `sidebar_resizable`, a borda arrasta; com `enable_admin_menu_search`, um filtro no topo. Separador com nome vira título de grupo. O menu vem do JSON que o PHP imprime (`shell/useAdminMenu.ts`). |
+| Sidebar | `shell/AppSidebar.vue`, `shell/SidebarMenu.vue` | 290 px expandida / 90 px recolhida; recolhida expande ao passar o mouse (sobrepõe o conteúdo). Abaixo de `lg` vira gaveta. A borda arrasta, a menos que `sidebar_resizable` esteja desligada (ligada por padrão); com `enable_admin_menu_search`, um filtro no topo. Separador com nome vira título de grupo. O menu vem do JSON que o PHP imprime (`shell/useAdminMenu.ts`). |
 | Header | `shell/AppTopbar.vue`, `shell/WpToolbar.vue` | Botão para recolher a sidebar, busca (`Ctrl/⌘ K`), barra do WP desenhada a partir de `WP_Admin_Bar`, notificações, alternância claro/escuro e menu do usuário. |
 | Barra inferior | `shell/AppTabBar.vue` | No celular: os destinos principais e "Mais", acima da área segura. |
 | Barra de anúncio | `shell/AnnouncementBar.vue` | Abaixo do header, o aviso do plugin marcado como barra (`display: bar`), um por vez. |
