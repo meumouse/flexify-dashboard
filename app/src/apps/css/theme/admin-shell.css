@@ -99,3 +99,14 @@ html.fd-rounded body.is-fullscreen-mode .block-editor__container {
 #wpfooter {
   margin-left: 0;
 }
+
+/*
+ * A plugin page that hides a table for screen readers (a chart's data table, say) does it with the
+ * usual 1px box, but a table ignores `height` and `overflow`: it keeps its whole height, absolutely
+ * placed against `#wpbody`, and the document scrolls past the end of the shell into an empty band
+ * with no sidebar. Fixed, it is placed against the viewport and adds nothing to the page's scroll,
+ * and unlike `display: block` it stays a table for assistive technology.
+ */
+#wpbody table:is(.sr-only, .screen-reader-text, .visually-hidden) {
+  position: fixed;
+}
