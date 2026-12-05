@@ -116,6 +116,28 @@ return array(
 				$field( 'term_featured', 'true_false', 'Featured' ),
 			),
 		),
+		// Posts of the fixture's category only: no other post of the site meets these groups, and
+		// ticking the category in the editor is what brings them in.
+		array(
+			'key'            => 'group_fd_e2e_post',
+			'title'          => 'E2E article details',
+			'location'       => $at( 'post_category', 'category:e2e-acf-category' ),
+			'hide_on_screen' => array( 'excerpt' ),
+			'fields'         => array(
+				$field( 'post_subtitle', 'text', 'Subtitle', array( 'required' => 1 ) ),
+				$field( 'post_source', 'url', 'Source' ),
+			),
+		),
+		array(
+			'key'        => 'group_fd_e2e_post_side',
+			'title'      => 'E2E article badge',
+			'location'   => $at( 'post_category', 'category:e2e-acf-category' ),
+			'position'   => 'side',
+			'menu_order' => 1,
+			'fields'     => array(
+				$field( 'post_badge', 'select', 'Badge', array( 'choices' => array( 'new' => 'New', 'hot' => 'Hot' ), 'allow_null' => 1 ) ),
+			),
+		),
 		// Comments on the fixture's post type, and files of one type: nothing else on the site
 		// meets these groups.
 		array(

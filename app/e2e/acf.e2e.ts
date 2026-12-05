@@ -326,3 +326,56 @@ test("a file's custom fields are edited on its screen", async ({ page }) => {
 
 	expect(errors).toEqual([]);
 });
+
+test("a post's field groups follow the category ticked in the editor and are saved with the post", async ({ page }, testInfo) => {
+	const errors = collectErrors(page);
+	const title = `E2E ACF article ${testInfo.project.name}`;
+
+	// The editor in Vue is an option: `content on` turns it on, and `content off` deletes what is written here.
+	wp('content', 'on');
+
+	try {
+		await openAdmin(page, 'edit.php#/new');
+
+		const editor = page.locator('[data-fd-component="post-editor"]');
+		const details = editor.locator('[data-acf-group="group_fd_e2e_post"]');
+
+		await editor.getByRole('textbox', { name: 'Title' }).fill(title);
+		await expect(editor.getByRole('textbox', { name: 'Excerpt' })).toBeVisible();
+		await expect(details).toHaveCount(0);
+
+		// The groups are located at a category: ticking it brings them in, before anything is saved.
+		await editor.getByRole('checkbox', { name: 'E2E ACF category' }).check();
+		await expect(details).toBeVisible();
+		await expect(editor.locator('[data-acf-group="group_fd_e2e_post_side"]')).toBeVisible();
+		// And the first group hides the excerpt, as it does on the native editor.
+		await expect(editor.getByRole('textbox', { name: 'Excerpt' })).toHaveCount(0);
+
+		// The subtitle is required: the post is not created without it.
+		await page.getByRole('button', { name: 'Save draft' }).click();
+		await expect(details).toContainText('Subtitle value is required');
+		await expect(page).toHaveURL(/#\/new$/);
+
+		await details.getByLabel('Subtitle').fill('Told in three acts');
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page, '#fd-posts-page');
+		await page.getByRole('button', { name: 'Save draft' }).click();
+		await expect(page.getByText('Draft saved')).toBeVisible();
+		await expect(page).toHaveURL(/#\/edit\/\d+$/);
+
+		const id = Number(/#\/edit\/(\d+)/.exec(page.url())?.[1] ?? 0);
+
+		expect(stored('post', id, 'fd_post_subtitle')).toBe('Told in three acts');
+
+		// Opened again, the field holds what is stored; out of the category, the group leaves.
+		await page.reload();
+		await expect(details.getByLabel('Subtitle')).toHaveValue('Told in three acts');
+		await editor.getByRole('checkbox', { name: 'E2E ACF category' }).uncheck();
+		await expect(details).toHaveCount(0);
+		await expect(editor.getByRole('textbox', { name: 'Excerpt' })).toBeVisible();
+
+		expect(errors).toEqual([]);
+	} finally {
+		wp('content', 'off');
+	}
+});

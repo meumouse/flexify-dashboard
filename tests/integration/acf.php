@@ -273,6 +273,35 @@ $check( 'a file stores its fields as post meta', array( get_post_meta( $pdf, 'fd
 wp_update_post( array( 'ID' => $pdf, 'post_title' => 'Changed' ) );
 $check( 'updating the file through WordPress keeps the fields', get_post_meta( $pdf, 'fd_file_credit', true ), 'Ana' );
 
+echo "Posts\n";
+
+$marked = get_term_by( 'slug', 'e2e-acf-category', 'category' );
+$marked = $marked ? (int) $marked->term_id : (int) wp_insert_term( 'E2E ACF category', 'category' )['term_id'];
+$article = wp_insert_post( array( 'post_title' => 'FD ACF article', 'post_status' => 'draft', 'post_type' => 'post' ) );
+$as_post = array( 'object' => 'post', 'id' => $article );
+
+$check( 'a post outside the category has no group', $call( 'GET', 'acf/form', $as_post )->get_data()['groups'], array() );
+$check( 'a draft that ticked the category has them before it is saved', wp_list_pluck( $call( 'GET', 'acf/form', $as_post + array( 'context' => array( 'post_type' => 'post', 'post_terms' => array( 'category' => array( $marked ) ) ) ) )->get_data()['groups'], 'key' ), array( 'group_fd_e2e_post', 'group_fd_e2e_post_side' ) );
+
+$new_post = $call( 'GET', 'acf/form', array( 'object' => 'post', 'id' => 0, 'context' => array( 'post_type' => 'post', 'post_terms' => array( 'category' => array( $marked ) ) ) ) )->get_data();
+$check( 'and so has a post being created', array( wp_list_pluck( $new_post['groups'], 'position' ), $new_post['groups'][0]['hide_on_screen'] ), array( array( 'normal', 'side' ), array( 'excerpt' ) ) );
+$check( 'a post type that does not exist is refused', $call( 'GET', 'acf/form', array( 'object' => 'post', 'id' => 0, 'context' => array( 'post_type' => 'nope' ) ) )->get_status(), 403 );
+
+// Values of a group that is not located at the post as stored are not written.
+$call( 'POST', 'acf/values', $as_post + array( 'values' => array( 'field_fd_post_subtitle' => 'Sneaked in' ) ) );
+$check( 'a field of a group the post does not have is not written', get_post_meta( $article, 'fd_post_subtitle', true ), '' );
+
+wp_set_post_categories( $article, array( $marked ) );
+$check( 'a required field of the post is asked for', $call( 'POST', 'acf/validate', $as_post + array( 'values' => array( 'field_fd_post_subtitle' => '' ) ) )->get_status(), 422 );
+
+$call( 'POST', 'acf/values', $as_post + array( 'values' => array( 'field_fd_post_subtitle' => 'A subtitle', 'field_fd_post_badge' => 'hot' ) ) );
+$check( 'a post stores its fields as post meta', array( get_post_meta( $article, 'fd_post_subtitle', true ), get_post_meta( $article, 'fd_post_badge', true ) ), array( 'A subtitle', 'hot' ) );
+
+$rest = new WP_REST_Request( 'POST', '/wp/v2/posts/' . $article );
+$rest->set_header( 'Content-Type', 'application/json' );
+$rest->set_body( wp_json_encode( array( 'title' => 'Changed', 'status' => 'publish' ) ) );
+$check( 'saving the post through the REST API keeps the fields', array( rest_do_request( $rest )->get_status(), get_post_meta( $article, 'fd_post_subtitle', true ) ), array( 200, 'A subtitle' ) );
+
 echo "Permissions\n";
 
 wp_set_current_user( $member );

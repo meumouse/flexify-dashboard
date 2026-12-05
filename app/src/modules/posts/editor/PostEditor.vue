@@ -9,6 +9,8 @@ import { useToasts } from '@/composables/useToasts';
 import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import { errorMessage, isNotFound } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
+import { AcfSections } from '@/modules/acf/lazy';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
 import { refreshQueries } from '@/core/queries';
 import { useSessionStore } from '@/stores/session';
 import Badge from '@/ui/Badge.vue';
@@ -77,8 +79,24 @@ const newCategory = ref('');
 const categoriesQuery = useTerms('categories');
 const authorsQuery = useAuthors(() => canEditOthers);
 
+// The fields Advanced Custom Fields adds to this post. Its location rules look at what the form
+// holds, not only at what is stored: a group located at a category shows as soon as it is ticked.
+const acf = useAcfSection(() =>
+	loading.value || notFound.value || hasBlocks.value || loadError.value
+		? null
+		: { object: 'post', id: id.value, context: { post_type: 'post', post_status: form.status, post_terms: { category: form.categories } } },
+);
+/** The groups by where ACF puts them on the editor: `acf_after_title` and `normal` in the main column, `side` beside it. */
+const acfGroups = computed(() => ({
+	afterTitle: acf.groups.value.filter((group) => group.position === 'acf_after_title'),
+	normal: acf.groups.value.filter((group) => group.position !== 'acf_after_title' && group.position !== 'side'),
+	side: acf.groups.value.filter((group) => group.position === 'side'),
+}));
+/** Whether a part of the editor is shown: a field group can ask to hide it, as on the native editor. */
+const shows = (part: string) => !acf.hidden.value.has(part);
+
 const snapshot = computed(() => JSON.stringify(form));
-const isDirty = computed(() => snapshot.value !== savedSnapshot.value);
+const isDirty = computed(() => snapshot.value !== savedSnapshot.value || acf.dirty.value);
 const live = computed(() => isLive(post.value?.status ?? ''));
 /** What saving from here would drop from the post as it was written elsewhere. */
 const dropped = computed(() => (post.value ? unsupportedMarkup(post.value.flexify_editor_content ?? post.value.content.raw) : []));
@@ -165,6 +183,11 @@ async function save(status: string): Promise<void> {
 		return;
 	}
 
+	// The post is not saved while one of its custom fields is refused.
+	if (!(await acf.validate())) {
+		return;
+	}
+
 	saving.value = true;
 
 	try {
@@ -173,6 +196,10 @@ async function save(status: string): Promise<void> {
 		const created = isNew.value;
 		const data = await api.save(id.value, postPayload(form, { status, tags, saved: saved.value }));
 		const message = savedMessage(data.status);
+
+		// The custom fields go after the post, which has an id by now. A failure there is toasted
+		// by the section; the post itself is saved.
+		await acf.save(data.id);
 
 		fill(data, names, form.featured);
 		id.value = data.id;
@@ -328,13 +355,19 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 					<Card>
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField :label="__('Title')" :error="errors.title"><Input v-model="form.title" :placeholder="__('Add title')" :autofocus="isNew" /></FormField>
-							<FormField :label="__('Content')">
+							<FormField v-if="shows('the_content')" :label="__('Content')">
 								<RichText v-model="form.content" :placeholder="__('Start writing…')" min-height="24rem" />
 							</FormField>
 						</div>
 					</Card>
 
-					<Card :title="__('Excerpt')">
+					<Card v-for="group in acfGroups.afterTitle" :key="group.key" :title="group.title" data-testid="post-acf">
+						<div class="fd:flex fd:flex-col fd:gap-4">
+							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
+						</div>
+					</Card>
+
+					<Card v-if="shows('excerpt')" :title="__('Excerpt')">
 						<FormField :label="__('Excerpt')" :hint="__('A short summary, shown in lists and search results. Left empty, WordPress takes the start of the post.')">
 							<Textarea v-model="form.excerpt" :rows="3" />
 						</FormField>
@@ -349,6 +382,15 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							</FormField>
 						</div>
 					</Card>
+
+					<Card v-for="group in acfGroups.normal" :key="group.key" :title="group.title" data-testid="post-acf">
+						<div class="fd:flex fd:flex-col fd:gap-4">
+							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
+						</div>
+					</Card>
+
+					<!-- The fields of a type the panel does not draw: named, with the way to the editor that has them. -->
+					<AcfSections v-if="acf.undrawn.value.length" v-model="acf.draft.value" :groups="[]" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
 				</div>
 
 				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
@@ -358,19 +400,25 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							<FormField :label="__('Publish on')" :hint="__('Empty publishes right away; a date ahead schedules the post.')">
 								<DatePicker v-model="form.date" time />
 							</FormField>
-							<FormField v-if="canEditOthers" :label="__('Author')">
+							<FormField v-if="canEditOthers && shows('author')" :label="__('Author')">
 								<Select v-model="form.author" :options="authorsQuery.data.value ?? []" :placeholder="authorsQuery.isPending.value ? __('Loading…') : __('Unknown author')" />
 							</FormField>
-							<FormField v-if="!isNew" :label="__('Slug')" :hint="__('The part of the address that names this item.')">
+							<FormField v-if="!isNew && shows('slug')" :label="__('Slug')" :hint="__('The part of the address that names this item.')">
 								<Input v-model="form.slug" :spellcheck="false" autocapitalize="off" />
 							</FormField>
 							<FormField v-if="canPublish && canEditOthers" :label="__('Stick to the top of the blog')" inline><Switch v-model="form.sticky" /></FormField>
-							<FormField v-if="!isNew" :label="__('Allow comments')" inline><Switch v-model="form.comments" /></FormField>
+							<FormField v-if="!isNew && shows('discussion')" :label="__('Allow comments')" inline><Switch v-model="form.comments" /></FormField>
 							<p v-if="lastModified" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
 						</div>
 					</Card>
 
-					<Card :title="__('Featured image')">
+					<Card v-for="group in acfGroups.side" :key="group.key" :title="group.title" data-testid="post-acf">
+						<div class="fd:flex fd:flex-col fd:gap-4">
+							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
+						</div>
+					</Card>
+
+					<Card v-if="shows('featured_image')" :title="__('Featured image')">
 						<button
 							v-if="!form.featured"
 							type="button"
@@ -389,7 +437,7 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 						</div>
 					</Card>
 
-					<Card :title="__('Categories')">
+					<Card v-if="shows('categories')" :title="__('Categories')">
 						<FormField group :label="__('Categories')">
 							<ChoiceList v-model="form.categories" :options="categoriesQuery.data.value ?? []" :loading="categoriesQuery.isPending.value" :empty="__('No categories yet.')" />
 						</FormField>
@@ -401,7 +449,7 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 						</div>
 					</Card>
 
-					<Card :title="__('Tags')">
+					<Card v-if="shows('tags')" :title="__('Tags')">
 						<FormField :label="__('Tags')" :hint="__('Separate tags with commas.')"><Input v-model="form.tags" /></FormField>
 					</Card>
 				</div>

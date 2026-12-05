@@ -44,13 +44,39 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 	/** Labels of the fields the panel does not draw: they are edited on the classic screen. */
 	const undrawn = computed(() => (form.data.value?.undrawn ?? []).map((field) => field.label));
 
+	/** Parts of the screen the first group asks to hide (`the_content`, `excerpt`…), as on the native editor. */
+	const hidden = computed(() => new Set(form.data.value?.groups[0]?.hide_on_screen ?? []));
+
 	/** Start over from what is stored. A form that opens again calls it: the query may not have changed. */
 	function reset(): void {
 		draft.value = cloneValues(form.data.value?.values ?? {});
 		errors.value = {};
 	}
 
-	watch(() => form.data.value, reset, { immediate: true });
+	/** The object the draft was started from, and whether a save is the reason the form is read again. */
+	let startedFor = '';
+	let stored = false;
+
+	watch(
+		() => form.data.value,
+		(data) => {
+			const identity = data ? `${data.object}:${data.id}` : '';
+
+			// The same object answered again without a save in between: its context changed (a
+			// draft moved to another category) and other groups are located at it now. What was
+			// typed in the fields that are still there stays.
+			if (data && identity === startedFor && !stored) {
+				draft.value = { ...cloneValues(data.values), ...draft.value };
+
+				return;
+			}
+
+			startedFor = identity;
+			stored = false;
+			reset();
+		},
+		{ immediate: true },
+	);
 
 	/** What a save sends: every group's fields that are drawn, editable and showing. */
 	const payloadFrom = (values: AcfValues): AcfValues => groups.value.reduce<AcfValues>((all, group) => Object.assign(all, payloadOf(group.fields, values)), {});
@@ -90,12 +116,21 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 	async function save(id: number): Promise<boolean> {
 		const current = toValue(target);
 
-		return !current || !groups.value.length || run(() => saving.mutateAsync({ target: { ...current, id }, values: payload() }));
+		if (!current || !groups.value.length) {
+			return true;
+		}
+
+		const done = await run(() => saving.mutateAsync({ target: { ...current, id }, values: payload() }));
+
+		// What comes back next is what is stored now: the draft starts over from it.
+		stored = done;
+
+		return done;
 	}
 
 	const busy = computed(() => validation.isLoading.value || saving.isLoading.value);
 
-	return { groups, undrawn, draft, errors, dirty, reset, validate, save, busy };
+	return { groups, undrawn, hidden, draft, errors, dirty, reset, validate, save, busy };
 }
 
 /** What {@link useAcfSection} answers. */

@@ -68,6 +68,9 @@ export function useAcfForm(target: MaybeRefOrGetter<AcfTarget | null>) {
 	return useQuery({
 		key: () => ['acf', current.value?.object ?? '', current.value?.id ?? 0, targetQuery(current.value ?? { object: 'post', id: 0 })] as never,
 		enabled: () => active && current.value !== null,
+		// A draft whose category changed asks again: until the answer comes the form stays as it
+		// was, instead of emptying and filling again. Never the form of another object.
+		placeholderData: (previous: AcfForm | undefined) => (previous && previous.object === current.value?.object && previous.id === current.value?.id ? previous : undefined),
 		query: ({ signal }) => panel.request<AcfForm>('GET', `acf/form?${targetQuery(current.value as AcfTarget)}`, undefined, { signal }),
 	});
 }
