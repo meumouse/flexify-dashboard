@@ -301,16 +301,17 @@ function onMoreBulk(id: string): void {
 }
 
 const pageLinks = computed<DropdownItem[]>(() => [
-	{ id: 'categories', label: __('Categories'), icon: 'categories', to: '/categories' },
-	{ id: 'tags', label: __('Tags'), icon: 'tag', to: '/tags' },
-	{ id: 'brands', label: __('Brands'), icon: 'diamond', to: '/brands' },
-	{ id: 'attributes', label: __('Attributes'), icon: 'layers', to: '/attributes' },
-	{ id: 'reviews', label: __('Reviews'), icon: 'star', to: '/reviews' },
+	// Each view lives at the address WooCommerce registers for it, the one the sidebar links to.
+	{ id: 'categories', label: __('Categories'), icon: 'categories', href: woo.data.urls.product_categories },
+	{ id: 'tags', label: __('Tags'), icon: 'tag', href: woo.data.urls.product_tags },
+	{ id: 'brands', label: __('Brands'), icon: 'diamond', href: woo.data.urls.product_brands },
+	{ id: 'attributes', label: __('Attributes'), icon: 'layers', href: woo.data.urls.product_attributes },
+	{ id: 'reviews', label: __('Reviews'), icon: 'star', href: woo.data.urls.product_reviews },
 	{ id: 'stock', label: __('Stock'), icon: 'package', to: '/stock' },
-	...(woo.data.coupons_enabled !== false ? [{ id: 'coupons', label: __('Coupons'), icon: 'gift', to: '/coupons' }] : []),
+	...(woo.data.coupons_enabled !== false ? [{ id: 'coupons', label: __('Coupons'), icon: 'gift', href: woo.data.urls.coupons }] : []),
 	{ id: 'sep-1', label: '', separator: true },
-	{ id: 'import', label: __('Import products'), icon: 'arrow-out-up-square-half', to: '/import' },
-	{ id: 'export', label: __('Export products'), icon: 'arrow-in-down-square-half', to: '/export' },
+	{ id: 'import', label: __('Import products'), icon: 'arrow-out-up-square-half', href: woo.data.urls.product_import },
+	{ id: 'export', label: __('Export products'), icon: 'arrow-in-down-square-half', href: woo.data.urls.product_export },
 	{ id: 'sep-2', label: '', separator: true },
 	{ id: 'classic', label: __('Classic products screen'), icon: 'arrow-up-right', href: woo.data.urls.classic_products },
 ]);

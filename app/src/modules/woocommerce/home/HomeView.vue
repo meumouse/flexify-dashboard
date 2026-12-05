@@ -39,7 +39,7 @@ const today = useQuery<Indicator[]>({
 
 const attention = computed(() => [
 	{ label: __('Orders to fulfil'), value: counts.data.value?.orders_to_fulfill_count, href: `${woo.data.urls.orders ?? ''}#/?status=processing` },
-	{ label: __('Reviews to moderate'), value: counts.data.value?.reviews_to_moderate_count, href: `${woo.data.urls.products ?? ''}#/reviews?status=hold` },
+	{ label: __('Reviews to moderate'), value: counts.data.value?.reviews_to_moderate_count, href: `${woo.data.urls.product_reviews ?? ''}#/?status=hold` },
 	{ label: __('Products low in stock'), value: counts.data.value?.products_low_in_stock_count, href: `${woo.data.urls.products ?? ''}#/stock` },
 ]);
 

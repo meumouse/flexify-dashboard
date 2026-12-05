@@ -77,6 +77,12 @@ export const HOSTED_SCREENS: ScreenRule[] = [
 	{ name: 'design-system', file: 'admin.php', page: 'flexify-dashboard-design-system' },
 	// The store. Products and legacy orders live at edit.php, already above: the server tells them
 	// from posts. One wc-admin address is the home, analytics, customers and more, told apart by `path`.
+	// The catalog views WooCommerce registers as pages of the products menu. Categories, tags, brands
+	// and coupons live at edit-tags.php and edit.php, above, and the server names the screen there too.
+	{ name: 'products', file: 'edit.php', page: 'product_attributes' },
+	{ name: 'products', file: 'edit.php', page: 'product-reviews' },
+	{ name: 'products', file: 'edit.php', page: 'product_importer' },
+	{ name: 'products', file: 'edit.php', page: 'product_exporter' },
 	{ name: 'orders', file: 'admin.php', page: 'wc-orders' },
 	// WooCommerce Subscriptions lists its order type at its own page of the orders screen.
 	{ name: 'subscriptions', file: 'admin.php', page: 'wc-orders--shop_subscription' },

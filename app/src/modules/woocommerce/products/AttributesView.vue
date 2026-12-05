@@ -21,7 +21,6 @@ import type { Attribute, AttributeTerm } from '@/shared/woo/types';
 import SidePanel from '../components/SidePanel.vue';
 import { fetchAll, useWooApi } from '../api';
 import { useAttributes, useWooMutation, wooKeys } from '../queries';
-import { useGoBack } from '../shared/routeFilters';
 
 /**
  * Global attributes and their values.
@@ -31,7 +30,6 @@ import { useGoBack } from '../shared/routeFilters';
  */
 
 const { wc } = useWooApi();
-const goBack = useGoBack();
 const confirm = useConfirm();
 const toasts = useToasts();
 
@@ -201,7 +199,7 @@ function onAction(attribute: Attribute, id: string): void {
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="__('Attributes')" :description="__('Global attributes such as size or color can be reused across products and variations.')" back @back="goBack('/')">
+		<PageHeader :title="__('Attributes')" :description="__('Global attributes such as size or color can be reused across products and variations.')">
 			<template #actions>
 				<Button icon="plus" @click="openEditor()">{{ __('Add attribute') }}</Button>
 			</template>

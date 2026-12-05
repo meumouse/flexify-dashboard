@@ -52,7 +52,7 @@ const recommendations = useQuery<Recommendation[]>({ key: ['woo', 'marketing', '
 	<div class="fd:flex fd:flex-col fd:gap-6">
 		<Card :title="__('Channels')" :description="__('Where the store sells and advertises besides its own site.')">
 			<template #actions>
-				<Button variant="outline" icon="gift" :href="`${woo.data.urls.products ?? ''}#/coupons`">{{ __('Coupons') }}</Button>
+				<Button variant="outline" icon="gift" :href="woo.data.urls.coupons">{{ __('Coupons') }}</Button>
 			</template>
 			<Skeleton v-if="channels.isPending.value" height="6rem" />
 			<EmptyState v-else-if="!channels.data.value?.length" icon="megaphone" :title="__('No channels yet')" :description="__('Marketing extensions you install show up here.')" />

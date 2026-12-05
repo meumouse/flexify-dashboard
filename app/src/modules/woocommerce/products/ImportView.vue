@@ -18,7 +18,6 @@ import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Progress from '@/ui/Progress.vue';
 import { wooKeys } from '../queries';
-import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 
 /**
@@ -45,7 +44,6 @@ interface ImportStep {
 
 const woo = useWooStore();
 const cache = useQueryCache();
-const goBack = useGoBack();
 
 const file = ref<File | null>(null);
 const updateExisting = ref(false);
@@ -140,9 +138,9 @@ async function run(): Promise<void> {
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="__('Import products')" :description="__('Create or update products from a CSV file in WooCommerce’s format.')" back @back="goBack('/')">
+		<PageHeader :title="__('Import products')" :description="__('Create or update products from a CSV file in WooCommerce’s format.')">
 			<template #actions>
-				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.product_import">{{ __('Classic importer') }}</Button>
+				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_product_import">{{ __('Classic importer') }}</Button>
 			</template>
 		</PageHeader>
 
@@ -170,7 +168,7 @@ async function run(): Promise<void> {
 				</p>
 				<Notice v-if="unmapped.length" tone="warning" class="fd:mt-3">
 					{{ sprintf(__('These columns will be skipped: %s.'), unmapped.join(', ')) }}
-					<Link :href="woo.data.urls.product_import">{{ __('Map them in the classic importer') }}</Link>
+					<Link :href="woo.data.urls.classic_product_import">{{ __('Map them in the classic importer') }}</Link>
 				</Notice>
 			</Card>
 
@@ -183,7 +181,7 @@ async function run(): Promise<void> {
 						<DescriptionList :items="results" />
 					</template>
 					<ActionBar>
-						<Button v-if="done" variant="outline" to="/">{{ __('See the products') }}</Button>
+						<Button v-if="done" variant="outline" :href="woo.data.urls.products">{{ __('See the products') }}</Button>
 						<Button icon="arrow-out-up-square-half" :loading="busy" :disabled="!prepared" @click="run">{{ __('Run the import') }}</Button>
 					</ActionBar>
 				</div>

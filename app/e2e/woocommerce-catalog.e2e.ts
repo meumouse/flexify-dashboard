@@ -48,7 +48,7 @@ test.describe('with WooCommerce', () => {
 	test('a brand is created, and the editor saves a barcode, the brand and a custom field', async ({ page }) => {
 		const errors = collectErrors(page);
 
-		await open(page, '/brands');
+		await openAdmin(page, 'edit-tags.php?taxonomy=product_brand&post_type=product');
 		await expect(page.getByRole('heading', { name: 'Brands', level: 1 })).toBeVisible();
 		await page.getByRole('button', { name: 'Add brand' }).first().click();
 		await page.getByRole('dialog').getByLabel('Name').fill('E2E Marca');
@@ -72,9 +72,54 @@ test.describe('with WooCommerce', () => {
 		expect(errors).toEqual([]);
 	});
 
-	test('a pending review is approved and answered, and the classic reviews link lands here', async ({ page }) => {
+	test('every catalog screen WooCommerce registers an address for draws its view there', async ({ page }) => {
+		const errors = collectErrors(page);
+		const views = [
+			['edit-tags.php?taxonomy=product_cat&post_type=product', 'Product categories'],
+			['edit-tags.php?taxonomy=product_tag&post_type=product', 'Product tags'],
+			['edit-tags.php?taxonomy=product_brand&post_type=product', 'Brands'],
+			['edit.php?post_type=product&page=product_attributes', 'Attributes'],
+			['edit.php?post_type=product&page=product-reviews', 'Reviews'],
+			['edit.php?post_type=shop_coupon', 'Coupons'],
+			['edit.php?post_type=product&page=product_importer', 'Import products'],
+			['edit.php?post_type=product&page=product_exporter', 'Export products'],
+		];
+
+		for (const [address, title] of views) {
+			await openAdmin(page, address);
+			await expect(page.locator(ROOT).getByRole('heading', { name: title, level: 1 })).toBeVisible();
+			await expectNoHorizontalScroll(page);
+			// Leaving with a request in flight cancels it, and the browser logs that as an error.
+			await page.waitForLoadState('networkidle');
+		}
+
+		// WooCommerce's own script on the coupons address registers its store twice, natively too.
+		expect(errors.filter((error) => !error.includes('wc/marketing'))).toEqual([]);
+
+		// The native screen stays one argument away.
+		await openAdmin(page, 'edit-tags.php?taxonomy=product_cat&post_type=product&fd_classic=1');
+		await expect(page.locator(ROOT)).toHaveCount(0);
+	});
+
+	test('the products menu opens a view at its address without loading a document, and an old route follows', async ({ page }) => {
+		await openAdmin(page, data.paths.products);
+		await page.evaluate(() => Object.assign(window, { fdSameDocument: true }));
+		await page.locator(ROOT).getByRole('button', { name: 'More', exact: true }).first().click();
+		await page.getByRole('menuitem', { name: 'Categories' }).click();
+		await expect(page).toHaveURL(/edit-tags\.php\?taxonomy=product_cat&post_type=product/);
+		await expect(page.locator(ROOT).getByRole('heading', { name: 'Product categories', level: 1 })).toBeVisible();
+		expect(await page.evaluate(() => (window as { fdSameDocument?: boolean }).fdSameDocument)).toBe(true);
+		await expectAccessible(page, ROOT);
+
+		// A link from before the views had addresses of their own, with its filter.
+		await page.goto('about:blank');
+		await openAdmin(page, `${data.paths.products}#/reviews?status=hold`);
+		await expect(page).toHaveURL(/page=product-reviews#\/\?status=hold/);
+		await expect(page.getByRole('tab', { name: 'Pending' })).toHaveAttribute('aria-selected', 'true');
+	});
+
+	test('a pending review is approved and answered', async ({ page }) => {
 		await openAdmin(page, 'edit.php?post_type=product&page=product-reviews');
-		await expect(page).toHaveURL(/#\/reviews/);
 		await page.getByRole('tab', { name: 'Pending' }).click();
 
 		const review = page.getByRole('list', { name: 'Reviews' }).getByRole('listitem').filter({ hasText: 'E2E Leitora' });
@@ -108,14 +153,14 @@ test.describe('with WooCommerce', () => {
 	});
 
 	test('products export to a CSV file and a file imports back', async ({ page }) => {
-		await open(page, '/export');
+		await openAdmin(page, 'edit.php?post_type=product&page=product_exporter');
 
 		const download = page.waitForEvent('download');
 
 		await page.getByRole('button', { name: 'Generate CSV' }).click();
 		expect((await download).suggestedFilename()).toMatch(/\.csv$/);
 
-		await open(page, '/import');
+		await openAdmin(page, 'edit.php?post_type=product&page=product_importer');
 		await page.locator(`${ROOT} input[type=file]`).setInputFiles({
 			name: 'e2e-products.csv',
 			mimeType: 'text/csv',

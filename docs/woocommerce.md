@@ -29,14 +29,21 @@ Clientes e Analytics são rotas do app React do próprio WooCommerce: uma URL s�
 |---|---|
 | `#/` | Lista com contadores, abas de status, filtros na URL (categoria, tipo, estoque, destaque, tag e faixa de preço), colunas visíveis, variações expansíveis, edição rápida e ações em massa (status, estoque, preço, categorias, destaque, lixeira). |
 | `#/new`, `#/product/:id` | Editor de produto: geral, preços (com agendamento e custo, quando ligado), estoque (com GTIN), entrega, arquivos para download, atributos, variações, produtos vinculados (upsell, cross-sell e agrupados), avançado, imagens (biblioteca de mídia do WordPress), categorias, marcas, tags, campos personalizados e as abas de *Dados do produto* que extensões descrevem (veja [Abas de extensões no editor de produto](#abas-de-extensões-no-editor-de-produto)). Avisa sobre alterações não salvas. |
-| `#/categories` | Categorias hierárquicas. |
-| `#/tags` | Tags de produtos com exclusão em massa. |
-| `#/attributes` | Atributos globais e seus valores. |
-| `#/coupons` | Lista e editor de cupons. |
-| `#/brands` | Marcas (mesma tela das categorias, com filtro de marca na lista). |
-| `#/reviews` | Avaliações: moderação, resposta e lixeira. *Produtos → Avaliações* redireciona para cá. |
 | `#/stock` | Relatório de estoque com a quantidade editável. |
-| `#/export`, `#/import` | CSV pelas ações AJAX do WooCommerce; o upload e o mapeamento das colunas pela ação `flexify_dashboard_product_import_prepare`. |
+
+As demais telas do catálogo ficam **no endereço que o WooCommerce registra para cada uma** — o mesmo do item do menu lateral — e são a tela inteira ali (`ProductsPage::show_view()` diz qual; `productRoutes()` monta a rota):
+
+| Endereço | Tela |
+|---|---|
+| `edit-tags.php?taxonomy=product_cat&post_type=product` | Categorias hierárquicas. |
+| `edit-tags.php?taxonomy=product_tag&post_type=product` | Tags de produtos com exclusão em massa. |
+| `edit-tags.php?taxonomy=product_brand&post_type=product` | Marcas (mesma tela das categorias, com filtro de marca na lista). |
+| `edit.php?post_type=product&page=product_attributes` | Atributos globais e seus valores. |
+| `edit.php?post_type=product&page=product-reviews` | Avaliações: moderação, resposta e lixeira. |
+| `edit.php?post_type=shop_coupon` | Lista e editor de cupons. |
+| `edit.php?post_type=product&page=product_exporter`, `…product_importer` | CSV pelas ações AJAX do WooCommerce; o upload e o mapeamento das colunas pela ação `flexify_dashboard_product_import_prepare`. |
+
+A tela nativa de cada uma continua a um argumento de distância (`&fd_classic=1`), e tudo o que é ação dela (`action`, formulário, `step` do importador, `edit`/`delete` de atributo) segue nativo. As rotas antigas (`edit.php?post_type=product#/categories`, `#/reviews?status=hold`…) levam ao endereço novo, com os filtros.
 
 ### Pedidos (`entries/orders.ts`, montado em `#fd-orders-page`)
 

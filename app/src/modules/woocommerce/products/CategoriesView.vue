@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
 import { __, _n, sprintf } from '@/core/i18n';
@@ -21,7 +20,6 @@ import SidePanel from '../components/SidePanel.vue';
 import Thumb from '../components/Thumb.vue';
 import { useWooApi } from '../api';
 import { useBrands, useCategories, useWooMutation, wooKeys } from '../queries';
-import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 import { categoryTree, type CategoryNode } from './productFormat';
 
@@ -34,8 +32,6 @@ const props = withDefaults(defineProps<{ taxonomy?: 'categories' | 'brands' }>()
 
 const woo = useWooStore();
 const { wc } = useWooApi();
-const router = useRouter();
-const goBack = useGoBack();
 const confirm = useConfirm();
 const toasts = useToasts();
 
@@ -58,7 +54,7 @@ const text = computed(() =>
 				confirmMessage: __('Products of this brand will not be deleted.'),
 				empty: __('No brands found'),
 				filter: 'brand',
-				classic: woo.data.urls.product_brands,
+				classic: woo.data.urls.classic_product_brands,
 			}
 		: {
 				title: __('Product categories'),
@@ -74,7 +70,7 @@ const text = computed(() =>
 				confirmMessage: __('Products in this category will not be deleted.'),
 				empty: __('No categories found'),
 				filter: 'category',
-				classic: woo.data.urls.product_categories,
+				classic: woo.data.urls.classic_product_categories,
 			},
 );
 
@@ -142,23 +138,23 @@ async function remove(category: CategoryNode): Promise<void> {
 	toasts.success(text.value.deleted);
 }
 
-const actions = (): DropdownItem[] => [
+const actions = (category: CategoryNode): DropdownItem[] => [
 	{ id: 'edit', label: __('Edit'), icon: 'edit' },
-	{ id: 'products', label: __('View products'), icon: 'package' },
+	// A link to the products address, which is another document from here: the shell follows it.
+	{ id: 'products', label: __('View products'), icon: 'package', href: `${woo.data.urls.products ?? ''}#/?${text.value.filter}=${category.id}` },
 	{ id: 'sep', label: '', separator: true },
 	{ id: 'delete', label: __('Delete'), icon: 'trash', danger: true },
 ];
 
 function onAction(category: CategoryNode, id: string): void {
 	if (id === 'edit') openPanel(category);
-	if (id === 'products') void router.push({ path: '/', query: { [text.value.filter]: String(category.id) } });
 	if (id === 'delete') void remove(category);
 }
 </script>
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="text.title" back @back="goBack('/')">
+		<PageHeader :title="text.title">
 			<template #actions>
 				<Button variant="outline" icon="arrow-up-right" :href="text.classic">{{ __('Classic screen') }}</Button>
 				<Button icon="plus" @click="openPanel()">{{ text.add }}</Button>
@@ -182,7 +178,7 @@ function onAction(category: CategoryNode, id: string): void {
 						<span class="fd:font-medium fd:tabular-nums">{{ Number(row.count).toLocaleString() }}</span>
 					</template>
 					<template #cell-actions="{ row }">
-						<Dropdown :items="actions()" :label="sprintf(__('Actions for %s'), row.label)" sheet @select="onAction(row, $event)">
+						<Dropdown :items="actions(row)" :label="sprintf(__('Actions for %s'), row.label)" sheet @select="onAction(row, $event)">
 							<template #trigger="{ toggle, attrs }">
 								<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), row.label)" v-bind="attrs" @click="toggle" />
 							</template>

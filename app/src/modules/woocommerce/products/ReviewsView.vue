@@ -26,7 +26,7 @@ import SidePanel from '../components/SidePanel.vue';
 import { useWooApi, withQuery } from '../api';
 import { formatDate, safeHtml } from '../orders/orderFormat';
 import { useWooMutation, wooKeys, type ListPage } from '../queries';
-import { useGoBack, useRouteFilters } from '../shared/routeFilters';
+import { useRouteFilters } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 
 /**
@@ -37,7 +37,6 @@ import { useWooStore } from '../store';
 const woo = useWooStore();
 const { wc } = useWooApi();
 const wp = useNamespace('wp/v2');
-const goBack = useGoBack();
 const confirm = useConfirm();
 const toasts = useToasts();
 
@@ -119,9 +118,9 @@ async function sendReply(): Promise<void> {
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="__('Reviews')" :description="__('What customers wrote about the products.')" back @back="goBack('/')">
+		<PageHeader :title="__('Reviews')" :description="__('What customers wrote about the products.')">
 			<template #actions>
-				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.product_reviews">{{ __('Classic screen') }}</Button>
+				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_product_reviews">{{ __('Classic screen') }}</Button>
 			</template>
 		</PageHeader>
 

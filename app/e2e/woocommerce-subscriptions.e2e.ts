@@ -232,7 +232,7 @@ test.describe('with WooCommerce Subscriptions', () => {
 	});
 
 	test('a recurring coupon lasts a number of payments', async ({ page }) => {
-		await openAdmin(page, 'edit.php?post_type=product#/coupons');
+		await openAdmin(page, 'edit.php?post_type=shop_coupon');
 		await page.getByRole('button', { name: 'Add coupon' }).first().click();
 		await page.getByLabel('Coupon code').fill('e2e-assinatura');
 		await page.getByRole('dialog').getByRole('combobox', { name: 'Discount type' }).click();

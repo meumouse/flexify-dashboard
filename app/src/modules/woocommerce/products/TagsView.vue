@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
 import { htmlToText } from '@/core/html';
@@ -21,15 +20,12 @@ import SearchField from '../components/SearchField.vue';
 import SidePanel from '../components/SidePanel.vue';
 import { useWooApi } from '../api';
 import { useTags, useWooMutation, wooKeys } from '../queries';
-import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 
 /** Product tags: a paginated list, a side panel to create and edit, and bulk delete. */
 
 const woo = useWooStore();
 const { wc } = useWooApi();
-const router = useRouter();
-const goBack = useGoBack();
 const confirm = useConfirm();
 const toasts = useToasts();
 
@@ -93,16 +89,16 @@ async function remove(ids: number[]): Promise<void> {
 	selected.value = [];
 }
 
-const actions = (): DropdownItem[] => [
+const actions = (tag: Tag): DropdownItem[] => [
 	{ id: 'edit', label: __('Edit'), icon: 'edit' },
-	{ id: 'products', label: __('View products'), icon: 'package' },
+	// A link to the products address, which is another document from here: the shell follows it.
+	{ id: 'products', label: __('View products'), icon: 'package', href: `${woo.data.urls.products ?? ''}#/?tag=${tag.id}` },
 	{ id: 'sep', label: '', separator: true },
 	{ id: 'delete', label: __('Delete'), icon: 'trash', danger: true },
 ];
 
 function onAction(tag: Tag, id: string): void {
 	if (id === 'edit') openPanel(tag);
-	if (id === 'products') void router.push({ path: '/', query: { tag: String(tag.id) } });
 	if (id === 'delete') void remove([tag.id]);
 }
 
@@ -118,9 +114,9 @@ function setSearch(value: string): void {
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="__('Product tags')" back @back="goBack('/')">
+		<PageHeader :title="__('Product tags')">
 			<template #actions>
-				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.product_tags">{{ __('Classic screen') }}</Button>
+				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_product_tags">{{ __('Classic screen') }}</Button>
 				<Button icon="plus" @click="openPanel()">{{ __('Add tag') }}</Button>
 			</template>
 		</PageHeader>
@@ -156,7 +152,7 @@ function setSearch(value: string): void {
 					<span class="fd:font-medium fd:tabular-nums">{{ Number(row.count).toLocaleString() }}</span>
 				</template>
 				<template #cell-actions="{ row }">
-					<Dropdown :items="actions()" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" sheet @select="onAction(row, $event)">
+					<Dropdown :items="actions(row)" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" sheet @select="onAction(row, $event)">
 						<template #trigger="{ toggle, attrs }">
 							<IconButton icon="dots-vertical" :label="sprintf(__('Actions for %s'), htmlToText(row.name))" v-bind="attrs" @click="toggle" />
 						</template>

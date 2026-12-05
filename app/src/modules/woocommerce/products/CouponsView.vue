@@ -22,7 +22,6 @@ import SearchField from '../components/SearchField.vue';
 import SidePanel from '../components/SidePanel.vue';
 import { useWooApi } from '../api';
 import { useCoupons, useWooMutation, wooKeys } from '../queries';
-import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 import { couponCode, couponForm, couponPayload, couponState, emptyCouponForm, isPercentType, isRecurringType, type CouponForm } from './couponForm';
 
@@ -30,7 +29,6 @@ import { couponCode, couponForm, couponPayload, couponState, emptyCouponForm, is
 
 const woo = useWooStore();
 const { wc } = useWooApi();
-const goBack = useGoBack();
 const confirm = useConfirm();
 const toasts = useToasts();
 
@@ -138,9 +136,9 @@ function setSearch(value: string): void {
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="__('Coupons')" :description="__('Create discount codes for your customers.')" back @back="goBack('/')">
+		<PageHeader :title="__('Coupons')" :description="__('Create discount codes for your customers.')">
 			<template #actions>
-				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.coupons">{{ __('Classic screen') }}</Button>
+				<Button variant="outline" icon="arrow-up-right" :href="woo.data.urls.classic_coupons">{{ __('Classic screen') }}</Button>
 				<Button icon="plus" @click="openEditor()">{{ __('Add coupon') }}</Button>
 			</template>
 		</PageHeader>

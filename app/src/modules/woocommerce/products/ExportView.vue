@@ -13,7 +13,6 @@ import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Progress from '@/ui/Progress.vue';
 import { useCategories } from '../queries';
-import { useGoBack } from '../shared/routeFilters';
 import { useWooStore } from '../store';
 import { categoryOptions } from './productFormat';
 
@@ -30,7 +29,6 @@ interface ExportStep {
 }
 
 const woo = useWooStore();
-const goBack = useGoBack();
 const categoriesQuery = useCategories();
 
 const types = ref<string[]>([]);
@@ -96,7 +94,7 @@ async function run(): Promise<void> {
 
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-6 fd:@container">
-		<PageHeader :title="__('Export products')" :description="__('A CSV file with the products, in the format WooCommerce imports.')" back @back="goBack('/')" />
+		<PageHeader :title="__('Export products')" :description="__('A CSV file with the products, in the format WooCommerce imports.')" />
 
 		<Notice v-if="!woo.data.transfer" tone="warning">{{ __('You are not allowed to export products.') }}</Notice>
 		<form v-else class="fd:flex fd:flex-col fd:gap-6" novalidate @submit.prevent="run">
