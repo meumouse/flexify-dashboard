@@ -24,7 +24,9 @@ defined('ABSPATH') || exit;
  * - `GET  acf/form`     the field groups of an object, their fields and what is stored;
  * - `POST acf/validate` checks values without storing them, so a screen can refuse to save the
  *                       object while one of its fields is wrong;
- * - `POST acf/values`   checks and stores.
+ * - `POST acf/values`   checks and stores;
+ * - `GET  acf/choices`  one page of what a field that points at something else (a post, a term,
+ *                       a user) can point at, narrowed the way the field's own list is.
  *
  * A value that is not valid answers 422 with the messages by field key in `data.fields`.
  *
@@ -96,6 +98,27 @@ class ACF {
 			'args' => $target,
 		) );
 
+		register_rest_route( self::NAMESPACE, '/acf/choices', array(
+			'methods' => WP_REST_Server::READABLE,
+			'callback' => array( $this, 'get_choices' ),
+			'permission_callback' => array( $this, 'can_edit' ),
+			'args' => $target + array(
+				'field' => array(
+					'type' => 'string',
+					'required' => true,
+				),
+				'search' => array(
+					'type' => 'string',
+					'default' => '',
+				),
+				'page' => array(
+					'type' => 'integer',
+					'default' => 1,
+					'minimum' => 1,
+				),
+			),
+		) );
+
 		register_rest_route( self::NAMESPACE, '/acf/validate', array(
 			'methods' => WP_REST_Server::CREATABLE,
 			'callback' => array( $this, 'validate' ),
@@ -133,6 +156,18 @@ class ACF {
 	 */
 	public function get_form( WP_REST_Request $request ) {
 		return rest_ensure_response( Adapter::form( (string) $request['object'], (int) $request['id'], (array) $request['context'] ) );
+	}
+
+
+	/**
+	 * What a field can point at.
+	 *
+	 * @since 2.1.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_choices( WP_REST_Request $request ) {
+		return rest_ensure_response( Adapter::choices( (string) $request['object'], (int) $request['id'], (string) $request['field'], (string) $request['search'], (int) $request['page'], (array) $request['context'] ) );
 	}
 
 

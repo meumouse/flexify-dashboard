@@ -22,7 +22,33 @@ export interface AcfRule {
 	value: string;
 }
 
-/** What a field holds: text, a switch, a list of texts, or the values of a group's sub fields. */
+/** What a stored id points at: a post, a term, a user or a file. */
+export interface AcfRef {
+	/** The stored value: an id as text, or the address of an archive for a page link. */
+	value: string;
+	label: string;
+	/** A second line: the kind of post, the login, the file name. */
+	meta?: string;
+	/** Address of the file, for an image or a file field. */
+	url?: string;
+	/** Thumbnail, when the file is an image. */
+	image?: string;
+}
+
+/** What the stored ids point at, by field key. */
+export type AcfRefs = Record<string, AcfRef[]>;
+
+/** One page of what a field can point at. */
+export interface AcfChoices {
+	items: AcfChoice[];
+	/** There are more than this page holds. */
+	more: boolean;
+}
+
+/**
+ * What a field holds: text (an id included), a switch, a list of texts, or an object — the values
+ * of a group's sub fields, or the parts of a link (`title`, `url`, `target`).
+ */
 export type AcfValue = string | boolean | string[] | AcfValues | null;
 
 /** Values by field key. */
@@ -71,6 +97,8 @@ export interface AcfField {
 	/** An accordion that starts open. */
 	open?: number | boolean;
 	enable_opacity?: number | boolean;
+	/** A field that points at something else holds a list of them, not one. */
+	many?: boolean;
 }
 
 /** A field group located at the object. */
@@ -102,6 +130,8 @@ export interface AcfForm {
 	groups: AcfGroup[];
 	values: AcfValues;
 	undrawn: AcfUndrawn[];
+	/** What the stored ids point at, by field key. */
+	refs: AcfRefs;
 }
 
 /** What else decides the field groups of an object, besides its id. */
@@ -120,3 +150,9 @@ export interface AcfContext {
 
 /** Types that only arrange the form: they hold no value. */
 export const LAYOUT_TYPES = ['message', 'tab', 'accordion'];
+
+/** Types that hold the id of something else, chosen from a list the server searches. */
+export const CHOICE_TYPES = ['post_object', 'page_link', 'relationship', 'taxonomy', 'user'];
+
+/** Types that hold the id of a file of the media library. */
+export const MEDIA_TYPES = ['image', 'file'];

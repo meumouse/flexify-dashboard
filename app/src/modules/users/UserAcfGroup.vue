@@ -6,7 +6,8 @@ import { __, sprintf } from '@/core/i18n';
 import { useToasts } from '@/composables/useToasts';
 import AcfFields from '@/modules/acf/AcfFields.vue';
 import { useSaveAcf } from '@/modules/acf/api';
-import type { AcfGroup, AcfValues } from '@/modules/acf/types';
+import { provideAcfContext } from '@/modules/acf/context';
+import type { AcfGroup, AcfRefs, AcfValues } from '@/modules/acf/types';
 import { cloneValues, payloadOf, summaryOf } from '@/modules/acf/values';
 import ProfileSection from './ProfileSection.vue';
 
@@ -20,7 +21,14 @@ const props = defineProps<{
 	group: AcfGroup;
 	/** What is stored for the fields of every group of the user. */
 	values: AcfValues;
+	/** What the stored ids point at, by field key. */
+	refs?: AcfRefs;
 }>();
+
+provideAcfContext(
+	() => ({ object: 'user', id: props.userId }),
+	() => props.refs,
+);
 
 const save = useSaveAcf();
 const toasts = useToasts();
@@ -37,7 +45,7 @@ watch(open, (isOpen) => {
 	}
 });
 
-const items = computed(() => summaryOf(props.group.fields, props.values, { yes: __('Yes'), no: __('No') }));
+const items = computed(() => summaryOf(props.group.fields, props.values, { yes: __('Yes'), no: __('No') }, props.refs));
 
 async function submit(): Promise<void> {
 	errors.value = {};

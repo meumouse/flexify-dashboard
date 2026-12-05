@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { bootJson } from '@/core/boot';
 import { htmlToText } from '@/core/html';
@@ -28,12 +28,14 @@ import UserProfileForm from './UserProfileForm.vue';
 import UserSecurity from './UserSecurity.vue';
 import { useAcfForm } from '@/modules/acf/api';
 import { drawnGroups } from '@/modules/acf/values';
-import UserAcfGroup from './UserAcfGroup.vue';
 import { useUserAddresses } from './addressesApi';
 import { useRoles, useUser } from './api';
 import { useUserFields } from './fieldsApi';
 import { usersScreen } from './screen';
 import { formatDate } from './users';
+
+// The form of a field group brings a control per field type: loaded only for a user that has one.
+const UserAcfGroup = defineAsyncComponent(() => import('./UserAcfGroup.vue'));
 
 /**
  * One user's page: their profile, what they have been doing, and what they bought — each a tab,
@@ -140,7 +142,7 @@ function back(): void {
 					</Notice>
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
 					<UserCustomFields v-if="fields.data.value && (fields.data.value.fields.length || canManageFields)" :user-id="user.data.value.id" :fields="fields.data.value.fields" :can-manage="canManageFields" />
-					<UserAcfGroup v-for="group in drawnGroups(acf.data.value?.groups)" :key="group.key" :user-id="user.data.value.id" :group="group" :values="acf.data.value?.values ?? {}" />
+					<UserAcfGroup v-for="group in drawnGroups(acf.data.value?.groups)" :key="group.key" :user-id="user.data.value.id" :group="group" :values="acf.data.value?.values ?? {}" :refs="acf.data.value?.refs" />
 					<div v-if="addresses.data.value?.length" class="fd:grid fd:gap-6 fd:lg:grid-cols-2" data-testid="user-addresses">
 						<UserAddressCard v-for="address in addresses.data.value" :key="address.type" :user-id="user.data.value.id" :address="address" />
 					</div>

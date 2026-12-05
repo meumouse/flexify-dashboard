@@ -53,7 +53,26 @@ class Fields {
 		'tab',
 		'accordion',
 		'group',
+		'wysiwyg',
+		'oembed',
+		'link',
+		'image',
+		'file',
+		'post_object',
+		'page_link',
+		'relationship',
+		'taxonomy',
+		'user',
 	);
+
+	/**
+	 * Types that hold the id of something else (a file, a post, a term, a user). The form answers
+	 * the label of what is stored beside the value (`Choices::refs()`).
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const REFERENCE_TYPES = array( 'image', 'file', 'post_object', 'page_link', 'relationship', 'taxonomy', 'user' );
 
 	/**
 	 * Types that only arrange the form: they hold no value.
@@ -90,6 +109,16 @@ class Fields {
 		'tab' => array( 'placement', 'endpoint' ),
 		'accordion' => array( 'open', 'multi_expand', 'endpoint' ),
 		'group' => array( 'layout' ),
+		'wysiwyg' => array(),
+		'oembed' => array(),
+		'link' => array(),
+		'image' => array( 'mime_types' ),
+		'file' => array( 'mime_types' ),
+		'post_object' => array( 'allow_null' ),
+		'page_link' => array( 'allow_null' ),
+		'relationship' => array( 'min', 'max' ),
+		'taxonomy' => array( 'allow_null', 'taxonomy' ),
+		'user' => array( 'allow_null' ),
 	);
 
 
@@ -151,6 +180,10 @@ class Fields {
 			$described['choices'] = self::choices_of( $prepared['choices'] );
 		}
 
+		if ( in_array( $type, self::REFERENCE_TYPES, true ) ) {
+			$described['many'] = self::is_many( $prepared );
+		}
+
 		if ( 'message' === $type ) {
 			$message = (string) ( $prepared['message'] ?? '' );
 			$described['message'] = ! empty( $prepared['esc_html'] ) ? esc_html( $message ) : wp_kses_post( $message );
@@ -200,6 +233,31 @@ class Fields {
 			if ( empty( $field['drawn'] ) ) {
 				return true;
 			}
+		}
+
+		return false;
+	}
+
+
+	/**
+	 * Whether a field that points at something else holds a list of them.
+	 *
+	 * @since 2.1.0
+	 * @param array $field Field.
+	 * @return bool
+	 */
+	public static function is_many( array $field ) {
+		switch ( $field['type'] ?? '' ) {
+			case 'relationship':
+				return true;
+
+			case 'taxonomy':
+				return in_array( $field['field_type'] ?? 'checkbox', array( 'checkbox', 'multi_select' ), true );
+
+			case 'post_object':
+			case 'page_link':
+			case 'user':
+				return ! empty( $field['multiple'] );
 		}
 
 		return false;
@@ -347,6 +405,34 @@ class Fields {
 
 				return (object) $values;
 
+			case 'wysiwyg':
+				return is_string( $value ) ? $value : '';
+
+			case 'link':
+				$value = is_array( $value ) ? $value : array();
+
+				return (object) array(
+					'title' => self::text( $value['title'] ?? '' ),
+					'url' => self::text( $value['url'] ?? '' ),
+					'target' => self::text( $value['target'] ?? '' ),
+				);
+
+			case 'image':
+			case 'file':
+				// A value stored by another return format may be the whole attachment.
+				$value = is_array( $value ) ? ( $value['ID'] ?? $value['id'] ?? 0 ) : $value;
+
+				return absint( $value ) ? (string) absint( $value ) : '';
+
+			case 'post_object':
+			case 'page_link':
+			case 'relationship':
+			case 'taxonomy':
+			case 'user':
+				$list = self::strings( $value );
+
+				return self::is_many( $field ) ? $list : ( $list[0] ?? '' );
+
 			default:
 				return self::text( $value );
 		}
@@ -398,6 +484,53 @@ class Fields {
 				}
 
 				return $values;
+
+			case 'wysiwyg':
+				return is_string( $value ) ? $value : '';
+
+			case 'link':
+				$value = is_object( $value ) ? (array) $value : $value;
+				$url = is_array( $value ) ? esc_url_raw( trim( self::text( $value['url'] ?? '' ) ) ) : '';
+
+				// A link with no address is no link: ACF stores '' for it.
+				if ( '' === $url ) {
+					return '';
+				}
+
+				return array(
+					'title' => sanitize_text_field( self::text( $value['title'] ?? '' ) ),
+					'url' => $url,
+					'target' => '_blank' === ( $value['target'] ?? '' ) ? '_blank' : '',
+				);
+
+			case 'image':
+			case 'file':
+				return absint( self::text( $value ) ) ? absint( self::text( $value ) ) : '';
+
+			case 'post_object':
+			case 'page_link':
+			case 'relationship':
+			case 'taxonomy':
+			case 'user':
+				$list = array();
+
+				foreach ( self::strings( $value ) as $one ) {
+					// Only a page link holds something that is no id: the address of an archive.
+					if ( is_numeric( $one ) ) {
+						$list[] = absint( $one );
+					} elseif ( 'page_link' === $type ) {
+						$list[] = esc_url_raw( $one );
+					}
+				}
+
+				$list = array_values( array_filter( $list ) );
+
+				// Nothing chosen is '', which is what the empty control of the native form posts.
+				if ( ! $list ) {
+					return '';
+				}
+
+				return self::is_many( $field ) ? $list : $list[0];
 
 			default:
 				return self::text( $value );

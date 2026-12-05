@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue';
 import { __ } from '@/core/i18n';
-import AcfSections from '@/modules/acf/AcfSections.vue';
+import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
 import Button from '@/ui/Button.vue';
 import FormField from '@/ui/FormField.vue';

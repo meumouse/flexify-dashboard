@@ -4,7 +4,7 @@ import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
 import { htmlToText } from '@/core/html';
 import { __, _n, sprintf } from '@/core/i18n';
-import AcfSections from '@/modules/acf/AcfSections.vue';
+import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';

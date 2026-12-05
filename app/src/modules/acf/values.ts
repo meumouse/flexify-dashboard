@@ -1,5 +1,6 @@
+import { htmlToText } from '@/core/html';
 import { isShown, lookupIn } from './conditionalLogic';
-import { LAYOUT_TYPES, type AcfField, type AcfGroup, type AcfValue, type AcfValues } from './types';
+import { CHOICE_TYPES, LAYOUT_TYPES, MEDIA_TYPES, type AcfField, type AcfGroup, type AcfRefs, type AcfValue, type AcfValues } from './types';
 
 /**
  * What a form of Advanced Custom Fields sends when it is saved, and how a stored value reads when
@@ -69,8 +70,9 @@ function choiceLabel(field: AcfField, value: string): string {
  * @param field The field.
  * @param value What it holds.
  * @param words "Yes" and "No", translated.
+ * @param refs What the stored ids point at, by field key: without it an id reads as `#id`.
  */
-export function displayValue(field: AcfField, value: AcfValue | undefined, words: SummaryWords): string {
+export function displayValue(field: AcfField, value: AcfValue | undefined, words: SummaryWords, refs: AcfRefs = {}): string {
 	if (field.type === 'true_false') {
 		return value === true ? words.yes : words.no;
 	}
@@ -84,9 +86,19 @@ export function displayValue(field: AcfField, value: AcfValue | undefined, words
 
 		return (field.sub_fields ?? [])
 			.filter((sub) => !LAYOUT_TYPES.includes(sub.type))
-			.map((sub) => displayValue(sub, values[sub.key], words))
+			.map((sub) => displayValue(sub, values[sub.key], words, refs))
 			.filter(Boolean)
 			.join(', ');
+	}
+
+	if (CHOICE_TYPES.includes(field.type) || MEDIA_TYPES.includes(field.type)) {
+		const stored = Array.isArray(value) ? value : typeof value === 'string' && value !== '' ? [value] : [];
+
+		return stored.map((item) => refs[field.key]?.find((ref) => ref.value === item)?.label ?? `#${item}`).join(', ');
+	}
+
+	if (field.type === 'link') {
+		return isValues(value) ? String(value.title || value.url || '') : '';
 	}
 
 	if (Array.isArray(value)) {
@@ -99,6 +111,10 @@ export function displayValue(field: AcfField, value: AcfValue | undefined, words
 
 	if (field.choices) {
 		return choiceLabel(field, value);
+	}
+
+	if (field.type === 'wysiwyg') {
+		return htmlToText(value);
 	}
 
 	if (field.type === 'date_time_picker') {
@@ -115,13 +131,14 @@ export function displayValue(field: AcfField, value: AcfValue | undefined, words
  * @param fields Fields of the group.
  * @param values What is stored for them.
  * @param words "Yes" and "No", translated.
+ * @param refs What the stored ids point at, by field key.
  */
-export function summaryOf(fields: AcfField[], values: AcfValues, words: SummaryWords): { label: string; value: string }[] {
+export function summaryOf(fields: AcfField[], values: AcfValues, words: SummaryWords, refs: AcfRefs = {}): { label: string; value: string }[] {
 	const lookup = lookupIn(values);
 
 	return fields
 		.filter((field) => field.drawn && !LAYOUT_TYPES.includes(field.type) && isShown(field, lookup))
-		.map((field) => ({ label: field.label, value: displayValue(field, values[field.key], words) }));
+		.map((field) => ({ label: field.label, value: displayValue(field, values[field.key], words, refs) }));
 }
 
 /** A copy of the values that the form can change without touching what the query answered. */

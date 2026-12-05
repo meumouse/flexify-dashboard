@@ -180,6 +180,32 @@ describe('values', () => {
 		expect(displayValue(field('e'), '', words)).toBe('');
 	});
 
+	it('reads an id as the title of what it points at', () => {
+		const words = { yes: 'Yes', no: 'No' };
+		const refs = { post: [{ value: '7', label: 'Hello world' }], picks: [{ value: '7', label: 'Hello world' }, { value: '9', label: 'Second' }] };
+
+		expect(displayValue(field('post', 'post_object'), '7', words, refs)).toBe('Hello world');
+		expect(displayValue(field('picks', 'relationship', { many: true }), ['9', '7'], words, refs)).toBe('Second, Hello world');
+		// A title that did not come with the form: the id still says something is there.
+		expect(displayValue(field('cover', 'image'), '12', words, refs)).toBe('#12');
+		expect(displayValue(field('post', 'post_object'), '', words, refs)).toBe('');
+	});
+
+	it('reads a link by its text, formatted text without its tags', () => {
+		const words = { yes: 'Yes', no: 'No' };
+
+		expect(displayValue(field('l', 'link'), { title: 'Docs', url: 'https://example.test', target: '' }, words)).toBe('Docs');
+		expect(displayValue(field('l', 'link'), { title: '', url: 'https://example.test', target: '' }, words)).toBe('https://example.test');
+		expect(displayValue(field('l', 'link'), { title: '', url: '', target: '' }, words)).toBe('');
+		expect(displayValue(field('w', 'wysiwyg'), '<p>Hello <strong>there</strong></p>', words)).toBe('Hello there');
+	});
+
+	it('sends a link whole and a list of ids as it is', () => {
+		const link = { title: 'Docs', url: 'https://example.test', target: '_blank' };
+
+		expect(payloadOf([field('l', 'link'), field('picks', 'relationship', { many: true })], { l: link, picks: ['9', '7'] })).toEqual({ l: link, picks: ['9', '7'] });
+	});
+
 	it('summarizes a group without layout fields, hidden fields and what is not drawn', () => {
 		expect(summaryOf(fields, values, { yes: 'Yes', no: 'No' }).map((item) => item.label)).toEqual(['name', 'vip', 'locked', 'address']);
 	});

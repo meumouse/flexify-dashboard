@@ -3,6 +3,7 @@ import { useToasts } from '@/composables/useToasts';
 import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
 import { useAcfForm, useSaveAcf, useValidateAcf, type AcfTarget } from './api';
+import { provideAcfContext } from './context';
 import type { AcfValues } from './types';
 import { cloneValues, drawnGroups, payloadOf } from './values';
 
@@ -27,6 +28,9 @@ export function useAcfSection(target: MaybeRefOrGetter<AcfTarget | null>) {
 	const validation = useValidateAcf();
 	const saving = useSaveAcf();
 	const toasts = useToasts();
+
+	// The controls under the form read the titles of what is stored, and ask choices for this object.
+	provideAcfContext(target, () => form.data.value?.refs);
 
 	/** What the form holds, by field key. */
 	const draft = ref<AcfValues>({});

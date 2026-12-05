@@ -156,6 +156,10 @@ switch ( $args[0] ?? '' ) {
 		$category = is_wp_error( $category ) ? 0 : (int) $category['term_id'];
 		update_term_meta( $category, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
 
+		// What the fields that point at a post are pointed at.
+		$lead = (int) wp_insert_post( array( 'post_title' => 'E2E ACF lead post', 'post_status' => 'publish', 'post_type' => 'post' ) );
+		update_post_meta( $lead, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+
 		flexify_dashboard_e2e_acf_out(
 			array(
 				'available' => true,
@@ -163,6 +167,7 @@ switch ( $args[0] ?? '' ) {
 				'member'    => $member,
 				'editor'    => $editor,
 				'category'  => $category,
+				'lead'      => $lead,
 				'post_type' => $fixture['post_types'][0]['post_type'],
 				'taxonomy'  => $fixture['taxonomies'][0]['taxonomy'],
 			)

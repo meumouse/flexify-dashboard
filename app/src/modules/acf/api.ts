@@ -3,7 +3,7 @@ import { computed, toValue, type MaybeRefOrGetter } from 'vue';
 import { useApi } from '@/core/api';
 import { refreshQueries } from '@/core/queries';
 import { useSessionStore } from '@/stores/session';
-import type { AcfContext, AcfForm, AcfObject, AcfValues } from './types';
+import type { AcfChoices, AcfContext, AcfForm, AcfObject, AcfValues } from './types';
 
 /**
  * The fields Advanced Custom Fields adds to an object, through `flexify-dashboard/v1/acf/*`.
@@ -69,6 +69,28 @@ export function useAcfForm(target: MaybeRefOrGetter<AcfTarget | null>) {
 		key: () => ['acf', current.value?.object ?? '', current.value?.id ?? 0, targetQuery(current.value ?? { object: 'post', id: 0 })] as never,
 		enabled: () => active && current.value !== null,
 		query: ({ signal }) => panel.request<AcfForm>('GET', `acf/form?${targetQuery(current.value as AcfTarget)}`, undefined, { signal }),
+	});
+}
+
+/**
+ * One page of what a field that points at something else can point at, searched on the server
+ * with the field's own settings and the site's filters.
+ *
+ * @param target The object the form is about.
+ * @param field Key of the field.
+ * @param search What was typed; empty for the first choices.
+ * @param enabled Asked only while the control shows its list.
+ */
+export function useAcfChoices(target: MaybeRefOrGetter<AcfTarget | null>, field: MaybeRefOrGetter<string>, search: MaybeRefOrGetter<string>, enabled: () => boolean) {
+	const { panel } = useApi();
+	const current = computed(() => toValue(target));
+
+	return useQuery({
+		key: () => ['acf-choices', current.value?.object ?? '', current.value?.id ?? 0, targetQuery(current.value ?? { object: 'post', id: 0 }), toValue(field), toValue(search)] as never,
+		enabled: () => current.value !== null && enabled(),
+		staleTime: 30_000,
+		query: ({ signal }) =>
+			panel.request<AcfChoices>('GET', `acf/choices?${targetQuery(current.value as AcfTarget)}&${new URLSearchParams({ field: toValue(field), search: toValue(search) })}`, undefined, { signal }),
 	});
 }
 

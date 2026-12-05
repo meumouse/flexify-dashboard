@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue';
 import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
 import { __, _n, sprintf } from '@/core/i18n';
-import AcfSections from '@/modules/acf/AcfSections.vue';
+import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';

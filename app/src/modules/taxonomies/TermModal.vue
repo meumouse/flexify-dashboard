@@ -4,7 +4,7 @@ import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
 import { bootJson } from '@/core/boot';
 import { __ } from '@/core/i18n';
-import AcfSections from '@/modules/acf/AcfSections.vue';
+import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
 import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { parentChoices, type Term } from '@/shared/wp/termTree';

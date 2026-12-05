@@ -11,7 +11,7 @@ import { wp, wpAcf } from './support/wp';
  * edit; `data off` deletes all of it.
  */
 
-type Data = { available: boolean; member: number; editor: number; category: number; post_type: string; taxonomy: string };
+type Data = { available: boolean; member: number; editor: number; category: number; lead: number; post_type: string; taxonomy: string };
 
 let data: Data;
 
@@ -205,4 +205,57 @@ test('a new user gets the custom fields of the dialog that created them', async 
 	expect(stored('user', id, 'fd_nickname')).toBe('Newcomer');
 	// A field nobody touched is stored with its default, as the native form does.
 	expect(stored('user', id, 'fd_size')).toBe('m');
+});
+
+test('fields that point at a post, a user and an address are chosen and read back by their titles', async ({ page }, testInfo) => {
+	const errors = collectErrors(page);
+	const name = `E2E ACF genre ${testInfo.project.name}`;
+
+	await openAdmin(page, `edit-tags.php?taxonomy=${data.taxonomy}&post_type=${data.post_type}#/new`);
+
+	const dialog = page.getByRole('dialog');
+	const field = (fieldName: string) => dialog.locator(`[data-acf-field="${fieldName}"]`);
+
+	await expect(dialog.locator('[data-acf-group="group_fd_e2e_links"]')).toBeVisible();
+	// Every type of the group is drawn: nothing is sent to the classic screen.
+	await expect(dialog.getByTestId('acf-undrawn')).toHaveCount(0);
+	await dialog.getByLabel('Name').fill(name);
+
+	// A post is searched on the server and chosen from what it answers.
+	await field('fd_genre_post').getByRole('searchbox').fill('E2E ACF lead');
+	await field('fd_genre_post').getByRole('button', { name: /E2E ACF lead post/ }).click();
+	await expect(field('fd_genre_post').getByRole('list', { name: 'Lead post' })).toContainText('E2E ACF lead post');
+
+	// The owner's list holds only the role the field asks for.
+	await field('fd_genre_owner').getByRole('searchbox').fill('fd_e2e_acf');
+	await expect(field('fd_genre_owner').getByRole('button', { name: /fd_e2e_acf_editor/ })).toBeVisible();
+	await expect(field('fd_genre_owner').getByRole('button', { name: /fd_e2e_acf_member/ })).toHaveCount(0);
+	await field('fd_genre_owner').getByRole('button', { name: /fd_e2e_acf_editor/ }).click();
+
+	await field('fd_genre_site').getByRole('textbox', { name: /Address/ }).fill('https://example.test/genre');
+	await field('fd_genre_site').getByRole('textbox', { name: /Link text/ }).fill('Genre site');
+	await field('fd_genre_video').getByRole('textbox').fill('https://example.test/video');
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '#fd-taxonomies-page');
+	await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+	await expect(page.getByText('Term added')).toBeVisible();
+
+	const id = wpAcf<{ id: number }>('find', 'term', data.taxonomy, name).id;
+
+	expect(id).toBeGreaterThan(0);
+	expect(Number(stored('term', id, 'fd_genre_post'))).toBe(data.lead);
+	expect(Number(stored('term', id, 'fd_genre_owner'))).toBe(data.editor);
+	expect(stored('term', id, 'fd_genre_site')).toEqual({ title: 'Genre site', url: 'https://example.test/genre', target: '' });
+
+	// Opened again, the ids read as titles, and one can be taken out.
+	await openAdmin(page, `edit-tags.php?taxonomy=${data.taxonomy}&post_type=${data.post_type}#/term/${id}`);
+	await expect(field('fd_genre_post').getByRole('list', { name: 'Lead post' })).toContainText('E2E ACF lead post');
+	await expect(field('fd_genre_owner').getByRole('list', { name: 'Owner' })).toContainText('ACF Editor');
+	await field('fd_genre_post').getByRole('button', { name: 'Remove E2E ACF lead post' }).click();
+	await dialog.getByRole('button', { name: 'Save changes' }).click();
+	await expect(page.getByText('Term updated')).toBeVisible();
+	expect(stored('term', id, 'fd_genre_post') || '').toBe('');
+
+	expect(errors).toEqual([]);
 });

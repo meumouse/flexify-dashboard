@@ -116,6 +116,25 @@ return array(
 				$field( 'term_featured', 'true_false', 'Featured' ),
 			),
 		),
+		// The types that hold formatted text, a file, or the id of something else, on the terms of
+		// the fixture's own taxonomy so no other screen meets them.
+		array(
+			'key'      => 'group_fd_e2e_links',
+			'title'    => 'E2E genre links',
+			'location' => $at( 'taxonomy', 'fd_e2e_genre' ),
+			'fields'   => array(
+				$field( 'genre_about', 'wysiwyg', 'About' ),
+				$field( 'genre_cover', 'image', 'Cover', array( 'return_format' => 'array' ) ),
+				$field( 'genre_sheet', 'file', 'Sheet' ),
+				$field( 'genre_site', 'link', 'Site' ),
+				$field( 'genre_video', 'oembed', 'Video' ),
+				$field( 'genre_post', 'post_object', 'Lead post', array( 'post_type' => array( 'post' ), 'allow_null' => 1 ) ),
+				$field( 'genre_pages', 'page_link', 'Pages', array( 'post_type' => array( 'page' ), 'multiple' => 1, 'allow_archives' => 0 ) ),
+				$field( 'genre_picks', 'relationship', 'Picks', array( 'post_type' => array( 'post' ), 'max' => 2 ) ),
+				$field( 'genre_topics', 'taxonomy', 'Topics', array( 'taxonomy' => 'category', 'field_type' => 'multi_select' ) ),
+				$field( 'genre_owner', 'user', 'Owner', array( 'role' => array( 'editor' ), 'allow_null' => 1 ) ),
+			),
+		),
 	),
 	'post_types'   => array(
 		array(

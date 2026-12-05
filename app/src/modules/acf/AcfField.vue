@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, defineAsyncComponent } from 'vue';
 import { htmlToText } from '@/core/html';
 import { __ } from '@/core/i18n';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -15,7 +15,13 @@ import Select from '@/ui/Select.vue';
 import Slider from '@/ui/Slider.vue';
 import Switch from '@/ui/Switch.vue';
 import Textarea from '@/ui/Textarea.vue';
-import type { AcfField, AcfValue } from './types';
+import AcfChoicePicker from './AcfChoicePicker.vue';
+import AcfLink from './AcfLink.vue';
+import AcfMedia from './AcfMedia.vue';
+import { CHOICE_TYPES, MEDIA_TYPES, type AcfField, type AcfValue } from './types';
+
+// The rich text editor is most of a screen's weight, and few forms have a field of that type.
+const RichText = defineAsyncComponent(() => import('@/ui/RichText.vue'));
 
 /**
  * One field of Advanced Custom Fields, drawn with the kit: a control per type, inside a
@@ -33,7 +39,7 @@ const props = defineProps<{
 	error?: string;
 }>();
 
-const INPUT_TYPES = { text: 'text', email: 'email', url: 'url', number: 'number', time_picker: 'time' } as const;
+const INPUT_TYPES = { text: 'text', email: 'email', url: 'url', oembed: 'url', number: 'number', time_picker: 'time' } as const;
 
 const hint = computed(() => htmlToText(props.field.instructions));
 const inputType = computed(() => INPUT_TYPES[props.field.type as keyof typeof INPUT_TYPES] ?? 'text');
@@ -108,8 +114,15 @@ const isHexColor = computed(() => !Number(props.field.enable_opacity) && (text.v
 		<Segmented v-model="text" :options="options" :label="field.label" size="md" />
 	</FormField>
 
+	<FormField v-else-if="CHOICE_TYPES.includes(field.type) || MEDIA_TYPES.includes(field.type) || field.type === 'link'" group :label="field.label" :hint="hint" :error="error" :required="field.required" :data-acf-field="field.name">
+		<AcfChoicePicker v-if="CHOICE_TYPES.includes(field.type)" v-model="model" :field="field" />
+		<AcfMedia v-else-if="MEDIA_TYPES.includes(field.type)" v-model="model" :field="field" />
+		<AcfLink v-else v-model="model" :label="field.label" :disabled="field.disabled" />
+	</FormField>
+
 	<FormField v-else :label="field.label" :hint="hint" :error="error" :required="field.required" :data-acf-field="field.name">
-		<Textarea v-if="field.type === 'textarea'" v-model="text" :rows="number(field.rows) ?? 4" :maxlength="number(field.maxlength)" :placeholder="field.placeholder || undefined" :disabled="field.disabled" />
+		<RichText v-if="field.type === 'wysiwyg'" v-model="text" min-height="8rem" />
+		<Textarea v-else-if="field.type === 'textarea'" v-model="text" :rows="number(field.rows) ?? 4" :maxlength="number(field.maxlength)" :placeholder="field.placeholder || undefined" :disabled="field.disabled" />
 		<PasswordInput v-else-if="field.type === 'password'" v-model="text" autocomplete="new-password" :placeholder="field.placeholder || undefined" :disabled="field.disabled" />
 		<Slider v-else-if="field.type === 'range'" v-model="amount" :min="number(field.min) ?? 0" :max="number(field.max) ?? 100" :step="number(field.step) ?? 1" :disabled="field.disabled" />
 		<EntityPicker v-else-if="field.type === 'select' && Number(field.multiple)" v-model="list" :options="options" :disabled="field.disabled" />

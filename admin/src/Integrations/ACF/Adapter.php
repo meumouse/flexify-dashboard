@@ -98,6 +98,7 @@ class Adapter {
 		$groups = array();
 		$values = array();
 		$undrawn = array();
+		$refs = array();
 
 		foreach ( self::located_groups( $target ) as $group ) {
 			$fields = (array) acf_get_fields( $group );
@@ -119,6 +120,8 @@ class Adapter {
 				// A new object has nothing stored, and asking ACF for the values of id 0 would
 				// answer the ones of whatever the request is about.
 				$values[ $key ] = $id ? Fields::to_client( $field, acf_get_value( $target['acf_id'], $field ) ) : $visible[ $key ]['default'];
+
+				self::collect_refs( $field, $values[ $key ], $refs );
 			}
 
 			$groups[] = array(
@@ -141,7 +144,125 @@ class Adapter {
 			// An object, so an empty form does not answer `[]` where the screen reads a map.
 			'values' => (object) $values,
 			'undrawn' => $undrawn,
+			// What the stored ids point at, by field key: the form shows a title, not a number.
+			'refs' => (object) $refs,
 		);
+	}
+
+
+	/**
+	 * One page of what a field of the object can point at (posts, terms, users).
+	 *
+	 * @since 2.1.0
+	 * @param string $object One of `OBJECTS`.
+	 * @param int    $id Id of the object, or 0 for one being created.
+	 * @param string $field_key Key of the field.
+	 * @param string $search What was typed.
+	 * @param int    $page Page, from 1.
+	 * @param array  $context See `form()`.
+	 * @return array|WP_Error `items` and `more`.
+	 */
+	public static function choices( $object, $id, $field_key, $search = '', $page = 1, array $context = array() ) {
+		$target = self::target( $object, $id, $context );
+
+		if ( is_wp_error( $target ) ) {
+			return $target;
+		}
+
+		// Only a field the object's own form shows: the route is no way to list a site's posts or
+		// users through a field of somewhere else.
+		$field = self::located_field( $target, (string) $field_key );
+
+		if ( ! $field || ! in_array( $field['type'], array( 'post_object', 'page_link', 'relationship', 'taxonomy', 'user' ), true ) ) {
+			return new WP_Error( 'flexify_dashboard_acf_no_field', __( 'This field was not found.', 'flexify-dashboard' ), array( 'status' => 404 ) );
+		}
+
+		return Choices::search( $field, $target['acf_id'], (string) $search, (int) $page );
+	}
+
+
+	/**
+	 * Add what a field's stored ids point at to the list, going into a group's sub fields.
+	 *
+	 * @since 2.1.0
+	 * @param array $field Field.
+	 * @param mixed $value Its value, in the shape the panel edits.
+	 * @param array $refs List by field key, added to.
+	 * @return void
+	 */
+	private static function collect_refs( array $field, $value, array &$refs ) {
+		if ( 'group' === $field['type'] ) {
+			$value = (array) $value;
+
+			foreach ( (array) ( $field['sub_fields'] ?? array() ) as $sub_field ) {
+				if ( ! empty( $sub_field['key'] ) ) {
+					self::collect_refs( $sub_field, $value[ $sub_field['key'] ] ?? null, $refs );
+				}
+			}
+
+			return;
+		}
+
+		if ( in_array( $field['type'], Fields::REFERENCE_TYPES, true ) ) {
+			$found = Choices::refs( $field, $value );
+
+			if ( $found ) {
+				$refs[ $field['key'] ] = $found;
+			}
+		}
+	}
+
+
+	/**
+	 * A field of the groups located at an object, by key, looking inside group fields too. Null
+	 * when it is not there or the site hid it.
+	 *
+	 * @since 2.1.0
+	 * @param array  $target Answer of `target()`.
+	 * @param string $key Field key.
+	 * @return array|null
+	 */
+	private static function located_field( array $target, $key ) {
+		foreach ( self::located_groups( $target ) as $group ) {
+			$found = self::find_field( (array) acf_get_fields( $group ), $key );
+
+			if ( $found ) {
+				return $found;
+			}
+		}
+
+		return null;
+	}
+
+
+	/**
+	 * Look for a field by key in a list and in the sub fields of its groups.
+	 *
+	 * @since 2.1.0
+	 * @param array  $fields Fields.
+	 * @param string $key Field key.
+	 * @return array|null
+	 */
+	private static function find_field( array $fields, $key ) {
+		foreach ( $fields as $field ) {
+			if ( ! is_array( $field ) || ! acf_prepare_field( $field ) ) {
+				continue;
+			}
+
+			if ( ( $field['key'] ?? '' ) === $key ) {
+				return $field;
+			}
+
+			if ( 'group' === ( $field['type'] ?? '' ) ) {
+				$found = self::find_field( (array) ( $field['sub_fields'] ?? array() ), $key );
+
+				if ( $found ) {
+					return $found;
+				}
+			}
+		}
+
+		return null;
 	}
 
 
@@ -188,6 +309,13 @@ class Adapter {
 		}
 
 		$posted = self::posted_values( $target, $values );
+
+		// `acf_save_post()` stores what it is given. ACF's own REST fields and front-end form cut
+		// the markup down first for whoever may not post unfiltered HTML, and so does this.
+		if ( function_exists( 'acf_allow_unfiltered_html' ) ? ! acf_allow_unfiltered_html() : ! current_user_can( 'unfiltered_html' ) ) {
+			$posted = wp_kses_post_deep( $posted );
+		}
+
 		$errors = self::run_validation( $posted );
 
 		if ( $errors ) {

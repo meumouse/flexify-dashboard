@@ -176,6 +176,74 @@ $check( 'a term stores its fields as term meta', array( get_term_meta( $term_id,
 wp_update_term( $term_id, 'category', array( 'description' => 'Changed' ) );
 $check( 'updating the term through WordPress keeps the fields', get_term_meta( $term_id, 'fd_term_tagline', true ), 'Hello' );
 
+echo "Fields that point at something else\n";
+
+register_taxonomy( 'fd_e2e_genre', 'post' );
+
+$genre = (int) wp_insert_term( 'FD ACF genre', 'fd_e2e_genre' )['term_id'];
+$lead = wp_insert_post( array( 'post_title' => 'FD ACF lead & co', 'post_status' => 'publish', 'post_type' => 'post' ) );
+$other = wp_insert_post( array( 'post_title' => 'FD ACF other', 'post_status' => 'publish', 'post_type' => 'post' ) );
+$page = wp_insert_post( array( 'post_title' => 'FD ACF page', 'post_status' => 'publish', 'post_type' => 'page' ) );
+$image = wp_insert_attachment( array( 'post_title' => 'FD ACF cover', 'post_mime_type' => 'image/png', 'post_status' => 'inherit' ) );
+$at_genre = array( 'object' => 'term', 'id' => $genre );
+
+$links = $call( 'GET', 'acf/form', $at_genre )->get_data();
+$link_fields = array_column( $links['groups'][0]['fields'] ?? array(), null, 'key' );
+
+$check( 'every one of those types is drawn', $links['undrawn'], array() );
+$check( 'a field says whether it holds one or many', array( $link_fields['field_fd_genre_post']['many'], $link_fields['field_fd_genre_pages']['many'], $link_fields['field_fd_genre_picks']['many'], $link_fields['field_fd_genre_topics']['many'], $link_fields['field_fd_genre_owner']['many'] ), array( false, true, true, true, false ) );
+$check( 'nothing stored is an empty value of the right shape', array( ( (array) $links['values'] )['field_fd_genre_post'], ( (array) $links['values'] )['field_fd_genre_picks'], (array) ( (array) $links['values'] )['field_fd_genre_site'] ), array( '', array(), array( 'title' => '', 'url' => '', 'target' => '' ) ) );
+
+$found = $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_post', 'search' => 'FD ACF' ) )->get_data();
+$check( 'the choices of a post object are searched, with the title as text', in_array( array( 'value' => (string) $lead, 'label' => 'FD ACF lead & co' ), array_map( function ( $item ) { return array( 'value' => $item['value'], 'label' => $item['label'] ); }, $found['items'] ), true ), true );
+$check( 'and only within the post types of the field', in_array( (string) $page, wp_list_pluck( $found['items'], 'value' ), true ), false );
+
+add_filter( 'acf/fields/post_object/query', function ( $args ) use ( $other ) { $args['post__in'] = array( $other ); return $args; } );
+$check( "a site's filter on the query narrows the choices", wp_list_pluck( $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_post' ) )->get_data()['items'], 'value' ), array( (string) $other ) );
+remove_all_filters( 'acf/fields/post_object/query' );
+
+$check( 'a page link is searched too', wp_list_pluck( $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_pages', 'search' => 'FD ACF page' ) )->get_data()['items'], 'value' ), array( (string) $page ) );
+$check( 'a user field lists the roles of the field', in_array( (string) $editor, wp_list_pluck( $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_owner' ) )->get_data()['items'], 'value' ), true ) && ! in_array( (string) $member, wp_list_pluck( $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_owner' ) )->get_data()['items'], 'value' ), true ), true );
+$check( 'a taxonomy field lists its terms', in_array( (string) $term_id, wp_list_pluck( $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_topics', 'search' => 'FD ACF term' ) )->get_data()['items'], 'value' ), true ), true );
+$check( 'a field that points at nothing has no choices', $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_genre_about' ) )->get_status(), 404 );
+$check( 'nor a field of another object', $call( 'GET', 'acf/choices', $at_genre + array( 'field' => 'field_fd_nickname' ) )->get_status(), 404 );
+
+$stored = $call(
+	'POST',
+	'acf/values',
+	$at_genre + array(
+		'values' => array(
+			'field_fd_genre_about' => '<p>Hello <strong>there</strong></p>',
+			'field_fd_genre_cover' => (string) $image,
+			'field_fd_genre_site' => array( 'title' => 'Site', 'url' => 'https://example.test/a', 'target' => '_blank' ),
+			'field_fd_genre_video' => 'https://example.test/video',
+			'field_fd_genre_post' => (string) $lead,
+			'field_fd_genre_pages' => array( (string) $page ),
+			'field_fd_genre_picks' => array( (string) $other, (string) $lead ),
+			'field_fd_genre_topics' => array( (string) $term_id ),
+			'field_fd_genre_owner' => (string) $editor,
+		),
+	)
+);
+$after = (array) $stored->get_data()['values'];
+$refs = (array) $stored->get_data()['refs'];
+
+$check( 'they are stored', $stored->get_status(), 200 );
+$check( 'an id as ACF stores it', array( (int) get_term_meta( $genre, 'fd_genre_cover', true ), (int) get_term_meta( $genre, 'fd_genre_post', true ), (int) get_term_meta( $genre, 'fd_genre_owner', true ) ), array( $image, $lead, $editor ) );
+$check( 'a list in its order', array_map( 'intval', (array) get_term_meta( $genre, 'fd_genre_picks', true ) ), array( $other, $lead ) );
+$check( 'a link as its three parts', get_term_meta( $genre, 'fd_genre_site', true ), array( 'title' => 'Site', 'url' => 'https://example.test/a', 'target' => '_blank' ) );
+$check( 'and read back in the shape the panel edits', array( $after['field_fd_genre_about'], $after['field_fd_genre_cover'], $after['field_fd_genre_post'], $after['field_fd_genre_pages'], $after['field_fd_genre_picks'], $after['field_fd_genre_topics'], $after['field_fd_genre_owner'], (array) $after['field_fd_genre_site'] ), array( '<p>Hello <strong>there</strong></p>', (string) $image, (string) $lead, array( (string) $page ), array( (string) $other, (string) $lead ), array( (string) $term_id ), (string) $editor, array( 'title' => 'Site', 'url' => 'https://example.test/a', 'target' => '_blank' ) ) );
+$check( 'with the label of what each id points at', array( $refs['field_fd_genre_cover'][0]['label'], $refs['field_fd_genre_post'][0]['label'], wp_list_pluck( $refs['field_fd_genre_picks'], 'label' ), $refs['field_fd_genre_topics'][0]['label'], $refs['field_fd_genre_owner'][0]['value'] ), array( 'FD ACF cover', 'FD ACF lead & co', array( 'FD ACF other', 'FD ACF lead & co' ), 'FD ACF term', (string) $editor ) );
+
+$call( 'POST', 'acf/values', $at_genre + array( 'values' => array( 'field_fd_genre_post' => '', 'field_fd_genre_picks' => array(), 'field_fd_genre_site' => array( 'title' => 'x', 'url' => '', 'target' => '' ) ) ) );
+$check( 'emptied, they store nothing', array( get_term_meta( $genre, 'fd_genre_post', true ), get_term_meta( $genre, 'fd_genre_picks', true ), get_term_meta( $genre, 'fd_genre_site', true ) ), array( '', '', '' ) );
+
+// Whoever may not post unfiltered HTML has the markup cut down, as on ACF's own REST fields.
+add_filter( 'acf/allow_unfiltered_html', '__return_false' );
+$call( 'POST', 'acf/values', $at_genre + array( 'values' => array( 'field_fd_genre_about' => '<p>Safe</p><script>alert(1)</script>' ) ) );
+remove_filter( 'acf/allow_unfiltered_html', '__return_false' );
+$check( 'a script is cut out for whoever may not post it', get_term_meta( $genre, 'fd_genre_about', true ), '<p>Safe</p>alert(1)' );
+
 echo "Permissions\n";
 
 wp_set_current_user( $member );
