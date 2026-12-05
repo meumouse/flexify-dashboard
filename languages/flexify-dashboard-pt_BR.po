@@ -2980,11 +2980,12 @@ msgstr "Escuro"
 #: app/src/shared/settings/settings-config.js:582
 msgid ""
 "Dark keeps the sidebar dark in light mode too, so the menu stands apart "
-"from the page. Same as the admin theme follows light and dark mode."
+"from the page. Light makes it white in light mode; in dark mode it stays "
+"dark."
 msgstr ""
 "Escura mantém a sidebar escura também no modo claro, para o menu se "
-"destacar da página. Igual ao tema do admin acompanha o modo claro e o "
-"escuro."
+"destacar da página. Clara a deixa branca no modo claro; no modo escuro "
+"ela continua escura."
 
 #: app/src/shared/settings/settings-config.js:106
 msgid "Dark Logo url"
@@ -5492,9 +5493,10 @@ msgstr "Chave de licença"
 msgid "Licensed"
 msgstr "Licenciado"
 
+#: app/src/shared/settings/settings-config.js:35
 #: app/src/shared/settings/settings-config.js:44
 msgid "Light"
-msgstr "Luz"
+msgstr "Claro"
 
 #: app/src/shell/AppTopbar.vue:94
 #: app/src/shell/useGlobalSearch.ts:92
@@ -9033,10 +9035,6 @@ msgstr "Vendas por canal"
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:454
 msgid "Same as billing address"
 msgstr "Igual ao endereço de cobrança"
-
-#: app/src/shared/settings/settings-config.js:35
-msgid "Same as the admin theme"
-msgstr "Igual ao tema do admin"
 
 #: app/src/modules/media/ImageEditor.vue:36
 msgid "Saturation"

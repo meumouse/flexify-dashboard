@@ -3883,7 +3883,8 @@ msgstr ""
 #: app/src/shared/settings/settings-config.js:625
 msgid ""
 "Dark keeps the sidebar dark in light mode too, so the menu stands apart "
-"from the page. Same as the admin theme follows light and dark mode."
+"from the page. Light makes it white in light mode; in dark mode it stays "
+"dark."
 msgstr ""
 
 #: app/src/shared/settings/settings-config.js:106
@@ -7017,6 +7018,7 @@ msgstr ""
 msgid "Licensed"
 msgstr ""
 
+#: app/src/shared/settings/settings-config.js:35
 #: app/src/shared/settings/settings-config.js:44
 msgid "Light"
 msgstr ""
@@ -11448,10 +11450,6 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:454
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:503
 msgid "Same as billing address"
-msgstr ""
-
-#: app/src/shared/settings/settings-config.js:35
-msgid "Same as the admin theme"
 msgstr ""
 
 #: app/src/modules/media/ImageEditor.vue:36

@@ -2070,8 +2070,8 @@
       "Dark Logo url": [
         "URL do logotipo escuro"
       ],
-      "Dark keeps the sidebar dark in light mode too, so the menu stands apart from the page. Same as the admin theme follows light and dark mode.": [
-        "Escura mantém a sidebar escura também no modo claro, para o menu se destacar da página. Igual ao tema do admin acompanha o modo claro e o escuro."
+      "Dark keeps the sidebar dark in light mode too, so the menu stands apart from the page. Light makes it white in light mode; in dark mode it stays dark.": [
+        "Escura mantém a sidebar escura também no modo claro, para o menu se destacar da página. Clara a deixa branca no modo claro; no modo escuro ela continua escura."
       ],
       "Dark mode": [
         "Modo escuro"
@@ -3841,7 +3841,7 @@
         "Licenciado"
       ],
       "Light": [
-        "Luz"
+        "Claro"
       ],
       "Light mode": [
         "Modo claro"
@@ -6416,9 +6416,6 @@
       ],
       "Same as billing address": [
         "Igual ao endereço de cobrança"
-      ],
-      "Same as the admin theme": [
-        "Igual ao tema do admin"
       ],
       "Saturation": [
         "Saturação"

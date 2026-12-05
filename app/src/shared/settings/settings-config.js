@@ -32,7 +32,7 @@ const getSubmenuStyles = () => [
  */
 const getSidebarThemeOptions = () => [
   { value: 'dark', label: __('Dark', 'flexify-dashboard') },
-  { value: 'auto', label: __('Same as the admin theme', 'flexify-dashboard') },
+  { value: 'auto', label: __('Light', 'flexify-dashboard') },
 ];
 
 /**
@@ -623,7 +623,7 @@ export const settingsConfig = [
     type: 'select',
     label: __('Sidebar colour', 'flexify-dashboard'),
     description: __(
-      'Dark keeps the sidebar dark in light mode too, so the menu stands apart from the page. Same as the admin theme follows light and dark mode.',
+      'Dark keeps the sidebar dark in light mode too, so the menu stands apart from the page. Light makes it white in light mode; in dark mode it stays dark.',
       'flexify-dashboard'
     ),
     requiresActivation: false,
