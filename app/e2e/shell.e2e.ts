@@ -96,6 +96,15 @@ test('desktop: the sidebar navigates and collapses to a rail that is remembered'
 	await page.getByRole('button', { name: 'Toggle sidebar' }).click();
 	await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(90);
 
+	// Resting on an item widens the rail over the page, with its labels whole; the page does not move.
+	await sidebar.getByRole('link', { name: 'Media', exact: true }).hover();
+	await expect.poll(async () => (await sidebar.boundingBox())?.width).toBeGreaterThan(200);
+	await expect.poll(async () => (await page.locator('.fd-sidebar-container').boundingBox())?.width).toBe(90);
+	await page.screenshot({ path: info.outputPath('sidebar-rail-hover.png') });
+
+	await page.mouse.move(900, 500);
+	await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(90);
+
 	await page.evaluate(() => sessionStorage.setItem('fd-e2e-kept', '1'));
 	await page.reload();
 	await expect.poll(async () => (await page.locator(SIDEBAR).boundingBox())?.width).toBe(90);

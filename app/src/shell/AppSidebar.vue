@@ -108,7 +108,9 @@ function resizeByKey(event: KeyboardEvent): void {
 	<aside
 		id="fd-menu"
 		:class="[
-			'fd:relative fd:flex fd:h-full fd:max-h-full fd:flex-col fd:overflow-hidden fd:border-e fd:border-gray-200 fd:bg-white fd:dark:border-gray-800 fd:dark:bg-gray-900',
+			// shrink-0: the shell's container keeps the rail's width while the rail widens on hover, and a
+			// flex item that may shrink is squeezed back into it, cutting the labels instead of overlaying.
+			'fd:relative fd:flex fd:h-full fd:shrink-0 fd:max-h-full fd:flex-col fd:overflow-hidden fd:border-e fd:border-gray-200 fd:bg-white fd:dark:border-gray-800 fd:dark:bg-gray-900',
 			// The edge follows the pointer while it is dragged; easing it would make it lag behind.
 			!mobile && !dragging ? 'fd:motion-safe:transition-[width] fd:motion-safe:duration-300' : '',
 		]"
