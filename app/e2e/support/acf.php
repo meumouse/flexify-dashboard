@@ -166,6 +166,17 @@ switch ( $args[0] ?? '' ) {
 		$lead = (int) wp_insert_post( array( 'post_title' => 'E2E ACF lead post', 'post_status' => 'publish', 'post_type' => 'post' ) );
 		update_post_meta( $lead, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
 
+		// What the lists show in the columns of the fields marked as one: the editor (the member is the one
+		// the profile spec edits), the category and a post in it. The lead post is outside the category, so its cell stays empty.
+		$listed = (int) wp_insert_post( array( 'post_title' => 'E2E ACF listed post', 'post_status' => 'publish', 'post_type' => 'post', 'post_category' => array( $category ) ) );
+		update_post_meta( $listed, FLEXIFY_DASHBOARD_E2E_ACF_MARK, 1 );
+
+		update_field( 'field_fd_nickname', 'Columnist', 'user_' . $editor );
+		update_field( 'field_fd_tags', array( 'music', 'film' ), 'user_' . $editor );
+		update_field( 'field_fd_pin', '4321', 'user_' . $editor );
+		update_field( 'field_fd_term_tagline', 'Shelf of the week', 'term_' . $category );
+		update_field( 'field_fd_post_subtitle', 'Read in the list', $listed );
+
 		// The product category the product group is located at, where the store is there.
 		if ( taxonomy_exists( 'product_cat' ) ) {
 			$shelf = wp_insert_term( 'E2E ACF shelf', 'product_cat' );
@@ -200,6 +211,7 @@ switch ( $args[0] ?? '' ) {
 				'editor'    => $editor,
 				'category'  => $category,
 				'lead'      => $lead,
+				'listed'    => $listed,
 				'comment'   => $comment,
 				'menu'      => $menu,
 				'menu_item' => $menu_item,

@@ -103,6 +103,42 @@ test("ACF's form assets are not loaded on a screen the panel replaced", async ({
 	expect(await page.locator('script[src*="acf-input"], link[href*="acf-input"]').count()).toBe(0);
 });
 
+test('a field marked as a column is one in the list of what its group belongs to', async ({ page }, testInfo) => {
+	const errors = collectErrors(page);
+	const cells = (field: string) => page.locator(`[data-extension-column="acf-field_fd_${field}"]:visible`);
+
+	// Users: a text and a list of choices, read by their labels. A password is never a column.
+	await openAdmin(page, 'users.php');
+	await expect(cells('nickname').filter({ hasText: 'Columnist' }).first()).toBeVisible();
+	await expect(cells('tags').filter({ hasText: 'Music, Film' }).first()).toBeVisible();
+	await expect(page.locator('#fd-users-page').getByText('Badge name').locator('visible=true').first()).toBeVisible();
+	await expect(page.locator('[data-extension-column="acf-field_fd_pin"]')).toHaveCount(0);
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '#fd-users-page');
+
+	// Terms of a taxonomy the group is located on.
+	await openAdmin(page, 'edit-tags.php?taxonomy=category');
+	await expect(cells('term_tagline').filter({ hasText: 'Shelf of the week' }).first()).toBeVisible();
+	await expectNoHorizontalScroll(page);
+
+	// Posts: the group is located by category, so only the post in it has the cell filled.
+	await openAdmin(page, 'edit.php');
+
+	const list = page.locator('#fd-posts-page');
+
+	await expect(list.getByText('E2E ACF listed post').locator('visible=true').first()).toBeVisible();
+
+	// A phone's posts list keeps to the title, the status and the date, whoever added the column.
+	if (testInfo.project.name !== 'phone') {
+		await expect(list.getByText('Read in the list').locator('visible=true').first()).toBeVisible();
+		await expect(list.getByText('Subtitle', { exact: true }).locator('visible=true').first()).toBeVisible();
+	}
+
+	await expectNoHorizontalScroll(page);
+
+	expect(unexpected(errors)).toEqual([]);
+});
+
 test("a user's field group is read in a card and edited in a dialog", async ({ page }, testInfo) => {
 	const errors = collectErrors(page);
 	// One value per width: the three projects share the user.

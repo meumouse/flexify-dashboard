@@ -525,6 +525,21 @@ class Adapter {
 
 
 	/**
+	 * The keys of the field groups located on a stored object.
+	 *
+	 * @since 2.1.0
+	 * @param string $object One of `OBJECTS`.
+	 * @param int    $id Id of the object.
+	 * @return string[]
+	 */
+	public static function located_on( $object, $id ) {
+		$target = self::is_available() ? self::target( $object, $id, array() ) : null;
+
+		return is_array( $target ) ? array_values( array_filter( array_column( self::located_groups( $target ), 'key' ) ) ) : array();
+	}
+
+
+	/**
 	 * The field groups whose location rules match an object.
 	 *
 	 * @since 2.1.0

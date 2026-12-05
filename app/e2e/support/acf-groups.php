@@ -56,17 +56,18 @@ return array(
 			'location' => $at( 'user_form', 'all' ),
 			'fields'   => array(
 				$field( 'tab_basic', 'tab', 'Basics' ),
-				$field( 'nickname', 'text', 'Badge name', array( 'required' => 1, 'instructions' => 'Printed on the badge.', 'maxlength' => 20, 'wrapper' => array( 'width' => '50' ) ) ),
+				$field( 'nickname', 'text', 'Badge name', array( 'required' => 1, 'instructions' => 'Printed on the badge.', 'maxlength' => 20, 'fd_list_column' => 1, 'wrapper' => array( 'width' => '50' ) ) ),
 				$field( 'contact', 'email', 'Contact e-mail', array( 'wrapper' => array( 'width' => '50' ) ) ),
 				$field( 'site', 'url', 'Portfolio' ),
 				$field( 'bio', 'textarea', 'Short bio', array( 'rows' => 3 ) ),
 				$field( 'seats', 'number', 'Seats', array( 'min' => 1, 'max' => 10, 'default_value' => 2 ) ),
 				$field( 'level', 'range', 'Level', array( 'min' => 0, 'max' => 5, 'step' => 1 ) ),
-				$field( 'pin', 'password', 'Locker PIN' ),
+				// Marked as a column, and never one: a password is not shown in a list.
+				$field( 'pin', 'password', 'Locker PIN', array( 'fd_list_column' => 1 ) ),
 				$field( 'tab_choices', 'tab', 'Choices' ),
 				$field( 'color', 'select', 'Favourite colour', array( 'choices' => $choices, 'allow_null' => 1 ) ),
 				$field( 'colors', 'select', 'Other colours', array( 'choices' => $choices, 'multiple' => 1 ) ),
-				$field( 'tags', 'checkbox', 'Interests', array( 'choices' => array( 'music' => 'Music', 'sport' => 'Sport', 'film' => 'Film' ) ) ),
+				$field( 'tags', 'checkbox', 'Interests', array( 'choices' => array( 'music' => 'Music', 'sport' => 'Sport', 'film' => 'Film' ), 'fd_list_column' => 1 ) ),
 				$field( 'size', 'radio', 'Shirt size', array( 'choices' => array( 's' => 'Small', 'm' => 'Medium', 'l' => 'Large' ), 'default_value' => 'm' ) ),
 				$field( 'plan', 'button_group', 'Plan', array( 'choices' => array( 'free' => 'Free', 'pro' => 'Pro' ), 'default_value' => 'free' ) ),
 				$field( 'vip', 'true_false', 'VIP', array( 'message' => 'Gets the lounge', 'ui' => 1 ) ),
@@ -112,7 +113,7 @@ return array(
 			'title'    => 'E2E category details',
 			'location' => array_merge( $at( 'taxonomy', 'category' ), $at( 'taxonomy', 'product_cat' ) ),
 			'fields'   => array(
-				$field( 'term_tagline', 'text', 'Tagline', array( 'required' => 1 ) ),
+				$field( 'term_tagline', 'text', 'Tagline', array( 'required' => 1, 'fd_list_column' => 1 ) ),
 				$field( 'term_featured', 'true_false', 'Featured' ),
 			),
 		),
@@ -124,7 +125,7 @@ return array(
 			'location'       => $at( 'post_category', 'category:e2e-acf-category' ),
 			'hide_on_screen' => array( 'excerpt' ),
 			'fields'         => array(
-				$field( 'post_subtitle', 'text', 'Subtitle', array( 'required' => 1 ) ),
+				$field( 'post_subtitle', 'text', 'Subtitle', array( 'required' => 1, 'fd_list_column' => 1 ) ),
 				$field( 'post_source', 'url', 'Source' ),
 			),
 		),
@@ -144,7 +145,7 @@ return array(
 			'title'    => 'E2E product details',
 			'location' => $at( 'post_taxonomy', 'product_cat:e2e-acf-shelf' ),
 			'fields'   => array(
-				$field( 'product_origin', 'text', 'Origin', array( 'required' => 1 ) ),
+				$field( 'product_origin', 'text', 'Origin', array( 'required' => 1, 'fd_list_column' => 1 ) ),
 				$field( 'product_fragile', 'true_false', 'Fragile' ),
 			),
 		),

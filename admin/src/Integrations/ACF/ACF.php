@@ -30,6 +30,7 @@ class ACF {
 	 */
 	public function __construct() {
 		new Routes();
+		new Columns();
 
 		// Before ACF's forms, which enqueue at the default priority.
 		add_action( 'admin_enqueue_scripts', array( $this, 'keep_form_assets_off_panel_screens' ), 1 );

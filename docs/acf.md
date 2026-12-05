@@ -32,6 +32,16 @@ Não desenhados: `google_map`, `icon_picker`, os tipos do ACF PRO (`repeater`, `
 
 A lista vive em `Fields::DRAWN_TYPES`. Para desenhar um tipo novo: acrescentar ali e em `Fields::SETTINGS`, converter o valor em `to_client()` / `from_client()` e dar um controle a ele em `AcfField.vue`.
 
+## Campos como colunas das listas
+
+Um campo pode virar coluna da lista do que ele pertence — posts de qualquer tipo (produtos incluídos), usuários e termos. O ACF não tem isso: a escolha é uma configuração que a integração acrescenta a cada campo no construtor do próprio ACF, na aba **Apresentação**: "Mostrar como coluna nas listas" (`fd_list_column`). Ela é gravada com o campo, viaja no JSON do grupo, e um grupo registrado em PHP liga do mesmo jeito (`'fd_list_column' => 1`).
+
+- As colunas são registradas nos ganchos das listas nativas (`manage_users_columns`, `manage_{tipo}_posts_columns`, `manage_edit-{taxonomia}_columns`) e em mais nenhum lugar: as listas do painel já desenham o que está nesses ganchos ([mapeamento-hooks.md](mapeamento-hooks.md)), e a lista nativa de um tipo que o painel não assume mostra a mesma coluna.
+- Quais listas ganham a coluna sai das regras de localização do grupo, sem uma linha para comparar: um grupo localizado por categoria tem coluna na lista de posts. A célula só é preenchida nas linhas em que o grupo realmente vale.
+- Só campos do primeiro nível do grupo; subcampos de um `group` não viram coluna.
+- Tipos aceitos: os de `Columns::TYPES`. `password` nunca é mostrado. Escolhas aparecem pelo rótulo, relacionais pelo título, `image` como miniatura, `url` e `link` como link, e uma lista longa nomeia os três primeiros e conta o resto.
+- No celular a lista de posts mostra só título, status e data, como para qualquer coluna de plugin.
+
 ## Servidor
 
 Tudo em `admin/src/Integrations/ACF` e `admin/src/Rest/ACF.php`.
@@ -39,6 +49,7 @@ Tudo em `admin/src/Integrations/ACF` e `admin/src/Rest/ACF.php`.
 - **`Adapter`** é o único lugar que chama o ACF, e só funções documentadas. `is_available()` confere cada uma: se uma versão futura tirar alguma, a integração se desliga em vez de falhar no meio de um salvamento.
 - **`Fields`** descreve um campo para o painel e converte valores nos dois sentidos.
 - **`Choices`** busca o que um campo relacional pode apontar e resolve os títulos do que está gravado.
+- **`Columns`** oferece a configuração "coluna nas listas" de cada campo e registra as colunas nos ganchos das listas.
 - **`ACF`** liga as rotas e tira os scripts do formulário nativo das telas que o painel assumiu.
 
 ### Rotas (`flexify-dashboard/v1`)
@@ -107,7 +118,7 @@ Tudo em `app/src/modules/acf`.
 
 ## Testes
 
-- `tests/integration/acf.php` — rotas, validação, gravação e permissões de cada objeto, e que salvar o objeto pelo WordPress não apaga os campos:
+- `tests/integration/acf.php` — rotas, validação, gravação e permissões de cada objeto, as colunas das listas, e que salvar o objeto pelo WordPress não apaga os campos:
 
   ```
   wp eval-file wp-content/plugins/flexify-dashboard/tests/integration/acf.php

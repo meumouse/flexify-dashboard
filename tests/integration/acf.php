@@ -360,6 +360,56 @@ $check( 'nor writes it', $call( 'POST', 'acf/values', array( 'object' => 'user',
 $check( 'nor the fields of a term', $call( 'POST', 'acf/values', array( 'object' => 'term', 'id' => $term_id, 'values' => array( 'field_fd_term_tagline' => 'x' ) ) )->get_status(), 403 );
 wp_set_current_user( 1 );
 
+echo "Columns\n";
+
+// The hooks of the lists were registered when the first route was called (`rest_api_init`).
+$user_columns = apply_filters( 'manage_users_columns', array( 'username' => 'Username' ) );
+$user_cell = fn( $key, $id ) => apply_filters( 'manage_users_custom_column', '', $key, $id );
+
+update_field( 'field_fd_nickname', 'Column <b>name</b>', 'user_' . $member );
+update_field( 'field_fd_tags', array( 'music', 'film' ), 'user_' . $member );
+update_field( 'field_fd_pin', '4321', 'user_' . $member );
+
+$check( 'the fields marked as a column are columns of the users list, a password never', array_filter( $user_columns, fn( $key ) => 0 === strpos( $key, 'acf-' ), ARRAY_FILTER_USE_KEY ), array( 'acf-field_fd_nickname' => 'Badge name', 'acf-field_fd_tags' => 'Interests' ) );
+$check( 'a text cell is escaped', $user_cell( 'acf-field_fd_nickname', $member ), 'Column &lt;b&gt;name&lt;/b&gt;' );
+$check( 'choices read by their labels', $user_cell( 'acf-field_fd_tags', $member ), 'Music, Film' );
+$check( 'a password has no cell', $user_cell( 'acf-field_fd_pin', $member ), '' );
+$check( "another plugin's cell is left alone", apply_filters( 'manage_users_custom_column', 'theirs', 'their_column', $member ), 'theirs' );
+
+$col_category = (int) wp_insert_term( 'FD ACF columns', 'category' )['term_id'];
+$check( 'a taxonomy the group is on has the column', isset( apply_filters( 'manage_edit-category_columns', array() )['acf-field_fd_term_tagline'] ), true );
+$check( 'another taxonomy has not', isset( apply_filters( 'manage_edit-post_tag_columns', array() )['acf-field_fd_term_tagline'] ), false );
+update_field( 'field_fd_term_tagline', 'In a column', 'term_' . $col_category );
+$check( "a term's cell", apply_filters( 'manage_category_custom_column', '', 'acf-field_fd_term_tagline', $col_category ), 'In a column' );
+
+$post_columns = apply_filters( 'manage_post_posts_columns', array( 'title' => 'Title', 'date' => 'Date' ) );
+$check( 'a group located by category has its column in the posts list, before the date', array_keys( $post_columns ), array( 'title', 'acf-field_fd_post_subtitle', 'date' ) );
+$check( 'and not in the pages list', isset( apply_filters( 'manage_page_posts_columns', array() )['acf-field_fd_post_subtitle'] ), false );
+
+$post_cell = function ( $id ) {
+	ob_start();
+	do_action( 'manage_post_posts_custom_column', 'acf-field_fd_post_subtitle', $id );
+
+	return ob_get_clean();
+};
+$acf_category = get_term_by( 'slug', 'e2e-acf-category', 'category' );
+$acf_category = $acf_category ? (int) $acf_category->term_id : (int) wp_insert_term( 'E2E ACF category', 'category', array( 'slug' => 'e2e-acf-category' ) )['term_id'];
+$inside = (int) wp_insert_post( array( 'post_title' => 'FD ACF inside', 'post_status' => 'publish', 'post_category' => array( $acf_category ) ) );
+$outside = (int) wp_insert_post( array( 'post_title' => 'FD ACF outside', 'post_status' => 'publish' ) );
+update_field( 'field_fd_post_subtitle', 'Shown', $inside );
+update_field( 'field_fd_post_subtitle', 'Hidden', $outside );
+$check( 'a post in the category has the cell', $post_cell( $inside ), 'Shown' );
+$check( 'a post the group is not located on has none, whatever is stored', $post_cell( $outside ), '' );
+
+use MeuMouse\Flexify_Dashboard\Integrations\ACF\Columns;
+
+$check( 'a switch reads as yes or no', Columns::cell( array( 'type' => 'true_false' ), 1 ), 'Yes' );
+$check( 'an address is a link without its scheme', Columns::cell( array( 'type' => 'url' ), 'https://example.test/a' ), '<a href="https://example.test/a" target="_blank" rel="noopener noreferrer">example.test/a</a>' );
+$check( 'a date is shown in the format of the field', Columns::cell( array( 'type' => 'date_picker', 'display_format' => 'd/m/Y' ), '20261205' ), '05/12/2026' );
+$check( 'a long list names a few and counts the rest', Columns::cell( array( 'type' => 'checkbox', 'choices' => array() ), array( 'a', 'b', 'c', 'd', 'e' ) ), 'a, b, c and 2 more' );
+$check( 'a user is read by name', Columns::cell( array( 'type' => 'user' ), $editor ), get_userdata( $editor )->display_name );
+$check( 'nothing stored is an empty cell', Columns::cell( array( 'type' => 'text' ), '' ), '' );
+
 echo "Whose callbacks\n";
 
 $check( 'a hook nobody is on has no foreign callback', ACF::has_foreign_callbacks( 'acf_fd_test_hook' ), false );

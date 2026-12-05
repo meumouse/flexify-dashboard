@@ -14210,6 +14210,19 @@ msgstr "Eventos do WooCommerce"
 msgid "#%s (not found)"
 msgstr "#%s (não encontrado)"
 
+#: admin/src/Integrations/ACF/Columns.php
+msgid "Show as a column in lists"
+msgstr "Mostrar como coluna nas listas"
+
+#: admin/src/Integrations/ACF/Columns.php
+msgid "Adds a column with this field to the list of posts, users or terms the field group belongs to. Fields inside a group field are not shown."
+msgstr "Adiciona uma coluna com este campo à lista de posts, usuários ou termos a que o grupo de campos pertence. Campos dentro de um campo de grupo não são mostrados."
+
+#. translators: 1: a few names, separated by commas; 2: how many more there are
+#: admin/src/Integrations/ACF/Columns.php
+msgid "%1$s and %2$d more"
+msgstr "%1$s e mais %2$d"
+
 #: app/src/modules/acf/AcfChoicePicker.vue
 msgid "Choices"
 msgstr "Opções"
