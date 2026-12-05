@@ -175,7 +175,8 @@ test.describe('with WooCommerce', () => {
 
 		await expect(page.getByRole('heading', { name: 'Product categories' })).toBeVisible();
 		await expectNoHorizontalScroll(page);
-		await page.getByRole('button', { name: 'Back', exact: true }).first().click();
+		// The view is a screen at its own address, with no back button of its own: the way back is the browser's.
+		await page.goBack();
 
 		await expect(page).toHaveURL(/status=publish/);
 		await expect(page.getByRole('tab', { name: /^Published/ })).toHaveAttribute('aria-selected', 'true');
