@@ -10,6 +10,8 @@ export const routes: RouteRecordRaw[] = [
 	// The list with the "Add user" dialog open: where `user-new.php` lands.
 	{ path: '/new', name: 'new', component: UsersList },
 	{ path: '/user/:id', component: () => import('./UserDetails.vue') },
+	// Which fields a profile has: a setting of the site, kept next to the people it describes.
+	{ path: '/fields', component: () => import('./ProfileFieldsManager.vue') },
 	{ path: '/:pathMatch(.*)*', redirect: '/' },
 ];
 

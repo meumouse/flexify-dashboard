@@ -76,3 +76,45 @@ test('a user can be added and then deleted, their content kept', async ({ page }
 	await expect(page.getByRole('heading', { name: 'Users', level: 1 })).toBeVisible();
 	await expect(page.getByRole('link', { name: /fd_e2e_created/ })).toHaveCount(0);
 });
+
+test('a profile field is added, filled in on a user and removed', async ({ page }) => {
+	await openAdmin(page, 'users.php#/fields');
+	await expect(page.getByRole('heading', { name: 'Profile fields', level: 1 })).toBeVisible();
+
+	await page.locator(ROOT).getByRole('button', { name: 'Add field', exact: true }).first().click();
+
+	const dialog = page.getByRole('dialog', { name: 'Add field' });
+
+	await dialog.getByLabel('Label').fill('E2E Document');
+	// The key is made from the label; the values are stored under it.
+	await expect(dialog.getByLabel('Key')).toHaveValue('e2e_document');
+	await dialog.getByRole('button', { name: 'Add field' }).click();
+
+	const row = page.getByTestId('profile-fields').getByRole('listitem').filter({ hasText: 'e2e_document' });
+
+	await expect(row).toBeVisible();
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
+
+	await openAdmin(page, 'users.php');
+	await page.getByRole('link', { name: /E2E Member/ }).click();
+
+	// The ring is the profile's completion, counted on the server.
+	await expect(page.getByTestId('profile-completion').getByRole('progressbar', { name: 'Profile completeness' })).toBeVisible();
+
+	const card = page.getByTestId('user-custom-fields');
+
+	await card.getByLabel('E2E Document').fill('123.456.789-00');
+	await card.getByRole('button', { name: 'Save changes' }).click();
+	await expect(page.getByText('User updated')).toBeVisible();
+
+	await page.reload();
+	await expect(page.getByTestId('user-custom-fields').getByLabel('E2E Document')).toHaveValue('123.456.789-00');
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
+
+	await openAdmin(page, 'users.php#/fields');
+	await page.getByRole('button', { name: 'Remove “E2E Document”' }).click();
+	await page.getByRole('dialog', { name: 'Remove “E2E Document”?' }).getByRole('button', { name: 'Remove', exact: true }).click();
+	await expect(page.getByText('No profile fields yet')).toBeVisible();
+});

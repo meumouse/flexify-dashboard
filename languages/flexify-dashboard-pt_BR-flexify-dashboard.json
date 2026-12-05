@@ -417,6 +417,12 @@
       "A font file I upload": [
         "Um arquivo de fonte que eu envio"
       ],
+      "A line under the field, to say what goes in it.": [
+        "Uma linha abaixo do campo, para dizer o que vai nele."
+      ],
+      "A list needs at least one option.": [
+        "Uma lista precisa de pelo menos uma opção."
+      ],
       "A menu replaces the one WordPress builds, for the people it is meant for.": [
         "Um menu substitui o que o WordPress monta, para as pessoas a quem se destina."
       ],
@@ -678,6 +684,9 @@
       "Add fee": [
         "Adicionar taxa"
       ],
+      "Add field": [
+        "Adicionar campo"
+      ],
       "Add file": [
         "Adicionar arquivo"
       ],
@@ -768,6 +777,9 @@
       "Add webhook": [
         "Adicionar webhook"
       ],
+      "Add what the site needs to know about its users: a document number, a birth date, a company.": [
+        "Adicione o que o site precisa saber sobre seus usuários: um documento, uma data de nascimento, uma empresa."
+      ],
       "Add zone": [
         "Adicionar zona"
       ],
@@ -776,6 +788,9 @@
       ],
       "Added to cart": [
         "Adicionado ao carrinho"
+      ],
+      "Additional information": [
+        "Informações adicionais"
       ],
       "Address": [
         "Endereço"
@@ -980,6 +995,9 @@
       ],
       "Another account already uses this number.": [
         "Outra conta já usa este número."
+      ],
+      "Another field already uses this key.": [
+        "Outro campo já usa esta chave."
       ],
       "Any": [
         "Qualquer"
@@ -1437,6 +1455,9 @@
       "Check the dates of the schedule.": [
         "Confira as datas do cronograma."
       ],
+      "Check the highlighted fields.": [
+        "Confira os campos destacados."
+      ],
       "Check the stock": [
         "Conferir o estoque"
       ],
@@ -1529,6 +1550,9 @@
       ],
       "Choose from whether the submenu opens on click or hover.": [
         "Escolha se o submenu será aberto ao clicar ou ao passar o cursor sobre ele."
+      ],
+      "Choose one of the options.": [
+        "Escolha uma das opções."
       ],
       "Choose roles or usersnames to disable the theme for.": [
         "Selecione as funções ou nomes de usuário para os quais deseja desativar o tema."
@@ -1703,6 +1727,9 @@
       ],
       "Complete": [
         "Concluídas"
+      ],
+      "Complete your profile": [
+        "Complete seu perfil"
       ],
       "Completed": [
         "Concluído"
@@ -2436,6 +2463,9 @@
       "Edit coupon": [
         "Editar cupom"
       ],
+      "Edit field": [
+        "Editar campo"
+      ],
       "Edit files": [
         "Editar arquivos"
       ],
@@ -2477,6 +2507,9 @@
       ],
       "Edit webhook": [
         "Editar webhook"
+      ],
+      "Edit “%s”": [
+        "Editar “%s”"
       ],
       "Email": [
         "E-mail"
@@ -2580,6 +2613,9 @@
       "Enter a licence key.": [
         "Informe uma chave de licença."
       ],
+      "Enter a number.": [
+        "Informe um número."
+      ],
       "Enter a price greater than zero.": [
         "Informe um preço maior que zero."
       ],
@@ -2592,7 +2628,16 @@
       "Enter a valid WhatsApp number.": [
         "Informe um número de WhatsApp válido."
       ],
+      "Enter a valid address.": [
+        "Informe um endereço válido."
+      ],
+      "Enter a valid date.": [
+        "Informe uma data válida."
+      ],
       "Enter a valid e-mail address.": [
+        "Informe um e-mail válido."
+      ],
+      "Enter a valid email address.": [
         "Informe um e-mail válido."
       ],
       "Enter a valid quantity.": [
@@ -2823,6 +2868,18 @@
       "Fictitious analytics data successfully generated for %d months.": [
         "Dados analíticos fictícios gerados com sucesso durante %d meses."
       ],
+      "Field added": [
+        "Campo adicionado"
+      ],
+      "Field removed": [
+        "Campo removido"
+      ],
+      "Field updated": [
+        "Campo atualizado"
+      ],
+      "Fields added to every user’s profile, in the order they are shown.": [
+        "Campos adicionados ao perfil de todos os usuários, na ordem em que aparecem."
+      ],
       "Fields that extensions keep on products.": [
         "Campos que extensões guardam nos produtos."
       ],
@@ -2876,6 +2933,9 @@
       ],
       "Files uploaded": [
         "Arquivos enviados"
+      ],
+      "Filled in by the user": [
+        "Preenchido pelo usuário"
       ],
       "Filter": [
         "Filtrar"
@@ -3063,6 +3123,9 @@
       "Give every fee a name.": [
         "Dê um nome a cada taxa."
       ],
+      "Give the field a label.": [
+        "Dê um rótulo ao campo."
+      ],
       "Give the webhook a name.": [
         "Dê um nome ao webhook."
       ],
@@ -3203,6 +3266,9 @@
       ],
       "Highlights": [
         "Destaques"
+      ],
+      "Hint": [
+        "Dica"
       ],
       "Historical data": [
         "Dados históricos"
@@ -3783,6 +3849,9 @@
       "List": [
         "Lista"
       ],
+      "List of options": [
+        "Lista de opções"
+      ],
       "List settings": [
         "Configurações da lista"
       ],
@@ -3875,6 +3944,9 @@
       ],
       "Logs": [
         "Logs"
+      ],
+      "Long text": [
+        "Texto longo"
       ],
       "Low stock": [
         "Estoque baixo"
@@ -4056,6 +4128,9 @@
       "Missing security token. Please refresh the page and try again.": [
         "Token de segurança ausente. Atualize a página e tente novamente."
       ],
+      "Missing: %s": [
+        "Falta: %s"
+      ],
       "Mobile": [
         "Celular"
       ],
@@ -4184,6 +4259,12 @@
       ],
       "Move up": [
         "Mover para cima"
+      ],
+      "Move “%s” down": [
+        "Mover “%s” para baixo"
+      ],
+      "Move “%s” up": [
+        "Mover “%s” para cima"
       ],
       "Multiple statements are not allowed.": [
         "Não são permitidas múltiplas declarações."
@@ -4548,6 +4629,9 @@
       "No products yet": [
         "Nenhum produto ainda"
       ],
+      "No profile fields yet": [
+        "Nenhum campo de perfil ainda"
+      ],
       "No rates in this class": [
         "Nenhuma taxa nesta classe"
       ],
@@ -4779,6 +4863,9 @@
       "Notifications: %s": [
         "Notificações: %s"
       ],
+      "Number": [
+        "Número"
+      ],
       "Number of Months": [
         "Número de meses"
       ],
@@ -4824,8 +4911,14 @@
       "On hold": [
         "Aguardando"
       ],
+      "On or off": [
+        "Ligado ou desligado"
+      ],
       "Once dismissed, that person does not see it again.": [
         "Depois de dispensado, a pessoa não o vê novamente."
+      ],
+      "One per line.": [
+        "Uma por linha."
       ],
       "One per line. Use * as a wildcard (80000*) and ... for a range (80000...82999).": [
         "Um por linha. Use * como curinga (80000*) e ... para uma faixa (80000...82999)."
@@ -4935,6 +5028,9 @@
       "Optional logo for to be displayed in the menu": [
         "Logotipo opcional para ser exibido no menu."
       ],
+      "Options": [
+        "Opções"
+      ],
       "Order": [
         "Ordem"
       ],
@@ -4997,6 +5093,9 @@
       ],
       "Order restored": [
         "Pedido restaurado"
+      ],
+      "Order saved": [
+        "Ordem salva"
       ],
       "Order sections": [
         "Seções do pedido"
@@ -5270,6 +5369,9 @@
       ],
       "Pickup locations": [
         "Locais de retirada"
+      ],
+      "Placeholder": [
+        "Texto de exemplo"
       ],
       "Plan": [
         "Plano"
@@ -5573,6 +5675,24 @@
       ],
       "Profile": [
         "Perfil"
+      ],
+      "Profile complete": [
+        "Perfil completo"
+      ],
+      "Profile completeness": [
+        "Conclusão do perfil"
+      ],
+      "Profile fields": [
+        "Campos de perfil"
+      ],
+      "Profile incomplete": [
+        "Perfil incompleto"
+      ],
+      "Profile picture": [
+        "Foto de perfil"
+      ],
+      "Profile updated": [
+        "Perfil atualizado"
       ],
       "Progress": [
         "Progresso"
@@ -5910,6 +6030,12 @@
       "Remove this site?": [
         "Remover este site?"
       ],
+      "Remove “%s”": [
+        "Remover “%s”"
+      ],
+      "Remove “%s”?": [
+        "Remover “%s”?"
+      ],
       "Removed from featured": [
         "Removido dos destaques"
       ],
@@ -6008,6 +6134,9 @@
       ],
       "Reports": [
         "Relatórios"
+      ],
+      "Required": [
+        "Obrigatório"
       ],
       "Requires PHP": [
         "Requer PHP"
@@ -6843,6 +6972,9 @@
       "Shown on hover and keyboard focus": [
         "Aparece ao passar o mouse e ao focar pelo teclado"
       ],
+      "Shown on their own profile and, with Account Genius, in their account. Off, only the staff sees it.": [
+        "Aparece no próprio perfil e, com o Account Genius, na conta do cliente. Desligado, só a equipe vê."
+      ],
       "Shown to": [
         "Mostrado para"
       ],
@@ -6945,6 +7077,9 @@
       "Some extensions add fields only available in the classic editor": [
         "Algumas extensões adicionam campos disponíveis apenas no editor clássico"
       ],
+      "Some fields could not be saved.": [
+        "Alguns campos não puderam ser salvos."
+      ],
       "Some fields may only be available in the classic editor.": [
         "Alguns campos podem estar disponíveis somente no editor clássico."
       ],
@@ -6989,6 +7124,9 @@
       ],
       "Specific version to install (optional)": [
         "Versão específica para instalar (opcional)"
+      ],
+      "Staff only": [
+        "Só a equipe"
       ],
       "Staging (renewals are manual)": [
         "Cópia de testes (renovações manuais)"
@@ -7440,6 +7578,9 @@
       "The extension could not be installed.": [
         "Não foi possível instalar a extensão."
       ],
+      "The field leaves every profile. What users already filled in stays stored, and comes back if a field with the same key is added again.": [
+        "O campo sai de todos os perfis. O que os usuários já preencheram continua guardado e volta se um campo com a mesma chave for adicionado de novo."
+      ],
       "The file is deleted for good.": [
         "O arquivo é excluído de vez."
       ],
@@ -7463,6 +7604,12 @@
       ],
       "The key acts as this user, with what they may do.": [
         "A chave age como este usuário, com o que ele pode fazer."
+      ],
+      "The key cannot change: the values already saved are stored under it.": [
+        "A chave não pode mudar: os valores já salvos estão guardados nela."
+      ],
+      "The key takes lowercase letters, numbers and underscores, and starts with a letter or a number.": [
+        "A chave aceita letras minúsculas, números e sublinhados, e começa com uma letra ou um número."
       ],
       "The licence server did not answer. Try again in a moment.": [
         "O servidor de licenças não respondeu. Tente novamente em instantes."
@@ -7623,6 +7770,12 @@
       "The user can change it after signing in.": [
         "O usuário poderá alterá-la depois de entrar."
       ],
+      "The user fills it in": [
+        "O usuário preenche"
+      ],
+      "The user meta the value is stored in.": [
+        "O meta de usuário em que o valor é guardado."
+      ],
       "The whole site is visible to everyone.": [
         "O site inteiro fica visível para todos."
       ],
@@ -7686,6 +7839,9 @@
       "This extension needs a licence: get it on MeuMouse.com.": [
         "Esta extensão precisa de licença: obtenha-a na MeuMouse.com."
       ],
+      "This field is required.": [
+        "Este campo é obrigatório."
+      ],
       "This file could not be loaded.": [
         "Não foi possível carregar este arquivo."
       ],
@@ -7718,6 +7874,9 @@
       ],
       "This item will be deleted for good. There is no undo.": [
         "Este item será excluído definitivamente. Não há como desfazer."
+      ],
+      "This key belongs to WordPress. Choose another.": [
+        "Esta chave pertence ao WordPress. Escolha outra."
       ],
       "This licence does not include updates.": [
         "Esta licença não inclui atualizações."
@@ -8178,6 +8337,9 @@
       "Use image": [
         "Usar imagem"
       ],
+      "Use lowercase letters, numbers and underscores.": [
+        "Use letras minúsculas, números e sublinhados."
+      ],
       "Use the WhatsApp number saved in your profile.": [
         "Use o número de WhatsApp salvo no seu perfil."
       ],
@@ -8448,6 +8610,9 @@
       "Weak": [
         "Fraca"
       ],
+      "Web address": [
+        "Endereço web"
+      ],
       "Web admin": [
         "Painel administrativo"
       ],
@@ -8703,6 +8868,9 @@
       "Yesterday": [
         "Ontem"
       ],
+      "You are not allowed to change the profile fields.": [
+        "Você não tem permissão para alterar os campos de perfil."
+      ],
       "You are not allowed to change the store settings.": [
         "Você não tem permissão para alterar as configurações da loja."
       ],
@@ -8729,6 +8897,9 @@
       ],
       "You are not allowed to publish products.": [
         "Você não tem permissão para publicar produtos."
+      ],
+      "You are not allowed to see the profile fields.": [
+        "Você não tem permissão para ver os campos de perfil."
       ],
       "You can restore it from the trash later.": [
         "Você poderá restaurá-lo da lixeira depois."

@@ -18,12 +18,15 @@ import ProfileHeader from '@/ui/ProfileHeader.vue';
 import Skeleton from '@/ui/Skeleton.vue';
 import Tabs from '@/ui/Tabs.vue';
 import DeleteUsersModal from './DeleteUsersModal.vue';
+import ProfileCompletion from './ProfileCompletion.vue';
 import UserActivityPanel from './UserActivityPanel.vue';
 import UserAppPasswords from './UserAppPasswords.vue';
 import UserCommercePanel from './UserCommercePanel.vue';
+import UserCustomFields from './UserCustomFields.vue';
 import UserProfileForm from './UserProfileForm.vue';
 import UserSecurity from './UserSecurity.vue';
 import { useRoles, useUser } from './api';
+import { useUserFields } from './fieldsApi';
 import { usersScreen } from './screen';
 import { formatDate } from './users';
 
@@ -39,6 +42,8 @@ const session = useSessionStore();
 const id = computed(() => Number(route.params.id) || null);
 const user = useUser(id);
 const roles = useRoles();
+// The fields the site adds to a profile, and how complete this one is.
+const fields = useUserFields(id);
 const tab = ref('details');
 const deleteOpen = ref(false);
 
@@ -96,10 +101,14 @@ function back(): void {
 			<template #avatar>
 				<Avatar :src="user.data.value.avatar_urls?.['96']" :name="name" :size="72" />
 			</template>
-			<template v-if="user.data.value.roles.length" #aside>
-				<span class="fd:flex fd:flex-wrap fd:justify-center fd:gap-2">
-					<Badge v-for="role in user.data.value.roles" :key="role" tone="info">{{ roleName(role) }}</Badge>
-				</span>
+			<template #aside>
+				<!-- The ring arrives with its own request: its height is kept, so the tabs below do not jump. -->
+				<div class="fd:flex fd:min-h-18 fd:flex-col fd:items-center fd:justify-center fd:gap-3 fd:@xl:items-end">
+					<span v-if="user.data.value.roles.length" class="fd:flex fd:flex-wrap fd:justify-center fd:gap-2">
+						<Badge v-for="role in user.data.value.roles" :key="role" tone="info">{{ roleName(role) }}</Badge>
+					</span>
+					<ProfileCompletion v-if="fields.data.value" :completion="fields.data.value.completion" :self="screen.profile" />
+				</div>
 			</template>
 		</ProfileHeader>
 
@@ -111,6 +120,7 @@ function back(): void {
 						<Link :href="classicUrl">{{ __('Open the classic screen') }}</Link>
 					</Notice>
 					<UserProfileForm :user="user.data.value" :self="isSelf" />
+					<UserCustomFields v-if="fields.data.value?.fields.length" :user-id="user.data.value.id" :fields="fields.data.value.fields" />
 					<div class="fd:grid fd:gap-6 fd:lg:grid-cols-3">
 						<UserSecurity :user="user.data.value" :class="isSelf ? 'fd:lg:col-span-3' : 'fd:lg:col-span-2'" />
 						<Card v-if="!isSelf" :title="__('Danger zone')" class="fd:border-ui-danger/40">

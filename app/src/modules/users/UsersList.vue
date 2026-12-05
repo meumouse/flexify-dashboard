@@ -5,6 +5,7 @@ import { __, sprintf } from '@/core/i18n';
 import { htmlToText } from '@/core/html';
 import { useToasts } from '@/composables/useToasts';
 import { exportUsersToCSV } from '@/shared/exportUsersToCSV.js';
+import { useSessionStore } from '@/stores/session';
 import Avatar from '@/ui/Avatar.vue';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
@@ -36,6 +37,7 @@ const DEFAULTS = { role: 'all', search: '', page: 1, per_page: 25, orderby: 'nam
 
 const router = useRouter();
 const toasts = useToasts();
+const session = useSessionStore();
 const { filters, setFilters } = useRouteFilters(DEFAULTS);
 const users = useUserList(filters);
 const roles = useRoles();
@@ -145,6 +147,7 @@ function exportPage(): void {
 <template>
 	<PageHeader :title="__('Users')" :description="sprintf(__('%s user(s)'), String(total))">
 		<template #actions>
+			<Button v-if="session.can('manage_options')" variant="outline" icon="list" to="/fields" class="fd:max-sm:h-11">{{ __('Profile fields') }}</Button>
 			<Button variant="outline" icon="arrow-out-up-square-half" class="fd:max-sm:h-11" @click="importOpen = true">{{ __('Import') }}</Button>
 			<Button variant="outline" icon="arrow-in-down-square-half" class="fd:max-sm:h-11" @click="exportPage">{{ __('Export') }}</Button>
 			<Button icon="user-plus" class="fd:max-sm:h-11" @click="createOpen = true">{{ __('Add user') }}</Button>

@@ -13691,3 +13691,174 @@ msgstr "%d vezes"
 
 msgid "Open the logs"
 msgstr "Abrir os logs"
+
+msgid "Profile fields"
+msgstr "Campos de perfil"
+
+msgid "Fields added to every user’s profile, in the order they are shown."
+msgstr "Campos adicionados ao perfil de todos os usuários, na ordem em que aparecem."
+
+msgid "Add field"
+msgstr "Adicionar campo"
+
+msgid "Edit field"
+msgstr "Editar campo"
+
+msgid "No profile fields yet"
+msgstr "Nenhum campo de perfil ainda"
+
+msgid "Add what the site needs to know about its users: a document number, a birth date, a company."
+msgstr "Adicione o que o site precisa saber sobre seus usuários: um documento, uma data de nascimento, uma empresa."
+
+msgid "Required"
+msgstr "Obrigatório"
+
+msgid "Filled in by the user"
+msgstr "Preenchido pelo usuário"
+
+msgid "Staff only"
+msgstr "Só a equipe"
+
+msgid "Move “%s” up"
+msgstr "Mover “%s” para cima"
+
+msgid "Move “%s” down"
+msgstr "Mover “%s” para baixo"
+
+msgid "Edit “%s”"
+msgstr "Editar “%s”"
+
+msgid "Remove “%s”"
+msgstr "Remover “%s”"
+
+msgid "Remove “%s”?"
+msgstr "Remover “%s”?"
+
+msgid "The field leaves every profile. What users already filled in stays stored, and comes back if a field with the same key is added again."
+msgstr "O campo sai de todos os perfis. O que os usuários já preencheram continua guardado e volta se um campo com a mesma chave for adicionado de novo."
+
+msgid "Field added"
+msgstr "Campo adicionado"
+
+msgid "Field updated"
+msgstr "Campo atualizado"
+
+msgid "Field removed"
+msgstr "Campo removido"
+
+msgid "Order saved"
+msgstr "Ordem salva"
+
+msgid "You are not allowed to change the profile fields."
+msgstr "Você não tem permissão para alterar os campos de perfil."
+
+msgid "You are not allowed to see the profile fields."
+msgstr "Você não tem permissão para ver os campos de perfil."
+
+msgid "The key cannot change: the values already saved are stored under it."
+msgstr "A chave não pode mudar: os valores já salvos estão guardados nela."
+
+msgid "The user meta the value is stored in."
+msgstr "O meta de usuário em que o valor é guardado."
+
+msgid "Options"
+msgstr "Opções"
+
+msgid "One per line."
+msgstr "Uma por linha."
+
+msgid "Hint"
+msgstr "Dica"
+
+msgid "A line under the field, to say what goes in it."
+msgstr "Uma linha abaixo do campo, para dizer o que vai nele."
+
+msgid "Placeholder"
+msgstr "Texto de exemplo"
+
+msgid "The user fills it in"
+msgstr "O usuário preenche"
+
+msgid "Shown on their own profile and, with Account Genius, in their account. Off, only the staff sees it."
+msgstr "Aparece no próprio perfil e, com o Account Genius, na conta do cliente. Desligado, só a equipe vê."
+
+msgid "Use lowercase letters, numbers and underscores."
+msgstr "Use letras minúsculas, números e sublinhados."
+
+msgid "Another field already uses this key."
+msgstr "Outro campo já usa esta chave."
+
+msgid "Long text"
+msgstr "Texto longo"
+
+msgid "Number"
+msgstr "Número"
+
+msgid "Web address"
+msgstr "Endereço web"
+
+msgid "List of options"
+msgstr "Lista de opções"
+
+msgid "On or off"
+msgstr "Ligado ou desligado"
+
+msgid "Additional information"
+msgstr "Informações adicionais"
+
+msgid "Profile complete"
+msgstr "Perfil completo"
+
+msgid "Profile incomplete"
+msgstr "Perfil incompleto"
+
+msgid "Complete your profile"
+msgstr "Complete seu perfil"
+
+msgid "Profile completeness"
+msgstr "Conclusão do perfil"
+
+msgid "Missing: %s"
+msgstr "Falta: %s"
+
+msgid "Profile picture"
+msgstr "Foto de perfil"
+
+msgid "Profile updated"
+msgstr "Perfil atualizado"
+
+msgid "Some fields could not be saved."
+msgstr "Alguns campos não puderam ser salvos."
+
+msgid "Check the highlighted fields."
+msgstr "Confira os campos destacados."
+
+msgid "This field is required."
+msgstr "Este campo é obrigatório."
+
+msgid "Give the field a label."
+msgstr "Dê um rótulo ao campo."
+
+msgid "The key takes lowercase letters, numbers and underscores, and starts with a letter or a number."
+msgstr "A chave aceita letras minúsculas, números e sublinhados, e começa com uma letra ou um número."
+
+msgid "This key belongs to WordPress. Choose another."
+msgstr "Esta chave pertence ao WordPress. Escolha outra."
+
+msgid "A list needs at least one option."
+msgstr "Uma lista precisa de pelo menos uma opção."
+
+msgid "Enter a number."
+msgstr "Informe um número."
+
+msgid "Enter a valid email address."
+msgstr "Informe um e-mail válido."
+
+msgid "Enter a valid address."
+msgstr "Informe um endereço válido."
+
+msgid "Enter a valid date."
+msgstr "Informe uma data válida."
+
+msgid "Choose one of the options."
+msgstr "Escolha uma das opções."

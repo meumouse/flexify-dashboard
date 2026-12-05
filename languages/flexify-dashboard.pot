@@ -10,11 +10,11 @@ msgstr ""
 msgid "“%1$s” moved to %2$s"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:103
+#: app/src/modules/woocommerce/products/AttributesView.vue:101
 msgid "“%s” and all of its values will be removed from every product."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:178
+#: app/src/modules/woocommerce/products/AttributesView.vue:176
 msgid "“%s” will be removed from every product that uses it."
 msgstr ""
 
@@ -66,7 +66,7 @@ msgstr ""
 msgid "&mdash; Select &mdash;"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:169
+#: app/src/modules/woocommerce/products/ImportView.vue:167
 msgid "%1$d of %2$d columns were recognised."
 msgstr ""
 
@@ -130,13 +130,13 @@ msgstr ""
 msgid "%d available"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:171
+#: app/src/modules/woocommerce/products/CategoriesView.vue:167
 msgid "%d brand"
 msgid_plural "%d brands"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:171
+#: app/src/modules/woocommerce/products/CategoriesView.vue:167
 msgid "%d category"
 msgid_plural "%d categories"
 msgstr[0] ""
@@ -209,7 +209,7 @@ msgid ""
 "good."
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:489
+#: app/src/modules/woocommerce/orders/OrdersList.vue:519
 msgid "%d new order received"
 msgid_plural "%d new orders received"
 msgstr[0] ""
@@ -219,31 +219,31 @@ msgstr[1] ""
 msgid "%d old entries removed"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:226
+#: app/src/modules/woocommerce/orders/OrdersList.vue:237
 msgid "%d order could not be updated"
 msgid_plural "%d orders could not be updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:220
+#: app/src/modules/woocommerce/orders/OrdersList.vue:231
 msgid "%d order moved to the trash"
 msgid_plural "%d orders moved to the trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:221
+#: app/src/modules/woocommerce/orders/OrdersList.vue:232
 msgid "%d order updated"
 msgid_plural "%d orders updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:238
+#: app/src/modules/woocommerce/orders/OrdersList.vue:249
 msgid "%d order will be moved to the trash."
 msgid_plural "%d orders will be moved to the trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:237
+#: app/src/modules/woocommerce/orders/OrdersList.vue:248
 msgid "%d order will be permanently deleted. This action cannot be undone."
 msgid_plural "%d orders will be permanently deleted. This action cannot be undone."
 msgstr[0] ""
@@ -271,7 +271,7 @@ msgstr ""
 msgid "%d posts in total"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:265
+#: app/src/modules/woocommerce/products/AttributesView.vue:263
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
@@ -329,7 +329,7 @@ msgstr ""
 msgid "%d row(s) were not imported"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:166
+#: app/src/modules/users/UsersList.vue:169
 #: app/src/modules/woocommerce/components/ListPanel.vue:96
 msgid "%d selected"
 msgid_plural "%d selected"
@@ -372,7 +372,7 @@ msgid_plural "%d subscriptions updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:82
+#: app/src/modules/woocommerce/products/TagsView.vue:78
 msgid "%d tag will be deleted. Products will not be deleted."
 msgid_plural "%d tags will be deleted. Products will not be deleted."
 msgstr[0] ""
@@ -432,11 +432,11 @@ msgstr[1] ""
 msgid "%d update(s) available"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:181
+#: app/src/modules/woocommerce/products/CouponsView.vue:179
 msgid "%d used"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:141
+#: app/src/modules/users/UsersList.vue:143
 msgid "%d user(s) exported"
 msgstr ""
 
@@ -453,7 +453,7 @@ msgstr ""
 msgid "%d user(s) will be deleted. This cannot be undone."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:501
+#: app/src/modules/woocommerce/products/ProductsList.vue:502
 msgid "%d variation"
 msgid_plural "%d variations"
 msgstr[0] ""
@@ -537,7 +537,7 @@ msgid "%s files"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:311
-#: app/src/modules/woocommerce/products/ProductsList.vue:517
+#: app/src/modules/woocommerce/products/ProductsList.vue:518
 msgid "%s in stock"
 msgstr ""
 
@@ -593,7 +593,7 @@ msgstr ""
 msgid "%s on WooCommerce.com"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:199
+#: app/src/modules/woocommerce/orders/OrdersList.vue:210
 msgid "%s order"
 msgid_plural "%s orders"
 msgstr[0] ""
@@ -619,7 +619,7 @@ msgstr ""
 msgid "%s ratings"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:551
+#: app/src/modules/woocommerce/orders/OrdersList.vue:581
 msgid "%s refunded"
 msgstr ""
 
@@ -653,7 +653,7 @@ msgid_plural "%s terms"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/modules/users/UsersList.vue:146
+#: app/src/modules/users/UsersList.vue:148
 msgid "%s user(s)"
 msgstr ""
 
@@ -712,7 +712,7 @@ msgid "12 months"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:311
-#: app/src/modules/woocommerce/orders/OrdersList.vue:425
+#: app/src/modules/woocommerce/orders/OrdersList.vue:450
 msgid "30 days"
 msgstr ""
 
@@ -725,11 +725,11 @@ msgid "5 to 8 business days"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:310
-#: app/src/modules/woocommerce/orders/OrdersList.vue:424
+#: app/src/modules/woocommerce/orders/OrdersList.vue:449
 msgid "7 days"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:426
+#: app/src/modules/woocommerce/orders/OrdersList.vue:451
 msgid "90 days"
 msgstr ""
 
@@ -755,11 +755,11 @@ msgid ""
 "line; it matches inside words too."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:99
+#: app/src/modules/woocommerce/products/ExportView.vue:97
 msgid "A CSV file with the products, in the format WooCommerce imports."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:153
+#: app/src/modules/woocommerce/products/ImportView.vue:151
 msgid "A CSV file, UTF-8, like the one the export makes."
 msgstr ""
 
@@ -771,6 +771,14 @@ msgstr ""
 msgid "A font file I upload"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:110
+msgid "A line under the field, to say what goes in it."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:310
+msgid "A list needs at least one option."
+msgstr ""
+
 #: app/src/modules/nav-menus/NavMenusApp.vue:208
 msgid "A menu is a list of links the theme shows as navigation."
 msgstr ""
@@ -779,7 +787,7 @@ msgstr ""
 msgid "A menu replaces the one WordPress builds, for the people it is meant for."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:132
+#: app/src/modules/file-editor/FileEditorApp.vue:150
 msgid ""
 "A mistake can take the site down, and an update of the theme or plugin "
 "overwrites what is changed here. Prefer a child theme or a plugin of your "
@@ -794,7 +802,7 @@ msgstr ""
 msgid "A notice is a message shown to the people who use this site’s admin."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:90
+#: app/src/modules/woocommerce/products/CouponsView.vue:88
 msgid "A percentage discount cannot be higher than 100."
 msgstr ""
 
@@ -940,8 +948,8 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: admin/src/Rest/WooCommerceStatus.php:504
-#: admin/src/Rest/WooCommerceStatus.php:564
+#: admin/src/Rest/WooCommerceStatus.php:544
+#: admin/src/Rest/WooCommerceStatus.php:604
 msgid "Action Scheduler is not loaded."
 msgstr ""
 
@@ -961,20 +969,20 @@ msgstr ""
 #: app/src/modules/privacy/PrivacyApp.vue:66
 #: app/src/modules/roles/RolesList.vue:29
 #: app/src/modules/taxonomies/TermsList.vue:104
-#: app/src/modules/users/UsersList.vue:108
+#: app/src/modules/users/UsersList.vue:110
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:219
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:221
-#: app/src/modules/woocommerce/orders/OrdersList.vue:314
-#: app/src/modules/woocommerce/products/AttributesView.vue:67
-#: app/src/modules/woocommerce/products/CategoriesView.vue:109
-#: app/src/modules/woocommerce/products/CouponsView.vue:73
+#: app/src/modules/woocommerce/orders/OrdersList.vue:331
+#: app/src/modules/woocommerce/products/AttributesView.vue:65
+#: app/src/modules/woocommerce/products/CategoriesView.vue:105
+#: app/src/modules/woocommerce/products/CouponsView.vue:71
 #: app/src/modules/woocommerce/products/ProductsList.vue:255
-#: app/src/modules/woocommerce/products/TagsView.vue:58
+#: app/src/modules/woocommerce/products/TagsView.vue:54
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:65
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:71
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:55
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:54
-#: app/src/modules/woocommerce/status/LogsView.vue:59
+#: app/src/modules/woocommerce/status/LogsView.vue:60
 #: app/src/modules/woocommerce/status/ScheduledActionsView.vue:73
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:212
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:214
@@ -993,24 +1001,24 @@ msgstr ""
 #: app/src/modules/taxonomies/TermsList.vue:210
 #: app/src/modules/themes/ThemesList.vue:206
 #: app/src/modules/themes/ThemesList.vue:208
-#: app/src/modules/users/UsersList.vue:204
+#: app/src/modules/users/UsersList.vue:207
+#: app/src/modules/woocommerce/products/AttributesView.vue:221
 #: app/src/modules/woocommerce/products/AttributesView.vue:223
-#: app/src/modules/woocommerce/products/AttributesView.vue:225
-#: app/src/modules/woocommerce/products/CategoriesView.vue:185
-#: app/src/modules/woocommerce/products/CategoriesView.vue:187
+#: app/src/modules/woocommerce/products/CategoriesView.vue:181
+#: app/src/modules/woocommerce/products/CategoriesView.vue:183
+#: app/src/modules/woocommerce/products/CouponsView.vue:188
 #: app/src/modules/woocommerce/products/CouponsView.vue:190
-#: app/src/modules/woocommerce/products/CouponsView.vue:192
-#: app/src/modules/woocommerce/products/ProductsList.vue:529
-#: app/src/modules/woocommerce/products/ProductsList.vue:531
-#: app/src/modules/woocommerce/products/TagsView.vue:159
-#: app/src/modules/woocommerce/products/TagsView.vue:161
+#: app/src/modules/woocommerce/products/ProductsList.vue:530
+#: app/src/modules/woocommerce/products/ProductsList.vue:532
+#: app/src/modules/woocommerce/products/TagsView.vue:155
+#: app/src/modules/woocommerce/products/TagsView.vue:157
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:127
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:132
 msgid "Actions for %s"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:569
-#: app/src/modules/woocommerce/orders/OrdersList.vue:571
+#: app/src/modules/woocommerce/orders/OrdersList.vue:606
+#: app/src/modules/woocommerce/orders/OrdersList.vue:608
 msgid "Actions for order #%s"
 msgstr ""
 
@@ -1077,12 +1085,12 @@ msgstr ""
 #: app/src/modules/plugins/RepoPluginAction.vue:22
 #: app/src/modules/settings/custom/LicenceKey.vue:83
 #: app/src/modules/themes/ThemesList.vue:213
-#: app/src/modules/woocommerce/products/CouponsView.vue:65
+#: app/src/modules/woocommerce/products/CouponsView.vue:63
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:61
 msgid "Active"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:222
+#: app/src/modules/woocommerce/products/CouponsView.vue:220
 msgid "Active for how many payments"
 msgstr ""
 
@@ -1108,7 +1116,7 @@ msgid "Active users"
 msgstr ""
 
 #: admin/src/Pages/CustomDashboardPage.php:156
-#: app/src/modules/users/UserDetails.vue:55
+#: app/src/modules/users/UserDetails.vue:60
 msgid "Activity"
 msgstr ""
 
@@ -1129,7 +1137,7 @@ msgstr ""
 
 #: app/src/modules/media/MediaDetails.vue:196
 #: app/src/modules/taxonomies/TermModal.vue:103
-#: app/src/modules/woocommerce/products/AttributesView.vue:252
+#: app/src/modules/woocommerce/products/AttributesView.vue:250
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:198
 msgid "Add"
 msgstr ""
@@ -1147,7 +1155,7 @@ msgstr ""
 msgid "Add a brand…"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:109
+#: app/src/modules/woocommerce/products/ExportView.vue:107
 msgid "Add a category…"
 msgstr ""
 
@@ -1191,7 +1199,7 @@ msgstr ""
 msgid "Add a shipping method"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:106
+#: app/src/modules/woocommerce/products/ExportView.vue:104
 msgid "Add a type…"
 msgstr ""
 
@@ -1211,8 +1219,8 @@ msgstr ""
 msgid "Add at least one product to the subscription."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:206
-#: app/src/modules/woocommerce/products/AttributesView.vue:235
+#: app/src/modules/woocommerce/products/AttributesView.vue:204
+#: app/src/modules/woocommerce/products/AttributesView.vue:233
 msgid "Add attribute"
 msgstr ""
 
@@ -1228,19 +1236,19 @@ msgstr ""
 msgid "Add attributes, mark them as “Used for variations” and save the product."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:49
+#: app/src/modules/woocommerce/products/CategoriesView.vue:45
 msgid "Add brand"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/BulkCategoryModal.vue:25
-#: app/src/modules/woocommerce/products/CategoriesView.vue:65
+#: app/src/modules/woocommerce/products/CategoriesView.vue:61
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:577
 #: app/src/modules/woocommerce/products/ProductsList.vue:291
 msgid "Add category"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:144
-#: app/src/modules/woocommerce/products/CouponsView.vue:202
+#: app/src/modules/woocommerce/products/CouponsView.vue:142
+#: app/src/modules/woocommerce/products/CouponsView.vue:200
 msgid "Add coupon"
 msgstr ""
 
@@ -1254,6 +1262,13 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:444
 msgid "Add fee"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:91
+#: app/src/modules/users/ProfileFieldModal.vue:126
+#: app/src/modules/users/ProfileFieldsManager.vue:87
+#: app/src/modules/users/ProfileFieldsManager.vue:101
+msgid "Add field"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:449
@@ -1326,12 +1341,12 @@ msgid "Add or remove tags"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:347
-#: app/src/modules/woocommerce/orders/OrdersList.vue:434
-#: app/src/modules/woocommerce/orders/OrdersList.vue:583
+#: app/src/modules/woocommerce/orders/OrdersList.vue:459
+#: app/src/modules/woocommerce/orders/OrdersList.vue:620
 msgid "Add order"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:320
+#: app/src/modules/woocommerce/orders/OrdersList.vue:345
 msgid "Add order in classic screen"
 msgstr ""
 
@@ -1347,8 +1362,8 @@ msgid "Add plugin"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:258
-#: app/src/modules/woocommerce/products/ProductsList.vue:381
-#: app/src/modules/woocommerce/products/ProductsList.vue:543
+#: app/src/modules/woocommerce/products/ProductsList.vue:382
+#: app/src/modules/woocommerce/products/ProductsList.vue:544
 msgid "Add product"
 msgstr ""
 
@@ -1380,9 +1395,9 @@ msgstr ""
 msgid "Add subscription"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:124
-#: app/src/modules/woocommerce/products/TagsView.vue:171
-#: app/src/modules/woocommerce/products/TagsView.vue:179
+#: app/src/modules/woocommerce/products/TagsView.vue:120
+#: app/src/modules/woocommerce/products/TagsView.vue:167
+#: app/src/modules/woocommerce/products/TagsView.vue:175
 msgid "Add tag"
 msgstr ""
 
@@ -1424,8 +1439,8 @@ msgid ""
 msgstr ""
 
 #: app/src/modules/users/CreateUserModal.vue:82
-#: app/src/modules/users/UsersList.vue:150
-#: app/src/modules/users/UsersList.vue:210
+#: app/src/modules/users/UsersList.vue:153
+#: app/src/modules/users/UsersList.vue:213
 msgid "Add user"
 msgstr ""
 
@@ -1439,6 +1454,12 @@ msgstr ""
 msgid "Add webhook"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldsManager.vue:100
+msgid ""
+"Add what the site needs to know about its users: a document number, a birth "
+"date, a company."
+msgstr ""
+
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:110
 msgid "Add zone"
 msgstr ""
@@ -1450,7 +1471,7 @@ msgstr ""
 #: app/src/modules/site-settings/SiteSettingsApp.vue:101
 #: app/src/modules/taxonomies/TermsList.vue:160
 #: app/src/modules/tools/ToolsHome.vue:32
-#: app/src/modules/users/UserDetails.vue:109
+#: app/src/modules/users/UserDetails.vue:118
 msgid "Added by plugins"
 msgstr ""
 
@@ -1464,6 +1485,11 @@ msgstr ""
 
 #: app/src/modules/posts/PostRevisions.vue:180
 msgid "Added:"
+msgstr ""
+
+#: admin/src/Integrations/AccountGenius/AccountGenius.php:69
+#: app/src/modules/users/UserCustomFields.vue:72
+msgid "Additional information"
 msgstr ""
 
 #: app/src/modules/menus/MenuEditor.vue:296
@@ -1496,7 +1522,7 @@ msgid "Adjust by"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/BulkPriceModal.vue:63
-#: app/src/modules/woocommerce/products/ProductsList.vue:463
+#: app/src/modules/woocommerce/products/ProductsList.vue:464
 msgid "Adjust prices"
 msgstr ""
 
@@ -1593,9 +1619,9 @@ msgstr ""
 #: app/src/modules/roles/RoleDetails.vue:127
 #: app/src/modules/tools/ExportView.vue:30
 #: app/src/modules/woocommerce/customers/CustomersList.vue:57
-#: app/src/modules/woocommerce/orders/OrdersList.vue:164
+#: app/src/modules/woocommerce/orders/OrdersList.vue:175
 #: app/src/modules/woocommerce/products/ProductsList.vue:120
-#: app/src/modules/woocommerce/products/ReviewsView.vue:54
+#: app/src/modules/woocommerce/products/ReviewsView.vue:53
 #: app/src/modules/woocommerce/products/StockView.vue:51
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:109
 msgid "All"
@@ -1617,11 +1643,11 @@ msgstr ""
 msgid "All application passwords revoked"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:432
+#: app/src/modules/woocommerce/products/ProductsList.vue:433
 msgid "All brands"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:420
+#: app/src/modules/woocommerce/products/ProductsList.vue:421
 msgid "All categories"
 msgstr ""
 
@@ -1645,11 +1671,11 @@ msgstr ""
 msgid "All payment methods"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:70
+#: app/src/modules/users/UsersList.vue:72
 msgid "All roles"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:53
+#: app/src/modules/woocommerce/status/LogsView.vue:54
 msgid "All sources"
 msgstr ""
 
@@ -1657,7 +1683,7 @@ msgstr ""
 msgid "All subscriptions"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:429
+#: app/src/modules/woocommerce/products/ProductsList.vue:430
 msgid "All tags"
 msgstr ""
 
@@ -1665,7 +1691,7 @@ msgstr ""
 msgid "All Tags"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:423
+#: app/src/modules/woocommerce/products/ProductsList.vue:424
 msgid "All types"
 msgstr ""
 
@@ -1698,7 +1724,7 @@ msgid ""
 "library. This enables custom font support for your site."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:226
+#: app/src/modules/woocommerce/products/CouponsView.vue:224
 msgid "Allow free shipping"
 msgstr ""
 
@@ -1724,7 +1750,7 @@ msgstr ""
 msgid "Allow, but notify customer"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:235
+#: app/src/modules/woocommerce/products/CouponsView.vue:233
 msgid "Allowed emails"
 msgstr ""
 
@@ -1752,7 +1778,7 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:437
 #: app/src/modules/woocommerce/products/BulkPriceModal.vue:41
-#: app/src/modules/woocommerce/products/CouponsView.vue:218
+#: app/src/modules/woocommerce/products/CouponsView.vue:216
 msgid "Amount (%s)"
 msgstr ""
 
@@ -1842,6 +1868,11 @@ msgstr ""
 msgid "Another account already uses this number."
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:306
+#: app/src/modules/users/ProfileFieldModal.vue:71
+msgid "Another field already uses this key."
+msgstr ""
+
 #: app/src/modules/tools/ToolsHome.vue:21
 msgid "Answer a request for a copy of the data the site holds about someone."
 msgstr ""
@@ -1868,31 +1899,31 @@ msgstr ""
 msgid "Any action"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:476
+#: app/src/modules/woocommerce/orders/OrdersList.vue:506
 msgid "Any channel"
 msgstr ""
 
 #: app/src/modules/media/MediaLibrary.vue:81
-#: app/src/modules/woocommerce/orders/OrdersList.vue:471
+#: app/src/modules/woocommerce/orders/OrdersList.vue:501
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:292
 #: app/src/ui/DateRangePicker.vue:165
 msgid "Any date"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:482
+#: app/src/modules/woocommerce/orders/OrdersList.vue:512
 msgid "Any order"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:479
+#: app/src/modules/woocommerce/orders/OrdersList.vue:509
 msgid "Any origin"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:473
+#: app/src/modules/woocommerce/orders/OrdersList.vue:503
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:295
 msgid "Any payment method"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:426
+#: app/src/modules/woocommerce/products/ProductsList.vue:427
 msgid "Any stock status"
 msgstr ""
 
@@ -1978,12 +2009,12 @@ msgstr ""
 
 #: app/src/modules/comments/CommentsList.vue:111
 #: app/src/modules/comments/CommentsList.vue:153
-#: app/src/modules/woocommerce/products/ReviewsView.vue:179
+#: app/src/modules/woocommerce/products/ReviewsView.vue:178
 msgid "Approve"
 msgstr ""
 
 #: app/src/modules/comments/comments.ts:47
-#: app/src/modules/woocommerce/products/ReviewsView.vue:56
+#: app/src/modules/woocommerce/products/ReviewsView.vue:55
 msgid "Approved"
 msgstr ""
 
@@ -1991,7 +2022,7 @@ msgstr ""
 msgid "Apps using this key lose access right away."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:66
+#: app/src/modules/woocommerce/products/AttributesView.vue:64
 msgid "Archives"
 msgstr ""
 
@@ -2026,11 +2057,11 @@ msgstr ""
 msgid "Attempt to notify any blogs linked to from the post"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:96
+#: app/src/modules/woocommerce/products/AttributesView.vue:94
 msgid "Attribute created"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:110
+#: app/src/modules/woocommerce/products/AttributesView.vue:108
 msgid "Attribute deleted"
 msgstr ""
 
@@ -2046,7 +2077,7 @@ msgstr ""
 msgid "Attribute to add"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:96
+#: app/src/modules/woocommerce/products/AttributesView.vue:94
 msgid "Attribute updated"
 msgstr ""
 
@@ -2054,10 +2085,10 @@ msgstr ""
 msgid "Attribute values"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:204
-#: app/src/modules/woocommerce/products/AttributesView.vue:211
+#: app/src/modules/woocommerce/products/AttributesView.vue:202
+#: app/src/modules/woocommerce/products/AttributesView.vue:209
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:471
-#: app/src/modules/woocommerce/products/ProductsList.vue:307
+#: app/src/modules/woocommerce/products/ProductsList.vue:308
 msgid "Attributes"
 msgstr ""
 
@@ -2209,7 +2240,7 @@ msgstr ""
 msgid "Back to the log"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:137
+#: app/src/modules/users/UserDetails.vue:147
 msgid "Back to users"
 msgstr ""
 
@@ -2269,6 +2300,7 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:191
 #: app/src/modules/users/UserCommercePanel.vue:98
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:344
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:450
@@ -2311,7 +2343,7 @@ msgstr ""
 msgid "Bling sync"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:353
+#: app/src/modules/woocommerce/orders/OrdersList.vue:378
 msgid "Block checkout"
 msgstr ""
 
@@ -2331,7 +2363,7 @@ msgstr ""
 msgid "Blur"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:464
+#: app/src/modules/woocommerce/orders/OrdersList.vue:494
 msgid "Board view"
 msgstr ""
 
@@ -2343,30 +2375,30 @@ msgstr ""
 msgid "Bounce rate"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:431
+#: app/src/modules/woocommerce/products/ProductsList.vue:432
 msgid "Brand"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:55
+#: app/src/modules/woocommerce/products/CategoriesView.vue:51
 msgid "Brand created"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:56
+#: app/src/modules/woocommerce/products/CategoriesView.vue:52
 msgid "Brand deleted"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:54
+#: app/src/modules/woocommerce/products/CategoriesView.vue:50
 msgid "Brand updated"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:328
+#: app/src/modules/woocommerce/products/ProductsList.vue:329
 msgid "Brand: %s"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:48
+#: app/src/modules/woocommerce/products/CategoriesView.vue:44
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:581
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:582
-#: app/src/modules/woocommerce/products/ProductsList.vue:306
+#: app/src/modules/woocommerce/products/ProductsList.vue:307
 msgid "Brands"
 msgstr ""
 
@@ -2453,7 +2485,7 @@ msgstr ""
 msgid "Camiseta Básica"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:370
+#: app/src/modules/woocommerce/orders/OrdersList.vue:395
 msgid "Campaign"
 msgstr ""
 
@@ -2487,6 +2519,7 @@ msgstr ""
 #: app/src/modules/users/CreateUserModal.vue:81
 #: app/src/modules/users/DeleteUsersModal.vue:69
 #: app/src/modules/users/ImportUsersModal.vue:155
+#: app/src/modules/users/ProfileFieldModal.vue:125
 #: app/src/modules/users/UserSecurity.vue:167
 #: app/src/modules/users/UserWhatsapp.vue:112
 #: app/src/modules/woocommerce/orders/AddressModal.vue:57
@@ -2494,15 +2527,15 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderPanelCard.vue:163
 #: app/src/modules/woocommerce/orders/OrderPanelCard.vue:194
 #: app/src/modules/woocommerce/orders/RefundModal.vue:160
-#: app/src/modules/woocommerce/products/AttributesView.vue:243
-#: app/src/modules/woocommerce/products/AttributesView.vue:261
+#: app/src/modules/woocommerce/products/AttributesView.vue:241
+#: app/src/modules/woocommerce/products/AttributesView.vue:259
 #: app/src/modules/woocommerce/products/BulkCategoryModal.vue:43
 #: app/src/modules/woocommerce/products/BulkPriceModal.vue:103
-#: app/src/modules/woocommerce/products/CategoriesView.vue:206
-#: app/src/modules/woocommerce/products/CouponsView.vue:249
+#: app/src/modules/woocommerce/products/CategoriesView.vue:202
+#: app/src/modules/woocommerce/products/CouponsView.vue:247
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:257
-#: app/src/modules/woocommerce/products/ReviewsView.vue:197
-#: app/src/modules/woocommerce/products/TagsView.vue:178
+#: app/src/modules/woocommerce/products/ReviewsView.vue:196
+#: app/src/modules/woocommerce/products/TagsView.vue:174
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:153
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:161
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:117
@@ -2593,7 +2626,7 @@ msgstr ""
 msgid "Cart recovery"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:385
+#: app/src/modules/woocommerce/products/ProductsList.vue:386
 msgid "Catalog counters"
 msgstr ""
 
@@ -2608,10 +2641,10 @@ msgstr ""
 #: app/src/modules/posts/PostsSettings.vue:76
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:571
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:572
-#: app/src/modules/woocommerce/products/ExportView.vue:108
+#: app/src/modules/woocommerce/products/ExportView.vue:106
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:252
 #: app/src/modules/woocommerce/products/ProductsList.vue:250
-#: app/src/modules/woocommerce/products/ProductsList.vue:304
+#: app/src/modules/woocommerce/products/ProductsList.vue:305
 #: app/src/shell/useGlobalSearch.ts:45
 msgid "Categories"
 msgstr ""
@@ -2621,7 +2654,7 @@ msgstr ""
 #: app/src/modules/tools/ExportView.vue:48
 #: app/src/modules/woocommerce/home/ExtensionsView.vue:67
 #: app/src/modules/woocommerce/products/BulkCategoryModal.vue:39
-#: app/src/modules/woocommerce/products/ProductsList.vue:419
+#: app/src/modules/woocommerce/products/ProductsList.vue:420
 msgid "Category"
 msgstr ""
 
@@ -2629,19 +2662,19 @@ msgstr ""
 msgid "Category base"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:71
+#: app/src/modules/woocommerce/products/CategoriesView.vue:67
 msgid "Category created"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:72
+#: app/src/modules/woocommerce/products/CategoriesView.vue:68
 msgid "Category deleted"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:70
+#: app/src/modules/woocommerce/products/CategoriesView.vue:66
 msgid "Category updated"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:322
+#: app/src/modules/woocommerce/products/ProductsList.vue:323
 msgid "Category: %s"
 msgstr ""
 
@@ -2667,14 +2700,14 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:228
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:126
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:128
-#: app/src/modules/woocommerce/orders/OrdersList.vue:501
-#: app/src/modules/woocommerce/orders/OrdersList.vue:503
+#: app/src/modules/woocommerce/orders/OrdersList.vue:531
+#: app/src/modules/woocommerce/orders/OrdersList.vue:533
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:218
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:220
 msgid "Change status"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:129
+#: app/src/modules/file-editor/FileEditorApp.vue:147
 msgid ""
 "Change the code of what is installed. For someone who knows what the file "
 "does."
@@ -2696,11 +2729,11 @@ msgid ""
 "addresses stop working unless something redirects them."
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:475
+#: app/src/modules/woocommerce/orders/OrdersList.vue:505
 msgid "Channel"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:386
+#: app/src/modules/woocommerce/orders/OrdersList.vue:411
 msgid "Channel: %s"
 msgstr ""
 
@@ -2731,6 +2764,10 @@ msgstr ""
 
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:383
 msgid "Check the dates of the schedule."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:157
+msgid "Check the highlighted fields."
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:222
@@ -2834,7 +2871,7 @@ msgstr ""
 msgid "Choose a user"
 msgstr ""
 
-#: admin/src/Rest/WooCommerceStatus.php:693
+#: admin/src/Rest/WooCommerceStatus.php:733
 msgid "Choose an existing user for the key."
 msgstr ""
 
@@ -2884,6 +2921,10 @@ msgstr ""
 
 #: app/src/modules/settings-schema/fields/ImageControl.vue:33
 msgid "Choose image"
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:357
+msgid "Choose one of the options."
 msgstr ""
 
 #: app/src/shared/settings/settings-config.js:144
@@ -2946,29 +2987,29 @@ msgstr ""
 msgid "City"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:352
+#: app/src/modules/woocommerce/orders/OrdersList.vue:377
 msgid "Classic checkout"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:145
+#: app/src/modules/woocommerce/products/ImportView.vue:143
 msgid "Classic importer"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:323
+#: app/src/modules/woocommerce/orders/OrdersList.vue:348
 msgid "Classic orders screen"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:315
+#: app/src/modules/woocommerce/products/ProductsList.vue:316
 msgid "Classic products screen"
 msgstr ""
 
 #: app/src/modules/woocommerce/analytics/AnalyticsApp.vue:46
 #: app/src/modules/woocommerce/customers/CustomersList.vue:94
 #: app/src/modules/woocommerce/home/HomeApp.vue:24
-#: app/src/modules/woocommerce/products/CategoriesView.vue:163
-#: app/src/modules/woocommerce/products/CouponsView.vue:143
-#: app/src/modules/woocommerce/products/ReviewsView.vue:124
-#: app/src/modules/woocommerce/products/TagsView.vue:123
+#: app/src/modules/woocommerce/products/CategoriesView.vue:159
+#: app/src/modules/woocommerce/products/CouponsView.vue:141
+#: app/src/modules/woocommerce/products/ReviewsView.vue:123
+#: app/src/modules/woocommerce/products/TagsView.vue:119
 #: app/src/modules/woocommerce/settings/SettingsApp.vue:31
 #: app/src/modules/woocommerce/status/StatusApp.vue:32
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:247
@@ -2989,11 +3030,11 @@ msgid "Clear %s"
 msgstr ""
 
 #: app/src/modules/media/MediaLibrary.vue:250
-#: app/src/modules/users/UsersList.vue:209
+#: app/src/modules/users/UsersList.vue:212
 #: app/src/modules/woocommerce/components/ListPanel.vue:83
 #: app/src/modules/woocommerce/components/ListPanel.vue:125
-#: app/src/modules/woocommerce/orders/OrdersList.vue:582
-#: app/src/modules/woocommerce/products/ProductsList.vue:542
+#: app/src/modules/woocommerce/orders/OrdersList.vue:619
+#: app/src/modules/woocommerce/products/ProductsList.vue:543
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:372
 #: app/src/ui/FilterChips.vue:35
 msgid "Clear filters"
@@ -3035,7 +3076,8 @@ msgid ""
 "anyone who can edit posts keeps seeing the site."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:68
+#: app/src/modules/woocommerce/products/CouponsView.vue:66
+#: app/src/ui/CodeEditor.vue:58
 msgid "Code"
 msgstr ""
 
@@ -3064,14 +3106,14 @@ msgstr ""
 msgid "Column"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:156
+#: app/src/modules/woocommerce/products/ImportView.vue:154
 msgid "Column separator"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:51
 #: app/src/modules/database/DatabaseExplorer.vue:133
 #: app/src/modules/posts/PostsSettings.vue:94
-#: app/src/modules/woocommerce/products/ImportView.vue:167
+#: app/src/modules/woocommerce/products/ImportView.vue:165
 msgid "Columns"
 msgstr ""
 
@@ -3171,7 +3213,7 @@ msgstr ""
 msgid "Comments to display at the top of each page"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:56
+#: app/src/modules/users/UserDetails.vue:61
 msgid "Commerce"
 msgstr ""
 
@@ -3201,6 +3243,10 @@ msgstr ""
 
 #: app/src/modules/woocommerce/status/ScheduledActionsView.vue:63
 msgid "Complete"
+msgstr ""
+
+#: app/src/modules/users/ProfileCompletion.vue:25
+msgid "Complete your profile"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:121
@@ -3298,7 +3344,7 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:160
+#: app/src/modules/file-editor/FileEditorApp.vue:178
 msgid "Content of %s"
 msgstr ""
 
@@ -3339,7 +3385,7 @@ msgstr ""
 msgid "Copy billing address"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:122
+#: app/src/modules/woocommerce/products/CouponsView.vue:120
 msgid "Copy code"
 msgstr ""
 
@@ -3387,7 +3433,7 @@ msgid ""
 "account credentials."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:109
+#: app/src/modules/woocommerce/products/CouponsView.vue:107
 msgid "Could not copy the code"
 msgstr ""
 
@@ -3446,15 +3492,15 @@ msgid "Country code"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:502
-#: app/src/modules/woocommerce/products/CouponsView.vue:207
+#: app/src/modules/woocommerce/products/CouponsView.vue:205
 msgid "Coupon code"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:107
+#: app/src/modules/woocommerce/products/CouponsView.vue:105
 msgid "Coupon code copied"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:100
+#: app/src/modules/woocommerce/products/CouponsView.vue:98
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:54
 msgid "Coupon created"
 msgstr ""
@@ -3463,7 +3509,7 @@ msgstr ""
 msgid "Coupon deleted"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:116
+#: app/src/modules/woocommerce/products/CouponsView.vue:114
 msgid "Coupon moved to the trash"
 msgstr ""
 
@@ -3471,7 +3517,7 @@ msgstr ""
 msgid "Coupon restored"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:100
+#: app/src/modules/woocommerce/products/CouponsView.vue:98
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:55
 msgid "Coupon updated"
 msgstr ""
@@ -3480,9 +3526,9 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:278
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:500
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:74
-#: app/src/modules/woocommerce/products/CouponsView.vue:141
-#: app/src/modules/woocommerce/products/CouponsView.vue:161
-#: app/src/modules/woocommerce/products/ProductsList.vue:310
+#: app/src/modules/woocommerce/products/CouponsView.vue:139
+#: app/src/modules/woocommerce/products/CouponsView.vue:159
+#: app/src/modules/woocommerce/products/ProductsList.vue:311
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:256
 msgid "Coupons"
 msgstr ""
@@ -3491,7 +3537,7 @@ msgstr ""
 msgid "Coupons and taxes are applied by WooCommerce when the order is saved."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:197
+#: app/src/modules/woocommerce/products/CouponsView.vue:195
 msgid "Coupons give customers a discount at checkout."
 msgstr ""
 
@@ -3511,7 +3557,7 @@ msgstr ""
 msgid "Create a new post quickly from here."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:240
+#: app/src/modules/woocommerce/products/AttributesView.vue:238
 msgid "Create a page listing the products with each value."
 msgstr ""
 
@@ -3536,7 +3582,7 @@ msgid ""
 "fields to the classic product editor, which is always one click away."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:230
+#: app/src/modules/woocommerce/products/AttributesView.vue:228
 msgid "Create attributes to describe and vary your products."
 msgstr ""
 
@@ -3544,7 +3590,7 @@ msgstr ""
 msgid "Create customer"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:141
+#: app/src/modules/woocommerce/products/CouponsView.vue:139
 msgid "Create discount codes for your customers."
 msgstr ""
 
@@ -3565,7 +3611,7 @@ msgid ""
 "its JSON key here. It is stored encrypted."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:143
+#: app/src/modules/woocommerce/products/ImportView.vue:141
 msgid "Create or update products from a CSV file in WooCommerce’s format."
 msgstr ""
 
@@ -3589,7 +3635,7 @@ msgstr ""
 msgid "Create the zone to add shipping methods to it."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:540
+#: app/src/modules/woocommerce/products/ProductsList.vue:541
 msgid "Create your first product to start selling."
 msgstr ""
 
@@ -3602,8 +3648,8 @@ msgid "Created %s"
 msgstr ""
 
 #: admin/src/Rest/WooCommerceDashboard.php:671
-#: app/src/modules/woocommerce/orders/OrdersList.vue:354
-#: app/src/modules/woocommerce/orders/OrdersList.vue:528
+#: app/src/modules/woocommerce/orders/OrdersList.vue:379
+#: app/src/modules/woocommerce/orders/OrdersList.vue:558
 msgid "Created in admin"
 msgstr ""
 
@@ -3691,7 +3737,7 @@ msgstr ""
 msgid "Custom link"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:48
+#: app/src/modules/woocommerce/products/AttributesView.vue:46
 msgid "Custom ordering"
 msgstr ""
 
@@ -3711,7 +3757,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:319
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:461
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
-#: app/src/modules/woocommerce/orders/OrdersList.vue:307
+#: app/src/modules/woocommerce/orders/OrdersList.vue:323
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:340
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:511
 msgid "Customer"
@@ -3759,7 +3805,7 @@ msgstr ""
 msgid "Customer updated"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:389
+#: app/src/modules/woocommerce/orders/OrdersList.vue:414
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:157
 msgid "Customer: %s"
 msgstr ""
@@ -3770,7 +3816,7 @@ msgstr ""
 #: app/src/modules/woocommerce/customers/CustomersList.vue:92
 #: app/src/modules/woocommerce/customers/CustomersList.vue:123
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:476
-#: app/src/modules/woocommerce/orders/OrdersList.vue:321
+#: app/src/modules/woocommerce/orders/OrdersList.vue:346
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:524
 msgid "Customers"
 msgstr ""
@@ -3810,7 +3856,7 @@ msgid ""
 msgstr ""
 
 #: app/src/modules/settings/SettingsScreen.vue:132
-#: app/src/modules/users/UserDetails.vue:116
+#: app/src/modules/users/UserDetails.vue:126
 msgid "Danger zone"
 msgstr ""
 
@@ -3879,9 +3925,11 @@ msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:158
 #: app/src/modules/comments/CommentsList.vue:86
+#: app/src/modules/users/ProfileFieldModal.vue:58
+#: app/src/modules/users/ProfileFieldsManager.vue:44
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
-#: app/src/modules/woocommerce/orders/OrdersList.vue:313
-#: app/src/modules/woocommerce/orders/OrdersList.vue:471
+#: app/src/modules/woocommerce/orders/OrdersList.vue:330
+#: app/src/modules/woocommerce/orders/OrdersList.vue:501
 #: app/src/modules/woocommerce/products/ProductsList.vue:254
 msgid "Date"
 msgstr ""
@@ -3955,8 +4003,8 @@ msgstr ""
 msgid "Default post settings"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:65
-#: app/src/modules/woocommerce/products/AttributesView.vue:239
+#: app/src/modules/woocommerce/products/AttributesView.vue:63
+#: app/src/modules/woocommerce/products/AttributesView.vue:237
 msgid "Default sort order"
 msgstr ""
 
@@ -3992,25 +4040,25 @@ msgstr ""
 #: app/src/modules/themes/ThemesList.vue:116
 #: app/src/modules/themes/ThemesList.vue:140
 #: app/src/modules/users/DeleteUsersModal.vue:70
-#: app/src/modules/users/UsersList.vue:115
-#: app/src/modules/users/UsersList.vue:169
+#: app/src/modules/users/UsersList.vue:117
+#: app/src/modules/users/UsersList.vue:172
 #: app/src/modules/woocommerce/orders/OrderNotes.vue:64
-#: app/src/modules/woocommerce/products/AttributesView.vue:104
-#: app/src/modules/woocommerce/products/AttributesView.vue:179
-#: app/src/modules/woocommerce/products/AttributesView.vue:192
-#: app/src/modules/woocommerce/products/CategoriesView.vue:137
-#: app/src/modules/woocommerce/products/CategoriesView.vue:149
+#: app/src/modules/woocommerce/products/AttributesView.vue:102
+#: app/src/modules/woocommerce/products/AttributesView.vue:177
+#: app/src/modules/woocommerce/products/AttributesView.vue:190
+#: app/src/modules/woocommerce/products/CategoriesView.vue:133
+#: app/src/modules/woocommerce/products/CategoriesView.vue:146
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:267
-#: app/src/modules/woocommerce/products/TagsView.vue:83
-#: app/src/modules/woocommerce/products/TagsView.vue:100
-#: app/src/modules/woocommerce/products/TagsView.vue:143
+#: app/src/modules/woocommerce/products/TagsView.vue:79
+#: app/src/modules/woocommerce/products/TagsView.vue:97
+#: app/src/modules/woocommerce/products/TagsView.vue:139
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:112
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:79
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:81
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:96
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:167
 #: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:66
-#: app/src/modules/woocommerce/status/LogsView.vue:87
+#: app/src/modules/woocommerce/status/LogsView.vue:98
 msgid "Delete"
 msgstr ""
 
@@ -4020,26 +4068,26 @@ msgstr ""
 msgid "Delete “%s”?"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:267
+#: app/src/modules/woocommerce/products/AttributesView.vue:265
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:356
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:145
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:103
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:260
 #: app/src/modules/woocommerce/settings/tax/TaxClasses.vue:91
-#: app/src/modules/woocommerce/status/LogsView.vue:118
+#: app/src/modules/woocommerce/status/LogsView.vue:131
 #: app/src/modules/woocommerce/subscriptions/PlansView.vue:189
 msgid "Delete %s"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:102
+#: app/src/modules/woocommerce/products/AttributesView.vue:100
 msgid "Delete attribute?"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:57
+#: app/src/modules/woocommerce/products/CategoriesView.vue:53
 msgid "Delete brand?"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:73
+#: app/src/modules/woocommerce/products/CategoriesView.vue:69
 msgid "Delete category?"
 msgstr ""
 
@@ -4068,15 +4116,15 @@ msgstr ""
 #: app/src/modules/media/MediaLibrary.vue:162
 #: app/src/modules/posts/PostRowMenu.vue:45
 #: app/src/modules/posts/PostsList.vue:144
-#: app/src/modules/woocommerce/orders/OrdersList.vue:239
-#: app/src/modules/woocommerce/orders/OrdersList.vue:260
-#: app/src/modules/woocommerce/orders/OrdersList.vue:498
+#: app/src/modules/woocommerce/orders/OrdersList.vue:250
+#: app/src/modules/woocommerce/orders/OrdersList.vue:271
+#: app/src/modules/woocommerce/orders/OrdersList.vue:528
 #: app/src/modules/woocommerce/products/ProductsList.vue:190
 #: app/src/modules/woocommerce/products/ProductsList.vue:220
-#: app/src/modules/woocommerce/products/ProductsList.vue:450
-#: app/src/modules/woocommerce/products/ReviewsView.vue:80
-#: app/src/modules/woocommerce/products/ReviewsView.vue:172
-#: app/src/modules/woocommerce/products/ReviewsView.vue:176
+#: app/src/modules/woocommerce/products/ProductsList.vue:451
+#: app/src/modules/woocommerce/products/ReviewsView.vue:79
+#: app/src/modules/woocommerce/products/ReviewsView.vue:171
+#: app/src/modules/woocommerce/products/ReviewsView.vue:175
 #: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:40
 msgid "Delete permanently"
 msgstr ""
@@ -4084,7 +4132,7 @@ msgstr ""
 #: app/src/modules/comments/CommentDetails.vue:77
 #: app/src/modules/comments/CommentsList.vue:97
 #: app/src/modules/posts/PostsList.vue:138
-#: app/src/modules/woocommerce/orders/OrdersList.vue:235
+#: app/src/modules/woocommerce/orders/OrdersList.vue:246
 #: app/src/modules/woocommerce/products/ProductsList.vue:186
 msgid "Delete permanently?"
 msgstr ""
@@ -4097,11 +4145,11 @@ msgstr ""
 msgid "Delete table"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:81
+#: app/src/modules/woocommerce/products/TagsView.vue:77
 msgid "Delete tags?"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:87
+#: app/src/modules/woocommerce/status/LogsView.vue:98
 msgid "Delete the log %s?"
 msgstr ""
 
@@ -4168,7 +4216,7 @@ msgstr ""
 msgid "Delete this request?"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:80
+#: app/src/modules/woocommerce/products/ReviewsView.vue:79
 msgid "Delete this review for good?"
 msgstr ""
 
@@ -4190,15 +4238,15 @@ msgstr[1] ""
 msgid "Delete this theme?"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:119
+#: app/src/modules/users/UserDetails.vue:129
 msgid "Delete this user"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:122
+#: app/src/modules/users/UserDetails.vue:132
 msgid "Delete user"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:177
+#: app/src/modules/woocommerce/products/AttributesView.vue:175
 msgid "Delete value?"
 msgstr ""
 
@@ -4242,11 +4290,11 @@ msgstr ""
 #: app/src/modules/plugins/plugins.ts:236
 #: app/src/modules/taxonomies/TermModal.vue:96
 #: app/src/modules/taxonomies/TermsList.vue:101
-#: app/src/modules/woocommerce/products/CategoriesView.vue:203
+#: app/src/modules/woocommerce/products/CategoriesView.vue:199
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:372
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:377
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:384
-#: app/src/modules/woocommerce/products/TagsView.vue:175
+#: app/src/modules/woocommerce/products/TagsView.vue:171
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:60
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:146
 #: app/src/modules/woocommerce/settings/payments/GatewayView.vue:129
@@ -4255,7 +4303,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:211
+#: app/src/modules/woocommerce/products/CouponsView.vue:209
 msgid "Description (optional)"
 msgstr ""
 
@@ -4274,7 +4322,7 @@ msgstr ""
 
 #: app/src/modules/media/MediaDetails.vue:174
 #: app/src/modules/themes/ThemesList.vue:138
-#: app/src/modules/users/UserDetails.vue:54
+#: app/src/modules/users/UserDetails.vue:59
 msgid "Details"
 msgstr ""
 
@@ -4299,7 +4347,7 @@ msgstr ""
 #: admin/src/Rest/WooCommerceDashboard.php:667
 #: admin/src/Rest/WooCommerceDashboard.php:668
 #: admin/src/Rest/WooCommerceDashboard.php:669
-#: app/src/modules/woocommerce/orders/OrdersList.vue:371
+#: app/src/modules/woocommerce/orders/OrdersList.vue:396
 msgid "Direct"
 msgstr ""
 
@@ -4338,7 +4386,7 @@ msgid "Discard"
 msgstr ""
 
 #: app/src/composables/useUnsavedChanges.ts:42
-#: app/src/modules/file-editor/FileEditorApp.vue:164
+#: app/src/modules/file-editor/FileEditorApp.vue:182
 #: app/src/modules/site-settings/SiteSettingsApp.vue:109
 #: app/src/modules/woocommerce/settings/SchemaView.vue:69
 #: app/src/modules/woocommerce/settings/SiteVisibilityView.vue:78
@@ -4371,8 +4419,8 @@ msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:291
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:85
-#: app/src/modules/woocommerce/products/CouponsView.vue:69
-#: app/src/modules/woocommerce/products/CouponsView.vue:215
+#: app/src/modules/woocommerce/products/CouponsView.vue:67
+#: app/src/modules/woocommerce/products/CouponsView.vue:213
 msgid "Discount"
 msgstr ""
 
@@ -4380,7 +4428,7 @@ msgstr ""
 msgid "Discount (%s)"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:217
+#: app/src/modules/woocommerce/products/CouponsView.vue:215
 msgid "Discount type"
 msgstr ""
 
@@ -4453,10 +4501,11 @@ msgstr ""
 
 #: app/src/modules/media/MediaDetails.vue:167
 #: app/src/modules/media/MediaLibrary.vue:255
+#: app/src/modules/woocommerce/status/LogsView.vue:146
 msgid "Download"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:131
+#: app/src/modules/woocommerce/status/LogsView.vue:130
 msgid "Download %s"
 msgstr ""
 
@@ -4473,7 +4522,7 @@ msgstr ""
 msgid "Download export file"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:121
+#: app/src/modules/woocommerce/products/ExportView.vue:119
 msgid "Download it again"
 msgstr ""
 
@@ -4527,7 +4576,7 @@ msgstr ""
 #: app/src/modules/dashboard/cards/RecentPostsCard.vue:22
 #: app/src/modules/menus/MenusList.vue:95
 #: app/src/modules/posts/PostsCalendar.vue:29
-#: app/src/modules/woocommerce/products/CouponsView.vue:65
+#: app/src/modules/woocommerce/products/CouponsView.vue:63
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:274
 #: app/src/modules/woocommerce/products/productFormat.ts:30
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:104
@@ -4591,7 +4640,7 @@ msgid ""
 "billing cycle."
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:134
+#: app/src/modules/woocommerce/status/LogsView.vue:151
 msgid "Earlier lines"
 msgstr ""
 
@@ -4605,13 +4654,13 @@ msgstr ""
 #: app/src/modules/posts/PostsList.vue:271
 #: app/src/modules/roles/RolesList.vue:33
 #: app/src/modules/taxonomies/TermsList.vue:122
-#: app/src/modules/users/UsersList.vue:112
-#: app/src/modules/users/UsersList.vue:168
-#: app/src/modules/woocommerce/products/AttributesView.vue:190
-#: app/src/modules/woocommerce/products/CategoriesView.vue:146
-#: app/src/modules/woocommerce/products/CouponsView.vue:121
+#: app/src/modules/users/UsersList.vue:114
+#: app/src/modules/users/UsersList.vue:171
+#: app/src/modules/woocommerce/products/AttributesView.vue:188
+#: app/src/modules/woocommerce/products/CategoriesView.vue:142
+#: app/src/modules/woocommerce/products/CouponsView.vue:119
 #: app/src/modules/woocommerce/products/ProductsList.vue:225
-#: app/src/modules/woocommerce/products/TagsView.vue:97
+#: app/src/modules/woocommerce/products/TagsView.vue:93
 #: app/src/modules/woocommerce/settings/shipping/ShippingZonesView.vue:92
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:259
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:217
@@ -4619,6 +4668,7 @@ msgid "Edit"
 msgstr ""
 
 #: app/src/modules/nav-menus/NavMenusApp.vue:268
+#: app/src/modules/users/ProfileFieldsManager.vue:119
 msgid "Edit “%s”"
 msgstr ""
 
@@ -4635,7 +4685,7 @@ msgstr ""
 msgid "Edit Admin Notice"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:235
+#: app/src/modules/woocommerce/products/AttributesView.vue:233
 msgid "Edit attribute"
 msgstr ""
 
@@ -4644,16 +4694,20 @@ msgstr ""
 msgid "Edit billing address"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:50
+#: app/src/modules/woocommerce/products/CategoriesView.vue:46
 msgid "Edit brand"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:66
+#: app/src/modules/woocommerce/products/CategoriesView.vue:62
 msgid "Edit category"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:202
+#: app/src/modules/woocommerce/products/CouponsView.vue:200
 msgid "Edit coupon"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:91
+msgid "Edit field"
 msgstr ""
 
 #: app/src/modules/media/MediaBulkEdit.vue:39
@@ -4713,7 +4767,7 @@ msgstr ""
 msgid "Edit subscription #%s"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:171
+#: app/src/modules/woocommerce/products/TagsView.vue:167
 msgid "Edit tag"
 msgstr ""
 
@@ -4735,10 +4789,12 @@ msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:140
 #: app/src/modules/users/CreateUserModal.vue:57
+#: app/src/modules/users/ProfileFieldModal.vue:55
+#: app/src/modules/users/ProfileFieldsManager.vue:41
 #: app/src/modules/users/UserProfileForm.vue:78
 #: app/src/modules/users/users.ts:35
-#: app/src/modules/users/UsersList.vue:75
-#: app/src/modules/users/UsersList.vue:105
+#: app/src/modules/users/UsersList.vue:77
+#: app/src/modules/users/UsersList.vue:107
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 msgid "Email"
 msgstr ""
@@ -4790,7 +4846,7 @@ msgstr ""
 msgid "Enable Admin Menu Search"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:240
+#: app/src/modules/woocommerce/products/AttributesView.vue:238
 msgid "Enable archives"
 msgstr ""
 
@@ -4902,6 +4958,10 @@ msgstr ""
 msgid "Enter a licence key."
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:341
+msgid "Enter a number."
+msgstr ""
+
 #: app/src/modules/design-system/DesignSystemPage.vue:276
 msgid "Enter a price greater than zero."
 msgstr ""
@@ -4914,8 +4974,20 @@ msgstr ""
 msgid "Enter a URL starting with http:// or https://."
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:349
+msgid "Enter a valid address."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:354
+msgid "Enter a valid date."
+msgstr ""
+
 #: app/src/modules/woocommerce/customers/CustomerView.vue:153
 msgid "Enter a valid e-mail address."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:344
+msgid "Enter a valid email address."
 msgstr ""
 
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:137
@@ -5084,7 +5156,7 @@ msgstr ""
 msgid "Excerpt"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:237
+#: app/src/modules/woocommerce/products/CouponsView.vue:235
 msgid "Exclude sale items"
 msgstr ""
 
@@ -5097,23 +5169,23 @@ msgstr ""
 msgid "Expand sidebar"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:65
+#: app/src/modules/woocommerce/products/CouponsView.vue:63
 msgid "Expired"
 msgstr ""
 
 #: admin/src/Widgets/Integrations.php:109
-#: app/src/modules/woocommerce/products/CouponsView.vue:71
+#: app/src/modules/woocommerce/products/CouponsView.vue:69
 msgid "Expires"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:279
-#: app/src/modules/woocommerce/products/CouponsView.vue:221
+#: app/src/modules/woocommerce/products/CouponsView.vue:219
 msgid "Expiry date"
 msgstr ""
 
 #: admin/src/Pages/ToolsPage.php:117
 #: app/src/modules/tools/ToolsHome.vue:19
-#: app/src/modules/users/UsersList.vue:149
+#: app/src/modules/users/UsersList.vue:152
 msgid "Export"
 msgstr ""
 
@@ -5121,16 +5193,16 @@ msgstr ""
 msgid "Export built"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:506
+#: app/src/modules/woocommerce/orders/OrdersList.vue:536
 #: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:108
 msgid "Export CSV"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:318
+#: app/src/modules/woocommerce/orders/OrdersList.vue:343
 msgid "Export current page (CSV)"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:111
+#: app/src/modules/woocommerce/products/ExportView.vue:109
 msgid "Export custom meta"
 msgstr ""
 
@@ -5144,12 +5216,12 @@ msgstr ""
 msgid "Export personal data"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:99
-#: app/src/modules/woocommerce/products/ProductsList.vue:313
+#: app/src/modules/woocommerce/products/ExportView.vue:97
+#: app/src/modules/woocommerce/products/ProductsList.vue:314
 msgid "Export products"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:117
+#: app/src/modules/woocommerce/products/ExportView.vue:115
 msgid "Exported %d%%"
 msgstr ""
 
@@ -5186,7 +5258,7 @@ msgstr ""
 #: admin/src/Widgets/Integrations.php:359
 #: app/src/modules/design-system/DesignSystemPage.vue:216
 #: app/src/modules/updates/UpdatesApp.vue:215
-#: app/src/modules/woocommerce/products/ImportView.vue:65
+#: app/src/modules/woocommerce/products/ImportView.vue:63
 #: app/src/modules/woocommerce/status/ScheduledActionsView.vue:62
 msgid "Failed"
 msgstr ""
@@ -5282,8 +5354,8 @@ msgstr ""
 msgid "Favourites"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:326
-#: app/src/modules/woocommerce/products/ProductsList.vue:442
+#: app/src/modules/woocommerce/products/ProductsList.vue:327
+#: app/src/modules/woocommerce/products/ProductsList.vue:443
 msgid "Featured only"
 msgstr ""
 
@@ -5309,19 +5381,35 @@ msgstr ""
 msgid "Fictitious analytics data successfully generated for %d months."
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldsManager.vue:58
+msgid "Field added"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:79
+msgid "Field removed"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:58
+msgid "Field updated"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:85
+msgid "Fields added to every user’s profile, in the order they are shown."
+msgstr ""
+
 #: app/src/modules/taxonomies/TermsList.vue:150
 msgid "fields in the form"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:111
+#: app/src/modules/woocommerce/products/ExportView.vue:109
 msgid "Fields that extensions keep on products."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:145
-#: app/src/modules/file-editor/FileEditorApp.vue:153
+#: app/src/modules/file-editor/FileEditorApp.vue:163
+#: app/src/modules/file-editor/FileEditorApp.vue:171
 #: app/src/modules/media/MediaDetails.vue:136
 #: app/src/modules/media/MediaDetails.vue:185
-#: app/src/modules/woocommerce/products/ImportView.vue:151
+#: app/src/modules/woocommerce/products/ImportView.vue:149
 msgid "File"
 msgstr ""
 
@@ -5351,7 +5439,7 @@ msgstr ""
 msgid "File replaced successfully."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:116
+#: app/src/modules/file-editor/FileEditorApp.vue:133
 msgid "File saved"
 msgstr ""
 
@@ -5397,6 +5485,10 @@ msgstr ""
 
 #: app/src/modules/media/MediaUpload.vue:128
 msgid "Files uploaded"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:114
+msgid "Filled in by the user"
 msgstr ""
 
 #: app/src/modules/posts/ChoiceList.vue:41
@@ -5476,11 +5568,11 @@ msgstr ""
 msgid "Fixed amount off the product price"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:55
+#: app/src/modules/woocommerce/products/CouponsView.vue:53
 msgid "Fixed cart discount"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:56
+#: app/src/modules/woocommerce/products/CouponsView.vue:54
 msgid "Fixed product discount"
 msgstr ""
 
@@ -5559,7 +5651,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:177
+#: app/src/modules/woocommerce/products/CouponsView.vue:175
 msgid "Free shipping"
 msgstr ""
 
@@ -5575,7 +5667,7 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:329
+#: app/src/modules/woocommerce/products/ProductsList.vue:330
 msgid "From %s"
 msgstr ""
 
@@ -5630,11 +5722,11 @@ msgstr ""
 msgid "Generate another"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:209
+#: app/src/modules/woocommerce/products/CouponsView.vue:207
 msgid "Generate code"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:124
+#: app/src/modules/woocommerce/products/ExportView.vue:122
 msgid "Generate CSV"
 msgstr ""
 
@@ -5703,6 +5795,10 @@ msgstr ""
 msgid "Give every fee a name."
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:293
+msgid "Give the field a label."
+msgstr ""
+
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:87
 msgid "Give the webhook a name."
 msgstr ""
@@ -5715,7 +5811,7 @@ msgstr ""
 msgid "Global"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:204
+#: app/src/modules/woocommerce/products/AttributesView.vue:202
 msgid ""
 "Global attributes such as size or color can be reused across products and "
 "variations."
@@ -5920,6 +6016,10 @@ msgstr ""
 msgid "Highlights"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:110
+msgid "Hint"
+msgstr ""
+
 #: app/src/modules/woocommerce/analytics/AnalyticsSettingsView.vue:129
 msgid "Historical data"
 msgstr ""
@@ -6027,7 +6127,7 @@ msgstr ""
 #: app/src/modules/design-system/DesignSystemPage.vue:328
 #: app/src/modules/tools/ToolsHome.vue:18
 #: app/src/modules/users/ImportUsersModal.vue:157
-#: app/src/modules/users/UsersList.vue:148
+#: app/src/modules/users/UsersList.vue:151
 msgid "Import"
 msgstr ""
 
@@ -6040,7 +6140,7 @@ msgstr ""
 msgid "Import CSV"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:182
+#: app/src/modules/woocommerce/products/ImportView.vue:180
 msgid "Import finished"
 msgstr ""
 
@@ -6052,8 +6152,8 @@ msgstr ""
 msgid "Import historical data"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:143
-#: app/src/modules/woocommerce/products/ProductsList.vue:312
+#: app/src/modules/woocommerce/products/ImportView.vue:141
+#: app/src/modules/woocommerce/products/ProductsList.vue:313
 msgid "Import products"
 msgstr ""
 
@@ -6065,12 +6165,12 @@ msgstr ""
 msgid "Important Only"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:62
+#: app/src/modules/woocommerce/products/ImportView.vue:60
 msgid "Imported"
 msgstr ""
 
 #: app/src/modules/woocommerce/analytics/AnalyticsSettingsView.vue:132
-#: app/src/modules/woocommerce/products/ImportView.vue:179
+#: app/src/modules/woocommerce/products/ImportView.vue:177
 msgid "Imported %d%%"
 msgstr ""
 
@@ -6129,7 +6229,7 @@ msgid ""
 "applied to new posts."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:236
+#: app/src/modules/woocommerce/products/CouponsView.vue:234
 msgid "Individual use only"
 msgstr ""
 
@@ -6404,7 +6504,7 @@ msgstr ""
 msgid "Is the connector you need not listed?"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:80
+#: app/src/modules/woocommerce/products/ReviewsView.vue:79
 msgid "It cannot be restored."
 msgstr ""
 
@@ -6466,7 +6566,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:68
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:143
-#: app/src/modules/woocommerce/orders/OrdersList.vue:309
+#: app/src/modules/woocommerce/orders/OrdersList.vue:325
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:238
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:239
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:445
@@ -6569,6 +6669,7 @@ msgid "Keep the original format"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:63
+#: app/src/modules/users/ProfileFieldModal.vue:97
 msgid "Key"
 msgstr ""
 
@@ -6603,6 +6704,7 @@ msgid "Kinds of action"
 msgstr ""
 
 #: app/src/modules/menus/MenuEditor.vue:292
+#: app/src/modules/users/ProfileFieldModal.vue:93
 msgid "Label"
 msgstr ""
 
@@ -6633,7 +6735,7 @@ msgid "Last %s days"
 msgstr ""
 
 #: app/src/modules/media/MediaLibrary.vue:84
-#: app/src/modules/woocommerce/orders/OrdersList.vue:346
+#: app/src/modules/woocommerce/orders/OrdersList.vue:371
 msgid "Last 30 days"
 msgstr ""
 
@@ -6643,11 +6745,11 @@ msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:242
 #: app/src/modules/media/MediaLibrary.vue:83
-#: app/src/modules/woocommerce/orders/OrdersList.vue:345
+#: app/src/modules/woocommerce/orders/OrdersList.vue:370
 msgid "Last 7 days"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:348
+#: app/src/modules/woocommerce/orders/OrdersList.vue:373
 msgid "Last 90 days"
 msgstr ""
 
@@ -6709,7 +6811,7 @@ msgstr ""
 msgid "Last week"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:57
+#: app/src/modules/woocommerce/status/LogsView.vue:58
 msgid "Last written"
 msgstr ""
 
@@ -6722,7 +6824,7 @@ msgstr ""
 msgid "Late"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:135
+#: app/src/modules/woocommerce/status/LogsView.vue:152
 msgid "Later lines"
 msgstr ""
 
@@ -6760,7 +6862,7 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:104
+#: app/src/modules/file-editor/FileEditorApp.vue:121
 #: app/src/modules/nav-menus/NavMenusApp.vue:85
 msgid "Leave"
 msgstr ""
@@ -6775,7 +6877,7 @@ msgstr ""
 msgid "Leave empty for \"We will be back soon\"."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:221
+#: app/src/modules/woocommerce/products/CouponsView.vue:219
 msgid "Leave empty for a coupon that never expires."
 msgstr ""
 
@@ -6783,7 +6885,7 @@ msgstr ""
 msgid "Leave empty for free pickup."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:222
+#: app/src/modules/woocommerce/products/CouponsView.vue:220
 msgid "Leave empty to apply the discount to every renewal."
 msgstr ""
 
@@ -6791,16 +6893,16 @@ msgstr ""
 msgid "Leave empty to create a guest order."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:108
+#: app/src/modules/woocommerce/products/ExportView.vue:106
 msgid "Leave empty to export every category."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:105
+#: app/src/modules/woocommerce/products/ExportView.vue:103
 msgid "Leave empty to export every type."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:201
-#: app/src/modules/woocommerce/products/TagsView.vue:174
+#: app/src/modules/woocommerce/products/CategoriesView.vue:197
+#: app/src/modules/woocommerce/products/TagsView.vue:170
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:113
 msgid "Leave empty to generate it from the name."
 msgstr ""
@@ -6817,7 +6919,7 @@ msgstr ""
 msgid "Leave it empty to remove the number."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:104
+#: app/src/modules/file-editor/FileEditorApp.vue:121
 msgid "Leave this file?"
 msgstr ""
 
@@ -6925,12 +7027,17 @@ msgstr ""
 msgid "List"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:59
+#: app/src/modules/users/ProfileFieldsManager.vue:45
+msgid "List of options"
+msgstr ""
+
 #: app/src/modules/posts/PostsSettings.vue:68
 msgid "List settings"
 msgstr ""
 
 #: app/src/modules/media/MediaLibrary.vue:232
-#: app/src/modules/woocommerce/orders/OrdersList.vue:464
+#: app/src/modules/woocommerce/orders/OrdersList.vue:494
 msgid "List view"
 msgstr ""
 
@@ -6971,7 +7078,7 @@ msgstr ""
 #: app/src/modules/plugins/PluginsList.vue:105
 #: app/src/modules/plugins/PluginsList.vue:121
 #: app/src/modules/roles/RoleDetails.vue:154
-#: app/src/modules/users/UserDetails.vue:142
+#: app/src/modules/users/UserDetails.vue:152
 #: app/src/modules/users/UserSecurity.vue:75
 msgid "Loading"
 msgstr ""
@@ -7024,7 +7131,7 @@ msgstr ""
 msgid "Log Count"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:94
+#: app/src/modules/woocommerce/status/LogsView.vue:105
 msgid "Log deleted"
 msgstr ""
 
@@ -7074,14 +7181,19 @@ msgstr ""
 msgid "Logo url"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:110
+#: app/src/modules/woocommerce/status/LogsView.vue:121
 #: app/src/modules/woocommerce/status/StatusApp.vue:19
 msgid "Logs"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:53
+#: app/src/modules/users/ProfileFieldsManager.vue:39
+msgid "Long text"
+msgstr ""
+
 #: app/src/modules/woocommerce/products/productFormat.ts:54
 #: app/src/modules/woocommerce/products/ProductsList.vue:139
-#: app/src/modules/woocommerce/products/ProductsList.vue:325
+#: app/src/modules/woocommerce/products/ProductsList.vue:326
 #: app/src/modules/woocommerce/products/StockView.vue:47
 msgid "Low stock"
 msgstr ""
@@ -7132,11 +7244,11 @@ msgstr ""
 msgid "Manage shipments on the classic screen"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:189
+#: app/src/modules/woocommerce/products/AttributesView.vue:187
 msgid "Manage values"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:374
+#: app/src/modules/woocommerce/products/ProductsList.vue:375
 msgid "Manage your catalog, prices and stock."
 msgstr ""
 
@@ -7165,7 +7277,7 @@ msgstr ""
 msgid "Map of where the visitors came from"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:173
+#: app/src/modules/woocommerce/products/ImportView.vue:171
 msgid "Map them in the classic importer"
 msgstr ""
 
@@ -7177,7 +7289,7 @@ msgstr ""
 msgid "Margin"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:269
+#: app/src/modules/woocommerce/orders/OrdersList.vue:280
 msgid "Mark as %s"
 msgstr ""
 
@@ -7186,7 +7298,7 @@ msgid "Mark as completed"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/ProductsList.vue:288
-#: app/src/modules/woocommerce/products/ProductsList.vue:492
+#: app/src/modules/woocommerce/products/ProductsList.vue:493
 msgid "Mark as featured"
 msgstr ""
 
@@ -7224,7 +7336,7 @@ msgstr ""
 msgid "Max Width"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:438
+#: app/src/modules/woocommerce/products/ProductsList.vue:439
 msgid "Max. price (%s)"
 msgstr ""
 
@@ -7236,7 +7348,7 @@ msgstr ""
 msgid "Maximum Rating"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:233
+#: app/src/modules/woocommerce/products/CouponsView.vue:231
 msgid "Maximum spend (%s)"
 msgstr ""
 
@@ -7273,7 +7385,7 @@ msgstr ""
 msgid "Medium size"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:68
+#: app/src/modules/users/UserDetails.vue:73
 msgid "Member since %s"
 msgstr ""
 
@@ -7378,7 +7490,7 @@ msgstr ""
 msgid "MeuMouse.com extensions"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:435
+#: app/src/modules/woocommerce/products/ProductsList.vue:436
 msgid "Min. price (%s)"
 msgstr ""
 
@@ -7386,7 +7498,7 @@ msgstr ""
 msgid "Minimal"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:232
+#: app/src/modules/woocommerce/products/CouponsView.vue:230
 msgid "Minimum spend (%s)"
 msgstr ""
 
@@ -7398,12 +7510,16 @@ msgstr ""
 msgid "Missing security token. Please refresh the page and try again."
 msgstr ""
 
+#: app/src/modules/users/ProfileCompletion.vue:34
+msgid "Missing: %s"
+msgstr ""
+
 #: app/src/modules/dashboard/cards/DeviceUsageCard.vue:14
 msgid "Mobile"
 msgstr ""
 
 #: admin/src/Rest/WooCommerceDashboard.php:670
-#: app/src/modules/woocommerce/orders/OrdersList.vue:373
+#: app/src/modules/woocommerce/orders/OrdersList.vue:398
 msgid "Mobile app"
 msgstr ""
 
@@ -7512,11 +7628,11 @@ msgstr ""
 msgid "Months"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:429
-#: app/src/modules/woocommerce/orders/OrdersList.vue:431
-#: app/src/modules/woocommerce/products/ProductsList.vue:376
-#: app/src/modules/woocommerce/products/ProductsList.vue:378
-#: app/src/modules/woocommerce/products/ProductsList.vue:466
+#: app/src/modules/woocommerce/orders/OrdersList.vue:454
+#: app/src/modules/woocommerce/orders/OrdersList.vue:456
+#: app/src/modules/woocommerce/products/ProductsList.vue:377
+#: app/src/modules/woocommerce/products/ProductsList.vue:379
+#: app/src/modules/woocommerce/products/ProductsList.vue:467
 #: app/src/shell/AppTabBar.vue:54
 msgid "More"
 msgstr ""
@@ -7526,7 +7642,7 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:464
+#: app/src/modules/woocommerce/products/ProductsList.vue:465
 msgid "More bulk actions"
 msgstr ""
 
@@ -7543,6 +7659,7 @@ msgid "Move"
 msgstr ""
 
 #: app/src/modules/nav-menus/NavMenusApp.vue:263
+#: app/src/modules/users/ProfileFieldsManager.vue:118
 msgid "Move “%s” down"
 msgstr ""
 
@@ -7555,6 +7672,7 @@ msgid "Move “%s” under the item above"
 msgstr ""
 
 #: app/src/modules/nav-menus/NavMenusApp.vue:262
+#: app/src/modules/users/ProfileFieldsManager.vue:117
 msgid "Move “%s” up"
 msgstr ""
 
@@ -7576,7 +7694,7 @@ msgstr ""
 msgid "Move %s up"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:114
+#: app/src/modules/woocommerce/products/CouponsView.vue:112
 msgid "Move coupon to trash?"
 msgstr ""
 
@@ -7612,10 +7730,10 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:133
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:151
-#: app/src/modules/woocommerce/orders/OrdersList.vue:239
-#: app/src/modules/woocommerce/orders/OrdersList.vue:272
-#: app/src/modules/woocommerce/products/CouponsView.vue:114
-#: app/src/modules/woocommerce/products/CouponsView.vue:124
+#: app/src/modules/woocommerce/orders/OrdersList.vue:250
+#: app/src/modules/woocommerce/orders/OrdersList.vue:283
+#: app/src/modules/woocommerce/products/CouponsView.vue:112
+#: app/src/modules/woocommerce/products/CouponsView.vue:122
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:242
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:301
 #: app/src/modules/woocommerce/products/ProductsList.vue:190
@@ -7626,7 +7744,7 @@ msgid "Move to trash"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:131
-#: app/src/modules/woocommerce/orders/OrdersList.vue:235
+#: app/src/modules/woocommerce/orders/OrdersList.vue:246
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:242
 #: app/src/modules/woocommerce/products/ProductsList.vue:186
 msgid "Move to trash?"
@@ -7661,21 +7779,22 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:186
 #: app/src/modules/comments/CommentDetails.vue:139
 #: app/src/modules/menus/MenuEditor.vue:267
 #: app/src/modules/roles/CreateRoleModal.vue:49
 #: app/src/modules/roles/RoleDetails.vue:104
 #: app/src/modules/taxonomies/TermModal.vue:87
 #: app/src/modules/taxonomies/TermsList.vue:100
-#: app/src/modules/woocommerce/products/AttributesView.vue:49
-#: app/src/modules/woocommerce/products/AttributesView.vue:63
-#: app/src/modules/woocommerce/products/AttributesView.vue:237
-#: app/src/modules/woocommerce/products/CategoriesView.vue:106
-#: app/src/modules/woocommerce/products/CategoriesView.vue:200
+#: app/src/modules/woocommerce/products/AttributesView.vue:47
+#: app/src/modules/woocommerce/products/AttributesView.vue:61
+#: app/src/modules/woocommerce/products/AttributesView.vue:235
+#: app/src/modules/woocommerce/products/CategoriesView.vue:102
+#: app/src/modules/woocommerce/products/CategoriesView.vue:196
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:510
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:206
-#: app/src/modules/woocommerce/products/TagsView.vue:55
-#: app/src/modules/woocommerce/products/TagsView.vue:173
+#: app/src/modules/woocommerce/products/TagsView.vue:51
+#: app/src/modules/woocommerce/products/TagsView.vue:169
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:67
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:152
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:112
@@ -7687,7 +7806,7 @@ msgstr ""
 msgid "Name (A–Z)"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:50
+#: app/src/modules/woocommerce/products/AttributesView.vue:48
 msgid "Name (numeric)"
 msgstr ""
 
@@ -7708,13 +7827,13 @@ msgid "Name Z–A"
 msgstr ""
 
 #: app/src/modules/taxonomies/TermsList.vue:93
-#: app/src/modules/users/UsersList.vue:73
+#: app/src/modules/users/UsersList.vue:75
 #: app/src/modules/woocommerce/products/ProductsList.vue:269
 msgid "Name, A to Z"
 msgstr ""
 
 #: app/src/modules/taxonomies/TermsList.vue:94
-#: app/src/modules/users/UsersList.vue:74
+#: app/src/modules/users/UsersList.vue:76
 #: app/src/modules/woocommerce/products/ProductsList.vue:270
 msgid "Name, Z to A"
 msgstr ""
@@ -7757,7 +7876,7 @@ msgstr ""
 msgid "Net revenue"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:197
+#: app/src/modules/woocommerce/orders/OrdersList.vue:208
 msgid "Net revenue (%s days)"
 msgstr ""
 
@@ -7803,7 +7922,7 @@ msgstr ""
 msgid "New notice"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:580
+#: app/src/modules/woocommerce/orders/OrdersList.vue:617
 msgid "New orders will appear here as soon as customers check out."
 msgstr ""
 
@@ -7859,7 +7978,7 @@ msgstr ""
 msgid "New users per day"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:251
+#: app/src/modules/woocommerce/products/AttributesView.vue:249
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:157
 msgid "New value"
 msgstr ""
@@ -7884,8 +8003,8 @@ msgstr ""
 #: app/src/modules/activity/ActivityList.vue:68
 #: app/src/modules/comments/CommentsList.vue:67
 #: app/src/modules/media/MediaLibrary.vue:89
-#: app/src/modules/users/UsersList.vue:76
-#: app/src/modules/woocommerce/orders/OrdersList.vue:327
+#: app/src/modules/users/UsersList.vue:78
+#: app/src/modules/woocommerce/orders/OrdersList.vue:352
 #: app/src/modules/woocommerce/products/ProductsList.vue:267
 msgid "Newest first"
 msgstr ""
@@ -7924,7 +8043,7 @@ msgid "Next step"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:136
-#: app/src/modules/woocommerce/products/AttributesView.vue:220
+#: app/src/modules/woocommerce/products/AttributesView.vue:218
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:40
 #: app/src/shared/settings/settings-config.js:674
 msgid "No"
@@ -7950,7 +8069,7 @@ msgstr ""
 msgid "No attributes used for variations"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:230
+#: app/src/modules/woocommerce/products/AttributesView.vue:228
 #: app/src/modules/woocommerce/products/editor/ProductAttributes.vue:122
 msgid "No attributes yet"
 msgstr ""
@@ -7968,7 +8087,7 @@ msgstr ""
 msgid "No billing address."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:59
+#: app/src/modules/woocommerce/products/CategoriesView.vue:55
 msgid "No brands found"
 msgstr ""
 
@@ -7988,7 +8107,7 @@ msgstr ""
 msgid "No cards registered for this section."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:75
+#: app/src/modules/woocommerce/products/CategoriesView.vue:71
 msgid "No categories found"
 msgstr ""
 
@@ -8016,11 +8135,11 @@ msgstr ""
 msgid "No connectors yet"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:197
+#: app/src/modules/woocommerce/products/CouponsView.vue:195
 msgid "No coupons match your search"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:197
+#: app/src/modules/woocommerce/products/CouponsView.vue:195
 msgid "No coupons yet"
 msgstr ""
 
@@ -8078,7 +8197,7 @@ msgstr ""
 msgid "No keys yet"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:120
+#: app/src/modules/woocommerce/status/LogsView.vue:134
 msgid "No logs"
 msgstr ""
 
@@ -8147,7 +8266,7 @@ msgstr ""
 msgid "No orders in this period."
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:579
+#: app/src/modules/woocommerce/orders/OrdersList.vue:616
 msgid "No orders match your filters"
 msgstr ""
 
@@ -8157,7 +8276,7 @@ msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:398
 #: app/src/modules/woocommerce/customers/CustomerView.vue:266
-#: app/src/modules/woocommerce/orders/OrdersList.vue:579
+#: app/src/modules/woocommerce/orders/OrdersList.vue:616
 msgid "No orders yet"
 msgstr ""
 
@@ -8221,7 +8340,7 @@ msgstr ""
 msgid "No products found."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:539
+#: app/src/modules/woocommerce/products/ProductsList.vue:540
 msgid "No products match your filters"
 msgstr ""
 
@@ -8229,8 +8348,12 @@ msgstr ""
 msgid "No products selected."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:539
+#: app/src/modules/woocommerce/products/ProductsList.vue:540
 msgid "No products yet"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:100
+msgid "No profile fields yet"
 msgstr ""
 
 #: app/src/modules/dashboard/cards/RankMathCard.vue:18
@@ -8257,11 +8380,11 @@ msgstr ""
 msgid "No requests"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:146
+#: app/src/modules/woocommerce/products/ReviewsView.vue:145
 msgid "No reviews here"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:146
+#: app/src/modules/woocommerce/products/ReviewsView.vue:145
 msgid "No reviews match your search"
 msgstr ""
 
@@ -8334,11 +8457,11 @@ msgstr ""
 msgid "No tags found"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:166
+#: app/src/modules/woocommerce/products/TagsView.vue:162
 msgid "No tags match your search"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:166
+#: app/src/modules/woocommerce/products/TagsView.vue:162
 msgid "No tags yet"
 msgstr ""
 
@@ -8363,7 +8486,7 @@ msgstr ""
 msgid "No user set"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:208
+#: app/src/modules/users/UsersList.vue:211
 msgid "No users here"
 msgstr ""
 
@@ -8371,7 +8494,7 @@ msgstr ""
 msgid "No valid files found to download."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:255
+#: app/src/modules/woocommerce/products/AttributesView.vue:253
 msgid "No values yet."
 msgstr ""
 
@@ -8406,7 +8529,8 @@ msgid "Nobody yet"
 msgstr ""
 
 #: app/src/modules/taxonomies/TermModal.vue:59
-#: app/src/modules/woocommerce/products/CategoriesView.vue:101
+#: app/src/modules/users/UserCustomFields.vue:49
+#: app/src/modules/woocommerce/products/CategoriesView.vue:97
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:295
 #: app/src/modules/woocommerce/settings/shipping/PickupLocationView.vue:85
 #: app/src/ui/RichText.vue:189
@@ -8458,7 +8582,7 @@ msgstr ""
 msgid "Not signed in anywhere"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:175
+#: app/src/modules/woocommerce/products/ReviewsView.vue:174
 msgid "Not spam"
 msgstr ""
 
@@ -8511,7 +8635,7 @@ msgstr ""
 msgid "Nothing here"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:132
+#: app/src/modules/woocommerce/status/LogsView.vue:149
 msgid "Nothing here."
 msgstr ""
 
@@ -8568,7 +8692,7 @@ msgstr ""
 msgid "Nothing to choose."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:136
+#: app/src/modules/file-editor/FileEditorApp.vue:154
 msgid "Nothing to edit"
 msgstr ""
 
@@ -8613,6 +8737,11 @@ msgstr ""
 
 #: app/src/shell/AppTopbar.vue:38
 msgid "Notifications: %s"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:54
+#: app/src/modules/users/ProfileFieldsManager.vue:40
+msgid "Number"
 msgstr ""
 
 #: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:104
@@ -8687,8 +8816,8 @@ msgstr ""
 #: app/src/modules/activity/ActivityList.vue:69
 #: app/src/modules/comments/CommentsList.vue:68
 #: app/src/modules/media/MediaLibrary.vue:90
-#: app/src/modules/users/UsersList.vue:77
-#: app/src/modules/woocommerce/orders/OrdersList.vue:328
+#: app/src/modules/users/UsersList.vue:79
+#: app/src/modules/woocommerce/orders/OrdersList.vue:353
 #: app/src/modules/woocommerce/products/ProductsList.vue:268
 msgid "Oldest first"
 msgstr ""
@@ -8703,12 +8832,21 @@ msgstr ""
 msgid "On backorder"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:194
+#: app/src/modules/woocommerce/orders/OrdersList.vue:205
 msgid "On hold"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:60
+#: app/src/modules/users/ProfileFieldsManager.vue:46
+msgid "On or off"
 msgstr ""
 
 #: app/src/modules/notices/NoticeEditor.vue:149
 msgid "Once dismissed, that person does not see it again."
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:107
+msgid "One per line."
 msgstr ""
 
 #: app/src/modules/woocommerce/settings/shipping/ShippingZoneView.vue:231
@@ -8722,7 +8860,7 @@ msgid "One time shipping"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:153
-#: app/src/modules/woocommerce/orders/OrdersList.vue:528
+#: app/src/modules/woocommerce/orders/OrdersList.vue:558
 msgid "Online store"
 msgstr ""
 
@@ -8807,7 +8945,7 @@ msgid "Open in a new tab"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:150
-#: app/src/modules/woocommerce/orders/OrdersList.vue:271
+#: app/src/modules/woocommerce/orders/OrdersList.vue:282
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:300
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:356
 msgid "Open in classic editor"
@@ -8844,7 +8982,7 @@ msgstr ""
 #: app/src/modules/taxonomies/TermsList.vue:162
 #: app/src/modules/tools/ToolsHome.vue:34
 #: app/src/modules/updates/UpdatesApp.vue:165
-#: app/src/modules/users/UserDetails.vue:111
+#: app/src/modules/users/UserDetails.vue:120
 #: app/src/modules/woocommerce/settings/emails/EmailView.vue:122
 #: app/src/modules/woocommerce/settings/payments/GatewayView.vue:119
 #: app/src/shell/AppTopbar.vue:63
@@ -8896,6 +9034,10 @@ msgstr ""
 msgid "Optional logo for to be displayed in the menu"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:107
+msgid "Options"
+msgstr ""
+
 #: app/src/modules/activity/ActivityList.vue:119
 #: app/src/modules/dashboard/cards/StoreRecentOrdersCard.vue:28
 #: app/src/modules/design-system/DesignSystemPage.vue:133
@@ -8905,7 +9047,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:491
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:57
-#: app/src/modules/woocommerce/orders/OrdersList.vue:306
+#: app/src/modules/woocommerce/orders/OrdersList.vue:322
 msgid "Order"
 msgstr ""
 
@@ -8936,7 +9078,7 @@ msgstr ""
 msgid "Order by"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:438
+#: app/src/modules/woocommerce/orders/OrdersList.vue:463
 msgid "Order counters"
 msgstr ""
 
@@ -8980,11 +9122,11 @@ msgstr ""
 msgid "Order notes"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:329
+#: app/src/modules/woocommerce/orders/OrdersList.vue:354
 msgid "Order number, high to low"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:330
+#: app/src/modules/woocommerce/orders/OrdersList.vue:355
 msgid "Order number, low to high"
 msgstr ""
 
@@ -8996,6 +9138,10 @@ msgstr ""
 msgid "Order restored"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldsManager.vue:66
+msgid "Order saved"
+msgstr ""
+
 #: app/src/modules/design-system/DesignSystemPage.vue:343
 msgid "Order sections"
 msgstr ""
@@ -9003,7 +9149,7 @@ msgstr ""
 #: app/src/modules/design-system/DesignSystemPage.vue:270
 #: app/src/modules/design-system/DesignSystemPage.vue:417
 #: app/src/modules/design-system/DesignSystemPage.vue:429
-#: app/src/modules/woocommerce/orders/OrdersList.vue:455
+#: app/src/modules/woocommerce/orders/OrdersList.vue:480
 msgid "Order status"
 msgstr ""
 
@@ -9030,8 +9176,8 @@ msgstr ""
 #: app/src/modules/users/UserCommercePanel.vue:74
 #: app/src/modules/woocommerce/customers/CustomersList.vue:83
 #: app/src/modules/woocommerce/customers/CustomerView.vue:219
-#: app/src/modules/woocommerce/orders/OrdersList.vue:418
-#: app/src/modules/woocommerce/orders/OrdersList.vue:519
+#: app/src/modules/woocommerce/orders/OrdersList.vue:443
+#: app/src/modules/woocommerce/orders/OrdersList.vue:549
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:238
 msgid "Orders"
 msgstr ""
@@ -9044,7 +9190,7 @@ msgstr ""
 msgid "Orders board"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:266
+#: app/src/modules/woocommerce/orders/OrdersList.vue:277
 msgid "Orders from this customer"
 msgstr ""
 
@@ -9075,7 +9221,7 @@ msgstr ""
 msgid "Orders with errors"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:368
+#: app/src/modules/woocommerce/orders/OrdersList.vue:393
 msgid "Organic"
 msgstr ""
 
@@ -9092,11 +9238,11 @@ msgid "Organize my uploads into month- and year-based folders"
 msgstr ""
 
 #: app/src/modules/woocommerce/orders/AttributionCard.vue:21
-#: app/src/modules/woocommerce/orders/OrdersList.vue:478
+#: app/src/modules/woocommerce/orders/OrdersList.vue:508
 msgid "Origin"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:387
+#: app/src/modules/woocommerce/orders/OrdersList.vue:412
 msgid "Origin: %s"
 msgstr ""
 
@@ -9225,11 +9371,11 @@ msgstr ""
 msgid "Parent"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:52
+#: app/src/modules/woocommerce/products/CategoriesView.vue:48
 msgid "Parent brand"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:68
+#: app/src/modules/woocommerce/products/CategoriesView.vue:64
 msgid "Parent category"
 msgstr ""
 
@@ -9294,7 +9440,7 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:369
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
-#: app/src/modules/woocommerce/orders/OrdersList.vue:311
+#: app/src/modules/woocommerce/orders/OrdersList.vue:327
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:307
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:539
 msgid "Payment"
@@ -9311,7 +9457,7 @@ msgstr ""
 
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:494
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:167
-#: app/src/modules/woocommerce/orders/OrdersList.vue:472
+#: app/src/modules/woocommerce/orders/OrdersList.vue:502
 #: app/src/modules/woocommerce/settings/payments/GatewayView.vue:110
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:540
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:294
@@ -9334,7 +9480,7 @@ msgstr ""
 msgid "Payment via %s"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:385
+#: app/src/modules/woocommerce/orders/OrdersList.vue:410
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:154
 msgid "Payment: %s"
 msgstr ""
@@ -9349,8 +9495,8 @@ msgstr ""
 #: app/src/modules/posts/PostsCalendar.vue:30
 #: app/src/modules/woocommerce/products/productFormat.ts:31
 #: app/src/modules/woocommerce/products/ProductsList.vue:123
-#: app/src/modules/woocommerce/products/ReviewsView.vue:55
-#: app/src/modules/woocommerce/products/ReviewsView.vue:157
+#: app/src/modules/woocommerce/products/ReviewsView.vue:54
+#: app/src/modules/woocommerce/products/ReviewsView.vue:156
 #: app/src/modules/woocommerce/status/ScheduledActionsView.vue:59
 #: app/src/shared/menu/commands.ts:63
 msgid "Pending"
@@ -9359,7 +9505,7 @@ msgstr ""
 #: app/src/modules/design-system/DesignSystemPage.vue:119
 #: app/src/modules/design-system/DesignSystemPage.vue:215
 #: app/src/modules/design-system/DesignSystemPage.vue:231
-#: app/src/modules/woocommerce/orders/OrdersList.vue:192
+#: app/src/modules/woocommerce/orders/OrdersList.vue:203
 msgid "Pending payment"
 msgstr ""
 
@@ -9378,7 +9524,7 @@ msgstr ""
 msgid "People found"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:208
+#: app/src/modules/users/UsersList.vue:211
 msgid "People with an account on this site show up here."
 msgstr ""
 
@@ -9394,7 +9540,7 @@ msgstr ""
 msgid "Percentage"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:54
+#: app/src/modules/woocommerce/products/CouponsView.vue:52
 msgid "Percentage discount"
 msgstr ""
 
@@ -9468,6 +9614,9 @@ msgstr ""
 msgid "PG &#8212; Possibly offensive, usually for audiences 13 and above"
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:187
+#: app/src/modules/users/ProfileFieldModal.vue:56
+#: app/src/modules/users/ProfileFieldsManager.vue:42
 #: app/src/modules/woocommerce/orders/AddressFields.vue:44
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 msgid "Phone"
@@ -9500,6 +9649,10 @@ msgstr ""
 #: app/src/modules/woocommerce/settings/shipping/PickupLocationView.vue:122
 #: app/src/modules/woocommerce/settings/shipping/PickupLocationView.vue:127
 msgid "Pickup locations"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:113
+msgid "Placeholder"
 msgstr ""
 
 #: admin/src/Options/SiteScreens/Permalinks.php:49
@@ -9540,7 +9693,7 @@ msgstr ""
 msgid "Please review the highlighted fields"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:142
+#: app/src/modules/file-editor/FileEditorApp.vue:160
 #: app/src/modules/updates/UpdatesApp.vue:69
 msgid "Plugin"
 msgstr ""
@@ -9573,7 +9726,7 @@ msgstr ""
 msgid "Plugin details"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:123
+#: app/src/modules/file-editor/FileEditorApp.vue:141
 msgid "Plugin file editor"
 msgstr ""
 
@@ -9672,7 +9825,7 @@ msgstr ""
 msgid "Plugins"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:110
+#: app/src/modules/users/UserDetails.vue:119
 msgid "Plugins add fields to this profile that are edited on the classic screen."
 msgstr ""
 
@@ -9693,7 +9846,7 @@ msgid "Plugins, themes and translations are up to date"
 msgstr ""
 
 #: admin/src/Rest/WooCommerceDashboard.php:672
-#: app/src/modules/woocommerce/orders/OrdersList.vue:374
+#: app/src/modules/woocommerce/orders/OrdersList.vue:399
 msgid "Point of sale"
 msgstr ""
 
@@ -9887,7 +10040,7 @@ msgstr ""
 #: app/src/modules/design-system/DesignSystemPage.vue:120
 #: app/src/modules/design-system/DesignSystemPage.vue:213
 #: app/src/modules/design-system/DesignSystemPage.vue:231
-#: app/src/modules/woocommerce/orders/OrdersList.vue:193
+#: app/src/modules/woocommerce/orders/OrdersList.vue:204
 msgid "Processing"
 msgstr ""
 
@@ -9906,7 +10059,7 @@ msgstr ""
 msgid "Product #%d"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:64
+#: app/src/modules/woocommerce/products/CategoriesView.vue:60
 msgid "Product categories"
 msgstr ""
 
@@ -9966,12 +10119,12 @@ msgstr ""
 msgid "Product saved and published"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:402
+#: app/src/modules/woocommerce/products/ProductsList.vue:403
 msgid "Product status"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:121
-#: app/src/modules/woocommerce/products/TagsView.vue:146
+#: app/src/modules/woocommerce/products/TagsView.vue:117
+#: app/src/modules/woocommerce/products/TagsView.vue:142
 msgid "Product tags"
 msgstr ""
 
@@ -9979,7 +10132,7 @@ msgstr ""
 msgid "Product type"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:105
+#: app/src/modules/woocommerce/products/ExportView.vue:103
 msgid "Product types"
 msgstr ""
 
@@ -9997,10 +10150,10 @@ msgid "Product: %s"
 msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreRecentOrdersCard.vue:26
-#: app/src/modules/woocommerce/products/CategoriesView.vue:108
-#: app/src/modules/woocommerce/products/ProductsList.vue:374
-#: app/src/modules/woocommerce/products/ProductsList.vue:477
-#: app/src/modules/woocommerce/products/TagsView.vue:57
+#: app/src/modules/woocommerce/products/CategoriesView.vue:104
+#: app/src/modules/woocommerce/products/ProductsList.vue:375
+#: app/src/modules/woocommerce/products/ProductsList.vue:478
+#: app/src/modules/woocommerce/products/TagsView.vue:53
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:54
 msgid "Products"
 msgstr ""
@@ -10015,13 +10168,13 @@ msgstr ""
 msgid "Products can still have plans of their own, set in the product editor."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:161
+#: app/src/modules/woocommerce/products/ImportView.vue:159
 msgid ""
 "Products in the file that match one in the store by ID or SKU are updated; "
 "otherwise they are skipped."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:74
+#: app/src/modules/woocommerce/products/CategoriesView.vue:70
 msgid "Products in this category will not be deleted."
 msgstr ""
 
@@ -10035,7 +10188,7 @@ msgstr ""
 msgid "Products low in stock"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:58
+#: app/src/modules/woocommerce/products/CategoriesView.vue:54
 msgid "Products of this brand will not be deleted."
 msgstr ""
 
@@ -10063,6 +10216,31 @@ msgstr ""
 
 #: app/src/modules/users/UserProfileForm.vue:67
 msgid "Profile"
+msgstr ""
+
+#: app/src/modules/users/ProfileCompletion.vue:22
+msgid "Profile complete"
+msgstr ""
+
+#: app/src/modules/users/ProfileCompletion.vue:31
+msgid "Profile completeness"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:85
+#: app/src/modules/users/UsersList.vue:150
+msgid "Profile fields"
+msgstr ""
+
+#: app/src/modules/users/ProfileCompletion.vue:25
+msgid "Profile incomplete"
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:195
+msgid "Profile picture"
+msgstr ""
+
+#: admin/src/Integrations/AccountGenius/AccountGenius.php:64
+msgid "Profile updated"
 msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:325
@@ -10099,7 +10277,7 @@ msgstr ""
 msgid "Published"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:194
+#: app/src/modules/woocommerce/products/ReviewsView.vue:193
 msgid "Published under your name, under the review."
 msgstr ""
 
@@ -10161,11 +10339,11 @@ msgstr ""
 msgid "Quick edit"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:267
+#: app/src/modules/woocommerce/orders/OrdersList.vue:278
 msgid "Quick preview"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:568
+#: app/src/modules/woocommerce/orders/OrdersList.vue:605
 msgid "Quick preview of order #%s"
 msgstr ""
 
@@ -10197,7 +10375,7 @@ msgstr ""
 msgid "Rate %d"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:161
+#: app/src/modules/woocommerce/products/ReviewsView.vue:160
 msgid "Rated %d out of 5"
 msgstr ""
 
@@ -10353,7 +10531,7 @@ msgid "Redo"
 msgstr ""
 
 #: admin/src/Rest/WooCommerceDashboard.php:666
-#: app/src/modules/woocommerce/orders/OrdersList.vue:369
+#: app/src/modules/woocommerce/orders/OrdersList.vue:394
 msgid "Referral"
 msgstr ""
 
@@ -10369,8 +10547,8 @@ msgstr ""
 msgid "Referrer URL exceeds maximum length"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:468
-#: app/src/modules/woocommerce/products/ProductsList.vue:416
+#: app/src/modules/woocommerce/orders/OrdersList.vue:498
+#: app/src/modules/woocommerce/products/ProductsList.vue:417
 msgid "Refresh"
 msgstr ""
 
@@ -10421,7 +10599,7 @@ msgstr ""
 msgid "Regions"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:107
+#: app/src/modules/users/UsersList.vue:109
 #: app/src/modules/woocommerce/customers/CustomersList.vue:58
 #: app/src/modules/woocommerce/customers/CustomerView.vue:212
 msgid "Registered"
@@ -10466,7 +10644,16 @@ msgstr ""
 
 #: app/src/modules/settings/custom/RemoteSites.vue:57
 #: app/src/modules/settings-schema/fields/ImageControl.vue:34
+#: app/src/modules/users/ProfileFieldsManager.vue:74
 msgid "Remove"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:120
+msgid "Remove “%s”"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldsManager.vue:72
+msgid "Remove “%s”?"
 msgstr ""
 
 #: app/src/modules/media/MediaUpload.vue:177
@@ -10522,7 +10709,7 @@ msgid "Remove from favourites"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/ProductsList.vue:289
-#: app/src/modules/woocommerce/products/ProductsList.vue:492
+#: app/src/modules/woocommerce/products/ProductsList.vue:493
 msgid "Remove from featured"
 msgstr ""
 
@@ -10587,7 +10774,7 @@ msgstr ""
 msgid "Removed:"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:266
+#: app/src/modules/woocommerce/products/AttributesView.vue:264
 msgid "Rename %s"
 msgstr ""
 
@@ -10599,7 +10786,7 @@ msgstr ""
 msgid "Renew the licence"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:361
+#: app/src/modules/woocommerce/orders/OrdersList.vue:386
 msgid "Renewal"
 msgstr ""
 
@@ -10726,16 +10913,16 @@ msgid ""
 msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:116
-#: app/src/modules/woocommerce/products/ReviewsView.vue:181
+#: app/src/modules/woocommerce/products/ReviewsView.vue:180
 msgid "Reply"
 msgstr ""
 
 #: app/src/modules/comments/queries.ts:132
-#: app/src/modules/woocommerce/products/ReviewsView.vue:110
+#: app/src/modules/woocommerce/products/ReviewsView.vue:109
 msgid "Reply sent"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:192
+#: app/src/modules/woocommerce/products/ReviewsView.vue:191
 msgid "Reply to %s"
 msgstr ""
 
@@ -10787,7 +10974,12 @@ msgstr ""
 msgid "Requests to erase what the site holds about someone."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:226
+#: app/src/modules/users/ProfileFieldModal.vue:116
+#: app/src/modules/users/ProfileFieldsManager.vue:113
+msgid "Required"
+msgstr ""
+
+#: app/src/modules/woocommerce/products/CouponsView.vue:224
 msgid "Requires a free shipping method that accepts coupons."
 msgstr ""
 
@@ -10855,7 +11047,7 @@ msgstr ""
 msgid "Resize the menu"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:355
+#: app/src/modules/woocommerce/orders/OrdersList.vue:380
 msgid "REST API"
 msgstr ""
 
@@ -10870,11 +11062,11 @@ msgstr ""
 
 #: app/src/modules/posts/PostRevisions.vue:122
 #: app/src/modules/posts/PostRowMenu.vue:43
-#: app/src/modules/woocommerce/orders/OrdersList.vue:258
-#: app/src/modules/woocommerce/orders/OrdersList.vue:497
+#: app/src/modules/woocommerce/orders/OrdersList.vue:269
+#: app/src/modules/woocommerce/orders/OrdersList.vue:527
 #: app/src/modules/woocommerce/products/ProductsList.vue:218
-#: app/src/modules/woocommerce/products/ProductsList.vue:449
-#: app/src/modules/woocommerce/products/ReviewsView.vue:171
+#: app/src/modules/woocommerce/products/ProductsList.vue:450
+#: app/src/modules/woocommerce/products/ReviewsView.vue:170
 #: app/src/modules/woocommerce/subscriptions/useSubscriptionActions.ts:38
 msgid "Restore"
 msgstr ""
@@ -10899,7 +11091,7 @@ msgstr ""
 msgid "Resubscribe order"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:363
+#: app/src/modules/woocommerce/orders/OrdersList.vue:388
 msgid "Resubscription"
 msgstr ""
 
@@ -10941,46 +11133,46 @@ msgstr ""
 msgid "Revenue over the period"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:422
+#: app/src/modules/woocommerce/orders/OrdersList.vue:447
 msgid "Revenue period"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:66
+#: app/src/modules/woocommerce/products/ReviewsView.vue:65
 msgid "Review approved"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:84
+#: app/src/modules/woocommerce/products/ReviewsView.vue:83
 msgid "Review deleted"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:68
+#: app/src/modules/woocommerce/products/ReviewsView.vue:67
 msgid "Review marked as spam"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:69
+#: app/src/modules/woocommerce/products/ReviewsView.vue:68
 msgid "Review moved to the trash"
 msgstr ""
 
+#: app/src/modules/woocommerce/products/ReviewsView.vue:69
 #: app/src/modules/woocommerce/products/ReviewsView.vue:70
-#: app/src/modules/woocommerce/products/ReviewsView.vue:71
 msgid "Review restored"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:138
+#: app/src/modules/woocommerce/products/ReviewsView.vue:137
 msgid "Review status"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:67
+#: app/src/modules/woocommerce/products/ReviewsView.vue:66
 msgid "Review unapproved"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:76
+#: app/src/modules/woocommerce/products/ReviewsView.vue:75
 msgid "Review updated"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:308
-#: app/src/modules/woocommerce/products/ReviewsView.vue:122
-#: app/src/modules/woocommerce/products/ReviewsView.vue:147
+#: app/src/modules/woocommerce/products/ProductsList.vue:309
+#: app/src/modules/woocommerce/products/ReviewsView.vue:121
+#: app/src/modules/woocommerce/products/ReviewsView.vue:146
 msgid "Reviews"
 msgstr ""
 
@@ -11040,7 +11232,7 @@ msgstr ""
 #: app/src/modules/roles/RolesList.vue:25
 #: app/src/modules/users/BulkEditUsersModal.vue:54
 #: app/src/modules/users/CreateUserModal.vue:69
-#: app/src/modules/users/UsersList.vue:157
+#: app/src/modules/users/UsersList.vue:160
 msgid "Role"
 msgstr ""
 
@@ -11107,7 +11299,7 @@ msgstr ""
 msgid "Role updated"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:90
+#: app/src/modules/users/UsersList.vue:92
 msgid "Role: %s"
 msgstr ""
 
@@ -11117,7 +11309,7 @@ msgstr ""
 #: app/src/modules/users/UserProfileForm.vue:97
 #: app/src/modules/users/UserProfileForm.vue:99
 #: app/src/modules/users/users.ts:42
-#: app/src/modules/users/UsersList.vue:106
+#: app/src/modules/users/UsersList.vue:108
 msgid "Roles"
 msgstr ""
 
@@ -11166,7 +11358,7 @@ msgstr ""
 msgid "Run importer"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:187
+#: app/src/modules/woocommerce/products/ImportView.vue:185
 msgid "Run the import"
 msgstr ""
 
@@ -11222,7 +11414,7 @@ msgstr ""
 #: app/src/modules/menus/MenuEditor.vue:224
 #: app/src/modules/notices/NoticeEditor.vue:95
 #: app/src/modules/settings/SettingsScreen.vue:168
-#: app/src/modules/woocommerce/products/AttributesView.vue:260
+#: app/src/modules/woocommerce/products/AttributesView.vue:258
 #: app/src/modules/woocommerce/products/ProductVariations.vue:146
 msgid "Save"
 msgstr ""
@@ -11235,7 +11427,7 @@ msgstr ""
 msgid "Save anyway"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:244
+#: app/src/modules/woocommerce/products/AttributesView.vue:242
 msgid "Save attribute"
 msgstr ""
 
@@ -11243,6 +11435,7 @@ msgstr ""
 msgid "Save bank accounts"
 msgstr ""
 
+#: admin/src/Integrations/AccountGenius/AccountGenius.php:58
 #: app/src/modules/comments/CommentDetails.vue:97
 #: app/src/modules/media/MediaBulkEdit.vue:49
 #: app/src/modules/media/MediaDetails.vue:140
@@ -11252,12 +11445,14 @@ msgstr ""
 #: app/src/modules/site-settings/SiteSettingsApp.vue:110
 #: app/src/modules/taxonomies/TermModal.vue:103
 #: app/src/modules/users/BulkEditUsersModal.vue:67
+#: app/src/modules/users/ProfileFieldModal.vue:126
+#: app/src/modules/users/UserCustomFields.vue:89
 #: app/src/modules/users/UserProfileForm.vue:93
 #: app/src/modules/woocommerce/analytics/AnalyticsSettingsView.vue:124
 #: app/src/modules/woocommerce/customers/CustomerView.vue:255
-#: app/src/modules/woocommerce/products/CategoriesView.vue:207
+#: app/src/modules/woocommerce/products/CategoriesView.vue:203
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:258
-#: app/src/modules/woocommerce/products/TagsView.vue:179
+#: app/src/modules/woocommerce/products/TagsView.vue:175
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:154
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:162
 #: app/src/modules/woocommerce/settings/emails/EmailView.vue:135
@@ -11270,7 +11465,7 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:250
+#: app/src/modules/woocommerce/products/CouponsView.vue:248
 msgid "Save coupon"
 msgstr ""
 
@@ -11401,11 +11596,11 @@ msgstr ""
 msgid "Search Admin Notices"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:51
+#: app/src/modules/woocommerce/products/CategoriesView.vue:47
 msgid "Search brands"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:405
+#: app/src/modules/woocommerce/products/ProductsList.vue:406
 msgid "Search by name or SKU"
 msgstr ""
 
@@ -11417,7 +11612,7 @@ msgstr ""
 msgid "Search capabilities"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:67
+#: app/src/modules/woocommerce/products/CategoriesView.vue:63
 msgid "Search categories"
 msgstr ""
 
@@ -11425,7 +11620,7 @@ msgstr ""
 msgid "Search comments"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:158
+#: app/src/modules/woocommerce/products/CouponsView.vue:156
 msgid "Search coupons"
 msgstr ""
 
@@ -11486,11 +11681,11 @@ msgstr ""
 msgid "Search options"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:458
+#: app/src/modules/woocommerce/orders/OrdersList.vue:483
 msgid "Search order, customer or email"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:458
+#: app/src/modules/woocommerce/orders/OrdersList.vue:483
 msgid "Search orders"
 msgstr ""
 
@@ -11516,7 +11711,7 @@ msgid "Search posts"
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductPicker.vue:88
-#: app/src/modules/woocommerce/products/ProductsList.vue:405
+#: app/src/modules/woocommerce/products/ProductsList.vue:406
 msgid "Search products"
 msgstr ""
 
@@ -11545,7 +11740,7 @@ msgstr ""
 msgid "Search results only"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:141
+#: app/src/modules/woocommerce/products/ReviewsView.vue:140
 msgid "Search reviews"
 msgstr ""
 
@@ -11562,7 +11757,7 @@ msgstr ""
 msgid "Search tables"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:140
+#: app/src/modules/woocommerce/products/TagsView.vue:136
 msgid "Search tags"
 msgstr ""
 
@@ -11601,7 +11796,7 @@ msgstr ""
 msgid "Search themes on WordPress.org"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:130
+#: app/src/modules/woocommerce/status/LogsView.vue:145
 msgid "Search this log"
 msgstr ""
 
@@ -11613,7 +11808,7 @@ msgstr ""
 msgid "Search upsells"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:156
+#: app/src/modules/users/UsersList.vue:159
 msgid "Search users"
 msgstr ""
 
@@ -11622,8 +11817,8 @@ msgstr ""
 msgid "Search WordPress.org"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:383
-#: app/src/modules/woocommerce/products/ProductsList.vue:331
+#: app/src/modules/woocommerce/orders/OrdersList.vue:408
+#: app/src/modules/woocommerce/products/ProductsList.vue:332
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:153
 msgid "Search: %s"
 msgstr ""
@@ -11674,7 +11869,7 @@ msgstr ""
 msgid "See subscriptions"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:186
+#: app/src/modules/woocommerce/products/ImportView.vue:184
 msgid "See the products"
 msgstr ""
 
@@ -11686,10 +11881,10 @@ msgstr ""
 #: app/src/modules/comments/CommentsList.vue:81
 #: app/src/modules/posts/PostsList.vue:108
 #: app/src/modules/taxonomies/TermsList.vue:99
-#: app/src/modules/users/UsersList.vue:103
-#: app/src/modules/woocommerce/orders/OrdersList.vue:305
+#: app/src/modules/users/UsersList.vue:105
+#: app/src/modules/woocommerce/orders/OrdersList.vue:321
 #: app/src/modules/woocommerce/products/ProductsList.vue:248
-#: app/src/modules/woocommerce/products/TagsView.vue:54
+#: app/src/modules/woocommerce/products/TagsView.vue:50
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:230
 msgid "Select"
 msgstr ""
@@ -11699,9 +11894,9 @@ msgstr ""
 #: app/src/modules/posts/PostsList.vue:241
 #: app/src/modules/posts/PostsList.vue:280
 #: app/src/modules/taxonomies/TermsList.vue:180
-#: app/src/modules/users/UsersList.vue:178
-#: app/src/modules/woocommerce/products/ProductsList.vue:480
-#: app/src/modules/woocommerce/products/TagsView.vue:149
+#: app/src/modules/users/UsersList.vue:181
+#: app/src/modules/woocommerce/products/ProductsList.vue:481
+#: app/src/modules/woocommerce/products/TagsView.vue:145
 msgid "Select %s"
 msgstr ""
 
@@ -11726,9 +11921,9 @@ msgstr ""
 msgid "Select all"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:164
-#: app/src/modules/woocommerce/orders/OrdersList.vue:516
-#: app/src/modules/woocommerce/products/ProductsList.vue:474
+#: app/src/modules/users/UsersList.vue:167
+#: app/src/modules/woocommerce/orders/OrdersList.vue:546
+#: app/src/modules/woocommerce/products/ProductsList.vue:475
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:317
 msgid "Select all on this page"
 msgstr ""
@@ -11745,7 +11940,7 @@ msgstr ""
 msgid "Select image"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:522
+#: app/src/modules/woocommerce/orders/OrdersList.vue:552
 msgid "Select order #%s"
 msgstr ""
 
@@ -11784,7 +11979,7 @@ msgid "Send note"
 msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:122
-#: app/src/modules/woocommerce/products/ReviewsView.vue:198
+#: app/src/modules/woocommerce/products/ReviewsView.vue:197
 msgid "Send reply"
 msgstr ""
 
@@ -11832,7 +12027,7 @@ msgstr ""
 msgid "Sent to the store"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:235
+#: app/src/modules/woocommerce/products/CouponsView.vue:233
 msgid "Separate emails with commas. Use * as a wildcard, e.g. *@example.com."
 msgstr ""
 
@@ -12032,7 +12227,7 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:89
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:111
 #: app/src/modules/woocommerce/orders/OrderPrint.vue:75
-#: app/src/modules/woocommerce/orders/OrdersList.vue:312
+#: app/src/modules/woocommerce/orders/OrdersList.vue:328
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:432
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:238
 #: app/src/modules/woocommerce/settings/tax/TaxRatesView.vue:126
@@ -12169,7 +12364,7 @@ msgstr ""
 msgid "Show less"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:491
+#: app/src/modules/woocommerce/orders/OrdersList.vue:521
 msgid "Show new orders"
 msgstr ""
 
@@ -12209,6 +12404,12 @@ msgstr ""
 
 #: app/src/modules/design-system/DesignSystemPage.vue:372
 msgid "Shown on hover and keyboard focus"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:119
+msgid ""
+"Shown on their own profile and, with Account Genius, in their account. Off, "
+"only the staff sees it."
 msgstr ""
 
 #: app/src/modules/notices/NoticesList.vue:43
@@ -12312,7 +12513,7 @@ msgstr ""
 msgid "Site Address (URL)"
 msgstr ""
 
-#: admin/src/Pages/CustomUsersPage.php:122
+#: admin/src/Pages/CustomUsersPage.php:153
 msgid "Site default"
 msgstr ""
 
@@ -12367,7 +12568,7 @@ msgstr ""
 #: app/src/modules/media/ImageEditor.vue:349
 #: app/src/modules/media/MediaDetails.vue:81
 #: app/src/modules/media/MediaDetails.vue:165
-#: app/src/modules/woocommerce/status/LogsView.vue:58
+#: app/src/modules/woocommerce/status/LogsView.vue:59
 msgid "Size"
 msgstr ""
 
@@ -12379,7 +12580,7 @@ msgstr ""
 msgid "Skip orders already imported"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:64
+#: app/src/modules/woocommerce/products/ImportView.vue:62
 msgid "Skipped"
 msgstr ""
 
@@ -12387,7 +12588,7 @@ msgstr ""
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:418
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:367
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:211
-#: app/src/modules/woocommerce/products/ProductsList.vue:499
+#: app/src/modules/woocommerce/products/ProductsList.vue:500
 #: app/src/modules/woocommerce/products/ProductVariations.vue:124
 #: app/src/modules/woocommerce/products/StockView.vue:57
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:244
@@ -12403,14 +12604,14 @@ msgstr ""
 #: app/src/modules/roles/RoleDetails.vue:56
 #: app/src/modules/taxonomies/TermModal.vue:90
 #: app/src/modules/taxonomies/TermsList.vue:102
-#: app/src/modules/woocommerce/products/AttributesView.vue:64
-#: app/src/modules/woocommerce/products/AttributesView.vue:238
-#: app/src/modules/woocommerce/products/CategoriesView.vue:107
-#: app/src/modules/woocommerce/products/CategoriesView.vue:201
+#: app/src/modules/woocommerce/products/AttributesView.vue:62
+#: app/src/modules/woocommerce/products/AttributesView.vue:236
+#: app/src/modules/woocommerce/products/CategoriesView.vue:103
+#: app/src/modules/woocommerce/products/CategoriesView.vue:197
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:367
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:210
-#: app/src/modules/woocommerce/products/TagsView.vue:56
-#: app/src/modules/woocommerce/products/TagsView.vue:174
+#: app/src/modules/woocommerce/products/TagsView.vue:52
+#: app/src/modules/woocommerce/products/TagsView.vue:170
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:52
 #: app/src/modules/woocommerce/settings/shipping/ShippingClassesView.vue:113
 msgid "Slug"
@@ -12430,6 +12631,10 @@ msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:354
 msgid "Some extensions add fields only available in the classic editor"
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:91
+msgid "Some fields could not be saved."
 msgstr ""
 
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:353
@@ -12482,9 +12687,9 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:158
-#: app/src/modules/woocommerce/orders/OrdersList.vue:461
-#: app/src/modules/woocommerce/products/ProductsList.vue:409
+#: app/src/modules/users/UsersList.vue:161
+#: app/src/modules/woocommerce/orders/OrdersList.vue:486
+#: app/src/modules/woocommerce/products/ProductsList.vue:410
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:288
 msgid "Sort by"
 msgstr ""
@@ -12497,16 +12702,16 @@ msgstr ""
 msgid "Sort customers"
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:56
-#: app/src/modules/woocommerce/status/LogsView.vue:105
+#: app/src/modules/woocommerce/status/LogsView.vue:57
+#: app/src/modules/woocommerce/status/LogsView.vue:116
 msgid "Source"
 msgstr ""
 
 #: app/src/modules/comments/comments.ts:47
 #: app/src/modules/comments/CommentsList.vue:155
-#: app/src/modules/woocommerce/products/ReviewsView.vue:57
-#: app/src/modules/woocommerce/products/ReviewsView.vue:158
-#: app/src/modules/woocommerce/products/ReviewsView.vue:182
+#: app/src/modules/woocommerce/products/ReviewsView.vue:56
+#: app/src/modules/woocommerce/products/ReviewsView.vue:157
+#: app/src/modules/woocommerce/products/ReviewsView.vue:181
 msgid "Spam"
 msgstr ""
 
@@ -12522,11 +12727,15 @@ msgstr ""
 msgid "SSL"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldsManager.vue:114
+msgid "Staff only"
+msgstr ""
+
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:109
 msgid "Staging (renewals are manual)"
 msgstr ""
 
-#: admin/src/Integrations/WooCommerce/WooCommerce.php:534
+#: admin/src/Integrations/WooCommerce/WooCommerce.php:540
 #: app/src/modules/design-system/DesignSystemPage.vue:298
 msgid "Standard"
 msgstr ""
@@ -12586,13 +12795,13 @@ msgstr ""
 #: app/src/modules/tools/ExportView.vue:60
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:493
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
-#: app/src/modules/woocommerce/orders/OrdersList.vue:308
-#: app/src/modules/woocommerce/products/CouponsView.vue:72
+#: app/src/modules/woocommerce/orders/OrdersList.vue:324
+#: app/src/modules/woocommerce/products/CouponsView.vue:70
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:525
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:212
 #: app/src/modules/woocommerce/products/ProductsList.vue:253
-#: app/src/modules/woocommerce/products/ProductsList.vue:453
-#: app/src/modules/woocommerce/products/ProductsList.vue:455
+#: app/src/modules/woocommerce/products/ProductsList.vue:454
+#: app/src/modules/woocommerce/products/ProductsList.vue:456
 #: app/src/modules/woocommerce/products/StockView.vue:58
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:68
 #: app/src/modules/woocommerce/settings/advanced/WebhooksView.vue:153
@@ -12627,9 +12836,9 @@ msgstr ""
 
 #: app/src/modules/woocommerce/analytics/AnalyticsApp.vue:31
 #: app/src/modules/woocommerce/products/ProductsList.vue:252
-#: app/src/modules/woocommerce/products/ProductsList.vue:309
-#: app/src/modules/woocommerce/products/ProductsList.vue:458
-#: app/src/modules/woocommerce/products/ProductsList.vue:460
+#: app/src/modules/woocommerce/products/ProductsList.vue:310
+#: app/src/modules/woocommerce/products/ProductsList.vue:459
+#: app/src/modules/woocommerce/products/ProductsList.vue:461
 #: app/src/modules/woocommerce/products/StockView.vue:102
 #: app/src/modules/woocommerce/products/StockView.vue:117
 msgid "Stock"
@@ -12651,12 +12860,12 @@ msgstr ""
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:427
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:380
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:234
-#: app/src/modules/woocommerce/products/ProductsList.vue:425
+#: app/src/modules/woocommerce/products/ProductsList.vue:426
 #: app/src/modules/woocommerce/products/StockView.vue:114
 msgid "Stock status"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:324
+#: app/src/modules/woocommerce/products/ProductsList.vue:325
 msgid "Stock: %s"
 msgstr ""
 
@@ -12735,7 +12944,7 @@ msgid "Submenu style"
 msgstr ""
 
 #: admin/src/Integrations/WooCommerce/SubscriptionProducts.php:89
-#: app/src/modules/woocommerce/orders/OrdersList.vue:481
+#: app/src/modules/woocommerce/orders/OrdersList.vue:511
 #: app/src/modules/woocommerce/subscriptions/SubscriptionDetails.vue:192
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:231
 msgid "Subscription"
@@ -12775,7 +12984,7 @@ msgstr ""
 msgid "Subscription price"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:360
+#: app/src/modules/woocommerce/orders/OrdersList.vue:385
 msgid "Subscription start"
 msgstr ""
 
@@ -12783,7 +12992,7 @@ msgstr ""
 msgid "Subscription status"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:362
+#: app/src/modules/woocommerce/orders/OrdersList.vue:387
 msgid "Subscription switch"
 msgstr ""
 
@@ -12791,7 +13000,7 @@ msgstr ""
 msgid "Subscription updated"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:388
+#: app/src/modules/woocommerce/orders/OrdersList.vue:413
 msgid "Subscription: %s"
 msgstr ""
 
@@ -12877,6 +13086,12 @@ msgstr ""
 msgid "System tables cannot be deleted."
 msgstr ""
 
+#: app/src/ui/CodeEditor.vue:91
+msgid ""
+"Tab indents the code. To leave the editor with the keyboard, press Esc and "
+"then Tab."
+msgstr ""
+
 #: admin/src/Rest/DatabaseExplorer.php:870
 msgid "Table '%s' has been deleted."
 msgstr ""
@@ -12912,7 +13127,7 @@ msgstr ""
 msgid "Tablet"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:428
+#: app/src/modules/woocommerce/products/ProductsList.vue:429
 msgid "Tag"
 msgstr ""
 
@@ -12920,7 +13135,7 @@ msgstr ""
 msgid "Tag base"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:75
+#: app/src/modules/woocommerce/products/TagsView.vue:71
 msgid "Tag created"
 msgstr ""
 
@@ -12928,11 +13143,11 @@ msgstr ""
 msgid "Tag name is required"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:75
+#: app/src/modules/woocommerce/products/TagsView.vue:71
 msgid "Tag updated"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:327
+#: app/src/modules/woocommerce/products/ProductsList.vue:328
 msgid "Tag: %s"
 msgstr ""
 
@@ -12948,11 +13163,11 @@ msgstr ""
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:592
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:593
 #: app/src/modules/woocommerce/products/ProductQuickEdit.vue:253
-#: app/src/modules/woocommerce/products/ProductsList.vue:305
+#: app/src/modules/woocommerce/products/ProductsList.vue:306
 msgid "Tags"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:92
+#: app/src/modules/woocommerce/products/TagsView.vue:88
 msgid "Tags deleted"
 msgstr ""
 
@@ -13049,7 +13264,7 @@ msgstr ""
 msgid "Term deleted"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:51
+#: app/src/modules/woocommerce/products/AttributesView.vue:49
 msgid "Term ID"
 msgstr ""
 
@@ -13077,6 +13292,8 @@ msgstr ""
 msgid "Tested up to"
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:52
+#: app/src/modules/users/ProfileFieldsManager.vue:38
 #: app/src/ui/RichText.vue:60
 msgid "Text"
 msgstr ""
@@ -13156,11 +13373,11 @@ msgstr ""
 msgid "The application password is created on the other site."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:83
+#: app/src/modules/woocommerce/products/AttributesView.vue:81
 msgid "The attribute name is required."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:53
+#: app/src/modules/woocommerce/products/CategoriesView.vue:49
 msgid "The brand name is required."
 msgstr ""
 
@@ -13175,7 +13392,7 @@ msgstr ""
 msgid "The card was declined."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:69
+#: app/src/modules/woocommerce/products/CategoriesView.vue:65
 msgid "The category name is required."
 msgstr ""
 
@@ -13187,7 +13404,7 @@ msgstr ""
 msgid "The changes made here will be lost."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:104
+#: app/src/modules/file-editor/FileEditorApp.vue:121
 #: app/src/modules/nav-menus/NavMenusApp.vue:85
 msgid "The changes made to it and not saved yet will be lost."
 msgstr ""
@@ -13253,11 +13470,11 @@ msgstr ""
 msgid "The copy was saved as a draft."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:236
+#: app/src/modules/woocommerce/products/CouponsView.vue:234
 msgid "The coupon cannot be combined with other coupons."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:86
+#: app/src/modules/woocommerce/products/CouponsView.vue:84
 msgid "The coupon code is required."
 msgstr ""
 
@@ -13319,13 +13536,19 @@ msgstr ""
 msgid "The extension could not be installed."
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldsManager.vue:73
+msgid ""
+"The field leaves every profile. What users already filled in stays stored, "
+"and comes back if a field with the same key is added again."
+msgstr ""
+
 #: app/src/modules/tools/ExportView.vue:40
 msgid ""
 "The file has posts, pages, comments, custom fields, categories and tags, in "
 "the format another WordPress site imports."
 msgstr ""
 
-#: app/src/modules/woocommerce/status/LogsView.vue:87
+#: app/src/modules/woocommerce/status/LogsView.vue:98
 msgid "The file is deleted for good."
 msgstr ""
 
@@ -13337,11 +13560,11 @@ msgstr ""
 msgid "The file is larger than %s KB."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:120
+#: app/src/modules/woocommerce/products/ExportView.vue:118
 msgid "The file is ready."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:157
+#: app/src/modules/file-editor/FileEditorApp.vue:175
 msgid "The file was not saved"
 msgstr ""
 
@@ -13372,8 +13595,18 @@ msgstr ""
 msgid "The key acts as this user, with what they may do."
 msgstr ""
 
+#: app/src/modules/users/ProfileFieldModal.vue:98
+msgid "The key cannot change: the values already saved are stored under it."
+msgstr ""
+
 #: app/src/modules/connectors/ConnectorCard.vue:167
 msgid "The key is created in your account with the service."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:297
+msgid ""
+"The key takes lowercase letters, numbers and underscores, and starts with a "
+"letter or a number."
 msgstr ""
 
 #: admin/src/Options/SiteSettingsSchema.php:351
@@ -13625,7 +13858,7 @@ msgstr ""
 msgid "The store is set up."
 msgstr ""
 
-#: admin/src/Rest/WooCommerceStatus.php:227
+#: admin/src/Rest/WooCommerceStatus.php:233
 msgid "The store keeps its logs in the database; they are on the classic screen."
 msgstr ""
 
@@ -13687,7 +13920,7 @@ msgid ""
 "invalid content."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/TagsView.vue:69
+#: app/src/modules/woocommerce/products/TagsView.vue:65
 msgid "The tag name is required."
 msgstr ""
 
@@ -13705,6 +13938,14 @@ msgstr ""
 
 #: app/src/modules/users/CreateUserModal.vue:60
 msgid "The user can change it after signing in."
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:119
+msgid "The user fills it in"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:98
+msgid "The user meta the value is stored in."
 msgstr ""
 
 #: app/src/modules/themes/ThemesList.vue:90
@@ -13732,7 +13973,7 @@ msgstr ""
 msgid "The zone needs a name."
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:120
+#: app/src/modules/users/UserDetails.vue:130
 msgid "Their account goes. You choose who keeps what they wrote."
 msgstr ""
 
@@ -13740,7 +13981,7 @@ msgstr ""
 msgid "Their content"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:142
+#: app/src/modules/file-editor/FileEditorApp.vue:160
 #: app/src/modules/settings/categories.ts:35
 #: app/src/modules/updates/UpdatesApp.vue:69
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:86
@@ -13755,7 +13996,7 @@ msgstr ""
 msgid "Theme deleted"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:123
+#: app/src/modules/file-editor/FileEditorApp.vue:141
 msgid "Theme file editor"
 msgstr ""
 
@@ -13778,11 +14019,11 @@ msgstr ""
 msgid "There is no update for this theme."
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:135
+#: app/src/modules/users/UsersList.vue:137
 msgid "There is nothing to export."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:172
+#: app/src/modules/woocommerce/products/ImportView.vue:170
 msgid "These columns will be skipped: %s."
 msgstr ""
 
@@ -13836,7 +14077,7 @@ msgstr ""
 msgid "This date must not be before the end of the trial."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:131
+#: app/src/modules/file-editor/FileEditorApp.vue:149
 msgid "This edits the files the site runs on"
 msgstr ""
 
@@ -13854,6 +14095,10 @@ msgstr ""
 
 #: admin/src/Rest/Extensions.php:193
 msgid "This extension needs a licence: get it on MeuMouse.com."
+msgstr ""
+
+#: admin/src/Users/ProfileFields.php:150
+msgid "This field is required."
 msgstr ""
 
 #: admin/src/Rest/FileEditor.php:208
@@ -13915,6 +14160,10 @@ msgstr ""
 msgid "This item will be deleted for good. There is no undo."
 msgstr ""
 
+#: admin/src/Users/ProfileFields.php:302
+msgid "This key belongs to WordPress. Choose another."
+msgstr ""
+
 #: admin/src/Options/SiteSettingsSchema.php:347
 msgid "This language is not installed, and this site cannot install it."
 msgstr ""
@@ -13935,7 +14184,8 @@ msgstr ""
 msgid "This licence key is not valid for this site."
 msgstr ""
 
-#: admin/src/Rest/WooCommerceStatus.php:323
+#: admin/src/Rest/WooCommerceStatus.php:329
+#: admin/src/Rest/WooCommerceStatus.php:378
 msgid "This log file does not exist."
 msgstr ""
 
@@ -13949,7 +14199,7 @@ msgstr ""
 
 #: app/src/modules/dashboard/cards/StoreTargetCard.vue:56
 #: app/src/modules/dashboard/PeriodPicker.vue:24
-#: app/src/modules/woocommerce/orders/OrdersList.vue:347
+#: app/src/modules/woocommerce/orders/OrdersList.vue:372
 msgid "This month"
 msgstr ""
 
@@ -13983,7 +14233,7 @@ msgstr ""
 msgid "This payment method needs setup"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:155
+#: app/src/modules/file-editor/FileEditorApp.vue:173
 msgid "This plugin is active: what you save runs on the site at once."
 msgstr ""
 
@@ -14084,7 +14334,7 @@ msgstr ""
 msgid "This theme is already installed."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:155
+#: app/src/modules/file-editor/FileEditorApp.vue:173
 msgid "This theme is in use: what you save shows on the site at once."
 msgstr ""
 
@@ -14103,11 +14353,13 @@ msgid ""
 "months to help you test the analytics features."
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:136
+#: app/src/modules/users/UserDetails.vue:146
 msgid "This user could not be loaded."
 msgstr ""
 
 #: admin/src/Rest/UserAccount.php:100
+#: admin/src/Rest/UserFields.php:179
+#: admin/src/Rest/UserFields.php:202
 msgid "This user does not exist."
 msgstr ""
 
@@ -14115,7 +14367,7 @@ msgstr ""
 msgid "This user is not a customer of the store."
 msgstr ""
 
-#: admin/src/Rest/WooCommerceStatus.php:218
+#: admin/src/Rest/WooCommerceStatus.php:224
 msgid "This version of WooCommerce keeps logs in a way the panel cannot read."
 msgstr ""
 
@@ -14135,7 +14387,7 @@ msgid ""
 "it's settings link."
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:349
+#: app/src/modules/woocommerce/orders/OrdersList.vue:374
 msgid "This year"
 msgstr ""
 
@@ -14210,7 +14462,7 @@ msgstr ""
 #: app/src/modules/posts/PostsCalendar.vue:116
 #: app/src/modules/woocommerce/analytics/PeriodControls.vue:18
 #: app/src/modules/woocommerce/home/HomeView.vue:63
-#: app/src/modules/woocommerce/orders/OrdersList.vue:344
+#: app/src/modules/woocommerce/orders/OrdersList.vue:369
 #: app/src/ui/DatePicker.vue:159
 msgid "Today"
 msgstr ""
@@ -14270,7 +14522,7 @@ msgstr ""
 #: app/src/modules/woocommerce/analytics/SubscriptionsReportView.vue:127
 #: app/src/modules/woocommerce/orders/orderFormat.ts:176
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:97
-#: app/src/modules/woocommerce/orders/OrdersList.vue:310
+#: app/src/modules/woocommerce/orders/OrdersList.vue:326
 msgid "Total"
 msgstr ""
 
@@ -14350,7 +14602,7 @@ msgstr ""
 msgid "Track stock quantity"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:418
+#: app/src/modules/woocommerce/orders/OrdersList.vue:443
 msgid "Track, fulfil and manage your store orders."
 msgstr ""
 
@@ -14371,13 +14623,13 @@ msgid "Translations"
 msgstr ""
 
 #: app/src/modules/comments/comments.ts:47
-#: app/src/modules/woocommerce/orders/OrdersList.vue:178
-#: app/src/modules/woocommerce/orders/OrdersList.vue:507
+#: app/src/modules/woocommerce/orders/OrdersList.vue:189
+#: app/src/modules/woocommerce/orders/OrdersList.vue:537
 #: app/src/modules/woocommerce/products/productFormat.ts:34
 #: app/src/modules/woocommerce/products/ProductsList.vue:125
-#: app/src/modules/woocommerce/products/ProductsList.vue:469
-#: app/src/modules/woocommerce/products/ReviewsView.vue:58
-#: app/src/modules/woocommerce/products/ReviewsView.vue:183
+#: app/src/modules/woocommerce/products/ProductsList.vue:470
+#: app/src/modules/woocommerce/products/ReviewsView.vue:57
+#: app/src/modules/woocommerce/products/ReviewsView.vue:182
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:111
 msgid "Trash"
 msgstr ""
@@ -14405,11 +14657,11 @@ msgstr ""
 msgid "Trial period"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:580
+#: app/src/modules/woocommerce/orders/OrdersList.vue:617
 msgid "Try adjusting the search or date range."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:540
+#: app/src/modules/woocommerce/products/ProductsList.vue:541
 msgid "Try adjusting the search or filters."
 msgstr ""
 
@@ -14449,7 +14701,8 @@ msgstr ""
 #: app/src/modules/activity/ActivityList.vue:137
 #: app/src/modules/database/DatabaseExplorer.vue:61
 #: app/src/modules/media/MediaDetails.vue:80
-#: app/src/modules/woocommerce/products/ProductsList.vue:422
+#: app/src/modules/users/ProfileFieldModal.vue:104
+#: app/src/modules/woocommerce/products/ProductsList.vue:423
 msgid "Type"
 msgstr ""
 
@@ -14478,7 +14731,7 @@ msgid "Type values separated by commas and press Enter"
 msgstr ""
 
 #: app/src/modules/activity/ActivityList.vue:74
-#: app/src/modules/woocommerce/products/ProductsList.vue:323
+#: app/src/modules/woocommerce/products/ProductsList.vue:324
 msgid "Type: %s"
 msgstr ""
 
@@ -14492,7 +14745,7 @@ msgstr ""
 
 #: app/src/modules/comments/CommentsList.vue:112
 #: app/src/modules/comments/CommentsList.vue:154
-#: app/src/modules/woocommerce/products/ReviewsView.vue:180
+#: app/src/modules/woocommerce/products/ReviewsView.vue:179
 msgid "Unapprove"
 msgstr ""
 
@@ -14520,7 +14773,7 @@ msgstr ""
 msgid "Unidentified customer"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:238
+#: app/src/modules/woocommerce/products/AttributesView.vue:236
 msgid "Unique identifier with up to 28 characters."
 msgstr ""
 
@@ -14551,9 +14804,9 @@ msgid "Unknown author"
 msgstr ""
 
 #: app/src/modules/woocommerce/customers/CustomerView.vue:286
-#: app/src/modules/woocommerce/products/CouponsView.vue:223
-#: app/src/modules/woocommerce/products/CouponsView.vue:243
-#: app/src/modules/woocommerce/products/CouponsView.vue:244
+#: app/src/modules/woocommerce/products/CouponsView.vue:221
+#: app/src/modules/woocommerce/products/CouponsView.vue:241
+#: app/src/modules/woocommerce/products/CouponsView.vue:242
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:451
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:412
 msgid "Unlimited"
@@ -14594,7 +14847,7 @@ msgstr ""
 msgid "Up %s"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:330
+#: app/src/modules/woocommerce/products/ProductsList.vue:331
 msgid "Up to %s"
 msgstr ""
 
@@ -14627,11 +14880,11 @@ msgstr ""
 msgid "Update available"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ImportView.vue:160
+#: app/src/modules/woocommerce/products/ImportView.vue:158
 msgid "Update existing products"
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:165
+#: app/src/modules/file-editor/FileEditorApp.vue:183
 msgid "Update file"
 msgstr ""
 
@@ -14665,7 +14918,7 @@ msgid "Update WordPress to %s?"
 msgstr ""
 
 #: app/src/modules/updates/UpdatesApp.vue:214
-#: app/src/modules/woocommerce/products/ImportView.vue:63
+#: app/src/modules/woocommerce/products/ImportView.vue:61
 msgid "Updated"
 msgstr ""
 
@@ -14765,23 +15018,23 @@ msgstr ""
 msgid "URL of the page being viewed"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:70
+#: app/src/modules/woocommerce/products/CouponsView.vue:68
 msgid "Usage"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:243
+#: app/src/modules/woocommerce/products/CouponsView.vue:241
 msgid "Usage limit per coupon"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:244
+#: app/src/modules/woocommerce/products/CouponsView.vue:242
 msgid "Usage limit per user"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:241
+#: app/src/modules/woocommerce/products/CouponsView.vue:239
 msgid "Usage limits"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:230
+#: app/src/modules/woocommerce/products/CouponsView.vue:228
 msgid "Usage restrictions"
 msgstr ""
 
@@ -14810,6 +15063,10 @@ msgstr ""
 
 #: app/src/ui/RichText.vue:94
 msgid "Use image"
+msgstr ""
+
+#: app/src/modules/users/ProfileFieldModal.vue:68
+msgid "Use lowercase letters, numbers and underscores."
 msgstr ""
 
 #: app/src/modules/frontend/FrontendBar.vue:53
@@ -14854,11 +15111,11 @@ msgstr ""
 msgid "Used in"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CouponsView.vue:65
+#: app/src/modules/woocommerce/products/CouponsView.vue:63
 msgid "Used up"
 msgstr ""
 
-#: app/src/modules/users/UsersList.vue:104
+#: app/src/modules/users/UsersList.vue:106
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:62
 #: app/src/modules/woocommerce/settings/advanced/ApiKeysView.vue:147
 msgid "User"
@@ -14892,15 +15149,16 @@ msgstr ""
 msgid "User not found"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:88
+#: app/src/modules/users/UserDetails.vue:93
 msgid "User profile"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:106
+#: app/src/modules/users/UserDetails.vue:115
 msgid "User sections"
 msgstr ""
 
 #: app/src/modules/users/api.ts:145
+#: app/src/modules/users/fieldsApi.ts:44
 msgid "User updated"
 msgstr ""
 
@@ -14926,9 +15184,9 @@ msgstr ""
 #: app/src/modules/dashboard/register.ts:56
 #: app/src/modules/roles/roles.ts:29
 #: app/src/modules/settings/categories.ts:43
-#: app/src/modules/users/UserDetails.vue:73
-#: app/src/modules/users/UsersList.vue:146
-#: app/src/modules/users/UsersList.vue:175
+#: app/src/modules/users/UserDetails.vue:78
+#: app/src/modules/users/UsersList.vue:148
+#: app/src/modules/users/UsersList.vue:178
 #: app/src/shell/useGlobalSearch.ts:48
 msgid "Users"
 msgstr ""
@@ -14957,15 +15215,15 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:259
+#: app/src/modules/woocommerce/products/AttributesView.vue:257
 msgid "Value name"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:248
+#: app/src/modules/woocommerce/products/AttributesView.vue:246
 msgid "Values"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/AttributesView.vue:249
+#: app/src/modules/woocommerce/products/AttributesView.vue:247
 msgid "Values available for this attribute."
 msgstr ""
 
@@ -15000,9 +15258,9 @@ msgstr ""
 #: app/src/modules/woocommerce/orders/OrderEditor.vue:374
 #: app/src/modules/woocommerce/products/editor/ProductEditor.vue:476
 #: app/src/modules/woocommerce/products/editor/ProductVariationsEditor.vue:336
-#: app/src/modules/woocommerce/products/ExportView.vue:44
+#: app/src/modules/woocommerce/products/ExportView.vue:42
 #: app/src/modules/woocommerce/products/ProductsList.vue:227
-#: app/src/modules/woocommerce/products/ProductsList.vue:528
+#: app/src/modules/woocommerce/products/ProductsList.vue:529
 #: app/src/modules/woocommerce/products/ProductVariations.vue:106
 #: app/src/modules/woocommerce/products/ProductVariations.vue:116
 #: app/src/modules/woocommerce/subscriptions/SubscriptionEditor.vue:454
@@ -15017,7 +15275,7 @@ msgstr ""
 msgid "Verification code"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:156
+#: app/src/modules/woocommerce/products/ReviewsView.vue:155
 msgid "Verified owner"
 msgstr ""
 
@@ -15090,7 +15348,7 @@ msgstr ""
 #: app/src/modules/plugins/PluginCard.vue:58
 #: app/src/modules/plugins/PluginRepository.vue:106
 #: app/src/modules/woocommerce/orders/OrderPreview.vue:131
-#: app/src/modules/woocommerce/orders/OrdersList.vue:265
+#: app/src/modules/woocommerce/orders/OrdersList.vue:276
 #: app/src/modules/woocommerce/subscriptions/SubscriptionsList.vue:185
 msgid "View details"
 msgstr ""
@@ -15121,13 +15379,13 @@ msgstr ""
 msgid "View page"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/CategoriesView.vue:147
-#: app/src/modules/woocommerce/products/TagsView.vue:98
+#: app/src/modules/woocommerce/products/CategoriesView.vue:144
+#: app/src/modules/woocommerce/products/TagsView.vue:95
 msgid "View products"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:90
-#: app/src/modules/users/UsersList.vue:113
+#: app/src/modules/users/UserDetails.vue:95
+#: app/src/modules/users/UsersList.vue:115
 #: app/src/modules/woocommerce/orders/OrderDetails.vue:321
 msgid "View profile"
 msgstr ""
@@ -15172,8 +15430,10 @@ msgstr ""
 msgid "Visibility"
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ProductsList.vue:411
-#: app/src/modules/woocommerce/products/ProductsList.vue:413
+#: app/src/modules/woocommerce/orders/OrdersList.vue:487
+#: app/src/modules/woocommerce/orders/OrdersList.vue:489
+#: app/src/modules/woocommerce/products/ProductsList.vue:412
+#: app/src/modules/woocommerce/products/ProductsList.vue:414
 msgid "Visible columns"
 msgstr ""
 
@@ -15270,7 +15530,12 @@ msgstr ""
 msgid "Weak"
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:372
+#: app/src/modules/users/ProfileFieldModal.vue:57
+#: app/src/modules/users/ProfileFieldsManager.vue:43
+msgid "Web address"
+msgstr ""
+
+#: app/src/modules/woocommerce/orders/OrdersList.vue:397
 msgid "Web admin"
 msgstr ""
 
@@ -15344,7 +15609,7 @@ msgstr ""
 msgid "What customers in this zone can choose at checkout."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ReviewsView.vue:122
+#: app/src/modules/woocommerce/products/ReviewsView.vue:121
 msgid "What customers wrote about the products."
 msgstr ""
 
@@ -15424,7 +15689,7 @@ msgid "What to add"
 msgstr ""
 
 #: app/src/modules/tools/ExportView.vue:40
-#: app/src/modules/woocommerce/products/ExportView.vue:103
+#: app/src/modules/woocommerce/products/ExportView.vue:101
 msgid "What to export"
 msgstr ""
 
@@ -15599,7 +15864,7 @@ msgstr ""
 msgid "WooCommerce may email the customer about the new status."
 msgstr ""
 
-#: app/src/modules/woocommerce/orders/OrdersList.vue:322
+#: app/src/modules/woocommerce/orders/OrdersList.vue:347
 msgid "WooCommerce settings"
 msgstr ""
 
@@ -15652,7 +15917,7 @@ msgid ""
 "on the classic screen, which asks for them."
 msgstr ""
 
-#: app/src/modules/file-editor/FileEditorApp.vue:156
+#: app/src/modules/file-editor/FileEditorApp.vue:174
 msgid ""
 "WordPress cannot write this file. Change its permissions on the server to "
 "edit it here."
@@ -15774,7 +16039,7 @@ msgid "Years"
 msgstr ""
 
 #: app/src/modules/database/DatabaseExplorer.vue:136
-#: app/src/modules/woocommerce/products/AttributesView.vue:220
+#: app/src/modules/woocommerce/products/AttributesView.vue:218
 #: app/src/modules/woocommerce/status/SystemStatusView.vue:40
 #: app/src/shared/settings/settings-config.js:675
 msgid "Yes"
@@ -15782,6 +16047,11 @@ msgstr ""
 
 #: app/src/modules/woocommerce/analytics/PeriodControls.vue:19
 msgid "Yesterday"
+msgstr ""
+
+#: admin/src/Rest/UserFields.php:127
+#: app/src/modules/users/ProfileFieldsManager.vue:92
+msgid "You are not allowed to change the profile fields."
 msgstr ""
 
 #: admin/src/Pages/WooCommerce/SettingsPage.php:121
@@ -15825,15 +16095,16 @@ msgid "You are not allowed to edit this product."
 msgstr ""
 
 #: admin/src/Rest/UserAccount.php:85
+#: admin/src/Rest/UserFields.php:139
 msgid "You are not allowed to edit this user."
 msgstr ""
 
-#: app/src/modules/woocommerce/products/ExportView.vue:101
+#: app/src/modules/woocommerce/products/ExportView.vue:99
 msgid "You are not allowed to export products."
 msgstr ""
 
 #: admin/src/Integrations/WooCommerce/ProductTransfer.php:82
-#: app/src/modules/woocommerce/products/ImportView.vue:149
+#: app/src/modules/woocommerce/products/ImportView.vue:147
 msgid "You are not allowed to import products."
 msgstr ""
 
@@ -15859,6 +16130,10 @@ msgstr ""
 
 #: admin/src/Rest/WooCommerceProducts.php:360
 msgid "You are not allowed to publish products."
+msgstr ""
+
+#: admin/src/Rest/UserFields.php:116
+msgid "You are not allowed to see the profile fields."
 msgstr ""
 
 #: admin/src/Rest/Updates.php:105
@@ -15938,12 +16213,12 @@ msgstr ""
 msgid "Your password"
 msgstr ""
 
-#: app/src/modules/users/UserDetails.vue:88
+#: app/src/modules/users/UserDetails.vue:93
 msgid "Your profile"
 msgstr ""
 
 #: app/src/modules/comments/CommentDetails.vue:118
-#: app/src/modules/woocommerce/products/ReviewsView.vue:194
+#: app/src/modules/woocommerce/products/ReviewsView.vue:193
 msgid "Your reply"
 msgstr ""
 

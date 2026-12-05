@@ -4,8 +4,9 @@ import { useConfirmStore } from '@/composables/useConfirm';
 import Select from '@/ui/Select.vue';
 import UsersApp from './UsersApp.vue';
 import type { User } from './api';
+import type { ProfileField, UserFields } from './profileFields';
 import { routes } from './routes';
-import { button, mountForTest, printBootPage, settle, stubFetch } from './testing';
+import { button, mountForTest, printBootPage, settle, stubFetch, typeInto } from './testing';
 import { readFilters, filtersToQuery } from '@/composables/useRouteFilters';
 ;
 import { exportRow, generatePassword, guessMapping, rowToUser } from './users';
@@ -31,10 +32,40 @@ const roles = [
 	{ value: 'customer', label: 'Cliente' },
 ];
 
+const cpf: ProfileField = { key: 'cpf', label: 'CPF', type: 'text', required: true, hint: '', placeholder: '', options: [], customer: true };
+
+/** What `users/{id}/fields` answers: the site's fields with a value, and two of three checks done. */
+const userFields = (): UserFields => ({
+	fields: definitions.map((field) => ({ ...field, value: field.type === 'toggle' ? false : '' })),
+	completion: {
+		percent: 67,
+		checks: [
+			{ id: 'name', label: 'Name', done: true },
+			{ id: 'phone', label: 'Phone', done: false },
+			{ id: 'billing', label: 'Billing address', done: true },
+		],
+	},
+});
+
+/** The fields the site defines; a test that saves them sees the list it sent. */
+let definitions: ProfileField[] = [];
+
 /** The REST API of the users screen, answered from the lists above. */
-const respond = ({ url, method }: { url: string; method: string }) => {
+const respond = ({ url, method, body }: { url: string; method: string; body?: unknown }) => {
 	if (url.includes('user-roles')) {
 		return roles;
+	}
+
+	if (url.includes('user-fields')) {
+		if (method === 'PUT') {
+			definitions = (body as { fields: ProfileField[] }).fields;
+		}
+
+		return { fields: definitions };
+	}
+
+	if (url.includes('/fields')) {
+		return userFields();
 	}
 
 	if (url.includes('/sessions')) {
@@ -46,7 +77,10 @@ const respond = ({ url, method }: { url: string; method: string }) => {
 	return single ? people.find((person) => person.id === Number(single[1])) : people;
 };
 
-beforeEach(() => printBootPage());
+beforeEach(() => {
+	definitions = [];
+	printBootPage();
+});
 
 afterEach(() => {
 	vi.unstubAllGlobals();
@@ -172,5 +206,66 @@ describe('security', () => {
 		await settle();
 
 		expect(sent.some((request) => request.method === 'DELETE' && request.url.includes('users/2/sessions'))).toBe(true);
+	});
+});
+
+describe('profile fields', () => {
+	it('shows how complete a profile is, and what it lacks', async () => {
+		stubFetch(respond);
+
+		await mountForTest(UsersApp, routes, '/user/2');
+
+		const ring = document.querySelector('[data-testid="profile-completion"]')!;
+
+		expect(ring.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('67');
+		expect(ring.textContent).toContain('Profile incomplete');
+		expect(ring.textContent).toContain('Missing: Phone');
+		// A site with no fields of its own has no card for them.
+		expect(document.querySelector('[data-testid="user-custom-fields"]')).toBeNull();
+	});
+
+	it('saves the fields of the site as the route takes them, by key', async () => {
+		definitions = [cpf, { ...cpf, key: 'vip', label: 'VIP', type: 'toggle', required: false }];
+
+		const sent = stubFetch(respond);
+
+		await mountForTest(UsersApp, routes, '/user/2');
+
+		const card = document.querySelector('[data-testid="user-custom-fields"]')!;
+
+		expect(card.textContent).toContain('CPF');
+		expect(button('Save changes', card).disabled).toBe(true);
+
+		typeInto(card.querySelector<HTMLInputElement>('input')!, '123.456.789-00');
+		await nextTick();
+		card.querySelector<HTMLFormElement>('form')!.requestSubmit();
+		await settle();
+
+		const saved = sent.find((request) => request.method === 'POST' && request.url.includes('users/2/fields'))!;
+
+		expect(saved.body).toEqual({ cpf: '123.456.789-00', vip: false });
+	});
+
+	it('adds a field with a key made from its label', async () => {
+		const sent = stubFetch(respond);
+
+		await mountForTest(UsersApp, routes, '/fields');
+
+		expect(document.body.textContent).toContain('No profile fields yet');
+
+		button('Add field').click();
+		await settle();
+
+		const dialog = document.querySelector('dialog[open]')!;
+
+		typeInto(dialog.querySelector<HTMLInputElement>('input')!, 'Data de nascimento');
+		await nextTick();
+		dialog.querySelector<HTMLFormElement>('form')!.requestSubmit();
+		await settle();
+
+		const saved = sent.find((request) => request.method === 'PUT')!;
+
+		expect(saved.body).toEqual({ fields: [{ key: 'data_de_nascimento', label: 'Data de nascimento', type: 'text', required: false, hint: '', placeholder: '', options: [], customer: true }] });
+		expect(document.querySelector('[data-testid="profile-fields"]')?.textContent).toContain('data_de_nascimento');
 	});
 });

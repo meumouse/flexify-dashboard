@@ -92,6 +92,8 @@ use MeuMouse\Flexify_Dashboard\Rest\ThemeManager;
 use MeuMouse\Flexify_Dashboard\Rest\Connectors;
 use MeuMouse\Flexify_Dashboard\Rest\Updates;
 use MeuMouse\Flexify_Dashboard\Rest\UserAccount;
+use MeuMouse\Flexify_Dashboard\Rest\UserFields;
+use MeuMouse\Flexify_Dashboard\Integrations\AccountGenius\AccountGenius;
 use MeuMouse\Flexify_Dashboard\Rest\UserSessions;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceCustomer;
 use MeuMouse\Flexify_Dashboard\Rest\WooCommerceDashboard;
@@ -210,6 +212,8 @@ class Plugin {
         new Terms();
         new Revisions();
         new UserAccount();
+        new UserFields();
+        new AccountGenius();
         new ThemeManager();
         new PrivacyRequests();
         new Connectors();
