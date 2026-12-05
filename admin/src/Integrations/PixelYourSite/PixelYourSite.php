@@ -53,6 +53,35 @@ class PixelYourSite {
 		add_filter( 'flexify-dashboard/woocommerce/js-data', array( $this, 'add_order_filter' ) );
 		// After the panel's own order filters, so the verdict narrows what they left.
 		add_filter( 'woocommerce_rest_orders_prepare_object_query', array( $this, 'filter_orders_query' ), 30, 2 );
+		add_filter( 'flexify-dashboard/woocommerce/order-panels', array( $this, 'add_order_panel' ), 10, 2 );
+	}
+
+
+	/**
+	 * Add the plugin's box of the order screen as a panel of the order details.
+	 *
+	 * Follows the box's own switch ("Order page" in the plugin's WooCommerce settings). Orders
+	 * only: the plugin's report is about purchases, not about subscriptions or refunds.
+	 *
+	 * @since 2.1.0
+	 * @param array     $panels Panels described so far.
+	 * @param \WC_Order $order Order.
+	 * @return array
+	 */
+	public function add_order_panel( $panels, $order ) {
+		$panels = is_array( $panels ) ? $panels : array();
+
+		if ( ! $order instanceof \WC_Order || 'shop_order' !== $order->get_type() || ! Adapter::is_surface_on( 'order' ) ) {
+			return $panels;
+		}
+
+		$panel = OrderPanel::describe( $order->get_id() );
+
+		if ( $panel ) {
+			$panels[] = $panel;
+		}
+
+		return $panels;
 	}
 
 

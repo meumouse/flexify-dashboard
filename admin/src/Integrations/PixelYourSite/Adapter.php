@@ -88,6 +88,7 @@ class Adapter {
 	const REPORT_ADMIN = '\PixelYourSite\PurchaseReportAdmin';
 	const REPORT_SUMMARY = '\PixelYourSite\PurchaseReportSummary';
 	const REPORT_CACHE = '\PixelYourSite\PurchaseReportCache';
+	const REPORT_ORDER_DATA = '\PixelYourSite\PurchaseReportOrderData';
 	const AUDIT = '\PixelYourSite\MCP\Abilities\GetTrackingAuditAbility';
 
 
@@ -251,6 +252,92 @@ class Adapter {
 		$ids = self::call( self::REPORT_CACHE, 'orderIds', array( 'woo', $verdict ) );
 
 		return is_array( $ids ) ? array_values( array_filter( array_map( 'absint', $ids ) ) ) : null;
+	}
+
+
+	/**
+	 * What the plugin's box on the order screen shows: the verdict, a row per tag, the visit the
+	 * checkout stored and the identifiers sent with the Purchase.
+	 *
+	 * Identifiers come whole only for who may manage the site, as in the plugin's box; everyone
+	 * else gets them shortened (`shortened` says which).
+	 *
+	 * @since 2.1.0
+	 * @param int $order_id Order id.
+	 * @return array{verdict: string, sentence: string, refunded: bool, platforms: array<int, array{label: string, pixels: string[], state: string, channel: string, note: string}>, visit: array{present: bool, renewal: bool, first: array{landing: string, source: string, campaign: string}, last: array{landing: string, source: string, campaign: string}, ad_click: string[], browser_time: string}, identifiers: array<string, string>, shortened: bool, profit: string}|null
+	 */
+	public static function order_report( $order_id ) {
+		$box = self::is_available() ? self::call( self::REPORT_ADMIN, 'orderBoxData', array( 'woo', absint( $order_id ) ) ) : null;
+
+		if ( ! is_array( $box ) || ! is_array( $box['report'] ?? null ) || ! isset( $box['report']['verdict'] ) ) {
+			return null;
+		}
+
+		$report = $box['report'];
+		$visit = is_array( $box['visit'] ?? null ) ? $box['visit'] : array();
+		$full = ! empty( $box['full_values'] );
+		$platforms = array();
+
+		foreach ( (array) ( $report['platforms'] ?? array() ) as $row ) {
+			$platforms[] = array(
+				'label' => (string) ( $row['label'] ?? '' ),
+				'pixels' => array_map( array( __CLASS__, 'shorten' ), array_map( 'strval', (array) ( $row['pixels'] ?? array() ) ) ),
+				'state' => (string) ( $row['state'] ?? '' ),
+				'channel' => (string) ( $row['channel'] ?? '' ),
+				'note' => (string) ( $row['note'] ?? '' ),
+			);
+		}
+
+		$part = function ( $name ) use ( $visit ) {
+			$data = is_array( $visit[ $name ] ?? null ) ? $visit[ $name ] : array();
+			$utm = is_array( $data['utm'] ?? null ) ? $data['utm'] : array();
+
+			return array(
+				'landing' => (string) ( $data['landing'] ?? '' ),
+				'source' => (string) ( $data['source'] ?? '' ),
+				'campaign' => $utm ? (string) ( self::call( self::REPORT_ORDER_DATA, 'utmText', array( $utm ) ) ?? implode( ', ', $utm ) ) : '',
+			);
+		};
+
+		$identifiers = array();
+
+		foreach ( (array) ( $box['identifiers'] ?? array() ) as $key => $value ) {
+			if ( is_scalar( $value ) && '' !== (string) $value ) {
+				$identifiers[ (string) $key ] = $full ? (string) $value : self::shorten( (string) $value );
+			}
+		}
+
+		return array(
+			'verdict' => (string) $report['verdict'],
+			'sentence' => (string) ( self::call( self::REPORT, 'summarySentence', array( $report ) ) ?? '' ),
+			'refunded' => ! empty( $report['order']['is_refunded'] ),
+			'platforms' => $platforms,
+			'visit' => array(
+				'present' => ! empty( $visit['present'] ),
+				'renewal' => ! empty( $visit['renewal'] ),
+				'first' => $part( 'first' ),
+				'last' => $part( 'last' ),
+				'ad_click' => array_map( 'strval', (array) ( $box['ad_click'] ?? array() ) ),
+				'browser_time' => (string) ( $visit['browser_time'] ?? '' ),
+			),
+			'identifiers' => $identifiers,
+			'shortened' => ! $full,
+			'profit' => (string) ( $box['extras']['profit']['hint'] ?? '' ),
+		);
+	}
+
+
+	/**
+	 * A long id cut in the middle, as the plugin shows them: `1049000000003312` is `1049...3312`.
+	 *
+	 * @since 2.1.0
+	 * @param string $value Value.
+	 * @return string
+	 */
+	public static function shorten( $value ) {
+		$value = (string) $value;
+
+		return strlen( $value ) > 11 ? substr( $value, 0, 4 ) . '...' . substr( $value, -4 ) : $value;
 	}
 
 

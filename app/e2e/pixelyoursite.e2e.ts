@@ -101,3 +101,31 @@ test('the orders list is narrowed to a verdict, from the address the widget link
 	await expectAccessible(page, ORDERS);
 	expect(errors).toEqual([]);
 });
+
+test("an order's details show what PixelYourSite recorded: the tags, the visit and the identifiers", async ({ page }) => {
+	const errors = collectErrors(page);
+	const panel = page.locator('[data-order-panel="pixelyoursite-purchase"]');
+
+	await openAdmin(page, `${data.orders}#/order/${data.tracked}`);
+	await expect(panel).toBeVisible();
+	// The tag the Purchase went to, with its ID shortened as the plugin shows it.
+	await expect(panel.getByText('Meta', { exact: true })).toBeVisible();
+	await expect(panel.getByText('1111...1111')).toBeVisible();
+	// The first visit and the visit of the order, as the checkout stored them.
+	await expect(panel.getByText('google.com')).toBeVisible();
+	await expect(panel.getByText('instagram.com')).toBeVisible();
+	await expect(panel.getByText(/E2E Spring/).first()).toBeVisible();
+	// The test user manages the site, so identifiers come whole.
+	await expect(panel.getByText('fb.1.1700000000000.E2EClickId')).toBeVisible();
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ORDERS);
+
+	// An order whose thank-you page never loaded has a verdict and nothing else to show.
+	await openAdmin(page, `${data.orders}#/order/${data.untracked}`);
+	await expect(panel).toBeVisible();
+	await expect(panel.getByText('Meta', { exact: true })).toBeVisible();
+	await expect(panel.getByText('google.com')).toHaveCount(0);
+
+	expect(errors).toEqual([]);
+});
