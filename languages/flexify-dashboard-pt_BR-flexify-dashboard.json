@@ -75,6 +75,10 @@
         "%d termina ao fim do período pago",
         "%d terminam ao fim do período pago"
       ],
+      "%d event has no trigger and can never fire.": [
+        "%d evento não tem gatilho e nunca será disparado.",
+        "%d eventos não têm gatilho e nunca serão disparados."
+      ],
       "%d failed": [
         "%d falhou",
         "%d falharam"
@@ -104,6 +108,10 @@
       ],
       "%d old entries removed": [
         "%d registros antigos removidos"
+      ],
+      "%d order": [
+        "%d pedido",
+        "%d pedidos"
       ],
       "%d order could not be updated": [
         "%d pedido não pôde ser atualizado",
@@ -156,6 +164,10 @@
       "%d product will be permanently deleted. This action cannot be undone.": [
         "%d produto será excluído permanentemente. Esta ação não pode ser desfeita.",
         "%d produtos serão excluídos permanentemente. Esta ação não pode ser desfeita."
+      ],
+      "%d purchase also sent by the API": [
+        "%d compra também enviada pela API",
+        "%d compras também enviadas pela API"
       ],
       "%d rates imported. Save to keep them.": [
         "%d taxas importadas. Salve para mantê-las."
@@ -597,6 +609,9 @@
       "Activity logger is not enabled.": [
         "O registro de atividades não está ativado."
       ],
+      "Ad click": [
+        "Clique em anúncio"
+      ],
       "Add": [
         "Adicionar"
       ],
@@ -773,6 +788,9 @@
       ],
       "Add to %s": [
         "Adicionar a %s"
+      ],
+      "Add to cart": [
+        "Adicionar ao carrinho"
       ],
       "Add to gallery": [
         "Adicionar à galeria"
@@ -1038,6 +1056,9 @@
       "Any stock status": [
         "Qualquer status de estoque"
       ],
+      "Any tracking": [
+        "Qualquer rastreamento"
+      ],
       "Anyone": [
         "Qualquer pessoa"
       ],
@@ -1139,6 +1160,9 @@
       ],
       "Automatic": [
         "Automática"
+      ],
+      "Automatic events": [
+        "Eventos automáticos"
       ],
       "Automatic updates changed": [
         "Atualização automática alterada"
@@ -1260,6 +1284,12 @@
       "Block theme": [
         "Tema de blocos"
       ],
+      "Blocked": [
+        "Bloqueado"
+      ],
+      "Blocked: tracking is off for the customer's role": [
+        "Bloqueado: o rastreamento está desligado para a função do cliente"
+      ],
       "Blog": [
         "Blog"
       ],
@@ -1301,6 +1331,12 @@
       ],
       "Bring one back to see it on the dashboard again.": [
         "Traga um de volta para vê-lo no painel outra vez."
+      ],
+      "Browser": [
+        "Navegador"
+      ],
+      "Browser time": [
+        "Horário do navegador"
       ],
       "Browser time in ISO format": [
         "Hora do navegador em formato ISO"
@@ -1755,6 +1791,9 @@
       "Configure the site key and secret key used by the modern administrative login and password recovery forms.": [
         "Configure a chave do site e a chave secreta usadas pelos formulários modernos de login administrativo e recuperação de senha."
       ],
+      "Configured but switched off: %s.": [
+        "Configuradas, mas desligadas: %s."
+      ],
       "Confira seu e-mail para continuar o processo de recuperação de senha.": [
         "Confira seu e-mail para continuar o processo de recuperação de senha."
       ],
@@ -1793,6 +1832,9 @@
       ],
       "Contrast": [
         "Contraste"
+      ],
+      "Conversion APIs": [
+        "APIs de conversão"
       ],
       "Convert Uploaded Images": [
         "Converter imagens enviadas"
@@ -2000,6 +2042,12 @@
       ],
       "Custom css added here will only be added in the admin area and login page.": [
         "O CSS personalizado adicionado aqui será aplicado somente na área administrativa e na página de login."
+      ],
+      "Custom events": [
+        "Eventos personalizados"
+      ],
+      "Custom events are switched off: none of them fires.": [
+        "Os eventos personalizados estão desligados: nenhum é disparado."
       ],
       "Custom fields": [
         "Campos personalizados"
@@ -2796,6 +2844,9 @@
       "Extensions": [
         "Extensões"
       ],
+      "External ID": [
+        "ID externo"
+      ],
       "External stylesheets": [
         "Folhas de estilo externas"
       ],
@@ -3000,6 +3051,15 @@
       "First name": [
         "Nome"
       ],
+      "First visit: campaign": [
+        "Primeira visita: campanha"
+      ],
+      "First visit: landing page": [
+        "Primeira visita: página de entrada"
+      ],
+      "First visit: source": [
+        "Primeira visita: origem"
+      ],
       "Fixed amount": [
         "Valor fixo"
       ],
@@ -3077,6 +3137,9 @@
       ],
       "Full (%1$s × %2$s)": [
         "Completo (%1$s × %2$s)"
+      ],
+      "GA4 client ID": [
+        "ID de cliente do GA4"
       ],
       "GTIN, UPC, EAN or ISBN": [
         "GTIN, UPC, EAN ou ISBN"
@@ -3182,6 +3245,9 @@
       ],
       "Google Fonts": [
         "Fontes do Google"
+      ],
+      "Google Tag Manager": [
+        "Google Tag Manager"
       ],
       "Google reCAPTCHA": [
         "Google reCAPTCHA"
@@ -3344,6 +3410,9 @@
       ],
       "Icons": [
         "Ícones"
+      ],
+      "Identifiers are shortened.": [
+        "Os identificadores estão abreviados."
       ],
       "Ignore": [
         "Ignorar"
@@ -3735,6 +3804,15 @@
       "Last updated": [
         "Última atualização"
       ],
+      "Last visit: campaign": [
+        "Última visita: campanha"
+      ],
+      "Last visit: landing page": [
+        "Última visita: página de entrada"
+      ],
+      "Last visit: source": [
+        "Última visita: origem"
+      ],
       "Last week": [
         "Semana passada"
       ],
@@ -4122,6 +4200,15 @@
       "Message history": [
         "Histórico de mensagens"
       ],
+      "Meta browser ID (fbp)": [
+        "ID de navegador do Meta (fbp)"
+      ],
+      "Meta click ID (fbc)": [
+        "ID de clique do Meta (fbc)"
+      ],
+      "Meta net revenue": [
+        "Receita líquida do Meta"
+      ],
       "Method": [
         "Método"
       ],
@@ -4334,6 +4421,9 @@
       ],
       "Navigation": [
         "Navegação"
+      ],
+      "Need attention": [
+        "Precisam de atenção"
       ],
       "Needs a licence": [
         "Precisa de licença"
@@ -4716,6 +4806,12 @@
       "No subscriptions yet": [
         "Nenhuma assinatura ainda"
       ],
+      "No tag has an ID yet, so nothing is sent.": [
+        "Nenhuma tag tem ID ainda, então nada é enviado."
+      ],
+      "No tag has the Purchase event on.": [
+        "Nenhuma tag está com o evento de compra ligado."
+      ],
       "No tags found": [
         "Nenhuma etiqueta encontrada"
       ],
@@ -4746,6 +4842,9 @@
       "No variations yet": [
         "Nenhuma variação ainda"
       ],
+      "No visit data was stored with this order.": [
+        "Nenhum dado de visita foi guardado com este pedido."
+      ],
       "No visits in this period.": [
         "Nenhuma visita neste período."
       ],
@@ -4767,6 +4866,9 @@
       "None": [
         "Nenhum"
       ],
+      "Not a purchase": [
+        "Não é uma compra"
+      ],
       "Not connected to Google Analytics": [
         "Não está conectado ao Google Analytics."
       ],
@@ -4779,11 +4881,26 @@
       "Not paid": [
         "Não pago"
       ],
+      "Not sent": [
+        "Não enviado"
+      ],
+      "Not sent: the order is not a purchase": [
+        "Não enviado: o pedido não é uma compra"
+      ],
+      "Not sent: the order was refunded": [
+        "Não enviado: o pedido foi reembolsado"
+      ],
+      "Not sent: the thank-you page was never loaded": [
+        "Não enviado: a página de agradecimento nunca foi carregada"
+      ],
       "Not signed in anywhere": [
         "Sem sessão em nenhum lugar"
       ],
       "Not spam": [
         "Não é spam"
+      ],
+      "Not tracked": [
+        "Não rastreado"
       ],
       "Note": [
         "Nota"
@@ -4992,6 +5109,9 @@
       "Open Flexify Checkout": [
         "Abrir o Flexify Checkout"
       ],
+      "Open PixelYourSite": [
+        "Abrir o PixelYourSite"
+      ],
       "Open Sellback": [
         "Abrir o Sellback"
       ],
@@ -5162,6 +5282,9 @@
       ],
       "Orders synced": [
         "Pedidos sincronizados"
+      ],
+      "Orders that need attention": [
+        "Pedidos que precisam de atenção"
       ],
       "Orders to fulfil": [
         "Pedidos a atender"
@@ -5396,6 +5519,9 @@
       ],
       "Pickup locations": [
         "Locais de retirada"
+      ],
+      "PixelYourSite purchase": [
+        "Compra no PixelYourSite"
       ],
       "Placeholder": [
         "Texto de exemplo"
@@ -5742,8 +5868,23 @@
       "Published under your name, under the review.": [
         "Publicada com o seu nome, abaixo da avaliação."
       ],
+      "Purchase": [
+        "Compra"
+      ],
       "Purchase note": [
         "Nota de compra"
+      ],
+      "Purchase report settings": [
+        "Configurações do relatório de compras"
+      ],
+      "Purchase tracking (%d days)": [
+        "Rastreamento de compras (%d dias)"
+      ],
+      "Purchases sent by tag (%d days)": [
+        "Compras enviadas por tag (%d dias)"
+      ],
+      "Purchases tracked": [
+        "Compras rastreadas"
       ],
       "Quantity": [
         "Quantidade"
@@ -6014,6 +6155,9 @@
       ],
       "Remove filter: %s": [
         "Remover filtro: %s"
+      ],
+      "Remove from cart": [
+        "Remover do carrinho"
       ],
       "Remove from favourites": [
         "Remover dos favoritos"
@@ -6411,8 +6555,17 @@
       "Sale starts": [
         "Promoção começa"
       ],
+      "Sales by campaign (%d days)": [
+        "Vendas por campanha (%d dias)"
+      ],
       "Sales by channel": [
         "Vendas por canal"
+      ],
+      "Sales by landing page (%d days)": [
+        "Vendas por página de entrada (%d dias)"
+      ],
+      "Sales by traffic source (%d days)": [
+        "Vendas por origem de tráfego (%d dias)"
       ],
       "Same as billing address": [
         "Igual ao endereço de cobrança"
@@ -6753,6 +6906,9 @@
       "Send code": [
         "Enviar código"
       ],
+      "Send me the summary e-mail": [
+        "Enviar o e-mail de resumo para mim"
+      ],
       "Send note": [
         "Enviar nota"
       ],
@@ -6773,6 +6929,21 @@
       ],
       "Sent": [
         "Enviado"
+      ],
+      "Sent by the pixel": [
+        "Enviado pelo pixel"
+      ],
+      "Sent by the pixel and by the API": [
+        "Enviado pelo pixel e pela API"
+      ],
+      "Sent by the pixel only": [
+        "Enviado só pelo pixel"
+      ],
+      "Sent by the pixel only: the API is not configured": [
+        "Enviado só pelo pixel: a API não está configurada"
+      ],
+      "Sent to %s.": [
+        "Enviado para %s."
       ],
       "Sent to customers": [
         "Enviados aos clientes"
@@ -7170,6 +7341,9 @@
       "Start a navigation": [
         "Iniciar uma navegação"
       ],
+      "Start checkout": [
+        "Iniciar a finalização da compra"
+      ],
       "Start date": [
         "Data de início"
       ],
@@ -7299,6 +7473,9 @@
       "Subscription price": [
         "Preço da assinatura"
       ],
+      "Subscription renewal: the customer did not visit the store for this payment, so there is no visit to show.": [
+        "Renovação de assinatura: o cliente não visitou a loja para este pagamento, então não há visita para mostrar."
+      ],
       "Subscription start": [
         "Início de assinatura"
       ],
@@ -7356,8 +7533,14 @@
       "Switch order": [
         "Pedido de troca"
       ],
+      "Switched off: %s.": [
+        "Desligados: %s."
+      ],
       "System": [
         "Sistema"
+      ],
+      "System report": [
+        "Relatório do sistema"
       ],
       "System status": [
         "Status do sistema"
@@ -7598,6 +7781,9 @@
       ],
       "The download could not be prepared.": [
         "Não foi possível preparar o download."
+      ],
+      "The e-mail could not be sent. Check that this site can send e-mail.": [
+        "Não foi possível enviar o e-mail. Verifique se este site consegue enviar e-mails."
       ],
       "The end date must be after the start date.": [
         "A data final deve ser posterior à data inicial."
@@ -7989,6 +8175,9 @@
       "This user is not a customer of the store.": [
         "Este usuário não é cliente da loja."
       ],
+      "This version of PixelYourSite does not offer this data.": [
+        "Esta versão do PixelYourSite não oferece estes dados."
+      ],
       "This version of WooCommerce keeps logs in a way the panel cannot read.": [
         "Esta versão do WooCommerce guarda os logs de um jeito que o painel não consegue ler."
       ],
@@ -8118,8 +8307,17 @@
       "Track, fulfil and manage your store orders.": [
         "Acompanhe, atenda e gerencie os pedidos da sua loja."
       ],
+      "Tracked": [
+        "Rastreado"
+      ],
+      "Tracked value": [
+        "Valor rastreado"
+      ],
       "Tracking code BR123456789": [
         "Código de rastreio BR123456789"
+      ],
+      "Tracking setup": [
+        "Configuração do rastreamento"
       ],
       "Traffic": [
         "Tráfego"
@@ -8195,6 +8393,9 @@
       ],
       "URL of the page being viewed": [
         "URL da página que está sendo visualizada"
+      ],
+      "UTM builder": [
+        "Criador de UTM"
       ],
       "Unable to create tag": [
         "Não foi possível criar a tag"
@@ -8541,6 +8742,12 @@
       "View Tag": [
         "Ver etiqueta"
       ],
+      "View cart": [
+        "Ver o carrinho"
+      ],
+      "View category": [
+        "Ver categoria"
+      ],
       "View commands": [
         "Exibir comandos"
       ],
@@ -8564,6 +8771,9 @@
       ],
       "View order": [
         "Ver pedido"
+      ],
+      "View product": [
+        "Ver produto"
       ],
       "View products": [
         "Ver produtos"
@@ -8844,6 +9054,9 @@
       "WooCommerce database version": [
         "Versão do banco de dados do WooCommerce"
       ],
+      "WooCommerce events": [
+        "Eventos do WooCommerce"
+      ],
       "WooCommerce is not active.": [
         "O WooCommerce não está ativo."
       ],
@@ -9027,6 +9240,12 @@
       "latest %s": [
         "último em %s"
       ],
+      "no API token saved": [
+        "nenhum token de API salvo"
+      ],
+      "no ad account ID saved": [
+        "nenhum ID de conta de anúncios salvo"
+      ],
       "notice\u0004Add New": [
         "Adicionar novo"
       ],
@@ -9048,8 +9267,14 @@
       "right now": [
         "neste momento"
       ],
+      "server delivery is off": [
+        "o envio pelo servidor está desligado"
+      ],
       "today": [
         "hoje"
+      ],
+      "validation only, events are discarded": [
+        "apenas validação, os eventos são descartados"
       ],
       "vs previous period": [
         "vs. período anterior"

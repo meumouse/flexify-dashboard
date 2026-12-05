@@ -13903,3 +13903,305 @@ msgstr "%s (inativo)"
 #: app/src/modules/plugins/plugins.ts
 msgid "%s (not installed)"
 msgstr "%s (não instalado)"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:634
+msgid "%d event has no trigger and can never fire."
+msgid_plural "%d events have no trigger and can never fire."
+msgstr[0] "%d evento não tem gatilho e nunca será disparado."
+msgstr[1] "%d eventos não têm gatilho e nunca serão disparados."
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:459
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] "%d pedido"
+msgstr[1] "%d pedidos"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:205
+msgid "%d purchase also sent by the API"
+msgid_plural "%d purchases also sent by the API"
+msgstr[0] "%d compra também enviada pela API"
+msgstr[1] "%d compras também enviadas pela API"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:198
+msgid "Ad click"
+msgstr "Clique em anúncio"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:675
+msgid "Add to cart"
+msgstr "Adicionar ao carrinho"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:133
+msgid "Any tracking"
+msgstr "Qualquer rastreamento"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:549
+msgid "Automatic events"
+msgstr "Eventos automáticos"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:49
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:109
+msgid "Blocked: tracking is off for the customer's role"
+msgstr "Bloqueado: o rastreamento está desligado para a função do cliente"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:224
+msgid "Browser"
+msgstr "Navegador"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:202
+msgid "Browser time"
+msgstr "Horário do navegador"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:592
+msgid "Configured but switched off: %s."
+msgstr "Configuradas, mas desligadas: %s."
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:546
+msgid "Conversion APIs"
+msgstr "APIs de conversão"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:548
+msgid "Custom events"
+msgstr "Eventos personalizados"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:628
+msgid "Custom events are switched off: none of them fires."
+msgstr "Os eventos personalizados estão desligados: nenhum é disparado."
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:222
+msgid "External ID"
+msgstr "ID externo"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:174
+msgid "First visit: campaign"
+msgstr "Primeira visita: campanha"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:172
+msgid "First visit: landing page"
+msgstr "Primeira visita: página de entrada"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:173
+msgid "First visit: source"
+msgstr "Primeira visita: origem"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:221
+msgid "GA4 client ID"
+msgstr "ID de cliente do GA4"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:550
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:150
+msgid "Identifiers are shortened."
+msgstr "Os identificadores estão abreviados."
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:179
+msgid "Last visit: campaign"
+msgstr "Última visita: campanha"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:177
+msgid "Last visit: landing page"
+msgstr "Última visita: página de entrada"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:178
+msgid "Last visit: source"
+msgstr "Última visita: origem"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:219
+msgid "Meta browser ID (fbp)"
+msgstr "ID de navegador do Meta (fbp)"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:220
+msgid "Meta click ID (fbc)"
+msgstr "ID de clique do Meta (fbc)"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:238
+msgid "Meta net revenue"
+msgstr "Receita líquida do Meta"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:212
+msgid "Need attention"
+msgstr "Precisam de atenção"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:608
+msgid "no ad account ID saved"
+msgstr "nenhum ID de conta de anúncios salvo"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:606
+msgid "no API token saved"
+msgstr "nenhum token de API salvo"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:593
+msgid "No tag has an ID yet, so nothing is sent."
+msgstr "Nenhuma tag tem ID ainda, então nada é enviado."
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:131
+msgid "No tag has the Purchase event on."
+msgstr "Nenhuma tag está com o evento de compra ligado."
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:143
+msgid "No visit data was stored with this order."
+msgstr "Nenhum dado de visita foi guardado com este pedido."
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:50
+msgid "Not a purchase"
+msgstr "Não é uma compra"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:114
+msgid "Not sent"
+msgstr "Não enviado"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:110
+msgid "Not sent: the order is not a purchase"
+msgstr "Não enviado: o pedido não é uma compra"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:111
+msgid "Not sent: the order was refunded"
+msgstr "Não enviado: o pedido foi reembolsado"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:108
+msgid "Not sent: the thank-you page was never loaded"
+msgstr "Não enviado: a página de agradecimento nunca foi carregada"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:48
+msgid "Not tracked"
+msgstr "Não rastreado"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:270
+msgid "Open PixelYourSite"
+msgstr "Abrir o PixelYourSite"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:217
+msgid "Orders that need attention"
+msgstr "Pedidos que precisam de atenção"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:66
+msgid "PixelYourSite purchase"
+msgstr "Compra no PixelYourSite"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:677
+msgid "Purchase"
+msgstr "Compra"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:81
+msgid "Purchase report settings"
+msgstr "Configurações do relatório de compras"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:132
+msgid "Purchase tracking (%d days)"
+msgstr "Rastreamento de compras (%d dias)"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:224
+msgid "Purchases sent by tag (%d days)"
+msgstr "Compras enviadas por tag (%d dias)"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:209
+msgid "Purchases tracked"
+msgstr "Compras rastreadas"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:679
+msgid "Remove from cart"
+msgstr "Remover do carrinho"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:240
+msgid "Sales by campaign (%d days)"
+msgstr "Vendas por campanha (%d dias)"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:242
+msgid "Sales by landing page (%d days)"
+msgstr "Vendas por página de entrada (%d dias)"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:238
+msgid "Sales by traffic source (%d days)"
+msgstr "Vendas por origem de tráfego (%d dias)"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:279
+msgid "Send me the summary e-mail"
+msgstr "Enviar o e-mail de resumo para mim"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:104
+msgid "Sent by the pixel"
+msgstr "Enviado pelo pixel"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:99
+msgid "Sent by the pixel and by the API"
+msgstr "Enviado pelo pixel e pela API"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:206
+msgid "Sent by the pixel only"
+msgstr "Enviado só pelo pixel"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:103
+msgid "Sent by the pixel only: the API is not configured"
+msgstr "Enviado só pelo pixel: a API não está configurada"
+
+#: admin/src/Rest/PixelYourSite.php:124
+msgid "Sent to %s."
+msgstr "Enviado para %s."
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:610
+msgid "server delivery is off"
+msgstr "o envio pelo servidor está desligado"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:676
+msgid "Start checkout"
+msgstr "Iniciar a finalização da compra"
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:138
+msgid "Subscription renewal: the customer did not visit the store for this payment, so there is no visit to show."
+msgstr "Renovação de assinatura: o cliente não visitou a loja para este pagamento, então não há visita para mostrar."
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:624
+msgid "Switched off: %s."
+msgstr "Desligados: %s."
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:274
+msgid "System report"
+msgstr "Relatório do sistema"
+
+#: admin/src/Rest/PixelYourSite.php:116
+msgid "The e-mail could not be sent. Check that this site can send e-mail."
+msgstr "Não foi possível enviar o e-mail. Verifique se este site consegue enviar e-mails."
+
+#: admin/src/Rest/PixelYourSite.php:164
+msgid "This version of PixelYourSite does not offer this data."
+msgstr "Esta versão do PixelYourSite não oferece estes dados."
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:47
+msgid "Tracked"
+msgstr "Rastreado"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:210
+msgid "Tracked value"
+msgstr "Valor rastreado"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:262
+msgid "Tracking setup"
+msgstr "Configuração do rastreamento"
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:273
+msgid "UTM builder"
+msgstr "Criador de UTM"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:612
+msgid "validation only, events are discarded"
+msgstr "apenas validação, os eventos são descartados"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:678
+msgid "View cart"
+msgstr "Ver o carrinho"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:674
+msgid "View category"
+msgstr "Ver categoria"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:673
+msgid "View product"
+msgstr "Ver produto"
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:547
+msgid "WooCommerce events"
+msgstr "Eventos do WooCommerce"

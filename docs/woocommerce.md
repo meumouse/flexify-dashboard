@@ -161,10 +161,43 @@ As configurações da loja (moeda, unidades, status, gateways, métodos de entre
 | `flexify-dashboard/woocommerce/product-editor-extensions` | `( array $extensions )` — campos de extensões (`id`, `label`, `type`) sobre os quais o editor Vue avisa. Os metaboxes são registrados sempre que o editor clássico é aberto; as abas extras vêm do filtro `woocommerce_product_data_tabs`, menos as que a extensão descreve em `product-data-panels`. |
 | `flexify-dashboard/woocommerce/product-data-panels` | `( array $panels )` — abas de *Dados do produto* descritas como dados, que o editor Vue desenha. Veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-statuses` | Lista de status (`value`, `label`, `color`) usada nos badges. Use para definir cores de status personalizados. |
-| `flexify-dashboard/woocommerce/js-data` | Dados da loja enviados ao Vue. |
+| `flexify-dashboard/woocommerce/js-data` | Dados da loja enviados ao Vue. A chave `order_filters` descreve filtros de extensões para a lista de pedidos; veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-context` | `( array $context, WC_Order $order )` — dados extras exibidos no detalhe do pedido. |
 | `flexify-dashboard/woocommerce/order-panels` | `( array $panels, WC_Order $order )` — boxes de extensões no pedido descritos como dados, que o detalhe do pedido desenha na lateral. Veja a seção abaixo. |
 | `flexify-dashboard/woocommerce/order-custom-fields` | `( array $fields, WC_Order $order )` — campos personalizados (meta sem `_`) exibidos somente leitura no detalhe do pedido. |
+
+#### Filtros de extensões na lista de pedidos
+
+Uma extensão acrescenta um filtro à lista de pedidos descrevendo-o em `order_filters`, no filtro `flexify-dashboard/woocommerce/js-data`. A lista desenha um seletor com as opções, guarda a escolha no endereço (`x_<id>`, o que permite ligar direto para a lista filtrada) e envia o valor a `wc/v3/orders` no parâmetro `param`. Quem aplica o filtro é a extensão, em `woocommerce_rest_orders_prepare_object_query`.
+
+```php
+add_filter( 'flexify-dashboard/woocommerce/js-data', function ( $data ) {
+	$data['order_filters'][] = array(
+		'id'          => 'my_filter',          // vira x_my_filter no endereço
+		'param'       => 'my_plugin_state',    // parâmetro enviado a wc/v3/orders
+		'label'       => __( 'State in my plugin', 'my-plugin' ),
+		'placeholder' => __( 'Any state', 'my-plugin' ),
+		'options'     => array(
+			array( 'value' => 'synced', 'label' => __( 'Synced', 'my-plugin' ) ),
+			array( 'value' => 'failed', 'label' => __( 'Failed', 'my-plugin' ) ),
+		),
+	);
+
+	return $data;
+} );
+```
+
+Um filtro sem `id`, sem `param` ou sem opções é ignorado. O primeiro uso é o da integração com o PixelYourSite, abaixo.
+
+#### PixelYourSite
+
+Com o PixelYourSite (edição gratuita) ativo, `Integrations\PixelYourSite` traz o relatório de compras do plugin para o painel, sempre lido por `Adapter`, a única classe que toca o código do PYS: se um método dele mudar, a peça some em vez de quebrar a tela.
+
+- **Dashboard** (categoria e-commerce): compras rastreadas na janela de 30 dias do relatório, envios por tag, vendas por origem, campanha e página de entrada (somadas da visita que o PYS guarda em cada pedido) e a configuração do rastreamento, com atalhos para o UTM Builder e o System Report e o envio do e-mail de resumo de teste.
+- **Lista de pedidos**: filtro pelo veredito do PYS (precisa de atenção, rastreado, não rastreado, bloqueado).
+- **Detalhe do pedido**: painel com o veredito, o envio por tag, a primeira e a última visita e os identificadores.
+
+Cada peça respeita a capacidade que o PYS pede (`manage_pys_reports`, `manage_pys`) e o interruptor da superfície equivalente nas configurações do PYS (widget do painel, lista de pedidos, página do pedido). As rotas ficam em `flexify-dashboard/v1/pixelyoursite/` (`summary`, `audit`, `sources`, `summary-email`). O desenho e as decisões estão em [planejamento-pixelyoursite.md](planejamento-pixelyoursite.md).
 
 #### Colunas de extensões na lista de pedidos
 

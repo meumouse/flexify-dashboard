@@ -16370,3 +16370,305 @@ msgstr ""
 msgctxt "sample permalink structure"
 msgid "sample-post"
 msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:634
+msgid "%d event has no trigger and can never fire."
+msgid_plural "%d events have no trigger and can never fire."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:459
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:205
+msgid "%d purchase also sent by the API"
+msgid_plural "%d purchases also sent by the API"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:198
+msgid "Ad click"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:675
+msgid "Add to cart"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:133
+msgid "Any tracking"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:549
+msgid "Automatic events"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:49
+msgid "Blocked"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:109
+msgid "Blocked: tracking is off for the customer's role"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:224
+msgid "Browser"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:202
+msgid "Browser time"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:592
+msgid "Configured but switched off: %s."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:546
+msgid "Conversion APIs"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:548
+msgid "Custom events"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:628
+msgid "Custom events are switched off: none of them fires."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:222
+msgid "External ID"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:174
+msgid "First visit: campaign"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:172
+msgid "First visit: landing page"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:173
+msgid "First visit: source"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:221
+msgid "GA4 client ID"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:550
+msgid "Google Tag Manager"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:150
+msgid "Identifiers are shortened."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:179
+msgid "Last visit: campaign"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:177
+msgid "Last visit: landing page"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:178
+msgid "Last visit: source"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:219
+msgid "Meta browser ID (fbp)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:220
+msgid "Meta click ID (fbc)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:238
+msgid "Meta net revenue"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:212
+msgid "Need attention"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:608
+msgid "no ad account ID saved"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:606
+msgid "no API token saved"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:593
+msgid "No tag has an ID yet, so nothing is sent."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:131
+msgid "No tag has the Purchase event on."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:143
+msgid "No visit data was stored with this order."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:50
+msgid "Not a purchase"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:114
+msgid "Not sent"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:110
+msgid "Not sent: the order is not a purchase"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:111
+msgid "Not sent: the order was refunded"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:108
+msgid "Not sent: the thank-you page was never loaded"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:48
+msgid "Not tracked"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:270
+msgid "Open PixelYourSite"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:217
+msgid "Orders that need attention"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:66
+msgid "PixelYourSite purchase"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:677
+msgid "Purchase"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:81
+msgid "Purchase report settings"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:132
+msgid "Purchase tracking (%d days)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:224
+msgid "Purchases sent by tag (%d days)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:209
+msgid "Purchases tracked"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:679
+msgid "Remove from cart"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:240
+msgid "Sales by campaign (%d days)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:242
+msgid "Sales by landing page (%d days)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:238
+msgid "Sales by traffic source (%d days)"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:279
+msgid "Send me the summary e-mail"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:104
+msgid "Sent by the pixel"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:99
+msgid "Sent by the pixel and by the API"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:206
+msgid "Sent by the pixel only"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:103
+msgid "Sent by the pixel only: the API is not configured"
+msgstr ""
+
+#: admin/src/Rest/PixelYourSite.php:124
+msgid "Sent to %s."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:610
+msgid "server delivery is off"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:676
+msgid "Start checkout"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:138
+msgid "Subscription renewal: the customer did not visit the store for this payment, so there is no visit to show."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:624
+msgid "Switched off: %s."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:274
+msgid "System report"
+msgstr ""
+
+#: admin/src/Rest/PixelYourSite.php:116
+msgid "The e-mail could not be sent. Check that this site can send e-mail."
+msgstr ""
+
+#: admin/src/Rest/PixelYourSite.php:164
+msgid "This version of PixelYourSite does not offer this data."
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/OrderPanel.php:47
+msgid "Tracked"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:210
+msgid "Tracked value"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:262
+msgid "Tracking setup"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/PixelYourSite.php:273
+msgid "UTM builder"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:612
+msgid "validation only, events are discarded"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:678
+msgid "View cart"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:674
+msgid "View category"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:673
+msgid "View product"
+msgstr ""
+
+#: admin/src/Integrations/PixelYourSite/Adapter.php:547
+msgid "WooCommerce events"
+msgstr ""
