@@ -106,11 +106,11 @@ return array(
 				$field( 'place', 'google_map', 'Place' ),
 			),
 		),
-		// Terms of a core taxonomy.
+		// Terms of a core taxonomy, and of the store's categories.
 		array(
 			'key'      => 'group_fd_e2e_term',
 			'title'    => 'E2E category details',
-			'location' => $at( 'taxonomy', 'category' ),
+			'location' => array_merge( $at( 'taxonomy', 'category' ), $at( 'taxonomy', 'product_cat' ) ),
 			'fields'   => array(
 				$field( 'term_tagline', 'text', 'Tagline', array( 'required' => 1 ) ),
 				$field( 'term_featured', 'true_false', 'Featured' ),

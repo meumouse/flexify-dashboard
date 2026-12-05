@@ -4,6 +4,8 @@ import { useConfirm } from '@/composables/useConfirm';
 import { useToasts } from '@/composables/useToasts';
 import { htmlToText } from '@/core/html';
 import { __, _n, sprintf } from '@/core/i18n';
+import AcfSections from '@/modules/acf/AcfSections.vue';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
@@ -54,10 +56,14 @@ const columns = computed<TableColumn[]>(() => [
 	{ key: 'actions', label: __('Actions'), srOnly: true, align: 'right' },
 ]);
 
+// The fields Advanced Custom Fields adds to these terms; asked while the panel is open.
+const acf = useAcfSection(() => (panelOpen.value ? { object: 'term', id: form.id ?? 0, context: { taxonomy: 'product_tag' } } : null));
+
 function openPanel(tag: Tag | null = null): void {
 	nameError.value = '';
 	Object.assign(form, { id: tag?.id ?? null, name: tag ? htmlToText(tag.name) : '', slug: tag?.slug ?? '', description: tag?.description ?? '' });
 	panelOpen.value = true;
+	acf.reset();
 }
 
 async function save(): Promise<void> {
@@ -67,7 +73,18 @@ async function save(): Promise<void> {
 	}
 
 	nameError.value = '';
-	await saveTag.mutateAsync({ id: form.id, data: { name: form.name.trim(), slug: form.slug.trim(), description: form.description } });
+
+	// A custom field that is not valid stops here, before the term is saved without it.
+	if (!(await acf.validate())) {
+		return;
+	}
+
+	const saved = await saveTag.mutateAsync({ id: form.id, data: { name: form.name.trim(), slug: form.slug.trim(), description: form.description } });
+
+	if (!(await acf.save(saved.id))) {
+		return;
+	}
+
 	toasts.success(form.id ? __('Tag updated') : __('Tag created'));
 	panelOpen.value = false;
 }
@@ -169,10 +186,11 @@ function setSearch(value: string): void {
 				<FormField :label="__('Name')" :error="nameError" required><Input v-model="form.name" autofocus /></FormField>
 				<FormField :label="__('Slug')" :hint="__('Leave empty to generate it from the name.')"><Input v-model="form.slug" /></FormField>
 				<FormField :label="__('Description')"><Textarea v-model="form.description" /></FormField>
+				<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" />
 			</form>
 			<template #footer>
 				<Button variant="outline" @click="panelOpen = false">{{ __('Cancel') }}</Button>
-				<Button type="submit" form="fd-tag-form" :loading="saveTag.isLoading.value">{{ form.id ? __('Save changes') : __('Add tag') }}</Button>
+				<Button type="submit" form="fd-tag-form" :loading="saveTag.isLoading.value || acf.busy.value">{{ form.id ? __('Save changes') : __('Add tag') }}</Button>
 			</template>
 		</SidePanel>
 	</div>

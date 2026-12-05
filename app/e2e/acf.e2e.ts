@@ -137,3 +137,72 @@ test('a field the panel does not draw is named, with the way to the classic scre
 	await expect(page.locator('[data-acf-group="group_fd_e2e_user"]')).toBeVisible();
 	await expect(page.locator('[data-acf-group="group_fd_e2e_undrawn"]')).toHaveCount(0);
 });
+
+test('a term is not saved while one of its custom fields is wrong, and stores them once it is', async ({ page }, testInfo) => {
+	const errors = collectErrors(page);
+	const name = `E2E ACF ${testInfo.project.name}`;
+
+	await openAdmin(page, 'edit-tags.php?taxonomy=category#/new');
+
+	const dialog = page.getByRole('dialog');
+
+	await expect(dialog.locator('[data-acf-group="group_fd_e2e_term"]')).toBeVisible();
+	await dialog.getByLabel('Name').fill(name);
+	await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+
+	// The tagline is required: the term was not created.
+	await expect(dialog).toContainText('Tagline value is required');
+	expect(wpAcf<{ id: number }>('find', 'term', 'category', name).id).toBe(0);
+
+	await dialog.getByLabel('Tagline').fill('Fresh every day');
+	await dialog.getByRole('switch', { name: 'Featured' }).click();
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, '#fd-taxonomies-page');
+	await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+	await expect(page.getByText('Term added')).toBeVisible();
+
+	const id = wpAcf<{ id: number }>('find', 'term', 'category', name).id;
+
+	expect(id).toBeGreaterThan(0);
+	expect(stored('term', id, 'fd_term_tagline')).toBe('Fresh every day');
+	expect(String(stored('term', id, 'fd_term_featured'))).toBe('1');
+
+	// The dialog of an existing term opens on what is stored.
+	await openAdmin(page, `edit-tags.php?taxonomy=category#/term/${id}`);
+	await expect(dialog.getByLabel('Tagline')).toHaveValue('Fresh every day');
+	await dialog.getByLabel('Tagline').fill('Changed');
+	await dialog.getByRole('button', { name: 'Save changes' }).click();
+	await expect(page.getByText('Term updated')).toBeVisible();
+	expect(stored('term', id, 'fd_term_tagline')).toBe('Changed');
+
+	expect(errors).toEqual([]);
+});
+
+test('a new user gets the custom fields of the dialog that created them', async ({ page }, testInfo) => {
+	const login = `fd_e2e_acf_new_${testInfo.project.name}`;
+
+	await openAdmin(page, 'users.php');
+	await page.locator('#fd-users-page').getByRole('button', { name: 'Add user', exact: true }).first().click();
+
+	const dialog = page.getByRole('dialog', { name: 'Add a user' });
+
+	await dialog.getByLabel('Username').fill(login);
+	await dialog.getByLabel('Email').fill(`${login}@example.test`);
+	await dialog.getByRole('button', { name: 'Generate' }).click();
+	await dialog.getByRole('button', { name: 'Add user' }).click();
+
+	// The badge name is required: nobody was created.
+	await expect(dialog).toContainText('Badge name value is required');
+	expect(wpAcf<{ id: number }>('find', 'user', login).id).toBe(0);
+
+	await dialog.getByLabel('Badge name').fill('Newcomer');
+	await dialog.getByRole('button', { name: 'Add user' }).click();
+	await expect(dialog).toBeHidden();
+
+	const id = wpAcf<{ id: number }>('find', 'user', login).id;
+
+	expect(id).toBeGreaterThan(0);
+	expect(stored('user', id, 'fd_nickname')).toBe('Newcomer');
+	// A field nobody touched is stored with its default, as the native form does.
+	expect(stored('user', id, 'fd_size')).toBe('m');
+});

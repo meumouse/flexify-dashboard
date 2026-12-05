@@ -2,7 +2,11 @@
 import { computed, ref, watch } from 'vue';
 import { ApiError } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
+import { bootJson } from '@/core/boot';
 import { __ } from '@/core/i18n';
+import AcfSections from '@/modules/acf/AcfSections.vue';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
+import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
 import { parentChoices, type Term } from '@/shared/wp/termTree';
 import Button from '@/ui/Button.vue';
 import FormField from '@/ui/FormField.vue';
@@ -30,6 +34,9 @@ const props = defineProps<{
 
 const screen = taxonomyScreen();
 const { save } = useTermMutations();
+const classicUrl = parseScreen(bootJson<unknown>(SCREEN_SCRIPT_ID, null)).classicUrl;
+// The fields Advanced Custom Fields adds to the terms of this taxonomy; asked while the dialog is open.
+const acf = useAcfSection(() => (open.value ? { object: 'term', id: props.term?.id ?? 0, context: { taxonomy: screen.name } } : null));
 
 const name = ref('');
 const slug = ref('');
@@ -52,6 +59,7 @@ watch(
 		description.value = props.term?.description ?? '';
 		nameError.value = '';
 		failure.value = '';
+		acf.reset();
 	},
 	{ immediate: true },
 );
@@ -64,8 +72,16 @@ async function submit(): Promise<void> {
 	failure.value = '';
 
 	try {
-		await save.mutateAsync({ id: props.term?.id ?? 0, draft: { name: name.value.trim(), slug: slug.value.trim(), description: description.value, parent: Number(parent.value) || 0 } });
-		open.value = false;
+		// A custom field that is not valid stops here, before the term is saved without it.
+		if (!(await acf.validate())) {
+			return;
+		}
+
+		const term = await save.mutateAsync({ id: props.term?.id ?? 0, draft: { name: name.value.trim(), slug: slug.value.trim(), description: description.value, parent: Number(parent.value) || 0 } });
+
+		if (await acf.save(term.id)) {
+			open.value = false;
+		}
 	} catch (error) {
 		const field = error instanceof ApiError ? error.fields.name : undefined;
 
@@ -96,11 +112,13 @@ async function submit(): Promise<void> {
 			<FormField :label="__('Description')" :hint="__('Not shown by default; some themes show it.')">
 				<Textarea v-model="description" :rows="4" />
 			</FormField>
+
+			<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
 		</form>
 
 		<template #footer>
 			<Button variant="outline" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button type="submit" form="fd-term-form" :loading="save.isLoading.value" :disabled="!name.trim()">{{ term ? __('Save changes') : __('Add') }}</Button>
+			<Button type="submit" form="fd-term-form" :loading="save.isLoading.value || acf.busy.value" :disabled="!name.trim()">{{ term ? __('Save changes') : __('Add') }}</Button>
 		</template>
 	</Modal>
 </template>

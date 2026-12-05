@@ -10,6 +10,7 @@
  *   data off   delete all of that
  *   check      print whether the integration reads this site's ACF
  *   value <object> <id> <field name>   print what ACF answers for a field (`get_field()`)
+ *   find user <login> | find term <taxonomy> <name>   print the id of what a spec created
  *
  * ACF is not installed by the specs: without it `data on` answers `available: false` and the specs
  * skip. Every command prints one JSON line.
@@ -45,8 +46,10 @@ function flexify_dashboard_e2e_acf_available(): bool {
 function flexify_dashboard_e2e_acf_off(): void {
 	$fixture = require __DIR__ . '/acf-groups.php';
 
-	foreach ( get_users( array( 'meta_key' => FLEXIFY_DASHBOARD_E2E_ACF_MARK, 'fields' => 'ID' ) ) as $user_id ) { // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- test fixture.
-		require_once ABSPATH . 'wp-admin/includes/user.php';
+	require_once ABSPATH . 'wp-admin/includes/user.php';
+
+	// The users `data on` created, and the ones the specs added through the screen.
+	foreach ( get_users( array( 'search' => 'fd_e2e_acf_*', 'search_columns' => array( 'user_login' ), 'fields' => 'ID' ) ) as $user_id ) {
 		wp_delete_user( (int) $user_id );
 	}
 
@@ -71,7 +74,10 @@ function flexify_dashboard_e2e_acf_off(): void {
 		)
 	);
 
-	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+	// And the terms the specs added through the screen.
+	$added = get_terms( array( 'hide_empty' => false, 'name__like' => 'E2E ACF ' ) );
+
+	foreach ( array_merge( is_array( $terms ) ? $terms : array(), is_array( $added ) ? $added : array() ) as $term ) {
 		wp_delete_term( $term->term_id, $term->taxonomy );
 	}
 
@@ -168,6 +174,18 @@ switch ( $args[0] ?? '' ) {
 		$id  = ( $ids[ $args[1] ?? '' ] ?? '' ) . absint( $args[2] ?? 0 );
 
 		flexify_dashboard_e2e_acf_out( array( 'value' => function_exists( 'get_field' ) ? get_field( (string) ( $args[3] ?? '' ), $id, false ) : null ) );
+		break;
+
+	case 'find':
+		// Id of a user by login, or of a term by taxonomy and name.
+		if ( 'user' === ( $args[1] ?? '' ) ) {
+			$found = get_user_by( 'login', (string) ( $args[2] ?? '' ) );
+			flexify_dashboard_e2e_acf_out( array( 'id' => $found ? (int) $found->ID : 0 ) );
+			break;
+		}
+
+		$found = get_term_by( 'name', (string) ( $args[3] ?? '' ), sanitize_key( $args[2] ?? '' ) );
+		flexify_dashboard_e2e_acf_out( array( 'id' => $found ? (int) $found->term_id : 0 ) );
 		break;
 
 	case 'check':

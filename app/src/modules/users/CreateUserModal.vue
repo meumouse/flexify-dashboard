@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, reactive } from 'vue';
+import { computed, reactive, watch } from 'vue';
 import { __ } from '@/core/i18n';
+import AcfSections from '@/modules/acf/AcfSections.vue';
+import { useAcfSection } from '@/modules/acf/useAcfSection';
 import Button from '@/ui/Button.vue';
 import FormField from '@/ui/FormField.vue';
 import Input from '@/ui/Input.vue';
@@ -20,6 +22,10 @@ const props = defineProps<{ roles: Role[] }>();
 const emit = defineEmits<{ created: [user: User] }>();
 
 const { create } = useUserMutations();
+// The fields Advanced Custom Fields adds to a new user; asked while the dialog is open.
+const acf = useAcfSection(() => (open.value ? { object: 'user', id: 0 } : null));
+
+watch(open, (isOpen) => isOpen && acf.reset());
 
 const empty = () => ({ username: '', email: '', password: '', name: '', url: '', description: '', role: 'subscriber' });
 const form = reactive(empty());
@@ -28,6 +34,11 @@ const complete = computed(() => Boolean(form.username && form.email && form.pass
 const roleOptions = computed(() => props.roles.map((role) => ({ value: role.slug, label: role.name })));
 
 async function submit(): Promise<void> {
+	// A custom field that is not valid stops here, before the user exists without it.
+	if (!(await acf.validate())) {
+		return;
+	}
+
 	const user = await create
 		.mutateAsync({
 			username: form.username,
@@ -41,6 +52,8 @@ async function submit(): Promise<void> {
 		.catch(() => null);
 
 	if (user) {
+		// The user exists by now: a field refused at this point is fixed on their profile.
+		await acf.save(user.id);
 		Object.assign(form, empty());
 		open.value = false;
 		emit('created', user);
@@ -75,11 +88,13 @@ async function submit(): Promise<void> {
 			<FormField :label="__('Biography')">
 				<Textarea v-model="form.description" :rows="3" />
 			</FormField>
+
+			<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" />
 		</form>
 
 		<template #footer>
 			<Button variant="outline" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button type="submit" form="fd-create-user" :loading="create.isLoading.value" :disabled="!complete">{{ __('Add user') }}</Button>
+			<Button type="submit" form="fd-create-user" :loading="create.isLoading.value || acf.busy.value" :disabled="!complete">{{ __('Add user') }}</Button>
 		</template>
 	</Modal>
 </template>
