@@ -1,0 +1,454 @@
+<?php
+
+namespace MeuMouse\Flexify_Dashboard\Integrations\PixelYourSite;
+
+defined('ABSPATH') || exit;
+
+/**
+ * Class Adapter
+ *
+ * The only place that calls into PixelYourSite.
+ *
+ * The plugin has no REST route to read its purchase report from, and the classes that hold it are
+ * its own business, free to change in any release. So every call here first checks that the class
+ * and the method are still there, runs inside a `try`, and answers `null` when something moved:
+ * the widget, the filter or the panel that asked then shows nothing, and the rest of the panel
+ * never learns the shape of the other plugin's arrays.
+ *
+ * Only the free edition is read. PixelYourSite Pro keeps another shape in the same table and the
+ * same transient, so with it active the integration stands down.
+ *
+ * Written against PixelYourSite 11.4 (the "Native Data Tracking and Reporting" classes).
+ *
+ * @since 2.1.0
+ * @package MeuMouse\Flexify_Dashboard\Integrations\PixelYourSite
+ * @author MeuMouse.com
+ */
+class Adapter {
+
+	/**
+	 * Plugin file, as WordPress names an active plugin.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const PLUGIN = 'pixelyoursite/facebook-pixel-master.php';
+
+	/**
+	 * Capability of the purchase report, granted by the roles chosen in the plugin's settings.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const REPORTS_CAPABILITY = 'manage_pys_reports';
+
+	/**
+	 * Capability of the plugin's own settings.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const SETTINGS_CAPABILITY = 'manage_pys';
+
+	/**
+	 * Days the plugin's report table keeps. Read from the plugin when it says so.
+	 *
+	 * @since 2.1.0
+	 * @var int
+	 */
+	const WINDOW_DAYS = 30;
+
+	/**
+	 * The plugin's switches for each place its report shows, without the store prefix.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const SURFACES = array(
+		'widget' => 'purchase_dashboard_widget',
+		'list' => 'enabled_show_tracking_type',
+		'order' => 'enabled_display_data_to_orders',
+	);
+
+	/**
+	 * Verdicts the orders list can be narrowed to, as the plugin names them.
+	 *
+	 * @since 2.1.0
+	 * @var string[]
+	 */
+	const VERDICT_FILTERS = array( 'attention', 'tracked', 'not_tracked', 'skipped' );
+
+	/**
+	 * The plugin's classes this adapter reads.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const REPORT = '\PixelYourSite\PurchaseReport';
+	const REPORT_ADMIN = '\PixelYourSite\PurchaseReportAdmin';
+	const REPORT_SUMMARY = '\PixelYourSite\PurchaseReportSummary';
+	const REPORT_CACHE = '\PixelYourSite\PurchaseReportCache';
+	const AUDIT = '\PixelYourSite\MCP\Abilities\GetTrackingAuditAbility';
+
+
+	/**
+	 * Is the free edition running with its purchase report, on a store?
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public static function is_available() {
+		if ( ! function_exists( '\PixelYourSite\PYS' ) || ! class_exists( 'WooCommerce' ) ) {
+			return false;
+		}
+
+		if ( function_exists( 'isPysProActive' ) && isPysProActive() ) {
+			return false;
+		}
+
+		return self::has( self::REPORT_ADMIN, 'isSurfaceOn' ) && self::has( self::REPORT_ADMIN, 'widgetSummary' );
+	}
+
+
+	/**
+	 * May the current user read the purchase report?
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public static function can_view_reports() {
+		return self::is_available() && current_user_can( self::REPORTS_CAPABILITY );
+	}
+
+
+	/**
+	 * May the current user read how the tracking is set up?
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public static function can_view_settings() {
+		return self::is_available() && current_user_can( self::SETTINGS_CAPABILITY );
+	}
+
+
+	/**
+	 * Is one of the report's places switched on in the plugin, for this user?
+	 *
+	 * The plugin's own check: its switch, its capability and WooCommerce.
+	 *
+	 * @since 2.1.0
+	 * @param string $surface `widget`, `list` or `order`.
+	 * @return bool
+	 */
+	public static function is_surface_on( $surface ) {
+		if ( ! isset( self::SURFACES[ $surface ] ) || ! self::is_available() ) {
+			return false;
+		}
+
+		return (bool) self::call( self::REPORT_ADMIN, 'isSurfaceOn', array( self::SURFACES[ $surface ], 'woo' ) );
+	}
+
+
+	/**
+	 * Address of one of the plugin's own screens.
+	 *
+	 * @since 2.1.0
+	 * @param string $screen `settings`, `woo`, `utm` or `system`.
+	 * @return string
+	 */
+	public static function url( $screen = 'settings' ) {
+		$pages = array(
+			'settings' => 'admin.php?page=pixelyoursite',
+			'woo' => 'admin.php?page=pixelyoursite&tab=woo',
+			'utm' => 'admin.php?page=pixelyoursite_utm',
+			'system' => 'admin.php?page=pixelyoursite_report',
+		);
+
+		return admin_url( $pages[ $screen ] ?? $pages['settings'] );
+	}
+
+
+	/**
+	 * The purchases of the report's window: how many were tracked, their value and where they went.
+	 *
+	 * Amounts are null when the orders mix currencies, as the plugin leaves them out too.
+	 *
+	 * @since 2.1.0
+	 * @return array{days: int, filling: bool, total: int, tracked: int, not_tracked: int, blocked: int, attention: int, tracked_percent: int, currency: string, value_total: float|null, value_tracked: float|null, value_not_tracked: float|null, platforms: array<int, array{id: string, label: string, sent: int, api: int, detail: string}>, ad_click_orders: int, ad_clicks: array<int, array{label: string, orders: int}>}|null
+	 */
+	public static function summary() {
+		$summary = self::is_available() ? self::call( self::REPORT_ADMIN, 'widgetSummary', array( 'woo' ) ) : null;
+
+		if ( ! is_array( $summary ) || ! isset( $summary['total'], $summary['tracked'] ) ) {
+			return null;
+		}
+
+		$total = (int) $summary['total'];
+		$tracked = (int) $summary['tracked'];
+		$verdicts = is_array( $summary['by_verdict'] ?? null ) ? $summary['by_verdict'] : array();
+		$platforms = array();
+
+		foreach ( (array) ( $summary['platforms'] ?? array() ) as $id => $counts ) {
+			$sent = (int) ( $counts['sent'] ?? 0 );
+			$api = (int) ( $counts['api'] ?? 0 );
+
+			$platforms[] = array(
+				'id' => (string) $id,
+				'label' => (string) ( $counts['label'] ?? $id ),
+				'sent' => $sent,
+				'api' => $api,
+				'detail' => $api > 0
+					/* translators: %d: number of purchases */
+					? sprintf( _n( '%d purchase also sent by the API', '%d purchases also sent by the API', $api, 'flexify-dashboard' ), $api )
+					: __( 'Sent by the pixel only', 'flexify-dashboard' ),
+			);
+		}
+
+		$clicks = array();
+
+		foreach ( (array) ( $summary['ad_clicks']['by_platform'] ?? array() ) as $label => $orders ) {
+			$clicks[] = array(
+				'label' => (string) $label,
+				'orders' => (int) $orders,
+			);
+		}
+
+		$amount = fn( $key ) => isset( $summary[ $key ] ) && is_numeric( $summary[ $key ] ) ? round( (float) $summary[ $key ], 2 ) : null;
+
+		return array(
+			'days' => self::window_days(),
+			'filling' => (bool) self::call( self::REPORT_CACHE, 'isFilling', array( 'woo' ) ),
+			'total' => $total,
+			'tracked' => $tracked,
+			'not_tracked' => (int) ( $verdicts['not_tracked'] ?? 0 ),
+			'blocked' => (int) ( $verdicts['skipped'] ?? 0 ),
+			'attention' => (int) ( $summary['attention'] ?? 0 ),
+			'tracked_percent' => $total > 0 ? (int) round( 100 * $tracked / $total ) : 0,
+			'currency' => (string) ( $summary['currency'] ?? '' ),
+			'value_total' => $amount( 'value_total' ),
+			'value_tracked' => $amount( 'value_tracked' ),
+			'value_not_tracked' => $amount( 'value_not_tracked' ),
+			'platforms' => $platforms,
+			'ad_click_orders' => (int) ( $summary['ad_clicks']['orders'] ?? 0 ),
+			'ad_clicks' => $clicks,
+		);
+	}
+
+
+	/**
+	 * How the tracking is set up, one line per part that applies to this site.
+	 *
+	 * The plugin's audit answers a status per part, with notes written for an AI assistant. Only
+	 * the statuses and the facts are kept; the sentences are written here. A part that does not
+	 * apply (no GTM container, no custom event) is left out instead of being shown as a problem.
+	 *
+	 * @since 2.1.0
+	 * @return array<int, array{id: string, label: string, ok: bool, hint: string}>|null
+	 */
+	public static function audit() {
+		$audit = self::is_available() && self::has( self::AUDIT, 'execute' ) ? self::call( self::AUDIT, 'execute', array( array() ) ) : null;
+
+		if ( ! is_array( $audit ) || ! is_array( $audit['summary'] ?? null ) ) {
+			return null;
+		}
+
+		$labels = array(
+			'pixels' => __( 'Tags', 'flexify-dashboard' ),
+			'capi' => __( 'Conversion APIs', 'flexify-dashboard' ),
+			'woo_events' => __( 'WooCommerce events', 'flexify-dashboard' ),
+			'custom_events' => __( 'Custom events', 'flexify-dashboard' ),
+			'automatic_events' => __( 'Automatic events', 'flexify-dashboard' ),
+			'gtm' => __( 'Google Tag Manager', 'flexify-dashboard' ),
+		);
+		$checks = array();
+
+		foreach ( $labels as $id => $label ) {
+			$status = (string) ( $audit['summary'][ $id ] ?? 'not_active' );
+			$detail = is_array( $audit['detail'][ $id ] ?? null ) ? $audit['detail'][ $id ] : array();
+
+			// Not on this site: nothing to check, and nothing wrong.
+			if ( in_array( $status, array( 'not_active', 'not_configured' ), true ) ) {
+				continue;
+			}
+
+			$ok = in_array( $status, array( 'ok', 'active' ), true );
+
+			$checks[] = array(
+				'id' => $id,
+				'label' => $label,
+				'ok' => $ok,
+				'hint' => $ok ? '' : self::audit_hint( $id, $detail ),
+			);
+		}
+
+		return $checks;
+	}
+
+
+	/**
+	 * What is wrong with one part of the tracking, from the facts of the plugin's audit.
+	 *
+	 * @since 2.1.0
+	 * @param string $id Part of the audit.
+	 * @param array  $detail Its facts.
+	 * @return string
+	 */
+	private static function audit_hint( $id, array $detail ) {
+		switch ( $id ) {
+			case 'pixels':
+				$off = array_map( array( __CLASS__, 'platform_label' ), array_keys( (array) ( $detail['disabled'] ?? array() ) ) );
+
+				return $off
+					/* translators: %s: list of tags, e.g. "Meta, GA4" */
+					? sprintf( __( 'Configured but switched off: %s.', 'flexify-dashboard' ), implode( ', ', $off ) )
+					: __( 'No tag has an ID yet, so nothing is sent.', 'flexify-dashboard' );
+
+			case 'capi':
+				$lines = array();
+
+				foreach ( $detail as $platform => $entry ) {
+					$facts = is_array( $entry['detail'] ?? null ) ? $entry['detail'] : array();
+
+					if ( 'warning' !== ( $entry['status'] ?? '' ) ) {
+						continue;
+					}
+
+					if ( 'missing' === ( $facts['token'] ?? '' ) ) {
+						$problem = __( 'no API token saved', 'flexify-dashboard' );
+					} elseif ( 'missing' === ( $facts['ad_account_id'] ?? '' ) ) {
+						$problem = __( 'no ad account ID saved', 'flexify-dashboard' );
+					} elseif ( empty( $facts['capi_enabled'] ) ) {
+						$problem = __( 'server delivery is off', 'flexify-dashboard' );
+					} else {
+						$problem = __( 'validation only, events are discarded', 'flexify-dashboard' );
+					}
+
+					$lines[] = self::platform_label( $platform ) . ': ' . $problem;
+				}
+
+				return $lines ? implode( '. ', $lines ) . '.' : '';
+
+			case 'woo_events':
+				$events = array_map( array( __CLASS__, 'event_label' ), (array) ( $detail['disabled_funnel_events'] ?? array() ) );
+
+				/* translators: %s: list of events, e.g. "Purchase, Add to cart" */
+				return $events ? sprintf( __( 'Switched off: %s.', 'flexify-dashboard' ), implode( ', ', $events ) ) : '';
+
+			case 'custom_events':
+				if ( isset( $detail['feature_enabled'] ) && ! $detail['feature_enabled'] ) {
+					return __( 'Custom events are switched off: none of them fires.', 'flexify-dashboard' );
+				}
+
+				$orphans = count( (array) ( $detail['without_triggers'] ?? array() ) );
+
+				/* translators: %d: number of events */
+				return $orphans ? sprintf( _n( '%d event has no trigger and can never fire.', '%d events have no trigger and can never fire.', $orphans, 'flexify-dashboard' ), $orphans ) : '';
+		}
+
+		return '';
+	}
+
+
+	/**
+	 * Name of a tag, as the plugin's report writes it.
+	 *
+	 * @since 2.1.0
+	 * @param string $platform Tag slug, from the report or from the audit.
+	 * @return string
+	 */
+	public static function platform_label( $platform ) {
+		$labels = array(
+			'facebook' => 'Meta',
+			'ga' => 'GA4',
+			'google_analytics' => 'GA4',
+			'gtm' => 'Google Tag Manager',
+			'pinterest' => 'Pinterest',
+			'openai' => 'OpenAI',
+			'bing' => 'Bing',
+			'reddit' => 'Reddit',
+		);
+
+		return $labels[ $platform ] ?? ucfirst( (string) $platform );
+	}
+
+
+	/**
+	 * Name of a store event from its switch: `woo_add_to_cart_enabled` is "Add to cart".
+	 *
+	 * @since 2.1.0
+	 * @param string $option Option of the event's switch.
+	 * @return string
+	 */
+	private static function event_label( $option ) {
+		$labels = array(
+			'view_content' => __( 'View product', 'flexify-dashboard' ),
+			'view_category' => __( 'View category', 'flexify-dashboard' ),
+			'add_to_cart' => __( 'Add to cart', 'flexify-dashboard' ),
+			'initiate_checkout' => __( 'Start checkout', 'flexify-dashboard' ),
+			'purchase' => __( 'Purchase', 'flexify-dashboard' ),
+			'view_cart' => __( 'View cart', 'flexify-dashboard' ),
+			'remove_from_cart' => __( 'Remove from cart', 'flexify-dashboard' ),
+		);
+		$event = preg_replace( '/^woo_|_enabled$/', '', (string) $option );
+
+		return $labels[ $event ] ?? ucfirst( str_replace( '_', ' ', $event ) );
+	}
+
+
+	/**
+	 * Days the report keeps, from the plugin.
+	 *
+	 * @since 2.1.0
+	 * @return int
+	 */
+	public static function window_days() {
+		$constant = self::REPORT_CACHE . '::WINDOW_DAYS';
+
+		return defined( $constant ) ? (int) constant( $constant ) : self::WINDOW_DAYS;
+	}
+
+
+	/**
+	 * Does a class of the plugin still have a public static method?
+	 *
+	 * @since 2.1.0
+	 * @param string $class_name Class.
+	 * @param string $method Method.
+	 * @return bool
+	 */
+	protected static function has( $class_name, $method ) {
+		return class_exists( $class_name ) && is_callable( array( $class_name, $method ) );
+	}
+
+
+	/**
+	 * Call into the plugin, answering null when the method is gone or throws.
+	 *
+	 * Output is swallowed: a notice printed by the plugin would break the JSON of the route that
+	 * asked.
+	 *
+	 * @since 2.1.0
+	 * @param string $class_name Class.
+	 * @param string $method Method.
+	 * @param array  $args Arguments.
+	 * @return mixed
+	 */
+	protected static function call( $class_name, $method, array $args = array() ) {
+		if ( ! self::has( $class_name, $method ) ) {
+			return null;
+		}
+
+		ob_start();
+
+		try {
+			$result = call_user_func_array( array( $class_name, $method ), $args );
+		} catch ( \Throwable $error ) {
+			$result = null;
+		}
+
+		ob_end_clean();
+
+		return $result;
+	}
+}
