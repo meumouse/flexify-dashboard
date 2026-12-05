@@ -14464,6 +14464,47 @@ msgstr "Escreva e edite posts do blog no painel. Posts escritos com blocos conti
 msgid "Your changes to this post have not been saved."
 msgstr "Suas alterações neste post não foram salvas."
 
+#: app/src/composables/useCardVisibility.ts
+msgid "Visible cards"
+msgstr "Cartões visíveis"
+
+#: app/src/stores/screenLayout.ts
+msgid "Could not save how the cards are arranged. The change lasts until the page reloads."
+msgstr "Não foi possível salvar a disposição dos cartões. A mudança vale até a página ser recarregada."
+
+#: admin/src/Rest/ScreenLayout.php
+msgid "Too many screens remember a card layout."
+msgstr "Há telas demais guardando uma disposição de cartões."
+
+#: app/src/ui/CardColumns.vue
+msgid "Main column"
+msgstr "Coluna principal"
+
+#. translators: 1: card title, 2: its position, 3: how many cards the column has, 4: the column's name
+#: app/src/ui/CardColumns.vue
+msgid "%1$s: position %2$d of %3$d, %4$s."
+msgstr "%1$s: posição %2$d de %3$d, %4$s."
+
+#: app/src/ui/CardArranger.vue
+msgid "Arrange cards"
+msgstr "Organizar cartões"
+
+#: app/src/ui/CardArranger.vue
+msgid "Show %s"
+msgstr "Mostrar %s"
+
+#: app/src/ui/CardArranger.vue
+msgid "Restore the default layout"
+msgstr "Restaurar a disposição padrão"
+
+#: app/src/modules/posts/editor/PostEditor.vue
+msgid "Title and content"
+msgstr "Título e conteúdo"
+
+#: app/src/composables/useScreenLayout.ts
+msgid "Save your changes before moving %s to the other column."
+msgstr "Salve suas alterações antes de mover %s para a outra coluna."
+
 #: app/src/composables/useListExtensions.ts
 msgid "Applied to %d item"
 msgid_plural "Applied to %d items"

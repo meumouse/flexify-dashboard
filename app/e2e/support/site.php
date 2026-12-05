@@ -29,6 +29,7 @@
  *   privacy off    delete the personal data requests the specs opened
  *   transient <name>  print the value of a transient
  *   user-meta <id> <key>  print a meta value of a user
+ *   user-meta-delete <id> <key>  delete a meta of a user
  *   term <taxonomy> <name>  print the id, parent and slug of a term, or zeros
  *
  * Kept apart from fixtures.php, which sets up the site and the store: these only matter to the
@@ -439,6 +440,10 @@ switch ( $flexify_dashboard_e2e_site_command ) {
 
 	case 'user-meta':
 		flexify_dashboard_e2e_site_out( array( 'value' => get_user_meta( absint( $args[1] ?? 0 ), sanitize_key( $args[2] ?? '' ), true ) ) );
+		break;
+
+	case 'user-meta-delete':
+		flexify_dashboard_e2e_site_out( array( 'deleted' => delete_user_meta( absint( $args[1] ?? 0 ), sanitize_key( $args[2] ?? '' ) ) ) );
 		break;
 
 	case 'switch-theme':

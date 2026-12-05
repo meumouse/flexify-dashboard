@@ -4,6 +4,7 @@ import { computed, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
 import { useMediaPicker } from '@/composables/useMediaPicker';
+import { useScreenLayout, type LayoutCard } from '@/composables/useScreenLayout';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage, isNotFound } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
@@ -13,6 +14,8 @@ import { useSessionStore } from '@/stores/session';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import CardArranger from '@/ui/CardArranger.vue';
+import CardColumns from '@/ui/CardColumns.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EntityPicker from '@/ui/EntityPicker.vue';
@@ -94,9 +97,6 @@ const acf = useAcfSection(() =>
 		? null
 		: { object: 'post', id: id.value, context: { post_type: 'product', post_status: form.status, post_terms: { product_cat: form.categories } } },
 );
-/** The groups by where ACF puts them: beside the form when their position is `side`, in it otherwise. */
-const acfMain = computed(() => acf.groups.value.filter((group) => group.position !== 'side'));
-const acfSide = computed(() => acf.groups.value.filter((group) => group.position === 'side'));
 
 const snapshot = computed(() => JSON.stringify(form));
 const isDirty = computed(() => snapshot.value !== savedSnapshot.value || variationsDirty.value || acf.dirty.value);
@@ -329,6 +329,42 @@ const lastModified = computed(() =>
 const isExtensionType = computed(() => !isNew.value && Boolean(product.value?.type) && !['simple', 'variable', 'grouped', 'external'].includes(product.value?.type ?? ''));
 const excludeSelf = computed(() => (id.value ? [id.value] : []));
 const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(panel, form.type)));
+
+// The name, the descriptions and the publish box are the product itself: they move, but always show.
+// ACF groups start where ACF puts them, beside the form when their position is `side`.
+const layout = useScreenLayout(
+	'product',
+	(): LayoutCard[] => [
+		{ id: 'general', label: __('General'), column: 'main', fixed: true },
+		{ id: 'pricing', label: __('Pricing'), column: 'main' },
+		...(shape.value.hasInventory ? [{ id: 'inventory', label: __('Inventory'), column: 'main' as const }] : []),
+		...(!shape.value.isExternal && !shape.value.isGrouped ? [{ id: 'shipping', label: __('Shipping'), column: 'main' as const }] : []),
+		...(!shape.value.isGrouped ? [{ id: 'attributes', label: __('Attributes'), column: 'main' as const }] : []),
+		...(shape.value.isVariable ? [{ id: 'variations', label: __('Variations'), column: 'main' as const }] : []),
+		{ id: 'linked', label: __('Linked products'), column: 'main' },
+		{ id: 'advanced', label: __('Advanced'), column: 'main' },
+		...typePanels.value.map((panel) => ({ id: `panel:${panel.id}`, label: panel.title, column: 'main' as const })),
+		...acf.groups.value.filter((group) => group.position !== 'side').map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'main' as const })),
+		{ id: 'publish', label: __('Publish'), column: 'side', fixed: true },
+		...acf.groups.value.filter((group) => group.position === 'side').map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'side' as const })),
+		{ id: 'images', label: __('Images'), column: 'side' },
+		{ id: 'categories', label: __('Categories'), column: 'side' },
+		...(brandOptions.value.length || brandsQuery.isPending.value ? [{ id: 'brands', label: __('Brands'), column: 'side' as const }] : []),
+		{ id: 'tags', label: __('Tags'), column: 'side' },
+	],
+	{
+		// A card the save failed on shows whatever the user chose: a hidden card would leave them with a
+		// message about something they cannot see.
+		reveal: () => [
+			...(errors.value.sale_price || errors.value.date_on_sale_to || errors.value.external_url ? ['pricing'] : []),
+			...(errors.value.attributes ? ['attributes'] : []),
+			...(Object.keys(acf.errors.value).length ? acf.groups.value.map((group) => `acf:${group.key}`) : []),
+		],
+		// Moving a card to the other column mounts it again, and the variations editor keeps its unsaved
+		// edits in itself: they would be lost.
+		locked: () => (variationsDirty.value ? ['variations'] : []),
+	},
+);
 </script>
 
 <template>
@@ -362,6 +398,7 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 			<PageHeader :title="title" back @back="goBack('/')">
 				<template #actions>
 					<Badge v-if="isDirty" tone="warning">{{ __('Unsaved changes') }}</Badge>
+					<CardArranger :cards="layout.arranger.value" @toggle="layout.toggle" @step="layout.step" @reset="layout.reset" />
 					<Dropdown :items="moreActions" :label="__('More actions')" sheet @select="$event === 'trash' && trashProduct()">
 						<template #trigger="{ toggle, attrs }">
 							<IconButton icon="dots-horizontal" :label="__('More actions')" variant="outline" v-bind="attrs" @click="toggle" />
@@ -378,8 +415,8 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 				<Button class="fd:mt-2" size="sm" variant="outline" icon="edit" :href="classicUrl">{{ __('Open in classic editor') }}</Button>
 			</Notice>
 
-			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
-				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
+			<CardColumns :columns="layout.columns.value" :labels="layout.labels.value" :hidden="layout.hidden.value" :locked="layout.locked.value" @arrange="layout.arrange">
+				<template #general>
 					<Card :title="__('General')">
 						<div class="fd:flex fd:flex-col fd:gap-5 fd:@container">
 							<div class="fd:grid fd:gap-5 fd:@xl:grid-cols-2">
@@ -401,7 +438,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							</Tabs>
 						</div>
 					</Card>
+				</template>
 
+				<template #pricing>
 					<Card :title="__('Pricing')">
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<div class="fd:@xl:max-w-xs"><FormField :label="__('Product type')"><Select v-model="form.type" :options="typeOptions" /></FormField></div>
@@ -433,7 +472,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							</div>
 						</div>
 					</Card>
+				</template>
 
+				<template #inventory>
 					<Card v-if="shape.hasInventory" :title="__('Inventory')">
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<div class="fd:grid fd:gap-4 fd:@xl:grid-cols-2">
@@ -450,7 +491,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							<Checkbox v-model="form.sold_individually" :label="__('Limit purchases to 1 item per order')" />
 						</div>
 					</Card>
+				</template>
 
+				<template #shipping>
 					<Card v-if="!shape.isExternal && !shape.isGrouped" :title="__('Shipping')">
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<div class="fd:grid fd:gap-3 fd:@xl:grid-cols-2">
@@ -489,12 +532,16 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							</template>
 						</div>
 					</Card>
+				</template>
 
+				<template #attributes>
 					<Card v-if="!shape.isGrouped" :title="__('Attributes')">
 						<Notice v-if="errors.attributes" tone="error" :title="errors.attributes" class="fd:mb-4" />
 						<ProductAttributes v-model="form.attributes" :is-variable="shape.isVariable" />
 					</Card>
+				</template>
 
+				<template #variations>
 					<Card v-if="shape.isVariable" :title="__('Variations')">
 						<Notice v-if="isNew || product?.type !== 'variable'">{{ __('Save the product to start adding variations.') }}</Notice>
 						<template v-else>
@@ -502,7 +549,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							<ProductVariationsEditor ref="variationsEditor" :product-id="product.id" :attributes="product.attributes ?? []" @dirty-change="variationsDirty = $event" />
 						</template>
 					</Card>
+				</template>
 
+				<template #linked>
 					<Card :title="__('Linked products')">
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField v-if="shape.isGrouped" :label="__('Grouped products')" group>
@@ -516,7 +565,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							</FormField>
 						</div>
 					</Card>
+				</template>
 
+				<template #advanced>
 					<Card :title="__('Advanced')">
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField :label="__('Purchase note')" :hint="__('Sent to the customer after purchase.')"><Textarea v-model="form.purchase_note" :rows="3" /></FormField>
@@ -537,20 +588,21 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							</fieldset>
 						</div>
 					</Card>
+				</template>
 
-					<ProductDataPanels v-model="form.panels" :panels="typePanels" :classic-url="classicUrl" />
+				<template v-for="panel in typePanels" :key="panel.id" #[`panel:${panel.id}`]>
+					<ProductDataPanels v-model="form.panels" :panels="[panel]" :classic-url="classicUrl" />
+				</template>
 
-					<Card v-for="group in acfMain" :key="group.key" :title="group.title" data-testid="product-acf">
+				<template v-for="group in acf.groups.value" :key="group.key" #[`acf:${group.key}`]>
+					<Card :title="group.title" data-testid="product-acf">
 						<div class="fd:flex fd:flex-col fd:gap-4">
 							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
 						</div>
 					</Card>
+				</template>
 
-					<!-- The fields of a type the panel does not draw: named, with the way to the editor that has them. -->
-					<AcfSections v-if="acf.undrawn.value.length" v-model="acf.draft.value" :groups="[]" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
-				</div>
-
-				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
+				<template #publish>
 					<Card :title="__('Publish')">
 						<div class="fd:flex fd:flex-col fd:gap-4">
 							<FormField :label="__('Status')"><Select v-model="form.status" :options="statusOptions" /></FormField>
@@ -559,13 +611,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							<p v-if="lastModified" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
 						</div>
 					</Card>
+				</template>
 
-					<Card v-for="group in acfSide" :key="group.key" :title="group.title" data-testid="product-acf">
-						<div class="fd:flex fd:flex-col fd:gap-4">
-							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
-						</div>
-					</Card>
-
+				<template #images>
 					<Card :title="__('Images')">
 						<button
 							v-if="!featuredImage"
@@ -604,7 +652,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							</li>
 						</ul>
 					</Card>
+				</template>
 
+				<template #categories>
 					<Card :title="__('Categories')">
 						<CategoryChecklist v-model="form.categories" :categories="categories" :label="__('Categories')" />
 						<div class="fd:mt-3 fd:flex fd:gap-2">
@@ -614,7 +664,9 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							<IconButton icon="plus" :label="__('Add category')" variant="outline" @click="createCategory" />
 						</div>
 					</Card>
+				</template>
 
+				<template #brands>
 					<Card v-if="brandOptions.length || brandsQuery.isPending.value" :title="__('Brands')">
 						<FormField :label="__('Brands')">
 							<EntityPicker
@@ -625,12 +677,19 @@ const typePanels = computed(() => panels.value.filter((panel) => panelShowsFor(p
 							/>
 						</FormField>
 					</Card>
+				</template>
 
+				<template #tags>
 					<Card :title="__('Tags')">
 						<FormField :label="__('Tags')" :hint="__('Separate tags with commas.')"><Input v-model="form.tags" /></FormField>
 					</Card>
-				</div>
-			</div>
+				</template>
+
+				<!-- The fields of a type the panel does not draw: named, with the way to the editor that has them. -->
+				<template #main-end>
+					<AcfSections v-if="acf.undrawn.value.length" v-model="acf.draft.value" :groups="[]" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
+				</template>
+			</CardColumns>
 		</form>
 	</div>
 </template>

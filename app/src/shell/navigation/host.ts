@@ -24,8 +24,8 @@ import { SCREEN_LOADERS, screenOfEntry, type ScreenModule } from './loaders';
 /** Element the screens live in; the shell moved it inside its own frame. */
 const CONTENT_ID = 'wpcontent';
 
-/** Stores that belong to the document, not to a screen: the cache, the session, the shared dialogs. */
-const KEPT_STORES = /^(_pc_|session$|confirm$|media-picker$)/;
+/** Stores that belong to the document, not to a screen: the cache, the session, the shared dialogs, the card layouts. */
+const KEPT_STORES = /^(_pc_|session$|confirm$|media-picker$|screen-layout$)/;
 
 /** How long the bar waits for the screen's first requests before it lets go. */
 const SETTLE_TIMEOUT = 8000;

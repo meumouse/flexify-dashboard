@@ -80,6 +80,7 @@ use MeuMouse\Flexify_Dashboard\Rest\PostsTables;
 use MeuMouse\Flexify_Dashboard\Rest\WpNotices;
 use MeuMouse\Flexify_Dashboard\Rest\RankMathDashboardWidget;
 use MeuMouse\Flexify_Dashboard\Rest\RestLogout;
+use MeuMouse\Flexify_Dashboard\Rest\ScreenLayout;
 use MeuMouse\Flexify_Dashboard\Rest\RoleEditor;
 use MeuMouse\Flexify_Dashboard\Rest\SearchMeta;
 use MeuMouse\Flexify_Dashboard\Rest\ServerHealth;
@@ -212,6 +213,7 @@ class Plugin {
     private function boot_services() {
         new GlobalOptions();
         new RestLogout();
+        new ScreenLayout();
         new UserRoles();
         new UserSessions();
         new SiteSettings();
@@ -1241,6 +1243,7 @@ class Plugin {
                 $format_args
             ),
             'user-allcaps'              => wp_json_encode( $current_user->allcaps, $format_args ),
+            'screen-layout'             => wp_json_encode( (object) ScreenLayout::for_user( $current_user->ID ), $format_args ),
             'supports_categories'       => $supports_categories,
             'supports_tags'             => $supports_tags,
             'post_statuses'             => wp_json_encode( self::get_post_type_statuses( $post_type ) ),

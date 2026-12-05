@@ -4,6 +4,7 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useConfirm } from '@/composables/useConfirm';
 import { useFragments } from '@/composables/useFragments';
+import { useScreenLayout, type LayoutCard } from '@/composables/useScreenLayout';
 import { useToasts } from '@/composables/useToasts';
 import { errorMessage, isNotFound } from '@/core/errors';
 import { htmlToText } from '@/core/html';
@@ -14,6 +15,8 @@ import Avatar from '@/ui/Avatar.vue';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import CardArranger from '@/ui/CardArranger.vue';
+import CardColumns from '@/ui/CardColumns.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import ExtensionFragment from '@/ui/ExtensionFragment.vue';
@@ -177,6 +180,40 @@ async function onAction(itemId: string): Promise<void> {
 }
 
 const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
+
+/** An extension card keeps a place only when it names itself: an index would move another card the day the list changes. */
+const extensionCardId = (card: ExtensionCardData): string => (card.metadata?.id ? `extension:${card.metadata.id}` : '');
+
+// The items and their totals are the order itself: they move, but always show.
+const layout = useScreenLayout('order', (): LayoutCard[] => {
+	const value = order.value;
+	const data = context.value;
+
+	if (!value) {
+		return [];
+	}
+
+	return [
+		{ id: 'items', label: __('Items'), column: 'main', fixed: true },
+		...(fragments.slot('after_order_details') || fragments.slot('actions_start') || fragments.slot('actions_end') ? [{ id: 'more', label: __('More about this order'), column: 'main' as const }] : []),
+		...(value.customer_note ? [{ id: 'customer_note', label: __('Customer note'), column: 'main' as const }] : []),
+		{ id: 'notes', label: __('Order notes'), column: 'main' },
+		{ id: 'customer', label: __('Customer'), column: 'side' },
+		...(data?.customer_history ? [{ id: 'customer_history', label: __('Customer history'), column: 'side' as const }] : []),
+		{ id: 'billing', label: __('Billing address'), column: 'side' },
+		{ id: 'shipping', label: __('Shipping address'), column: 'side' },
+		{ id: 'payment', label: __('Payment'), column: 'side' },
+		...(data?.attribution || data?.customer?.ip_address ? [{ id: 'attribution', label: __('Order attribution'), column: 'side' as const }] : []),
+		...(data?.checkout_fields?.length ? [{ id: 'checkout_fields', label: __('Checkout fields'), column: 'side' as const }] : []),
+		...(data?.panels ?? []).map((panel) => ({ id: `panel:${panel.id}`, label: panel.title, column: 'side' as const })),
+		...(woo.data.subscriptions ? [{ id: 'subscriptions', label: __('Subscriptions'), column: 'side' as const }] : []),
+		...(woo.has('fulfillments') && woo.has('rest-api-v4') ? [{ id: 'fulfillments', label: __('Fulfillments'), column: 'side' as const }] : []),
+		...(data?.custom_fields?.length ? [{ id: 'custom_fields', label: __('Custom fields'), column: 'side' as const }] : []),
+		...extensionCards.value
+			.filter((card) => extensionCardId(card))
+			.map((card) => ({ id: extensionCardId(card), label: card.title || card.metadata?.id || '', column: 'side' as const })),
+	];
+});
 </script>
 
 <template>
@@ -227,6 +264,7 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							:to="siblings.next ? `/order/${siblings.next.id}` : undefined"
 						/>
 					</div>
+					<CardArranger :cards="layout.arranger.value" @toggle="layout.toggle" @step="layout.step" @reset="layout.reset" />
 					<Dropdown :items="actionItems" :label="__('Actions')" sheet @select="onAction">
 						<template #trigger="{ toggle, attrs }">
 							<Button variant="outline" icon-end="chevron-down" :loading="orderAction.isLoading.value" v-bind="attrs" @click="toggle">{{ __('Actions') }}</Button>
@@ -250,8 +288,8 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 
 			<ExtensionFragment name="header_right" :html="fragments.slot('header_right')" />
 
-			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
-				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
+			<CardColumns :columns="layout.columns.value" :labels="layout.labels.value" :hidden="layout.hidden.value" @arrange="layout.arrange">
+				<template #items>
 					<Card :title="__('Items')" flush>
 						<ul class="fd:divide-y fd:divide-ui-border fd:border-t fd:border-ui-border" :aria-label="__('Items')">
 							<li v-for="item in order.line_items" :key="item.id" class="fd:flex fd:flex-wrap fd:items-start fd:gap-3 fd:px-5 fd:py-4">
@@ -332,7 +370,9 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							</ul>
 						</div>
 					</Card>
+				</template>
 
+				<template #more>
 					<Card v-if="fragments.slot('after_order_details') || fragments.slot('actions_start') || fragments.slot('actions_end')" :title="__('More about this order')">
 						<div class="fd:flex fd:flex-col fd:gap-3">
 							<ExtensionFragment name="after_order_details" :html="fragments.slot('after_order_details')" />
@@ -340,15 +380,19 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							<ExtensionFragment name="actions_end" :html="fragments.slot('actions_end')" />
 						</div>
 					</Card>
+				</template>
 
+				<template #customer_note>
 					<Card v-if="order.customer_note" :title="__('Customer note')">
 						<p class="fd:whitespace-pre-line fd:text-theme-sm fd:text-ui-text">{{ order.customer_note }}</p>
 					</Card>
+				</template>
 
+				<template #notes>
 					<OrderNotes :order-id="order.id" />
-				</div>
+				</template>
 
-				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
+				<template #customer>
 					<Card :title="__('Customer')">
 						<template v-if="context?.customer?.profile_url" #actions>
 							<IconButton icon="arrow-up-right" :label="__('View profile')" :href="context.customer.profile_url" />
@@ -371,9 +415,13 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							</li>
 						</ul>
 					</Card>
+				</template>
 
+				<template #customer_history>
 					<CustomerHistoryCard v-if="context?.customer_history" :history="context.customer_history" :order="order" />
+				</template>
 
+				<template #billing>
 					<Card :title="__('Billing address')">
 						<template #actions>
 							<IconButton icon="edit" :label="__('Edit billing address')" @click="addressModal = { open: true, type: 'billing' }" />
@@ -384,7 +432,9 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 						<p v-else class="fd:text-theme-sm fd:text-ui-muted">{{ __('No billing address.') }}</p>
 						<ExtensionFragment name="after_billing_address" :html="fragments.slot('after_billing_address')" class="fd:mt-3" />
 					</Card>
+				</template>
 
+				<template #shipping>
 					<Card :title="__('Shipping address')">
 						<template #actions>
 							<IconButton v-if="hasShippingAddress(order)" icon="location-pin" :label="__('View on map')" :href="mapsUrl(order.shipping)" target="_blank" rel="noopener noreferrer" />
@@ -400,7 +450,9 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 						</p>
 						<ExtensionFragment name="after_shipping_address" :html="fragments.slot('after_shipping_address')" class="fd:mt-3" />
 					</Card>
+				</template>
 
+				<template #payment>
 					<Card :title="__('Payment')">
 						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div class="fd:flex fd:justify-between fd:gap-4"><dt class="fd:text-ui-muted">{{ __('Method') }}</dt><dd class="fd:text-right fd:text-ui-text">{{ order.payment_method_title || '—' }}</dd></div>
@@ -418,9 +470,13 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 						</dl>
 						<ExtensionFragment name="after_payment_info" :html="fragments.slot('after_payment_info')" class="fd:mt-3" />
 					</Card>
+				</template>
 
+				<template #attribution>
 					<AttributionCard v-if="context?.attribution || context?.customer?.ip_address" :attribution="context.attribution" :ip-address="context.customer?.ip_address" />
+				</template>
 
+				<template #checkout_fields>
 					<Card v-if="context?.checkout_fields?.length" :title="__('Checkout fields')">
 						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div v-for="(field, index) in context.checkout_fields" :key="`${field.group}-${index}`">
@@ -429,13 +485,21 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							</div>
 						</dl>
 					</Card>
+				</template>
 
-					<OrderPanelCard v-for="panel in context?.panels ?? []" :key="panel.id" :panel="panel" :order-id="order.id" :classic-url="context?.native_edit_url || classicUrl(id)" />
+				<template v-for="panel in context?.panels ?? []" :key="panel.id" #[`panel:${panel.id}`]>
+					<OrderPanelCard :panel="panel" :order-id="order.id" :classic-url="context?.native_edit_url || classicUrl(id)" />
+				</template>
 
+				<template #subscriptions>
 					<SubscriptionsCard v-if="woo.data.subscriptions" :order-id="order.id" />
+				</template>
 
+				<template #fulfillments>
 					<FulfillmentsCard v-if="woo.has('fulfillments') && woo.has('rest-api-v4')" :order-id="order.id" :native-url="context?.native_edit_url ?? ''" />
+				</template>
 
+				<template #custom_fields>
 					<Card v-if="context?.custom_fields?.length" :title="__('Custom fields')">
 						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div v-for="(field, index) in context.custom_fields" :key="`${field.key}-${index}`">
@@ -444,10 +508,17 @@ const itemContext = (item: OrderLineItem) => context.value?.items?.[item.id];
 							</div>
 						</dl>
 					</Card>
+				</template>
 
-					<ExtensionCard v-for="(card, index) in extensionCards" :key="card.metadata?.id || `extension-${index}`" :card="card" :order="order" :context="context" />
-				</div>
-			</div>
+				<template v-for="card in extensionCards.filter((entry) => extensionCardId(entry))" :key="extensionCardId(card)" #[extensionCardId(card)]>
+					<ExtensionCard :card="card" :order="order" :context="context" />
+				</template>
+
+				<!-- A card that does not name itself cannot keep a place: it closes the sidebar. -->
+				<template #side-end>
+					<ExtensionCard v-for="(card, index) in extensionCards.filter((entry) => !extensionCardId(entry))" :key="`extension-${index}`" :card="card" :order="order" :context="context" />
+				</template>
+			</CardColumns>
 
 			<RefundModal v-model:open="refundOpen" :order="order" :items="context?.items ?? {}" :supports-gateway-refund="Boolean(context?.payment?.supports_refunds)" @refunded="reload" />
 			<AddressModal v-model:open="addressModal.open" :order="order" :type="addressModal.type" @saved="reload" />

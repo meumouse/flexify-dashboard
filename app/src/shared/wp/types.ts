@@ -1,3 +1,5 @@
+import type { ScreenLayouts } from './screenLayout';
+
 /**
  * Data printed by the plugin into the admin page script tags.
  */
@@ -44,6 +46,8 @@ export type WpData = {
 	settings: PluginSettings;
 	/** Every active plugin, by main file path (`woocommerce/woocommerce.php`) and folder slug. */
 	activePlugins?: ActivePlugin[];
+	/** How this user arranged the cards of each screen (`order`, `product`…), from the `screen-layout` attribute. */
+	screenLayout?: ScreenLayouts;
 	/** Extra payload printed by page specific script tags */
 	page: Record<string, unknown>;
 };

@@ -182,6 +182,25 @@ O formulário que desenha uma seção de configurações a partir de dados mora 
 - **Opção:** `use_modern_post_editor`, ligada por padrão; vale só com a lista moderna de posts (`use_classic_post_tables` desligada). Filtro: `flexify-dashboard/post-editor-enabled`. A chave existia desde a 2.0.0 como `false`, sem tela e sem interruptor, então todo site que já salvou as configurações guarda um `false` que ninguém escolheu: `GlobalOptions::enable_post_editor_once()` liga a opção uma única vez nesses sites (marca em `flexify_dashboard_post_editor_default_applied`); um `false` gravado depois é escolha e fica.
 - **Fica de fora:** trava de edição e salvamento automático do WordPress, senha do post, formatos de post e metaboxes de outros plugins — para isso, o editor do WordPress.
 
+## Cartões nas telas de detalhe e edição: mostrar, esconder e reordenar
+
+O equivalente às *Opções de tela* e ao arrastar dos metaboxes nativos, para os cartões que as nossas telas desenham. Cada pessoa dispõe os cartões só para si.
+
+| Tela | Chave | Reordena | O que sempre aparece (move, mas não some) |
+|---|---|---|---|
+| Detalhe do pedido | `order` | sim | Itens e totais |
+| Editor de produto | `product` | sim | Geral (nome e descrições) e Publicar |
+| Editor de post | `post` | sim | Título e conteúdo, e Publicar |
+| Detalhe da assinatura | `subscription` | não | Itens e totais |
+
+- **Como se usa.** De tablet para cima, cada cartão tem uma alça no topo: arrastar leva o cartão para outro lugar, inclusive para a outra coluna; com a alça em foco, ↑↓ movem na coluna e ←→ trocam de coluna, e cada movimento é anunciado. Esc desfaz o arrasto em curso. O botão *Organizar cartões* (ícone `layout`, no cabeçalho) abre um painel com os cartões por coluna, um interruptor para mostrar ou esconder e Subir/Descer — é o caminho do celular, onde a tela é uma coluna só e a alça some — e *Restaurar a disposição padrão*. A assinatura, que não reordena, mantém o menu *Cartões visíveis*.
+- **Onde fica:** na meta do usuário `flexify_dashboard_screen_layout`, um mapa tela → `{ hidden, main, side }` — a ideia do `metaboxhidden_{tela}` e do `meta-box-order_{tela}` do WordPress, então a disposição acompanha a pessoa em qualquer navegador. A página imprime o mapa no `#fd-script` (`screen-layout`); a gravação é `PUT flexify-dashboard/v1/screen-layout` com `{ screen, hidden, main, side }`, as listas inteiras da tela (`Rest\ScreenLayout`, que também responde `GET` com o mapa). Listas vazias saem do mapa, e a tela sem nada sai junto. Ids que não casam com o padrão são descartados ao ler e ao gravar, e há teto de telas e de ids por tela.
+- **Ids:** os cartões nossos têm nome fixo (`items`, `payment`, `general`, `seo`…); os de fora levam prefixo e o id que a extensão deu: `panel:<id>` (boxes de pedido e painéis de produto), `extension:<metadata.id>` (cartões do filtro JS do pedido — sem `id`, o cartão não guarda lugar: fica no fim da lateral e sempre aparece) e `acf:<chave do grupo>` (começa na lateral quando o grupo tem posição `side`).
+- **A ordem guardada vence, mas não apaga.** Um cartão que não se aplica agora (a nota do cliente num pedido sem nota, o estoque num produto agrupado) continua na lista e volta ao mesmo lugar quando se aplicar. Um cartão novo, que a pessoa nunca posicionou, entra depois do vizinho que vinha antes dele na ordem padrão (`arrange` em `shared/wp/screenLayout.ts`).
+- **No front:** `useScreenLayout(tela, cartões, { reveal, locked })` (`composables/`) alimenta o `CardColumns` (as duas colunas, um slot por cartão) e o `CardArranger` (o painel). Por baixo, a store `screen-layout`, que a casca mantém entre telas (`KEPT_STORES`): o atributo não é impresso de novo numa troca sem recarga, e uma store recriada voltaria ao que a página dizia antes da mudança. As gravações vão em fila; se uma falhar, um aviso diz que a mudança vale até recarregar.
+- **Esconder não apaga.** O cartão sai com `v-show`: os campos continuam no formulário e são salvos, como num metabox nativo oculto. Cartão com erro de validação aparece mesmo oculto (`reveal`) — o salvamento falhou num campo dele.
+- **Trocar de coluna monta o cartão de novo**, e o que ele guarda só em si se perderia. Por isso as variações do produto, com edição não salva, não trocam de coluna (`locked`): o arrasto não as solta na outra coluna e o painel avisa para salvar antes. Na mesma coluna o cartão só muda de lugar, sem montar de novo.
+
 ## Usuários: perfil próprio, senhas de aplicativo e "Adicionar"
 
 - **`profile.php`** é tomada pela mesma tela de usuário, para qualquer função: quem não pode listar usuários ainda tem um perfil. A página diz em `#fd-users-page-data` que é o perfil (`profile`), e a entrada monta rotas que só levam ao próprio usuário — sem lista por trás. No próprio perfil somem os papéis e a zona de perigo, e o salvamento não envia `roles` (a REST recusa o campo de quem não pode promover, mesmo sem mudança). Atividade e comércio são abas de quem gerencia usuários.

@@ -1,4 +1,5 @@
 import type { ActivePlugin, CurrentUser, PluginSettings, WpData } from '@/shared/wp/types';
+import { readScreenLayouts } from '@/shared/wp/screenLayout';
 
 /**
  * Read the data attributes the plugin prints on the admin script tags.
@@ -80,6 +81,7 @@ export const readMainData = (main: Element | null): WpMainData => {
 		currentUser: currentUser && allcaps ? { ...currentUser, allcaps } : currentUser,
 		settings: json<PluginSettings>(main, 'flexify-dashboard-settings', {}),
 		activePlugins: json<ActivePlugin[]>(main, 'active-plugins', []),
+		screenLayout: readScreenLayouts(json<unknown>(main, 'screen-layout', {})),
 	};
 };
 

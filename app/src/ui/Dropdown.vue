@@ -23,6 +23,11 @@ export interface DropdownItem {
   newTab?: boolean;
   /** Counter at the end of the item (hidden when zero or missing). */
   count?: number | null;
+  /**
+   * An on/off item (`menuitemcheckbox`), for a menu that toggles things such as visible columns or
+   * cards: `aria-checked` says the state the icon only shows. Left out, the item is a plain action.
+   */
+  checked?: boolean;
   /** A divider line instead of an item (label unused). */
   separator?: boolean;
 }
@@ -46,7 +51,7 @@ const open = ref(false);
 const list = ref<HTMLElement | null>(null);
 
 function menuItems(): HTMLElement[] {
-  return [...(list.value?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? [])];
+  return [...(list.value?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])];
 }
 
 /** Arrow keys, Home and End move between the items (WAI-ARIA menu pattern). */
@@ -118,7 +123,15 @@ const itemClass = (item: DropdownItem) => [
               {{ item.label }}
               <span v-if="item.count" :class="countClass">{{ item.count }}</span>
             </a>
-            <button v-else type="button" role="menuitem" :aria-disabled="item.disabled ? 'true' : undefined" :class="itemClass(item)" @click="choose(item, close)">
+            <button
+              v-else
+              type="button"
+              :role="item.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
+              :aria-checked="item.checked"
+              :aria-disabled="item.disabled ? 'true' : undefined"
+              :class="itemClass(item)"
+              @click="choose(item, close)"
+            >
               <Icon v-if="item.icon" :icon="item.icon" :size="18" />
               <span v-else-if="item.tone" class="fd:flex fd:w-4.5 fd:shrink-0 fd:justify-center" aria-hidden="true" data-fd-part="dot"><span :class="['fd:size-2 fd:rounded-full', dotClass[item.tone]]" /></span>
               {{ item.label }}

@@ -2,6 +2,7 @@
 import { useQueryCache } from '@pinia/colada';
 import { computed, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useScreenLayout, type LayoutCard } from '@/composables/useScreenLayout';
 import { useConfirm } from '@/composables/useConfirm';
 import { useMediaPicker } from '@/composables/useMediaPicker';
 import { useGoBack } from '@/composables/useRouteFilters';
@@ -16,6 +17,8 @@ import { useSessionStore } from '@/stores/session';
 import Badge from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Card from '@/ui/Card.vue';
+import CardArranger from '@/ui/CardArranger.vue';
+import CardColumns from '@/ui/CardColumns.vue';
 import DatePicker from '@/ui/DatePicker.vue';
 import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
@@ -94,6 +97,29 @@ const acfGroups = computed(() => ({
 }));
 /** Whether a part of the editor is shown: a field group can ask to hide it, as on the native editor. */
 const shows = (part: string) => !acf.hidden.value.has(part);
+
+// The title with the content, and the publish box, are the post itself: they move but always show.
+// What a field group hides is not offered: it is not on the screen to begin with.
+const layout = useScreenLayout(
+	'post',
+	(): LayoutCard[] => [
+		{ id: 'content', label: __('Title and content'), column: 'main', fixed: true },
+		...acfGroups.value.afterTitle.map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'main' as const })),
+		...(shows('excerpt') ? [{ id: 'excerpt', label: __('Excerpt'), column: 'main' as const }] : []),
+		{ id: 'seo', label: __('Search engines'), column: 'main' },
+		...acfGroups.value.normal.map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'main' as const })),
+		{ id: 'publish', label: __('Publish'), column: 'side', fixed: true },
+		...acfGroups.value.side.map((group) => ({ id: `acf:${group.key}`, label: group.title, column: 'side' as const })),
+		...(shows('featured_image') ? [{ id: 'featured_image', label: __('Featured image'), column: 'side' as const }] : []),
+		...(shows('categories') ? [{ id: 'categories', label: __('Categories'), column: 'side' as const }] : []),
+		...(shows('tags') ? [{ id: 'tags', label: __('Tags'), column: 'side' as const }] : []),
+	],
+	{
+		// While the fields have errors every group shows, whatever the user chose: the save failed on one
+		// of them, and a hidden card would hide the field the message is about.
+		reveal: () => (Object.keys(acf.errors.value).length ? acf.groups.value.map((group) => `acf:${group.key}`) : []),
+	},
+);
 
 const snapshot = computed(() => JSON.stringify(form));
 const isDirty = computed(() => snapshot.value !== savedSnapshot.value || acf.dirty.value);
@@ -335,6 +361,7 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 			<PageHeader :title="title" back @back="goBack('/')">
 				<template #actions>
 					<Badge v-if="isDirty" tone="warning">{{ __('Unsaved changes') }}</Badge>
+					<CardArranger :cards="layout.arranger.value" @toggle="layout.toggle" @step="layout.step" @reset="layout.reset" />
 					<Dropdown :items="moreActions" :label="__('More actions')" sheet @select="$event === 'trash' && trashPost()">
 						<template #trigger="{ toggle, attrs }">
 							<IconButton icon="dots-horizontal" :label="__('More actions')" variant="outline" v-bind="attrs" @click="toggle" />
@@ -350,8 +377,8 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 				<Button class="fd:mt-2" size="sm" variant="outline" icon="edit" :href="classicUrl">{{ __('Open in the WordPress editor') }}</Button>
 			</Notice>
 
-			<div class="fd:grid fd:gap-6 fd:@5xl:grid-cols-3">
-				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6 fd:@5xl:col-span-2">
+			<CardColumns :columns="layout.columns.value" :labels="layout.labels.value" :hidden="layout.hidden.value" @arrange="layout.arrange">
+				<template #content>
 					<Card>
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField :label="__('Title')" :error="errors.title"><Input v-model="form.title" :placeholder="__('Add title')" :autofocus="isNew" /></FormField>
@@ -360,19 +387,22 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							</FormField>
 						</div>
 					</Card>
-
-					<Card v-for="group in acfGroups.afterTitle" :key="group.key" :title="group.title" data-testid="post-acf">
+				</template>
+				<template v-for="group in acf.groups.value" :key="group.key" #[`acf:${group.key}`]>
+					<Card :title="group.title" data-testid="post-acf">
 						<div class="fd:flex fd:flex-col fd:gap-4">
 							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
 						</div>
 					</Card>
-
+				</template>
+				<template #excerpt>
 					<Card v-if="shows('excerpt')" :title="__('Excerpt')">
 						<FormField :label="__('Excerpt')" :hint="__('A short summary, shown in lists and search results. Left empty, WordPress takes the start of the post.')">
 							<Textarea v-model="form.excerpt" :rows="3" />
 						</FormField>
 					</Card>
-
+				</template>
+				<template #seo>
 					<Card :title="__('Search engines')">
 						<div class="fd:flex fd:flex-col fd:gap-5">
 							<FormField :label="__('SEO title')" :hint="__('The title search engines show. Left empty, the post title is used.')"><Input v-model="form.seoTitle" /></FormField>
@@ -382,18 +412,8 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							</FormField>
 						</div>
 					</Card>
-
-					<Card v-for="group in acfGroups.normal" :key="group.key" :title="group.title" data-testid="post-acf">
-						<div class="fd:flex fd:flex-col fd:gap-4">
-							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
-						</div>
-					</Card>
-
-					<!-- The fields of a type the panel does not draw: named, with the way to the editor that has them. -->
-					<AcfSections v-if="acf.undrawn.value.length" v-model="acf.draft.value" :groups="[]" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
-				</div>
-
-				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
+				</template>
+				<template #publish>
 					<Card :title="__('Publish')">
 						<div class="fd:flex fd:flex-col fd:gap-4">
 							<FormField :label="__('Status')"><Select v-model="form.status" :options="statusOptions" /></FormField>
@@ -411,13 +431,8 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							<p v-if="lastModified" class="fd:text-theme-xs fd:text-ui-muted">{{ sprintf(__('Last modified: %s'), lastModified) }}</p>
 						</div>
 					</Card>
-
-					<Card v-for="group in acfGroups.side" :key="group.key" :title="group.title" data-testid="post-acf">
-						<div class="fd:flex fd:flex-col fd:gap-4">
-							<AcfSections v-model="acf.draft.value" :groups="[group]" :errors="acf.errors.value" :titles="false" />
-						</div>
-					</Card>
-
+				</template>
+				<template #featured_image>
 					<Card v-if="shows('featured_image')" :title="__('Featured image')">
 						<button
 							v-if="!form.featured"
@@ -436,7 +451,8 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							</div>
 						</div>
 					</Card>
-
+				</template>
+				<template #categories>
 					<Card v-if="shows('categories')" :title="__('Categories')">
 						<FormField group :label="__('Categories')">
 							<ChoiceList v-model="form.categories" :options="categoriesQuery.data.value ?? []" :loading="categoriesQuery.isPending.value" :empty="__('No categories yet.')" />
@@ -448,12 +464,17 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 							<IconButton icon="plus" :label="__('Add category')" variant="outline" @click="createCategory" />
 						</div>
 					</Card>
-
+				</template>
+				<template #tags>
 					<Card v-if="shows('tags')" :title="__('Tags')">
 						<FormField :label="__('Tags')" :hint="__('Separate tags with commas.')"><Input v-model="form.tags" /></FormField>
 					</Card>
-				</div>
-			</div>
+				</template>
+				<!-- The fields of a type the panel does not draw: named, with the way to the editor that has them. -->
+				<template #main-end>
+					<AcfSections v-if="acf.undrawn.value.length" v-model="acf.draft.value" :groups="[]" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
+				</template>
+			</CardColumns>
 		</form>
 	</div>
 </template>

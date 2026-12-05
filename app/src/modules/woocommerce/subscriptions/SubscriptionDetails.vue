@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { useCardVisibility, type ScreenCard } from '@/composables/useCardVisibility';
 import { useConfirm } from '@/composables/useConfirm';
 import { useFragments } from '@/composables/useFragments';
 import { useToasts } from '@/composables/useToasts';
@@ -15,6 +16,7 @@ import Dropdown, { type DropdownItem } from '@/ui/Dropdown.vue';
 import EmptyState from '@/ui/EmptyState.vue';
 import ExtensionFragment from '@/ui/ExtensionFragment.vue';
 import Icon from '@/ui/icons/Icon.vue';
+import IconButton from '@/ui/IconButton.vue';
 import Notice from '@/ui/Notice.vue';
 import PageHeader from '@/ui/PageHeader.vue';
 import Skeleton from '@/ui/Skeleton.vue';
@@ -58,6 +60,20 @@ const site = woo.data.subscriptions?.site;
 const statusLabels = new Map((woo.data.subscriptions?.statuses ?? []).map((status) => [status.value, status.label]));
 const statusLabel = (status: string) => statusLabels.get(status) ?? status;
 const title = computed(() => sprintf(__('Subscription #%s'), subscription.value?.number ?? String(id.value)));
+
+// The items and their totals are the subscription itself, so they always show.
+const cards = useCardVisibility('subscription', (): ScreenCard[] => [
+	{ id: 'related_orders', label: __('Related orders') },
+	...(fragments.slot('after_order_details') ? [{ id: 'more', label: __('More about this subscription') }] : []),
+	...(subscription.value?.customer_note ? [{ id: 'customer_note', label: __('Customer note') }] : []),
+	{ id: 'notes', label: __('Order notes') },
+	{ id: 'schedule', label: __('Schedule') },
+	{ id: 'payment', label: __('Payment') },
+	{ id: 'customer', label: __('Customer') },
+	...(context.value?.recipient ? [{ id: 'recipient', label: __('Gift recipient') }] : []),
+	{ id: 'billing', label: __('Billing address') },
+	{ id: 'shipping', label: __('Shipping address') },
+]);
 
 const RELATIONS: Record<string, string> = {
 	parent: __('Parent order'),
@@ -214,6 +230,11 @@ async function onAction(itemId: string): Promise<void> {
 			<PageHeader :title="title" back @back="goBack('/')">
 				<template #actions>
 					<Badge :tone="subscriptionStatusTone(subscription.status)">{{ statusLabel(subscription.status) }}</Badge>
+					<Dropdown :items="cards.items.value" :label="__('Visible cards')" sheet @select="cards.toggle">
+						<template #trigger="{ toggle, attrs }">
+							<IconButton icon="layout" :label="__('Visible cards')" variant="outline" v-bind="attrs" @click="toggle" />
+						</template>
+					</Dropdown>
 					<Dropdown :items="actionItems" :label="__('Actions')" sheet @select="onAction">
 						<template #trigger="{ toggle, attrs }">
 							<Button variant="outline" icon-end="chevron-down" :loading="subscriptionAction.isLoading.value" v-bind="attrs" @click="toggle">{{ __('Actions') }}</Button>
@@ -280,7 +301,7 @@ async function onAction(itemId: string): Promise<void> {
 						<ExtensionFragment name="totals_after_total" :html="fragments.slot('totals_after_total')" class="fd:px-5 fd:pb-5 fd:@3xl:ms-auto fd:@3xl:w-full fd:@3xl:max-w-xs" />
 					</Card>
 
-					<Card :title="__('Related orders')" flush>
+					<Card v-if="cards.shows('related_orders')" :title="__('Related orders')" flush>
 						<ul v-if="context?.related_orders.length" class="fd:divide-y fd:divide-ui-border fd:border-t fd:border-ui-border" :aria-label="__('Related orders')">
 							<li v-for="order in context.related_orders" :key="order.id" class="fd:flex fd:flex-wrap fd:items-center fd:gap-x-4 fd:gap-y-1 fd:px-5 fd:py-3 fd:text-theme-sm">
 								<a :href="orderUrl(order.id)" class="fd:inline-flex fd:min-h-8 fd:items-center fd:font-medium fd:text-ui-text fd:hover:text-ui-primary">#{{ order.number }}</a>
@@ -293,19 +314,19 @@ async function onAction(itemId: string): Promise<void> {
 						<p v-else class="fd:border-t fd:border-ui-border fd:px-5 fd:py-4 fd:text-theme-sm fd:text-ui-muted">{{ contextQuery.isPending.value ? __('Loading…') : __('No orders yet.') }}</p>
 					</Card>
 
-					<Card v-if="fragments.slot('after_order_details')" :title="__('More about this subscription')">
+					<Card v-if="fragments.slot('after_order_details') && cards.shows('more')" :title="__('More about this subscription')">
 						<ExtensionFragment name="after_order_details" :html="fragments.slot('after_order_details')" />
 					</Card>
 
-					<Card v-if="subscription.customer_note" :title="__('Customer note')">
+					<Card v-if="subscription.customer_note && cards.shows('customer_note')" :title="__('Customer note')">
 						<p class="fd:whitespace-pre-line fd:text-theme-sm fd:text-ui-text">{{ subscription.customer_note }}</p>
 					</Card>
 
-					<OrderNotes :order-id="subscription.id" resource="subscriptions" />
+					<OrderNotes v-if="cards.shows('notes')" :order-id="subscription.id" resource="subscriptions" />
 				</div>
 
 				<div class="fd:flex fd:min-w-0 fd:flex-col fd:gap-6">
-					<Card :title="__('Schedule')">
+					<Card v-if="cards.shows('schedule')" :title="__('Schedule')">
 						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div v-for="entry in schedule" :key="entry.key" class="fd:flex fd:justify-between fd:gap-4">
 								<dt class="fd:text-ui-muted">{{ entry.label }}</dt>
@@ -317,7 +338,7 @@ async function onAction(itemId: string): Promise<void> {
 						</dl>
 					</Card>
 
-					<Card :title="__('Payment')">
+					<Card v-if="cards.shows('payment')" :title="__('Payment')">
 						<dl class="fd:flex fd:flex-col fd:gap-3 fd:text-theme-sm">
 							<div class="fd:flex fd:justify-between fd:gap-4">
 								<dt class="fd:text-ui-muted">{{ __('Method') }}</dt>
@@ -350,7 +371,7 @@ async function onAction(itemId: string): Promise<void> {
 						</div>
 					</Card>
 
-					<Card :title="__('Customer')">
+					<Card v-if="cards.shows('customer')" :title="__('Customer')">
 						<div class="fd:flex fd:items-center fd:gap-3">
 							<Avatar :src="context?.customer.avatar || ''" :name="customerName" :size="48" />
 							<div class="fd:min-w-0">
@@ -364,12 +385,12 @@ async function onAction(itemId: string): Promise<void> {
 						</a>
 					</Card>
 
-					<Card v-if="context?.recipient" :title="__('Gift recipient')">
+					<Card v-if="context?.recipient && cards.shows('recipient')" :title="__('Gift recipient')">
 						<p class="fd:font-medium fd:text-ui-text">{{ context.recipient.name }}</p>
 						<p class="fd:text-theme-xs fd:text-ui-muted">{{ context.recipient.email }}</p>
 					</Card>
 
-					<Card :title="__('Billing address')">
+					<Card v-if="cards.shows('billing')" :title="__('Billing address')">
 						<address v-if="addressLines(subscription.billing).length" class="fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-sm fd:not-italic fd:text-ui-muted">
 							<span v-for="(line, index) in addressLines(subscription.billing)" :key="index">{{ line }}</span>
 						</address>
@@ -377,7 +398,7 @@ async function onAction(itemId: string): Promise<void> {
 						<ExtensionFragment name="after_billing_address" :html="fragments.slot('after_billing_address')" class="fd:mt-3" />
 					</Card>
 
-					<Card :title="__('Shipping address')">
+					<Card v-if="cards.shows('shipping')" :title="__('Shipping address')">
 						<address v-if="addressLines(subscription.shipping).length" class="fd:flex fd:flex-col fd:gap-0.5 fd:text-theme-sm fd:not-italic fd:text-ui-muted">
 							<span v-for="(line, index) in addressLines(subscription.shipping)" :key="index">{{ line }}</span>
 						</address>

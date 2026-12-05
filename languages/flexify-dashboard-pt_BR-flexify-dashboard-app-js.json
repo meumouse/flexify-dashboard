@@ -29,6 +29,9 @@
       "%1$s %2$s, change country": [
         "%1$s %2$s, trocar país"
       ],
+      "%1$s and %2$d more": [
+        "%1$s e mais %2$d"
+      ],
       "%1$s columns, %2$s rows.": [
         "%1$s colunas, %2$s linhas."
       ],
@@ -49,6 +52,9 @@
       ],
       "%1$s ★ (%2$d)": [
         "%1$s ★ (%2$d)"
+      ],
+      "%1$s: position %2$d of %3$d, %4$s.": [
+        "%1$s: posição %2$d de %3$d, %4$s."
       ],
       "%d available": [
         "%d disponível(is)"
@@ -822,6 +828,9 @@
       "Add zone": [
         "Adicionar zona"
       ],
+      "Added by plugins": [
+        "Acrescentado por plugins"
+      ],
       "Added here": [
         "Adicionada aqui"
       ],
@@ -845,6 +854,9 @@
       ],
       "Addresses": [
         "Endereços"
+      ],
+      "Adds a column with this field to the list of posts, users or terms the field group belongs to. Fields inside a group field are not shown.": [
+        "Adiciona uma coluna com este campo à lista de posts, usuários ou termos a que o grupo de campos pertence. Campos dentro de um campo de grupo não são mostrados."
       ],
       "Add…": [
         "Adicionar…"
@@ -1089,6 +1101,10 @@
       "Applied on top of the other taxes.": [
         "Aplicado sobre os demais impostos."
       ],
+      "Applied to %d item": [
+        "Aplicada a %d item",
+        "Aplicada a %d itens"
+      ],
       "Apply": [
         "Aplicar"
       ],
@@ -1112,6 +1128,9 @@
       ],
       "Are you sure? This will delete all existing analytics data.": [
         "Tem certeza? Isso apagará todos os dados analíticos existentes."
+      ],
+      "Arrange cards": [
+        "Organizar cartões"
       ],
       "Ascending": [
         "Ascendente"
@@ -1500,6 +1519,9 @@
       "Changelog": [
         "Registro de alterações"
       ],
+      "Changes saved": [
+        "Alterações salvas"
+      ],
       "Channel": [
         "Canal"
       ],
@@ -1854,6 +1876,9 @@
       "Consumer secret": [
         "Segredo do consumidor"
       ],
+      "Contact info": [
+        "Informações de contato"
+      ],
       "Content": [
         "Conteúdo"
       ],
@@ -1937,6 +1962,9 @@
       ],
       "Could not restore the product.": [
         "Não foi possível restaurar o produto."
+      ],
+      "Could not save how the cards are arranged. The change lasts until the page reloads.": [
+        "Não foi possível salvar a disposição dos cartões. A mudança vale até a página ser recarregada."
       ],
       "Countries, states or continents. An address in any of them falls in this zone.": [
         "Países, estados ou continentes. Um endereço em qualquer um deles cai nesta zona."
@@ -2087,6 +2115,9 @@
       ],
       "Customer created": [
         "Cliente criado"
+      ],
+      "Customer data from extensions": [
+        "Dados do cliente vindos de extensões"
       ],
       "Customer deleted": [
         "Cliente excluído"
@@ -3177,6 +3208,12 @@
       "From WordPress": [
         "Do WordPress"
       ],
+      "From extensions": [
+        "Das extensões"
+      ],
+      "From plugins": [
+        "Dos plugins"
+      ],
       "Fulfilled": [
         "Enviado"
       ],
@@ -4107,6 +4144,9 @@
       "Low stock threshold": [
         "Limite de estoque baixo"
       ],
+      "Main column": [
+        "Coluna principal"
+      ],
       "Main sections": [
         "Seções principais"
       ],
@@ -4379,6 +4419,12 @@
       ],
       "More": [
         "Mais"
+      ],
+      "More about this order": [
+        "Mais sobre este pedido"
+      ],
+      "More about this subscription": [
+        "Mais sobre esta assinatura"
       ],
       "More actions": [
         "Mais ações"
@@ -6468,6 +6514,9 @@
       "Restore all Flexify Dashboard settings to their default values.": [
         "Restaure todas as configurações do painel Flexify para seus valores padrão."
       ],
+      "Restore the default layout": [
+        "Restaurar a disposição padrão"
+      ],
       "Restrict to store pages only": [
         "Restringir às páginas da loja"
       ],
@@ -6734,6 +6783,12 @@
       ],
       "Save the settings to create the address.": [
         "Salve as configurações para gerar o endereço."
+      ],
+      "Save these fields": [
+        "Salvar estes campos"
+      ],
+      "Save your changes before moving %s to the other column.": [
+        "Salve suas alterações antes de mover %s para a outra coluna."
       ],
       "Save zone": [
         "Salvar zona"
@@ -7242,11 +7297,17 @@
       "Short description": [
         "Descrição curta"
       ],
+      "Show %s": [
+        "Mostrar %s"
+      ],
       "Show a toast": [
         "Mostrar um toast"
       ],
       "Show as a bar on every screen": [
         "Mostrar como barra em todas as telas"
+      ],
+      "Show as a column in lists": [
+        "Mostrar como coluna nas listas"
       ],
       "Show child items": [
         "Mostrar itens filhos"
@@ -8370,6 +8431,9 @@
       "Title": [
         "Título"
       ],
+      "Title and content": [
+        "Título e conteúdo"
+      ],
       "Title of the page being viewed": [
         "Título da página que está sendo visualizada"
       ],
@@ -8390,6 +8454,9 @@
       ],
       "Too many requests": [
         "Muitos pedidos"
+      ],
+      "Too many screens remember a card layout.": [
+        "Há telas demais guardando uma disposição de cartões."
       ],
       "Tools": [
         "Ferramentas"
@@ -8967,6 +9034,9 @@
       "Visibility": [
         "Visibilidade"
       ],
+      "Visible cards": [
+        "Cartões visíveis"
+      ],
       "Visible columns": [
         "Colunas visíveis"
       ],
@@ -9407,6 +9477,9 @@
       ],
       "copy": [
         "cópia"
+      ],
+      "edited on the classic screen.": [
+        "editado na tela clássica."
       ],
       "in %d day(s)": [
         "em %d dia(s)"
