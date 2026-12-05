@@ -232,7 +232,7 @@ const STATUS_DOTS: Record<string, string> = { publish: 'fd:bg-success-500', futu
 						</div>
 					</Tabs>
 				</div>
-				<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:px-4 fd:pb-4">
+				<div class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:px-4 fd:pb-4">
 					<div v-if="list.isPending.value" class="fd:flex fd:flex-col fd:gap-2"><Skeleton v-for="index in 6" :key="index" height="3.5rem" rounded="card" /></div>
 					<EmptyState v-else-if="!rows.length" icon="file-detail" :title="__('Nothing found')" />
 					<ul v-else class="fd:flex fd:flex-col fd:gap-1">

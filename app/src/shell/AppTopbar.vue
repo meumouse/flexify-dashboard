@@ -98,7 +98,7 @@ const userLinks = computed<DropdownItem[]>(() => [
 
 		<!-- Clipped at every width: a long toolbar (Query Monitor's timings) spilled over the bell and the colour toggle and took their clicks. Menus open in the top layer, so the clip doesn't cut them. -->
 		<div class="fd:relative fd:flex fd:min-w-0 fd:grow fd:flex-row fd:items-center fd:overflow-hidden fd:max-sm:invisible">
-			<div class="fd:no-scrollbar fd:flex fd:w-full fd:flex-row fd:items-center fd:gap-4 fd:overflow-x-auto">
+			<div class="fd:no-scrollbar fd:flex fd:w-full fd:flex-row fd:items-center fd:gap-4 fd:relative fd:overflow-x-auto">
 				<WpToolbar />
 			</div>
 		</div>

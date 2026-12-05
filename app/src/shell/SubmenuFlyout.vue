@@ -38,7 +38,7 @@ const badge = (count?: number | null) => (Number(count) > 99 ? '99+' : Number(co
 		popover="manual"
 		role="group"
 		:aria-label="label"
-		class="fd:m-0 fd:max-h-[calc(100dvh-1rem)] fd:w-56 fd:max-w-[calc(100vw-1.5rem)] fd:overflow-y-auto fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-2 fd:text-ui-text fd:shadow-(--fd-ui-dropdown-shadow) fd:animate-fd-fade-in"
+		class="fd:m-0 fd:max-h-[calc(100dvh-1rem)] fd:w-56 fd:max-w-[calc(100vw-1.5rem)] fd:fixed fd:overflow-y-auto fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-2 fd:text-ui-text fd:shadow-(--fd-ui-dropdown-shadow) fd:animate-fd-fade-in"
 		data-fd-component="submenu-flyout"
 	>
 		<p class="fd:px-3 fd:py-1 fd:text-theme-xs fd:uppercase fd:leading-5 fd:text-gray-500 fd:dark:text-gray-400" aria-hidden="true">{{ label }}</p>

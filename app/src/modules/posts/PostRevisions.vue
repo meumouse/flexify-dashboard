@@ -150,7 +150,7 @@ const SIGN = { same: ' ', added: '+', removed: '−' } as const;
 
 	<div v-else class="fd:mt-6 fd:grid fd:gap-6 fd:@container fd:lg:grid-cols-[20rem_minmax(0,1fr)]">
 		<Card flush :title="__('Versions')">
-			<ol class="fd:flex fd:max-h-[32rem] fd:flex-col fd:gap-1 fd:overflow-y-auto fd:p-2" data-testid="revision-list">
+			<ol class="fd:flex fd:max-h-[32rem] fd:flex-col fd:gap-1 fd:relative fd:overflow-y-auto fd:p-2" data-testid="revision-list">
 				<li v-for="(revision, index) in list" :key="revision.id">
 					<button
 						type="button"
@@ -174,7 +174,7 @@ const SIGN = { same: ' ', added: '+', removed: '−' } as const;
 			<div v-else class="fd:flex fd:flex-col fd:gap-5" data-testid="revision-diff">
 				<section v-for="section in sections" :key="section.label">
 					<h3 class="fd:mb-2 fd:font-medium fd:text-ui-text">{{ section.label }}</h3>
-					<div class="fd:overflow-x-auto fd:rounded-xl fd:border fd:border-ui-border">
+					<div class="fd:relative fd:overflow-x-auto fd:rounded-xl fd:border fd:border-ui-border">
 						<p v-for="(line, index) in section.lines" :key="index" :class="['fd:flex fd:gap-2 fd:px-3 fd:py-1 fd:font-mono fd:text-theme-xs', LINE[line.type]]">
 							<span class="fd:shrink-0 fd:select-none" aria-hidden="true">{{ SIGN[line.type] }}</span>
 							<span class="fd:sr-only">{{ line.type === 'added' ? __('Added:') : line.type === 'removed' ? __('Removed:') : '' }}</span>

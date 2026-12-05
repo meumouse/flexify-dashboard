@@ -146,7 +146,7 @@ async function remove(file: LogFile): Promise<void> {
 				<Button v-if="open" size="sm" variant="outline" icon="arrow-in-down-square-half" class="fd:w-full fd:sm:w-auto fd:max-sm:min-h-11" @click="download(open)">{{ __('Download') }}</Button>
 			</div>
 			<Skeleton v-if="lines.isPending.value" height="20rem" />
-			<pre v-else class="fd:max-h-[60dvh] fd:overflow-auto fd:rounded-xl fd:bg-ui-surface-muted fd:p-3 fd:font-mono fd:text-theme-xs fd:whitespace-pre-wrap fd:break-words fd:text-ui-text">{{ (lines.data.value?.items ?? []).join('\n') || __('Nothing here.') }}</pre>
+			<pre v-else class="fd:max-h-[60dvh] fd:relative fd:overflow-auto fd:rounded-xl fd:bg-ui-surface-muted fd:p-3 fd:font-mono fd:text-theme-xs fd:whitespace-pre-wrap fd:break-words fd:text-ui-text">{{ (lines.data.value?.items ?? []).join('\n') || __('Nothing here.') }}</pre>
 			<div class="fd:flex fd:justify-between fd:gap-2">
 				<Button size="sm" variant="outline" :disabled="linePage === 1" @click="linePage--">{{ __('Earlier lines') }}</Button>
 				<Button size="sm" variant="outline" :disabled="(lines.data.value?.items.length ?? 0) < 200" @click="linePage++">{{ __('Later lines') }}</Button>

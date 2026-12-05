@@ -71,7 +71,7 @@ const widths = { sm: 'fd:sm:max-w-sm', md: 'fd:sm:max-w-lg', lg: 'fd:sm:max-w-3x
 				</div>
 				<IconButton v-if="!persistent || closable" icon="x" :label="__('Close')" size="sm" class="fd:-m-1" @click="open = false" />
 			</header>
-			<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:overscroll-contain fd:px-5 fd:pb-5"><slot /></div>
+			<div class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:overscroll-contain fd:px-5 fd:pb-5"><slot /></div>
 			<footer v-if="$slots.footer" class="fd:flex fd:flex-wrap fd:justify-end fd:gap-2 fd:border-t fd:border-ui-border fd:px-5 fd:py-4">
 				<slot name="footer" />
 			</footer>

@@ -138,7 +138,7 @@ function resizeByKey(event: KeyboardEvent): void {
 			<Input v-model="query" type="search" size="sm" icon="search" :placeholder="__('Filter the menu')" :aria-label="__('Filter the menu')" />
 		</div>
 
-		<nav :class="['fd:custom-scrollbar fd:flex fd:min-h-0 fd:grow fd:flex-col fd:overflow-y-auto fd:px-3 fd:pb-16', favorites.length || settings.enable_admin_menu_search ? 'fd:mt-3' : 'fd:mt-6']" :aria-label="__('Admin menu')">
+		<nav :class="['fd:custom-scrollbar fd:flex fd:min-h-0 fd:grow fd:flex-col fd:relative fd:overflow-y-auto fd:px-3 fd:pb-16', favorites.length || settings.enable_admin_menu_search ? 'fd:mt-3' : 'fd:mt-6']" :aria-label="__('Admin menu')">
 			<p v-if="query && !shown.length" class="fd:px-3 fd:py-6 fd:text-center fd:text-theme-sm fd:text-gray-500 fd:dark:text-gray-400">{{ __('Nothing in the menu matches that.') }}</p>
 			<SidebarMenu :menu="shown" :loading="loading" :minified="minified" :submenu-on-hover="settings.submenu_style === 'hover'" @toggle="(id) => emit('toggle', id)" />
 		</nav>

@@ -57,7 +57,7 @@ async function move(order: Order, target: string): Promise<void> {
 </script>
 
 <template>
-	<div class="fd:flex fd:snap-x fd:gap-4 fd:overflow-x-auto fd:p-4 fd:@3xl:p-5" :aria-label="__('Orders board')" role="group" data-fd-component="orders-board">
+	<div class="fd:flex fd:snap-x fd:gap-4 fd:relative fd:overflow-x-auto fd:p-4 fd:@3xl:p-5" :aria-label="__('Orders board')" role="group" data-fd-component="orders-board">
 		<OrdersBoardColumn
 			v-for="status in columns"
 			:key="status.value"

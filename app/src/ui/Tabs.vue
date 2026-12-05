@@ -48,7 +48,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
       role="tablist"
       :aria-label="label"
       :class="[
-        'fd:flex fd:max-w-full fd:gap-1 fd:overflow-x-auto fd:[scrollbar-width:none] fd:overflow-y-hidden',
+        'fd:flex fd:max-w-full fd:gap-1 fd:relative fd:overflow-x-auto fd:[scrollbar-width:none] fd:overflow-y-hidden',
         variant === 'underline' ? 'fd:border-b fd:border-ui-border' : 'fd:rounded-lg fd:bg-ui-surface-muted fd:p-1',
         variant === 'pills' && !stretch ? 'fd:self-start' : '',
       ]"

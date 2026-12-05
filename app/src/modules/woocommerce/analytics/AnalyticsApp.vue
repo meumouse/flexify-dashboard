@@ -47,7 +47,7 @@ const title = computed(() => items.value.find((item) => item.id === active.value
 				</template>
 			</PageHeader>
 
-			<div class="fd:overflow-x-auto">
+			<div class="fd:relative fd:overflow-x-auto">
 				<NavMenu :items="items" :active-id="active" orientation="horizontal" variant="pills" :label="__('Reports')" />
 			</div>
 

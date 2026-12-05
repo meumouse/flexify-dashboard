@@ -60,7 +60,7 @@ const placement = computed(
 				<IconButton icon="x" :label="__('Close')" size="sm" @click="open = false" />
 			</header>
 			<h1 v-else :id="`${id}-title`" class="fd:sr-only">{{ title }}</h1>
-			<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:overscroll-contain">
+			<div class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:overscroll-contain">
 				<slot :close="() => (open = false)" />
 			</div>
 			<footer v-if="$slots.footer" class="fd:border-t fd:border-ui-border fd:px-4 fd:py-3">

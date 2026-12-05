@@ -69,7 +69,7 @@
 }
 
 .fd-bar-item > .ab-sub-wrapper > .ab-submenu {
-	@apply fd:max-h-[min(70dvh,36rem)] fd:min-w-44 fd:overflow-y-auto fd:overscroll-contain fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-1 fd:text-(--fd-ui-color-text) fd:shadow-theme-lg;
+	@apply fd:max-h-[min(70dvh,36rem)] fd:relative fd:min-w-44 fd:overflow-y-auto fd:overscroll-contain fd:rounded-2xl fd:border fd:border-(--fd-ui-dropdown-border) fd:bg-(--fd-ui-dropdown-bg) fd:p-1 fd:text-(--fd-ui-color-text) fd:shadow-theme-lg;
 }
 
 .fd-bar-item .ab-submenu li {

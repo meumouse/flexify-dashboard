@@ -27,7 +27,7 @@ const terms = (key: 'categories' | 'tags') => (props.post?.[key] as PostTerm[] |
 		<EmptyState icon="file-detail" :title="__('Item details')" :description="__('Choose an item from the list to see it and change its properties.')" />
 	</div>
 
-	<article v-else class="fd:h-full fd:overflow-y-auto fd:p-6" :aria-label="title">
+	<article v-else class="fd:h-full fd:relative fd:overflow-y-auto fd:p-6" :aria-label="title">
 		<img v-if="post.title?.image_url" :src="post.title.image_url" alt="" class="fd:mb-6 fd:max-h-96 fd:w-full fd:rounded-xl fd:bg-ui-surface-muted fd:object-cover" />
 
 		<div class="fd:mb-4 fd:flex fd:items-start fd:justify-between fd:gap-4">

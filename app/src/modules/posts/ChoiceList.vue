@@ -41,7 +41,7 @@ function set(value: string, on: boolean): void {
 		<Input v-if="options.length > 8" v-model="filter" type="search" icon="search" size="sm" :placeholder="__('Filter')" :aria-label="__('Filter')" />
 		<Skeleton v-if="loading" :lines="3" />
 		<p v-else-if="!options.length" class="fd:text-theme-sm fd:text-ui-muted">{{ empty || __('Nothing to choose.') }}</p>
-		<div v-else class="fd:flex fd:max-h-48 fd:flex-col fd:gap-2 fd:overflow-y-auto fd:overscroll-contain fd:rounded-lg fd:border fd:border-ui-border fd:p-3">
+		<div v-else class="fd:flex fd:max-h-48 fd:flex-col fd:gap-2 fd:relative fd:overflow-y-auto fd:overscroll-contain fd:rounded-lg fd:border fd:border-ui-border fd:p-3">
 			<Checkbox
 				v-for="option in shown"
 				:key="option.value"

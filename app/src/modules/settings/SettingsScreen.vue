@@ -106,7 +106,7 @@ function discard(): void {
 			<div class="fd:border-b fd:border-ui-border fd:p-3">
 				<SearchBox :model-value="search" :label="__('Search settings')" :delay="0" @update:model-value="(value: string) => setFilters({ search: value })" />
 			</div>
-			<div class="fd:max-h-[calc(100dvh-14rem)] fd:overflow-y-auto fd:p-2">
+			<div class="fd:max-h-[calc(100dvh-14rem)] fd:relative fd:overflow-y-auto fd:p-2">
 				<NavMenu :items="navItems" :active-id="search ? '' : current.value" :label="__('Settings sections')" />
 			</div>
 		</Card>

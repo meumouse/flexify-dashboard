@@ -110,7 +110,7 @@ const plugins = props.setting.type === 'plugin-select' ? useInstalledPlugins() :
 	</FormField>
 
 	<FormField v-else-if="setting.type === 'plugin-select'" :label="setting.label" group class="fd:[&>legend]:sr-only">
-		<div class="fd:flex fd:max-h-48 fd:flex-col fd:gap-2 fd:overflow-y-auto fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
+		<div class="fd:flex fd:max-h-48 fd:flex-col fd:gap-2 fd:relative fd:overflow-y-auto fd:rounded-xl fd:border fd:border-ui-border fd:p-3">
 			<Checkbox
 				v-for="plugin in plugins?.data.value ?? []"
 				:key="plugin.slug"

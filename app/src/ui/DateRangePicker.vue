@@ -171,7 +171,7 @@ function apply(close: (restoreFocus?: boolean) => void): void {
 		<template #default="{ close }">
 			<div class="fd:flex fd:flex-col fd:sm:flex-row">
 				<!-- On a phone the presets are a row to swipe: a column of ten would push the calendar off the sheet. -->
-				<ul v-if="presets.length" class="fd:flex fd:shrink-0 fd:gap-1 fd:overflow-x-auto fd:border-ui-border fd:p-2 fd:max-sm:border-b fd:sm:w-48 fd:sm:flex-col fd:sm:overflow-x-visible fd:sm:border-e" :aria-label="__('Ready-made periods')">
+				<ul v-if="presets.length" class="fd:flex fd:shrink-0 fd:gap-1 fd:relative fd:overflow-x-auto fd:border-ui-border fd:p-2 fd:max-sm:border-b fd:sm:w-48 fd:sm:flex-col fd:sm:overflow-x-visible fd:sm:border-e" :aria-label="__('Ready-made periods')">
 					<li v-for="item in presets" :key="item.value" class="fd:shrink-0">
 						<button
 							type="button"

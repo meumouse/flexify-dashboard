@@ -88,7 +88,7 @@ const tableLink = (name: string) => ({ path: route.path, query: { table: name } 
 			<div class="fd:border-b fd:border-ui-border fd:p-3">
 				<SearchBox v-model="tableSearch" :label="__('Search tables')" :delay="0" />
 			</div>
-			<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:p-2">
+			<div class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:p-2">
 				<div v-if="tables.isPending.value" class="fd:flex fd:flex-col fd:gap-2 fd:p-1" role="status">
 					<span class="fd:sr-only">{{ __('Loading') }}</span>
 					<Skeleton v-for="index in 10" :key="index" height="2rem" />

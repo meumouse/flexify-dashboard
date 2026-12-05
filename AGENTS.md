@@ -302,6 +302,7 @@ Alguns padrões aqui são verificados por teste, porque comentário não segura 
 - raio fora da escala, ou tamanho de fonte da escala crua do Tailwind;
 - classe utilitária sem o prefixo `fd:` — o teste pergunta ao próprio Tailwind se o nome é um utilitário, então pega template e script;
 - `sr-only` direto num `<table>`: tabela ignora `height` e `overflow`, fica com a altura inteira fora do fluxo e o documento rola além do fim da página. A classe vai num `div` em volta;
+- contêiner de rolagem (`overflow-auto`, `overflow-y-auto`, `overflow-x-scroll`…, em qualquer breakpoint) sem posição: um descendente `absolute` — todo rótulo `sr-only` é um — é posicionado contra um ancestral de fora, não rola junto e estica o documento até onde o conteúdo sem rolagem chegaria. `relative` vai no mesmo elemento; popover e `<dialog>` modal, que o navegador já deixa `fixed`, dizem `fixed`;
 - atributo SVG camelCase escrito em kebab-case (`path-length`, `view-box`…): o Vue repassa o nome como está e o navegador o ignora sem aviso;
 - sobra do kit do Account Genius (prefixo `ag:`, variáveis `--ag-*`, ids `ag-`);
 - variável `--fd-ui-*` lida e não declarada (`css-variables.test.ts`);

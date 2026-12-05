@@ -32,7 +32,7 @@ const title = computed(() => items.find((item) => item.id === active.value)?.lab
 					<Button variant="outline" icon="arrow-up-right" :href="boot.classic_url">{{ __('Classic screen') }}</Button>
 				</template>
 			</PageHeader>
-			<div class="fd:overflow-x-auto">
+			<div class="fd:relative fd:overflow-x-auto">
 				<NavMenu :items="items" :active-id="active" orientation="horizontal" variant="pills" :label="__('Status sections')" />
 			</div>
 			<RouterView />

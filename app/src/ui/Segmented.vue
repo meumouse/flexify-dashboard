@@ -33,7 +33,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
 </script>
 
 <template>
-  <div role="radiogroup" :aria-label="label" class="fd:inline-flex fd:max-w-full fd:gap-0.5 fd:overflow-x-auto fd:rounded-lg fd:bg-(--fd-ui-segmented-bg) fd:p-0.5" data-fd-component="segmented">
+  <div role="radiogroup" :aria-label="label" class="fd:inline-flex fd:max-w-full fd:gap-0.5 fd:relative fd:overflow-x-auto fd:rounded-lg fd:bg-(--fd-ui-segmented-bg) fd:p-0.5" data-fd-component="segmented">
     <button
       v-for="(option, index) in options"
       :key="option.value"

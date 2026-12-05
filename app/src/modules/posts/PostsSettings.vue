@@ -70,7 +70,7 @@ const orderOptions = [
 			<Button variant="outline" icon="cog" class="fd:max-sm:min-h-11" v-bind="attrs" @click="toggle">{{ __('Settings') }}</Button>
 		</template>
 
-		<div class="fd:flex fd:max-h-[min(36rem,80dvh)] fd:flex-col fd:gap-6 fd:overflow-y-auto fd:p-4">
+		<div class="fd:flex fd:max-h-[min(36rem,80dvh)] fd:flex-col fd:gap-6 fd:relative fd:overflow-y-auto fd:p-4">
 			<section class="fd:flex fd:flex-col fd:gap-3">
 				<h2 class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ __('Filters') }}</h2>
 				<FormField v-if="supportsCategories" group :label="__('Categories')">

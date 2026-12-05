@@ -114,7 +114,7 @@ function onOpenChange(value: boolean): void {
 			<Notice :tone="result.failed.length ? 'warning' : 'success'" :title="sprintf(__('%d user(s) imported'), result.created)" />
 			<div v-if="result.failed.length">
 				<p class="fd:mb-2 fd:text-theme-sm fd:font-medium fd:text-ui-text">{{ sprintf(__('%d row(s) were not imported'), result.failed.length) }}</p>
-				<ul class="fd:max-h-48 fd:space-y-1 fd:overflow-y-auto fd:text-theme-xs fd:text-ui-muted">
+				<ul class="fd:max-h-48 fd:space-y-1 fd:relative fd:overflow-y-auto fd:text-theme-xs fd:text-ui-muted">
 					<li v-for="line in result.failed" :key="line">{{ line }}</li>
 				</ul>
 			</div>

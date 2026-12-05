@@ -355,7 +355,7 @@ async function save(): Promise<void> {
 			</Card>
 
 			<Card :title="__('Adjustments')">
-				<div class="fd:flex fd:max-h-[30rem] fd:flex-col fd:gap-4 fd:overflow-y-auto fd:pe-1">
+				<div class="fd:flex fd:max-h-[30rem] fd:flex-col fd:gap-4 fd:relative fd:overflow-y-auto fd:pe-1">
 					<FormField v-for="slider in SLIDERS" :key="slider.key" :label="slider.label" :hint="slider.hint">
 						<Slider v-model="edits[slider.key]" :min="slider.min" :max="slider.max" />
 					</FormField>

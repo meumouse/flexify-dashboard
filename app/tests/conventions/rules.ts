@@ -209,6 +209,27 @@ const HIDDEN_TABLE = /<table\b[^>]*\bclass=["'][^"']*(?<![\w-])sr-only(?![\w-])/
 export const visuallyHiddenTables = (files: SourceFile[]): Offenders =>
 	collect(files, ({ contents }) => [...contents.matchAll(HIDDEN_TABLE)].map(() => 'table.sr-only (wrap the table in a div.sr-only)'));
 
+/** A scroll container at any breakpoint: `fd:overflow-y-auto`, `fd:lg:overflow-x-scroll`. */
+const SCROLLS = /(?<![\w-])overflow(?:-[xy])?-(?:auto|scroll)(?![\w-])/;
+
+const POSITIONED = /(?<![\w-])(?:relative|absolute|fixed|sticky)(?![\w-])/;
+
+/**
+ * A scroll container that is not positioned. An absolutely positioned descendant (every `sr-only`
+ * label is one) is then placed against an ancestor outside the scroller: it does not scroll with
+ * the content, it sits where the unscrolled content would put it, and the document grows to reach
+ * it. The page scrolls past its end into nothing, by the height of what the container hides.
+ *
+ * `relative` on the container keeps them inside. A popover or a modal `<dialog>` is `fixed` by
+ * the browser already; it says so in its classes, which changes nothing and satisfies the rule.
+ */
+export const unpositionedScrollContainers = (files: SourceFile[]): Offenders =>
+	collect(files, ({ contents }) =>
+		stringLiterals(withoutComments(contents))
+			.filter((literal) => SCROLLS.test(literal) && !POSITIONED.test(literal))
+			.map((literal) => `${literal.match(SCROLLS)![0]} (add relative to the same element)`),
+	);
+
 /* -------------------------------------------------------------------------------------------- */
 
 const SVG_CAMEL_CASE: Record<string, string> = {

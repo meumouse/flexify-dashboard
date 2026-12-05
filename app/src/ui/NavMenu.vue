@@ -99,7 +99,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
 
 <template>
   <nav :aria-label="label" data-fd-component="nav-menu">
-    <ul v-if="orientation === 'horizontal'" class="fd:flex fd:flex-row fd:gap-1 fd:overflow-x-auto fd:pb-1">
+    <ul v-if="orientation === 'horizontal'" class="fd:flex fd:flex-row fd:gap-1 fd:relative fd:overflow-x-auto fd:pb-1">
       <li v-for="item in flat" :key="item.id" class="fd:shrink-0">
         <NavItem
           :label="item.label"

@@ -14,6 +14,7 @@ import {
 	screensOnlyAnEntryMounts,
 	sourceFiles,
 	unprefixedUtilities,
+	unpositionedScrollContainers,
 	visuallyHiddenTables,
 	wordpressMarkupReads,
 	type SourceFile,
@@ -197,6 +198,28 @@ describe('visually hidden tables', () => {
 
 	it('do not appear in the application', () => {
 		expect(visuallyHiddenTables(tree)).toEqual({});
+	});
+});
+
+describe('scroll containers that are not positioned', () => {
+	it('are caught at any breakpoint, in a template and in a script, and the positioned ones pass', () => {
+		const files = [
+			{ path: 'modules/Bad.vue', contents: '<ul class="fd:max-h-48 fd:overflow-y-auto"><li><span class="fd:sr-only">Separator</span></li></ul>' },
+			{ path: 'modules/Breakpoint.vue', contents: '<div class="fd:p-4 fd:lg:overflow-y-auto" />' },
+			{ path: 'ui/Script.vue', contents: "const classes = ['fd:flex fd:overflow-x-scroll', active ? 'fd:font-medium' : ''];" },
+			{ path: 'modules/Good.vue', contents: '<ul class="fd:relative fd:max-h-48 fd:overflow-y-auto" /><div class="fd:overflow-hidden" />' },
+			{ path: 'ui/Popover.vue', contents: '<dialog class="fd:fixed fd:max-h-[85dvh] fd:overflow-y-auto" />' },
+			{ path: 'modules/Comment.vue', contents: '<!-- the "fd:overflow-y-auto" list scrolls inside its card -->' },
+		];
+
+		expect(unpositionedScrollContainers(files)).toEqual({
+			'overflow-y-auto (add relative to the same element)': ['modules/Bad.vue', 'modules/Breakpoint.vue'],
+			'overflow-x-scroll (add relative to the same element)': ['ui/Script.vue'],
+		});
+	});
+
+	it('do not appear in the application', () => {
+		expect(unpositionedScrollContainers(tree)).toEqual({});
 	});
 });
 

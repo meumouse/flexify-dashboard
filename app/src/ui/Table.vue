@@ -50,7 +50,7 @@ const captionId = `fd-table-${useId()}-caption`;
 
     <!-- Wide screens: a real table. Its scroll box takes the keyboard focus (arrows scroll it) and, named by the caption, is a region. -->
     <div
-      class="fd:hidden fd:overflow-x-auto fd:rounded-lg fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary fd:@3xl:block"
+      class="fd:hidden fd:relative fd:overflow-x-auto fd:rounded-lg fd:focus-visible:outline-2 fd:focus-visible:outline-offset-2 fd:focus-visible:outline-ui-primary fd:@3xl:block"
       tabindex="0"
       :role="caption ? 'region' : undefined"
       :aria-labelledby="caption ? captionId : undefined"

@@ -140,7 +140,7 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
         <Spinner v-if="loading" :size="18" />
         <kbd class="fd:hidden fd:rounded-sm fd:border fd:border-ui-border fd:px-1.5 fd:py-0.5 fd:text-theme-2xs fd:text-ui-muted fd:sm:block">Esc</kbd>
       </div>
-      <div :id="`${id}-list`" role="listbox" class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:p-2">
+      <div :id="`${id}-list`" role="listbox" class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:p-2">
         <template v-for="group in groups" :key="group.label">
           <p v-if="group.items.length" class="fd:px-3 fd:pb-1 fd:pt-3 fd:text-theme-xs fd:font-semibold fd:uppercase fd:tracking-wider fd:text-ui-muted" role="presentation">{{ group.label }}</p>
           <div

@@ -114,7 +114,7 @@ function back(): void {
 				</div>
 
 				<!-- Its own scroll only beside the role card; on a phone the page scrolls, not a box inside it. -->
-				<div class="fd:p-4 fd:lg:max-h-[36rem] fd:lg:overflow-y-auto">
+				<div class="fd:p-4 fd:lg:max-h-[36rem] fd:relative fd:lg:overflow-y-auto">
 					<EmptyState v-if="!groups.length" icon="search" :title="__('No capability matches that.')" />
 					<div v-else class="fd:flex fd:flex-col fd:gap-6">
 						<section v-for="group in groups" :key="group.key" :aria-labelledby="`fd-capabilities-${group.key}`">

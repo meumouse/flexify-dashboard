@@ -31,7 +31,7 @@ function toggle(id: number, on: boolean): void {
 <template>
 	<div class="fd:flex fd:flex-col fd:gap-3" role="group" :aria-label="label">
 		<Input v-if="categories.length > 8" v-model="search" type="search" icon="search" size="sm" :aria-label="__('Filter categories')" :placeholder="__('Filter categories')" />
-		<div class="fd:flex fd:max-h-64 fd:flex-col fd:gap-2 fd:overflow-y-auto fd:pe-1">
+		<div class="fd:flex fd:max-h-64 fd:flex-col fd:gap-2 fd:relative fd:overflow-y-auto fd:pe-1">
 			<div v-for="category in tree" :key="category.id" :style="{ paddingInlineStart: `${category.depth * 1.25}rem` }">
 				<Checkbox :model-value="model.includes(category.id)" :label="category.label" @update:model-value="toggle(category.id, $event)" />
 			</div>

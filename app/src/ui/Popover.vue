@@ -115,7 +115,7 @@ const triggerAttrs = computed(() => ({
 			ref="dialog"
 			closedby="any"
 			:aria-label="label"
-			class="fd-dialog fd:m-0 fd:mt-auto fd:max-h-[85dvh] fd:w-full fd:max-w-full fd:flex-col fd:overflow-y-auto fd:overscroll-contain fd:rounded-t-2xl fd:border-0 fd:bg-(--fd-ui-dropdown-bg) fd:p-0 fd:pb-[env(safe-area-inset-bottom)] fd:text-ui-text fd:shadow-xl fd:open:flex fd:open:animate-fd-slide-up fd:backdrop:bg-(--fd-ui-modal-overlay)"
+			class="fd-dialog fd:m-0 fd:mt-auto fd:max-h-[85dvh] fd:w-full fd:max-w-full fd:flex-col fd:fixed fd:overflow-y-auto fd:overscroll-contain fd:rounded-t-2xl fd:border-0 fd:bg-(--fd-ui-dropdown-bg) fd:p-0 fd:pb-[env(safe-area-inset-bottom)] fd:text-ui-text fd:shadow-xl fd:open:flex fd:open:animate-fd-slide-up fd:backdrop:bg-(--fd-ui-modal-overlay)"
 			data-fd-component="popover"
 			data-fd-variant="sheet"
 			v-on="handlers"

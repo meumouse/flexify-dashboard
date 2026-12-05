@@ -350,7 +350,7 @@ onBeforeUnmount(() => {
           />
         </div>
 
-        <ul :id="listId" role="listbox" :aria-labelledby="triggerId" class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:p-1">
+        <ul :id="listId" role="listbox" :aria-labelledby="triggerId" class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:p-1">
           <li v-if="filtered.length === 0" class="fd:px-3 fd:py-2 fd:text-theme-sm fd:text-ui-muted">{{ __('No options found') }}</li>
           <li
             v-for="(option, index) in filtered"

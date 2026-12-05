@@ -85,7 +85,7 @@ defineExpose({ toggle });
 			<h2 :id="`${id}-title`" class="fd:text-theme-md fd:font-(--fd-ui-heading-weight) fd:text-ui-text">{{ __('Notifications') }}</h2>
 			<IconButton icon="x" :label="__('Close')" size="sm" @click="open = false" />
 		</header>
-		<div class="fd:min-h-0 fd:flex-1 fd:overflow-y-auto fd:overscroll-contain fd:p-4">
+		<div class="fd:min-h-0 fd:flex-1 fd:relative fd:overflow-y-auto fd:overscroll-contain fd:p-4">
 			<NotificationsList :wp-notices="wpNotices" @dismiss-wp-notice="emit('dismissWpNotice', $event)" />
 		</div>
 	</div>
