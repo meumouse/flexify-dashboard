@@ -83,6 +83,7 @@ class InstalledPlugins {
 				'icon' => self::pick_icon( $listing, $plugin_file ),
 				'icon_dark' => self::pick_dark_icon( $listing, $plugin_file ),
 				'details_slug' => $details_slug,
+				'requires_plugins' => self::get_required_plugins( $plugin_file ),
 				'action_links' => self::get_action_links( $plugin_file, $plugin_data ),
 				// The details link becomes our own button, so it is not listed twice.
 				'row_meta' => array_values( array_filter( $row_meta, function( $link ) {
@@ -107,6 +108,47 @@ class InstalledPlugins {
 			esc_attr( self::SCRIPT_ID ),
 			wp_json_encode( self::all() ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON inside a non-executed script tag.
 		);
+	}
+
+
+	/**
+	 * The plugins a plugin names in its "Requires Plugins" header, and how each stands on this site.
+	 *
+	 * Core holds the name of a required plugin that is not installed only after its own plugins
+	 * screen asked WordPress.org for it; that answer is read when it is there, and nothing is asked
+	 * from here. Without it the slug is all there is to show.
+	 *
+	 * @since 4.2.0
+	 * @param string $plugin_file Plugin file.
+	 * @return array
+	 */
+	private static function get_required_plugins( $plugin_file ) {
+		// Plugin dependencies came with WordPress 6.5.
+		if ( ! class_exists( 'WP_Plugin_Dependencies' ) ) {
+			return array();
+		}
+
+		\WP_Plugin_Dependencies::initialize();
+
+		$directory = (array) get_site_transient( 'wp_plugin_dependencies_plugin_data' );
+		$required = array();
+
+		foreach ( \WP_Plugin_Dependencies::get_dependency_names( $plugin_file ) as $slug => $name ) {
+			$file = \WP_Plugin_Dependencies::get_dependency_filepath( $slug );
+
+			if ( false === $file && ! empty( $directory[ $slug ]['name'] ) ) {
+				$name = $directory[ $slug ]['name'];
+			}
+
+			$required[] = array(
+				'slug' => $slug,
+				'name' => wp_strip_all_tags( (string) $name ),
+				'installed' => false !== $file,
+				'active' => false !== $file && is_plugin_active( $file ),
+			);
+		}
+
+		return $required;
 	}
 
 

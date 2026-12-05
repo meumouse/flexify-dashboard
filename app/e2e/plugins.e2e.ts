@@ -40,9 +40,10 @@ const EXTENSIONS = {
 };
 
 let sample = '';
+let dependent = '';
 
 test.beforeAll(() => {
-	sample = wp<{ plugin: string }>('admin', 'on').plugin;
+	({ plugin: sample, dependent } = wp<{ plugin: string; dependent: string }>('admin', 'on'));
 });
 
 test.afterAll(() => {
@@ -76,6 +77,25 @@ test('a plugin is switched on and off from its card', async ({ page }) => {
 	await toggle.click();
 	await expect(page.getByText('Plugin deactivated')).toBeVisible();
 	await expect(toggle).toHaveAttribute('aria-checked', 'false');
+});
+
+test('a card lists the plugins its plugin requires, and follows one being switched on', async ({ page }) => {
+	await openAdmin(page, PAGE);
+
+	const required = page.locator(`[data-fd-plugin="${dependent}"]`).getByRole('list', { name: 'Required plugins' });
+	const toggle = page.locator(`[data-fd-plugin="${sample}"]`).getByRole('switch', { name: `${SAMPLE_NAME} is active` });
+
+	await expect(required).toContainText(`${SAMPLE_NAME} (inactive)`);
+	await expect(page.locator(`[data-fd-plugin="${sample}"] [data-fd-requires]`)).toHaveCount(0);
+
+	await toggle.click();
+	await expect(required).toContainText(SAMPLE_NAME);
+	await expect(required).not.toContainText('(inactive)');
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ROOT);
+
+	await toggle.click();
+	await expect(required).toContainText(`${SAMPLE_NAME} (inactive)`);
 });
 
 test('the sidebar and the toolbar follow a plugin switched on and off, without a page load', async ({ page }) => {

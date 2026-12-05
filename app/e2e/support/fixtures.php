@@ -421,6 +421,8 @@ function flexify_dashboard_e2e_content(): array {
 const FLEXIFY_DASHBOARD_E2E_ADMIN_SETTINGS = array( 'use_modern_users_page', 'use_modern_plugin_page', 'enable_role_editor', 'enable_database_explorer', 'enable_activity_logger' );
 const FLEXIFY_DASHBOARD_E2E_ADMIN_SAVED    = 'flexify_e2e_admin_settings';
 const FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN  = 'flexify-dashboard-e2e-sample/flexify-dashboard-e2e-sample.php';
+/** Requires the sample plugin, and is never switched on: its card shows a requirement that is not met. */
+const FLEXIFY_DASHBOARD_E2E_DEPENDENT_PLUGIN = 'flexify-dashboard-e2e-dependent/flexify-dashboard-e2e-dependent.php';
 
 /**
  * Delete what the administration specs (users, roles, plugins, database, activity log, notices)
@@ -450,11 +452,13 @@ function flexify_dashboard_e2e_delete_admin_data(): void {
 		deactivate_plugins( FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN, true );
 	}
 
-	$folder = trailingslashit( WP_PLUGIN_DIR ) . dirname( FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN );
+	foreach ( array( FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN, FLEXIFY_DASHBOARD_E2E_DEPENDENT_PLUGIN ) as $plugin ) {
+		$folder = trailingslashit( WP_PLUGIN_DIR ) . dirname( $plugin );
 
-	if ( is_dir( $folder ) ) {
-		wp_delete_file( trailingslashit( WP_PLUGIN_DIR ) . FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN );
-		rmdir( $folder ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture, an emptied folder.
+		if ( is_dir( $folder ) ) {
+			wp_delete_file( trailingslashit( WP_PLUGIN_DIR ) . $plugin );
+			rmdir( $folder ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture, an emptied folder.
+		}
 	}
 
 	$table = $wpdb->prefix . \MeuMouse\Flexify_Dashboard\Activity\ActivityDatabase::TABLE_SUFFIX;
@@ -536,6 +540,12 @@ function flexify_dashboard_e2e_admin( bool $on ): array {
 
 	// phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
 	file_put_contents( trailingslashit( WP_PLUGIN_DIR ) . FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN, $sample );
+	wp_mkdir_p( trailingslashit( WP_PLUGIN_DIR ) . dirname( FLEXIFY_DASHBOARD_E2E_DEPENDENT_PLUGIN ) );
+	// phpcs:ignore WordPress.WP.AlternativeFunctions -- test fixture.
+	file_put_contents(
+		trailingslashit( WP_PLUGIN_DIR ) . FLEXIFY_DASHBOARD_E2E_DEPENDENT_PLUGIN,
+		"<?php\n/**\n * Plugin Name: E2E Dependent Plugin\n * Description: Written by the Flexify Dashboard end-to-end tests and removed by them.\n * Version: 1.0.0\n * Requires Plugins: " . dirname( FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN ) . "\n */\n"
+	);
 	wp_clean_plugins_cache();
 
 	$admin = get_user_by( 'login', FLEXIFY_DASHBOARD_E2E_LOGIN );
@@ -561,6 +571,7 @@ function flexify_dashboard_e2e_admin( bool $on ): array {
 	return array(
 		'member'   => is_wp_error( $member ) ? 0 : $member,
 		'plugin'   => FLEXIFY_DASHBOARD_E2E_SAMPLE_PLUGIN,
+		'dependent' => FLEXIFY_DASHBOARD_E2E_DEPENDENT_PLUGIN,
 		'options'  => $wpdb->options,
 		'activity' => (int) $wpdb->insert_id,
 	);

@@ -13889,3 +13889,19 @@ msgstr "%s não é válido."
 
 msgid "This address does not exist."
 msgstr "Este endereço não existe."
+
+#: app/src/modules/plugins/PluginCard.vue
+msgid "Requires"
+msgstr "Requer"
+
+#: app/src/modules/plugins/PluginCard.vue
+msgid "Required plugins"
+msgstr "Plugins requisitados"
+
+#: app/src/modules/plugins/plugins.ts
+msgid "%s (inactive)"
+msgstr "%s (inativo)"
+
+#: app/src/modules/plugins/plugins.ts
+msgid "%s (not installed)"
+msgstr "%s (não instalado)"

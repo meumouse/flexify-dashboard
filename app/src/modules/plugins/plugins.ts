@@ -1,5 +1,6 @@
 import { htmlToText } from '@/core/html';
-import { __ } from '@/core/i18n';
+import { __, sprintf } from '@/core/i18n';
+import type { BadgeTone } from '@/ui/Badge.vue';
 
 /**
  * Plugins as the routes of the plugin describe them, and the arithmetic of the plugins screen.
@@ -10,6 +11,16 @@ export interface PluginLink {
 	label: string;
 	url: string;
 	external?: boolean;
+}
+
+/** A plugin another one names in its "Requires Plugins" header, and how it stands on this site. */
+export interface RequiredPlugin {
+	/** The directory slug, which is the plugin's folder. */
+	slug: string;
+	/** The plugin's name, or its slug when the site has never learned the name. */
+	name: string;
+	installed: boolean;
+	active: boolean;
 }
 
 /** An installed plugin (`flexify-dashboard/v1/plugins`, and the JSON block `InstalledPlugins` prints). */
@@ -35,6 +46,8 @@ export interface Plugin {
 	icon_dark?: string;
 	/** What "View details" opens; null when the plugin has no directory card. */
 	details_slug?: string | null;
+	/** The plugins it cannot run without; empty for most. */
+	requires_plugins?: RequiredPlugin[];
 	/** Links the plugin adds next to "Deactivate", such as Settings. */
 	action_links?: PluginLink[];
 	/** Links the plugin adds under its description, such as Docs or Support. */
@@ -127,6 +140,22 @@ export function keepAdminLinks(fresh: Plugin[], printed: Plugin[]): Plugin[] {
 
 		return { ...plugin, action_links: seen.action_links, row_meta: seen.row_meta, details_slug: plugin.details_slug ?? seen.details_slug };
 	});
+}
+
+/**
+ * How a required plugin is written on a card. One that is active needs only its name; one that is
+ * not says what is missing in words, because the colour alone would not reach everyone.
+ *
+ * @param required The required plugin.
+ */
+export function requirementBadge(required: RequiredPlugin): { label: string; tone: BadgeTone } {
+	const name = htmlToText(required.name);
+
+	if (required.active) {
+		return { label: name, tone: 'success' };
+	}
+
+	return required.installed ? { label: sprintf(__('%s (inactive)'), name), tone: 'warning' } : { label: sprintf(__('%s (not installed)'), name), tone: 'danger' };
 }
 
 /**

@@ -12,11 +12,11 @@ import Link from '@/ui/Link.vue';
 import Switch from '@/ui/Switch.vue';
 import PluginIcon from './PluginIcon.vue';
 import { usePluginActions } from './api';
-import { siteHost, type Plugin } from './plugins';
+import { requirementBadge, siteHost, type Plugin } from './plugins';
 
 /**
- * One installed plugin as a card: its icon and the site it comes from on top, what it does, and at
- * the foot "Manage" (its own links, details, updates, deletion) and the switch that turns it on or
+ * One installed plugin as a card: its icon and the site it comes from on top, what it does, the
+ * plugins it requires, and at the foot "Manage" (its own links, details, updates, deletion) and the switch that turns it on or
  * off. The card is the grid's list item, so a screen reader still hears "list, N items".
  *
  * While the plugin is being deleted the card says so and takes no other action: its controls go
@@ -33,6 +33,7 @@ const { activate, deactivate, update, remove, toggleAutoUpdate } = usePluginActi
 const name = computed(() => htmlToText(props.plugin.Name));
 const site = computed(() => props.plugin.PluginURI || props.plugin.AuthorURI || '');
 const host = computed(() => siteHost(site.value));
+const requirements = computed(() => (props.plugin.requires_plugins ?? []).map((required) => ({ slug: required.slug, ...requirementBadge(required) })));
 const switching = computed(() => activate.isLoading.value || deactivate.isLoading.value);
 /** Set from the confirmation until the card leaves the list; a failed delete gives the card back. */
 const deleting = ref(false);
@@ -127,6 +128,13 @@ function setActive(active: boolean): void {
 			</div>
 
 			<p class="fd:line-clamp-3 fd:text-theme-sm fd:text-ui-muted">{{ htmlToText(plugin.Description) }}</p>
+
+			<ul v-if="requirements.length" class="fd:mt-auto fd:flex fd:flex-wrap fd:items-center fd:gap-1.5" :aria-label="__('Required plugins')" data-fd-requires>
+				<li class="fd:text-theme-xs fd:text-ui-muted" aria-hidden="true">{{ __('Requires') }}</li>
+				<li v-for="required in requirements" :key="required.slug" class="fd:min-w-0">
+					<Badge :tone="required.tone" class="fd:max-w-full"><span class="fd:truncate">{{ required.label }}</span></Badge>
+				</li>
+			</ul>
 		</div>
 
 		<div :class="['fd:flex fd:items-center fd:justify-between fd:gap-3 fd:border-t fd:border-ui-border fd:px-5 fd:py-3 fd:transition-opacity', deleting ? 'fd:opacity-40' : '']" :inert="deleting">

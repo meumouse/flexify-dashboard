@@ -232,6 +232,12 @@
       "%d waiting for you": [
         "%d esperando por você"
       ],
+      "%s (inactive)": [
+        "%s (inativo)"
+      ],
+      "%s (not installed)": [
+        "%s (não instalado)"
+      ],
       "%s ago": [
         "%s atrás"
       ],
@@ -6158,6 +6164,12 @@
       ],
       "Required": [
         "Obrigatório"
+      ],
+      "Required plugins": [
+        "Plugins requisitados"
+      ],
+      "Requires": [
+        "Requer"
       ],
       "Requires PHP": [
         "Requer PHP"

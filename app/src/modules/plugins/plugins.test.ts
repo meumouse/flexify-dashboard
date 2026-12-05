@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { button, mountForTest, printBootPage, settle, stubFetch } from '@/modules/users/testing';
 import PluginsApp from './PluginsApp.vue';
-import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, repoIcon, siteHost, starFill, starsOf, type Extension, type RepoPlugin, type Plugin } from './plugins';
+import { filterExtensions, formatInstalls, initialsOf, isInstalled, keepAdminLinks, pluginPath, PLUGINS_SCRIPT_ID, repositoryUrl, requirementBadge, repoIcon, siteHost, starFill, starsOf, type Extension, type RepoPlugin, type Plugin } from './plugins';
 import { routes } from './routes';
 
 const plugin = (name: string, file: string, folder: string, active: boolean, update = false): Plugin => ({
@@ -131,6 +131,33 @@ describe('keepAdminLinks', () => {
 
 	it('drops them once the plugin was switched off, which is when they change', () => {
 		expect(keepAdminLinks([{ ...printed, active: false, action_links: [] }], [printed])[0].action_links).toEqual([]);
+	});
+});
+
+describe('required plugins', () => {
+	const required = { slug: 'woocommerce', name: 'WooCommerce', installed: true, active: true };
+
+	it('names an active requirement, and says in words what an unmet one lacks', () => {
+		expect(requirementBadge(required)).toEqual({ label: 'WooCommerce', tone: 'success' });
+		expect(requirementBadge({ ...required, active: false })).toEqual({ label: 'WooCommerce (inactive)', tone: 'warning' });
+		expect(requirementBadge({ ...required, installed: false, active: false })).toEqual({ label: 'WooCommerce (not installed)', tone: 'danger' });
+	});
+
+	it('lists them on the card of the plugin that requires them, and on no other', async () => {
+		const dependent = { ...plugin('Shop Add-on', 'shop-addon/shop-addon.php', 'shop-addon', false), requires_plugins: [required, { slug: 'missing', name: 'missing', installed: false, active: false }] };
+
+		document.body.insertAdjacentHTML(
+			'beforeend',
+			`<script type="application/json" id="${PLUGINS_SCRIPT_ID}">${JSON.stringify({ [installed[0].slug]: installed[0], [dependent.slug]: dependent })}</script>`,
+		);
+
+		await mountForTest(PluginsApp, routes);
+
+		const list = (file: string) => row(file).querySelector('[data-fd-requires]');
+
+		expect(list(installed[0].slug)).toBeNull();
+		expect(list(dependent.slug)?.textContent).toContain('WooCommerce');
+		expect(list(dependent.slug)?.textContent).toContain('missing (not installed)');
 	});
 });
 
