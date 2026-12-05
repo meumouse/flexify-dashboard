@@ -104,7 +104,7 @@ class Mds {
 	private static function define_defaults() {
 		$defaults = array(
 			'FLEXIFY_DASHBOARD_MDS_API_URL'    => 'https://cloud.meumouse.com',
-			'FLEXIFY_DASHBOARD_MDS_API_KEY'    => 'mds_4bd990b1402358418243a50d74e3babca2b3e8fc3106d3eaf50a85e5b1669e63',
+			'FLEXIFY_DASHBOARD_MDS_API_KEY'    => 'mds_705f6259ed3b0884bc331a92b39838112ad97f22af0543e31063123f345e8831',
 			'FLEXIFY_DASHBOARD_MDS_PUBLIC_KEY' => 'fLpjcbSx1ccEDAYjf0BheQDhn9W+iBYaJAxT+eQ0Mac=',
 		);
 
@@ -147,7 +147,7 @@ class Mds {
 					'product_slug'     => self::SLUG,
 					'type'             => 'plugin',
 					'file'             => plugin_basename( self::$plugin_file ),
-					'current_version'  => defined( 'FLEXIFY_DASHBOARD_VERSION' ) ? FLEXIFY_DASHBOARD_VERSION : '0.0.0',
+					'current_version'  => defined( 'FLEXIFY_DASHBOARD_VERSION' ) ? FLEXIFY_DASHBOARD_VERSION : '2.0.0',
 					'api_base_url'     => $config['api_base_url'],
 					'api_key'          => $config['api_key'],
 					'public_key'       => $config['public_key'],
