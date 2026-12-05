@@ -71,6 +71,41 @@ class PixelYourSite {
 			'callback' => array( $this, 'get_audit' ),
 			'permission_callback' => array( Adapter::class, 'can_view_settings' ),
 		) );
+
+		register_rest_route( self::NAMESPACE, '/pixelyoursite/summary-email', array(
+			'methods' => WP_REST_Server::CREATABLE,
+			'callback' => array( $this, 'send_summary_email' ),
+			'permission_callback' => array( Adapter::class, 'can_send_summary' ),
+		) );
+	}
+
+
+	/**
+	 * Send the purchase summary e-mail to whoever asked, as a test.
+	 *
+	 * @since 2.1.0
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function send_summary_email() {
+		$recipient = Adapter::send_test_summary();
+
+		if ( null === $recipient ) {
+			return self::answer( null );
+		}
+
+		if ( '' === $recipient ) {
+			return new WP_Error(
+				'flexify_dashboard_pixelyoursite_email_failed',
+				__( 'The e-mail could not be sent. Check that this site can send e-mail.', 'flexify-dashboard' ),
+				array( 'status' => 500 )
+			);
+		}
+
+		return rest_ensure_response( array(
+			'recipient' => $recipient,
+			/* translators: %s: e-mail address */
+			'message' => sprintf( __( 'Sent to %s.', 'flexify-dashboard' ), $recipient ),
+		) );
 	}
 
 

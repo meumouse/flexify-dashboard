@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useQuery } from '@pinia/colada';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import ApexChart from '@/charts/ApexChart.vue';
 import ChartDonut from '@/charts/ChartDonut.vue';
+import { useConfirm } from '@/composables/useConfirm';
+import { useToasts } from '@/composables/useToasts';
 import { useNamespace } from '@/core/api';
 import { query } from '@/core/api/client';
 import { errorMessage } from '@/core/errors';
@@ -11,10 +13,11 @@ import { __ } from '@/core/i18n';
 import CardState from '@/modules/dashboard/cards/CardState.vue';
 import StatRow from '@/modules/dashboard/cards/StatRow.vue';
 import { isoDate } from '@/modules/dashboard/cards/shared';
+import Button from '@/ui/Button.vue';
 import Notice from '@/ui/Notice.vue';
 import Icon from '@/ui/icons/Icon.vue';
 import { currencyOf, formatValue, isOk, listAt, valueAt } from './paths';
-import type { WidgetDefinition, WidgetValue } from './types';
+import type { WidgetAction, WidgetDefinition, WidgetValue } from './types';
 
 /**
  * Draw a widget a plugin described as data: fetch its route (with the dashboard period, when the
@@ -104,6 +107,33 @@ const checks = computed(() => {
 	return listAt(data.value, items).map((entry) => ({ label: String(valueAt(entry, label) ?? ''), ok: isOk(valueAt(entry, ok)), hint: hint ? String(valueAt(entry, hint) ?? '') : '' }));
 });
 
+const toasts = useToasts();
+const confirm = useConfirm();
+/** Id of the action whose request is under way. */
+const running = ref('');
+
+/** Call the route of an action, say what it answered and read the widget again. */
+async function run(action: WidgetAction): Promise<void> {
+	const request = action.request;
+
+	if (!request || running.value || (action.confirm && !(await confirm({ title: action.confirm, confirmLabel: action.label })))) {
+		return;
+	}
+
+	running.value = action.id;
+
+	try {
+		const response = await useNamespace(request.namespace).request<{ message?: unknown } | null>(request.method, request.route, {});
+
+		toasts.success(typeof response?.message === 'string' && response.message ? response.message : __('Done'), { title: action.label });
+		void answer.refetch();
+	} catch (error) {
+		toasts.error(errorMessage(error), { title: action.label });
+	} finally {
+		running.value = '';
+	}
+}
+
 const empty = computed(() => ['list', 'donut', 'checklist'].includes(props.widget.renderer) && !rows.value.length && !segments.value.length && !checks.value.length);
 </script>
 
@@ -156,5 +186,22 @@ const empty = computed(() => ['list', 'donut', 'checklist'].includes(props.widge
 		<a v-if="widget.link && !answer.isLoading.value" :href="widget.link.url" class="fd:mt-4 fd:inline-flex fd:items-center fd:gap-1 fd:text-theme-sm fd:font-medium fd:text-ui-primary fd:hover:underline">
 			{{ widget.link.label }}<Icon icon="chevron-right" :size="16" />
 		</a>
+
+		<div v-if="widget.actions?.length && !answer.isLoading.value" class="fd:mt-4 fd:flex fd:flex-wrap fd:gap-2" data-fd-part="actions">
+			<Button
+				v-for="action in widget.actions"
+				:key="action.id"
+				size="sm"
+				variant="outline"
+				:href="action.url || undefined"
+				:target="action.url && action.new_tab ? '_blank' : undefined"
+				:loading="running === action.id"
+				:disabled="Boolean(running) && running !== action.id"
+				:data-widget-action="action.id"
+				@click="action.request && run(action)"
+			>
+				{{ action.label }}
+			</Button>
+		</div>
 	</div>
 </template>

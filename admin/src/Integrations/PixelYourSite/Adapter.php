@@ -90,6 +90,7 @@ class Adapter {
 	const REPORT_CACHE = '\PixelYourSite\PurchaseReportCache';
 	const REPORT_ORDER_DATA = '\PixelYourSite\PurchaseReportOrderData';
 	const AUDIT = '\PixelYourSite\MCP\Abilities\GetTrackingAuditAbility';
+	const REPORT_EMAIL = '\PixelYourSite\PurchaseReportEmail';
 
 
 	/**
@@ -338,6 +339,47 @@ class Adapter {
 		$value = (string) $value;
 
 		return strlen( $value ) > 11 ? substr( $value, 0, 4 ) . '...' . substr( $value, -4 ) : $value;
+	}
+
+
+	/**
+	 * May the current user send themselves the summary e-mail? The plugin asks both capabilities
+	 * of whoever presses its own "Send test" button.
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public static function can_send_summary() {
+		return self::can_view_reports() && self::can_view_settings() && self::has( self::REPORT_EMAIL, 'sendSummary' );
+	}
+
+
+	/**
+	 * Send the purchase summary e-mail to the current user, as a test: it goes out even without
+	 * purchases, for the period the plugin's settings ask (the last week or the last 30 days).
+	 *
+	 * Like the plugin's own "Send test" button, it never goes to the address of the settings: a
+	 * test is for whoever asked.
+	 *
+	 * @since 2.1.0
+	 * @return string|null The address it went to; an empty string when the site could not send it;
+	 *                     null when the plugin no longer offers the e-mail.
+	 */
+	public static function send_test_summary() {
+		$recipient = (string) wp_get_current_user()->user_email;
+
+		if ( ! self::is_available() || ! self::has( self::REPORT_EMAIL, 'sendSummary' ) || ! is_email( $recipient ) ) {
+			return null;
+		}
+
+		$period = 'month' === self::call( self::REPORT_EMAIL, 'period' ) ? 'month' : 'week';
+		$sent = self::call( self::REPORT_EMAIL, 'sendSummary', array( $recipient, $period, true ) );
+
+		if ( null === $sent ) {
+			return null;
+		}
+
+		return (int) $sent > 0 ? $recipient : '';
 	}
 
 

@@ -22,6 +22,17 @@ export type WidgetValue = {
 	trend_path?: string;
 };
 
+/** A button under a widget. With `request` it calls the route; otherwise it opens `url`. */
+export type WidgetAction = {
+	id: string;
+	label: string;
+	url: string;
+	new_tab: boolean;
+	request: { namespace: string; route: string; method: 'POST' | 'PUT' | 'PATCH' | 'DELETE' } | null;
+	/** Asked before the request, when not empty. */
+	confirm: string;
+};
+
 export type WidgetDefinition = {
 	id: string;
 	title: string;
@@ -43,6 +54,8 @@ export type WidgetDefinition = {
 	/** Currency of `money` values: an ISO code, or a path in the answer prefixed with `@`. */
 	currency?: string;
 	link?: { label: string; url: string };
+	/** Buttons under the widget: a link, or a call to a REST route that may answer `{ message }`. */
+	actions?: WidgetAction[];
 } & (
 	| { renderer: 'kpis'; fields: { items: WidgetValue[] } }
 	| { renderer: 'facts'; fields: { items: WidgetValue[] } }

@@ -131,6 +131,15 @@ Os valores são lidos da resposta por caminho com ponto (`totals.revenue`, `item
 
 Formatos: `number`, `money`, `money-cents` (valor em centavos: 4990 → R$ 49,90), `percent` (já em 0–100), `ratio` (fração 0–1 escrita como porcentagem), `text` (padrão) e `date`.
 
+Além de `link`, um widget pode declarar `actions`: botões desenhados sob o conteúdo. Cada um é um link (`url`, `new_tab?`) ou uma chamada a uma rota REST (`request`: `namespace`, `route`, `method?`, `POST` por padrão), com `confirm?` perguntado antes. A rota pode responder `{ message }`, que vira o aviso de sucesso; depois da chamada o widget é lido de novo.
+
+```php
+'actions' => array(
+	array( 'id' => 'docs', 'label' => __( 'Documentation', 'my-plugin' ), 'url' => 'https://example.com/docs', 'new_tab' => true ),
+	array( 'id' => 'sync', 'label' => __( 'Sync now', 'my-plugin' ), 'request' => array( 'namespace' => 'my-plugin/v1', 'route' => 'sync' ), 'confirm' => __( 'Sync everything now?', 'my-plugin' ) ),
+),
+```
+
 No caminho, `*` percorre uma lista: `days.*.date` é a data de cada dia, o que os rótulos e as séries de um gráfico pedem. Em `checklist`, `ok` aceita booleano ou palavra de status (`ok`, `success`, `active`, `connected`, `enabled`, `done` passam; qualquer outra é marcada como atenção).
 
 ## Widgets dos plugins MeuMouse

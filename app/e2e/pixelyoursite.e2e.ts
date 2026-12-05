@@ -81,7 +81,28 @@ test('the dashboard shows the purchases tracked, where they were sent and how th
 	expect(errors).toEqual([]);
 });
 
-const ORDERS = '#fd-orders-page';
+test("the setup widget leads to the plugin's tools and sends the summary e-mail to whoever asks", async ({ page }) => {
+	const errors = collectErrors(page);
+
+	await openAdmin(page, '?dashboard_category=ecommerce');
+
+	const audit = await widgetCard(page, 'pixelyoursite-audit');
+
+	// Shortcuts are plain links to the plugin's own screens.
+	await expect(audit.locator('[data-widget-action="utm"]')).toHaveAttribute('href', /page=pixelyoursite_utm/);
+	await expect(audit.locator('[data-widget-action="system"]')).toHaveAttribute('href', /page=pixelyoursite_report/);
+
+	// A test goes out even without purchases, to the address of the user who pressed the button.
+	const sent = page.waitForResponse((response) => response.url().includes('pixelyoursite/summary-email') && response.request().method() === 'POST');
+
+	await audit.locator('[data-widget-action="summary-email"]').click();
+	expect((await sent).status()).toBe(200);
+	await expect(page.locator('[data-fd-component="toast"]').filter({ hasText: '@' })).toBeVisible();
+
+	expect(errors).toEqual([]);
+});
+
+const ORDERS ='#fd-orders-page';
 
 const orderLink = (page: Page, id: number) => page.locator(ORDERS).getByRole('link', { name: `#${id}`, exact: true });
 

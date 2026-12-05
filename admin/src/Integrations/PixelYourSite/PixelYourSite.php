@@ -243,6 +243,19 @@ class PixelYourSite {
 			'renderer' => 'checklist',
 			'fields' => array( 'items' => 'checks', 'label' => 'label', 'ok' => 'ok', 'hint' => 'hint' ),
 			'link' => array( 'label' => __( 'Open PixelYourSite', 'flexify-dashboard' ), 'url' => Adapter::url( 'settings' ) ),
+			'actions' => array_merge(
+				array(
+					array( 'id' => 'utm', 'label' => __( 'UTM builder', 'flexify-dashboard' ), 'url' => Adapter::url( 'utm' ) ),
+					array( 'id' => 'system', 'label' => __( 'System report', 'flexify-dashboard' ), 'url' => Adapter::url( 'system' ) ),
+				),
+				Adapter::can_send_summary() ? array(
+					array(
+						'id' => 'summary-email',
+						'label' => __( 'Send me the summary e-mail', 'flexify-dashboard' ),
+						'request' => array( 'namespace' => Routes::NAMESPACE, 'route' => 'pixelyoursite/summary-email' ),
+					),
+				) : array()
+			),
 		);
 
 		return $widgets;

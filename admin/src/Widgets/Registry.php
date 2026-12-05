@@ -170,7 +170,58 @@ class Registry {
 			);
 		}
 
+		$actions = self::clean_actions( $widget['actions'] ?? array() );
+
+		if ( $actions ) {
+			$normalized['actions'] = $actions;
+		}
+
 		return $normalized;
+	}
+
+
+	/**
+	 * The buttons under a widget: each is a link (`url`, `new_tab`) or a call to a REST route
+	 * (`request`: `namespace`, `route`, `method`), asked first when it declares `confirm`. A button
+	 * with neither is left out.
+	 *
+	 * @since 2.1.0
+	 * @param mixed $actions Declared actions.
+	 * @return array
+	 */
+	private static function clean_actions( $actions ) {
+		$clean = array();
+
+		foreach ( is_array( $actions ) ? $actions : array() as $index => $action ) {
+			if ( ! is_array( $action ) ) {
+				continue;
+			}
+
+			$label   = sanitize_text_field( $action['label'] ?? '' );
+			$url     = esc_url_raw( (string) ( $action['url'] ?? '' ) );
+			$request = is_array( $action['request'] ?? null ) ? $action['request'] : array();
+			$method  = strtoupper( (string) ( $request['method'] ?? 'POST' ) );
+			$request = empty( $request['namespace'] ) || empty( $request['route'] ) ? null : array(
+				'namespace' => self::route_part( $request['namespace'] ),
+				'route'     => self::route_part( $request['route'] ),
+				'method'    => in_array( $method, array( 'POST', 'PUT', 'PATCH', 'DELETE' ), true ) ? $method : 'POST',
+			);
+
+			if ( '' === $label || ( '' === $url && ! $request ) ) {
+				continue;
+			}
+
+			$clean[] = array(
+				'id'      => sanitize_key( (string) ( $action['id'] ?? $index ) ),
+				'label'   => $label,
+				'url'     => $request ? '' : $url,
+				'new_tab' => ! empty( $action['new_tab'] ),
+				'request' => $request,
+				'confirm' => sanitize_text_field( $action['confirm'] ?? '' ),
+			);
+		}
+
+		return $clean;
 	}
 
 
