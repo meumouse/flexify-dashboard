@@ -80,6 +80,16 @@ export function wpAcf<T = Record<string, unknown>>(...args: string[]): T {
 	return run<T>(fixtures.replace(/fixtures\.php$/, 'acf.php'), args);
 }
 
+/**
+ * Run a command of the SEO plugins integration's fixtures (`seo.php`): `plugin <id>|off`, `check`,
+ * `stored <post|term> <id>`.
+ *
+ * @param args Command and arguments.
+ */
+export function wpSeo<T = Record<string, unknown>>(...args: string[]): T {
+	return run<T>(fixtures.replace(/fixtures\.php$/, 'seo.php'), args);
+}
+
 function run<T>(file: string, args: string[]): T {
 	const cli = process.env.FLEXIFY_DASHBOARD_WP_CLI;
 

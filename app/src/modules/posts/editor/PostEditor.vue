@@ -12,6 +12,8 @@ import { errorMessage, isNotFound } from '@/core/errors';
 import { __, sprintf } from '@/core/i18n';
 import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
+import { SeoFields } from '@/modules/seo/lazy';
+import { useSeoSection } from '@/modules/seo/useSeoSection';
 import { refreshQueries } from '@/core/queries';
 import { useSessionStore } from '@/stores/session';
 import Badge from '@/ui/Badge.vue';
@@ -95,6 +97,14 @@ const acfGroups = computed(() => ({
 	normal: acf.groups.value.filter((group) => group.position !== 'acf_after_title' && group.position !== 'side'),
 	side: acf.groups.value.filter((group) => group.position === 'side'),
 }));
+// What the site's SEO plugin stores for this post, when there is one: its fields take the place of
+// the three the panel keeps by itself. The plugin's variables read the post as the form holds it;
+// the start of the text is enough for the ones that quote it.
+const seo = useSeoSection(
+	() => (loading.value || notFound.value || hasBlocks.value || loadError.value ? null : { object: 'post', id: id.value, type: 'post' }),
+	() => ({ title: form.title, excerpt: form.excerpt, content: form.content.slice(0, 2000), slug: form.slug }),
+);
+
 /** Whether a part of the editor is shown: a field group can ask to hide it, as on the native editor. */
 const shows = (part: string) => !acf.hidden.value.has(part);
 
@@ -122,7 +132,7 @@ const layout = useScreenLayout(
 );
 
 const snapshot = computed(() => JSON.stringify(form));
-const isDirty = computed(() => snapshot.value !== savedSnapshot.value || acf.dirty.value);
+const isDirty = computed(() => snapshot.value !== savedSnapshot.value || acf.dirty.value || seo.dirty.value);
 const live = computed(() => isLive(post.value?.status ?? ''));
 /** What saving from here would drop from the post as it was written elsewhere. */
 const dropped = computed(() => (post.value ? unsupportedMarkup(post.value.flexify_editor_content ?? post.value.content.raw) : []));
@@ -226,6 +236,8 @@ async function save(status: string): Promise<void> {
 		// The custom fields go after the post, which has an id by now. A failure there is toasted
 		// by the section; the post itself is saved.
 		await acf.save(data.id);
+		// So do the SEO plugin's fields.
+		await seo.save(data.id);
 
 		fill(data, names, form.featured);
 		id.value = data.id;
@@ -403,8 +415,9 @@ const lastModified = computed(() => (post.value?.modified ? new Intl.DateTimeFor
 					</Card>
 				</template>
 				<template #seo>
-					<Card :title="__('Search engines')">
-						<div class="fd:flex fd:flex-col fd:gap-5">
+					<Card :title="__('Search engines')" data-testid="post-seo">
+						<SeoFields v-if="seo.state.value !== 'none'" :seo="seo" :classic-url="classicUrl" />
+						<div v-else class="fd:flex fd:flex-col fd:gap-5">
 							<FormField :label="__('SEO title')" :hint="__('The title search engines show. Left empty, the post title is used.')"><Input v-model="form.seoTitle" /></FormField>
 							<FormField :label="__('Meta description')"><Textarea v-model="form.seoDescription" :rows="2" /></FormField>
 							<FormField :label="__('Canonical URL')" :hint="__('Only when this post is a copy of a page at another address.')">
