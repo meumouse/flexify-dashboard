@@ -20,6 +20,7 @@ import Skeleton from '@/ui/Skeleton.vue';
 import Table, { type TableColumn } from '@/ui/Table.vue';
 import Tabs from '@/ui/Tabs.vue';
 import type { Order } from '@/shared/woo/types';
+import { activeOrderFilters, cleanOrderFilters, orderFilterDefaults, orderFilterKey, orderFilterParams } from '@/shared/woo/orderFilters';
 import ListPanel, { type ActiveFilter } from '../components/ListPanel.vue';
 import SearchField from '../components/SearchField.vue';
 import StatStrip, { type StatItem } from '../components/StatStrip.vue';
@@ -56,7 +57,8 @@ const DEFAULT_FILTERS = {
 	view: 'list',
 };
 
-type Filters = typeof DEFAULT_FILTERS;
+/** The list's own filters, plus one per filter an extension described (`shared/woo/orderFilters`). */
+type Filters = typeof DEFAULT_FILTERS & Record<string, string | number>;
 
 const POLL_INTERVAL = 60_000;
 
@@ -70,7 +72,8 @@ const router = useRouter();
 const confirm = useConfirm();
 const toasts = useToasts();
 const { price, classicUrl, statusItems, statusLabel, statusTone } = useOrderHelpers();
-const { filters, setFilters } = useRouteFilters(DEFAULT_FILTERS);
+const extensionFilters = cleanOrderFilters(woo.data.order_filters);
+const { filters, setFilters } = useRouteFilters<Filters>({ ...DEFAULT_FILTERS, ...orderFilterDefaults(extensionFilters) });
 const { hidden, toggle: toggleColumn } = useHiddenColumns('fd-orders-hidden-columns', (key) => TOGGLEABLE_COLUMNS.includes(key) || key.startsWith(PLUGIN_COLUMN));
 
 const selected = ref<number[]>([]);
@@ -98,6 +101,7 @@ const searchParams = computed(() => ({
 	fd_created_via: filters.value.created_via,
 	fd_origin: filters.value.origin,
 	fd_subscription_relation: filters.value.subscription,
+	...orderFilterParams(extensionFilters, filters.value),
 	...dateRange(filters.value.date),
 }));
 
@@ -124,7 +128,7 @@ const firstLoad = computed(() => orders.isPending.value);
 const hasActiveFilters = computed(() => {
 	const value = filters.value;
 
-	return Boolean(value.search || value.date || value.payment_method || value.created_via || value.origin || value.subscription || value.customer);
+	return Boolean(value.search || value.date || value.payment_method || value.created_via || value.origin || value.subscription || value.customer || activeOrderFilters(extensionFilters, value).length);
 });
 
 // The counters double as the poll for new orders.
@@ -413,6 +417,8 @@ const activeFilters = computed<ActiveFilter[]>(() => {
 	if (value.subscription) list.push({ key: 'subscription', label: sprintf(__('Subscription: %s'), labelOf(subscriptionOptions, value.subscription)) });
 	if (value.customer) list.push({ key: 'customer', label: sprintf(__('Customer: %s'), value.customer_name || `#${value.customer}`) });
 
+	list.push(...activeOrderFilters(extensionFilters, value));
+
 	return list;
 });
 
@@ -423,7 +429,7 @@ function removeFilter(key: string): void {
 function clearFilters(): void {
 	const value = filters.value;
 
-	applyFilters({ ...DEFAULT_FILTERS, status: value.status, period: value.period, per_page: value.per_page, view: value.view, orderby: value.orderby, order: value.order });
+	applyFilters({ ...DEFAULT_FILTERS, ...orderFilterDefaults(extensionFilters), status: value.status, period: value.period, per_page: value.per_page, view: value.view, orderby: value.orderby, order: value.order });
 }
 
 const allSelected = computed({
@@ -510,6 +516,9 @@ const page = computed({ get: () => filters.value.page, set: (value: number) => s
 				</FormField>
 				<FormField v-if="subscriptionOptions.length" :label="__('Subscription')">
 					<Select :model-value="filters.subscription" :options="subscriptionOptions" :placeholder="__('Any order')" @update:model-value="applyFilters({ subscription: $event })" />
+				</FormField>
+				<FormField v-for="filter in extensionFilters" :key="filter.id" :label="filter.label">
+					<Select :model-value="String(filters[orderFilterKey(filter.id)] ?? '')" :options="filter.options" :placeholder="filter.placeholder" @update:model-value="applyFilters({ [orderFilterKey(filter.id)]: $event })" />
 				</FormField>
 			</template>
 			<template #notice>

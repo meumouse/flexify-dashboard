@@ -237,6 +237,24 @@ class Adapter {
 
 
 	/**
+	 * Ids of the orders of the report's window with one verdict.
+	 *
+	 * @since 2.1.0
+	 * @param string $verdict One of `VERDICT_FILTERS`.
+	 * @return int[]|null Null for an unknown verdict, or when the plugin no longer answers.
+	 */
+	public static function order_ids( $verdict ) {
+		if ( ! in_array( $verdict, self::VERDICT_FILTERS, true ) || ! self::is_available() ) {
+			return null;
+		}
+
+		$ids = self::call( self::REPORT_CACHE, 'orderIds', array( 'woo', $verdict ) );
+
+		return is_array( $ids ) ? array_values( array_filter( array_map( 'absint', $ids ) ) ) : null;
+	}
+
+
+	/**
 	 * How the tracking is set up, one line per part that applies to this site.
 	 *
 	 * The plugin's audit answers a status per part, with notes written for an AI assistant. Only

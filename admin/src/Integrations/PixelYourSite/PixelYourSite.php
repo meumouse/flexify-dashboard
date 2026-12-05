@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Flexify_Dashboard\Integrations\PixelYourSite;
 
+use MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\WooCommerce;
 use MeuMouse\Flexify_Dashboard\Rest\PixelYourSite as Routes;
 
 defined('ABSPATH') || exit;
@@ -22,6 +23,24 @@ defined('ABSPATH') || exit;
 class PixelYourSite {
 
 	/**
+	 * Id of the verdict filter of the orders list.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const ORDER_FILTER = 'pys_purchase';
+
+	/**
+	 * Query parameter of `wc/v3/orders` that takes the verdict. Prefixed like the panel's own, so
+	 * it never collides with a WooCommerce argument.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	const ORDER_PARAM = 'fd_pys_purchase';
+
+
+	/**
 	 * Register hooks.
 	 *
 	 * @since 2.1.0
@@ -31,6 +50,94 @@ class PixelYourSite {
 		new Routes();
 
 		add_filter( 'flexify_dashboard/widgets', array( $this, 'add_widgets' ) );
+		add_filter( 'flexify-dashboard/woocommerce/js-data', array( $this, 'add_order_filter' ) );
+		// After the panel's own order filters, so the verdict narrows what they left.
+		add_filter( 'woocommerce_rest_orders_prepare_object_query', array( $this, 'filter_orders_query' ), 30, 2 );
+	}
+
+
+	/**
+	 * Address of the orders list narrowed to one verdict.
+	 *
+	 * @since 2.1.0
+	 * @param string $verdict One of `Adapter::VERDICT_FILTERS`.
+	 * @return string
+	 */
+	public static function orders_url( $verdict ) {
+		$list = WooCommerce::is_hpos_enabled() ? admin_url( 'admin.php?page=wc-orders' ) : admin_url( 'edit.php?post_type=shop_order' );
+
+		// The list keeps its filters in the hash; an extension's filter is prefixed with `x_`.
+		return $list . '#/?x_' . self::ORDER_FILTER . '=' . rawurlencode( $verdict );
+	}
+
+
+	/**
+	 * Describe the verdict filter to the orders list.
+	 *
+	 * It stands in for the summary box and the links the plugin prints above the native list, and
+	 * follows the same switch ("Orders list" in the plugin's WooCommerce settings).
+	 *
+	 * @since 2.1.0
+	 * @param array $data Store data printed for the WooCommerce screens.
+	 * @return array
+	 */
+	public function add_order_filter( $data ) {
+		if ( ! is_array( $data ) || ! Adapter::is_surface_on( 'list' ) ) {
+			return $data;
+		}
+
+		// No counts beside the labels: the plugin keeps its summary for an hour and counts trashed
+		// orders, so a number here would disagree with the list it filters.
+		$options = array(
+			array( 'value' => 'attention', 'label' => __( 'Needs attention', 'flexify-dashboard' ) ),
+			array( 'value' => 'tracked', 'label' => __( 'Tracked', 'flexify-dashboard' ) ),
+			array( 'value' => 'not_tracked', 'label' => __( 'Not tracked', 'flexify-dashboard' ) ),
+			array( 'value' => 'skipped', 'label' => __( 'Blocked', 'flexify-dashboard' ) ),
+		);
+
+		$filters = isset( $data['order_filters'] ) && is_array( $data['order_filters'] ) ? $data['order_filters'] : array();
+		$filters[] = array(
+			'id' => self::ORDER_FILTER,
+			'param' => self::ORDER_PARAM,
+			/* translators: %d: number of days */
+			'label' => sprintf( __( 'Purchase tracking (%d days)', 'flexify-dashboard' ), Adapter::window_days() ),
+			'placeholder' => __( 'Any tracking', 'flexify-dashboard' ),
+			'options' => $options,
+		);
+		$data['order_filters'] = $filters;
+
+		return $data;
+	}
+
+
+	/**
+	 * Narrow `wc/v3/orders` to the orders of one verdict.
+	 *
+	 * The plugin keeps the verdicts in a table of its own, so the filter is a list of ids: the
+	 * same list its filter gives the native table.
+	 *
+	 * @since 2.1.0
+	 * @param array            $args Query arguments.
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function filter_orders_query( $args, $request ) {
+		$verdict = sanitize_key( (string) $request->get_param( self::ORDER_PARAM ) );
+
+		if ( '' === $verdict || ! Adapter::is_surface_on( 'list' ) ) {
+			return $args;
+		}
+
+		$ids = Adapter::order_ids( $verdict );
+
+		if ( null === $ids ) {
+			return $args;
+		}
+
+		$included = isset( $args['post__in'] ) && is_array( $args['post__in'] ) && $args['post__in'] ? array_intersect( $args['post__in'], $ids ) : $ids;
+		$args['post__in'] = $included ? array_values( $included ) : array( 0 );
+
+		return $args;
 	}
 
 
@@ -76,7 +183,10 @@ class PixelYourSite {
 						array( 'label' => __( 'Need attention', 'flexify-dashboard' ), 'path' => 'attention', 'format' => 'number' ),
 					),
 				),
-				'link' => array( 'label' => __( 'Purchase report settings', 'flexify-dashboard' ), 'url' => Adapter::url( 'woo' ) ),
+				// The orders behind "Need attention", when the plugin lets the list be narrowed to them.
+				'link' => Adapter::is_surface_on( 'list' )
+					? array( 'label' => __( 'Orders that need attention', 'flexify-dashboard' ), 'url' => self::orders_url( 'attention' ) )
+					: array( 'label' => __( 'Purchase report settings', 'flexify-dashboard' ), 'url' => Adapter::url( 'woo' ) ),
 			);
 
 			$widgets[] = array(

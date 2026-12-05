@@ -123,6 +123,8 @@ export type StoreData = {
 	store?: { name: string; address: string[]; email: string };
 	/** WooCommerce Subscriptions, when it is active (`Integrations\WooCommerce\Subscriptions`). */
 	subscriptions?: SubscriptionsData;
+	/** Filters extensions add to the orders list, as PHP printed them; read through `cleanOrderFilters`. */
+	order_filters?: unknown;
 	urls: StoreUrls;
 };
 

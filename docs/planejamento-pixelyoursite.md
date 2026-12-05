@@ -47,7 +47,7 @@ Plano para mostrar no painel o que o [PixelYourSite](https://wordpress.org/plugi
 |---|---|
 | 0 | Feito. As duas rotas respondem no site local (`summary` e `audit`); sem pixel configurado a auditoria aponta "Tags" e o resumo traz 0% rastreado. |
 | 1 | Feito. Três widgets, registrados pelo filtro `flexify_dashboard/widgets`: compras rastreadas, envios por tag e configuração do rastreamento. Rotas conferidas com a fixture ligada. |
-| 2 | — |
+| 2 | Feito. `order_filters` no payload da loja (`shared/woo/orderFilters`), desenhado pela lista; o veredito chega em `fd_pys_purchase` e vira `post__in`. Sem contagem ao lado das opções: o resumo do PYS fica uma hora em cache e conta pedidos na lixeira, então o número discordaria da lista. |
 | 3 | — |
 | 4 | — |
 | 5 | — |

@@ -14,7 +14,7 @@ import { wpPixelYourSite } from './support/wp';
  * decides them.
  */
 
-type Data = { available: boolean; tracked: number; untracked: number; pixel: string };
+type Data = { available: boolean; tracked: number; untracked: number; pixel: string; orders: string };
 
 /** A widget as the dashboard page prints it in `#fd-dashboard-widgets`. */
 type Printed = { id: string; title: string };
@@ -78,5 +78,26 @@ test('the dashboard shows the purchases tracked, where they were sent and how th
 
 	await expectNoHorizontalScroll(page);
 	await expectAccessible(page, DASHBOARD);
+	expect(errors).toEqual([]);
+});
+
+const ORDERS = '#fd-orders-page';
+
+const orderLink = (page: Page, id: number) => page.locator(ORDERS).getByRole('link', { name: `#${id}`, exact: true });
+
+test('the orders list is narrowed to a verdict, from the address the widget links to', async ({ page }) => {
+	const errors = collectErrors(page);
+
+	// The address the dashboard widget links to, with another verdict.
+	await openAdmin(page, `${data.orders}#/?x_pys_purchase=tracked`);
+	await expect(orderLink(page, data.tracked)).toBeVisible();
+	await expect(orderLink(page, data.untracked)).toHaveCount(0);
+
+	await openAdmin(page, `${data.orders}#/?x_pys_purchase=not_tracked&search=e2e-untracked%40example.com`);
+	await expect(orderLink(page, data.untracked)).toBeVisible();
+	await expect(orderLink(page, data.tracked)).toHaveCount(0);
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page, ORDERS);
 	expect(errors).toEqual([]);
 });

@@ -191,6 +191,7 @@ switch ( $args[0] ?? '' ) {
 				'tracked'   => $tracked,
 				'untracked' => $untracked,
 				'pixel'     => FLEXIFY_DASHBOARD_E2E_PYS_PIXEL,
+				'orders'    => \MeuMouse\Flexify_Dashboard\Integrations\WooCommerce\WooCommerce::is_hpos_enabled() ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order',
 			)
 		);
 		break;
