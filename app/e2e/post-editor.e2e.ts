@@ -81,7 +81,7 @@ test('a post is written, saved as a draft and then published', async ({ page }, 
 	// Plain HTML: the block editor opens it as one classic block.
 	expect(draft.content).not.toContain('<!-- wp:');
 
-	await root(page).getByRole('button', { name: 'Publish' }).click();
+	await root(page).getByRole('button', { name: 'Publish', exact: true }).click();
 
 	await expect(page.getByText('Post published')).toBeVisible();
 	await expect(root(page).getByRole('button', { name: 'Update' })).toBeVisible();
