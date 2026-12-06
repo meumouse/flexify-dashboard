@@ -122,6 +122,7 @@ $check( 'the preview resolves the template', false !== strpos( $form['preview'][
 $check( 'the preview has no variable left', false === strpos( $form['preview']['title'], '%' ) && false === strpos( $form['preview']['title'], '#post' ), true );
 $check( 'the description falls back to the content', 0 === strpos( $form['preview']['description'], 'The first paragraph' ), true );
 $check( 'the preview has the address', $form['preview']['url'], get_permalink( $post_id ) );
+$check( 'the form says what the preview was resolved against', $form['subject'], array( 'title' => 'FD SEO post', 'excerpt' => '' ) );
 
 echo "Save\n";
 
@@ -212,6 +213,23 @@ if ( ! $plugin['term_title'] ) {
 	$call( 'POST', 'seo/values', $term_target + array( 'values' => array( 'description' => 'Changed' ) ) );
 	$check( 'a partial save of a term keeps the rest', $plugin['term_title']( (int) $term['term_id'], 'category' ), 'Term title' );
 }
+
+echo "Overview\n";
+
+$before = $call( 'GET', 'seo/overview' )->get_data();
+$bare = (int) wp_insert_post( array( 'post_title' => 'FD SEO bare', 'post_content' => 'Nothing set.', 'post_status' => 'publish' ) );
+$after_bare = $call( 'GET', 'seo/overview' )->get_data();
+$check( 'the overview names the plugin', $before['plugin']['id'], $provider->id() );
+$check( 'it counts posts, not patterns', array( in_array( 'post', $before['post_types'], true ), in_array( 'wp_block', $before['post_types'], true ) ), array( true, false ) );
+$check( 'a published post is one more item', $after_bare['total'], $before['total'] + 1 );
+$check( 'with no description of its own', $after_bare['missing_description'], $before['missing_description'] + 1 );
+$check( 'and no score yet', null === $after_bare['scores'] ? null : $after_bare['scores']['none'], null === $before['scores'] ? null : $before['scores']['none'] + 1 );
+$check( 'the bands add up to the total', null === $after_bare['scores'] ? $after_bare['total'] : array_sum( $after_bare['scores'] ), $after_bare['total'] );
+$call( 'POST', 'seo/values', array( 'object' => 'post', 'id' => $bare, 'values' => array( 'description' => 'Now it has one.' ) ) );
+$check( 'a description stored takes it off the count', $call( 'GET', 'seo/overview' )->get_data()['missing_description'], $before['missing_description'] );
+wp_set_current_user( $subscriber );
+$check( 'who writes nothing gets no overview', $call( 'GET', 'seo/overview' )->get_status(), 403 );
+wp_set_current_user( 1 );
 
 echo "Edges\n";
 

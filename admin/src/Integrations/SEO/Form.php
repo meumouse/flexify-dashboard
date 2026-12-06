@@ -129,6 +129,39 @@ class Form {
 
 
 	/**
+	 * How the published content of the site stands with its SEO plugin, for the dashboard.
+	 *
+	 * @since 2.1.0
+	 * @return array `plugin` is null on a site with no SEO plugin the panel talks to.
+	 */
+	public static function overview() {
+		$running = Providers::running();
+		$provider = Providers::active();
+
+		if ( ! $running || ! $provider ) {
+			return array( 'plugin' => null );
+		}
+
+		$types = array();
+
+		foreach ( get_post_types( array( 'public' => true ) ) as $type ) {
+			// A file has a page of its own on few sites, and no editor of the plugin on any.
+			if ( 'attachment' !== $type && $provider->supports( 'post', $type ) ) {
+				$types[] = $type;
+			}
+		}
+
+		return array_merge(
+			array(
+				'plugin' => array( 'id' => $running[0], 'name' => Providers::name( $running[0] ) ),
+				'post_types' => $types,
+			),
+			$provider->overview( $types )
+		);
+	}
+
+
+	/**
 	 * The fields of an object the plugins' variables read most, as a screen holds them.
 	 *
 	 * @since 2.1.0

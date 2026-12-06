@@ -116,6 +116,9 @@ for (const plugin of PLUGINS) {
 			await expect(card.getByRole('textbox', { name: 'SEO title' })).toHaveValue(`Read ${plugin.variable} today`);
 			await expect(snippetTitle).toHaveText(`Read ${title} today`);
 
+			// The plugin scores in its own editor, which this post never saw.
+			await expect(card.getByTestId('seo-scores')).toContainText('not analysed');
+
 			await card.getByRole('tab', { name: 'Advanced' }).click();
 			await expect(card.getByRole('textbox', { name: 'Canonical URL' })).toHaveValue('https://example.test/original');
 			await expect(card.getByRole('combobox', { name: 'Search engines' })).toContainText('Hide from search results');
@@ -216,6 +219,29 @@ for (const plugin of PLUGINS) {
 			} finally {
 				wpSite('taxonomy', 'off');
 			}
+		});
+
+		test('the dashboard says how the published content stands with the plugin', async ({ page }) => {
+			const errors = collectErrors(page);
+
+			// The default layout, whatever the browser kept.
+			await page.addInitScript(() => {
+				localStorage.removeItem('flexify-dashboard:dashboard-layout:v1');
+				localStorage.removeItem('flexify-dashboard:dashboard-visibility:v2');
+			});
+
+			await openAdmin(page, '?dashboard_category=analytics');
+
+			const overview = page.getByTestId('seo-overview');
+
+			await expect(page.getByRole('heading', { name: 'SEO', exact: true })).toBeVisible();
+			await expect(overview).toContainText(plugin.name);
+			await expect(overview.locator('[data-band]')).toHaveCount(4);
+			await expect(overview.getByTestId('seo-overview-missing')).toHaveText(/^[\d.]+k?$/);
+
+			await expectNoHorizontalScroll(page);
+			await expectAccessible(page, '[data-fd-component="dashboard-card"]:has([data-testid="seo-overview"])');
+			expect(errors).toEqual([]);
 		});
 	});
 }

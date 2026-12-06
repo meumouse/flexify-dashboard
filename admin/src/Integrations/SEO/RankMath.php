@@ -294,8 +294,10 @@ class RankMath extends Provider {
 			return array();
 		}
 
-		// Rank Math shows no score for a post with no focus keyword, whatever is stored.
-		$value = '' !== trim( (string) get_post_meta( $subject->ID, 'rank_math_focus_keyword', true ) ) ? (int) get_post_meta( $subject->ID, 'rank_math_seo_score', true ) : null;
+		// Rank Math shows no score for a post with no focus keyword, whatever is stored; and a post
+		// its editor never analysed has none stored, which is not a score of zero.
+		$stored = '' !== trim( (string) get_post_meta( $subject->ID, 'rank_math_focus_keyword', true ) ) ? (int) get_post_meta( $subject->ID, 'rank_math_seo_score', true ) : 0;
+		$value = $stored > 0 ? $stored : null;
 
 		return array(
 			array(
@@ -306,6 +308,14 @@ class RankMath extends Provider {
 				'band' => self::band( $value, 51, 81 ),
 			),
 		);
+	}
+
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function overview( array $types ) {
+		return self::overview_from_meta( $types, 'rank_math_seo_score', 'rank_math_description', 51, 81, (bool) Helper::is_score_enabled() );
 	}
 
 

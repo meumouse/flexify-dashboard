@@ -353,4 +353,15 @@ class Yoast extends Provider {
 
 		return $scores;
 	}
+
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function overview( array $types ) {
+		$prefix = isset( WPSEO_Meta::$meta_prefix ) ? WPSEO_Meta::$meta_prefix : '_yoast_wpseo_';
+
+		// The bands of `WPSEO_Rank`.
+		return self::overview_from_meta( $types, $prefix . 'linkdex', $prefix . 'metadesc', 41, 71, (bool) WPSEO_Options::get( 'keyword_analysis_active' ) );
+	}
 }

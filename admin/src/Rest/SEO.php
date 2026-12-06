@@ -26,7 +26,9 @@ defined('ABSPATH') || exit;
  *                      the templates of the object's kind, the stored scores and the preview;
  * - `POST seo/values`  stores values and answers the form as it is now;
  * - `POST seo/preview` the title and the description a search engine would show for what the
- *                      screen holds, with the plugin's variables resolved.
+ *                      screen holds, with the plugin's variables resolved;
+ * - `GET  seo/overview` how the published content stands: items by band of score, and how many
+ *                      have no description of their own.
  *
  * Registered only while an SEO plugin runs.
  *
@@ -105,6 +107,12 @@ class SEO {
 			),
 		) );
 
+		register_rest_route( self::NAMESPACE, '/seo/overview', array(
+			'methods' => WP_REST_Server::READABLE,
+			'callback' => array( $this, 'get_overview' ),
+			'permission_callback' => array( $this, 'can_see_overview' ),
+		) );
+
 		register_rest_route( self::NAMESPACE, '/seo/preview', array(
 			'methods' => WP_REST_Server::CREATABLE,
 			'callback' => array( $this, 'get_preview' ),
@@ -124,6 +132,28 @@ class SEO {
 				),
 			),
 		) );
+	}
+
+
+	/**
+	 * Whether the current user may see how the content stands: anyone who writes some of it.
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public function can_see_overview() {
+		return current_user_can( 'edit_posts' );
+	}
+
+
+	/**
+	 * How the published content stands with the SEO plugin.
+	 *
+	 * @since 2.1.0
+	 * @return WP_REST_Response
+	 */
+	public function get_overview() {
+		return rest_ensure_response( Form::overview() );
 	}
 
 

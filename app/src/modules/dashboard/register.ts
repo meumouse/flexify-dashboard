@@ -11,6 +11,7 @@ import RankMathCard from './cards/RankMathCard.vue';
 import RecentCommentsCard from './cards/RecentCommentsCard.vue';
 import RecentPostsCard from './cards/RecentPostsCard.vue';
 import ScheduledPostsCard from './cards/ScheduledPostsCard.vue';
+import SeoOverviewCard from './cards/SeoOverviewCard.vue';
 import ServerHealthCard from './cards/ServerHealthCard.vue';
 import StoreChannelsCard from './cards/StoreChannelsCard.vue';
 import StoreInboxCard from './cards/StoreInboxCard.vue';
@@ -64,6 +65,7 @@ const NATIVE: Native[] = [
 	{ id: 'top-countries', title: __('Top countries'), category: 'analytics', width: 4, component: withProps(RankedStatsCard, { statType: 'geo', icon: 'globe', emptyMessage: __('No visits in this period.') }) },
 	{ id: 'top-referrers', title: __('Top referrers'), category: 'analytics', width: 4, component: withProps(RankedStatsCard, { statType: 'referrers', icon: 'arrow-up-right', emptyMessage: __('No referrers in this period.') }) },
 	{ id: 'analytics-map', title: __('Visitor map'), category: 'analytics', width: 8, component: AnalyticsMapCard, capabilities: ['edit_posts'] },
+	{ id: 'seo-overview', title: __('SEO'), category: 'analytics', width: 4, component: SeoOverviewCard, capabilities: ['edit_posts'] },
 	{ id: 'rank-math-overview', title: __('Rank Math'), category: 'analytics', width: 12, component: RankMathCard, capabilities: ['read'] },
 
 	// Ordered so the default grid fills its rows: the overview, revenue beside the best sellers,

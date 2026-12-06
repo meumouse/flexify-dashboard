@@ -319,4 +319,38 @@ class AIOSEO extends Provider {
 			),
 		);
 	}
+
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function overview( array $types ) {
+		global $wpdb;
+
+		if ( ! $types ) {
+			return self::overview_of( null, 50, 80, true );
+		}
+
+		$table = $wpdb->prefix . 'aioseo_posts';
+		$in = implode( ', ', array_fill( 0, count( $types ), '%s' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery -- the table is All in One SEO's own and the placeholders of the list are built above; counted live for the dashboard.
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT COUNT(*) AS total,
+					SUM( seo.seo_score >= 80 ) AS good,
+					SUM( seo.seo_score >= 50 AND seo.seo_score < 80 ) AS ok,
+					SUM( seo.seo_score > 0 AND seo.seo_score < 50 ) AS bad,
+					SUM( seo.description IS NULL OR seo.description = '' ) AS missing
+				FROM {$wpdb->posts} AS p
+				LEFT JOIN {$table} AS seo ON seo.post_id = p.ID
+				WHERE p.post_status = 'publish' AND p.post_type IN ( {$in} )",
+				array_values( $types )
+			)
+		);
+		// phpcs:enable
+
+		// The bands of All in One SEO's own overview.
+		return self::overview_of( $row, 50, 80, true );
+	}
 }

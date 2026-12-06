@@ -182,6 +182,85 @@ abstract class Provider {
 
 
 	/**
+	 * How the published content of some post types stands: how many items fall in each band of
+	 * the plugin's main score, and how many have no description of their own.
+	 *
+	 * @since 2.1.0
+	 * @param string[] $types Post types.
+	 * @return array{total: int, scores: array{good: int, ok: int, bad: int, none: int}|null, missing_description: int}
+	 *               `scores` is null while the plugin's analysis is off.
+	 */
+	abstract public function overview( array $types );
+
+
+	/**
+	 * The overview of a plugin that keeps the score and the description in post meta.
+	 *
+	 * One query: the rows are counted where they are, whatever the size of the site.
+	 *
+	 * @since 2.1.0
+	 * @param string[] $types Post types.
+	 * @param string   $score_key Meta key of the score.
+	 * @param string   $description_key Meta key of the description.
+	 * @param int      $ok Lowest score that is acceptable.
+	 * @param int      $good Lowest score that is good.
+	 * @param bool     $scored Whether the plugin's analysis is on.
+	 * @return array
+	 */
+	protected static function overview_from_meta( array $types, $score_key, $description_key, $ok, $good, $scored ) {
+		global $wpdb;
+
+		if ( ! $types ) {
+			return self::overview_of( null, $ok, $good, $scored );
+		}
+
+		$in = implode( ', ', array_fill( 0, count( $types ), '%s' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery -- the placeholders of the list are built above; counted live for the dashboard.
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT COUNT(*) AS total,
+					SUM( CAST( score.meta_value AS UNSIGNED ) >= %d ) AS good,
+					SUM( CAST( score.meta_value AS UNSIGNED ) >= %d AND CAST( score.meta_value AS UNSIGNED ) < %d ) AS ok,
+					SUM( CAST( score.meta_value AS UNSIGNED ) > 0 AND CAST( score.meta_value AS UNSIGNED ) < %d ) AS bad,
+					SUM( description.meta_value IS NULL OR description.meta_value = '' ) AS missing
+				FROM {$wpdb->posts} AS p
+				LEFT JOIN {$wpdb->postmeta} AS score ON score.post_id = p.ID AND score.meta_key = %s
+				LEFT JOIN {$wpdb->postmeta} AS description ON description.post_id = p.ID AND description.meta_key = %s
+				WHERE p.post_status = 'publish' AND p.post_type IN ( {$in} )",
+				array_merge( array( $good, $ok, $good, $ok, $score_key, $description_key ), array_values( $types ) )
+			)
+		);
+		// phpcs:enable
+
+		return self::overview_of( $row, $ok, $good, $scored );
+	}
+
+
+	/**
+	 * The overview out of the row a count query answered.
+	 *
+	 * @since 2.1.0
+	 * @param object|null $row `total`, `good`, `ok`, `bad` and `missing`, or null for nothing counted.
+	 * @param int         $ok Lowest score that is acceptable.
+	 * @param int         $good Lowest score that is good.
+	 * @param bool        $scored Whether the plugin's analysis is on.
+	 * @return array
+	 */
+	protected static function overview_of( $row, $ok, $good, $scored ) {
+		$total = (int) ( $row->total ?? 0 );
+		$counts = array( 'good' => (int) ( $row->good ?? 0 ), 'ok' => (int) ( $row->ok ?? 0 ), 'bad' => (int) ( $row->bad ?? 0 ) );
+		$counts['none'] = max( 0, $total - array_sum( $counts ) );
+
+		return array(
+			'total' => $total,
+			'scores' => $scored ? $counts : null,
+			'missing_description' => (int) ( $row->missing ?? 0 ),
+		);
+	}
+
+
+	/**
 	 * What a search engine would show for an object: the title and the description with the
 	 * variables resolved and the plugin's fallbacks applied.
 	 *
