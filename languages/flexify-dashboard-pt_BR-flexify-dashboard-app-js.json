@@ -10,6 +10,9 @@
       "#%s (not found)": [
         "#%s (não encontrado)"
       ],
+      "%1$d of %2$d characters": [
+        "%1$d de %2$d caracteres"
+      ],
       "%1$d of %2$d columns were recognised.": [
         "%1$d de %2$d colunas foram reconhecidas."
       ],
@@ -44,6 +47,10 @@
       "%1$s of %2$s files unused": [
         "%1$s de %2$s arquivos sem uso"
       ],
+      "%1$s published item, as %2$s scores it": [
+        "%1$s item publicado, como o %2$s o pontua",
+        "%1$s itens publicados, como o %2$s os pontua"
+      ],
       "%1$s rows · %2$s": [
         "%1$s linhas · %2$s"
       ],
@@ -52,6 +59,9 @@
       ],
       "%1$s ★ (%2$d)": [
         "%1$s ★ (%2$d)"
+      ],
+      "%1$s: %2$d of 100": [
+        "%1$s: %2$d de 100"
       ],
       "%1$s: position %2$d of %3$d, %4$s.": [
         "%1$s: posição %2$d de %3$d, %4$s."
@@ -389,6 +399,9 @@
       ],
       "%s, your account": [
         "%s, sua conta"
+      ],
+      "%s: not analysed": [
+        "%s: não analisado"
       ],
       "(No label)": [
         "(Sem rótulo)"
@@ -938,6 +951,12 @@
       ],
       "All e-mails": [
         "Todos os e-mails"
+      ],
+      "All in One SEO could not store the values.": [
+        "O All in One SEO não conseguiu gravar os valores."
+      ],
+      "All in One SEO does not store SEO values for this.": [
+        "O All in One SEO não guarda valores de SEO para isto."
       ],
       "All orders": [
         "Todos os pedidos"
@@ -1927,6 +1946,9 @@
       "Core plugin settings and the licence": [
         "Configurações principais do plugin e a licença"
       ],
+      "Cornerstone content": [
+        "Conteúdo pilar"
+      ],
       "Cost (%s)": [
         "Custo (%s)"
       ],
@@ -2235,6 +2257,9 @@
       ],
       "Default": [
         "Padrão"
+      ],
+      "Default of the content type": [
+        "Padrão do tipo de conteúdo"
       ],
       "Default sort order": [
         "Ordenação padrão"
@@ -2637,6 +2662,9 @@
       ],
       "Edit “%s”": [
         "Editar “%s”"
+      ],
+      "Edited in %s": [
+        "Editado no %s"
       ],
       "Edited on the classic screen": [
         "Editados na tela clássica"
@@ -3163,6 +3191,9 @@
       "Flip vertically": [
         "Espelhar verticalmente"
       ],
+      "Focus keyword": [
+        "Palavra-chave foco"
+      ],
       "Font": [
         "Fonte"
       ],
@@ -3400,6 +3431,9 @@
       "Hide details": [
         "Ocultar detalhes"
       ],
+      "Hide from search results": [
+        "Ocultar dos resultados de busca"
+      ],
       "Hide help toggle": [
         "Ocultar ou alternar a ajuda"
       ],
@@ -3501,6 +3535,9 @@
       ],
       "Ignore": [
         "Ignorar"
+      ],
+      "Image for social networks": [
+        "Imagem para redes sociais"
       ],
       "Image tools": [
         "Ferramentas de imagem"
@@ -3973,6 +4010,24 @@
       "Leave unchanged": [
         "Manter como está"
       ],
+      "Left empty, a shared link shows the SEO title.": [
+        "Vazio, o link compartilhado mostra o título de SEO."
+      ],
+      "Left empty, a shared link shows the featured image.": [
+        "Vazio, o link compartilhado mostra a imagem destacada."
+      ],
+      "Left empty, a shared link shows the meta description.": [
+        "Vazio, o link compartilhado mostra a meta descrição."
+      ],
+      "Left empty, it follows the template of the SEO plugin.": [
+        "Vazio, segue o modelo do plugin de SEO."
+      ],
+      "Left empty, it is the address of the page itself.": [
+        "Vazio, é o endereço da própria página."
+      ],
+      "Left empty, search engines get the excerpt or the start of the text.": [
+        "Vazio, os buscadores recebem o resumo ou o começo do texto."
+      ],
       "Legend": [
         "Legenda"
       ],
@@ -4432,6 +4487,9 @@
       "More bulk actions": [
         "Mais ações em massa"
       ],
+      "More than one SEO plugin is active": [
+        "Mais de um plugin de SEO está ativo"
+      ],
       "Most orders": [
         "Mais pedidos"
       ],
@@ -4533,6 +4591,9 @@
       ],
       "Needs attention": [
         "Precisa de atenção"
+      ],
+      "Needs improvement": [
+        "Precisa melhorar"
       ],
       "Needs setup": [
         "Precisa de configuração"
@@ -4654,8 +4715,14 @@
       "No Rank Math sections are enabled.": [
         "Nenhuma seção do Rank Math está ativada."
       ],
+      "No SEO plugin the panel talks to is active on this site.": [
+        "Nenhum plugin de SEO com que o painel conversa está ativo neste site."
+      ],
       "No actions here": [
         "Nenhuma ação aqui"
+      ],
+      "No archive": [
+        "Sem cópia em cache"
       ],
       "No attributes used for variations": [
         "Nenhum atributo usado para variações"
@@ -4723,6 +4790,9 @@
       "No customers yet": [
         "Nenhum cliente ainda"
       ],
+      "No description: search engines will pick a passage of the page.": [
+        "Sem descrição: os buscadores vão escolher um trecho da página."
+      ],
       "No discount": [
         "Sem desconto"
       ],
@@ -4738,8 +4808,14 @@
       "No file was uploaded.": [
         "Nenhum arquivo foi carregado."
       ],
+      "No follow": [
+        "Não seguir links"
+      ],
       "No icon has that name.": [
         "Nenhum ícone tem esse nome."
+      ],
+      "No image index": [
+        "Não indexar imagens"
       ],
       "No items yet": [
         "Nenhum item ainda"
@@ -4900,6 +4976,9 @@
       "No shipping zones yet": [
         "Nenhuma zona de entrega ainda"
       ],
+      "No snippet": [
+        "Sem trecho"
+      ],
       "No storewide plans yet": [
         "Nenhum plano da loja ainda"
       ],
@@ -4974,6 +5053,9 @@
       ],
       "Not a purchase": [
         "Não é uma compra"
+      ],
+      "Not analysed": [
+        "Não analisado"
       ],
       "Not connected to Google Analytics": [
         "Não está conectado ao Google Analytics."
@@ -5055,6 +5137,9 @@
       ],
       "Nothing in this period": [
         "Nada neste período"
+      ],
+      "Nothing is published yet.": [
+        "Nada foi publicado ainda."
       ],
       "Nothing logged yet": [
         "Nada registrado ainda"
@@ -5743,6 +5828,9 @@
       "Point of sale": [
         "Ponto de venda"
       ],
+      "Poor": [
+        "Ruim"
+      ],
       "Popular Tags": [
         "Tags populares"
       ],
@@ -6105,6 +6193,9 @@
       ],
       "Read/Write": [
         "Leitura/escrita"
+      ],
+      "Readability": [
+        "Legibilidade"
       ],
       "Reading": [
         "Leitura"
@@ -6529,6 +6620,9 @@
       "Results come from WordPress.org. Only what you type is sent there.": [
         "Os resultados vêm do WordPress.org. Só o que você digita é enviado para lá."
       ],
+      "Results show no passage of the page.": [
+        "Os resultados não mostram trecho da página."
+      ],
       "Retention Period (Days)": [
         "Período de retenção (dias)"
       ],
@@ -6594,6 +6688,9 @@
       ],
       "Revoke “%s”?": [
         "Revogar “%s”?"
+      ],
+      "Robots directives": [
+        "Diretivas para robôs"
       ],
       "Role": [
         "Função"
@@ -6685,6 +6782,12 @@
       "Runs on": [
         "Funciona em"
       ],
+      "SEO score": [
+        "Pontuação de SEO"
+      ],
+      "SEO settings": [
+        "Configurações de SEO"
+      ],
       "SEO title": [
         "Título de SEO"
       ],
@@ -6766,6 +6869,9 @@
       "Save subscription": [
         "Salvar assinatura"
       ],
+      "Save the item before its SEO fields.": [
+        "Salve o item antes dos campos de SEO dele."
+      ],
       "Save the item before its fields.": [
         "Salve o item antes dos campos dele."
       ],
@@ -6819,6 +6925,9 @@
       ],
       "Scheduled for %s from now": [
         "Agendado para daqui a %s"
+      ],
+      "Scores": [
+        "Pontuações"
       ],
       "Screenshots": [
         "Capturas de tela"
@@ -6880,6 +6989,12 @@
       "Search engines": [
         "Mecanismos de busca"
       ],
+      "Search engines do not follow the links of the page.": [
+        "Os buscadores não seguem os links da página."
+      ],
+      "Search engines keep no cached copy of the page.": [
+        "Os buscadores não guardam cópia em cache da página."
+      ],
       "Search extensions": [
         "Buscar extensões"
       ],
@@ -6936,6 +7051,9 @@
       ],
       "Search products to group": [
         "Buscar produtos para agrupar"
+      ],
+      "Search result preview": [
+        "Prévia do resultado de busca"
       ],
       "Search results": [
         "Resultados da busca"
@@ -7122,6 +7240,9 @@
       ],
       "Separate emails with commas. Use * as a wildcard, e.g. *@example.com.": [
         "Separe os e-mails com vírgulas. Use * como curinga, ex.: *@example.com."
+      ],
+      "Separate keywords with commas; the first is the main one.": [
+        "Separe as palavras-chave com vírgulas; a primeira é a principal."
       ],
       "Separate tags with commas": [
         "Separe as tags com vírgulas."
@@ -7315,6 +7436,9 @@
       "Show details": [
         "Mostrar detalhes"
       ],
+      "Show in search results": [
+        "Mostrar nos resultados de busca"
+      ],
       "Show less": [
         "Mostrar menos"
       ],
@@ -7446,6 +7570,18 @@
       ],
       "Small": [
         "Pequeno"
+      ],
+      "Social": [
+        "Social"
+      ],
+      "Social description": [
+        "Descrição social"
+      ],
+      "Social image": [
+        "Imagem social"
+      ],
+      "Social title": [
+        "Título social"
       ],
       "Some comments could not be updated.": [
         "Alguns comentários não puderam ser atualizados."
@@ -7879,6 +8015,12 @@
       "The MeuMouse.com catalog could not be reached.": [
         "Não foi possível acessar o catálogo da MeuMouse.com."
       ],
+      "The SEO of this item is managed by %s and is not edited from here.": [
+        "O SEO deste item é gerenciado pelo %s e não é editado daqui."
+      ],
+      "The SEO plugin does not edit this item from here.": [
+        "O plugin de SEO não edita este item daqui."
+      ],
       "The SVG file could not be read for sanitization.": [
         "O arquivo SVG não pôde ser lido para sanitização."
       ],
@@ -7896,6 +8038,9 @@
       ],
       "The address stops being called.": [
         "O endereço deixa de ser chamado."
+      ],
+      "The analysis runs in the editor of %s: the score is the one of the last time the item was saved there.": [
+        "A análise roda no editor do %s: a pontuação é a da última vez que o item foi salvo lá."
       ],
       "The attribute name is required.": [
         "O nome do atributo é obrigatório."
@@ -8001,6 +8146,9 @@
       ],
       "The first row has to be the column headings.": [
         "A primeira linha precisa ser o cabeçalho das colunas."
+      ],
+      "The images of the page are left out of image search.": [
+        "As imagens da página ficam fora da busca de imagens."
       ],
       "The import started": [
         "A importação começou"
@@ -8122,6 +8270,9 @@
       "The sanitized SVG file could not be saved.": [
         "O arquivo SVG higienizado não pôde ser salvo."
       ],
+      "The search this page should answer.": [
+        "A busca que esta página deve responder."
+      ],
       "The selected period against the compared one.": [
         "O período selecionado em relação ao comparado."
       ],
@@ -8224,6 +8375,12 @@
       "These custom fields are not drawn here yet: %s.": [
         "Estes campos personalizados ainda não são exibidos aqui: %s."
       ],
+      "These fields are stored by %s.": [
+        "Estes campos são gravados pelo %s."
+      ],
+      "These fields are the ones of %1$s. %2$s is active too and prints its own tags: keep only one of them.": [
+        "Estes campos são os do %1$s. O %2$s também está ativo e imprime as próprias tags: mantenha só um deles."
+      ],
       "They will have to sign in again wherever they were.": [
         "A pessoa vai precisar entrar de novo em todos os lugares."
       ],
@@ -8307,6 +8464,9 @@
       ],
       "This item could not be loaded.": [
         "Não foi possível carregar este item."
+      ],
+      "This item was not found.": [
+        "Este item não foi encontrado."
       ],
       "This item will be deleted for good. There is no undo.": [
         "Este item será excluído definitivamente. Não há como desfazer."
@@ -8568,6 +8728,9 @@
       ],
       "Trial period": [
         "Período do teste"
+      ],
+      "TruSEO score": [
+        "Pontuação TruSEO"
       ],
       "Try adjusting the search or date range.": [
         "Tente ajustar a busca ou o período."
@@ -9235,6 +9398,9 @@
       "Where the store sells and advertises besides its own site.": [
         "Onde a loja vende e anuncia além do próprio site."
       ],
+      "Whether this page may show in search results.": [
+        "Se esta página pode aparecer nos resultados de busca."
+      ],
       "Which orders count in the reports and which need action.": [
         "Quais pedidos contam nos relatórios e quais precisam de ação."
       ],
@@ -9267,6 +9433,12 @@
       ],
       "With sample order data. Save first to see your changes.": [
         "Com dados de um pedido de exemplo. Salve antes para ver suas alterações."
+      ],
+      "With the default of the content type, the directives are the ones set for it in the SEO plugin.": [
+        "Com o padrão do tipo de conteúdo, as diretivas são as definidas para ele no plugin de SEO."
+      ],
+      "Without a description of their own": [
+        "Sem descrição própria"
       ],
       "Without results": [
         "Sem resultados"

@@ -14550,3 +14550,234 @@ msgstr "editado na tela clássica."
 #: admin/src/Rest/ObjectFields.php
 msgid "Contact info"
 msgstr "Informações de contato"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "%1$d of %2$d characters"
+msgstr "%1$d de %2$d caracteres"
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "%1$s published item, as %2$s scores it"
+msgid_plural "%1$s published items, as %2$s scores them"
+msgstr[0] "%1$s item publicado, como o %2$s o pontua"
+msgstr[1] "%1$s itens publicados, como o %2$s os pontua"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "%1$s: %2$d of 100"
+msgstr "%1$s: %2$d de 100"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "%s: not analysed"
+msgstr "%s: não analisado"
+
+#: admin/src/Integrations/SEO/AIOSEO.php
+msgid "All in One SEO could not store the values."
+msgstr "O All in One SEO não conseguiu gravar os valores."
+
+#: admin/src/Integrations/SEO/AIOSEO.php
+msgid "All in One SEO does not store SEO values for this."
+msgstr "O All in One SEO não guarda valores de SEO para isto."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Cornerstone content"
+msgstr "Conteúdo pilar"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Default of the content type"
+msgstr "Padrão do tipo de conteúdo"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Edited in %s"
+msgstr "Editado no %s"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Focus keyword"
+msgstr "Palavra-chave foco"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Hide from search results"
+msgstr "Ocultar dos resultados de busca"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Image for social networks"
+msgstr "Imagem para redes sociais"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Left empty, a shared link shows the featured image."
+msgstr "Vazio, o link compartilhado mostra a imagem destacada."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Left empty, a shared link shows the meta description."
+msgstr "Vazio, o link compartilhado mostra a meta descrição."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Left empty, a shared link shows the SEO title."
+msgstr "Vazio, o link compartilhado mostra o título de SEO."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Left empty, it follows the template of the SEO plugin."
+msgstr "Vazio, segue o modelo do plugin de SEO."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Left empty, it is the address of the page itself."
+msgstr "Vazio, é o endereço da própria página."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Left empty, search engines get the excerpt or the start of the text."
+msgstr "Vazio, os buscadores recebem o resumo ou o começo do texto."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "More than one SEO plugin is active"
+msgstr "Mais de um plugin de SEO está ativo"
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "Needs improvement"
+msgstr "Precisa melhorar"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "No archive"
+msgstr "Sem cópia em cache"
+
+#: app/src/modules/seo/SeoSnippet.vue
+msgid "No description: search engines will pick a passage of the page."
+msgstr "Sem descrição: os buscadores vão escolher um trecho da página."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "No follow"
+msgstr "Não seguir links"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "No image index"
+msgstr "Não indexar imagens"
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "No SEO plugin the panel talks to is active on this site."
+msgstr "Nenhum plugin de SEO com que o painel conversa está ativo neste site."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "No snippet"
+msgstr "Sem trecho"
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "Not analysed"
+msgstr "Não analisado"
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "Nothing is published yet."
+msgstr "Nada foi publicado ainda."
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "Poor"
+msgstr "Ruim"
+
+#: admin/src/Integrations/SEO/Yoast.php
+msgid "Readability"
+msgstr "Legibilidade"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Results show no passage of the page."
+msgstr "Os resultados não mostram trecho da página."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Robots directives"
+msgstr "Diretivas para robôs"
+
+#: admin/src/Integrations/SEO/Form.php
+msgid "Save the item before its SEO fields."
+msgstr "Salve o item antes dos campos de SEO dele."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Scores"
+msgstr "Pontuações"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Search engines do not follow the links of the page."
+msgstr "Os buscadores não seguem os links da página."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Search engines keep no cached copy of the page."
+msgstr "Os buscadores não guardam cópia em cache da página."
+
+#: app/src/modules/seo/SeoSnippet.vue
+msgid "Search result preview"
+msgstr "Prévia do resultado de busca"
+
+#: admin/src/Integrations/SEO/RankMath.php
+#: admin/src/Integrations/SEO/Yoast.php
+msgid "SEO score"
+msgstr "Pontuação de SEO"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "SEO settings"
+msgstr "Configurações de SEO"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Separate keywords with commas; the first is the main one."
+msgstr "Separe as palavras-chave com vírgulas; a primeira é a principal."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Show in search results"
+msgstr "Mostrar nos resultados de busca"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Social"
+msgstr "Social"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Social description"
+msgstr "Descrição social"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Social image"
+msgstr "Imagem social"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Social title"
+msgstr "Título social"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "The analysis runs in the editor of %s: the score is the one of the last time the item was saved there."
+msgstr "A análise roda no editor do %s: a pontuação é a da última vez que o item foi salvo lá."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "The images of the page are left out of image search."
+msgstr "As imagens da página ficam fora da busca de imagens."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "The search this page should answer."
+msgstr "A busca que esta página deve responder."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "The SEO of this item is managed by %s and is not edited from here."
+msgstr "O SEO deste item é gerenciado pelo %s e não é editado daqui."
+
+#: admin/src/Integrations/SEO/Form.php
+msgid "The SEO plugin does not edit this item from here."
+msgstr "O plugin de SEO não edita este item daqui."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "These fields are stored by %s."
+msgstr "Estes campos são gravados pelo %s."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "These fields are the ones of %1$s. %2$s is active too and prints its own tags: keep only one of them."
+msgstr "Estes campos são os do %1$s. O %2$s também está ativo e imprime as próprias tags: mantenha só um deles."
+
+#: admin/src/Integrations/SEO/Form.php
+msgid "This item was not found."
+msgstr "Este item não foi encontrado."
+
+#: admin/src/Integrations/SEO/AIOSEO.php
+msgid "TruSEO score"
+msgstr "Pontuação TruSEO"
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "Whether this page may show in search results."
+msgstr "Se esta página pode aparecer nos resultados de busca."
+
+#: app/src/modules/seo/SeoFields.vue
+msgid "With the default of the content type, the directives are the ones set for it in the SEO plugin."
+msgstr "Com o padrão do tipo de conteúdo, as diretivas são as definidas para ele no plugin de SEO."
+
+#: app/src/modules/dashboard/cards/SeoOverviewCard.vue
+msgid "Without a description of their own"
+msgstr "Sem descrição própria"

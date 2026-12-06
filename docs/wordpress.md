@@ -170,7 +170,7 @@ O formulário que desenha uma seção de configurações a partir de dados mora 
 
 ## Editor de posts do blog
 
-`#/new` e `#/edit/:id` na lista de posts (`modules/posts/editor/PostEditor.vue`): título, texto formatado (o `RichText` do kit), resumo, status, data de publicação, autor, slug, fixar, comentários, imagem destacada, categorias (com criação), tags por nome (a que não existe é criada ao salvar) e os três campos de SEO que `Rest\PostEditorMeta` registra. Tudo pelas rotas do núcleo (`wp/v2/posts`, `categories`, `tags`, `media`).
+`#/new` e `#/edit/:id` na lista de posts (`modules/posts/editor/PostEditor.vue`): título, texto formatado (o `RichText` do kit), resumo, status, data de publicação, autor, slug, fixar, comentários, imagem destacada, categorias (com criação), tags por nome (a que não existe é criada ao salvar) e os três campos de SEO que `Rest\PostEditorMeta` registra — ou, com um plugin de SEO rodando, os campos dele ([seo.md](seo.md)). Tudo pelas rotas do núcleo (`wp/v2/posts`, `categories`, `tags`, `media`).
 
 - **O editor grava HTML, não blocos.** No editor de blocos o post abre como um bloco Clássico, que pode ser convertido. Por isso **um post escrito com blocos não abre aqui**: salvar achataria os blocos. O `post.php` dele não é redirecionado, e `#/edit/:id` aberto pelo endereço mostra o aviso com o link para o editor do WordPress.
 - **Só o tipo `post`.** Páginas e tipos de outros plugins continuam no editor nativo.
