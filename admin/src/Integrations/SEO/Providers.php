@@ -22,26 +22,30 @@ class Providers {
 
 	/**
 	 * The plugins the panel knows, in the order one is chosen when several run: a constant each
-	 * defines while loading, and the class that talks to it.
+	 * defines while loading, the class that talks to it, and the folders its files are served from
+	 * (the free and the paid version).
 	 *
 	 * @since 2.1.0
-	 * @var array<string, array{name: string, constant: string, class: string}>
+	 * @var array<string, array{name: string, constant: string, class: string, folders: string[]}>
 	 */
 	const PLUGINS = array(
 		'rank-math' => array(
 			'name' => 'Rank Math',
 			'constant' => 'RANK_MATH_VERSION',
 			'class' => RankMath::class,
+			'folders' => array( 'seo-by-rank-math', 'seo-by-rank-math-pro' ),
 		),
 		'yoast' => array(
 			'name' => 'Yoast SEO',
 			'constant' => 'WPSEO_VERSION',
 			'class' => Yoast::class,
+			'folders' => array( 'wordpress-seo', 'wordpress-seo-premium' ),
 		),
 		'aioseo' => array(
 			'name' => 'All in One SEO',
 			'constant' => 'AIOSEO_VERSION',
 			'class' => AIOSEO::class,
+			'folders' => array( 'all-in-one-seo-pack', 'all-in-one-seo-pack-pro' ),
 		),
 	);
 
@@ -96,6 +100,47 @@ class Providers {
 		}
 
 		return (bool) \RankMath\Helper::is_plugin_ready();
+	}
+
+
+	/**
+	 * Handles of the scripts on the page that come from an SEO plugin.
+	 *
+	 * Each of them drives its own box on the native editors — of a post, of a term — and reads
+	 * data that box prints. On a screen the panel replaced there is no box, and the script stops
+	 * with an error in the console. A plugin that is loaded counts, started or not.
+	 *
+	 * @since 2.1.0
+	 * @return string[]
+	 */
+	public static function script_handles() {
+		$folders = array();
+
+		foreach ( self::PLUGINS as $plugin ) {
+			if ( defined( $plugin['constant'] ) ) {
+				$folders = array_merge( $folders, $plugin['folders'] );
+			}
+		}
+
+		if ( ! $folders ) {
+			return array();
+		}
+
+		$scripts = wp_scripts();
+		$handles = array();
+
+		foreach ( $scripts->queue as $handle ) {
+			$source = isset( $scripts->registered[ $handle ] ) ? (string) $scripts->registered[ $handle ]->src : '';
+
+			foreach ( $folders as $folder ) {
+				if ( false !== strpos( $source, '/plugins/' . $folder . '/' ) ) {
+					$handles[] = $handle;
+					break;
+				}
+			}
+		}
+
+		return $handles;
 	}
 
 

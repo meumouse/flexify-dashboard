@@ -29,5 +29,19 @@ class SEO {
 	 */
 	public function __construct() {
 		new Routes();
+
+		add_filter( 'flexify-dashboard/screen/native-scripts', array( $this, 'without_plugin_scripts' ) );
+	}
+
+
+	/**
+	 * Take the SEO plugins' own scripts off the screens the panel replaced.
+	 *
+	 * @since 2.1.0
+	 * @param string[] $handles Script handles already leaving the screen.
+	 * @return string[]
+	 */
+	public function without_plugin_scripts( $handles ) {
+		return array_merge( (array) $handles, Providers::script_handles() );
 	}
 }

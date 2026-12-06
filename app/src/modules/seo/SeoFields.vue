@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { useMediaPicker } from '@/composables/useMediaPicker';
 import { __, sprintf } from '@/core/i18n';
+import Badge, { type BadgeTone } from '@/ui/Badge.vue';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
 import FormField from '@/ui/FormField.vue';
@@ -14,7 +15,7 @@ import Switch from '@/ui/Switch.vue';
 import Tabs from '@/ui/Tabs.vue';
 import Textarea from '@/ui/Textarea.vue';
 import SeoSnippet from './SeoSnippet.vue';
-import { ROBOTS_FLAGS, type SeoSectionName } from './types';
+import { ROBOTS_FLAGS, type SeoScore, type SeoSectionName } from './types';
 import type { SeoSection } from './useSeoSection';
 import { DESCRIPTION_LENGTH, TITLE_LENGTH, flagsEditable, lengthTone } from './values';
 
@@ -27,6 +28,8 @@ const props = defineProps<{
 	seo: SeoSection;
 	/** Address of the plugin's own editor of the object, for what is not edited here. */
 	classicUrl?: string;
+	/** A heading over the fields, where they are a part of a longer form and not a card of their own. */
+	heading?: string;
 }>();
 
 const draft = computed(() => props.seo.draft.value);
@@ -49,6 +52,15 @@ const descriptionCounter = computed(() => counter(props.seo.preview.value.descri
 const keywordHint = computed(() =>
 	props.seo.plugin.value?.id === 'rank-math' ? __('Separate keywords with commas; the first is the main one.') : __('The search this page should answer.'),
 );
+
+const scoreTones: Record<SeoScore['band'], BadgeTone> = { good: 'success', ok: 'warning', bad: 'danger', none: 'neutral' };
+
+/** A score as its badge says it. */
+function scoreText(score: SeoScore): string {
+	return score.value === null
+		? sprintf(/* translators: %s: name of a score, e.g. "SEO score" */ __('%s: not analysed'), score.label)
+		: sprintf(/* translators: 1: name of a score, e.g. "SEO score", 2: the score, from 0 to 100 */ __('%1$s: %2$d of 100'), score.label, score.value);
+}
 
 /** The parts of the form, in the order of the plugins' own editors; only the ones this user edits. */
 const tabs = computed(() =>
@@ -104,7 +116,9 @@ function removeImage(): void {
 </script>
 
 <template>
-	<div class="fd:flex fd:flex-col fd:gap-5" data-fd-component="seo-fields" :data-seo-plugin="seo.plugin.value?.id">
+	<div :class="['fd:flex fd:flex-col fd:gap-5', heading ? 'fd:border-t fd:border-ui-border fd:pt-4' : '']" data-fd-component="seo-fields" :data-seo-plugin="seo.plugin.value?.id">
+		<h3 v-if="heading" class="fd:text-theme-sm fd:font-semibold fd:text-ui-text">{{ heading }}</h3>
+
 		<!-- The height of the preview and the first field: what arrives does not push the page. -->
 		<Skeleton v-if="seo.state.value === 'loading'" height="6.5rem" rounded="card" />
 
@@ -126,6 +140,16 @@ function removeImage(): void {
 			</Notice>
 
 			<SeoSnippet :preview="seo.preview.value" />
+
+			<!-- None of the plugins scores on the server: this is what its own editor last found. -->
+			<div v-if="seo.scores.value.length" class="fd:flex fd:flex-col fd:gap-2" data-testid="seo-scores">
+				<ul class="fd:m-0 fd:flex fd:list-none fd:flex-wrap fd:gap-2 fd:p-0" :aria-label="__('Scores')">
+					<li v-for="score in seo.scores.value" :key="score.id" class="fd:m-0"><Badge :tone="scoreTones[score.band]" :data-score="score.id">{{ scoreText(score) }}</Badge></li>
+				</ul>
+				<p class="fd:text-theme-xs fd:text-ui-muted">
+					{{ sprintf(/* translators: %s: name of the SEO plugin */ __('The analysis runs in the editor of %s: the score is the one of the last time the item was saved there.'), pluginName) }}
+				</p>
+			</div>
 
 			<Tabs v-model="tab" :tabs="tabs" :label="__('SEO settings')">
 				<template #default="{ active }">

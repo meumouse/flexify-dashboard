@@ -5,6 +5,8 @@ import { useToasts } from '@/composables/useToasts';
 import { htmlToText } from '@/core/html';
 import { __, _n, sprintf } from '@/core/i18n';
 import { AcfSections } from '@/modules/acf/lazy';
+import { SeoFields } from '@/modules/seo/lazy';
+import { useSeoSection } from '@/modules/seo/useSeoSection';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
 import Button from '@/ui/Button.vue';
 import Checkbox from '@/ui/Checkbox.vue';
@@ -59,6 +61,13 @@ const columns = computed<TableColumn[]>(() => [
 // The fields Advanced Custom Fields adds to these terms; asked while the panel is open.
 const acf = useAcfSection(() => (panelOpen.value ? { object: 'term', id: form.id ?? 0, context: { taxonomy: 'product_tag' } } : null));
 
+// What the site's SEO plugin stores for the term, when there is one. Its variables read the name and
+// the description as the form holds them.
+const seo = useSeoSection(
+	() => (panelOpen.value ? { object: 'term', id: form.id ?? 0, type: 'product_tag' } : null),
+	() => ({ title: form.name, content: form.description, slug: form.slug }),
+);
+
 function openPanel(tag: Tag | null = null): void {
 	nameError.value = '';
 	Object.assign(form, { id: tag?.id ?? null, name: tag ? htmlToText(tag.name) : '', slug: tag?.slug ?? '', description: tag?.description ?? '' });
@@ -81,7 +90,7 @@ async function save(): Promise<void> {
 
 	const saved = await saveTag.mutateAsync({ id: form.id, data: { name: form.name.trim(), slug: form.slug.trim(), description: form.description } });
 
-	if (!(await acf.save(saved.id))) {
+	if (!(await acf.save(saved.id)) || !(await seo.save(saved.id))) {
 		return;
 	}
 
@@ -187,10 +196,11 @@ function setSearch(value: string): void {
 				<FormField :label="__('Slug')" :hint="__('Leave empty to generate it from the name.')"><Input v-model="form.slug" /></FormField>
 				<FormField :label="__('Description')"><Textarea v-model="form.description" /></FormField>
 				<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" />
+				<SeoFields v-if="seo.state.value !== 'none'" :seo="seo" :heading="__('Search engines')" data-testid="term-seo" />
 			</form>
 			<template #footer>
 				<Button variant="outline" @click="panelOpen = false">{{ __('Cancel') }}</Button>
-				<Button type="submit" form="fd-tag-form" :loading="saveTag.isLoading.value || acf.busy.value">{{ form.id ? __('Save changes') : __('Add tag') }}</Button>
+				<Button type="submit" form="fd-tag-form" :loading="saveTag.isLoading.value || acf.busy.value || seo.busy.value">{{ form.id ? __('Save changes') : __('Add tag') }}</Button>
 			</template>
 		</SidePanel>
 	</div>

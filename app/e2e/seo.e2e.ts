@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { collectErrors, expectAccessible, expectNoHorizontalScroll, openAdmin } from './support/page';
-import { wooActive, wp, wpSeo } from './support/wp';
+import { wooActive, wp, wpSeo, wpSite } from './support/wp';
 
 /**
  * The SEO plugins integration (`Integrations\SEO`): the same specs against each plugin the panel
@@ -21,11 +21,14 @@ type Values = {
 	social: { title: string; description: string; image: string };
 };
 
-/** Each plugin, and how it writes "the title of the post" in a template. */
+/**
+ * Each plugin, and how it writes "the title of the post" and "the name of the term" in a template.
+ * The free All in One SEO stores nothing for a term.
+ */
 const PLUGINS = [
-	{ id: 'rank-math', name: 'Rank Math', variable: '%title%' },
-	{ id: 'yoast', name: 'Yoast SEO', variable: '%%title%%' },
-	{ id: 'aioseo', name: 'All in One SEO', variable: '#post_title' },
+	{ id: 'rank-math', name: 'Rank Math', variable: '%title%', termVariable: '%term%' },
+	{ id: 'yoast', name: 'Yoast SEO', variable: '%%title%%', termVariable: '%%term_title%%' },
+	{ id: 'aioseo', name: 'All in One SEO', variable: '#post_title', termVariable: '' },
 ];
 
 /** What the plugin itself stores for an object, read through WP-CLI. */
@@ -161,6 +164,57 @@ for (const plugin of PLUGINS) {
 				expect(errors).toEqual([]);
 			} finally {
 				wp('woo-data', 'off');
+			}
+		});
+
+		test("a term's SEO fields are a part of its dialog, saved with the term", async ({ page }) => {
+			const errors = collectErrors(page);
+
+			// `taxonomy off` deletes every "E2E " term, the one added here included.
+			wpSite('taxonomy', 'on');
+
+			try {
+				await openAdmin(page, 'edit-tags.php?taxonomy=category');
+				await page.locator('#fd-taxonomies-page').getByRole('button', { name: /^Add/ }).click();
+
+				const dialog = page.getByRole('dialog');
+				const fields = dialog.getByTestId('term-seo');
+
+				await dialog.getByLabel('Name').fill('E2E SEO topic');
+				await expect(fields).toHaveAttribute('data-seo-plugin', plugin.id);
+
+				if (!plugin.termVariable) {
+					// Nothing to edit: the dialog says whose it is and still saves the term.
+					await expect(fields.getByTestId('seo-unsupported')).toBeVisible();
+					await expect(fields.getByRole('textbox', { name: 'SEO title' })).toHaveCount(0);
+					await expectAccessible(page, '[data-fd-component="modal"][open]');
+					expect(errors).toEqual([]);
+
+					return;
+				}
+
+				const snippetTitle = fields.getByTestId('seo-snippet-title');
+
+				// The name being typed is the one the template of the taxonomy shows.
+				await expect(snippetTitle).toContainText('E2E SEO topic');
+
+				await fields.getByRole('textbox', { name: 'SEO title' }).fill(`All about ${plugin.termVariable}`);
+				await expect(snippetTitle).toHaveText('All about E2E SEO topic');
+				await fields.getByRole('textbox', { name: 'Meta description' }).fill('What the topic gathers.');
+
+				await expectNoHorizontalScroll(page);
+				await expectAccessible(page, '[data-fd-component="modal"][open]');
+
+				await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+				await expect(page.getByText('Term added')).toBeVisible();
+
+				const added = wpSite<{ id: number }>('term', 'category', 'E2E SEO topic');
+
+				expect(added.id).toBeGreaterThan(0);
+				expect(stored('term', added.id)).toMatchObject({ title: `All about ${plugin.termVariable}`, description: 'What the topic gathers.' });
+				expect(errors).toEqual([]);
+			} finally {
+				wpSite('taxonomy', 'off');
 			}
 		});
 	});

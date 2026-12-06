@@ -119,9 +119,30 @@ class Form {
 				'values' => $values,
 				'templates' => $provider->templates( $object, $type ),
 				'preview' => self::preview_of( $provider, $object, $subject, $values['title'], $values['description'] ),
+				// What the preview was resolved against. A screen that already holds something else —
+				// a name typed while this was on its way — knows to ask for another.
+				'subject' => self::fields_of( $object, $subject ),
 				'scores' => $id ? $provider->scores( $object, $subject ) : array(),
 			)
 		);
+	}
+
+
+	/**
+	 * The fields of an object the plugins' variables read most, as a screen holds them.
+	 *
+	 * @since 2.1.0
+	 * @param string           $object One of `Provider::OBJECTS`.
+	 * @param WP_Post|WP_Term  $subject The object.
+	 * @return array{title: string, excerpt: string}
+	 */
+	private static function fields_of( $object, $subject ) {
+		if ( 'term' === $object ) {
+			// A name is stored with its entities encoded; a form shows the text.
+			return array( 'title' => wp_specialchars_decode( (string) $subject->name, ENT_QUOTES ), 'excerpt' => '' );
+		}
+
+		return array( 'title' => (string) $subject->post_title, 'excerpt' => (string) $subject->post_excerpt );
 	}
 
 

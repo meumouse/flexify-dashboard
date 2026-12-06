@@ -66,12 +66,61 @@ export function useSeoSection(target: MaybeRefOrGetter<SeoTarget | null>, object
 	const signature = (): string => JSON.stringify([draft.value.title.trim(), draft.value.description.trim(), toValue(object)]);
 	let previewed = '';
 
+	// The preview follows the form after a pause. Each request cancels the one before it: an answer
+	// that arrives late would show the text of three letters ago.
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	let request: AbortController | undefined;
+
+	/** Ask for the preview of what the screen holds, once it rests. */
+	function schedule(): void {
+		const current = toValue(target);
+
+		clearTimeout(timer);
+
+		// Nothing is previewed for an object the plugin does not edit.
+		if (!current || state.value !== 'ready') {
+			return;
+		}
+
+		timer = setTimeout(() => {
+			const asked = signature();
+
+			request?.abort();
+			request = new AbortController();
+
+			requestPreview(current, draft.value.title.trim(), draft.value.description.trim(), toValue(object), request.signal)
+				.then((answer) => {
+					preview.value = answer;
+					previewed = asked;
+				})
+				// A preview that fails keeps the last one; the form still saves.
+				.catch(() => undefined);
+		}, PREVIEW_DELAY);
+	}
+
+	/**
+	 * Whether the screen holds the object the server resolved the preview against. A name typed
+	 * while the form was on its way is not in it.
+	 */
+	function screenMatches(): boolean {
+		const known = data.value?.subject;
+		const held = toValue(object);
+
+		return !known || (['title', 'excerpt'] as const).every((key) => held[key] === undefined || held[key].trim() === (known[key] ?? '').trim());
+	}
+
 	/** Start over from what is stored. */
 	function reset(): void {
 		draft.value = cloneValues(data.value?.values);
 		preview.value = { ...(data.value?.preview ?? { title: '', description: '', url: '' }) };
-		// The form came with the preview of exactly this: it is not asked again until something changes.
-		previewed = signature();
+
+		if (screenMatches()) {
+			// The form came with the preview of exactly this: it is not asked again until something changes.
+			previewed = signature();
+		} else {
+			previewed = '';
+			schedule();
+		}
 	}
 
 	const payload = (): Partial<SeoValues> =>
@@ -125,32 +174,12 @@ export function useSeoSection(target: MaybeRefOrGetter<SeoTarget | null>, object
 		}
 	}
 
-	// The preview follows the form after a pause. Each request cancels the one before it: an answer
-	// that arrives late would show the text of three letters ago.
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	let request: AbortController | undefined;
-
 	watch(signature, (next) => {
-		const current = toValue(target);
-
 		clearTimeout(timer);
 
-		if (!current || state.value !== 'ready' || next === previewed) {
-			return;
+		if (state.value === 'ready' && next !== previewed) {
+			schedule();
 		}
-
-		timer = setTimeout(() => {
-			request?.abort();
-			request = new AbortController();
-
-			requestPreview(current, draft.value.title.trim(), draft.value.description.trim(), toValue(object), request.signal)
-				.then((answer) => {
-					preview.value = answer;
-					previewed = next;
-				})
-				// A preview that fails keeps the last one; the form still saves.
-				.catch(() => undefined);
-		}, PREVIEW_DELAY);
 	});
 
 	onScopeDispose(() => {

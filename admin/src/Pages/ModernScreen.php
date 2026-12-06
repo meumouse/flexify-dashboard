@@ -118,12 +118,10 @@ abstract class ModernScreen {
 		add_action( 'admin_footer', array( $this, 'render_mount' ), 0 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 
-		if ( $this->get_native_scripts() ) {
-			// After everyone has enqueued, and again before the footer: some screens enqueue from
-			// their own output, which still runs (into the discarded buffer).
-			add_action( 'admin_enqueue_scripts', array( $this, 'remove_native_scripts' ), PHP_INT_MAX );
-			add_action( 'admin_print_footer_scripts', array( $this, 'remove_native_scripts' ), 1 );
-		}
+		// After everyone has enqueued, and again before the footer: some screens enqueue from
+		// their own output, which still runs (into the discarded buffer).
+		add_action( 'admin_enqueue_scripts', array( $this, 'remove_native_scripts' ), PHP_INT_MAX );
+		add_action( 'admin_print_footer_scripts', array( $this, 'remove_native_scripts' ), 1 );
 	}
 
 
@@ -149,7 +147,21 @@ abstract class ModernScreen {
 	 * @return void
 	 */
 	public function remove_native_scripts() {
-		$this->dequeue_with_dependents( $this->get_native_scripts() );
+		/**
+		 * Filters the scripts taken off a screen the panel replaced, with whatever depends on them.
+		 *
+		 * For an integration whose plugin drives the native screen with scripts of its own: the
+		 * markup they look for is gone, and what they did is done by the panel.
+		 *
+		 * @since 2.1.0
+		 * @param string[]     $handles Script handles.
+		 * @param ModernScreen $screen The screen.
+		 */
+		$handles = (array) apply_filters( 'flexify-dashboard/screen/native-scripts', $this->get_native_scripts(), $this ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+
+		if ( $handles ) {
+			$this->dequeue_with_dependents( $handles );
+		}
 	}
 
 

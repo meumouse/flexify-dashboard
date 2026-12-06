@@ -81,6 +81,8 @@ export interface SeoForm {
 	/** Title and description of the object's kind, variables unresolved. */
 	templates?: { title: string; description: string };
 	preview?: SeoPreview;
+	/** The object's own fields the preview was resolved against. */
+	subject?: Pick<SeoDraft, 'title' | 'excerpt'>;
 	scores?: SeoScore[];
 }
 

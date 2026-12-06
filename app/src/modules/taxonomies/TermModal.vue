@@ -6,6 +6,8 @@ import { bootJson } from '@/core/boot';
 import { __ } from '@/core/i18n';
 import { AcfSections } from '@/modules/acf/lazy';
 import { useAcfSection } from '@/modules/acf/useAcfSection';
+import { SeoFields } from '@/modules/seo/lazy';
+import { useSeoSection } from '@/modules/seo/useSeoSection';
 import { useExtensionFields } from '@/composables/useExtensionFields';
 import ExtensionFields from '@/ui/ExtensionFields.vue';
 import { SCREEN_SCRIPT_ID, parseScreen } from '@/shared/wp/screen';
@@ -47,6 +49,13 @@ const name = ref('');
 const slug = ref('');
 const parent = ref('0');
 const description = ref('');
+
+// What the site's SEO plugin stores for the term, when there is one; asked while the dialog is open.
+// Its variables read the name and the description as the form holds them.
+const seo = useSeoSection(
+	() => (open.value ? { object: 'term', id: props.term?.id ?? 0, type: screen.name } : null),
+	() => ({ title: name.value, content: description.value, slug: slug.value }),
+);
 const nameError = ref('');
 const failure = ref('');
 
@@ -85,7 +94,7 @@ async function submit(): Promise<void> {
 
 		const term = await save.mutateAsync({ id: props.term?.id ?? 0, draft: { name: name.value.trim(), slug: slug.value.trim(), description: description.value, parent: Number(parent.value) || 0 } });
 
-		if ((await acf.save(term.id)) && (await extra.save(term.id))) {
+		if ((await acf.save(term.id)) && (await extra.save(term.id)) && (await seo.save(term.id))) {
 			open.value = false;
 		}
 	} catch (error) {
@@ -122,11 +131,13 @@ async function submit(): Promise<void> {
 			<ExtensionFields v-model="extra.draft.value" :groups="extra.groups.value" :classic-url="classicUrl" />
 
 			<AcfSections v-model="acf.draft.value" :groups="acf.groups.value" :errors="acf.errors.value" :undrawn="acf.undrawn.value" :classic-url="classicUrl" />
+
+			<SeoFields v-if="seo.state.value !== 'none'" :seo="seo" :heading="__('Search engines')" :classic-url="classicUrl" data-testid="term-seo" />
 		</form>
 
 		<template #footer>
 			<Button variant="outline" @click="open = false">{{ __('Cancel') }}</Button>
-			<Button type="submit" form="fd-term-form" :loading="save.isLoading.value || acf.busy.value || extra.busy.value" :disabled="!name.trim()">{{ term ? __('Save changes') : __('Add') }}</Button>
+			<Button type="submit" form="fd-term-form" :loading="save.isLoading.value || acf.busy.value || extra.busy.value || seo.busy.value" :disabled="!name.trim()">{{ term ? __('Save changes') : __('Add') }}</Button>
 		</template>
 	</Modal>
 </template>
