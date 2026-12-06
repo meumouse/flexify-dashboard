@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryCache } from '@pinia/colada';
 import { computed, ref, watch } from 'vue';
 import { liveBootJson } from '@/core/boot';
 import { useApi } from '@/core/api';
+import { __ } from '@/core/i18n';
 import { useSessionStore } from '@/stores/session';
 
 /**
@@ -37,12 +38,52 @@ export type AdminNotice = {
 export const NOTICES_SCRIPT_ID = 'fd-admin-notices';
 
 /**
+ * A plugin's notice, made readable to a screen reader where its author left gaps: an image without
+ * `alt` is announced by its file name, so it becomes decorative; a button or link with nothing to
+ * read takes its `title`, or "Dismiss" when its class says that is what it does. A control whose
+ * purpose cannot be told is left as it is, rather than given a name that could be wrong.
+ */
+export function accessibleNoticeHtml(html: string): string {
+	const holder = document.createElement('template');
+
+	holder.innerHTML = html;
+
+	for (const image of holder.content.querySelectorAll('img:not([alt])')) {
+		image.setAttribute('alt', '');
+	}
+
+	for (const control of holder.content.querySelectorAll('button, a[href], [role="button"]')) {
+		const named =
+			control.textContent?.trim() ||
+			control.getAttribute('aria-label')?.trim() ||
+			control.hasAttribute('aria-labelledby') ||
+			[...control.querySelectorAll('img[alt], svg[aria-label]')].some((child) => (child.getAttribute('alt') ?? child.getAttribute('aria-label') ?? '').trim());
+
+		if (named) {
+			continue;
+		}
+
+		const title = control.getAttribute('title')?.trim();
+
+		if (title) {
+			control.setAttribute('aria-label', title);
+		} else if (/dismiss|close/i.test(control.getAttribute('class') ?? '')) {
+			control.setAttribute('aria-label', __('Dismiss'));
+		}
+	}
+
+	return holder.innerHTML;
+}
+
+/**
  * The WordPress notices of the screen on the page, minus the empty ones some plugins print.
  * Dismissals last for this view of the screen: another screen brings its own notices.
  */
 export function useWpNotices() {
 	const printed = liveBootJson<WpNotice[]>(NOTICES_SCRIPT_ID, []);
-	const all = computed(() => printed.value.filter((notice) => notice.html.replace(/<[^>]*>/g, '').trim() !== ''));
+	const all = computed(() =>
+		printed.value.filter((notice) => notice.html.replace(/<[^>]*>/g, '').trim() !== '').map((notice) => ({ ...notice, html: accessibleNoticeHtml(notice.html) })),
+	);
 	const dismissed = ref<string[]>([]);
 	const notices = computed(() => all.value.filter((notice) => !dismissed.value.includes(notice.id)));
 
