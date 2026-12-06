@@ -64,7 +64,7 @@ Cada adaptador confere em `is_available()` se o plugin ainda tem tudo o que ele 
 
 ### Rotas (`flexify-dashboard/v1`)
 
-Registradas só com um plugin de SEO rodando.
+Registradas com um plugin de SEO carregado. Um que carrega e não trabalha (Rank Math sem registro) responde `plugin: null` em `seo/form`, e as telas seguem sem os campos dele.
 
 | Rota | O que faz |
 | --- | --- |

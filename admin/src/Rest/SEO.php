@@ -30,7 +30,9 @@ defined('ABSPATH') || exit;
  * - `GET  seo/overview` how the published content stands: items by band of score, and how many
  *                      have no description of their own.
  *
- * Registered only while an SEO plugin runs.
+ * Registered while an SEO plugin is loaded. One that is loaded and not doing its work (Rank Math
+ * before its setup) still has the screens asking: the form then answers that there is no plugin,
+ * which is cheaper to read than a route that is not there.
  *
  * @since 2.1.0
  * @package MeuMouse\Flexify_Dashboard\Rest
@@ -59,13 +61,13 @@ class SEO {
 
 
 	/**
-	 * Register the routes, only with an SEO plugin running.
+	 * Register the routes, only with an SEO plugin loaded.
 	 *
 	 * @since 2.1.0
 	 * @return void
 	 */
 	public function register_routes() {
-		if ( ! Providers::running() ) {
+		if ( ! Providers::loaded() ) {
 			return;
 		}
 

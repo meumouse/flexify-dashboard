@@ -59,7 +59,24 @@ class Providers {
 
 
 	/**
-	 * Ids of the SEO plugins that are loaded, in the order of `PLUGINS`.
+	 * Whether any SEO plugin is loaded, doing its work or not.
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	public static function loaded() {
+		foreach ( self::PLUGINS as $plugin ) {
+			if ( defined( $plugin['constant'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+
+	/**
+	 * Ids of the SEO plugins that are loaded and doing their work, in the order of `PLUGINS`.
 	 *
 	 * @since 2.1.0
 	 * @return string[]
