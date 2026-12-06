@@ -100,8 +100,6 @@ const drawerOpen = ref(false);
 const moreOpen = ref(false);
 const searchOpen = ref(false);
 const noticesOpen = ref(false);
-const topbar = ref<InstanceType<typeof AppTopbar> | null>(null);
-const noticesPanel = ref<InstanceType<typeof NotificationsDrawer> | null>(null);
 
 const bodyHolder = ref<HTMLElement | null>(null);
 
@@ -233,7 +231,6 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 			<div class="fd-right-column">
 				<div class="flexify-dashboard-isolation fd-topbar">
 					<AppTopbar
-						ref="topbar"
 						:collapsed="collapsed"
 						:search-enabled="searchEnabled"
 						:notifications-count="wpNotices.notices.value.length + fatalErrors.errors.value.length"
@@ -241,7 +238,7 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 						@toggle-sidebar="toggleSidebar"
 						@open-drawer="drawerOpen = true"
 						@open-search="searchOpen = true"
-						@open-notifications="noticesPanel?.toggle()"
+						@open-notifications="noticesOpen = true"
 					/>
 				</div>
 
@@ -284,9 +281,7 @@ watchEffect(() => document.documentElement.style.setProperty('--fd-shell-sidebar
 			/>
 
 			<NotificationsDrawer
-				ref="noticesPanel"
 				v-model:open="noticesOpen"
-				:anchor="topbar?.bell"
 				:wp-notices="wpNotices.notices.value"
 				@dismiss-wp-notice="wpNotices.dismiss"
 			/>

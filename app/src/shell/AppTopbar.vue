@@ -39,11 +39,6 @@ const bellLabel = computed(() => (props.notificationsCount ? sprintf(__('Notific
 
 const emit = defineEmits<{ toggleSidebar: []; openDrawer: []; openSearch: []; openNotifications: [] }>();
 
-/** The bell, which the notifications panel hangs from on wider screens. */
-const bell = ref<HTMLButtonElement | null>(null);
-
-defineExpose({ bell });
-
 const session = useSessionStore();
 const { isDark, forced, setColorScheme } = useColorScheme();
 
@@ -104,7 +99,6 @@ const userLinks = computed<DropdownItem[]>(() => [
 		</div>
 
 		<button
-			ref="bell"
 			type="button"
 			:aria-expanded="notificationsOpen"
 			aria-haspopup="dialog"

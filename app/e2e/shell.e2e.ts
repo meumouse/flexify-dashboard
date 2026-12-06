@@ -154,7 +154,7 @@ test('the search palette opens with the keyboard and goes to a menu entry', asyn
 	await expect(page).toHaveURL(/upload\.php/);
 });
 
-test('notifications open under the bell, or in a side panel on a phone', async ({ page }, info) => {
+test('notifications open in a side panel', async ({ page }) => {
 	await openAdmin(page);
 
 	const bell = page.getByTestId('notifications-button');
@@ -169,23 +169,13 @@ test('notifications open under the bell, or in a side panel on a phone', async (
 	// A list of messages: each one is a neutral card like a toast, not a tinted box.
 	await expect(panel.locator('[data-fd-component="notice"]:not([data-fd-plain])')).toHaveCount(0);
 
-	if (info.project.name === 'phone') {
-		expect(await panel.evaluate((element) => element.matches(':modal'))).toBe(true);
-	} else {
-		// A popover hanging from the bell, its right edge lined up with the bell's.
-		expect(await panel.evaluate((element) => element.matches(':modal'))).toBe(false);
+	// A drawer on the right edge, the full height of the window, at every width.
+	expect(await panel.evaluate((element) => element.matches(':modal'))).toBe(true);
 
-		const [bellBox, panelBox] = await Promise.all([bell.boundingBox(), panel.boundingBox()]);
+	const [panelBox, viewport] = await Promise.all([panel.boundingBox(), page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }))]);
 
-		expect(panelBox!.y).toBeGreaterThan(bellBox!.y + bellBox!.height);
-		expect(Math.abs(panelBox!.x + panelBox!.width - (bellBox!.x + bellBox!.width))).toBeLessThan(2);
-
-		// The bell closes what it opened.
-		await bell.click();
-		await expect(panel).toBeHidden();
-		await bell.click();
-		await expect(panel).toBeVisible();
-	}
+	expect(Math.abs(panelBox!.x + panelBox!.width - viewport.width)).toBeLessThan(2);
+	expect(Math.abs(panelBox!.height - viewport.height)).toBeLessThan(2);
 
 	await page.keyboard.press('Escape');
 	await expect(panel).toBeHidden();
